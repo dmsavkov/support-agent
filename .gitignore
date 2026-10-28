@@ -98,6 +98,8 @@ results/*
 !results/.gitkeep
 !results/lme/
 !results/lme/**
+!results/planner/
+!results/planner/**
 analysis/reports/*
 !analysis/reports/.gitkeep
 !analysis/reports/*.md
@@ -108,7 +110,7 @@ tmp/
 raw-prototyping/
 
 # --- Logs / local dumps ---
-# Run records that must stay on GitHub live under results/lme/ and analysis/reports/.
+# Run records that must stay on GitHub live under results/lme/ and results/planner/.
 # data/ and cache/ stay local.
 *.log
 /logs/
