@@ -1,0 +1,27 @@
+# Frozen defaults. An architecture file overrides only what it changes.
+# The runner merges this file under configs/archs/<id>.yaml and writes the
+# resolved copy into the run directory. Typos in keys are failures.
+schema_version: 1
+data:
+  version: cleaned-2025-09
+  oracle_path: data/longmemeval_oracle.json
+set: sets/debug8.json
+seed: 42
+budget:
+  max_calls: 20
+  temperature: 0
+reader:
+  model: nvidia/nemotron-3.5-super-vl:free
+  max_tokens: 600
+judge:
+  # Paid Laguna. Free endpoints are listed in the catalog and still fail in
+  # practice. Inkling is intentionally not here. The runner may try the
+  # fallbacks only after a transport or billing error, never after a "no" label.
+  model: poolside/laguna-s-2.1
+  max_tokens: 10
+  fallbacks:
+    - poolside/laguna-xs-2.1:free
+prompts:
+  reader: INSTR_DIRECT_V1
+  reader_template: READER_USER_TEMPLATE_V1
+output_root: results/lme

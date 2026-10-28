@@ -1,100 +1,108 @@
 # Stage 1 — debug gate on real oracle questions
 
-Status: agreed plan, not started. Spec stays `context/v1/spec.html`. Method detail stays `context/v1/METHODS.md`. This file is only the contract for the first stage. `context/v1/plan.txt` stays your notes.
-
-Date: 2026-10-28.
+Status: plan updated 2026-10-28 after review. Spec stays `context/v1/spec.html`. Method detail stays `context/v1/METHODS.md`. This file is the contract for the first stage. `context/v1/plan.txt` stays your notes.
 
 ## Done when
 
-All of the following are on `master` (or the stage PR merged):
+All of the following are on GitHub:
 
-1. A fake-LLM pass of architecture **A02** on 8 real LongMemEval oracle questions, 0 API calls, valid JSONL.
-2. A real pass of the same 8: one reader call and one judge call each (16 calls, hard stop at 20).
-3. You can open, on GitHub, the log, the prompts that were sent, a short reflection, and a subagent review. No API key, no dataset dump, no embedding cache.
+1. A fake-LLM pass of architecture **A02** on 8 real LongMemEval oracle questions, 0 API calls.
+2. A real pass of the same 8. Reader and judge are different models. Hard stop at 20 real calls.
+3. The run folder is committed: resolved config, manifest, metrics, per-question predictions, and the prompts.
+4. `analysis/leaderboard.csv` has that run, and the local dashboard serves those 8 rows.
+5. `run-analyst` has reviewed the run, and `drift-planner` has reviewed the phase. Both reports are committed. The executor did not rewrite them.
 
-That is the debug gate from your notes. The 40 / 150 / 500 ladder does not start in this stage.
+The 40 / 150 / 500 ladder does not start in this stage. The folders, the config files, and the two subagents are already the ones later stages will keep using.
 
-## What A02 is, and why it is the first real run
+## What A02 is
 
-A02 puts only the evidence sessions (the ones that contain the answer) into the reader prompt, in date order, and asks for a direct answer. It uses real chat text from the dataset. It does not need BM25, embeddings, the S file, or the M file.
+A02 puts only the evidence sessions into the reader prompt, in date order, and asks for a direct answer. It uses real chat text. It does not need BM25, embeddings, or the S/M files.
 
-A04 (no history) would not exercise the dataset. A01 (full S history) needs the large file and ~115k tokens per question. Both wait.
-
-Prediction written before the run, and not edited after: A02 should answer most of the 8, including the abstention item by refusing. This is an upper bound on reading, not a retrieval result.
+The prediction is stored in `configs/archs/A02.yaml` before the run and is not edited after: most of the 8 should be judged yes, and the abstention item should be refused. This is an upper bound on reading, not a retrieval result.
 
 ## Models
 
-Pinned in code and copied into every log line.
+Ids live in `configs/base.yaml`, not in code. Every run copies the resolved YAML into its folder, including the id that actually answered.
 
-| Role | OpenRouter id | Why |
+| Role | Id | Why |
 |---|---|---|
-| Reader | `nvidia/nemotron-3.5-super-vl:free` | Your choice. 1M context. Free. Different company from the judge. |
-| Judge | `thinkingmachines/inkling:free` | Different lab from the reader. Free. Easy yes/no task. |
-| Fallback judge, only if Inkling fails the first call | `poolside/laguna-s-2.1:free` | Your other candidate. The free poolside endpoint is marked as going away on 2026-10-31, so it is not the default. |
+| Reader | `nvidia/nemotron-3.5-super-vl:free` | Your choice. 1M context. |
+| Judge | `poolside/laguna-s-2.1` | Different company from the reader. Paid, so it does not depend on a free pool. Cost on 8 short judge calls is negligible. |
+| Fallback, only on transport or billing errors | `poolside/laguna-xs-2.1:free` | Still Poolside, still not the reader. |
 
-Reader calls use temperature 0. If the model returns reasoning text, the parser keeps only the line after `ANSWER:`. The judge sees that parsed answer, not the notes. Both ids are logged even when a fallback is used.
+`thinkingmachines/inkling:free` is in the OpenRouter catalog and is still not used. A listed free model is not a model that answers. Laguna S free is also unused: that free endpoint is marked as going away on 2026-10-31.
+
+The judge never falls back to the reader. A "no" from the judge is a label, not an error, and does not trigger a fallback. Reader temperature is 0. The parser keeps the line after `ANSWER:`. The judge sees that line only.
+
+## Config, tracking, dashboard
+
+One architecture is one YAML delta over `configs/base.yaml`. Later architectures add a file under `configs/archs/`. They do not add a new Python script.
+
+Each real or fake run writes a new directory. Nothing is overwritten.
+
+```text
+results/lme/<arch>/<YYYYMMDD_HHMMSS>/
+  config.yaml        resolved config, including the prediction
+  manifest.json      status, git sha, data version, real call count, model ids used
+  metrics.json       accuracy, abstentions, call counts
+  predictions.jsonl  one row per question: ids, answer, gold, judge, evidence ids
+  prompts.md         reader prompts, so gold leakage is visible
+```
+
+`manifest.status` is `success` or `validation_failed`. A crashed question does not delete the folder.
+
+`analysis/leaderboard.csv` is regenerated from those folders and committed. `analysis/dashboard/` is a local page (stdlib HTTP server, one HTML file) that reads the same folders. Stage 1 shows the runs table and the per-question rows. The other spec cards (paired test, risk-coverage, budget) wait until more than one run exists. The page is not a second copy of the numbers; the JSONL is the record.
+
+Gold answers are in `predictions.jsonl` so a run can be read on GitHub without the dataset. The dataset itself stays in `data/` and is not committed.
 
 ## The 8 questions
 
-Generated once from the oracle file with seed 42, using the sampler in `METHODS.md` §5.5. Commit the id lists:
+Generated once from the oracle file with seed 42, using the sampler in `METHODS.md` §5.5. Commit the id lists and do not regenerate them:
 
-- `sets/debug8.json` — the only set we run
-- `sets/val40.json`, `sets/confirm150.json`, `sets/full500.json` — ids only, so the ladder cannot be silently regenerated later
+- `sets/debug8.json` — the only set this stage runs
+- `sets/val40.json`, `sets/confirm150.json`, `sets/full500.json` — ids only
 
 Shape of the 8: 3 information-extraction (one user, one assistant, one preference), 2 multi-session, 1 knowledge-update, 1 temporal, 1 abstention.
 
-The loader may read `question_type` to build these sets. Methods receive a public view: question, question date, sessions, opaque session ids. No `answer`, no `has_answer`, no `question_type`, no `_abs` branching.
+LongMemEval is not shuffled. The set file is the order. Generic experiment rules that say "shuffle on load" do not apply here.
 
-## Code we will add, and nothing else
+The loader may read `question_type` to build the sets. Methods receive question, question date, sessions, and opaque session ids. No `answer`, no `has_answer`, no `question_type`, no branching on `_abs`.
 
-- Relax `requires-python` to `>=3.12`. Cloud image is CPython 3.12. That is accepted. `.python-version` may keep `3.13.5` as the preferred local pin.
-- Dependencies for this stage: the OpenAI client pointed at OpenRouter. No `sentence-transformers`, `faiss`, `bm25s`, or `ijson`. The oracle file is one JSON array and loads with the stdlib.
-- Loader, public instance, A02 prompt (`INSTR_DIRECT_V1` / `READER_USER_TEMPLATE_V1` from METHODS §4.6), fake LLM, a 20-call cap, official judge prompt copied verbatim from LongMemEval `get_anscheck_prompt` with the upstream commit hash in the file header.
-- One command path: fake run, then real run. The real run refuses to start if the fake log is missing or the prediction line is empty.
+## Code this stage adds
 
-Out of this stage: architectures A01 and A03–A46, the S and M files, the dashboard, a budget queue across days, a spec-keeper subagent, a saved Cursor install image. The install image is worth saving after this run succeeds, so the script matches what actually worked.
+- `requires-python` becomes `>=3.12`. Cloud CPython is 3.12. That is accepted.
+- Dependencies: the OpenAI client pointed at OpenRouter. No embedding or BM25 libraries yet.
+- Loader, public instance, A02 prompt from `METHODS.md` §4.6, fake LLM, the 20-call cap, the official judge prompt copied verbatim from LongMemEval `get_anscheck_prompt` with the upstream commit hash in the file header.
+- The run directory above, the leaderboard script, and the dashboard page.
+- Fake run first. The real run refuses to start if the fake manifest is missing or the prediction is empty.
+
+Out of this stage: A01 and A03–A46, the S and M files, a multi-day budget queue, a saved Cursor install image. The install image is worth saving after this run succeeds.
 
 ## Who does what
 
-**Executor (this cloud agent).** Writes the code, runs fake then real, updates `fix_plan.md` in the same commit as the code, writes the reflection. Does not edit `spec.html` or `METHODS.md`. A disagreement with those files is a `SPEC-CHANGE?` line in `fix_plan.md`.
+**Executor (this cloud agent).** Implements, runs fake then real, updates `fix_plan.md` in the same commit as the code, commits run folders and reports. Does not edit `spec.html` or `METHODS.md`. Does not rewrite a subagent report.
 
-**Verifier (one subagent, once, after the real 8).** Readonly. It does not edit files and does not call the API. The executor writes the brief; the verifier returns the status block and a review file under `project-intelligence/v1/reviews/`. The executor commits that file as the verifier wrote it. Definition: `project-intelligence/v1/agents/verifier.md`. It does not live in `.cursor/agents/` yet, because `.cursor` is an uninitialized submodule of a different repo (`dmsavkov/.cursor`). Moving it there is a later decision.
+When something breaks (model error, parse failure, missing file), the executor fixes the cause, records it on `fix_plan.md`, and continues. A disagreement with the spec stops as a `SPEC-CHANGE?` line instead of a silent change.
 
-No parallel subagents per architecture. No spec-keeper until several real runs exist.
+**`run-analyst`** (`.cursor/agents/run-analyst.md`). Readonly. After every real run. Sanity of the artifacts: counts, model split, gold not in the prompt, metrics matching the rows. The scientific question is not its job.
 
-## What you can see on GitHub
+**`drift-planner`** (`.cursor/agents/drift-planner.md`). Readonly. At the end of a phase, and after every fourth real run. Checks drift from `spec.html`, and drift between `STAGE.md`, `fix_plan.md`, and the YAML. Stage 1 is one phase and one real run, so both agents run once, at the end. The every-fourth-run rule is what keeps this from being skipped once the ladder starts.
 
-Committed:
+The executor writes the brief, waits for the report, saves it under `analysis/reports/`, and commits it unchanged. Subagents do not run in parallel and do not spawn their own agents.
 
-| Path | Contents |
-|---|---|
-| `context/v1/spec.html`, `METHODS.md`, `plan.txt` | Already there. Unchanged by this stage except if you approve a spec edit. |
-| `project-intelligence/v1/STAGE.md` | This contract. |
-| `project-intelligence/v1/fix_plan.md` | Living checklist, under 30 lines. |
-| `project-intelligence/v1/agents/verifier.md` | The one subagent brief. |
-| `project-intelligence/v1/debug-gate/<run_id>.jsonl` | One line per question: ids, parsed answer, gold answer, judge label, token counts, model ids. Gold is here so you can read the run without the dataset. |
-| `project-intelligence/v1/debug-gate/<run_id>.prompts.md` | The exact reader prompts, so you can see that gold was not inside them. |
-| `project-intelligence/v1/reviews/<run_id>.md` | Verifier report. |
-| `project-intelligence/v1/reflections/<run_id>.md` | What the executor noticed, including judge disagreements. |
-| `sets/*.json` | Question ids only. |
-| Code, tests | The harness slice. |
+`.cursor` is the submodule `github.com/dmsavkov/.cursor`. These two files live there because that is the `.cursor/agents` directory Cursor loads. The parent repo pins the submodule commit.
 
-Not committed (already ignored, or ignored by the update in this change):
+## What GitHub shows
 
-| Path | Why |
-|---|---|
-| `data/` | Oracle JSON is hundreds of megabytes and contains every gold answer. Re-downloadable from Hugging Face. |
-| `cache/` | SQLite of raw API responses. Regenerable. `*.sqlite` was already ignored; the directory is now named. |
-| `results/*`, `analysis/reports/*` | Local scratch. Do not put anything you need to read on GitHub here. |
-| `.env` | The key is a Cursor secret. It is already present in this VM as `OPENROUTER_API_KEY`. |
+Committed: code, `configs/`, `sets/*.json`, `results/lme/**` (the run folder above), `analysis/leaderboard.csv`, `analysis/dashboard/`, `analysis/reports/*.md`, `project-intelligence/v1/STAGE.md`, `fix_plan.md`, and a one-row entry in `project-intelligence/EXPERIMENTS.md` after the real run.
 
-`.gitignore` ignores any directory named `runs/` or `logs/` anywhere in the tree, and any `*.log` file. Records for this project therefore use `debug-gate/`, `reviews/`, and `reflections/`, and they are Markdown or JSONL. Root `/runs/` and `/logs/` stay ignored as scratch names.
+Not committed: `data/`, `cache/`, `.env`, plots, sqlite. `results/` outside `results/lme/` stays scratch.
 
-## Order of work once this plan is accepted
+## Order of work
 
-1. Land this plan.
-2. Download the oracle file into `data/` (gitignored). Build and commit the four id lists.
-3. Implement the slice. Fake-LLM run. Commit code, `fix_plan.md`, and the fake log together.
-4. Real 16-call run. Commit the JSONL, prompts, and a reflection.
-5. Run the verifier subagent. Commit its review untouched.
-6. Stop. Report the 8 outcomes. Do not open the 40-set.
+1. This plan, the YAML, and the two agent files.
+2. Download the oracle file into `data/`. Commit the four id lists.
+3. Implement the slice. Fake run. Commit code, `fix_plan.md`, and the fake run folder together.
+4. Real run. Commit the run folder and `analysis/leaderboard.csv`.
+5. `run-analyst`, then `drift-planner`. Commit both reports untouched.
+6. Open the dashboard on the 8 rows. Stop. Do not open the 40-set.

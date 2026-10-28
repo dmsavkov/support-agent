@@ -93,19 +93,23 @@ lightning_logs/
 checkpoints/
 models/weights/
 
-# Project working dirs: track structure, ignore contents
+# Project working dirs: track structure, ignore scratch, keep the run record
 results/*
 !results/.gitkeep
+!results/lme/
+!results/lme/**
 analysis/reports/*
 !analysis/reports/.gitkeep
+!analysis/reports/*.md
+analysis/plots/
 data/
 temp/
 tmp/
 raw-prototyping/
 
 # --- Logs / local dumps ---
-# Experiment records that must stay on GitHub live under project-intelligence/v1/
-# (debug-gate/, reviews/, reflections/). Do not put them in results/, data/, or cache/.
+# Run records that must stay on GitHub live under results/lme/ and analysis/reports/.
+# data/ and cache/ stay local.
 *.log
 /logs/
 *.sqlite
