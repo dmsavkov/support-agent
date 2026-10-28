@@ -1,6 +1,8 @@
 # Stage 1 — debug gate on real oracle questions
 
-Status: done 2026-10-28. Accepted run `results/lme/A02/20261028_165357` (6/8). The next contract is `project-intelligence/v1/STAGE2.md`. Spec stays `context/v1/spec.html`. Method detail stays `context/v1/METHODS.md`. This file is the record of the first stage. `context/v1/plan.txt` stays your notes.
+Status: frozen 2026-10-28. This folder is the archive. Do not add checklist items here. The live contract is `project-intelligence/stage2/STAGE.md`.
+
+Accepted run `results/lme/A02/20261028_165357` (6/8). Spec stays `context/v1/spec.html`. Method detail stays `context/v1/METHODS.md`. `context/v1/plan.txt` stays your notes. The analyst report now sits in that run folder as `analyst.md`. The planner report is `results/planner/20261028_165357.md`. The text of both reports is unchanged.
 
 ## Done when
 

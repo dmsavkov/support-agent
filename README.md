@@ -1,6 +1,6 @@
 # support-agent
 
-LongMemEval harness. Stage 1 runs architecture A02 on eight oracle questions. The contract is `project-intelligence/v1/STAGE.md`.
+LongMemEval harness. Stage 1 (oracle A02) is frozen in `project-intelligence/stage1/`. The live contract is `project-intelligence/stage2/STAGE.md`: all 46 architectures on history setting S, debug 8.
 
 ```bash
 python3 -m venv .venv

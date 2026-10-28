@@ -17,13 +17,13 @@ reader:
   fallbacks:
     - nvidia/nemotron-3.5-super-vl
 judge:
-  # Paid Laguna. Free endpoints are listed in the catalog and still fail in
-  # practice. Inkling is intentionally not here. The runner may try the
-  # fallbacks only after a transport or billing error, never after a "no" label.
-  model: poolside/laguna-s-2.1
+  # Stage 2 judge. Free route of Laguna S. The paid id is the same model and
+  # is used only after a transport or billing error, never after a "no" label.
+  # A fallback must not switch to a smaller model or to the reader.
+  model: poolside/laguna-s-2.1:free
   max_tokens: 10
   fallbacks:
-    - poolside/laguna-xs-2.1:free
+    - poolside/laguna-s-2.1
 prompts:
   reader: INSTR_DIRECT_V1
   reader_template: READER_USER_TEMPLATE_V1
