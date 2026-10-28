@@ -32,7 +32,7 @@ Ids live in `configs/base.yaml`, not in code. Every run copies the resolved YAML
 
 `thinkingmachines/inkling:free` is in the OpenRouter catalog and is still not used. A listed free model is not a model that answers. Laguna S free is also unused: that free endpoint is marked as going away on 2026-10-31.
 
-The judge never falls back to the reader. A "no" from the judge is a label, not an error, and does not trigger a fallback. Reader temperature is 0. The parser keeps every line from `ANSWER:` until `EVIDENCE:`. The judge sees that parsed answer, not the raw completion. METHODS §4.9 still shows a one-line regex. That difference is recorded as `SPEC-CHANGE?` and is waiting for approval. `spec.html` is not edited for it.
+The judge never falls back to the reader. A "no" from the judge is a label, not an error, and does not trigger a fallback. Reader temperature is 0. The parser keeps every line from `ANSWER:` until `EVIDENCE:`. The judge sees that parsed answer, not the raw completion. METHODS §4.9 matches this (approved 2026-10-28).
 
 ## Config, tracking, dashboard
 

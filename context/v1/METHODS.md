@@ -759,7 +759,11 @@ Note: templates with JSON examples use doubled braces `{{ }}` because they go th
 
 ### 4.9 Parsing outputs
 
-- Parse with regex anchored on labels: `ANSWER:\s*(.*)`, `EVIDENCE:\s*(.*)`, `CONFIDENCE:\s*([01](?:\.\d+)?)`.
+- Parse with regex anchored on labels. `ANSWER` may span lines until the next label:
+  `ANSWER:\s*(.*?)(?:\n\s*EVIDENCE:|\n\s*CONFIDENCE:|$)` with `re.DOTALL`, then
+  `EVIDENCE:\s*(.*)`, `CONFIDENCE:\s*([01](?:\.\d+)?)`.
+- A one-line `ANSWER:\s*(.*)` cuts multi-line answers before the judge sees them (observed on A02 debug8 preference).
+- Strip optional `<think>…</think>` blocks before parsing.
 - If `ANSWER:` is missing, use the last non-empty line and log `parse_fallback=True`.
 - Judge receives only the parsed answer string.
 

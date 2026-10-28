@@ -9,3 +9,4 @@
 - **Order:** LongMemEval question sets are not shuffled. The set file is the order.
 - **Judge:** a different model from the reader. Ids come from `configs/base.yaml`.
 - **Subagents:** `.cursor/agents/run-analyst.md` after every real run. `.cursor/agents/drift-planner.md` at the end of a phase and after every fourth real run. The executor commits their reports unchanged.
+- **Do not apply** `.cursor/rules/experimentation-rules.mdc` or `.cursor/rules/tech-stack.mdc` over this harness. No shuffle on load; set order is the set file. Python 3.12 on cloud is accepted. Reader/judge ids come from `configs/base.yaml` only.
