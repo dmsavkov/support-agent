@@ -1,0 +1,376 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LongMemEval experiment specification</title><style>
+:root{--bg:#0f1218;--fg:#e6e8ee;--mut:#9aa3b2;--card:#161b24;--bd:#262d3a;--acc:#7aa2ff;--g:#3fb68b;--y:#e0b04a;--r:#e56b6b;--p:#b38cff;--c:#4fc3d9}
+.light{--bg:#f7f8fb;--fg:#1b1f29;--mut:#5b6474;--card:#fff;--bd:#e2e6ee;--acc:#3b5bdb;--g:#1f9d6e;--y:#b7841b;--r:#c94040;--p:#7a4fd6;--c:#16889e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15.5px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:36px 48px 26px;border-bottom:1px solid var(--bd)}h1{margin:0 0 4px;font-size:30px;letter-spacing:-.01em}header .sub{color:var(--mut);margin:0}
+.wrap{display:grid;grid-template-columns:250px 1fr;gap:34px;padding:0 48px}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:22px 0}nav a{display:block;color:var(--mut);text-decoration:none;padding:3px 8px;border-radius:6px;font-size:13.5px}nav a:hover,nav a.on{background:var(--card);color:var(--fg)}nav .grp{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 8px 4px;opacity:.75}
+main{max-width:1020px;padding-bottom:90px;min-width:0}section{padding-top:30px}h2{border-bottom:1px solid var(--bd);padding-bottom:6px;margin-top:8px}h3{margin:22px 0 6px;font-size:17px}h4{margin:0 0 6px}
+a{color:var(--acc)}p{margin:8px 0}.lead{font-size:16.5px}.mut{color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--bd);padding:7px 10px;vertical-align:top;text-align:left}th{background:var(--card)}.scroll{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;margin:1px 3px 1px 0;border:1px solid currentColor;white-space:nowrap}
+.t-main{color:var(--p)}.t-re{color:var(--y)}.t-inf{color:var(--g)}.t-sec{color:var(--mut)}.t-v{color:var(--r)}
+.take{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--g);border-radius:12px;padding:14px 18px}.take ol{margin:6px 0 0;padding-left:20px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:start;margin-top:18px}
+.svg{width:100%;height:auto;color:var(--fg);font-family:inherit}.svg text{fill:var(--fg);font-size:12px}.svg .m{fill:var(--mut)}.svg .ln{stroke:var(--mut);stroke-width:1.3;fill:none}
+.fp{fill:rgba(179,140,255,.22);stroke:var(--p)}.fb{fill:rgba(122,162,255,.18);stroke:var(--acc)}.fg{fill:rgba(63,182,139,.2);stroke:var(--g)}.fy{fill:rgba(224,176,74,.2);stroke:var(--y)}.fr{fill:rgba(229,107,107,.18);stroke:var(--r)}.fc{fill:rgba(79,195,217,.18);stroke:var(--c)}.fn{fill:var(--card);stroke:var(--bd)}
+.fig{border:1px solid var(--bd);border-radius:14px;padding:14px;margin:14px 0;background:var(--card)}.fig figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.topic-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.num{font-size:13px;font-weight:700;border-radius:8px;padding:2px 9px;background:rgba(179,140,255,.22)}
+.def{border-left:3px solid var(--acc);padding:6px 12px;background:rgba(122,162,255,.07);border-radius:0 8px 8px 0}
+.hard{border-left:3px solid var(--r);padding:6px 12px;background:rgba(229,107,107,.06);border-radius:0 8px 8px 0}
+.you{border-left:3px solid var(--g);padding:6px 12px;background:rgba(63,182,139,.07);border-radius:0 8px 8px 0}
+.mp{border-left:3px solid var(--y);padding:6px 12px;background:rgba(224,176,74,.07);border-radius:0 8px 8px 0}
+.vend{font-size:11px;color:var(--y);border:1px dashed var(--y);border-radius:5px;padding:0 5px;white-space:nowrap}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 16px;margin:12px 0}summary{cursor:pointer;font-weight:600}details[open] summary{margin-bottom:6px}
+.exp{counter-reset:e;list-style:none;padding:0}.exp li{counter-increment:e;position:relative;padding:8px 10px 8px 42px;margin:8px 0;background:var(--bg);border:1px solid var(--bd);border-radius:10px}.exp li:before{content:counter(e);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;text-align:center;line-height:22px}
+.pred{display:block;color:var(--y);font-size:13.5px;margin-top:3px}
+.read li{margin:3px 0}.kind{font-size:10.5px;font-weight:700;letter-spacing:.05em;color:var(--mut);margin-right:4px;text-transform:uppercase}
+.bars .br{display:grid;grid-template-columns:150px 1fr 60px;gap:8px;align-items:center;font-size:13px;margin:5px 0}.bt{background:var(--bg);border-radius:4px;height:12px;border:1px solid var(--bd)}.bf{display:block;height:100%;border-radius:4px}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13.5px;overflow:auto}
+code{font-size:12.5px;background:rgba(127,127,127,.15);padding:0 4px;border-radius:4px}
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.sec-grid .card h4 .n{color:var(--mut);font-weight:500}
+.refs{font-size:13px;columns:2;column-gap:28px}.refs li{break-inside:avoid;margin:2px 0}.refs h4{column-span:all;margin-top:14px}
+#theme{position:fixed;top:14px;right:18px;z-index:9;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:99px;padding:5px 12px;cursor:pointer}
+abbr{text-decoration:underline dotted;cursor:help}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:0 16px}nav{position:static;max-height:none}.two,.hero{grid-template-columns:1fr}header{padding:24px 16px}.refs{columns:1}}
+@media print{nav,#theme{display:none}.wrap{display:block}body{background:#fff;color:#000}details{display:block}.fig{break-inside:avoid}}
+
+.adr{border:1px solid var(--bd);border-left:4px solid var(--acc);border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--card)}
+.adr h4{margin:0 0 6px}.adr dl{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin:0}.adr dt{color:var(--mut);font-weight:600}.adr dd{margin:0}
+.st{font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px}.st-p{background:rgba(63,182,139,.2);color:var(--g)}.st-o{background:rgba(224,176,74,.2);color:var(--y)}
+.tier-core{color:var(--g);font-weight:700}.tier-ext{color:var(--acc);font-weight:700}.tier-later{color:var(--mut);font-weight:700}
+.cat td{font-size:12.5px;padding:5px 7px}.grp-row td{background:var(--bg);font-weight:700;color:var(--p)}
+pre.formula{white-space:pre-wrap}
+</style></head><body><button id="theme">◐ theme</button>
+<header><h1>LongMemEval experiment specification</h1><p class="sub">Dmitry Savkov · practice project “LLM agents over messy environments” · spec v0.1 · 28 Oct 2026 · report due mid-Dec 2026</p></header>
+<div class="wrap"><nav>
+<div class="grp">Start</div><a href="#sum">Summary &amp; key decisions</a><a href="#orient">1 Orientation</a>
+<div class="grp">Environment</div><a href="#bench">2 Benchmark</a><a href="#pipe">3 System pipeline</a>
+<div class="grp">Evaluation</div><a href="#budget">4 Budget &amp; sets</a><a href="#cache">5 Cache</a><a href="#debug">6 Debug-first harness</a><a href="#metrics">7 Metrics &amp; analytics</a>
+<div class="grp">Methods</div><a href="#axes">8 Method axes &amp; theory</a><a href="#cat">9 Architecture catalogue</a><a href="#road">10 Run ladder roadmap</a><a href="#abl">11 Ablation for report</a>
+<div class="grp">Scope</div><a href="#later">12 Later / out of scope</a><a href="#open">13 Open questions &amp; risks</a><a href="#refs">14 References</a><a href="#fix">15 Corrections log</a>
+</nav><main>
+
+<section id="sum"><h2>Summary</h2>
+<p class="lead"><b>Build one cheap harness on LongMemEval. Then change one switch per run.</b> The harness measures which memory component moves accuracy most, and for which ability. The scope stays open: this spec lists axes and families, not one final system.</p>
+<div class="take"><b>Key decisions (status: proposed)</b><ol>
+<li><b>Environment:</b> LongMemEval, cleaned release (Sep 2025). Develop on S. Use M only for free and cheap methods.</li>
+<li><b>Sets ladder:</b> 8 debug → 40 daily loop → 150 confirm → 500 final. Fixed seed. Stratified by ability. Nested.</li>
+<li><b>Comparison:</b> paired wins/losses on the same questions (McNemar / exact sign test), not two accuracy numbers.</li>
+<li><b>Budget:</b> ≤1000 OpenRouter requests/day. Retrieval runs locally at 0 requests. Requests go to reading, judging and cached extraction.</li>
+<li><b>Cache:</b> key = method + config hash + model + prompt version + session id. Share only identical upstream steps.</li>
+<li><b>Debug gate:</b> fake-LLM dry run (0 calls) → real 8-question run → only then val. A budget queue resumes the next day.</li>
+<li><b>Diagnosis:</b> every failure is split into retrieval failure or reading failure, from the evidence labels.</li>
+</ol></div>
+<p class="mut">Catalogue: 46 named architectures (26 core, 15 extended, 5 later) in 8 ladder levels. Green = proposed decision. Amber = open decision.</p>
+</section>
+
+<section id="orient"><h2>1 Orientation</h2>
+<p><b>Goal:</b> learn how memory, retrieval, context and query parts behave on real data. The method is many cheap iterations with one number per run.</p>
+<ul><li><b>RQ1 (primary):</b> which memory component moves accuracy most, and for which ability?</li><li><b>RQ2:</b> what share of failures comes from retrieval, and what share from reading?</li><li><b>RQ3:</b> what does each gain cost in LLM calls?</li></ul>
+<h3>Your maps → spec axes</h3>
+<div class="scroll"><table><tr><th>Map</th><th>Map items</th><th>Spec axis</th><th>Testable on LongMemEval?</th></tr>
+<tr><td>Query translation</td><td>split multi-turn, classify, confidence/security check, escalation, clarification, HyDE/BM25, query→code</td><td>D query, G abstention</td><td>Yes: rewrite, decomposition, HyDE, time-aware filter, query→SQL (A26). Later (τ²-bench): escalation, clarification, security.</td></tr>
+<tr><td>Knowledge &amp; memory</td><td>write/curate pipe vs query pipe, working vs long storage, ADD/UPDATE/DELETE/NOOP, valid_from/valid_to, reflector/curator, hierarchy, vector/graph/relational/episodic, recency/user/session, JIT retrieval, precision/recall, user-update confusion</td><td>A unit, B write, C storage, E ranking</td><td>Yes. Knowledge-update questions test user-update confusion directly.</td></tr>
+<tr><td>Context assembly</td><td>tool definitions, on-demand vs hardcoded, masking, cache hits/append-only, compaction, minimal sufficient context, reciting goals vs lost-in-middle, unintended few-shot, including errors, notes/AGENT.md, scratchpad</td><td>F context</td><td>Yes: order, position, compaction, reciting, structured notes. Later (agentic setting): tools, masking, KV-cache hits, including errors.</td></tr></table></div>
+<div class="hard"><b>Limit:</b> LongMemEval is single-shot QA. It has no tools and no multi-step actions. Map items about tools and agent loops wait for τ²-bench (section 12).</div>
+</section>
+
+<section id="bench"><h2>2 Benchmark: LongMemEval</h2>
+<p><b>What it is:</b> 500 questions. Each question has its own timestamped chat history between one user and an assistant. The system reads the history. Then it answers one question asked at <code>question_date</code>. Source: Wu et al., ICLR 2025. Data: Hugging Face <code>xiaowu0162/longmemeval-cleaned</code>.</p>
+<h3>Question types (counted on the cleaned oracle file)</h3>
+<div class="two"><div><table><tr><th>Ability</th><th><code>question_type</code></th><th>n</th></tr>
+<tr><td rowspan="3">Information extraction (IE)</td><td>single-session-user</td><td>70</td></tr><tr><td>single-session-assistant</td><td>56</td></tr><tr><td>single-session-preference</td><td>30</td></tr>
+<tr><td>Multi-session reasoning (MS)</td><td>multi-session</td><td>133</td></tr><tr><td>Knowledge updates (KU)</td><td>knowledge-update</td><td>78</td></tr><tr><td>Temporal reasoning (TR)</td><td>temporal-reasoning</td><td>133</td></tr>
+<tr><td>Abstention (ABS)</td><td><code>*_abs</code> ids, across types</td><td>30</td></tr></table>
+<p class="mut">The 30 abstention items are inside the 500. They come from MS (12), TR (6), KU (6) and SSU (6).</p></div>
+<figure class="fig"><svg class="svg" viewBox="0 0 360 230"><text x="0" y="14" class="m">Questions per type (n = 500)</text><rect x="130" y="24" width="200" height="20" class="fy"/><text x="0" y="38">temporal</text><text x="336" y="38" class="m">133</text><rect x="130" y="52" width="200" height="20" class="fp"/><text x="0" y="66">multi-session</text><text x="336" y="66" class="m">133</text><rect x="130" y="80" width="117" height="20" class="fr"/><text x="0" y="94">knowledge-update</text><text x="253" y="94" class="m">78</text><rect x="130" y="108" width="105" height="20" class="fb"/><text x="0" y="122">single-sess-user</text><text x="241" y="122" class="m">70</text><rect x="130" y="136" width="84" height="20" class="fb"/><text x="0" y="150">single-sess-asst</text><text x="220" y="150" class="m">56</text><rect x="130" y="164" width="45" height="20" class="fb"/><text x="0" y="178">single-sess-pref</text><text x="181" y="178" class="m">30</text><rect x="130" y="192" width="45" height="20" class="fn"/><text x="0" y="206">abstention (subset)</text><text x="181" y="206" class="m">30</text></svg></figure></div>
+<h3>Three files, same 500 questions</h3>
+<table><tr><th>File</th><th>History</th><th>Role here</th></tr>
+<tr><td><code>longmemeval_oracle.json</code></td><td>Evidence sessions only: 1–6 per question (2 in 250 cases)</td><td>Upper bound for reading (A02, A03)</td></tr>
+<tr><td><code>longmemeval_s_cleaned.json</code></td><td>≈115k tokens (Llama-3 tokenizer), ≈40–50 sessions</td><td>Main development set. Full-context baseline fits in 128k.</td></tr>
+<tr><td><code>longmemeval_m_cleaned.json</code></td><td>≈500 sessions, ≈1.5M tokens</td><td>Stress test for free and cheap methods</td></tr></table>
+<h3>Fields you use</h3>
+<p><code>question_id</code>, <code>question_type</code>, <code>question</code>, <code>answer</code>, <code>question_date</code>, <code>haystack_session_ids</code>, <code>haystack_dates</code>, <code>haystack_sessions</code>, <code>answer_session_ids</code>. Each turn has <code>role</code> and <code>content</code>. Evidence turns also have <code>has_answer: true</code>. Session ids give session-level recall. Turn labels give turn-level recall.</p>
+<h3>Scoring</h3>
+<p>The official script <code>evaluate_qa.py</code> uses GPT-4o as judge, with a prompt per question type. It writes <code>autoeval_label</code> per question. This spec uses a cheaper judge through OpenRouter. Validate it first (decision D6).</p>
+<h3>Paper findings to re-test</h3>
+<ol><li>Long-context models lose about 30–60% accuracy from oracle to S.</li><li>Round-level units beat session-level units for retrieval.</li><li>Fact-augmented keys (key = round + extracted facts) improve recall and accuracy.</li><li>Time-aware query expansion improves temporal reasoning.</li><li>Chain-of-Note reading with JSON format improves accuracy, even with perfect retrieval.</li></ol>
+<div class="hard"><b>Honest limits.</b> Questions are short and factual. Histories are synthetic: filler from ShareGPT and UltraChat plus simulated user sessions. Multi-hop depth is low. One user per history. The Sep 2025 cleaning changed sessions, so older published numbers are not exactly comparable. LongMemEval-V2 (May 2026, agentic memory) exists; it is a later option.</div>
+</section>
+
+<section id="pipe"><h2>3 System pipeline</h2>
+<p><b>Every architecture is one path through three stages:</b> write (index), read (retrieve and assemble) and answer. The judge scores the answer. Evidence labels score retrieval.</p>
+<figure class="fig"><svg class="svg" viewBox="0 0 960 300"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a93a6"/></marker></defs><text x="10" y="18" class="m">WRITE PATH (once per history, cached)</text><rect x="10" y="28" width="150" height="54" rx="8" class="fn"/><text x="20" y="48">History sessions</text><text x="20" y="65" class="m">+ dates</text><rect x="200" y="28" width="150" height="54" rx="8" class="fb"/><text x="210" y="48">A · Indexing unit</text><text x="210" y="65" class="m">turn/round/session/fact</text><rect x="390" y="28" width="150" height="54" rx="8" class="fp"/><text x="400" y="48">B · Write policy</text><text x="400" y="65" class="m">store-all / extract / CRUD</text><rect x="580" y="28" width="170" height="54" rx="8" class="fg"/><text x="590" y="48">C · Storage</text><text x="590" y="65" class="m">BM25/vector/graph/SQL</text><line x1="160" y1="55" x2="198" y2="55" class="ln" marker-end="url(#ar)"/><line x1="350" y1="55" x2="388" y2="55" class="ln" marker-end="url(#ar)"/><line x1="540" y1="55" x2="578" y2="55" class="ln" marker-end="url(#ar)"/><text x="10" y="128" class="m">READ PATH (per question)</text><rect x="10" y="138" width="150" height="54" rx="8" class="fn"/><text x="20" y="158">Question</text><text x="20" y="175" class="m">+ question_date</text><rect x="200" y="138" width="150" height="54" rx="8" class="fy"/><text x="210" y="158">D · Query side</text><text x="210" y="175" class="m">rewrite/HyDE/time</text><rect x="390" y="138" width="170" height="54" rx="8" class="fy"/><text x="400" y="158">E · Retrieve &amp; rank</text><text x="400" y="175" class="m">BM25/dense/RRF/rerank</text><rect x="600" y="138" width="150" height="54" rx="8" class="fc"/><text x="610" y="158">F · Context</text><text x="610" y="175" class="m">order/format/CoN</text><rect x="790" y="138" width="160" height="54" rx="8" class="fr"/><text x="800" y="158">G · Answer/abstain</text><text x="800" y="175" class="m">direct/CoT/confidence</text><line x1="160" y1="165" x2="198" y2="165" class="ln" marker-end="url(#ar)"/><line x1="350" y1="165" x2="388" y2="165" class="ln" marker-end="url(#ar)"/><line x1="560" y1="165" x2="598" y2="165" class="ln" marker-end="url(#ar)"/><line x1="750" y1="165" x2="788" y2="165" class="ln" marker-end="url(#ar)"/><line x1="665" y1="82" x2="475" y2="136" class="ln" marker-end="url(#ar)"/><text x="10" y="248" class="m">SCORING</text><rect x="790" y="230" width="160" height="50" rx="8" class="fn"/><text x="800" y="250">LLM judge</text><text x="800" y="267" class="m">accuracy per ability</text><rect x="390" y="230" width="170" height="50" rx="8" class="fn"/><text x="400" y="250">Evidence labels</text><text x="400" y="267" class="m">recall@k (0 calls)</text><line x1="870" y1="192" x2="870" y2="228" class="ln" marker-end="url(#ar)"/><line x1="475" y1="192" x2="475" y2="228" class="ln" marker-end="url(#ar)"/></svg><figcaption>Seven axes A–G. The write path runs once per history and is cached. The read path runs per question. Recall@k needs no LLM calls.</figcaption></figure>
+</section>
+
+<section id="budget"><h2>4 Budget and sets</h2>
+<p><b>The budget is the design constraint:</b> about 1000 OpenRouter requests per day. One request is one chat completion. Embeddings and rerankers run locally, so they cost 0 requests.</p>
+<figure class="fig"><svg class="svg" viewBox="0 0 900 190"><rect x="20" y="130" width="170" height="20" rx="8" class="fn"/><text x="30" y="120" font-weight="700">8 · debug</text><text x="30" y="172" class="m">gate: pipeline works</text><rect x="240" y="100" width="170" height="50" rx="8" class="fb"/><text x="250" y="90" font-weight="700">40 · daily loop</text><text x="250" y="172" class="m">8 per ability · ±15 pts</text><rect x="460" y="65" width="170" height="85" rx="8" class="fp"/><text x="470" y="55" font-weight="700">150 · confirm</text><text x="470" y="172" class="m">±8 pts</text><rect x="680" y="30" width="170" height="120" rx="8" class="fg"/><text x="690" y="20" font-weight="700">500 · final</text><text x="690" y="172" class="m">±4 pts · report numbers</text></svg><figcaption>Sets ladder. Each set is fixed once (seed 42) and nested: 8 ⊂ 40 ⊂ 150 ⊂ 500. Label = ±half-width of the 95% CI at 60% accuracy.</figcaption></figure>
+<h3>Sampling rule</h3>
+<ol><li>Map each question to one ability. Abstention items go to ABS first. IE = the three single-session types.</li><li>Sample 8 per ability for the 40-set. ABS has only 30 items, so 8 is 27% of them.</li><li>Inside IE, keep the 70/56/30 mix: 3 SSU, 3 SSA, 2 SSP.</li><li>Build the 150-set as the 40-set + 110 more, stratified the same way. Cap ABS at 30.</li><li>Build the 8-set as the first 1–2 items per ability of the 40-set.</li><li>Never change a set after the first val run. Store the ids in <code>sets/*.json</code>.</li></ol>
+<h3>Noise math</h3>
+<div class="formula">95% CI half-width ≈ 1.96 · √( p(1−p) / n ),  p = 0.6</div>
+<table><tr><th>n</th><th>Half-width (overall)</th><th>Per ability (n/5)</th></tr>
+<tr><td>40</td><td>±15.2 pts</td><td>±33.9 pts</td></tr><tr><td>150</td><td>±7.8 pts</td><td>±17.5 pts</td></tr><tr><td>500</td><td>±4.3 pts</td><td>±9.6 pts</td></tr></table>
+<p><b>Paired comparison is the fix.</b> Run systems X and Y on the same questions. Count b = questions X gets right and Y gets wrong. Count c = the reverse. Ties carry no information.</p>
+<div class="formula">Exact sign test (McNemar): under H0, b ~ Binomial(b + c, 0.5).  p = 2 · P(B ≥ max(b, c)).
+Example on the 40-set: b = 9, c = 2 ⇒ p ≈ 0.065 (candidate).  b = 12, c = 2 ⇒ p ≈ 0.013.</div>
+<p><b>Rule:</b> a win on 40 with p &lt; 0.1 is a <i>candidate</i>. It becomes a <i>result</i> only after the 150-set.</p>
+<h3>Cost model</h3>
+<table><tr><th>Cost class</th><th>Write cost per history</th><th>Examples</th><th>Set</th></tr>
+<tr><td><b>free</b></td><td>0 calls (local BM25, embeddings, reranker)</td><td>A05–A12, A17, A41</td><td>S and M</td></tr>
+<tr><td><b>cheap</b></td><td>≈ sessions / 5 calls (batched)</td><td>A13, A14, A16, A20</td><td>S; M on a subset</td></tr>
+<tr><td><b>expensive</b></td><td>≥ 1 call per session (CRUD may need 2)</td><td>A18, A19, A21–A26</td><td>S only, often a subset</td></tr></table>
+<div class="formula">calls(run) = W_new + n · (r_q + r_read + r_judge)
+W_new   = write calls not yet in cache
+r_q     = query-side calls per question (0 or 1)
+r_read  = reader calls per question (1, or 3 for self-consistency)
+r_judge = 1</div>
+<table><tr><th>Example (40-set, S ≈ 45 sessions/question)</th><th>Write</th><th>Per Q</th><th>Total</th></tr>
+<tr><td>A07 hybrid, direct</td><td>0</td><td>2</td><td>80</td></tr>
+<tr><td>A27 + rewrite</td><td>0</td><td>3</td><td>120</td></tr>
+<tr><td>A20 batched facts, first time</td><td>40 × 9 = 360</td><td>2</td><td>440, then 80</td></tr>
+<tr><td>A18 per-session CRUD, first time</td><td>40 × 45 = 1800</td><td>2</td><td>≈2 days, then 80</td></tr>
+<tr><td>A01 full context</td><td>0</td><td>2</td><td>80 calls, but ≈115k input tokens each</td></tr></table>
+<p class="mut">Haystacks differ per question, but S histories may share filler sessions. Dedupe by session id before extraction. Real write cost can be lower. Measure the overlap in week 1 (open question Q3). The harness prints this estimate before every run.</p>
+<div class="adr"><h4>D1 · Sets ladder 8 / 40 / 150 / 500 <span class="st st-p">Status: proposed</span></h4><dl><dt>Context</dt><dd>1000 calls/day. 500 questions × 2 calls uses a full day per run.</dd><dt>Decision</dt><dd>Use nested, stratified, fixed-seed sets.</dd><dt>Options considered</dt><dd>60-set with 12 per ability (earlier idea); 50 random; full 500 only.</dd><dt>Consequences</dt><dd>≈10 runs/day on the 40-set. Effects under ≈15 pts need the paired test or the 150-set.</dd></dl></div>
+<div class="adr"><h4>D2 · Develop on S, stress on M <span class="st st-p">Status: proposed</span></h4><dl><dt>Context</dt><dd>M has ≈1.5M tokens per question. Expensive writes do not fit the budget.</dd><dt>Decision</dt><dd>Use S for all methods. Use M for free and cheap methods only (A45 and L1/L2 reruns).</dd><dt>Options considered</dt><dd>M only; S only.</dd><dt>Consequences</dt><dd>Results on M cover only the cheap family. State this in the report.</dd></dl></div>
+</section>
+
+<section id="cache"><h2>5 Cache design without leaks</h2>
+<p><b>Rule:</b> reuse a cache entry only when every input that produced it is identical.</p>
+<div class="formula">key = sha256( step_name, method_id, config_hash(step params only), model_id, prompt_version, session_id | question_id, data_version )</div>
+<figure class="fig"><svg class="svg" viewBox="0 0 900 170"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a93a6"/></marker></defs><rect x="10" y="20" width="200" height="50" rx="8" class="fp"/><text x="20" y="40">extract_facts</text><text x="20" y="57" class="m">cfg#a1 · model m · prompt v2</text><rect x="300" y="10" width="200" height="40" rx="8" class="fb"/><text x="310" y="30">A14 + BM25</text><text x="310" y="47" class="m"></text><rect x="300" y="60" width="200" height="40" rx="8" class="fb"/><text x="310" y="80">A14 + dense</text><text x="310" y="97" class="m"></text><line x1="210" y1="45" x2="298" y2="30" class="ln" marker-end="url(#ar)"/><line x1="210" y1="45" x2="298" y2="80" class="ln" marker-end="url(#ar)"/><text x="520" y="40" class="m">✓ shared: same upstream step + config</text><text x="520" y="58" class="m">→ only the retriever differs</text><rect x="10" y="110" width="200" height="50" rx="8" class="fr"/><text x="20" y="130">extract_facts</text><text x="20" y="147" class="m">cfg#b7 · prompt v3</text><rect x="300" y="115" width="200" height="40" rx="8" class="fb"/><text x="310" y="135">A20 batched</text><text x="310" y="152" class="m"></text><line x1="210" y1="135" x2="298" y2="135" class="ln" marker-end="url(#ar)"/><text x="520" y="138" class="m">✗ new key: prompt or batch size changed</text></svg><figcaption>Sharing isolates the variable. Different keys prevent leaks.</figcaption></figure>
+<ol><li><b>Why sharing isolates the variable:</b> two runs that share a cached upstream step differ only in the step under test.</li><li><b>Why it does not leak:</b> any change in method, config, model or prompt makes a new key.</li><li><b>Do not share</b> anything that uses the question or <code>question_date</code> (rewrite, reading) across questions. Key those by question id.</li><li>Key the judge by hash(answer, gold, judge prompt, judge model).</li><li>Use <code>temperature = 0</code> for cached steps. Store the raw response, so you can re-parse with no new calls.</li></ol>
+<div class="adr"><h4>D3 · Content-addressed cache <span class="st st-p">Status: proposed</span></h4><dl><dt>Context</dt><dd>Expensive extraction must be paid once. Different methods must not share outputs.</dd><dt>Decision</dt><dd>Key by full step lineage. Store as SQLite or JSONL under <code>cache/&lt;step&gt;/</code>.</dd><dt>Options considered</dt><dd>No cache; key by session id only (leaks across methods).</dd><dt>Consequences</dt><dd>The cache is safe to keep forever. A prompt change makes a new key automatically.</dd></dl></div>
+</section>
+
+<section id="debug"><h2>6 Debug-first harness</h2>
+<p><b>Finish the engineering before the first real run.</b> After that, real runs only wait for budget.</p>
+<figure class="fig"><svg class="svg" viewBox="0 0 960 260"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a93a6"/></marker></defs><rect x="10" y="20" width="150" height="46" rx="8" class="fn"/><text x="20" y="40">Data loader</text><text x="20" y="57" class="m">oracle/S/M, sets</text><rect x="10" y="110" width="150" height="46" rx="8" class="fn"/><text x="20" y="130">Method registry</text><text x="20" y="147" class="m">A01…A46 configs</text><rect x="200" y="65" width="150" height="46" rx="8" class="fb"/><text x="210" y="85">Runner</text><text x="210" y="102" class="m">write → read → answer</text><rect x="390" y="20" width="150" height="46" rx="8" class="fp"/><text x="400" y="40">Cache</text><text x="400" y="57" class="m">content-addressed</text><rect x="390" y="110" width="150" height="46" rx="8" class="fy"/><text x="400" y="130">LLM client</text><text x="400" y="147" class="m">real | fake</text><rect x="580" y="110" width="150" height="46" rx="8" class="fr"/><text x="590" y="130">Budget queue</text><text x="590" y="147" class="m">daily cap, resume</text><rect x="580" y="20" width="150" height="46" rx="8" class="fn"/><text x="590" y="40">Judge</text><text x="590" y="57" class="m">cheap, validated</text><rect x="770" y="65" width="150" height="46" rx="8" class="fg"/><text x="780" y="85">Run logs</text><text x="780" y="102" class="m">JSONL + results.csv</text><rect x="770" y="170" width="150" height="46" rx="8" class="fc"/><text x="780" y="190">Dashboard</text><text x="780" y="207" class="m">local server</text><rect x="390" y="190" width="150" height="46" rx="8" class="fn"/><text x="400" y="210">Cost estimator</text><text x="400" y="227" class="m">pre-run calls</text><line x1="160" y1="43" x2="198" y2="80" class="ln" marker-end="url(#ar)"/><line x1="160" y1="133" x2="198" y2="98" class="ln" marker-end="url(#ar)"/><line x1="350" y1="80" x2="388" y2="45" class="ln" marker-end="url(#ar)"/><line x1="350" y1="95" x2="388" y2="130" class="ln" marker-end="url(#ar)"/><line x1="540" y1="133" x2="578" y2="133" class="ln" marker-end="url(#ar)"/><line x1="350" y1="100" x2="388" y2="205" class="ln" marker-end="url(#ar)"/><line x1="730" y1="43" x2="768" y2="80" class="ln" marker-end="url(#ar)"/><line x1="845" y1="111" x2="845" y2="168" class="ln" marker-end="url(#ar)"/><line x1="540" y1="43" x2="578" y2="43" class="ln" marker-end="url(#ar)"/></svg><figcaption>Harness architecture. The fake LLM client returns valid, schema-shaped dummy output at 0 calls.</figcaption></figure>
+<h3>Gates</h3>
+<ol class="exp">
+<li><b>Gate 0, unit checks.</b> The loader reads all three files. Recall@k on oracle = 1.0. Sets are stratified.</li>
+<li><b>Gate 1, fake-LLM dry run.</b> Every registry method runs end to end on the 8-set at 0 calls. It checks parsing, JSON schemas, cache keys, logs and dashboard. It prints the cost estimate.</li>
+<li><b>Gate 2, real 8-set.</b> One real run per family (≈16 calls each). Read every output by hand. Check judge agreement.</li>
+<li><b>Gate 3, val.</b> Only methods that passed Gate 2 enter the queue for the 40-set.</li></ol>
+<h3>Budget queue</h3>
+<ol><li>Each job has an estimated cost and a priority (core before extended).</li><li>The queue stops before the daily cap. Default cap: 950. Keep 50 for manual debugging.</li><li>Each finished call is in the cache. A stopped job resumes with no repeat cost.</li><li>On HTTP 429 or a daily-limit error: back off, pause the job, resume after the reset. Check the OpenRouter reset time (probably 00:00 UTC = 03:00 MSK).</li></ol>
+<div class="adr"><h4>D4 · Debug gate before val <span class="st st-p">Status: proposed</span></h4><dl><dt>Context</dt><dd>Calls wasted on bugs are the largest budget risk.</dd><dt>Decision</dt><dd>Gates 0 → 3. No val run without Gate 2.</dd><dt>Options considered</dt><dd>Debug on the val set directly.</dd><dt>Consequences</dt><dd>A slower first week, then unattended runs.</dd></dl></div>
+</section>
+
+<section id="metrics"><h2>7 Metrics and analytics</h2>
+<table><tr><th>Metric</th><th>Definition</th><th>LLM cost</th><th>Use</th></tr>
+<tr><td><b>Accuracy per ability</b> (primary)</td><td>judge “yes” / n, per IE, MS, KU, TR, ABS and overall</td><td>1 judge call / Q</td><td>headline, ablation</td></tr>
+<tr><td>Recall@k (session, turn)</td><td>share of evidence items in top k</td><td>0</td><td>retrieval diagnosis</td></tr>
+<tr><td>Recall-all@k</td><td>1 if all evidence items are in top k</td><td>0</td><td>MS needs all pieces</td></tr>
+<tr><td>Context tokens</td><td>tokens sent to the reader</td><td>0</td><td>cost, lost-in-the-middle</td></tr>
+<tr><td>Calls and tokens per Q</td><td>write (amortized) + query + read + judge</td><td>0</td><td>RQ3</td></tr>
+<tr><td>Paired b / c, p</td><td>section 4</td><td>0</td><td>every comparison</td></tr>
+<tr><td>Risk–coverage, AURC, ECE</td><td>section 8 G</td><td>0 extra</td><td>abstention</td></tr></table>
+<div class="formula">Recall@k = |top_k(q) ∩ E(q)| / |E(q)|      E(q) = evidence sessions (answer_session_ids) or evidence turns (has_answer)</div>
+<h3>Error split</h3>
+<figure class="fig"><svg class="svg" viewBox="0 0 900 220"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a93a6"/></marker></defs><rect x="350" y="10" width="200" height="40" rx="8" class="fn"/><text x="360" y="30">Judge: wrong answer</text><text x="360" y="47" class="m"></text><rect x="120" y="85" width="260" height="40" rx="8" class="fy"/><text x="130" y="105">Evidence NOT fully in context</text><text x="130" y="122" class="m"></text><rect x="520" y="85" width="260" height="40" rx="8" class="fc"/><text x="530" y="105">Evidence in context</text><text x="530" y="122" class="m"></text><line x1="450" y1="50" x2="250" y2="83" class="ln" marker-end="url(#ar)"/><line x1="450" y1="50" x2="650" y2="83" class="ln" marker-end="url(#ar)"/><rect x="20" y="160" width="190" height="50" rx="8" class="fr"/><text x="30" y="180">Retrieval: missed</text><text x="30" y="197" class="m">→ axes A, D, E</text><rect x="230" y="160" width="190" height="50" rx="8" class="fr"/><text x="240" y="180">Write: lost at extract</text><text x="240" y="197" class="m">→ axis B</text><rect x="470" y="160" width="190" height="50" rx="8" class="fp"/><text x="480" y="180">Reading: ignored</text><text x="480" y="197" class="m">→ axis F</text><rect x="680" y="160" width="200" height="50" rx="8" class="fp"/><text x="690" y="180">Reasoning / judge</text><text x="690" y="197" class="m">→ axis G, or judge error</text><line x1="250" y1="125" x2="115" y2="158" class="ln" marker-end="url(#ar)"/><line x1="250" y1="125" x2="325" y2="158" class="ln" marker-end="url(#ar)"/><line x1="650" y1="125" x2="565" y2="158" class="ln" marker-end="url(#ar)"/><line x1="650" y1="125" x2="780" y2="158" class="ln" marker-end="url(#ar)"/></svg><figcaption>The first split is automatic from evidence labels. For fact units, map each fact back to its source round. The second split (write vs retrieval, reading vs reasoning) needs a hand read of 10–20 failures.</figcaption></figure>
+<h3>Run log schema (one JSONL line per question)</h3>
+<pre class="formula">{"run_id":"2026-11-03_A07_k5", "arch":"A07", "parent":"A05", "config_hash":"c91e…", "set":"val40", "seed":42,
+ "question_id":"…", "ability":"TR", "question_type":"temporal-reasoning", "question_date":"2023/05/30",
+ "query_used":"…", "retrieved":[{"id":"sess_12#r3","score":0.81,"rank":1,"date":"2023/04/02"}],
+ "evidence_ids":["sess_12"], "recall_at_k":1.0, "evidence_in_context":true, "context_tokens":3120,
+ "answer":"…", "confidence":0.7, "abstained":false,
+ "judge":{"model":"…","label":true,"raw":"yes"}, "error_class":null,
+ "calls":{"write":0,"query":0,"read":1,"judge":1}, "tokens":{"in":3400,"out":60},
+ "latency_ms":2100, "models":{"read":"…"}, "prompt_versions":{"read":"v3"}, "data_version":"cleaned-2025-09"}</pre>
+<h3>Results table (<code>results.csv</code>)</h3>
+<div class="scroll"><table><tr><th>run</th><th>arch</th><th>change vs parent</th><th>prediction (before run)</th><th>overall</th><th>IE / MS / KU / TR / ABS</th><th>R@5</th><th>b / c, p</th><th>calls</th><th>notes</th></tr>
+<tr class="mut"><td>r07</td><td>A11</td><td>unit: session → round</td><td>+5 overall, +10 IE</td><td>…</td><td>…</td><td>…</td><td>…</td><td>80</td><td>…</td></tr></table></div>
+<h3>Dashboard (local server, reads logs only)</h3>
+<div class="grid"><div class="card"><h4>Runs table</h4>Sort and filter by family, set and tier. Shows prediction vs result and cost.</div><div class="card"><h4>Per-ability charts</h4>Grouped bars per run. Scatter of recall@k vs accuracy.</div><div class="card"><h4>Paired compare</h4>Pick X and Y. Shows b, c, p and the list of flipped questions.</div><div class="card"><h4>Failure browser</h4>Question, gold, answer, retrieved context with evidence highlighted. Filter by error class.</div><div class="card"><h4>Risk–coverage</h4>One curve per abstention run.</div><div class="card"><h4>Budget</h4>Calls today, queue, estimated finish date.</div></div>
+<p class="mut">Implementation stays open. Suggested: one Python file (stdlib <code>http.server</code> or FastAPI) and one static HTML page, no build step.</p>
+<div class="adr"><h4>D5 · Log everything, re-analyse for free <span class="st st-p">Status: proposed</span></h4><dl><dt>Context</dt><dd>A new analysis must not need new calls.</dd><dt>Decision</dt><dd>Write full JSONL per question, with retrieved ids and raw outputs.</dd><dt>Options considered</dt><dd>Store only scores.</dd><dt>Consequences</dt><dd>A few MB per run. All metrics can be recomputed.</dd></dl></div>
+<div class="adr"><h4>D6 · Judge model <span class="st st-o">Status: open</span></h4><dl><dt>Context</dt><dd>GPT-4o is the official judge. Each judge call costs one request.</dd><dt>Decision</dt><dd>Pick a cheap judge. Measure agreement with GPT-4o or hand labels on 40 items. Accept at ≥95% agreement.</dd><dt>Options considered</dt><dd>GPT-4o via OpenRouter; exact match only; local judge.</dd><dt>Consequences</dt><dd>Unknown until Gate 2. Report judge agreement in the report.</dd></dl></div>
+</section>
+
+<section id="axes"><h2>8 Method axes and short theory</h2>
+<p><b>The space has seven axes.</b> One architecture picks one value per axis. Most runs change one axis from a parent.</p>
+<figure class="fig"><svg class="svg" viewBox="0 0 960 210"><rect x="10" y="10" width="126" height="34" rx="8" class="fb"/><text x="20" y="32" font-weight="700">A Unit</text><text x="20" y="66" class="m">turn</text><text x="20" y="86" class="m">round</text><text x="20" y="106" class="m">session</text><text x="20" y="126" class="m">summary</text><text x="20" y="146" class="m">fact</text><text x="20" y="166" class="m">fact+round key</text><text x="20" y="186" class="m">key-value+time</text><rect x="146" y="10" width="126" height="34" rx="8" class="fp"/><text x="156" y="32" font-weight="700">B Write</text><text x="156" y="66" class="m">store-all</text><text x="156" y="86" class="m">extract</text><text x="156" y="106" class="m">batch / 5</text><text x="156" y="126" class="m">ADD/UPD/DEL/NOOP</text><text x="156" y="146" class="m">valid_from/to</text><text x="156" y="166" class="m">reflection</text><text x="156" y="186" class="m">consolidation</text><rect x="282" y="10" width="126" height="34" rx="8" class="fg"/><text x="292" y="32" font-weight="700">C Storage</text><text x="292" y="66" class="m">BM25 index</text><text x="292" y="86" class="m">flat vector</text><text x="292" y="106" class="m">hybrid</text><text x="292" y="126" class="m">entity graph</text><text x="292" y="146" class="m">temporal KG</text><text x="292" y="166" class="m">tree (RAPTOR)</text><text x="292" y="186" class="m">tiers / SQL</text><rect x="418" y="10" width="126" height="34" rx="8" class="fy"/><text x="428" y="32" font-weight="700">D Query</text><text x="428" y="66" class="m">raw</text><text x="428" y="86" class="m">rewrite</text><text x="428" y="106" class="m">decompose</text><text x="428" y="126" class="m">HyDE</text><text x="428" y="146" class="m">time-aware</text><text x="428" y="166" class="m">multi-query</text><text x="428" y="186" class="m">→ SQL</text><rect x="554" y="10" width="126" height="34" rx="8" class="fy"/><text x="564" y="32" font-weight="700">E Retrieve</text><text x="564" y="66" class="m">BM25</text><text x="564" y="86" class="m">dense</text><text x="564" y="106" class="m">RRF</text><text x="564" y="126" class="m">rerank</text><text x="564" y="146" class="m">recency weight</text><text x="564" y="166" class="m">top-k</text><text x="564" y="186" class="m">MMR</text><rect x="690" y="10" width="126" height="34" rx="8" class="fc"/><text x="700" y="32" font-weight="700">F Context</text><text x="700" y="66" class="m">order</text><text x="700" y="86" class="m">position</text><text x="700" y="106" class="m">raw / summary</text><text x="700" y="126" class="m">JSON facts</text><text x="700" y="146" class="m">Chain-of-Note</text><text x="700" y="166" class="m">recite Q</text><text x="700" y="186" class="m">compaction</text><rect x="826" y="10" width="126" height="34" rx="8" class="fr"/><text x="836" y="32" font-weight="700">G Answer</text><text x="836" y="66" class="m">direct</text><text x="836" y="86" class="m">CoT</text><text x="836" y="106" class="m">verbal conf.</text><text x="836" y="126" class="m">self-consist.</text><text x="836" y="146" class="m">score thresh.</text><text x="836" y="166" class="m">abstain</text><text x="836" y="186" class="m"></text></svg><figcaption>Axis-space map. Axes A–C belong to the write path. Axes D–G belong to the read path.</figcaption></figure>
+
+<h3>A · Indexing unit</h3>
+<p>The indexing unit is the item you store and retrieve. Smaller units give sharper matches but lose surrounding context. LongMemEval found rounds (one user turn + one assistant turn) better than sessions. A <b>fact-augmented key</b> adds extracted facts as extra search keys, but returns the raw round. Example: key “user bought a Trek bike at CityCycles, 2023-04-02” → value = the full round.</p>
+<h3>B · Write policy</h3>
+<p>The write policy decides what enters memory and how memory changes. Mem0 extracts candidate facts, retrieves similar stored facts, and lets an LLM choose ADD, UPDATE, DELETE or NOOP. Validity intervals keep old facts with <code>valid_from</code> / <code>valid_to</code> instead of deleting them. Zep/Graphiti uses bi-temporal edges for this. Reflection (A-Mem, Letta sleep-time compute) links and rewrites notes offline. Batching puts 5 sessions in one extraction call. It cuts calls by ≈5× and can drop facts.</p>
+<div class="formula">KU answer = fact f with the largest valid_from ≤ question_date, and (valid_to = ∅ or valid_to &gt; question_date)</div>
+<h3>C · Storage structure</h3>
+<p>Flat stores (BM25 index, vector index) treat items as independent. Graph stores link entities. Zep builds a temporal knowledge graph. HippoRAG runs Personalized PageRank from the query entities. Hierarchical stores summarize: RAPTOR builds a tree of cluster summaries. MemGPT/Letta keeps a small core memory in context and an archival store outside. Relational stores allow exact filters, for example date range or entity = X.</p>
+<h3>D · Query side</h3>
+<p>Query rewriting turns the question into a better search string. Decomposition splits “How many pets do I have?” into one sub-query per pet. HyDE asks the LLM for a hypothetical answer and embeds that answer. Time-aware expansion extracts a date range (“last month” relative to question_date) and filters or boosts by session date. LongMemEval reports gains on TR from it.</p>
+<div class="formula">HyDE: v_q = embed( LLM("Write a passage that answers: " + q) )</div>
+<h3>E · Retrieval and ranking</h3>
+<pre class="formula">BM25(q,d) = Σ_{t∈q} IDF(t) · f(t,d)·(k1+1) / ( f(t,d) + k1·(1 − b + b·|d|/avgdl) )      k1 ≈ 1.2, b ≈ 0.75
+   f(t,d) = count of term t in d;  |d| = length of d;  avgdl = mean length
+cos(q,d)  = q·d / (‖q‖·‖d‖)                      q, d = embedding vectors
+RRF(d)    = Σ_r 1 / (k + rank_r(d))               r = each ranker (BM25, dense);  k = 60
+Cross-encoder: s(q,d) = σ( w · Enc([q ; d]) )     reads q and d together: slower, more precise than cos
+Recency:  s'(d) = s(d) · exp(−λ·Δt)              Δt = question_date − date(d)
+MMR:      next = argmax_d [ λ·sim(q,d) − (1−λ)·max_{d'∈S} sim(d,d') ]     S = already selected</pre>
+<p>BM25 wins on rare exact words, for example names and shops. Dense retrieval wins on paraphrase. RRF fuses ranks, so the score scales do not matter. Recency weighting helps KU but can hurt questions about old facts. Test it; do not assume it.</p>
+<h3>F · Context assembly and reading</h3>
+<p>Liu et al. (“Lost in the Middle”) show that accuracy drops when the key passage is in the middle of a long context. With top-5 the effect may be small; A33 tests this. Chronological order gives the reader a timeline for KU and TR. Chain-of-Note makes the reader write one note per retrieved item, then answer. JSON facts with dates make structure explicit. Reciting the question and date at the end keeps the goal near the answer. Compaction compresses the retrieved items to a minimal sufficient context.</p>
+<h3>G · Answer and abstention</h3>
+<p>Abstention means the system answers “I don't know” when memory has no answer. There are three confidence sources. Verbalized confidence is cheap but often overconfident. Self-consistency agreement over n samples costs n calls. The max retrieval score costs 0 calls.</p>
+<pre class="formula">coverage(τ) = share of questions with confidence ≥ τ
+risk(τ)     = error rate on those questions
+AURC        = area under the risk–coverage curve (lower is better)
+ECE         = Σ_bins (|B|/n) · |acc(B) − conf(B)|</pre>
+<div class="mp">Only 30 ABS items exist. Also plot risk–coverage over all questions (wrong vs right answers). That gives many more data points.</div>
+<div class="adr"><h4>D7 · One switch per run, parent-linked <span class="st st-p">Status: proposed</span></h4><dl><dt>Context</dt><dd>Many axes interact. Uncontrolled changes hide causes.</dd><dt>Decision</dt><dd>Each run names a parent architecture and one changed axis value. Combinations (L7) are explicit runs.</dd><dt>Options considered</dt><dd>Grid search; random combinations.</dd><dt>Consequences</dt><dd>A readable ablation. Interactions are tested only in L7.</dd></dl></div>
+</section>
+
+<section id="cat"><h2>9 Architecture catalogue (46)</h2>
+<p><b>Tiers:</b> <span class="tier-core">core</span> = run first, needed for the report. <span class="tier-ext">extended</span> = run when budget allows or a failure points there. <span class="tier-later">later</span> = keep as an option. Ability codes: IE, MS, KU, TR, ABS; SSU/SSA/SSP = single-session user/assistant/preference.</p>
+<p><b>Predict-before-run convention:</b> before you queue a run, fill the last column: overall Δ vs parent in points, the ability that moves most, and one reason. Example: “+6 · TR · dates now visible to reader”. Do not edit it after the run.</p>
+<div class="scroll"><table class="cat"><tr><th>id</th><th>family</th><th>axis settings</th><th>hypothesis</th><th>predicted effect</th><th>cost class</th><th>set</th><th>tier</th><th>your prediction</th></tr>
+<tr class="grp-row"><td colspan="9">L0 · Baselines and bounds</td></tr>
+<tr><td>A01</td><td>Bound</td><td>Full history (S) in context, raw, direct answer</td><td>Long-context model alone vs needle in 115k tokens</td><td>Low on MS, TR; ABS OK</td><td>read-heavy (≈115k tok/Q)</td><td>S</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A02</td><td>Bound</td><td>Oracle: only evidence sessions, direct answer</td><td>Upper bound for reading; gap A02−A01 = room for memory</td><td>High everywhere; TR still lower</td><td>cheap read</td><td>Oracle</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A03</td><td>Bound</td><td>Oracle + Chain-of-Note + JSON</td><td>Best reading on perfect context</td><td>+ MS/TR vs A02</td><td>cheap read</td><td>Oracle</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A04</td><td>Bound</td><td>No history (closed book)</td><td>Floor; checks guessing</td><td>≈0 except ABS</td><td>1 call</td><td>S</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr class="grp-row"><td colspan="9">L1 · Retrieval (unit = session)</td></tr>
+<tr><td>A05</td><td>Retrieval</td><td>Session · BM25 · top-k=5</td><td>Lexical match is enough for IE</td><td>Good IE, weak paraphrase/preference</td><td>free</td><td>S+M</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A06</td><td>Retrieval</td><td>Session · dense (local embed) · k=5</td><td>Semantic match helps paraphrase</td><td>+ SSP, + IE paraphrase</td><td>free</td><td>S+M</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A07</td><td>Retrieval</td><td>Session · hybrid RRF(BM25, dense) · k=5</td><td>Fusion is robust across abilities</td><td>≥ max(A05,A06) on recall@5</td><td>free</td><td>S+M</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A08</td><td>Retrieval</td><td>A07 + cross-encoder rerank top-50→5</td><td>Precision at the top matters for reading</td><td>+ recall@5, + IE</td><td>free (local)</td><td>S+M</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A09</td><td>Retrieval</td><td>A07 with k ∈ {3,5,10,20}</td><td>Recall vs lost-in-the-middle trade-off</td><td>Inverted U: accuracy vs k</td><td>free write</td><td>S</td><td class="tier-ext">extended</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A10</td><td>Retrieval</td><td>A07 + MMR diversity (λ=0.7)</td><td>Diversity helps multi-session</td><td>+ MS, ≈ IE</td><td>free</td><td>S+M</td><td class="tier-ext">extended</td><td class="mut">Δ · ability · why</td></tr>
+<tr class="grp-row"><td colspan="9">L2 · Indexing unit</td></tr>
+<tr><td>A11</td><td>Unit</td><td>Round (user+assistant pair) · hybrid</td><td>Smaller unit = sharper retrieval (paper finding)</td><td>+ IE, + turn recall</td><td>free</td><td>S+M</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A12</td><td>Unit</td><td>Turn (user only) · hybrid</td><td>Assistant text is noise for user facts</td><td>+ SSU, − SSA</td><td>free</td><td>S+M</td><td class="tier-ext">extended</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A13</td><td>Unit</td><td>Session summary · hybrid</td><td>Compression keeps key facts, loses detail</td><td>− IE detail, + MS?</td><td>cheap (1 call / 5 sess)</td><td>S (M subset)</td><td class="tier-ext">extended</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A14</td><td>Unit</td><td>Fact-augmented key: key = round + extracted facts, value = round</td><td>Facts as extra keys (paper finding)</td><td>+ recall, + MS</td><td>cheap (batched)</td><td>S</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A15</td><td>Unit</td><td>Extracted facts only (no raw text)</td><td>Facts alone lose context</td><td>+ MS, − SSA/SSP</td><td>cheap / expensive</td><td>S</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A16</td><td>Unit</td><td>Key–value with time: key = fact + date, value = round</td><td>Explicit time in the index</td><td>+ TR, + KU</td><td>cheap</td><td>S</td><td class="tier-ext">extended</td><td class="mut">Δ · ability · why</td></tr>
+<tr class="grp-row"><td colspan="9">L3 · Write policy, update, time, storage</td></tr>
+<tr><td>A17</td><td>Write</td><td>Store-all + session dates shown in context</td><td>Dates alone fix part of TR</td><td>+ TR vs A11</td><td>free</td><td>S+M</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A18</td><td>Write</td><td>Extract + ADD/UPDATE/DELETE/NOOP (Mem0-style)</td><td>Resolve updates at write time</td><td>+ KU; risk − on wrong DELETE</td><td>expensive (per session)</td><td>S</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A19</td><td>Write</td><td>A18 with valid_from / valid_to (no hard delete)</td><td>Keep history, mark validity</td><td>+ KU and + TR vs A18</td><td>expensive</td><td>S</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A20</td><td>Write</td><td>Batched extraction, 1 call / 5 sessions</td><td>Batching cost vs quality</td><td>≈ A15 at ≈1/5 cost</td><td>cheap</td><td>S+M</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A21</td><td>Write</td><td>Reflection / consolidation pass (A-Mem, sleep-time)</td><td>Linked notes help MS</td><td>+ MS, cost ↑</td><td>expensive</td><td>S subset</td><td class="tier-later">later</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A22</td><td>Storage</td><td>Entity / temporal graph (Zep/Graphiti-style)</td><td>Edges + validity answer KU/TR</td><td>+ KU, + TR, + MS</td><td>expensive</td><td>S subset</td><td class="tier-ext">extended</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A23</td><td>Storage</td><td>HippoRAG-style PPR over entity graph</td><td>Multi-hop by graph walk</td><td>+ MS</td><td>expensive</td><td>S subset</td><td class="tier-later">later</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A24</td><td>Storage</td><td>Hierarchical: RAPTOR tree over sessions</td><td>Coarse-to-fine retrieval</td><td>+ MS, − IE detail</td><td>cheap / expensive</td><td>S</td><td class="tier-later">later</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A25</td><td>Storage</td><td>Tiered (MemGPT/Letta): core block + archival search</td><td>Working memory vs long storage</td><td>+ SSP (profile)</td><td>expensive</td><td>S subset</td><td class="tier-later">later</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A26</td><td>Storage</td><td>Relational time-indexed fact table + query→SQL</td><td>Exact filters by date / entity</td><td>+ TR, + KU</td><td>expensive</td><td>S</td><td class="tier-ext">extended</td><td class="mut">Δ · ability · why</td></tr>
+<tr class="grp-row"><td colspan="9">L4 · Query side</td></tr>
+<tr><td>A27</td><td>Query</td><td>LLM query rewrite</td><td>Clean query improves recall</td><td>+ MS, small</td><td>+1 call/Q</td><td>S+M</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A28</td><td>Query</td><td>Time-aware query expansion (date range → filter/boost)</td><td>Time filter narrows search (paper finding)</td><td>+ TR recall</td><td>+1 call/Q</td><td>S+M</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A29</td><td>Query</td><td>HyDE (hypothetical answer as query)</td><td>Answer-shaped query matches facts</td><td>+ IE paraphrase, − ABS?</td><td>+1 call/Q</td><td>S+M</td><td class="tier-ext">extended</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A30</td><td>Query</td><td>Decomposition into sub-queries</td><td>Each sub-fact retrieved alone</td><td>+ MS counting</td><td>+1 call/Q</td><td>S+M</td><td class="tier-ext">extended</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A31</td><td>Query</td><td>Multi-query (3 paraphrases) + RRF</td><td>Lower retrieval variance</td><td>+ recall</td><td>+1 call/Q</td><td>S+M</td><td class="tier-ext">extended</td><td class="mut">Δ · ability · why</td></tr>
+<tr class="grp-row"><td colspan="9">L5 · Context assembly / reading</td></tr>
+<tr><td>A32</td><td>Context</td><td>Order: chronological vs by score</td><td>Time order helps TR/KU</td><td>+ TR/KU (chrono)</td><td>free</td><td>S</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A33</td><td>Context</td><td>Position: best item at edges vs middle</td><td>Lost in the middle at small k?</td><td>small at k≤5, larger at k=20</td><td>free</td><td>S</td><td class="tier-ext">extended</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A34</td><td>Context</td><td>Chain-of-Note (note per item, then answer)</td><td>Explicit extraction before answer (paper finding)</td><td>+ MS, + TR</td><td>same calls, more tokens</td><td>S</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A35</td><td>Context</td><td>Structured JSON facts vs raw text</td><td>Format changes reading</td><td>+ with facts</td><td>free</td><td>S</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A36</td><td>Context</td><td>Recite question + question_date at end</td><td>Reciting goals vs drift</td><td>small +</td><td>free</td><td>S</td><td class="tier-ext">extended</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A37</td><td>Context</td><td>Compaction to minimal sufficient context</td><td>Less noise vs lost detail</td><td>+ MS?, − IE</td><td>+1 call/Q</td><td>S</td><td class="tier-ext">extended</td><td class="mut">Δ · ability · why</td></tr>
+<tr class="grp-row"><td colspan="9">L6 · Answer and abstention</td></tr>
+<tr><td>A38</td><td>Answer</td><td>CoT answer</td><td>Reasoning helps date arithmetic</td><td>+ TR</td><td>same calls</td><td>S</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A39</td><td>Answer</td><td>Verbalized confidence + threshold abstain</td><td>Calibrated abstention</td><td>+ ABS, coverage ↓</td><td>same calls</td><td>S</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A40</td><td>Answer</td><td>Self-consistency (n=3), agreement = confidence</td><td>Agreement is a better signal</td><td>better risk–coverage</td><td>×3 read calls</td><td>S (40 only)</td><td class="tier-ext">extended</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A41</td><td>Answer</td><td>Retrieval-score threshold abstain</td><td>Low max score ⇒ not in memory</td><td>+ ABS at 0 extra calls</td><td>free</td><td>S+M</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr class="grp-row"><td colspan="9">L7 · Combinations</td></tr>
+<tr><td>A42</td><td>Combo</td><td>Round+fact key · hybrid+rerank · time-aware query · chrono · CoN</td><td>Paper's best recipe, rebuilt</td><td>Best free/cheap system</td><td>cheap</td><td>S+M</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A43</td><td>Combo</td><td>A42 + validity intervals (A19)</td><td>Update handling on top of best retrieval</td><td>+ KU</td><td>expensive</td><td>S</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A44</td><td>Combo</td><td>A43 + abstention (A39 or A41) = FULL SYSTEM</td><td>Base for ablation</td><td>+ ABS</td><td>expensive</td><td>S</td><td class="tier-core">core</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A45</td><td>Combo</td><td>A44 with cheap write (A20) on M</td><td>Does the recipe survive 1.5M tokens?</td><td>−5…−15 pts vs S</td><td>cheap</td><td>M</td><td class="tier-ext">extended</td><td class="mut">Δ · ability · why</td></tr>
+<tr><td>A46</td><td>Combo</td><td>Graph + temporal (A22) + rewrite + abstain</td><td>Graph family vs flat family</td><td>+ KU/TR if graph is clean</td><td>expensive</td><td>S subset</td><td class="tier-later">later</td><td class="mut">Δ · ability · why</td></tr></table></div>
+</section>
+
+<section id="road"><h2>10 Run ladder roadmap</h2>
+<figure class="fig"><svg class="svg" viewBox="0 0 960 230"><rect x="10" y="150" width="110" height="60" rx="8" class="fn"/><text x="18" y="170" font-weight="700">L0 bounds</text><text x="18" y="188" class="m">A01–A04</text><text x="18" y="204" class="m">wk 1</text><rect x="128" y="134" width="110" height="76" rx="8" class="fy"/><text x="136" y="154" font-weight="700">L1 retrieval</text><text x="136" y="172" class="m">A05–A10</text><text x="136" y="188" class="m">wk 1–2</text><rect x="246" y="118" width="110" height="92" rx="8" class="fb"/><text x="254" y="138" font-weight="700">L2 unit</text><text x="254" y="156" class="m">A11–A16</text><text x="254" y="172" class="m">wk 2</text><rect x="364" y="102" width="110" height="108" rx="8" class="fp"/><text x="372" y="122" font-weight="700">L3 write/time</text><text x="372" y="140" class="m">A17–A26</text><text x="372" y="156" class="m">wk 3</text><rect x="482" y="86" width="110" height="124" rx="8" class="fy"/><text x="490" y="106" font-weight="700">L4 query</text><text x="490" y="124" class="m">A27–A31</text><text x="490" y="140" class="m">wk 3–4</text><rect x="600" y="70" width="110" height="140" rx="8" class="fc"/><text x="608" y="90" font-weight="700">L5 context</text><text x="608" y="108" class="m">A32–A37</text><text x="608" y="124" class="m">wk 4</text><rect x="718" y="54" width="110" height="156" rx="8" class="fr"/><text x="726" y="74" font-weight="700">L6 abstain</text><text x="726" y="92" class="m">A38–A41</text><text x="726" y="108" class="m">wk 5</text><rect x="836" y="38" width="110" height="172" rx="8" class="fg"/><text x="844" y="58" font-weight="700">L7 combos</text><text x="844" y="76" class="m">A42–A46</text><text x="844" y="92" class="m">wk 5–6</text></svg><figcaption>Proposed order in weeks from start (early Nov → mid-Dec 2026). The harness and the gates take week 0. Start writing the report in week 5.</figcaption></figure>
+<ol><li><b>Week 0:</b> loader, sets, registry, fake LLM, cache, logs, dashboard v0. Gates 0–2.</li><li><b>Week 1:</b> L0 and L1 on the 40-set. Measure session overlap (Q3). Validate the judge (D6).</li><li><b>Weeks 2–4:</b> L2–L5, core tier first. Read 10–20 failures per run.</li><li><b>Week 5:</b> L6 and L7. Confirm the top 3–5 systems on the 150-set.</li><li><b>Week 6:</b> full system and ablation on 500, or on 150 if the budget forces it (Q1). Write the report.</li></ol>
+<p class="mut">The order is a default, not a lock. Jump to any family when a failure points there.</p>
+</section>
+
+<section id="abl"><h2>11 Ablation for the report</h2>
+<p><b>Full system = A44.</b> Remove one component at a time. Keep everything else.</p>
+<table><tr><th>Run</th><th>Removed</th><th>Replaced by</th><th>Expected drop in</th></tr>
+<tr><td>−unit</td><td>round + fact key</td><td>session unit</td><td>IE, MS</td></tr><tr><td>−hybrid</td><td>RRF</td><td>BM25 only</td><td>IE (paraphrase)</td></tr><tr><td>−rerank</td><td>cross-encoder</td><td>none</td><td>IE</td></tr><tr><td>−validity</td><td>valid_from / valid_to</td><td>store-all</td><td>KU</td></tr><tr><td>−time query</td><td>time-aware expansion</td><td>raw query</td><td>TR</td></tr><tr><td>−CoN</td><td>Chain-of-Note</td><td>direct read</td><td>MS, TR</td></tr><tr><td>−order</td><td>chronological</td><td>by score</td><td>KU, TR</td></tr><tr><td>−abstain</td><td>threshold</td><td>always answer</td><td>ABS</td></tr></table>
+<p>Cost with writes cached: 8 runs × 150 Q × 2 calls ≈ 2400 calls ≈ 3 days. On 500: ≈ 8000 calls ≈ 9 days. Decide in Q1.</p>
+<table><tr><th>Report section (~10 pages)</th><th>Spec source</th></tr>
+<tr><td>1 Introduction and RQs</td><td>§1</td></tr><tr><td>2 Literature review: memory, retrieval, context, query, uncertainty</td><td>§8, §14</td></tr><tr><td>3 Setup: benchmark, sets, judge, budget</td><td>§2, §4, D6</td></tr><tr><td>4 Preliminary results: bounds and ladder</td><td>L0–L6 on 40 / 150</td></tr><tr><td>5 Ablation</td><td>this section</td></tr><tr><td>6 Error analysis: retrieval vs reading</td><td>§7</td></tr><tr><td>7 Limits and future work</td><td>§2 limits, §12</td></tr></table>
+</section>
+
+<section id="later"><h2>12 Later / out of scope now</h2>
+<div class="grid">
+<div class="card"><h4>Self-improving auto-research loop</h4>An agent proposes a change, runs it on the 40-set, logs it and iterates. It needs the harness and your hand-run intuition from L0–L3 first. Guard: confirm every agent “win” on the 150-set.</div>
+<div class="card"><h4>LoCoMo</h4>10 long conversations with multi-hop, temporal and adversarial questions. Use it to compare with published Mem0 and Zep numbers.</div>
+<div class="card"><h4>MuSiQue</h4>2–4-hop Wikipedia QA. Use it if failures show multi-hop reasoning is the weak spot.</div>
+<div class="card"><h4>CLINC150 / BANKING77 mixing</h4>Out-of-scope and intent noise for the query-understanding map.</div>
+<div class="card"><h4>τ²-bench + memory injection</h4>Agentic tasks with tools and policy. Inject LongMemEval-style histories. Tests tool definitions, masking, escalation.</div>
+<div class="card"><h4>Noisy / conflicting KB</h4>Duplicates, outdated versions, conflicting rules. Tests freshness and conflict resolution.</div>
+<div class="card"><h4>Uncertainty deep-dive</h4>Semantic entropy, conformal prediction, probes. Start only after A39–A41.</div>
+<div class="card"><h4>Infra</h4>Policy rules, identity and permissions, idempotency, durability. Relevant with τ²-bench.</div>
+<div class="card"><h4>LongMemEval-V2</h4>Memory in an agentic context (released May 2026). Check fit only if time remains before mid-Dec.</div>
+</div></section>
+
+<section id="open"><h2>13 Open questions and risks</h2>
+<div class="adr"><h4>Q1 · Final numbers on 500 or on 150? <span class="st st-o">Status: open</span></h4><dl><dt>Context</dt><dd>500 × 2 calls × ≈10 systems ≈ 10 days of budget.</dd><dt>Decision</dt><dd>Decide in week 4 from the remaining days.</dd><dt>Options considered</dt><dd>500 for the full system and baselines only; 150 for the ablation.</dd><dt>Consequences</dt><dd>The report must state set size and CI.</dd></dl></div>
+<div class="adr"><h4>Q2 · Reader model <span class="st st-o">Status: open</span></h4><dl><dt>Context</dt><dd>A cheaper model gives more runs but a lower ceiling. A01 needs a ≥128k context window.</dd><dt>Decision</dt><dd>Pick one reader for all report runs.</dd><dt>Options considered</dt><dd>Small open model via OpenRouter; mid-size model; two readers (cheap + strong) on bounds only.</dd><dt>Consequences</dt><dd>A later reader change invalidates comparisons.</dd></dl></div>
+<div class="adr"><h4>Q3 · Real write cost on S <span class="st st-o">Status: open</span></h4><dl><dt>Context</dt><dd>Filler sessions may repeat across questions. Dedupe can cut extraction cost.</dd><dt>Decision</dt><dd>Count unique session ids over the 40-set and 150-set in week 1.</dd><dt>Options considered</dt><dd>—</dd><dt>Consequences</dt><dd>May move expensive methods to larger sets, or to M subsets.</dd></dl></div>
+<div class="adr"><h4>Q4 · Depth of graph and hierarchical families <span class="st st-o">Status: open</span></h4><dl><dt>Context</dt><dd>Graph and tree builds are expensive and complex.</dd><dt>Decision</dt><dd>Run A22 on a 40-subset only if L3 shows KU/TR are the main gap.</dd><dt>Options considered</dt><dd>Skip; use Graphiti / Mem0 libraries; build a minimal own version.</dd><dt>Consequences</dt><dd>Libraries hide design choices. An own build costs time.</dd></dl></div>
+<div class="adr"><h4>Q5 · Local embedder and reranker <span class="st st-o">Status: open</span></h4><dl><dt>Context</dt><dd>The box is CPU only. Retrieval must be fast enough for M.</dd><dt>Decision</dt><dd>Small sentence-transformer + small cross-encoder. Benchmark speed in week 0.</dd><dt>Options considered</dt><dd>API embeddings (outside the OpenRouter count).</dd><dt>Consequences</dt><dd>A weak embedder can understate the dense family.</dd></dl></div>
+<h3>Risks</h3>
+<table><tr><th>Risk</th><th>Effect</th><th>Mitigation</th></tr>
+<tr><td>Noise on the 40-set</td><td>false wins</td><td>paired test; confirm on 150</td></tr>
+<tr><td>Cheap-judge bias</td><td>wrong accuracy</td><td>D6 agreement check; hand audit of 20 per run</td></tr>
+<tr><td>Rate limits, daily cap</td><td>stalled runs</td><td>budget queue, cache resume</td></tr>
+<tr><td>Scope creep across 46 architectures</td><td>no report by December</td><td>core tier first; freeze the ablation in week 5</td></tr>
+<tr><td>Cleaned data ≠ paper data</td><td>numbers not comparable</td><td>compare only within own runs; log data version</td></tr>
+<tr><td>Model drift on OpenRouter</td><td>runs not reproducible</td><td>pin model id and provider; log them</td></tr></table>
+</section>
+
+<section id="refs"><h2>14 References</h2><ul class="refs">
+<h4>Benchmark</h4>
+<li>Wu et al. LongMemEval (ICLR 2025). <a href="https://arxiv.org/abs/2410.10813">arXiv:2410.10813</a> · <a href="https://github.com/xiaowu0162/LongMemEval">repo</a> · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned">data</a> · <a href="https://github.com/xiaowu0162/LongMemEval-V2">V2</a></li>
+<h4>Memory systems</h4>
+<li>Chhikara et al. Mem0 (2025). <a href="https://arxiv.org/abs/2504.19413">arXiv:2504.19413</a> · <a href="https://github.com/mem0ai/mem0">repo</a></li>
+<li>Rasmussen et al. Zep: temporal KG (2025). <a href="https://arxiv.org/abs/2501.13956">arXiv:2501.13956</a> · <a href="https://github.com/getzep/graphiti">Graphiti</a></li>
+<li>Xu et al. A-Mem (2025). <a href="https://arxiv.org/abs/2502.12110">arXiv:2502.12110</a></li>
+<li>Gutiérrez et al. HippoRAG (2024). <a href="https://arxiv.org/abs/2405.14831">arXiv:2405.14831</a> · HippoRAG 2 <a href="https://arxiv.org/abs/2502.14802">arXiv:2502.14802</a></li>
+<li>Sarthi et al. RAPTOR (2024). <a href="https://arxiv.org/abs/2401.18059">arXiv:2401.18059</a></li>
+<li>Packer et al. MemGPT (2023). <a href="https://arxiv.org/abs/2310.08560">arXiv:2310.08560</a> · <a href="https://github.com/letta-ai/letta">Letta</a> · Lin et al. Sleep-time compute <a href="https://arxiv.org/abs/2504.13171">arXiv:2504.13171</a></li>
+<h4>Retrieval, query, context</h4>
+<li>Robertson et al. BM25 (1994) · Cormack et al. RRF (2009) <a href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf">pdf</a></li>
+<li>Gao et al. HyDE (2022). <a href="https://arxiv.org/abs/2212.10496">arXiv:2212.10496</a></li>
+<li>Nogueira et al. monoT5 cross-encoder (2020). <a href="https://arxiv.org/abs/2003.06713">arXiv:2003.06713</a></li>
+<li>Anthropic. Contextual Retrieval (2024). <a href="https://www.anthropic.com/news/contextual-retrieval">post</a></li>
+<li>Liu et al. Lost in the Middle (2023). <a href="https://arxiv.org/abs/2307.03172">arXiv:2307.03172</a></li>
+<li>Yu et al. Chain-of-Note (2023). <a href="https://arxiv.org/abs/2311.09210">arXiv:2311.09210</a></li>
+<h4>Uncertainty</h4>
+<li>Wang et al. Self-consistency (2022). <a href="https://arxiv.org/abs/2203.11171">arXiv:2203.11171</a></li>
+<li>Geifman &amp; El-Yaniv. Selective classification (2017). <a href="https://arxiv.org/abs/1705.08500">arXiv:1705.08500</a></li>
+<li>Farquhar et al. Semantic entropy (Nature 2024). <a href="https://www.nature.com/articles/s41586-024-07421-0">paper</a></li>
+<h4>Later datasets</h4>
+<li>Maharana et al. LoCoMo (2024). <a href="https://arxiv.org/abs/2402.17753">arXiv:2402.17753</a></li>
+<li>Trivedi et al. MuSiQue (2022). <a href="https://arxiv.org/abs/2108.00573">arXiv:2108.00573</a></li>
+<li>Barres et al. τ²-bench (2025). <a href="https://arxiv.org/abs/2506.07982">arXiv:2506.07982</a></li>
+<li>Larson et al. CLINC150 (2019). <a href="https://arxiv.org/abs/1909.02027">arXiv:1909.02027</a> · Casanueva et al. BANKING77 (2020). <a href="https://arxiv.org/abs/2003.04807">arXiv:2003.04807</a></li>
+</ul></section>
+
+<section id="fix"><h2>15 Corrections log</h2>
+<ol><li>LongMemEval has <b>six</b> <code>question_type</code> values, not five. The paper groups them into five abilities. IE = the three single-session types.</li>
+<li>Abstention is a cross-cutting subset of <b>30</b> questions (<code>_abs</code> ids). It is not one fifth of the set. “8 per ability” uses 8 of these 30.</li>
+<li>The official data is now the <b>cleaned</b> release (Sep 2025): <code>longmemeval_s_cleaned.json</code>, <code>longmemeval_m_cleaned.json</code>.</li>
+<li>S size: the README says ≈115k tokens and ≈40 sessions. The build script allowed up to 80 sessions under a 115k-token cap. Treat “≈40–50” as approximate and measure it in week 0.</li>
+<li>Oracle evidence is 1–6 sessions per question (2 in 250 of 500). Verified on the file.</li>
+</ol></section>
+</main></div>
+<script>
+const b=document.getElementById('theme');if(localStorage.th==='l')document.body.classList.add('light');
+b.onclick=()=>{document.body.classList.toggle('light');localStorage.th=document.body.classList.contains('light')?'l':'d'};
+const links=[...document.querySelectorAll('nav a')];const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('section[id],div[id]').forEach(x=>io.observe(x));
+</script></body></html>
