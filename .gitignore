@@ -89,7 +89,7 @@ uv.lock.bak
 wandb/
 mlruns/
 lightning_logs/
-runs/
+/runs/
 checkpoints/
 models/weights/
 
@@ -104,11 +104,14 @@ tmp/
 raw-prototyping/
 
 # --- Logs / local dumps ---
+# Experiment records that must stay on GitHub live under project-intelligence/v1/
+# (debug-gate/, reviews/, reflections/). Do not put them in results/, data/, or cache/.
 *.log
-logs/
+/logs/
 *.sqlite
 *.sqlite3
 *.db
+cache/
 
 # --- Node (if tooling ever lands) ---
 node_modules/
