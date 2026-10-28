@@ -1,0 +1,18 @@
+arch: A19
+parent: A18
+prediction: Validity intervals keep superseded facts.
+data:
+  setting: s
+budget:
+  max_calls: 400
+methods:
+  context: F-RETRIEVE
+  unit: A-FACT
+  write: B-CRUD
+  validity: true
+  store: C-DENSE
+  rank: E-TOPK
+  k: 10
+  pool: 50
+  order: chrono
+  answer: G-DIRECT

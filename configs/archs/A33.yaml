@@ -1,0 +1,18 @@
+arch: A33
+parent: A07
+prediction: Edge positioning mitigates lost-in-the-middle.
+data:
+  setting: s
+budget:
+  max_calls: 20
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 10
+  pool: 50
+  position: true
+  order: relevance
+  answer: G-DIRECT

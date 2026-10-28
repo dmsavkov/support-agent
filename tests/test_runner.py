@@ -21,11 +21,13 @@ def _mini_root(tmp_path: Path, *, prediction: str = "most should pass") -> Path:
     (tmp_path / "sets").mkdir(exist_ok=True)
     base = yaml.safe_load((ROOT / "configs" / "base.yaml").read_text())
     base["budget"]["max_calls"] = 4
+    base["data"]["setting"] = "oracle"
     (tmp_path / "configs" / "base.yaml").write_text(yaml.safe_dump(base, sort_keys=False))
     arch = {
         "arch": "A02",
         "parent": None,
         "prediction": prediction,
+        "data": {"setting": "oracle"},
         "methods": {"context": "F-ORACLE", "dates": "F-DATES", "order": "chrono", "answer": "G-DIRECT"},
     }
     (tmp_path / "configs" / "archs" / "A02.yaml").write_text(yaml.safe_dump(arch, sort_keys=False))

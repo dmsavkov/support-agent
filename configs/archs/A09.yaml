@@ -1,0 +1,17 @@
+arch: A09
+parent: A07
+prediction: k=5 is the debug default; sweep later on val40.
+data:
+  setting: s
+budget:
+  max_calls: 20
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 5
+  pool: 50
+  order: relevance
+  answer: G-DIRECT

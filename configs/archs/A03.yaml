@@ -1,0 +1,12 @@
+arch: A03
+parent: A01
+prediction: CoN+JSON on full S helps MS/TR vs A01.
+data:
+  setting: s
+budget:
+  max_calls: 20
+methods:
+  context: F-FULL
+  con: true
+  json: true
+  answer: G-DIRECT

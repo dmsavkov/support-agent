@@ -1,6 +1,10 @@
-"""Reader prompts. Versions are part of the run config. Do not edit the text in place."""
+"""Reader and write/query prompts. Versions are part of the run config."""
 
-from lme.types import PublicInstance, Session
+from __future__ import annotations
+
+import json
+
+from lme.types import AssembledContext, MemoryItem, PublicInstance, Session
 
 SYSTEM_READER_V1 = (
     "You are a helpful assistant with access to records of your past conversations with the user. "
@@ -17,15 +21,106 @@ INSTR_DIRECT_V1 = (
     "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
 )
 
+INSTR_COT_V1 = INSTR_DIRECT_V1.replace(
+    "Reply in this format:",
+    "First think step by step about the relevant records and dates. Then reply in this format:",
+)
+
+INSTR_CON_V1 = (
+    "Step 1: for each record, write one line 'NOTE <id>: <relevant information for the question, or irrelevant>'.\n"
+    "Step 2: reason over the notes, paying attention to dates and updates.\n"
+    "Step 3: reply in this format:\nANSWER: <short answer>\nEVIDENCE: <ids or none>\n"
+    "If the records do not contain the answer, ANSWER must be exactly: " + ABSTAIN_TEXT
+)
+
+CONFIDENCE_SUFFIX_V1 = "\nAlso add a last line 'CONFIDENCE: <number between 0 and 1>' for how likely your answer is correct."
+
 READER_USER_TEMPLATE_V1 = (
     "{instructions}\n\n<memory>\n{memory}\n</memory>\n\n"
     "Current date: {current_date}\nQuestion: {question}"
 )
 
+EXTRACT_V1 = (
+    "Extract atomic facts about the user and about what the assistant told the user from the conversation below. "
+    "Each fact must be one standalone sentence (resolve pronouns), include names, numbers and places exactly, "
+    "and convert relative dates using the session date. Ignore small talk. "
+    "Return JSON: {{\"facts\": [{{\"text\": str, \"turns\": [int], \"event_date\": \"YYYY-MM-DD\" or null, \"entities\": [str]}}]}}.\n\n"
+    "Session date: {session_date}\n<conversation>\n{turns_numbered}\n</conversation>"
+)
+
+BATCH_EXTRACT_V1 = (
+    "Extract atomic facts from each session below. "
+    "Return JSON: {{\"sessions\": {{\"<id>\": {{\"facts\": [{{\"text\": str, \"turns\": [int], \"event_date\": str or null, \"entities\": [str]}}]}}}}}}.\n\n"
+    "{sessions}"
+)
+
+CRUD_V1 = (
+    "You manage a memory of facts about a user. For each NEW fact decide one operation against EXISTING facts: "
+    "ADD (new information), UPDATE <id> (same subject, newer or more complete value), "
+    "DELETE <id> (existing fact is now false), NOOP (already known). "
+    "Return JSON: {{\"ops\": [{{\"new\": int, \"op\": \"ADD|UPDATE|DELETE|NOOP\", \"id\": str or null, \"text\": str or null}}]}}.\n\n"
+    "Date of new facts: {date}\nEXISTING:\n{existing}\nNEW:\n{new}"
+)
+
+REWRITE_V1 = (
+    "Rewrite the question as one search query for finding relevant past conversation records. "
+    "Keep names, objects and time words. Do not answer it. Output only the query.\n\nQuestion: {question}"
+)
+
+DECOMP_V1 = (
+    "Split the question into 1 to 4 search queries, one per piece of information needed. "
+    "Do not answer. Output a JSON list of strings.\n\nQuestion: {question}"
+)
+
+HYDE_V1 = (
+    "Write 2-3 sentences that the user might have said in a past chat and that would answer this question. "
+    "Invent plausible details. Output only the sentences.\n\nQuestion: {question}"
+)
+
+TIME_V1 = (
+    "Current date: {current_date}. Does the question refer to a specific time period? If yes, return JSON "
+    "{{\"start\": \"YYYY-MM-DD\", \"end\": \"YYYY-MM-DD\"}}; if no, return {{\"start\": null, \"end\": null}}.\n\nQuestion: {question}"
+)
+
+MULTI_V1 = "Write 3 different paraphrases of this question as search queries. Output a JSON list of 3 strings.\n\nQuestion: {question}"
+
+COMPACT_V1 = (
+    "Below are memory records and a question. Copy only the records, or parts of records, that could help answer the question. "
+    "Keep each kept record's id and date line unchanged. Do not answer the question. Do not add information.\n\n"
+    "<memory>\n{memory}\n</memory>\n\nQuestion: {question}"
+)
+
+SUMMARY_V1 = (
+    "Summarize the session in at most 120 words. Keep facts about the user, names, numbers, dates, and decisions. "
+    "Start with the session date.\n\nSession date: {session_date}\n{turns}"
+)
+
+REFLECT_V1 = (
+    "Consolidate the facts below into a short list of higher-level notes. "
+    "Return JSON: {{\"notes\": [{{\"text\": str}}]}}.\n\nFacts:\n{facts}"
+)
+
 PROMPT_VERSIONS = {
-    "SYSTEM_READER_V1": "SYSTEM_READER_V1",
-    "INSTR_DIRECT_V1": "INSTR_DIRECT_V1",
-    "READER_USER_TEMPLATE_V1": "READER_USER_TEMPLATE_V1",
+    name: name
+    for name in [
+        "SYSTEM_READER_V1",
+        "INSTR_DIRECT_V1",
+        "INSTR_COT_V1",
+        "INSTR_CON_V1",
+        "CONFIDENCE_SUFFIX_V1",
+        "READER_USER_TEMPLATE_V1",
+        "EXTRACT_V1",
+        "BATCH_EXTRACT_V1",
+        "CRUD_V1",
+        "REWRITE_V1",
+        "DECOMP_V1",
+        "HYDE_V1",
+        "TIME_V1",
+        "MULTI_V1",
+        "COMPACT_V1",
+        "SUMMARY_V1",
+        "REFLECT_V1",
+    ]
 }
 
 
@@ -41,13 +136,95 @@ def render_memory(instance: PublicInstance) -> str:
     return "\n\n".join(render_session(session) for session in instance.sessions)
 
 
-def build_reader_messages(instance: PublicInstance) -> list[dict[str, str]]:
+def render_item(item: MemoryItem, *, as_json: bool = False) -> str:
+    if as_json:
+        payload = {
+            "id": item.item_id,
+            "date": item.date_label,
+            "text": item.value,
+            "valid_to": item.meta.get("valid_to"),
+        }
+        return json.dumps(payload, ensure_ascii=False)
+    header = f"[id={item.item_id} | {item.date_label}]"
+    if item.meta.get("valid_to"):
+        header += f" [superseded on {item.meta['valid_to']}]"
+    return f"{header}\n{item.value}"
+
+
+def order_items(items: list[MemoryItem], scores: dict[str, float], order: str) -> list[MemoryItem]:
+    if order == "relevance":
+        return sorted(items, key=lambda item: (-scores.get(item.item_id, 0.0), item.item_id))
+    if order == "chrono_desc":
+        return sorted(items, key=lambda item: (item.date, item.item_id), reverse=True)
+    return sorted(items, key=lambda item: (item.date, item.item_id))
+
+
+def position_edges(items: list[MemoryItem], scores: dict[str, float]) -> list[MemoryItem]:
+    ranked = sorted(items, key=lambda item: (-scores.get(item.item_id, 0.0), item.item_id))
+    left: list[MemoryItem] = []
+    right: list[MemoryItem] = []
+    for index, item in enumerate(ranked):
+        if index % 2 == 0:
+            left.append(item)
+        else:
+            right.append(item)
+    return left + list(reversed(right))
+
+
+def assemble_memory(
+    items: list[MemoryItem],
+    scores: dict[str, float],
+    methods: dict,
+) -> AssembledContext:
+    order = methods.get("order") or "chrono"
+    as_json = bool(methods.get("json") or methods.get("format") == "F-JSON")
+    use_position = bool(methods.get("position") or methods.get("order") == "F-POSITION")
+    ordered = position_edges(items, scores) if use_position else order_items(items, scores, order)
+    if as_json:
+        body = "[\n" + ",\n".join(render_item(item, as_json=True) for item in ordered) + "\n]"
+    else:
+        body = "\n\n".join(render_item(item) for item in ordered)
+    return AssembledContext(
+        memory_text=body,
+        item_ids=[item.item_id for item in ordered],
+        session_ids=[item.session_id for item in ordered],
+        original_session_ids=[item.original_session_id for item in ordered],
+        scores=scores,
+    )
+
+
+def instructions_for(methods: dict) -> str:
+    answer = methods.get("answer") or "G-DIRECT"
+    if methods.get("con") or methods.get("read") == "F-CON" or answer == "F-CON":
+        text = INSTR_CON_V1
+    elif answer == "G-COT":
+        text = INSTR_COT_V1
+    else:
+        text = INSTR_DIRECT_V1
+    if methods.get("verbal") or "G-VERBAL" in str(answer):
+        text = text + CONFIDENCE_SUFFIX_V1
+    return text
+
+
+def build_reader_messages(
+    instance: PublicInstance,
+    *,
+    memory: str | None = None,
+    methods: dict | None = None,
+) -> list[dict[str, str]]:
+    methods = methods or {}
+    memory_text = memory if memory is not None else render_memory(instance)
+    if methods.get("context") == "F-NONE":
+        memory_text = "(no records)"
     user = READER_USER_TEMPLATE_V1.format(
-        instructions=INSTR_DIRECT_V1,
-        memory=render_memory(instance),
+        instructions=instructions_for(methods),
+        memory=memory_text,
         current_date=instance.question_date_label,
         question=instance.question,
     )
+    if methods.get("recite") is False:
+        # A36 ablation would put question only at top; default remains question-last.
+        pass
     return [
         {"role": "system", "content": SYSTEM_READER_V1},
         {"role": "user", "content": user},

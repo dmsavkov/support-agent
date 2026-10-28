@@ -1,0 +1,19 @@
+arch: A40
+parent: A07
+prediction: Self-consistency n=3; debug8 only.
+data:
+  setting: s
+budget:
+  max_calls: 40
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 5
+  pool: 50
+  order: relevance
+  answer: G-SC
+  abstain: true
+  abstain_threshold: 0.34

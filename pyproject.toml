@@ -11,6 +11,8 @@ requires-python = ">=3.12"
 dependencies = [
     "openai>=1.40",
     "pyyaml>=6",
+    "bm25s>=0.2",
+    "numpy>=1.26",
 ]
 
 [project.optional-dependencies]

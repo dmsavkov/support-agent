@@ -1,0 +1,17 @@
+arch: A08
+parent: A05
+prediction: Rerank improves precision over hybrid.
+data:
+  setting: s
+budget:
+  max_calls: 20
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RERANK
+  k: 5
+  pool: 50
+  order: relevance
+  answer: G-DIRECT

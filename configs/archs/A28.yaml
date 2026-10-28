@@ -1,0 +1,18 @@
+arch: A28
+parent: A07
+prediction: Time filter helps TR.
+data:
+  setting: s
+budget:
+  max_calls: 32
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  query: D-TIME
+  k: 5
+  pool: 50
+  order: relevance
+  answer: G-DIRECT

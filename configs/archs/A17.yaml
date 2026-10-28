@@ -1,0 +1,17 @@
+arch: A17
+parent: A11
+prediction: Dates-on store-all rounds aid KU/TR.
+data:
+  setting: s
+budget:
+  max_calls: 20
+methods:
+  context: F-RETRIEVE
+  unit: A-ROUND
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 10
+  pool: 50
+  order: chrono
+  answer: G-DIRECT

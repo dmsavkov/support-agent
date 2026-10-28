@@ -1,0 +1,19 @@
+arch: A15
+parent: A14
+prediction: Facts-only hurts wording-sensitive IE.
+data:
+  setting: s
+budget:
+  max_calls: 100
+methods:
+  context: F-RETRIEVE
+  unit: A-FACT
+  write: B-EXTRACT
+  batch: true
+  batch_n: 5
+  store: C-HYBRID
+  rank: E-RRF
+  k: 10
+  pool: 50
+  order: relevance
+  answer: G-DIRECT

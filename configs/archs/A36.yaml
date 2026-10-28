@@ -1,0 +1,18 @@
+arch: A36
+parent: A07
+prediction: Question-last recite remains default; this row marks the ablation slot.
+data:
+  setting: s
+budget:
+  max_calls: 20
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 5
+  pool: 50
+  recite: true
+  order: relevance
+  answer: G-DIRECT

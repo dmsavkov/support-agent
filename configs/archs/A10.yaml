@@ -1,0 +1,18 @@
+arch: A10
+parent: A07
+prediction: MMR helps MS by diversifying sessions.
+data:
+  setting: s
+budget:
+  max_calls: 20
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-MMR
+  k: 5
+  pool: 50
+  mmr_lambda: 0.7
+  order: relevance
+  answer: G-DIRECT

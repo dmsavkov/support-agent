@@ -1,0 +1,18 @@
+arch: A29
+parent: A07
+prediction: HyDE helps paraphrase gaps.
+data:
+  setting: s
+budget:
+  max_calls: 32
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  query: D-HYDE
+  k: 5
+  pool: 50
+  order: relevance
+  answer: G-DIRECT

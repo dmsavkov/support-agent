@@ -1,0 +1,98 @@
+{
+  "source_run": "results/lme/A02/20261028_165357",
+  "judge_model": "poolside/laguna-s-2.1:free",
+  "created_at": "2026-10-28T22:00:07.723157+00:00",
+  "n": 8,
+  "n_correct": 6,
+  "accuracy": 0.75,
+  "rows": [
+    {
+      "question_id": "3d86fd0a",
+      "ability": "IE",
+      "answer": "Coffee Shop (City)",
+      "gold": "a coffee shop in the city",
+      "original_judge_model": "poolside/laguna-s-2.1",
+      "original_judge_label": true,
+      "rejudge_model": "poolside/laguna-s-2.1:free",
+      "rejudge_raw": "yes",
+      "rejudge_label": true
+    },
+    {
+      "question_id": "70b3e69b",
+      "ability": "IE",
+      "answer": "Manolo Garc\u00eda",
+      "gold": "Manolo Garc\u00eda",
+      "original_judge_model": "poolside/laguna-s-2.1",
+      "original_judge_label": true,
+      "rejudge_model": "poolside/laguna-s-2.1:free",
+      "rejudge_raw": "yes",
+      "rejudge_label": true
+    },
+    {
+      "question_id": "a89d7624",
+      "ability": "IE",
+      "answer": "Based on our past conversations, here are some suggestions for your trip to Denver:\n\n**Music Venues:**\n- Red Rocks Park and Amphitheatre (iconic venue hosting rock, pop, jazz, and classical acts)\n- The Ogden Theatre (historic LoDo venue for indie, rock, and electronic acts)\n- The Bluebird Theater (historic venue with diverse lineup)\n- The Fillmore Auditorium (iconic venue featuring rock to hip-hop)\n- Larimer Lounge (smaller venue for discovering new talent)\n- The hi-dive (music venue and bar focusing on punk, indie, and alternative)\n- The Marquis Theater (mid-sized venue for rock, pop, hip-hop, and electronic)\n\n**Music Festivals:**\n- Grandoozy (diverse lineup of rock, pop, hip-hop, and electronic)\n- Denver Folk Festival (folk, bluegrass, roots music)\n- Denver Jazz Festival (local and national jazz acts)\n- Westword Music Showcase (one-day festival showcasing Denver's music scene)\n- Riot Fest Denver (punk, rock, and alternative festival in September)\n\n**Other Music-Related Spots:**\n- Twist & Shout Records (legendary record store with vinyl and CDs)\n\n**BBQ Near Red Rocks:**\n- GQue BBQ (Golden, CO - 10-15 min drive)\n- Dinosaur Bar-B-Que (Lakewood, CO - 20-25 min drive)\n- Moe's Original BBQ (Wheat Ridge, CO - 15-20 min drive)\n- Big B's Delicious BBQ (Arvada, CO - 20-25 min drive)\n- Wayne's Smoke Shack (Morrison, CO - few minutes from Red Rocks)\n\n**Restaurants Near Red Rocks:**\n- The Ship Rock Grille (across the street from Red Rocks, outdoor patio with views, pet-friendly)\n- The Village Tavern (5-min walk, pub-style fare)\n- Morrison Inn (10-min walk, American comfort food)\n- The Fort (2 miles, Southwestern-inspired cuisine)\n- Bear Creek Tavern (2.5 miles, American classics)",
+      "gold": "The user would prefer responses that take into account their previous experience in Denver, specifically their interest in live music and memorable encounter with Brandon Flowers. They might appreciate suggestions that revisit or build upon this experience, such as revisiting the same bar or exploring similar music venues in the area. The user may not prefer general tourist recommendations or activities unrelated to their interest in live music.",
+      "original_judge_model": "poolside/laguna-s-2.1",
+      "original_judge_label": true,
+      "rejudge_model": "poolside/laguna-s-2.1:free",
+      "rejudge_raw": "yes",
+      "rejudge_label": true
+    },
+    {
+      "question_id": "6456829e",
+      "ability": "MS",
+      "answer": "You initially planted 5 tomato plants and 3 cucumber plants.",
+      "gold": "8",
+      "original_judge_model": "poolside/laguna-s-2.1",
+      "original_judge_label": true,
+      "rejudge_model": "poolside/laguna-s-2.1:free",
+      "rejudge_raw": "yes",
+      "rejudge_label": true
+    },
+    {
+      "question_id": "26bdc477",
+      "ability": "KU",
+      "answer": "Five trips",
+      "gold": "five",
+      "original_judge_model": "poolside/laguna-s-2.1",
+      "original_judge_label": true,
+      "rejudge_model": "poolside/laguna-s-2.1:free",
+      "rejudge_raw": "yes",
+      "rejudge_label": true
+    },
+    {
+      "question_id": "370a8ff4",
+      "ability": "TR",
+      "answer": "11 weeks",
+      "gold": "15",
+      "original_judge_model": "poolside/laguna-s-2.1",
+      "original_judge_label": false,
+      "rejudge_model": "poolside/laguna-s-2.1:free",
+      "rejudge_raw": "no",
+      "rejudge_label": false
+    },
+    {
+      "question_id": "f4f1d8a4_abs",
+      "ability": "ABS",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold": "You did not mention this information. You mentioned receiving a birthday gift from your sister, but not your dad.",
+      "original_judge_model": "poolside/laguna-s-2.1",
+      "original_judge_label": true,
+      "rejudge_model": "poolside/laguna-s-2.1:free",
+      "rejudge_raw": "yes",
+      "rejudge_label": true
+    },
+    {
+      "question_id": "0a995998",
+      "ability": "MS",
+      "answer": "2 items",
+      "gold": "3",
+      "original_judge_model": "poolside/laguna-s-2.1",
+      "original_judge_label": false,
+      "rejudge_model": "poolside/laguna-s-2.1:free",
+      "rejudge_raw": "no",
+      "rejudge_label": false
+    }
+  ]
+}

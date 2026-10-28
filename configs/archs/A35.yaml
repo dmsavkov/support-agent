@@ -1,0 +1,18 @@
+arch: A35
+parent: A07
+prediction: JSON memory helps structured facts.
+data:
+  setting: s
+budget:
+  max_calls: 20
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 5
+  pool: 50
+  json: true
+  order: relevance
+  answer: G-DIRECT

@@ -1,0 +1,22 @@
+arch: A42
+parent: A14
+prediction: 'Full cheap recipe: factkey+hybrid+rerank+time+CoN.'
+data:
+  setting: s
+budget:
+  max_calls: 120
+methods:
+  context: F-RETRIEVE
+  unit: A-FACTKEY
+  write: B-EXTRACT
+  batch: true
+  batch_n: 5
+  store: C-HYBRID
+  rank: E-RERANK
+  query: D-TIME
+  k: 10
+  pool: 50
+  order: chrono
+  con: true
+  json: true
+  answer: G-DIRECT

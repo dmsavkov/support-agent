@@ -1,0 +1,25 @@
+arch: A45
+parent: A44
+prediction: Cheap-write full system on S (catalogue M deferred).
+data:
+  setting: s
+budget:
+  max_calls: 140
+methods:
+  context: F-RETRIEVE
+  unit: A-FACTKEY
+  write: B-EXTRACT
+  batch: true
+  batch_n: 5
+  store: C-HYBRID
+  rank: E-RERANK
+  query: D-TIME
+  k: 10
+  pool: 50
+  order: chrono
+  con: true
+  json: true
+  answer: G-VERBAL
+  verbal: true
+  abstain: true
+  abstain_threshold: 0.35
