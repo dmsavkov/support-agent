@@ -1,0 +1,2 @@
+arch,timestamp,mode,status,n,accuracy,n_abstained,real_calls,reader_model,judge_model,prediction,run_dir
+A02,20261028_165029,fake,success,8,1.0,0,0,fake-reader,fake-judge,Upper bound on reading. Most of the 8 should be judged yes. The abstention item should be refused.,results/lme/A02/20261028_165029

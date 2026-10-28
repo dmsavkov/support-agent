@@ -13,6 +13,9 @@ budget:
 reader:
   model: nvidia/nemotron-3.5-super-vl:free
   max_tokens: 600
+  # Used only after a transport or billing error, never because the answer looks wrong.
+  fallbacks:
+    - nvidia/nemotron-3.5-super-vl
 judge:
   # Paid Laguna. Free endpoints are listed in the catalog and still fail in
   # practice. Inkling is intentionally not here. The runner may try the

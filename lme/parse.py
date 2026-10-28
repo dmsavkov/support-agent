@@ -1,0 +1,28 @@
+"""Parse reader and judge text. The judge sees only the parsed answer."""
+
+import re
+
+from lme.prompts import ABSTAIN_TEXT
+
+_ANSWER = re.compile(r"ANSWER:\s*(.*)")
+_EVIDENCE = re.compile(r"EVIDENCE:\s*(.*)")
+
+
+def parse_reader(text: str) -> tuple[str, str, bool]:
+    """Return answer, evidence citation, and whether the ANSWER label was missing."""
+    match = _ANSWER.search(text or "")
+    evidence = _EVIDENCE.search(text or "")
+    cited = evidence.group(1).strip() if evidence else ""
+    if match is None:
+        lines = [line.strip() for line in (text or "").splitlines() if line.strip()]
+        return (lines[-1] if lines else ""), cited, True
+    return match.group(1).strip(), cited, False
+
+
+def judge_label(raw: str) -> bool:
+    """Official rule: the label is true when the judge text contains 'yes'."""
+    return "yes" in (raw or "").lower()
+
+
+def abstained(answer: str) -> bool:
+    return ABSTAIN_TEXT.lower() in (answer or "").lower()

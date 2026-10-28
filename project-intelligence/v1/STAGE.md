@@ -26,7 +26,7 @@ Ids live in `configs/base.yaml`, not in code. Every run copies the resolved YAML
 
 | Role | Id | Why |
 |---|---|---|
-| Reader | `nvidia/nemotron-3.5-super-vl:free` | Your choice. 1M context. |
+| Reader | `nvidia/nemotron-3.5-super-vl:free` | Your choice. 1M context. On a transport or billing error only, the paid id `nvidia/nemotron-3.5-super-vl` is the fallback. |
 | Judge | `poolside/laguna-s-2.1` | Different company from the reader. Paid, so it does not depend on a free pool. Cost on 8 short judge calls is negligible. |
 | Fallback, only on transport or billing errors | `poolside/laguna-xs-2.1:free` | Still Poolside, still not the reader. |
 
@@ -84,7 +84,7 @@ Out of this stage: A01 and A03–A46, the S and M files, a multi-day budget queu
 
 When something breaks (model error, parse failure, missing file), the executor fixes the cause, records it on `fix_plan.md`, and continues. A disagreement with the spec stops as a `SPEC-CHANGE?` line instead of a silent change.
 
-**`run-analyst`** (`.cursor/agents/run-analyst.md`). Readonly. After every real run. Sanity of the artifacts: counts, model split, gold not in the prompt, metrics matching the rows. The scientific question is not its job.
+**`run-analyst`** (`.cursor/agents/run-analyst.md`). Readonly. After every real run. Sanity of the artifacts: counts, model split, no gold annotation outside the memory block, metrics matching the rows. Evidence sessions may contain the answer words; that is the oracle context, not a leaked label. The scientific question is not its job.
 
 **`drift-planner`** (`.cursor/agents/drift-planner.md`). Readonly. At the end of a phase, and after every fourth real run. Checks drift from `spec.html`, and drift between `STAGE.md`, `fix_plan.md`, and the YAML. Stage 1 is one phase and one real run, so both agents run once, at the end. The every-fourth-run rule is what keeps this from being skipped once the ladder starts.
 

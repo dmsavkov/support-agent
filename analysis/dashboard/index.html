@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LongMemEval runs</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #12151c; color: #e7e9ee; }
+    main { max-width: 1100px; margin: 0 auto; padding: 28px 18px 64px; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    p.note { color: #9aa3b2; margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 28px; }
+    th, td { border-bottom: 1px solid #2a3140; text-align: left; padding: 8px 6px; vertical-align: top; }
+    th { color: #9aa3b2; font-weight: 600; }
+    button { background: transparent; color: #8eb4ff; border: 0; padding: 0; cursor: pointer; font: inherit; }
+    .yes { color: #3fb68b; }
+    .no { color: #e56b6b; }
+    pre { white-space: pre-wrap; background: #1b212c; padding: 10px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>LongMemEval runs</h1>
+  <p class="note">Numbers come from <code>results/lme</code>. This page does not rescore them.</p>
+  <div id="runs"></div>
+  <div id="detail"></div>
+</main>
+<script>
+async function load() {
+  const runs = await (await fetch("/api/runs")).json();
+  const table = document.createElement("table");
+  table.innerHTML = "<tr><th>Run</th><th>Mode</th><th>Status</th><th>n</th><th>Accuracy</th><th>Calls</th></tr>";
+  for (const run of runs) {
+    const tr = document.createElement("tr");
+    const acc = run.accuracy == null ? "" : Number(run.accuracy).toFixed(3);
+    tr.innerHTML = `<td><button data-arch="${run.arch}" data-ts="${run.timestamp}">${run.arch} / ${run.timestamp}</button></td><td>${run.mode}</td><td>${run.status}</td><td>${run.n}</td><td>${acc}</td><td>${run.real_calls}</td>`;
+    table.appendChild(tr);
+  }
+  document.getElementById("runs").appendChild(table);
+  table.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (button) show(button.dataset.arch, button.dataset.ts);
+  });
+  if (runs.length) show(runs[runs.length - 1].arch, runs[runs.length - 1].timestamp);
+}
+async function show(arch, ts) {
+  const data = await (await fetch(`/api/runs/${arch}/${ts}`)).json();
+  const rows = data.rows.map((row) => {
+    const mark = row.judge_label == null ? "" : (row.judge_label ? "yes" : "no");
+    return `<tr><td>${row.question_id}</td><td>${row.ability}</td><td class="${mark}">${mark}</td><td>${escapeHtml(row.answer || row.error || "")}</td><td>${escapeHtml(row.gold || "")}</td></tr>`;
+  }).join("");
+  document.getElementById("detail").innerHTML = `<h2>${arch} / ${ts}</h2><p>${escapeHtml(data.manifest.prediction || "")}</p><table><tr><th>Id</th><th>Ability</th><th>Judge</th><th>Answer</th><th>Gold</th></tr>${rows}</table>`;
+}
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+}
+load();
+</script>
+</body>
+</html>
