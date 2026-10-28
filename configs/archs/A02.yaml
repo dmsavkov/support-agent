@@ -1,0 +1,9 @@
+# Delta over configs/base.yaml. Do not copy the base keys in here.
+arch: A02
+parent: null
+prediction: "Upper bound on reading. Most of the 8 should be judged yes. The abstention item should be refused."
+methods:
+  context: F-ORACLE
+  dates: F-DATES
+  order: chrono
+  answer: G-DIRECT

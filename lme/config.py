@@ -1,0 +1,84 @@
+"""Load configs/base.yaml and one architecture delta."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import yaml
+
+BASE_KEYS = {
+    "schema_version",
+    "data",
+    "set",
+    "seed",
+    "budget",
+    "reader",
+    "judge",
+    "prompts",
+    "output_root",
+}
+ARCH_KEYS = BASE_KEYS | {"arch", "parent", "prediction", "methods"}
+NESTED = {"data", "budget", "reader", "judge", "prompts", "methods"}
+
+
+class ConfigError(ValueError):
+    pass
+
+
+def _load_yaml(path: Path) -> dict:
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ConfigError(f"{path} must be a mapping")
+    return data
+
+
+def merge_config(base: dict, arch: dict, *, base_name: str = "base", arch_name: str = "arch") -> dict:
+    unknown_base = set(base) - BASE_KEYS
+    if unknown_base:
+        raise ConfigError(f"unknown keys in {base_name}: {sorted(unknown_base)}")
+    unknown_arch = set(arch) - ARCH_KEYS
+    if unknown_arch:
+        raise ConfigError(f"unknown keys in {arch_name}: {sorted(unknown_arch)}")
+    merged = dict(base)
+    for key, value in arch.items():
+        if key in NESTED and isinstance(merged.get(key), dict) and isinstance(value, dict):
+            merged[key] = {**merged[key], **value}
+        else:
+            merged[key] = value
+    _validate(merged)
+    return merged
+
+
+def _validate(cfg: dict) -> None:
+    for key in ("reader", "judge", "budget", "data", "prompts"):
+        if key not in cfg or not isinstance(cfg[key], dict):
+            raise ConfigError(f"missing {key} block")
+    if not cfg["reader"].get("model") or not cfg["judge"].get("model"):
+        raise ConfigError("reader and judge models are required")
+    if cfg["reader"]["model"] == cfg["judge"]["model"]:
+        raise ConfigError("reader and judge must be different models")
+    reader_fallbacks = list(cfg["reader"].get("fallbacks") or [])
+    judge_fallbacks = list(cfg["judge"].get("fallbacks") or [])
+    if cfg["judge"]["model"] in reader_fallbacks or cfg["reader"]["model"] in judge_fallbacks:
+        raise ConfigError("a fallback must not swap the reader and the judge")
+    if "max_calls" not in cfg["budget"]:
+        raise ConfigError("budget.max_calls is required")
+    if not str(cfg.get("prediction") or "").strip():
+        cfg["prediction"] = ""
+
+
+def load_run_config(root: Path, arch: str) -> dict:
+    base_path = root / "configs" / "base.yaml"
+    arch_path = root / "configs" / "archs" / f"{arch}.yaml"
+    if not arch_path.exists():
+        raise ConfigError(f"missing architecture file {arch_path}")
+    return merge_config(
+        _load_yaml(base_path),
+        _load_yaml(arch_path),
+        base_name=str(base_path),
+        arch_name=str(arch_path),
+    )
+
+
+def dump_config(cfg: dict) -> str:
+    return yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True)

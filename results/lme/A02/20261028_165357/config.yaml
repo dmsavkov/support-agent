@@ -1,0 +1,32 @@
+schema_version: 1
+data:
+  version: cleaned-2025-09
+  oracle_path: data/longmemeval_oracle.json
+set: sets/debug8.json
+seed: 42
+budget:
+  max_calls: 20
+  temperature: 0
+reader:
+  model: nvidia/nemotron-3.5-super-vl:free
+  max_tokens: 600
+  fallbacks:
+  - nvidia/nemotron-3.5-super-vl
+judge:
+  model: poolside/laguna-s-2.1
+  max_tokens: 10
+  fallbacks:
+  - poolside/laguna-xs-2.1:free
+prompts:
+  reader: INSTR_DIRECT_V1
+  reader_template: READER_USER_TEMPLATE_V1
+output_root: results/lme
+arch: A02
+parent: null
+prediction: Upper bound on reading. Most of the 8 should be judged yes. The abstention
+  item should be refused.
+methods:
+  context: F-ORACLE
+  dates: F-DATES
+  order: chrono
+  answer: G-DIRECT

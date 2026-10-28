@@ -1,9 +1,6 @@
-"""Project entrypoint."""
+"""Project entrypoint. Delegates to the harness runner."""
 
-
-def main() -> None:
-    print("hello")
-
+from lme.runner import main
 
 if __name__ == "__main__":
     main()
