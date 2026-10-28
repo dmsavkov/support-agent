@@ -1,0 +1,17 @@
+arch: A24
+parent: A07
+prediction: Tree summaries help long histories.
+data:
+  setting: s
+budget:
+  max_calls: 40
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-TREE
+  rank: E-TOPK
+  k: 5
+  pool: 50
+  order: relevance
+  answer: G-DIRECT

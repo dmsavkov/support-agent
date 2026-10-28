@@ -1,0 +1,49 @@
+schema_version: 1
+data:
+  version: cleaned-2025-09
+  setting: s
+  oracle_path: data/longmemeval_oracle.json
+  s_path: data/longmemeval_s_cleaned.json
+  m_path: data/longmemeval_m_cleaned.json
+set: sets/debug8.json
+seed: 42
+budget:
+  max_calls: 140
+  daily_cap: 950
+  temperature: 0
+reader:
+  model: nvidia/nemotron-3.5-super-vl:free
+  max_tokens: 600
+  fallbacks:
+  - nvidia/nemotron-3.5-super-vl
+judge:
+  model: poolside/laguna-s-2.1:free
+  max_tokens: 10
+  fallbacks:
+  - poolside/laguna-s-2.1
+prompts:
+  reader: INSTR_DIRECT_V1
+  reader_template: READER_USER_TEMPLATE_V1
+output_root: results/lme
+cache_root: cache
+methods:
+  context: F-RETRIEVE
+  unit: A-FACTKEY
+  write: B-EXTRACT
+  store: C-HYBRID
+  rank: E-RERANK
+  query: D-TIME
+  order: chrono
+  answer: G-VERBAL
+  k: 10
+  pool: 50
+  batch_n: 5
+  batch: true
+  con: true
+  json: true
+  verbal: true
+  abstain: true
+  abstain_threshold: 0.35
+arch: A45
+parent: A44
+prediction: Cheap-write full system on S (catalogue M deferred).

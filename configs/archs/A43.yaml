@@ -1,0 +1,22 @@
+arch: A43
+parent: A42
+prediction: A42 + validity CRUD.
+data:
+  setting: s
+budget:
+  max_calls: 400
+methods:
+  context: F-RETRIEVE
+  unit: A-FACTKEY
+  write: B-CRUD
+  validity: true
+  batch_n: 5
+  store: C-HYBRID
+  rank: E-RERANK
+  query: D-TIME
+  k: 10
+  pool: 50
+  order: chrono
+  con: true
+  json: true
+  answer: G-DIRECT

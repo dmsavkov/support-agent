@@ -97,12 +97,27 @@ def test_config_rejects_unknown_keys_and_same_model():
     assert merged["arch"] == "A02"
     assert merged["reader"]["model"] != merged["judge"]["model"]
     assert merged["prediction"]
+    assert merged["data"]["setting"] == "oracle"
+    assert base["judge"]["model"] == "poolside/laguna-s-2.1:free"
+    assert base["judge"]["fallbacks"] == ["poolside/laguna-s-2.1"]
     with pytest.raises(ConfigError):
         merge_config(base, {"arch": "A02", "prediction": "x", "methods": {}, "nope": 1})
     same = dict(arch)
     same["judge"] = {"model": base["reader"]["model"]}
     with pytest.raises(ConfigError):
         merge_config(base, same)
+
+
+def test_cache_key_prefix_includes_setting():
+    from lme.runner import cache_key_prefix
+
+    cfg = {
+        "arch": "A05",
+        "data": {"setting": "s", "version": "cleaned-2025-09"},
+    }
+    assert "setting=s" in cache_key_prefix(cfg)
+    cfg["data"]["setting"] = "oracle"
+    assert "setting=oracle" in cache_key_prefix(cfg)
 
 
 def _corpus():

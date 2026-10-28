@@ -1,0 +1,20 @@
+arch: A22
+parent: A19
+prediction: Entity graph helps MS aggregation.
+data:
+  setting: s
+budget:
+  max_calls: 120
+methods:
+  context: F-RETRIEVE
+  unit: A-FACT
+  write: B-EXTRACT
+  batch: true
+  batch_n: 5
+  validity: true
+  store: C-GRAPH
+  rank: E-TOPK
+  k: 10
+  pool: 50
+  order: relevance
+  answer: G-DIRECT

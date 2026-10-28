@@ -1,0 +1,18 @@
+{
+  "n": 4,
+  "n_scored": 3,
+  "n_correct": 2,
+  "accuracy": 0.6666666666666666,
+  "n_abstained": 1,
+  "n_parse_fallback": 0,
+  "n_errors": 1,
+  "recall_mean_non_abs": 0.6666666666666666,
+  "by_ability": {
+    "IE": {
+      "n": 3,
+      "accuracy": 0.6666666666666666
+    }
+  },
+  "real_calls": 12,
+  "estimated_calls": 32
+}

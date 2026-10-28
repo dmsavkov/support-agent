@@ -1,0 +1,17 @@
+arch: A18
+parent: A15
+prediction: CRUD helps KU; risk of bad deletes.
+data:
+  setting: s
+budget:
+  max_calls: 400
+methods:
+  context: F-RETRIEVE
+  unit: A-FACT
+  write: B-CRUD
+  store: C-DENSE
+  rank: E-TOPK
+  k: 10
+  pool: 50
+  order: relevance
+  answer: G-DIRECT

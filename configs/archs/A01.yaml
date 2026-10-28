@@ -1,0 +1,10 @@
+arch: A01
+parent: null
+prediction: Full S history beats closed book; may lag oracle A02.
+data:
+  setting: s
+budget:
+  max_calls: 20
+methods:
+  context: F-FULL
+  answer: G-DIRECT

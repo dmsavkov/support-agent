@@ -1,6 +1,9 @@
-"""Public view of an instance, and the gold record methods must not see."""
+"""Public view of an instance, gold, and pipeline memory types."""
 
-from dataclasses import dataclass
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime
 
 
 @dataclass(frozen=True)
@@ -37,3 +40,36 @@ class Gold:
     answer_session_ids: tuple[str, ...]
     # Original session ids aligned with PublicInstance.sessions.
     context_session_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class MemoryItem:
+    item_id: str
+    session_id: str
+    round_idx: int | None
+    date: datetime
+    date_label: str
+    key: str
+    value: str
+    source_turn_ids: tuple[str, ...]
+    kind: str
+    original_session_id: str
+    meta: dict = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class QueryPlan:
+    queries: tuple[str, ...]
+    date_range: tuple[str | None, str | None] | None = None
+    hyde_texts: tuple[str, ...] = ()
+
+
+@dataclass
+class AssembledContext:
+    memory_text: str
+    item_ids: list[str]
+    session_ids: list[str]
+    original_session_ids: list[str]
+    scores: dict[str, float]
+    truncated: bool = False
+    n_dropped: int = 0

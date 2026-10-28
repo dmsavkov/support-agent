@@ -16,9 +16,12 @@ BASE_KEYS = {
     "judge",
     "prompts",
     "output_root",
+    "cache_root",
+    "methods",
 }
 ARCH_KEYS = BASE_KEYS | {"arch", "parent", "prediction", "methods"}
 NESTED = {"data", "budget", "reader", "judge", "prompts", "methods"}
+SETTINGS = {"oracle", "s", "m"}
 
 
 class ConfigError(ValueError):
@@ -63,8 +66,23 @@ def _validate(cfg: dict) -> None:
         raise ConfigError("a fallback must not swap the reader and the judge")
     if "max_calls" not in cfg["budget"]:
         raise ConfigError("budget.max_calls is required")
+    setting = str(cfg["data"].get("setting") or "").lower()
+    if setting not in SETTINGS:
+        raise ConfigError("data.setting must be oracle, s, or m")
+    cfg["data"]["setting"] = setting
     if not str(cfg.get("prediction") or "").strip():
         cfg["prediction"] = ""
+    if "methods" not in cfg or not isinstance(cfg["methods"], dict):
+        cfg["methods"] = {}
+
+
+def history_path(root: Path, cfg: dict) -> Path:
+    setting = cfg["data"]["setting"]
+    key = {"oracle": "oracle_path", "s": "s_path", "m": "m_path"}[setting]
+    rel = cfg["data"].get(key)
+    if not rel:
+        raise ConfigError(f"data.{key} is required for setting={setting}")
+    return root / rel
 
 
 def load_run_config(root: Path, arch: str) -> dict:

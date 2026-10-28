@@ -1,4 +1,115 @@
-arch,timestamp,mode,status,n,accuracy,n_abstained,real_calls,reader_model,judge_model,prediction,run_dir
-A02,20261028_165029,fake,success,8,1.0,0,0,fake-reader,fake-judge,Upper bound on reading. Most of the 8 should be judged yes. The abstention item should be refused.,results/lme/A02/20261028_165029
-A02,20261028_165105,real,success,8,0.625,1,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1,Upper bound on reading. Most of the 8 should be judged yes. The abstention item should be refused.,results/lme/A02/20261028_165105
-A02,20261028_165357,real,success,8,0.75,1,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1,Upper bound on reading. Most of the 8 should be judged yes. The abstention item should be refused.,results/lme/A02/20261028_165357
+arch,timestamp,mode,status,setting,n,accuracy,n_abstained,real_calls,reader_model,judge_model,prediction,run_dir
+A01,20261028_214808,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Full S history beats closed book; may lag oracle A02.,results/lme/A01/20261028_214808
+A01,20261028_220010,real,success,s,8,0.75,3,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Full S history beats closed book; may lag oracle A02.,results/lme/A01/20261028_220010
+A02,20261028_165029,fake,success,,8,1.0,0,0,fake-reader,fake-judge,Upper bound on reading. Most of the 8 should be judged yes. The abstention item should be refused.,results/lme/A02/20261028_165029
+A02,20261028_165105,real,success,,8,0.625,1,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1,Upper bound on reading. Most of the 8 should be judged yes. The abstention item should be refused.,results/lme/A02/20261028_165105
+A02,20261028_165357,real,success,,8,0.75,1,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1,Upper bound on reading. Most of the 8 should be judged yes. The abstention item should be refused.,results/lme/A02/20261028_165357
+A02,20261028_214809,fake,success,oracle,8,1.0,0,0,fake-reader,fake-judge,Oracle reading ceiling. Most of 8 yes; abstention refused.,results/lme/A02/20261028_214809
+A03,20261028_214812,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,CoN+JSON on full S helps MS/TR vs A01.,results/lme/A03/20261028_214812
+A03,20261028_220132,real,success,s,8,0.75,2,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,CoN+JSON on full S helps MS/TR vs A01.,results/lme/A03/20261028_220132
+A04,20261028_214815,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Closed book near chance; abstention may still fire.,results/lme/A04/20261028_214815
+A04,20261028_215109,real,success,s,8,0.125,8,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Closed book near chance; abstention may still fire.,results/lme/A04/20261028_215109
+A05,20261028_214818,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,BM25 session retrieval beats closed book.,results/lme/A05/20261028_214818
+A05,20261028_215231,real,success,s,8,0.75,2,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,BM25 session retrieval beats closed book.,results/lme/A05/20261028_215231
+A06,20261028_214822,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Dense session retrieval beats closed book.,results/lme/A06/20261028_214822
+A06,20261028_215341,real,success,s,8,0.5,4,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Dense session retrieval beats closed book.,results/lme/A06/20261028_215341
+A07,20261028_214826,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Hybrid RRF beats BM25 or dense alone.,results/lme/A07/20261028_214826
+A07,20261028_215408,real,success,s,8,0.625,3,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Hybrid RRF beats BM25 or dense alone.,results/lme/A07/20261028_215408
+A08,20261028_214829,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Rerank improves precision over hybrid.,results/lme/A08/20261028_214829
+A08,20261028_215440,real,success,s,8,0.625,3,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Rerank improves precision over hybrid.,results/lme/A08/20261028_215440
+A09,20261028_214833,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,k=5 is the debug default; sweep later on val40.,results/lme/A09/20261028_214833
+A09,20261028_215533,real,success,s,8,0.625,3,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,k=5 is the debug default; sweep later on val40.,results/lme/A09/20261028_215533
+A10,20261028_214837,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,MMR helps MS by diversifying sessions.,results/lme/A10/20261028_214837
+A10,20261028_215645,real,success,s,8,0.625,3,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,MMR helps MS by diversifying sessions.,results/lme/A10/20261028_215645
+A11,20261028_214841,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Round unit beats session on hybrid.,results/lme/A11/20261028_214841
+A11,20261028_215713,real,success,s,8,0.625,3,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Round unit beats session on hybrid.,results/lme/A11/20261028_215713
+A12,20261028_214845,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,"User-turn unit helps SSU, may hurt SSA.",results/lme/A12/20261028_214845
+A12,20261028_215747,real,success,s,8,0.375,4,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,"User-turn unit helps SSU, may hurt SSA.",results/lme/A12/20261028_215747
+A13,20261028_214848,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Summaries lose IE detail; may help MS overview.,results/lme/A13/20261028_214848
+A13,20261028_223509,real,validation_failed,s,8,0.14285714285714285,7,80,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Summaries lose IE detail; may help MS overview.,results/lme/A13/20261028_223509
+A13,20261028_224412,real,success,s,8,0.125,8,8,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Summaries lose IE detail; may help MS overview.,results/lme/A13/20261028_224412
+A14,20261028_214851,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Fact-augmented keys improve recall.,results/lme/A14/20261028_214851
+A14,20261028_222004,real,success,s,8,0.625,3,96,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Fact-augmented keys improve recall.,results/lme/A14/20261028_222004
+A14,20261028_223117,real,success,s,8,0.625,3,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Fact-augmented keys improve recall.,results/lme/A14/20261028_223117
+A14,20261028_225252,real,success,s,8,0.625,3,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Fact-augmented keys improve recall.,results/lme/A14/20261028_225252
+A15,20261028_214855,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Facts-only hurts wording-sensitive IE.,results/lme/A15/20261028_214855
+A15,20261028_222935,real,success,s,8,0.125,8,13,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Facts-only hurts wording-sensitive IE.,results/lme/A15/20261028_222935
+A15,20261028_223135,real,success,s,8,0.125,8,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Facts-only hurts wording-sensitive IE.,results/lme/A15/20261028_223135
+A15,20261028_225415,real,success,s,8,0.125,8,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Facts-only hurts wording-sensitive IE.,results/lme/A15/20261028_225415
+A16,20261028_214858,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Date in key helps TR/KU.,results/lme/A16/20261028_214858
+A16,20261028_222952,real,success,s,8,0.125,8,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Date in key helps TR/KU.,results/lme/A16/20261028_222952
+A16,20261028_223141,real,success,s,8,0.125,8,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Date in key helps TR/KU.,results/lme/A16/20261028_223141
+A16,20261028_225432,real,success,s,8,0.125,8,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Date in key helps TR/KU.,results/lme/A16/20261028_225432
+A17,20261028_214903,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Dates-on store-all rounds aid KU/TR.,results/lme/A17/20261028_214903
+A17,20261028_215807,real,success,s,8,0.625,3,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Dates-on store-all rounds aid KU/TR.,results/lme/A17/20261028_215807
+A18,20261028_214907,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,CRUD helps KU; risk of bad deletes.,results/lme/A18/20261028_214907
+A18,20261028_224536,real,success,s,8,0.125,8,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,CRUD helps KU; risk of bad deletes.,results/lme/A18/20261028_224536
+A18,20261028_225540,real,success,s,8,0.125,8,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,CRUD helps KU; risk of bad deletes.,results/lme/A18/20261028_225540
+A19,20261028_214910,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Validity intervals keep superseded facts.,results/lme/A19/20261028_214910
+A19,20261028_224542,real,success,s,8,0.125,8,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Validity intervals keep superseded facts.,results/lme/A19/20261028_224542
+A19,20261028_225557,real,success,s,8,0.125,8,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Validity intervals keep superseded facts.,results/lme/A19/20261028_225557
+A20,20261028_214914,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Batched extract is the affordable fact baseline.,results/lme/A20/20261028_214914
+A20,20261028_222959,real,success,s,8,0.125,8,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Batched extract is the affordable fact baseline.,results/lme/A20/20261028_222959
+A20,20261028_223146,real,success,s,8,0.125,8,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Batched extract is the affordable fact baseline.,results/lme/A20/20261028_223146
+A20,20261028_225617,real,success,s,8,0.125,8,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Batched extract is the affordable fact baseline.,results/lme/A20/20261028_225617
+A21,20261028_214917,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Reflection adds notes; may help MS.,results/lme/A21/20261028_214917
+A21,20261028_223015,real,success,s,8,0.125,8,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Reflection adds notes; may help MS.,results/lme/A21/20261028_223015
+A21,20261028_223156,real,success,s,8,0.125,8,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Reflection adds notes; may help MS.,results/lme/A21/20261028_223156
+A21,20261028_225637,real,success,s,8,0.125,8,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Reflection adds notes; may help MS.,results/lme/A21/20261028_225637
+A22,20261028_214920,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Entity graph helps MS aggregation.,results/lme/A22/20261028_214920
+A22,20261028_223023,real,success,s,8,0.125,8,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Entity graph helps MS aggregation.,results/lme/A22/20261028_223023
+A22,20261028_223201,real,success,s,8,0.125,8,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Entity graph helps MS aggregation.,results/lme/A22/20261028_223201
+A22,20261028_225721,real,success,s,8,0.125,8,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Entity graph helps MS aggregation.,results/lme/A22/20261028_225721
+A23,20261028_214924,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,PPR over graph helps multi-hop MS.,results/lme/A23/20261028_214924
+A23,20261028_223030,real,success,s,8,0.125,8,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,PPR over graph helps multi-hop MS.,results/lme/A23/20261028_223030
+A23,20261028_223206,real,success,s,8,0.125,8,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,PPR over graph helps multi-hop MS.,results/lme/A23/20261028_223206
+A23,20261028_225751,real,success,s,8,0.125,8,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,PPR over graph helps multi-hop MS.,results/lme/A23/20261028_225751
+A24,20261028_214927,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Tree summaries help long histories.,results/lme/A24/20261028_214927
+A24,20261028_221659,real,success,s,8,0.5,4,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Tree summaries help long histories.,results/lme/A24/20261028_221659
+A25,20261028_214931,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Core+archival tiers help preferences.,results/lme/A25/20261028_214931
+A25,20261028_221821,real,success,s,8,0.625,3,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Core+archival tiers help preferences.,results/lme/A25/20261028_221821
+A26,20261028_214935,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,SQL-over-facts helps TR date filters.,results/lme/A26/20261028_214935
+A26,20261028_223037,real,success,s,8,0.125,8,8,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,SQL-over-facts helps TR date filters.,results/lme/A26/20261028_223037
+A26,20261028_223211,real,success,s,8,0.125,8,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,SQL-over-facts helps TR date filters.,results/lme/A26/20261028_223211
+A27,20261028_214938,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Rewrite lifts vague questions.,results/lme/A27/20261028_214938
+A27,20261028_220656,real,success,s,8,0.625,3,24,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Rewrite lifts vague questions.,results/lme/A27/20261028_220656
+A28,20261028_214942,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Time filter helps TR.,results/lme/A28/20261028_214942
+A28,20261028_220801,real,success,s,8,0.625,3,24,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Time filter helps TR.,results/lme/A28/20261028_220801
+A29,20261028_214946,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,HyDE helps paraphrase gaps.,results/lme/A29/20261028_214946
+A29,20261028_220943,real,success,s,8,0.75,2,24,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,HyDE helps paraphrase gaps.,results/lme/A29/20261028_220943
+A30,20261028_214950,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Decomposition helps MS counting.,results/lme/A30/20261028_214950
+A30,20261028_221016,real,success,s,8,0.75,2,24,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Decomposition helps MS counting.,results/lme/A30/20261028_221016
+A31,20261028_214954,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Multi-query + RRF lifts recall.,results/lme/A31/20261028_214954
+A31,20261028_221051,real,success,s,8,0.75,1,24,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Multi-query + RRF lifts recall.,results/lme/A31/20261028_221051
+A32,20261028_214958,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Chrono vs relevance order matters for KU/TR.,results/lme/A32/20261028_214958
+A32,20261028_220256,real,success,s,8,0.625,3,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Chrono vs relevance order matters for KU/TR.,results/lme/A32/20261028_220256
+A33,20261028_215001,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Edge positioning mitigates lost-in-the-middle.,results/lme/A33/20261028_215001
+A33,20261028_220324,real,success,s,8,0.625,2,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Edge positioning mitigates lost-in-the-middle.,results/lme/A33/20261028_220324
+A34,20261028_215005,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Chain-of-Note helps MS/TR reading.,results/lme/A34/20261028_215005
+A34,20261028_220415,real,success,s,8,0.5,4,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Chain-of-Note helps MS/TR reading.,results/lme/A34/20261028_220415
+A35,20261028_215009,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,JSON memory helps structured facts.,results/lme/A35/20261028_215009
+A35,20261028_220448,real,success,s,8,0.625,3,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,JSON memory helps structured facts.,results/lme/A35/20261028_220448
+A36,20261028_215013,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Question-last recite remains default; this row marks the ablation slot.,results/lme/A36/20261028_215013
+A36,20261028_220518,real,success,s,8,0.625,3,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Question-last recite remains default; this row marks the ablation slot.,results/lme/A36/20261028_220518
+A37,20261028_215017,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Compaction may drop evidence; measure survival.,results/lme/A37/20261028_215017
+A37,20261028_221126,real,validation_failed,s,2,1.0,0,3,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Compaction may drop evidence; measure survival.,results/lme/A37/20261028_221126
+A37,20261028_221350,real,success,s,8,0.625,4,24,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Compaction may drop evidence; measure survival.,results/lme/A37/20261028_221350
+A38,20261028_215021,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,CoT helps TR date arithmetic.,results/lme/A38/20261028_215021
+A38,20261028_221133,real,success,s,8,0.625,3,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,CoT helps TR date arithmetic.,results/lme/A38/20261028_221133
+A39,20261028_215025,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Verbal confidence abstain improves risk-coverage.,results/lme/A39/20261028_215025
+A39,20261028_221159,real,success,s,8,0.625,3,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Verbal confidence abstain improves risk-coverage.,results/lme/A39/20261028_221159
+A40,20261028_215028,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Self-consistency n=3; debug8 only.,results/lme/A40/20261028_215028
+A40,20261028_221225,real,validation_failed,s,4,0.6666666666666666,1,12,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Self-consistency n=3; debug8 only.,results/lme/A40/20261028_221225
+A40,20261028_221520,real,success,s,8,0.5,4,32,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Self-consistency n=3; debug8 only.,results/lme/A40/20261028_221520
+A41,20261028_215032,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Retrieval-score abstain is free and calibrated later.,results/lme/A41/20261028_215032
+A41,20261028_220633,real,success,s,8,0.125,8,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Retrieval-score abstain is free and calibrated later.,results/lme/A41/20261028_220633
+A42,20261028_215036,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Full cheap recipe: factkey+hybrid+rerank+time+CoN.,results/lme/A42/20261028_215036
+A42,20261028_223217,real,success,s,8,0.625,2,11,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Full cheap recipe: factkey+hybrid+rerank+time+CoN.,results/lme/A42/20261028_223217
+A43,20261028_215040,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,A42 + validity CRUD.,results/lme/A43/20261028_215040
+A43,20261028_224548,real,success,s,8,0.125,8,8,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,A42 + validity CRUD.,results/lme/A43/20261028_224548
+A44,20261028_215043,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Full system with verbal abstain.,results/lme/A44/20261028_215043
+A44,20261028_224600,real,success,s,8,0.125,8,8,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Full system with verbal abstain.,results/lme/A44/20261028_224600
+A45,20261028_215046,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Cheap-write full system on S (catalogue M deferred).,results/lme/A45/20261028_215046
+A45,20261028_223242,real,success,s,8,0.625,2,9,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Cheap-write full system on S (catalogue M deferred).,results/lme/A45/20261028_223242
+A46,20261028_215050,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Graph + rewrite + abstain.,results/lme/A46/20261028_215050
+A46,20261028_223401,real,success,s,8,0.125,8,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Graph + rewrite + abstain.,results/lme/A46/20261028_223401

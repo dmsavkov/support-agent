@@ -1,0 +1,20 @@
+arch: A26
+parent: A16
+prediction: SQL-over-facts helps TR date filters.
+data:
+  setting: s
+budget:
+  max_calls: 120
+methods:
+  context: F-RETRIEVE
+  unit: A-KVTIME
+  write: B-EXTRACT
+  batch: true
+  batch_n: 5
+  store: C-TABLE
+  query: D-TIME
+  rank: E-TOPK
+  k: 10
+  pool: 50
+  order: chrono
+  answer: G-DIRECT

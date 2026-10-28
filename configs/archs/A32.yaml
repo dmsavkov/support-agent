@@ -1,0 +1,17 @@
+arch: A32
+parent: A07
+prediction: Chrono vs relevance order matters for KU/TR.
+data:
+  setting: s
+budget:
+  max_calls: 20
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 5
+  pool: 50
+  order: chrono
+  answer: G-DIRECT

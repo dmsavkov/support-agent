@@ -1,0 +1,18 @@
+arch: A25
+parent: A11
+prediction: Core+archival tiers help preferences.
+data:
+  setting: s
+budget:
+  max_calls: 40
+methods:
+  context: F-RETRIEVE
+  unit: A-ROUND
+  write: B-STOREALL
+  tiers: true
+  store: C-TIERS
+  rank: E-RRF
+  k: 5
+  pool: 50
+  order: relevance
+  answer: G-DIRECT

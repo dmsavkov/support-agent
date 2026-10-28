@@ -1,0 +1,10 @@
+arch: A04
+parent: null
+prediction: Closed book near chance; abstention may still fire.
+data:
+  setting: s
+budget:
+  max_calls: 20
+methods:
+  context: F-NONE
+  answer: G-DIRECT
