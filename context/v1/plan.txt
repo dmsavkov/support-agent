@@ -1,0 +1,68 @@
+- we test upt to real 8 debug runs. Not more. It's called debug gate. 
+```
+Use a different model as the judge than as the reader. A model judging its own answers tends to be lenient with its own mistakes and wording, which inflates your scores. It costs nothing to split them here, since both are free.
+
+My suggestion:
+
+Reader: Nemotron 3.5 Super. It has a 1M context, so full-history baselines on S fit, and it's the most used on that list.
+Judge: Laguna S 2.1 or Inkling. These are from different companies, so their biases are different from the reader's. The judge's task is easy (does this answer match the gold answer?), so a smaller model is fine.
+Before you trust the judge, check it once. Take about 30 answers, mark them correct or wrong yourself, and compare with the judge. If it agrees on about 90% or more, keep it. If not, try the other one. Most of the disagreements will be on abstention and temporal questions, so include some of those.
+
+Two cautions about free models:
+
+Free models on OpenRouter can be changed, rate-limited or removed without notice. Pin the exact model ID in each run's log, and rerun the baseline if the model changes.
+Free endpoints may log your prompts. That doesn't matter for LongMemEval, but keep it in mind for private data later.
+```
+- We need to carefully create it with R DRIs, first trials to actually ensure that the API works maybe some more clear goals during the tests and so on. The loop shouldn't break abruptly. 
+- `OPENROUTER_API_KEY` should already exist locally in and in the cloud
+
+```
+# fix_plan.md  (prioritized, ≤30 lines, delete when done)
+1. [R2] <next item>
+2. [bug] <found in loop 14, file:line>
+SPEC-CHANGE? R1 conflicts with <observation>, awaiting approval
+````
+- I need a main plan mb and an additional fix_plan.md which will be spanned with changes and considered when reflecting onthe goal. 
+
+
+```
+1. Gitignored files. The cloud VM clones only what's committed, so anything gitignored isn't there. A private repo shared with Cursor works for most of it: code, specs, docs and small data. Large or sensitive files get downloaded in the install step with a token kept in Cursor Secrets, and .env values go in Secrets too. Just keep the held-out answers and the grader out of the repo, even a private one, because the agent can read everything in it.
+```
+Cursor in cloud and specs: look at "D:\Coding\VSCFiles\IndependentProjects\AI\support-agent\context\v1\cursor-cloud-subagents-specdrift.md". I don't know how the COVID server in the cloud works, so this is just like collaboration which I got from another agent. I'm not sure how it fits in our picture, I'm not sure what is actually correct and what we just accept and do as ease. I guess you should help me figure out how it works and explicitly like maybe provide some suggestions on how to set up it effectively.
+
+
+Our loop: 
+```
+It's actually interesting because I thought I will have a single like agent for all execution and this agent will be like the main one and we will actually instruct other sub-agents to first of all check the results after we do some run. I would like to do some analytics about this validation loop being completed and actually without bias checking is it correct, like checking it on sanity. Is it like an opportunized way or there is something better in this case? Secondly, I thought maybe I need a second sub-agent or I don't need it at all. And the purpose of this sub-agent would be to go over what we currently have, the plan itself and controlling like the specification between the main executor model and the specification itself and actually updating this fixed plan. But lastly I explicitly tell you that I thought that my main agent will execute it all with instead of like spanning sub-agents for each of the items in the plan. I think that it's good enough for the beginning because spanning parallel sub-agents for every part of the plan is maybe an overkill without like much benefits at this moment.
+
+Yes, that's the better split. The executor updates fix_plan.md as part of every loop, since it has the freshest context. The spec keeper only audits every N items, to catch stalls and drift the executor can't see from inside its own work.
+
+How the executor does it. Make it a required step in the loop, not something it decides to do. Put this in AGENTS.md, or in the loop prompt you reuse every run:
+
+After each item, before committing:
+1. Remove the finished item from fix_plan.md (or mark it done with the commit's R-id).
+2. Add every new bug or gap you found as a new line: [bug|gap] <what>, <file:line>, <R-id>.
+3. If an item is blocked, mark it BLOCKED: <reason> and move to the next one. Never silently skip it.
+4. If the code needs to disagree with plan.md, add SPEC-CHANGE? <what/why>. Never edit plan.md yourself.
+5. Keep the list prioritized and under 30 lines; merge duplicates.
+6. Commit the code and fix_plan.md together in one commit.
+
+Step 6 matters most: committing both together means git history shows exactly how the plan moved with each change.
+
+What the auditor adds every N items. Give it plan.md, fix_plan.md, git log and the test results. It flags four things:
+
+items stuck on BLOCKED or reopened several times, which are your stalls
+requirements in plan.md with no item and no passing test
+items with no matching requirement, which is scope creep
+an executor that ticks items done without evidence
+It returns a short report, and you or the executor apply its proposed changes. That way only one agent writes to the file at a time.
+
+A cheap first check on the executor: read the fix_plan.md diffs in the first 5–10 commits. If new bugs never show up there, it's hiding them rather than recording them, and your loop instructions need tightening.
+```
+
+- THe project directional plan is "D:\Coding\VSCFiles\IndependentProjects\AI\support-agent\context\v1\spec.html" and additional insights, theory about stuff lives in "D:\Coding\VSCFiles\IndependentProjects\AI\support-agent\context\v1\METHODS.md". 
+- I probalby also need to createdefinitions for subagents. And put to D:\Coding\VSCFiles\IndependentProjects\AI\support-agent\.cursor\agents.
+- I think we can use the entire D:\Coding\VSCFiles\IndependentProjects\AI\support-agent\project-intelligence\v1 for external handoffs like plan, fixes and so on. Mb, even creating one subfolder for the stuff given by the test results reviewer model.
+- Btw, potentially subagents shoudl receive the spec data, mb some theory and so on. Not sure what and how tho.
+- Gitignores real stuff!! That's bad. I probably should loosen gitignore to only exclude hard folders as data, results and so on. I already tried it like this. The catch would be to exclude plan files - agnet will not be able to handle it. 
+- I think that I right now set up the cloud in the cursor already. You should probably have some files. Maybe the GitHub repository will be loaded. I don't know which files do you have and which ones are available locally. maybe you actually can switch between both of them and handle it via GitHub.
