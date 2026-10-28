@@ -1,6 +1,6 @@
 # Stage 1 — debug gate on real oracle questions
 
-Status: plan updated 2026-10-28 after review. Spec stays `context/v1/spec.html`. Method detail stays `context/v1/METHODS.md`. This file is the contract for the first stage. `context/v1/plan.txt` stays your notes.
+Status: done 2026-10-28. Accepted run `results/lme/A02/20261028_165357` (6/8). The next contract is `project-intelligence/v1/STAGE2.md`. Spec stays `context/v1/spec.html`. Method detail stays `context/v1/METHODS.md`. This file is the record of the first stage. `context/v1/plan.txt` stays your notes.
 
 ## Done when
 
