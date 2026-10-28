@@ -66,6 +66,8 @@ def test_public_view_strips_gold_and_sorts_sessions():
 def test_parse_reader_and_judge_label():
     answer, cited, fallback = parse_reader("notes\nANSWER: blue bike\nEVIDENCE: s000")
     assert (answer, cited, fallback) == ("blue bike", "s000", False)
+    answer, cited, fallback = parse_reader("ANSWER: line one\nline two\nEVIDENCE: s000")
+    assert (answer, cited, fallback) == ("line one\nline two", "s000", False)
     answer, _cited, fallback = parse_reader("no label here")
     assert answer == "no label here" and fallback is True
     assert judge_label("Yes") is True

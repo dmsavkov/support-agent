@@ -4,17 +4,23 @@ import re
 
 from lme.prompts import ABSTAIN_TEXT
 
-_ANSWER = re.compile(r"ANSWER:\s*(.*)")
-_EVIDENCE = re.compile(r"EVIDENCE:\s*(.*)")
+_ANSWER = re.compile(r"ANSWER:\s*(.*?)(?:\n\s*EVIDENCE:|$)", re.DOTALL)
+_EVIDENCE = re.compile(r"EVIDENCE:\s*(.*)", re.DOTALL)
+_THINK = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 
 
 def parse_reader(text: str) -> tuple[str, str, bool]:
-    """Return answer, evidence citation, and whether the ANSWER label was missing."""
-    match = _ANSWER.search(text or "")
-    evidence = _EVIDENCE.search(text or "")
+    """Return answer, evidence citation, and whether the ANSWER label was missing.
+
+    The answer may span lines until the EVIDENCE label. A single-line match would
+    drop the rest of a multi-line answer before the judge sees it.
+    """
+    cleaned = _THINK.sub("", text or "").strip()
+    match = _ANSWER.search(cleaned)
+    evidence = _EVIDENCE.search(cleaned)
     cited = evidence.group(1).strip() if evidence else ""
     if match is None:
-        lines = [line.strip() for line in (text or "").splitlines() if line.strip()]
+        lines = [line.strip() for line in cleaned.splitlines() if line.strip()]
         return (lines[-1] if lines else ""), cited, True
     return match.group(1).strip(), cited, False
 

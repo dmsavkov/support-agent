@@ -89,6 +89,7 @@ def execute(root: Path, arch: str, mode: str, *, llm=None) -> Path:
             "question": public.question,
             "gold": gold.answer,
             "answer": None,
+            "reader_raw": None,
             "evidence_cited": "",
             "parse_fallback": False,
             "judge_label": None,
@@ -129,6 +130,7 @@ def execute(root: Path, arch: str, mode: str, *, llm=None) -> Path:
             row.update(
                 {
                     "answer": answer,
+                    "reader_raw": reader.text,
                     "evidence_cited": cited,
                     "parse_fallback": parse_fallback,
                     "judge_label": judge_label(judged.text),

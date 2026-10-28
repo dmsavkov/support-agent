@@ -1,2 +1,4 @@
 arch,timestamp,mode,status,n,accuracy,n_abstained,real_calls,reader_model,judge_model,prediction,run_dir
 A02,20261028_165029,fake,success,8,1.0,0,0,fake-reader,fake-judge,Upper bound on reading. Most of the 8 should be judged yes. The abstention item should be refused.,results/lme/A02/20261028_165029
+A02,20261028_165105,real,success,8,0.625,1,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1,Upper bound on reading. Most of the 8 should be judged yes. The abstention item should be refused.,results/lme/A02/20261028_165105
+A02,20261028_165357,real,success,8,0.75,1,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1,Upper bound on reading. Most of the 8 should be judged yes. The abstention item should be refused.,results/lme/A02/20261028_165357
