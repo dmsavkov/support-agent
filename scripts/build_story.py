@@ -45,7 +45,6 @@ def main() -> None:
                 "recall": metrics.get("recall_mean_non_abs"),
                 "prediction": m.get("prediction") or "",
                 "dir": str(mpath.parent.relative_to(ROOT)),
-                "has_analyst": (mpath.parent / "analyst.md").exists(),
                 "rows": [
                     {
                         "qid": r.get("question_id"),
@@ -81,15 +80,11 @@ def main() -> None:
             run["judge_model"] = rejudge.get("judge_model")
             run["setting"] = "oracle"
 
-    planners = [
-        {"path": str(path.relative_to(ROOT)), "name": path.name}
-        for path in sorted((ROOT / "results/planner").glob("*.md"))
+    audits = [
+        {"path": str(path.relative_to(ROOT)), "name": path.name, "stage": path.parent.parent.name}
+        for path in sorted((ROOT / "spec" / "stages").glob("*/audits/*.md"))
+        if path.name != ".gitkeep"
     ]
-    analysts = []
-    for run in board:
-        ap = Path(run["dir"]) / "analyst.md"
-        if ap.exists():
-            analysts.append({"arch": run["arch"], "path": str(ap), "head": ap.read_text()[:300]})
 
     data = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -98,8 +93,7 @@ def main() -> None:
         "set": "debug8",
         "a02_rejudge": rejudge,
         "board": board,
-        "planners": planners,
-        "analysts": analysts,
+        "audits": audits,
     }
     payload = json.dumps(data, ensure_ascii=False)
 
@@ -239,7 +233,7 @@ footer {{ padding:2rem 6vw; color:var(--muted); font-size:.9rem; border-top:1px 
 </section>
 <section id="board">
   <h2>Scoreboard</h2>
-  <p class="sub">A02 is the oracle ceiling (re-judged free = {esc(rejudge['accuracy'] if rejudge else 'n/a')}). It is not in the S average. A26 awaits the next UTC budget day for a live reader/judge replay.</p>
+  <p class="sub">A02 is the oracle ceiling (re-judged free = {esc(rejudge['accuracy'] if rejudge else 'n/a')}). It is not in the S average.</p>
   <table>
     <thead><tr><th>Arch</th><th>Setting</th><th>Acc</th><th>Recall</th><th>Calls</th><th>Judge</th><th></th></tr></thead>
     <tbody>
@@ -264,8 +258,8 @@ footer {{ padding:2rem 6vw; color:var(--muted); font-size:.9rem; border-top:1px 
   {''.join(miss_blocks) or '<p>No misses recorded.</p>'}
 </section>
 <section id="agents">
-  <h2>What the subagents said</h2>
-  <p class="sub">Analyst reports in each run folder. Planner reports under <code>results/planner/</code>.</p>
+  <h2>Audits</h2>
+  <p class="sub">Reports under <code>spec/stages/&lt;stage&gt;/audits/</code> from <code>audit-experiment-results</code> / <code>audit-trajectory</code>.</p>
   <div class="flags" id="planner-flags"></div>
 </section>
 <section id="not-run">
@@ -295,9 +289,8 @@ document.querySelectorAll('button[data-open]').forEach(btn => {{
   }});
 }});
 const lines = [];
-(DATA.planners || []).forEach(p => lines.push('planner: ' + p.path));
-(DATA.analysts || []).forEach(a => lines.push('analyst ' + a.arch + ': ' + a.path));
-document.getElementById('planner-flags').textContent = lines.join('\\n') || 'No reports yet.';
+(DATA.audits || []).forEach(a => lines.push(a.stage + ': ' + a.path));
+document.getElementById('planner-flags').textContent = lines.join('\\n') || 'No audit reports yet.';
 </script>
 </body>
 </html>
@@ -305,7 +298,7 @@ document.getElementById('planner-flags').textContent = lines.join('\\n') || 'No 
     out = ROOT / "analysis" / "story" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
-    print(f"wrote {out} bytes={out.stat().st_size} board={len(board)} analysts={len(analysts)}")
+    print(f"wrote {out} bytes={out.stat().st_size} board={len(board)} audits={len(audits)}")
 
 
 if __name__ == "__main__":
