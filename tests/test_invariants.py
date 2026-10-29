@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_writer_uses_writer_config():
     base = yaml.safe_load((ROOT / "configs" / "base.yaml").read_text())
-    assert base["writer"]["max_tokens"] == 4000
+    assert base["writer"]["max_tokens"] == 8000
     assert base["reader"]["max_tokens"] == 600
     assert base["query"]["max_tokens"] == 400
     llm = FakeLLM()
@@ -49,7 +49,7 @@ def test_writer_uses_writer_config():
         temperature=0,
         stats=stats,
     )
-    assert llm.last_max_tokens["write"] == 4000
+    assert llm.last_max_tokens["write"] == 8000
     assert stats.parse_ok >= 1
 
 
@@ -83,7 +83,7 @@ def test_writer_parse_failure_counts():
         inst,
         {"unit": "A-FACT", "write": "B-BATCH", "batch": True, "batch_n": 5, "context": "F-RETRIEVE"},
         model="x",
-        max_tokens=4000,
+        max_tokens=8000,
         temperature=0,
         stats=stats,
     )
@@ -212,7 +212,7 @@ def test_no_positional_fallback_empty_retrieval():
         {"context": "F-RETRIEVE", "unit": "A-FACT", "write": "B-BATCH", "batch": True, "store": "C-BM25", "rank": "E-TOPK", "k": 5},
         reader_model="r",
         write_model="w",
-        max_tokens=4000,
+        max_tokens=8000,
         temperature=0,
     )
     assert pipe.retrieval_empty is True

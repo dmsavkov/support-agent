@@ -1,0 +1,27 @@
+{
+  "n": 1,
+  "n_scored": 1,
+  "n_correct": 0,
+  "accuracy": 0.0,
+  "accuracy_all": 0.0,
+  "accuracy_scored": 0.0,
+  "n_abstained": 1,
+  "n_parse_fallback": 0,
+  "n_errors": 0,
+  "recall_mean_non_abs": 0.0,
+  "retrieval_fail": 1,
+  "reading_fail": 0,
+  "by_ability": {
+    "IE": {
+      "n": 1,
+      "accuracy": 0.0
+    }
+  },
+  "real_calls": 5,
+  "estimated_calls": 13,
+  "writer_calls": 11,
+  "writer_parse_ok": 9,
+  "writer_parse_fail": 2,
+  "writer_items": 411,
+  "writer_truncated": 2
+}

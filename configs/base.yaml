@@ -22,11 +22,12 @@ reader:
     - nvidia/nemotron-3.5-super-vl
 writer:
   model: nvidia/nemotron-3.5-super-vl:free
-  max_tokens: 4000
+  max_tokens: 8000
   fallbacks:
     - nvidia/nemotron-3.5-super-vl
 query:
   max_tokens: 400
+
 judge:
   # Stage 2 judge. Free route of Laguna S. The paid id is the same model and
   # is used only after a transport or billing error, never after a "no" label.
@@ -52,4 +53,4 @@ methods:
   answer: G-DIRECT
   k: 5
   pool: 50
-  batch_n: 5
+  batch_n: 3

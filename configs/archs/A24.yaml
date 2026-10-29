@@ -12,7 +12,7 @@ methods:
   store: C-TREE
   tree: true
   batch: true
-  batch_n: 5
+  batch_n: 3
   rank: E-TOPK
   k: 5
   pool: 50

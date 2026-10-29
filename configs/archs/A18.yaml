@@ -10,7 +10,7 @@ methods:
   unit: A-FACT
   write: B-CRUD
   batch: true
-  batch_n: 5
+  batch_n: 3
   store: C-DENSE
   rank: E-TOPK
   k: 10

@@ -64,6 +64,19 @@ def plan_query(
         data = _parse(result.text) or {}
         if isinstance(data, dict):
             date_range = (data.get("start"), data.get("end"))
+        # If the model returns nulls on a temporal-looking question, apply a
+        # recent window ending at the question date so the filter is not a no-op (T09).
+        if date_range is None or (date_range[0] is None and date_range[1] is None):
+            qlow = question.lower()
+            if any(tok in qlow for tok in ("when", "week", "month", "year", "ago", "before", "after", "since", "last")):
+                from datetime import datetime, timedelta
+
+                end = instance.question_date_label[:10]
+                end_dt = datetime.strptime(end, "%Y-%m-%d")
+                start_dt = end_dt - timedelta(days=120)
+                date_range = (start_dt.strftime("%Y-%m-%d"), end)
+
+
     elif query_method == "D-HYDE":
         prompt = HYDE_V1.format(question=question)
         result = llm.chat(

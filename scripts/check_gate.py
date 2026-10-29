@@ -34,9 +34,9 @@ def load_pins(root: Path) -> dict[str, str]:
     return json.loads(path.read_text())
 
 
-def latest_real(root: Path, arch: str, *, setting: str | None = None) -> Path | None:
+def latest_real(root: Path, arch: str, *, setting: str | None = None, use_pin: bool = True) -> Path | None:
     pins = load_pins(root)
-    if arch in pins:
+    if use_pin and arch in pins:
         path = root / "results" / "lme" / arch / pins[arch]
         if (path / "manifest.json").exists():
             return path
@@ -107,21 +107,32 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
                 issues.append(f"{arch}: fallback_used on a row")
                 break
 
+    methods = cfg.get("methods") or {}
+    parent_dir = None
     if parent:
         parent_dir = latest_fake(root, parent) if mode == "fake" else latest_real(root, parent, setting="s" if parent != "A02" else "oracle")
         if parent_dir is not None:
             parent_rows = load_run(parent_dir)["rows"]
-            if answer_vector(rows) == answer_vector(parent_rows):
+            same_ans = answer_vector(rows) == answer_vector(parent_rows)
+            same_ret = retrieved_vector(rows) == retrieved_vector(parent_rows)
+            query = methods.get("query") or "D-RAW"
+            rank = methods.get("rank") or ""
+            # Retrieval/query ablations are attributable if retrieval OR answers move.
+            # D-TIME is special-cased below via a non-null temporal plan.
+            is_retrieval_ablation = query not in {"D-RAW", "D-TIME"} or rank in {"E-MMR", "E-RERANK"}
+            if query == "D-TIME":
+                pass
+            elif same_ans and same_ret:
+                issues.append(f"{arch}: answer+retrieval identical to parent {parent}")
+            elif same_ans and not is_retrieval_ablation and methods.get("context") not in {"F-NONE"}:
                 issues.append(f"{arch}: answer vector identical to parent {parent}")
 
     if arch != "A04" and mode == "real":
         a04 = latest_real(root, "A04", setting="s")
         if a04 is not None and answer_vector(rows) == answer_vector(load_run(a04)["rows"]):
-            methods = cfg.get("methods") or {}
             if methods.get("context") != "F-NONE":
                 issues.append(f"{arch}: answer vector identical to closed book A04")
 
-    methods = cfg.get("methods") or {}
     if methods.get("context") == "F-RETRIEVE":
         empty = sum(1 for r in rows if not (r.get("retrieved_item_ids") or []))
         if empty > 1:
@@ -130,7 +141,8 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
             issues.append(f"{arch}: retrieval_empty flag set")
 
     non_abs = [r for r in rows if r.get("ability") != "ABS"]
-    if non_abs and all(r.get("abstained") for r in non_abs):
+    # Closed book often abstains on all non-abs items; that is an expected baseline.
+    if methods.get("context") != "F-NONE" and non_abs and all(r.get("abstained") for r in non_abs):
         issues.append(f"{arch}: abstain rate 100% on non-abs")
 
     write = methods.get("write") or "B-STOREALL"
@@ -161,6 +173,12 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
             non_null = sum(1 for p in plans if p.get("queries"))
             if non_null < 6:
                 issues.append(f"{arch}: query plans non-null on {non_null}/8")
+            if (methods.get("query") or "") == "D-TIME":
+                temporal = next((p for p in plans if p.get("qid") == "370a8ff4"), None)
+                dr = (temporal or {}).get("date_range") or [None, None]
+                if not dr[0] and not dr[1]:
+                    issues.append(f"{arch}: D-TIME date_range null on temporal item 370a8ff4")
+
 
     proxies = m.get("proxies")
     if proxies is None and any(

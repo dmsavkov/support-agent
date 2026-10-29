@@ -10,7 +10,7 @@ methods:
   unit: A-FACT
   write: B-EXTRACT
   batch: true
-  batch_n: 5
+  batch_n: 3
   validity: true
   store: C-GRAPH
   rank: E-TOPK

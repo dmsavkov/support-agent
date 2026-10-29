@@ -10,7 +10,7 @@ methods:
   unit: A-KVTIME
   write: B-EXTRACT
   batch: true
-  batch_n: 5
+  batch_n: 3
   store: C-HYBRID
   rank: E-RRF
   k: 10
