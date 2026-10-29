@@ -118,10 +118,10 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
             query = methods.get("query") or "D-RAW"
             rank = methods.get("rank") or ""
             # Retrieval/query ablations are attributable if retrieval OR answers move.
-            # D-TIME is special-cased below via a non-null temporal plan.
-            is_retrieval_ablation = query not in {"D-RAW", "D-TIME"} or rank in {"E-MMR", "E-RERANK"}
-            if query == "D-TIME":
-                pass
+            # D-TIME must change retrieval vs parent (brief stop); date_range alone is not enough.
+            is_retrieval_ablation = query not in {"D-RAW"} or rank in {"E-MMR", "E-RERANK"}
+            if query == "D-TIME" and same_ret:
+                issues.append(f"{arch}: D-TIME retrieval identical to parent {parent}")
             elif same_ans and same_ret:
                 issues.append(f"{arch}: answer+retrieval identical to parent {parent}")
             elif same_ans and not is_retrieval_ablation and methods.get("context") not in {"F-NONE"}:
@@ -181,12 +181,12 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
 
 
     proxies = m.get("proxies")
-    if proxies is None and any(
-        x in str(methods.get("store")) + str(methods.get("rank"))
-        for x in ("C-DENSE", "C-HYBRID", "E-RERANK", "C-GRAPH")
-    ):
-        if mode == "real":
-            issues.append(f"{arch}: proxies missing from manifest")
+    needs_proxy = any(
+        x in str(methods.get("store") or "") + str(methods.get("rank") or "")
+        for x in ("C-DENSE", "C-HYBRID", "C-TIERS", "C-TREE", "E-RERANK", "C-GRAPH")
+    ) and methods.get("context") not in {"F-FULL", "F-ORACLE", "F-NONE"}
+    if needs_proxy and mode == "real" and not proxies:
+        issues.append(f"{arch}: proxies missing from manifest")
 
     return issues
 

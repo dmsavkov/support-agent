@@ -28,11 +28,36 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 
 ## W2 group loop (2026-10-29 UTC day, budget ended at 937/950)
 - [done] Canaries A15/A18/A13/A22/A41/A40 (writers ok after batch_n=3; A41 confidence works).
-- [done] G1–G4 full real debug8 pinned in `results/lme/gate_s02.json`; `check_gate` OK for G1–G4 (0 issues each).
+- [done] G1–G4 full real debug8 pinned in `results/lme/gate_s02.json`.
 - [partial] G5 started A32–A33; remaining A34–A37 + G6–G9 blocked on daily cap.
-- [ ] Formal `audit-experiment-results` / `audit-trajectory` **once per group after that group's gate** (orchestration). G1–G4 were run without these blocking audits (budget race). Catch-up cloud auditors ([Audit G1–G2](bc-06ed8156-66d5-584a-9e57-399bed5c6151), [Audit G3–G4](bc-38b87837-be9e-5e07-82e7-45849fcaa56f)) returned empty transcripts — **do not treat as done**. On resume: audit G1→G2→G3→G4 in order (save reports + fix_plan verdicts), then continue G5–G9 with audit after each group.
-- [ ] G5–G9 real runs after UTC midnight.
-- [ ] EXPERIMENTS rows after audits (draft pending-audit rows noted; correction INVALID row written).
+- [done] G1–G2 `audit-experiment-results` saved. Source: [Audit G1–G2 pinned runs](bc-06ed8156-66d5-584a-9e57-399bed5c6151). Verdict TRUSTWORTHY WITH CAVEATS.
+- [done] G3–G4 `audit-experiment-results` saved. Source: [Audit G3–G4 pinned runs](bc-38b87837-be9e-5e07-82e7-45849fcaa56f). Verdict **NOT TRUSTWORTHY** (A25 PROXY, A28=A07).
+- [ ] G1–G4 `audit-trajectory` still outstanding.
+- [ ] G5–G9 real runs after UTC midnight; **audit after each group before the next** (no skip).
+- [partial] EXPERIMENTS: G1–G2 promoted with caveats; G3–G4 partial log (hold A28; A25 relabeled).
+
+### Audit dispositions — G1–G2 (from experiment audit)
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A03 `json:true` inert on F-FULL | BLOCKING | **CONFIRMED** | **(A)** Log A03 pin as **CoN-only**; JSON no-op on F-FULL. No JSON attribution from this pin. Defer path fix+rerun (~16 calls) until claiming JSON-on-full; not required to continue. |
+| #2 G1 manifests false `dense=hash256` | MAJOR | **CONFIRMED** | Code `proxies_for` fixed; ledger PROXY empty for A01–A04. Stale pin manifests noted. |
+| #3 `answer_*` in stored id fields | MINOR | **CONFIRMED** | Do not block logging; remap later (T28). |
+| #4 A10 λ pin 0.7 ≠ YAML 0.35 | MAJOR | **CONFIRMED** | Log λ=**0.7**; aligned `configs/archs/A10.yaml` to 0.7 to match pin. |
+| #5 G2 PROXY must stay in ledger | MAJOR if omitted | **CONFIRMED** | Keep PROXY labels on A06–A10 rows. |
+| #6 Answer vectors close; retrieval is signal | NOTE | **CONFIRMED** | No ranking claims from 1/8 on n=8. |
+| #7 pin git_sha ≠ later handoff | NOTE | **CONFIRMED** | Reproduce from run commit + resolved config. |
+| #8 Pending-audit draft rows | NOTE | **CONFIRMED** | Promote G1–G2 now with caveats above. |
+
+### Audit dispositions — G3–G4 (from experiment audit)
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A25 `proxies: []` with C-TIERS/hash dense | BLOCKING | **CONFIRMED** | Relabeled pin manifest to `dense=hash256` + note. Tightened `check_gate` for C-TIERS/C-TREE and empty proxy lists. Positional core `s000#r0..r2` noted (NOTE #2); not preference-aware. |
+| #2 A28 retrieval identical to A07 | BLOCKING | **CONFIRMED** | **Do not log A28 as D-TIME success.** Attribution-failed / T09 open. Gate now fails D-TIME when retrieval==parent. Cold rerun+tighter window after budget before any positive claim. |
+| #3 A28 warm query cache pin | MAJOR | **CONFIRMED** | Prefer cold pin after cache bump when re-running A28. |
+| #4 HyDE texts omitted from query.jsonl | MINOR | **CONFIRMED** | Log `hyde_texts` later; A29 still attributable via calls+retrieval move. |
+| #5 Gate missed A25/A28; brief/gate diverge | MAJOR | **CONFIRMED** | Gate tightened (above). Group gate JSONs present after re-check: G3=0, G4=1 (A28). |
+| #6 pin git_sha ≠ handoff | MINOR | **CONFIRMED** | Cite run `git_sha` in ledger. |
+| Partial log OK? | — | **CONFIRMED** | Log A11/A12/A17 and A27/A29/A30/A31; hold A28; A25 only with PROXY+core note. Group verdict remains NOT TRUSTWORTHY until A28 fixed. |
 
 ## W3 closeout
 - [done] T25 correction row `stage2-S-debug8-INVALID`.
