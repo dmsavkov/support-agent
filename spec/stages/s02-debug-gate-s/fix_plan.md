@@ -1,9 +1,10 @@
 # fix_plan — s02-debug-gate-s
 
-Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-dataset-settings.md`. Issues: `context/v1/HANDOFF-technical-issues-stage2.md`.
+Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-dataset-settings.md`. Issues: `context/v1/HANDOFF-technical-issues-stage2.md`. Brief/orchestration: this folder (human commit `c1926d7`).
 
 ## Prior Gate 1 (INVALID as method evidence)
-1–8. [done historically] phases A–D, reorg, B-CRUD batch. Superseded by HANDOFF T01–T11.
+1. [done] Phase A–D historically (S setting, Gate0/1, story, reorg, B-CRUD batch).
+2. [superseded] Those real runs are **not attributable** (HANDOFF T01–T11). Correction row `stage2-S-debug8-INVALID` written.
 
 SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 - A03 on S (catalogue: oracle).
@@ -11,7 +12,7 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 - T30 CRUD related-fact retrieval (not first-40 only) — recorded here.
 
 ## Prep
-- [done] P1–P5 plan freeze, spec.mdc patch, flat audits, ARCHITECTURE.
+- [done] P1–P5 plan freeze, spec.mdc patch, flat audits, ARCHITECTURE (merged via #6).
 
 ## W1 code prerequisites
 - [done] T32 invariants + `scripts/check_gate.py` (fails on pre-fix results; planted-bug note in audits/).
@@ -28,7 +29,7 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 - [done] Canaries A15/A18/A13/A22/A41/A40 (writers ok after batch_n=3; A41 confidence works).
 - [done] G1–G4 full real debug8 pinned in `results/lme/gate_s02.json`; `check_gate` OK for G1–G4.
 - [partial] G5 started A32–A33; remaining A34–A37 + G6–G9 blocked on daily cap.
-- [ ] Formal `audit-experiment-results` / `audit-trajectory` per group (G1–G4 pending save).
+- [ ] Formal `audit-experiment-results` / `audit-trajectory` per group (G1–G4 next).
 - [ ] G5–G9 real runs after UTC midnight.
 - [ ] EXPERIMENTS rows after audits (draft pending-audit rows noted; correction INVALID row written).
 
