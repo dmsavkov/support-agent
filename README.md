@@ -1,6 +1,11 @@
 # support-agent
 
-LongMemEval harness. Stage 1 (oracle A02) is frozen in `project-intelligence/stage1/`. The live contract is `project-intelligence/stage2/STAGE.md`: all 46 architectures on history setting S, debug 8.
+LongMemEval harness.
+
+- **Domain contract:** `context/v1/` (`spec.html`, `METHODS.md`, `DECISION-001-dataset-settings.md`)
+- **Process / stages:** `spec/` (see `.cursor/rules/spec.mdc`)
+- **Live stage:** `spec/stages/s02-debug-gate-s/` (debug gate on S, 46 architectures)
+- **Frozen:** `spec/stages/s01-debug-gate-oracle/`
 
 ```bash
 python3 -m venv .venv
@@ -10,6 +15,7 @@ python3 -m venv .venv
 .venv/bin/python -m lme.runner --arch A02 --mode real
 .venv/bin/python -m analysis.leaderboard
 .venv/bin/python -m analysis.dashboard.server
+.venv/bin/python scripts/build_story.py
 ```
 
-The oracle file belongs in `data/` and is not committed. Run folders under `results/lme/` are committed. `OPENROUTER_API_KEY` comes from the environment.
+The oracle/S files belong in `data/` and are not committed. Run folders under `results/lme/` are committed. Audit reports live under `spec/stages/<stage>/audits/`. `OPENROUTER_API_KEY` comes from the environment.

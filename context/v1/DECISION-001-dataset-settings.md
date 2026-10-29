@@ -88,3 +88,12 @@ Rules:
 - **Cache key must include the setting** (oracle / S / M) so oracle extractions never leak into S runs.
 - **Pin exact model IDs** in every run. Free OpenRouter models can change. Rerun the baseline if a model changes.
 - **Noise:** `val40` gives a wide interval (about ±15 points). Use paired wins/losses for comparisons. Use `confirm150` before any claim.
+
+## 10. Addendum (2026-10-28, stage 2 / s02)
+
+The s02 debug-gate contract applies this decision as follows. `spec.html` and `METHODS.md` are not edited. The two disagreements are recorded as SPEC-CHANGE lines in `spec/stages/s02-debug-gate-s/fix_plan.md`.
+
+1. **A03 runs on S.** Chain-of-Note plus JSON over the full S history. The catalogue gives A03 oracle context. On S it is a different question: does that reading method help when the model sees the filler too? It stays distinct from A01, which is the same full history with a direct answer.
+2. **A45 runs on S.** The method is the full system with batched writes. The catalogue evaluates that method on M. This stage runs it on S. Whether it survives M is the later length experiment.
+3. **A02 stays oracle.** Its method is “evidence sessions only.” The same direct answer on the full S history is already A01. A second copy would not be a new method. The accepted oracle run remains the reading ceiling and is not mixed into the S average.
+4. **Judge for every stage-2 label** is `poolside/laguna-s-2.1:free`. The stage-1 ceiling was labeled by the paid id `poolside/laguna-s-2.1`. Stage 2 re-judges those eight stored answers with the free id and does not call the reader again.
