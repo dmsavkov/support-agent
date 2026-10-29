@@ -378,9 +378,11 @@ def build_tree_items(
                 }
             )
         )
-    for leaf in leaves:
-        leaf.meta = {**dict(leaf.meta or {}), "level": 0}
-    return leaves + nodes
+    leveled = [
+        MemoryItem(**{**leaf.__dict__, "meta": {**dict(leaf.meta or {}), "level": 0}})
+        for leaf in leaves
+    ]
+    return leveled + nodes
 
 
 def build_items_for_arch(

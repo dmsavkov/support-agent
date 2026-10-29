@@ -1,0 +1,22 @@
+{
+  "n": 8,
+  "n_scored": 0,
+  "n_correct": 0,
+  "accuracy": 0.0,
+  "accuracy_all": 0.0,
+  "accuracy_scored": null,
+  "n_abstained": 0,
+  "n_parse_fallback": 0,
+  "n_errors": 8,
+  "recall_mean_non_abs": null,
+  "retrieval_fail": 0,
+  "reading_fail": 0,
+  "by_ability": {},
+  "real_calls": 0,
+  "estimated_calls": 104,
+  "writer_calls": 0,
+  "writer_parse_ok": 0,
+  "writer_parse_fail": 0,
+  "writer_items": 0,
+  "writer_truncated": 0
+}
