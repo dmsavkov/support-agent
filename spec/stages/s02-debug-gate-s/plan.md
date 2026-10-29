@@ -3,7 +3,7 @@
 ## Freeze
 - Status: **reopened for validity repair** (prior Gate 0/1 closeout invalidated by HANDOFF T01–T11)
 - Prior freeze (historical): plan merges `c621f86` / `761e3c2`; closeout `02e1f37` — results **not valid as method evidence**
-- This plan freeze commit: recorded at start of execution (after prep lands). Until then treat as draft-approved by human brief `c1926d7`.
+- This plan freeze commit: `2dc948ef1b646a21419002e62bb2a3196640244a` (prep). Human brief/orchestration: `c1926d7`.
 - Do not edit after freeze. Deviations → `fix_plan.md`.
 
 ## Scope
