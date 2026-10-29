@@ -32,8 +32,9 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 - [partial] G5 started A32–A33; remaining A34–A37 + G6–G9 blocked on daily cap.
 - [done] G1–G2 `audit-experiment-results` saved. Source: [Audit G1–G2 pinned runs](bc-06ed8156-66d5-584a-9e57-399bed5c6151). Verdict TRUSTWORTHY WITH CAVEATS.
 - [done] G3–G4 `audit-experiment-results` saved. Source: [Audit G3–G4 pinned runs](bc-38b87837-be9e-5e07-82e7-45849fcaa56f). Verdict **NOT TRUSTWORTHY** (A25 PROXY, A28=A07).
-- [ ] G1–G4 `audit-trajectory` still outstanding.
-- [ ] G5–G9 real runs after UTC midnight; **audit after each group before the next** (no skip).
+- [done] G1–G2 `audit-trajectory` saved (`audits/2026-10-29-audit-trajectory-G1.md` / `-G2.md`). Source: [G1-G2 audit-trajectory](bc-b128a9b0-15c5-5ba3-9ddb-dbbc88f742c1). Verdict **ADJUST** → follow **(a)**.
+- [ ] G3–G4 `audit-trajectory` next (0-call; before any new real runs).
+- [ ] G5–G9 after UTC midnight: **one group → experiment audit → trajectory → next**; refuse to start a group unless remaining budget ≥ 1.5× group estimate; rerun cap ≤2 unless fix_plan names a harness fix. First next-day spend: finish G5 (A34–A37), then A28 cold fix only if in-order after G4 trajectory, else with G4 rework before G5 writers path.
 - [partial] EXPERIMENTS: G1–G2 promoted with caveats; G3–G4 partial log (hold A28; A25 relabeled).
 
 ### Audit dispositions — G1–G2 (from experiment audit)
@@ -58,6 +59,17 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 | #5 Gate missed A25/A28; brief/gate diverge | MAJOR | **CONFIRMED** | Gate tightened (above). Group gate JSONs present after re-check: G3=0, G4=1 (A28). |
 | #6 pin git_sha ≠ handoff | MINOR | **CONFIRMED** | Cite run `git_sha` in ledger. |
 | Partial log OK? | — | **CONFIRMED** | Log A11/A12/A17 and A27/A29/A30/A31; hold A28; A25 only with PROXY+core note. Group verdict remains NOT TRUSTWORTHY until A28 fixed. |
+
+### Trajectory dispositions — G1–G2 ([G1-G2 audit-trajectory](bc-b128a9b0-15c5-5ba3-9ddb-dbbc88f742c1))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 Batched past audit gate | MAJOR | **CONFIRMED** | Error (not waived). Catch-up audits kept pins (alt **a**). Going forward: no next group without saved experiment+trajectory audits. |
+| #2 A43 `validation_failed` 400 calls | MAJOR | **CONFIRMED** | Superseded waste; not next-day priority. Reserve ≥1.5× group estimate before starting a group. |
+| #3 A28 thrice | MAJOR | **CONFIRMED** | Rerun cap ≤2; A28 held from experiment audit; no further A28 until cold fix plan. |
+| #4 Identical G1/G2 experiment files | MINOR | **CONFIRMED** | Accepted debt; later groups get separate files. |
+| #5 EXPERIMENTS pending rows early | MINOR | **CONFIRMED** | G3–G4 rows now partial-keep / A28 hold after experiment audit. |
+| #6 `all` gate mixes old/fake | NOTE | **CONFIRMED** | Trust pinned group gates only before G7. |
+| Overall | — | **ADJUST → (a)** | No more real runs today; G3–G4 trajectory catch-up; ordered resume after UTC reset. |
 
 ## W3 closeout
 - [done] T25 correction row `stage2-S-debug8-INVALID`.
