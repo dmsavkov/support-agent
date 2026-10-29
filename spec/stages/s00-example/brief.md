@@ -13,10 +13,15 @@ What is really meant: taste, acceptable tradeoffs, what would make a technically
 2. …
 
 ## Expected values
-Ranges that would be surprising (stop triggers).
+Ranges that would be surprising (stop triggers). Groups and per-group expected values live here; orchestration links to them.
+
+## Prerequisites
+Fixes that must land before execution, by ID.
 
 ## Done test
 How anyone can tell the stage is finished without asking the executor.
 
 ## Non-goals
 What not to touch.
+
+The brief is self-contained: restate dataset, settings, budget, and pinned models; also link their sources.
