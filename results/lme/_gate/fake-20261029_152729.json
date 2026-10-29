@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "issues": [
+    "A24: missing writer.jsonl on fake run",
+    "A24: writer_items=0 on fake",
+    "A24: expected tree leaves+summaries writer_items>=2"
+  ],
+  "group": "fake",
+  "canary": false
+}

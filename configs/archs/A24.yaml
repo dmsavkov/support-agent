@@ -1,15 +1,18 @@
 arch: A24
 parent: A07
-prediction: Tree summaries help long histories.
+prediction: Tree summaries (session leaves + level-1 summaries) help long histories.
 data:
   setting: s
 budget:
-  max_calls: 40
+  max_calls: 200
 methods:
   context: F-RETRIEVE
   unit: A-SESSION
   write: B-STOREALL
   store: C-TREE
+  tree: true
+  batch: true
+  batch_n: 3
   rank: E-TOPK
   k: 5
   pool: 50

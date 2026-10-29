@@ -1,0 +1,10 @@
+{
+  "370a8ff4": {
+    "issue": "inconsistent_gold",
+    "evidence": "Session dates give about 11.6 weeks; gold says 15. A02 oracle misses this item."
+  },
+  "0a995998": {
+    "issue": "ambiguous_gold",
+    "evidence": "History supports 3 or 2; gold says 3. A02 oracle misses this item."
+  }
+}

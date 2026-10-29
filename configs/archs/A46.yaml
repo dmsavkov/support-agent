@@ -4,13 +4,13 @@ prediction: Graph + rewrite + abstain.
 data:
   setting: s
 budget:
-  max_calls: 140
+  max_calls: 450
 methods:
   context: F-RETRIEVE
   unit: A-FACT
   write: B-EXTRACT
   batch: true
-  batch_n: 5
+  batch_n: 3
   validity: true
   store: C-GRAPH
   query: D-REWRITE

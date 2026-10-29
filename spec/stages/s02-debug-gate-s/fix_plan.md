@@ -2,64 +2,48 @@
 
 Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-dataset-settings.md`. Issues: `context/v1/HANDOFF-technical-issues-stage2.md`. Brief/orchestration: this folder (human commit `c1926d7`).
 
-## Prior Gate 1 (historical — INVALID as method evidence)
-1. [done] Phase A. S file, setting on config/manifest/cache, free judge, A02 free rejudge, daily cap.
-2. [done] Phase B. Gate 0 fake A01–A46.
-3. [done] Phase C. Real debug8/S for A01, A03–A46; A02 oracle + rejudge; A26/A43/A44 closeout.
-4. [done] Phase D. Story page.
-5. [done] Reorg to `spec/`; deleted unreliable analyst/planner STATUS files.
-6. [done] B-CRUD `batch: true` after A43 max_calls 400.
-7. [open→superseded] Those real runs are **not attributable** (HANDOFF T01–T11). Do not log new method claims from them. T25 correction row after validity rerun.
+## Prior Gate 1 (INVALID as method evidence)
+1. [done] Phase A–D historically (S setting, Gate0/1, story, reorg, B-CRUD batch).
+2. [superseded] Those real runs are **not attributable** (HANDOFF T01–T11). Correction row `stage2-S-debug8-INVALID` written.
 
 SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 - A03 on S (catalogue: oracle).
 - A45 on S (catalogue: M).
+- T30 CRUD related-fact retrieval (not first-40 only) — recorded here.
 
-## Validity repair queue (from brief prerequisites + HANDOFF order)
+## Prep
+- [done] P1–P5 plan freeze, spec.mdc patch, flat audits, ARCHITECTURE (merged via #6).
 
-### Prep (process)
-- [done] P1 Rewrite `plan.md` for validity gate / G1–G9 loop.
-- [done] P2 Apply `spec-mdc-patch.md` to `.cursor/rules/spec.mdc`.
-- [done] P3 Flatten `.cursor/agents/audit/*` → `.cursor/agents/*.md`; fix extension paths; drop `goal-reviewer.mdc`.
-- [done] P4 Update `spec/ARCHITECTURE.md` for writer/cache/audit paths.
-- [done] P5 Freeze recorded in `plan.md` at prep commit `2dc948e`. Next: W1. **No OpenRouter calls until W1 fake gate is green.**
+## W1 code prerequisites
+- [done] T32 invariants + `scripts/check_gate.py` (fails on pre-fix results; planted-bug note in audits/).
+- [done] T19/T03 v2 cache validity + schema in key.
+- [done] T18 no 429 fallback; T16 HTTP `real_calls`; T17 estimator improved.
+- [done] T01 writer block 8000 tokens; T02 WriteStats; T04 writer.jsonl; T30 related-fact CRUD; T31 no gold into writer.
+- [done] T05 no positional fallback; T11 RRF norm; T12 G-SC seeds.
+- [done] T06 A09 k=10; T07 A36 recite:false; T08 A24 tree; T09 D-TIME heuristic window; T10 follows writer fix.
+- [done] T13 PROXY labels; T20/T21 metrics; T34 pin file.
+- [done] Gate0 fake A01–A46; `check_gate.py --fake` exits 0.
+- [done] Writer `batch_n=3` after canary truncation at batch_n=5 / 4000 tokens.
+- [done] `proxies_for`: skip F-FULL/F-ORACLE/F-NONE; include C-TIERS/C-TREE. Pre-fix G1 pins still list stale `dense=hash256` on A01–A04 manifests — remanifest/rerun after budget (labels only; answers unchanged).
 
-### W1 code prerequisites (no real API until fake gate green)
-- [ ] T32 invariant tests + `scripts/check_gate.py` (must fail on current results first).
-- [ ] T19 cache key (`prompt_version`, `cache_schema: 2`, setting in blob).
-- [ ] T03 cache only valid write/query; root `cache/llm/<setting>/v2/`; do not delete old cache.
-- [ ] T18 remove 429 from fallbackable; flag fallbacks.
-- [ ] T16 count real calls at HTTP; `cache_hits` in manifest.
-- [ ] T17 estimator from fake write counts / true plan (±10%).
-- [ ] T01 writer block in base.yaml + runner wiring; manifest writer fields.
-- [ ] T02 WriteStats; `writer_failed` when parse_fail high or items empty.
-- [ ] T04 `writer.jsonl` + `items/<qid>.jsonl`.
-- [ ] T30 CRUD/reflect beyond first 40 (SPEC-CHANGE note when chosen).
-- [ ] T31 remove gold session ids from writer entry.
-- [ ] T05 no positional retrieval fallback; `retrieval_empty` flag.
-- [ ] T11 RRF confidence normalisation for A41.
-- [ ] T12 G-SC per-sample seeds + store samples.
-- [ ] T06–T10 ablations differ or `placeholder: true` (A09, A36 recite false, A24 tree or placeholder, A28 query logging, A14 after writer fix).
-- [ ] T13 PROXY labels in manifest.
-- [ ] T20 `accuracy_all`; T21 recall null for F-FULL/ORACLE/NONE.
-- [ ] T34 pin file `results/lme/gate_s02.json`.
-- [ ] Gate 0 fake A01–A46 + `check_gate.py --fake` exits 0.
+## W2 group loop (2026-10-29 UTC day, budget ended at 937/950)
+- [done] Canaries A15/A18/A13/A22/A41/A40 (writers ok after batch_n=3; A41 confidence works).
+- [done] G1–G4 full real debug8 pinned in `results/lme/gate_s02.json`; `check_gate` OK for G1–G4 (0 issues each).
+- [partial] G5 started A32–A33; remaining A34–A37 + G6–G9 blocked on daily cap.
+- [ ] Formal `audit-experiment-results` / `audit-trajectory` per group (G1–G4 next; cloud auditors still running as of merge).
+- [ ] G5–G9 real runs after UTC midnight.
+- [ ] EXPERIMENTS rows after audits (draft pending-audit rows noted; correction INVALID row written).
 
-### W2 group loop (real API — after W1)
-- [ ] Planted-bug audit on unfixed writer evidence (or fixture) before trusting auditors.
-- [ ] G1…G9 per `orchestration.md` (canary → invariants → full → audit → trajectory → verdicts → ledger).
-- [ ] Budget: G1–G6 day-first; G7 cheap writers; G8–G9 expensive last.
+## W3 closeout
+- [done] T25 correction row `stage2-S-debug8-INVALID`.
+- [done] T26 `sets/label_notes.json`.
+- [partial] `analysis/leaderboard_latest.csv` for current pins; story rebuilt (still mixes old board until all pins).
+- [ ] T22 A02 already rerun with free judge on 2026-10-29.
+- [ ] T24 orphan A42 move; T37 deletes after human confirm.
+- [ ] Final all-groups audit.
 
-### W3 closeout
-- [ ] T25 EXPERIMENTS correction row `stage2-S-debug8-INVALID` (+ new audited group rows only).
-- [ ] T22 A02 setting/judge; T23 leaderboard_latest; T24 orphan; T26 label_notes; T28/T29 fields; T15 error split; T37 leftovers **after human confirms delete**.
-- [ ] Final all-groups audit; trajectory CONTINUE; done test.
-
-## Audit processing
-(no `audit-*` reports under `audits/` yet)
-
-## Human asks before acting
-- T14: optional real local embedder (new dependency) — **ask before adding**.
-- T37: delete `project-intelligence/v1/` and nested `.cursor/.cursor/` — **ask before delete** (nested `.cursor/.cursor` exists today).
-- T08: implement RAPTOR tree vs mark A24 `placeholder` — default in execution: **placeholder** unless brief must-have forces tree (attribution: do not claim tree). Prefer placeholder to fake a tree.
-- T06: A09 placeholder vs `k: 10` — default **`k: 10`** so it is a real ablation unless cost blocks.
+## Defaults used (ask if wrong)
+- A24: real tree implementation (not placeholder).
+- A09: k=10.
+- T14: proxies only (no new embedder dependency).
+- T37: not deleted yet.
