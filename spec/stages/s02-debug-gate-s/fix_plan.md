@@ -2,6 +2,24 @@
 
 Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-dataset-settings.md`. Issues: `context/v1/HANDOFF-technical-issues-stage2.md`. Brief/orchestration: this folder (human commit `c1926d7`).
 
+## Process lock (human confirmed)
+- **Never skip** `audit-experiment-results` or `audit-trajectory` because of budget pressure.
+- Finish a group only when: full debug8 + `check_gate` + both audits saved + every blocking issue has CONFIRMED/REFUTED here. **Only then** start the next group.
+- Goal: all G1–G9 with audits saying we are good to go. Non-attributable / incorrect runs are **invalid** as method evidence (do not log as Keep).
+- Remaining ≥ 1.5× group estimate before starting a group; rerun cap ≤2 unless this file names a harness fix first.
+
+## Named harness — A28 D-TIME (before next cold run)
+- [done code] Clamp D-TIME window to **≤28 days** (`lme/query.py` `_DTIME_MAX_DAYS`); 120d left A07 top-5 inside the filter on debug8.
+- [done code] Log `hyde_texts` in `query.jsonl` (`lme/pipeline.py`).
+- [ ] After UTC reset & after G5 audit (order **a**): cold A28 only (≤2 tries); pin must show retrieval ≠ A07; then re-gate G4 + experiment audit until not NOT TRUSTWORTHY on A28. No warm query-cache thrash.
+
+## Next-day runbook (after OpenRouter UTC reset)
+1. Finish **G5** (A34–A37; A32–A33 already pinned) → `check_gate` → experiment audit → trajectory → dispositions → EXPERIMENTS.
+2. **G6** same loop.
+3. Cold **A28** rework (harness above) → re-close G4 audits if attributable.
+4. **G7→G8→G9** same loop (writers; 2× estimate headroom).
+5. Merge to `master` when each audited slice is ready (default).
+
 ## Prior Gate 1 (INVALID as method evidence)
 1. [done] Phase A–D historically (S setting, Gate0/1, story, reorg, B-CRUD batch).
 2. [superseded] Those real runs are **not attributable** (HANDOFF T01–T11). Correction row `stage2-S-debug8-INVALID` written.
@@ -71,6 +89,24 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 | #5 EXPERIMENTS pending rows early | MINOR | **CONFIRMED** | G3–G4 rows now partial-keep / A28 hold after experiment audit. |
 | #6 `all` gate mixes old/fake | NOTE | **CONFIRMED** | Trust pinned group gates only before G7. |
 | Overall | — | **ADJUST → (a)** | No more real runs today; G3–G4 trajectory catch-up; ordered resume after UTC reset. |
+
+### Trajectory dispositions — G3 ([G3-G4 audit-trajectory](bc-f0873925-0c4d-50f1-a184-ea6ef1648fe3))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 Experiment verdict string still NOT TRUSTWORTHY | MINOR | **CONFIRMED** | G3 scientifically OK post-relabel; keep partial-keep + note until final audit / optional 0-call G3-only re-check. Do not rerun G3 (~64). |
+| #2 A25 positional core | NOTE | **CONFIRMED** | Ledger note only. |
+| #3 Batch-past-audit | NOTE | **CONFIRMED** | Catch-up closed for G3. |
+| Overall | — | **CONTINUE** | Leave G3; resume ladder after UTC reset without re-opening G3. |
+
+### Trajectory dispositions — G4 (same source)
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A28 ≡ A07 / gate red | BLOCKING for G4-complete | **CONFIRMED** | Hold A28; G4 not closed; G5-with-hold OK. |
+| #2 A28 thrice + warm pin | MAJOR | **CONFIRMED** | Cold-only next; ≤2 after harness note; invalidate query cache. |
+| #3 hyde_texts omitted | MINOR | **CONFIRMED** | Log later; no A29 rerun. |
+| #4 Prefer post-tighten gate | NOTE | **CONFIRMED** | Use `G4-20261029_202515.json`. |
+| #5 G5 partial before trajectory | MAJOR | **CONFIRMED** | Restored loop next day. |
+| Overall | — | **ADJUST → (a)** | G5 rem first; then cold A28 after named window/filter change. |
 
 ## W3 closeout
 - [done] T25 correction row `stage2-S-debug8-INVALID`.

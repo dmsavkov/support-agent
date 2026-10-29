@@ -210,6 +210,7 @@ def run_pipeline(
     query_plan = {
         "queries": list(plan.queries),
         "date_range": list(plan.date_range) if plan.date_range else None,
+        "hyde_texts": list(plan.hyde_texts) if plan.hyde_texts else [],
     }
     if (methods.get("query") or "D-RAW") != "D-RAW":
         extra_calls += 1
