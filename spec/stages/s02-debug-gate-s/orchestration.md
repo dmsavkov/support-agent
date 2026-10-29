@@ -106,9 +106,8 @@ Give pointers only. Do not paste conclusions or summaries.
 Source: `context/v1/cursor-cloud-subagents-specdrift.md` §2.
 - A subagent starts clean. It sees only the handoff message. So the handoff must name the stage path and the inventory section.
 - `readonly: true` means no edits. The auditor returns the full report as its final message. The executor saves it **verbatim** to `audits/`. The executor makes no edits to the report. It adds a line `sha256: <hash of the message>` at the top.
-- Agent files must be flat: `.cursor/agents/audit-base.md`, `.cursor/agents/audit-experiment-results.md`, `.cursor/agents/audit-trajectory.md`. Move them out of `.cursor/agents/audit/`.
+- Agent files are flat: `.cursor/agents/audit-base.md`, `.cursor/agents/audit-experiment-results.md`, `.cursor/agents/audit-trajectory.md` (moved out of `agents/audit/`; `goal-reviewer.mdc` removed).
 - Extensions say "Follow `.cursor/agents/audit-base.md`" with the repo-root path, not `./audit-base.md`.
-- Drop `.cursor/agents/goal-reviewer.mdc`. It is in rule format (`.mdc`, `alwaysApply`) and duplicates `audit-base`.
 - Model: `model: inherit` by default. If the plan allows a model choice (Max Mode), pin a different model for `audit-experiment-results`. On legacy request-based plans without Max Mode, subagents run on Composer regardless of `model` (specdrift doc §2, "Legacy-plan quirk"). Then record "auditor model = Composer" in each saved report.
 - Several Task calls in one message run in parallel. Here this is not used: one audit per group.
 - Before the first use: run a planted-bug test. Give `audit-experiment-results` the current (unfixed) G7 runs, e.g. A15 `20261028_225415`. It must report empty facts as BLOCKING, with evidence. If not, fix the agent prompt first.

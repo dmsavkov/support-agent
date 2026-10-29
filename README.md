@@ -2,10 +2,11 @@
 
 LongMemEval harness.
 
-- **Domain contract:** `context/v1/` (`spec.html`, `METHODS.md`, `DECISION-001-dataset-settings.md`)
-- **Process / stages:** `spec/` (see `.cursor/rules/spec.mdc`)
-- **Live stage:** `spec/stages/s02-debug-gate-s/` (debug gate on S, 46 architectures)
+- **Domain contract:** `context/v1/` (`spec.html`, `METHODS.md`, `DECISION-001-dataset-settings.md`, `HANDOFF-technical-issues-stage2.md`)
+- **Process / stages:** `spec/` (`PROJECT.md`, `.cursor/rules/spec.mdc`)
+- **Live stage:** `spec/stages/s02-debug-gate-s/` (S debug gate — validity repair + attributable reruns)
 - **Frozen:** `spec/stages/s01-debug-gate-oracle/`
+- **Audits:** `.cursor/agents/audit-*.md` → `spec/stages/<stage>/audits/`
 
 ```bash
 python3 -m venv .venv
