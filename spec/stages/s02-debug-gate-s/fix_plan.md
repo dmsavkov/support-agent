@@ -22,7 +22,7 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 - [done] P2 Apply `spec-mdc-patch.md` to `.cursor/rules/spec.mdc`.
 - [done] P3 Flatten `.cursor/agents/audit/*` → `.cursor/agents/*.md`; fix extension paths; drop `goal-reviewer.mdc`.
 - [done] P4 Update `spec/ARCHITECTURE.md` for writer/cache/audit paths.
-- [ ] P5 Freeze this plan at prep commit SHA in `plan.md`; then start W1. **No OpenRouter calls in prep.**
+- [done] P5 Freeze recorded in `plan.md` at prep commit `2dc948e`. Next: W1. **No OpenRouter calls until W1 fake gate is green.**
 
 ### W1 code prerequisites (no real API until fake gate green)
 - [ ] T32 invariant tests + `scripts/check_gate.py` (must fail on current results first).
