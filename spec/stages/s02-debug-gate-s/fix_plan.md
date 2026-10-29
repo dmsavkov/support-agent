@@ -30,7 +30,7 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 - [done] Canaries A15/A18/A13/A22/A41/A40 (writers ok after batch_n=3; A41 confidence works).
 - [done] G1–G4 full real debug8 pinned in `results/lme/gate_s02.json`; `check_gate` OK for G1–G4 (0 issues each).
 - [partial] G5 started A32–A33; remaining A34–A37 + G6–G9 blocked on daily cap.
-- [ ] Formal `audit-experiment-results` / `audit-trajectory` per group (G1–G4 next; cloud auditors still running as of merge).
+- [ ] Formal `audit-experiment-results` / `audit-trajectory` **once per group after that group's gate** (orchestration). G1–G4 were run without these blocking audits (budget race). Catch-up cloud auditors ([Audit G1–G2](bc-06ed8156-66d5-584a-9e57-399bed5c6151), [Audit G3–G4](bc-38b87837-be9e-5e07-82e7-45849fcaa56f)) returned empty transcripts — **do not treat as done**. On resume: audit G1→G2→G3→G4 in order (save reports + fix_plan verdicts), then continue G5–G9 with audit after each group.
 - [ ] G5–G9 real runs after UTC midnight.
 - [ ] EXPERIMENTS rows after audits (draft pending-audit rows noted; correction INVALID row written).
 
