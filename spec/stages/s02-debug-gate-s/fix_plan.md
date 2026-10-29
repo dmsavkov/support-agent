@@ -32,10 +32,11 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 - [partial] G5 started A32–A33; remaining A34–A37 + G6–G9 blocked on daily cap.
 - [done] G1–G2 `audit-experiment-results` saved. Source: [Audit G1–G2 pinned runs](bc-06ed8156-66d5-584a-9e57-399bed5c6151). Verdict TRUSTWORTHY WITH CAVEATS.
 - [done] G3–G4 `audit-experiment-results` saved. Source: [Audit G3–G4 pinned runs](bc-38b87837-be9e-5e07-82e7-45849fcaa56f). Verdict **NOT TRUSTWORTHY** (A25 PROXY, A28=A07).
-- [done] G1–G2 `audit-trajectory` saved (`audits/2026-10-29-audit-trajectory-G1.md` / `-G2.md`). Source: [G1-G2 audit-trajectory](bc-b128a9b0-15c5-5ba3-9ddb-dbbc88f742c1). Verdict **ADJUST** → follow **(a)**.
-- [ ] G3–G4 `audit-trajectory` next (0-call; before any new real runs).
-- [ ] G5–G9 after UTC midnight: **one group → experiment audit → trajectory → next**; refuse to start a group unless remaining budget ≥ 1.5× group estimate; rerun cap ≤2 unless fix_plan names a harness fix. First next-day spend: finish G5 (A34–A37), then A28 cold fix only if in-order after G4 trajectory, else with G4 rework before G5 writers path.
-- [partial] EXPERIMENTS: G1–G2 promoted with caveats; G3–G4 partial log (hold A28; A25 relabeled).
+- [done] G1–G2 `audit-trajectory` saved. Source: [G1-G2 audit-trajectory](bc-b128a9b0-15c5-5ba3-9ddb-dbbc88f742c1). **ADJUST→(a)**.
+- [done] G3 `audit-trajectory` saved. Source: [G3-G4 audit-trajectory](bc-f0873925-0c4d-50f1-a184-ea6ef1648fe3). **CONTINUE** — G3 attribution-OK post-A25 relabel; leave pins; no G3 rerun. Experiment-audit file still says NOT TRUSTWORTHY (joint G3–G4) — hygiene debt until final/all or G3-only re-check (0 calls); not a spend reason.
+- [done] G4 `audit-trajectory` saved (same source). **ADJUST→(a)** — A28 held; G4 not closed; G5 remainder first next day; A28 cold fix only after named harness/window change in this file, ≤2 cold tries, no warm thrash.
+- [ ] G5–G9 after UTC midnight: **one group → experiment audit → trajectory → next**; remaining ≥ 1.5× group estimate before start; rerun cap ≤2. Order: **G5 remainder (A34–A37) → audit → trajectory → G6…**; schedule A28 cold rework after G5 audit (or before G6), not as silent G4-complete.
+- [partial] EXPERIMENTS: G1–G2 keep (caveats); G3 partial keep (attribution-OK); G4 partial keep + A28 hold.
 
 ### Audit dispositions — G1–G2 (from experiment audit)
 | ID | Severity | Verdict | Disposition |
