@@ -4,7 +4,7 @@ prediction: Cheap-write full system on S (catalogue M deferred).
 data:
   setting: s
 budget:
-  max_calls: 140
+  max_calls: 250
 methods:
   context: F-RETRIEVE
   unit: A-FACTKEY

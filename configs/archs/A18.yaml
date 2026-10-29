@@ -4,7 +4,7 @@ prediction: CRUD helps KU; risk of bad deletes.
 data:
   setting: s
 budget:
-  max_calls: 400
+  max_calls: 450
 methods:
   context: F-RETRIEVE
   unit: A-FACT

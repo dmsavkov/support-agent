@@ -20,6 +20,13 @@ reader:
   # Used only after a transport or billing error, never because the answer looks wrong.
   fallbacks:
     - nvidia/nemotron-3.5-super-vl
+writer:
+  model: nvidia/nemotron-3.5-super-vl:free
+  max_tokens: 4000
+  fallbacks:
+    - nvidia/nemotron-3.5-super-vl
+query:
+  max_tokens: 400
 judge:
   # Stage 2 judge. Free route of Laguna S. The paid id is the same model and
   # is used only after a transport or billing error, never after a "no" label.
@@ -31,6 +38,7 @@ judge:
 prompts:
   reader: INSTR_DIRECT_V1
   reader_template: READER_USER_TEMPLATE_V1
+  version: v1
 output_root: results/lme
 cache_root: cache
 methods:

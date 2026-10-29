@@ -4,7 +4,7 @@ prediction: Batched extract is the affordable fact baseline.
 data:
   setting: s
 budget:
-  max_calls: 100
+  max_calls: 200
 methods:
   context: F-RETRIEVE
   unit: A-FACT

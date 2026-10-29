@@ -4,7 +4,7 @@ prediction: Date in key helps TR/KU.
 data:
   setting: s
 budget:
-  max_calls: 100
+  max_calls: 200
 methods:
   context: F-RETRIEVE
   unit: A-KVTIME

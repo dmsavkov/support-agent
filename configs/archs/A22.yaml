@@ -4,7 +4,7 @@ prediction: Entity graph helps MS aggregation.
 data:
   setting: s
 budget:
-  max_calls: 120
+  max_calls: 450
 methods:
   context: F-RETRIEVE
   unit: A-FACT

@@ -18,8 +18,9 @@ from lme.judge_prompts import JUDGE_PROMPT_V, get_anscheck_prompt
 from lme.llm import Budget, BudgetExhausted, FakeLLM, OpenRouterLLM
 from lme.metrics import recall, summarize
 from lme.parse import abstained, judge_label, parse_reader
-from lme.pipeline import estimate_calls, parse_confidence, run_pipeline
+from lme.pipeline import estimate_calls, parse_confidence, proxies_for, run_pipeline
 from lme.prompts import ABSTAIN_TEXT, PROMPT_VERSIONS, SYSTEM_READER_V1
+from lme.write import WriteStats
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -51,14 +52,28 @@ def _new_run_dir(root: Path, output_root: str, arch: str) -> Path:
 
 def cache_key_prefix(cfg: dict) -> str:
     """Setting is part of every cache key so oracle extractions cannot leak into S."""
-    return f"setting={cfg['data']['setting']}|arch={cfg.get('arch')}|data={cfg['data']['version']}"
+    return f"setting={cfg['data']['setting']}|arch={cfg.get('arch')}|data={cfg['data']['version']}|v2"
 
 
-def execute(root: Path, arch: str, mode: str, *, llm=None) -> Path:
+def _session_id_map(public, gold) -> dict[str, str]:
+    return {
+        session.session_id: gold.context_session_ids[index]
+        for index, session in enumerate(public.sessions)
+        if index < len(gold.context_session_ids)
+    }
+
+
+def _map_ids(ids: list[str], mapping: dict[str, str]) -> list[str]:
+    return [mapping.get(item, item) for item in ids]
+
+
+def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[str] | None = None) -> Path:
     if mode not in {"fake", "real"}:
         raise ConfigError("mode must be fake or real")
     cfg = load_run_config(root, arch)
     methods = dict(cfg.get("methods") or {})
+    if cfg.get("placeholder"):
+        raise ConfigError(f"{arch} is placeholder; skip in gate")
     if mode == "real" and not str(cfg.get("prediction") or "").strip():
         raise ConfigError("real run refused: prediction is empty")
     if mode == "real" and find_fake_success(root, arch) is None:
@@ -70,10 +85,9 @@ def execute(root: Path, arch: str, mode: str, *, llm=None) -> Path:
     hist_path = history_path(root, cfg)
     if not hist_path.exists():
         raise ConfigError(f"history file missing for setting={cfg['data']['setting']}: {hist_path}")
-    ids = load_id_list(set_path)
+    ids = question_ids if question_ids is not None else load_id_list(set_path)
     pairs = load_split(hist_path, ids)
 
-    # Estimate from first instance's session count (S histories are similar).
     n_sessions = len(pairs[0][0].sessions) if pairs else 0
     estimated = estimate_calls(methods, n_sessions, n_questions=len(pairs))
     print(
@@ -85,46 +99,85 @@ def execute(root: Path, arch: str, mode: str, *, llm=None) -> Path:
     budget = Budget(int(cfg["budget"]["max_calls"]))
     day_path = root / cfg.get("cache_root", "cache") / "budget_day.json"
     daily_cap = int(cfg["budget"].get("daily_cap") or 950)
-    cache_dir = root / cfg.get("cache_root", "cache") / "llm" / cfg["data"]["setting"]
+    # T03: v2 cache root only.
+    cache_dir = root / cfg.get("cache_root", "cache") / "llm" / cfg["data"]["setting"] / "v2"
     if mode == "real":
-        # Daily guard uses a room estimate. When write/query disk cache is warm,
-        # most write calls are free, so bound the check by reader+judge demand.
         room = estimated
         if (cache_dir / "write").exists():
             samples = 3 if methods.get("answer") == "G-SC" else 1
             room = min(estimated, (1 + samples) * len(pairs) + 4)
         ensure_room(day_path, daily_cap, room)
 
+    prompt_version = str((cfg.get("prompts") or {}).get("version") or "v1")
     if llm is None:
-        llm = FakeLLM() if mode == "fake" else OpenRouterLLM(
-            api_key=os.environ.get("OPENROUTER_API_KEY", ""),
-            budget=budget,
-            temperature=float(cfg["budget"]["temperature"]),
-            cache_dir=root / cfg.get("cache_root", "cache") / "llm" / cfg["data"]["setting"],
+        llm = (
+            FakeLLM()
+            if mode == "fake"
+            else OpenRouterLLM(
+                api_key=os.environ.get("OPENROUTER_API_KEY", ""),
+                budget=budget,
+                temperature=float(cfg["budget"]["temperature"]),
+                cache_dir=cache_dir,
+                setting=cfg["data"]["setting"],
+                prompt_version=prompt_version,
+            )
         )
 
     out = _new_run_dir(root, cfg["output_root"], arch)
     (out / "config.yaml").write_text(dump_config(cfg), encoding="utf-8")
+    (out / "items").mkdir(exist_ok=True)
 
     prompt_chunks = ["# Reader prompts\n", "System prompt:\n", SYSTEM_READER_V1, ""]
     rows: list[dict] = []
+    writer_rows: list[dict] = []
+    query_rows: list[dict] = []
     status = "success"
     reader_used = cfg["reader"]["model"] if mode == "real" else "fake-reader"
     judge_used = cfg["judge"]["model"] if mode == "real" else "fake-judge"
+    writer_used = cfg["writer"]["model"] if mode == "real" else "fake-writer"
     abstain_threshold = float(methods.get("abstain_threshold") or 0.35)
+    total_write = WriteStats()
+    any_fallback = False
+    base_seed = int(cfg.get("seed") or 42)
 
     for public, gold in pairs:
         try:
+            id_map = _session_id_map(public, gold)
             pipe = run_pipeline(
                 llm,
                 public,
                 gold,
                 methods,
                 reader_model=cfg["reader"]["model"],
-                write_model=cfg["reader"]["model"],
-                max_tokens=int(cfg["reader"]["max_tokens"]),
+                write_model=cfg["writer"]["model"],
+                max_tokens=int(cfg["writer"]["max_tokens"]),
+                query_max_tokens=int(cfg["query"]["max_tokens"]),
                 temperature=float(cfg["budget"]["temperature"]),
             )
+            total_write.calls += pipe.write_stats.calls
+            total_write.parse_ok += pipe.write_stats.parse_ok
+            total_write.parse_fail += pipe.write_stats.parse_fail
+            total_write.items_out += pipe.write_stats.items_out
+            total_write.truncated += pipe.write_stats.truncated
+            for rec in pipe.write_stats.records:
+                writer_rows.append({"qid": public.qid, **rec})
+            if pipe.query_plan is not None:
+                query_rows.append({"qid": public.qid, **pipe.query_plan})
+
+            # Persist remapped item store (T04).
+            with (out / "items" / f"{public.qid}.jsonl").open("w", encoding="utf-8") as handle:
+                # Reconstruct from assembled ids is incomplete; dump write records only.
+                handle.write(
+                    json.dumps(
+                        {
+                            "item_ids": list(pipe.assembled.item_ids),
+                            "session_ids": list(pipe.assembled.session_ids),
+                            "n_items": pipe.write_stats.items_out,
+                        }
+                    )
+                    + "\n"
+                )
+
             messages = pipe.messages
             prompt_chunks.append(f"## {public.qid}\n\n{messages[1]['content']}\n")
 
@@ -132,7 +185,8 @@ def execute(root: Path, arch: str, mode: str, *, llm=None) -> Path:
             reader_raw = ""
             reader_model = None
             n_samples = 3 if methods.get("answer") == "G-SC" else 1
-            for _sample in range(n_samples):
+            samples_out = []
+            for sample_index in range(n_samples):
                 reader = llm.chat(
                     messages,
                     model=cfg["reader"]["model"],
@@ -140,11 +194,17 @@ def execute(root: Path, arch: str, mode: str, *, llm=None) -> Path:
                     role="read",
                     temperature=0.7 if n_samples > 1 else float(cfg["budget"]["temperature"]),
                     fallbacks=list(cfg["reader"].get("fallbacks") or []),
+                    seed=base_seed + sample_index,
+                    prompt_version=prompt_version,
+                    setting=cfg["data"]["setting"],
                 )
                 answer, cited, parse_fallback = parse_reader(reader.text)
                 answers.append((answer, cited, parse_fallback, reader.text, reader.model))
+                samples_out.append({"answer": answer, "raw": reader.text, "model": reader.model})
                 reader_raw = reader.text
                 reader_model = reader.model
+                if reader.model != cfg["reader"]["model"]:
+                    any_fallback = True
 
             if n_samples > 1:
                 norms = [a[0].strip().lower() for a in answers]
@@ -176,8 +236,22 @@ def execute(root: Path, arch: str, mode: str, *, llm=None) -> Path:
                 role="judge",
                 temperature=float(cfg["budget"]["temperature"]),
                 fallbacks=list(cfg["judge"].get("fallbacks") or []),
+                seed=base_seed,
+                prompt_version=prompt_version,
+                setting=cfg["data"]["setting"],
             )
-            retrieved_original = list(pipe.assembled.original_session_ids)
+            if judged.model != cfg["judge"]["model"]:
+                any_fallback = True
+
+            retrieved_remapped = list(pipe.assembled.session_ids)
+            retrieved_original = _map_ids(retrieved_remapped, id_map)
+            # T21: recall null for full/oracle/none contexts.
+            context_mode = methods.get("context")
+            if context_mode in {"F-FULL", "F-ORACLE", "F-NONE"}:
+                recall_at_k = None
+            else:
+                recall_at_k = recall(list(gold.answer_session_ids), retrieved_original)
+
             row = {
                 "question_id": public.qid,
                 "ability": gold.ability,
@@ -196,21 +270,36 @@ def execute(root: Path, arch: str, mode: str, *, llm=None) -> Path:
                 "abstained": abstained(answer),
                 "confidence": conf,
                 "evidence_ids": list(gold.answer_session_ids),
-                "context_session_ids": list(gold.context_session_ids),
-                "retrieved_session_ids": retrieved_original,
+                "history_session_ids": list(gold.context_session_ids),
+                "reader_context_ids": retrieved_remapped,
+                "retrieved_session_ids": retrieved_remapped,
                 "retrieved_item_ids": list(pipe.assembled.item_ids),
-                "recall_at_k": recall(list(gold.answer_session_ids), retrieved_original),
+                "recall_at_k": recall_at_k,
+                "retrieval_empty": pipe.retrieval_empty,
                 "setting": cfg["data"]["setting"],
+                "fallback_used": reader_model != cfg["reader"]["model"] or judged.model != cfg["judge"]["model"],
+                "samples": samples_out if n_samples > 1 else None,
                 "error": None,
             }
             reader_used = reader_model or reader_used
             judge_used = judged.model
+            writer_used = cfg["writer"]["model"]
             print(
                 f"{public.qid} judge={row['judge_label']} abstained={row['abstained']} "
-                f"recall={row['recall_at_k']}",
+                f"recall={row['recall_at_k']} writer_items={pipe.write_stats.items_out}",
                 flush=True,
             )
             rows.append(row)
+
+            # T02: empty writer store on a write arch fails the run.
+            write_method = methods.get("write") or "B-STOREALL"
+            needs_write = write_method != "B-STOREALL" or methods.get("tree") or methods.get("store") == "C-TREE"
+            needs_write = needs_write or (methods.get("unit") in {"A-SUMMARY", "A-FACTKEY", "A-KVTIME"})
+            needs_write = needs_write and methods.get("context") not in {"F-FULL", "F-ORACLE", "F-NONE"}
+            if needs_write and pipe.write_stats.calls:
+                fail_rate = pipe.write_stats.parse_fail / max(pipe.write_stats.calls, 1)
+                if pipe.write_stats.items_out == 0 or fail_rate > 0.1:
+                    status = "writer_failed"
         except BudgetExhausted as exc:
             row = {
                 "question_id": public.qid,
@@ -256,13 +345,34 @@ def execute(root: Path, arch: str, mode: str, *, llm=None) -> Path:
     with (out / "predictions.jsonl").open("w", encoding="utf-8") as handle:
         for row in rows:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
-    metrics = summarize(rows)
-    real_calls = 0 if mode == "fake" else getattr(llm, "budget", budget).real_calls
+    with (out / "writer.jsonl").open("w", encoding="utf-8") as handle:
+        for row in writer_rows:
+            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    if query_rows:
+        with (out / "query.jsonl").open("w", encoding="utf-8") as handle:
+            for row in query_rows:
+                handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+    metrics = summarize(rows, context_mode=methods.get("context"))
+    http_calls = getattr(llm, "http_calls", 0)
+    real_calls = 0 if mode == "fake" else http_calls
+    # Prefer HTTP count (T16); fall back to budget for older fakes.
+    if mode == "real" and real_calls == 0:
+        real_calls = getattr(getattr(llm, "budget", None), "real_calls", 0)
     metrics["real_calls"] = real_calls
     metrics["estimated_calls"] = estimated
+    metrics["writer_calls"] = total_write.calls
+    metrics["writer_parse_ok"] = total_write.parse_ok
+    metrics["writer_parse_fail"] = total_write.parse_fail
+    metrics["writer_items"] = total_write.items_out
+    metrics["writer_truncated"] = total_write.truncated
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
     if mode == "real" and real_calls:
         add_calls(day_path, real_calls)
+
+    cache_hits = getattr(llm, "cache_hits", {}) or {}
+    if isinstance(cache_hits, int):
+        cache_hits = {"write": cache_hits}
     manifest = {
         "status": status,
         "mode": mode,
@@ -278,12 +388,21 @@ def execute(root: Path, arch: str, mode: str, *, llm=None) -> Path:
         "estimated_calls": estimated,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "reader_model_configured": cfg["reader"]["model"],
+        "writer_model_configured": cfg["writer"]["model"],
         "judge_model_configured": cfg["judge"]["model"],
         "reader_model": reader_used,
+        "writer_model": writer_used,
+        "writer_max_tokens": int(cfg["writer"]["max_tokens"]),
         "judge_model": judge_used,
         "real_calls": real_calls,
-        "prompt_versions": PROMPT_VERSIONS,
+        "http_calls": http_calls,
+        "cache_hits": cache_hits,
+        "prompt_versions": {**PROMPT_VERSIONS, "prompt_version": prompt_version},
         "judge_prompt": JUDGE_PROMPT_V,
+        "proxies": proxies_for(methods),
+        "placeholder": bool(cfg.get("placeholder")),
+        "fallback_used": any_fallback,
+        "question_ids": ids,
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {out} status={status} real_calls={real_calls}", flush=True)
@@ -295,9 +414,10 @@ def main() -> None:
     parser.add_argument("--arch", default="A02")
     parser.add_argument("--mode", choices=("fake", "real"), required=True)
     parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--qid", action="append", default=None, help="Optional canary question id(s)")
     args = parser.parse_args()
     try:
-        execute(args.root, args.arch, args.mode)
+        execute(args.root, args.arch, args.mode, question_ids=args.qid)
     except (ConfigError, RuntimeError) as exc:
         raise SystemExit(str(exc)) from exc
 

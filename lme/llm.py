@@ -6,10 +6,13 @@ import hashlib
 import json
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI
+
+CACHE_SCHEMA = 2
+PROMPT_VERSION_DEFAULT = "v1"
 
 
 class BudgetExhausted(RuntimeError):
@@ -25,14 +28,22 @@ class LLMResult:
     text: str
     model: str
     real: bool
+    finish_reason: str = "stop"
+    cached: bool = False
+    max_tokens: int = 0
+    role: str = ""
 
 
-def _message_text(message: object) -> str:
-    content = getattr(message, "content", None) or ""
-    if content:
-        return str(content)
-    reasoning = getattr(message, "reasoning", None)
-    return str(reasoning or "")
+@dataclass
+class CallRecord:
+    role: str
+    model: str
+    max_tokens: int
+    finish_reason: str
+    text: str
+    cached: bool
+    real: bool
+    seed: int | None = None
 
 
 class Budget:
@@ -48,12 +59,48 @@ class Budget:
         self.real_calls += 1
 
 
+def _message_text(message: object) -> str:
+    content = getattr(message, "content", None) or ""
+    if content:
+        return str(content)
+    reasoning = getattr(message, "reasoning", None)
+    return str(reasoning or "")
+
+
+def _parse_json_loose(text: str):
+    text = (text or "").strip()
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        match = re.search(r"\{.*\}", text, re.DOTALL) or re.search(r"\[.*\]", text, re.DOTALL)
+        if not match:
+            return None
+        try:
+            return json.loads(match.group(0))
+        except json.JSONDecodeError:
+            return None
+
+
+def cache_writable(*, role: str, text: str, finish_reason: str) -> bool:
+    if finish_reason == "length":
+        return False
+    if not (text or "").strip():
+        return False
+    if role == "write" and _parse_json_loose(text) is None:
+        return False
+    return True
+
+
 class FakeLLM:
     """Deterministic stand-in. Counts zero real calls. Schema-valid per role."""
 
     def __init__(self) -> None:
         self.seen: list[str] = []
         self.call_count = 0
+        self.call_log: list[CallRecord] = []
+        self.http_calls = 0
+        self.cache_hits = {"write": 0, "query": 0, "read": 0, "judge": 0}
+        self.last_max_tokens: dict[str, int] = {}
 
     def chat(
         self,
@@ -64,63 +111,112 @@ class FakeLLM:
         role: str,
         temperature: float,
         fallbacks: list[str] | None = None,
+        seed: int | None = None,
+        prompt_version: str = PROMPT_VERSION_DEFAULT,
+        setting: str | None = None,
     ) -> LLMResult:
-        del model, max_tokens, temperature, fallbacks
+        del temperature, fallbacks, prompt_version, setting
         self.seen.append(role)
         self.call_count += 1
+        self.last_max_tokens[role] = max_tokens
         user = messages[-1]["content"] if messages else ""
         if role == "judge":
-            return LLMResult(text="yes", model="fake-judge", real=False)
-        if role == "write":
-            if "Consolidate the facts" in user or "higher-level notes" in user:
-                return LLMResult(
-                    text='{"notes":[{"text":"User has several recorded preferences and events."}]}',
-                    model="fake-writer",
-                    real=False,
-                )
-            if "Summarize the session" in user:
-                return LLMResult(text="2023-01-01: Fake summary of the session.", model="fake-writer", real=False)
-            if "ADD / UPDATE / DELETE" in user or "manage a memory of facts" in user:
-                return LLMResult(
-                    text='{"ops":[{"new":0,"op":"ADD","id":null,"text":null}]}',
-                    model="fake-writer",
-                    real=False,
-                )
-            if "<session id=" in user:
-                # batched extraction: invent empty-but-valid sessions map from ids in prompt
-                ids = re.findall(r'<session id="([^"]+)"', user)
-                sessions = {sid: {"facts": [{"text": f"Fake fact for {sid}.", "turns": [0], "event_date": None, "entities": ["user"]}]} for sid in ids}
-                return LLMResult(text=json.dumps({"sessions": sessions}), model="fake-writer", real=False)
-            return LLMResult(
-                text='{"facts":[{"text":"User mentioned a fake detail.","turns":[0],"event_date":null,"entities":["user"]}]}',
-                model="fake-writer",
+            text, used = "yes", "fake-judge"
+        elif role == "write":
+            text, used = self._write_text(user), "fake-writer"
+        elif role == "query":
+            text, used = self._query_text(user), "fake-query"
+        else:
+            text, used = "ANSWER: fake\nEVIDENCE: none\nCONFIDENCE: 0.5", "fake-reader"
+        result = LLMResult(
+            text=text,
+            model=used,
+            real=False,
+            finish_reason="stop",
+            cached=False,
+            max_tokens=max_tokens,
+            role=role,
+        )
+        self.call_log.append(
+            CallRecord(
+                role=role,
+                model=used,
+                max_tokens=max_tokens,
+                finish_reason="stop",
+                text=text,
+                cached=False,
                 real=False,
+                seed=seed,
             )
-        if role == "query":
-            if "JSON list of 3 strings" in user:
-                return LLMResult(text='["q1","q2","q3"]', model="fake-query", real=False)
-            if "JSON list of strings" in user:
-                return LLMResult(text='["subquery a","subquery b"]', model="fake-query", real=False)
-            if "start" in user and "end" in user:
-                return LLMResult(text='{"start":null,"end":null}', model="fake-query", real=False)
-            if "Copy only the records" in user:
-                return LLMResult(text=user.split("<memory>")[-1].split("</memory>")[0].strip() or "none", model="fake-query", real=False)
-            if "2-3 sentences" in user:
-                return LLMResult(text="I once said a plausible fake answer in chat.", model="fake-query", real=False)
-            return LLMResult(text="fake search query", model="fake-query", real=False)
-        return LLMResult(text="ANSWER: fake\nEVIDENCE: none\nCONFIDENCE: 0.5", model="fake-reader", real=False)
+        )
+        return result
+
+    def _write_text(self, user: str) -> str:
+        if "Consolidate the facts" in user or "higher-level notes" in user:
+            return '{"notes":[{"text":"User has several recorded preferences and events."}]}'
+        if "Summarize the session" in user or "Summarize each session" in user:
+            if "<session id=" in user:
+                ids = re.findall(r'<session id="([^"]+)"', user)
+                return json.dumps({"sessions": {sid: f"Fake summary for {sid}." for sid in ids}})
+            return "2023-01-01: Fake summary of the session."
+        if "ADD / UPDATE / DELETE" in user or "manage a memory of facts" in user:
+            return '{"ops":[{"new":0,"op":"ADD","id":null,"text":null}]}'
+        if "<session id=" in user:
+            ids = re.findall(r'<session id="([^"]+)"', user)
+            sessions = {
+                sid: {
+                    "facts": [
+                        {
+                            "text": f"Fake fact for {sid}.",
+                            "turns": [0],
+                            "event_date": None,
+                            "entities": ["user"],
+                        }
+                    ]
+                }
+                for sid in ids
+            }
+            return json.dumps({"sessions": sessions})
+        return '{"facts":[{"text":"User mentioned a fake detail.","turns":[0],"event_date":null,"entities":["user"]}]}'
+
+    def _query_text(self, user: str) -> str:
+        if "JSON list of 3 strings" in user:
+            return '["q1","q2","q3"]'
+        if "JSON list of strings" in user:
+            return '["subquery a","subquery b"]'
+        if "start" in user and "end" in user:
+            # Temporal plans: invent a wide window so D-TIME can change retrieval in tests.
+            return '{"start":"2020-01-01","end":"2030-12-31"}'
+        if "Copy only the records" in user:
+            return user.split("<memory>")[-1].split("</memory>")[0].strip() or "none"
+        if "2-3 sentences" in user:
+            return "I once said a plausible fake answer in chat."
+        return "fake search query"
 
 
 class OpenRouterLLM:
-    def __init__(self, *, api_key: str, budget: Budget, temperature: float, cache_dir: Path | None = None) -> None:
+    def __init__(
+        self,
+        *,
+        api_key: str,
+        budget: Budget,
+        temperature: float,
+        cache_dir: Path | None = None,
+        setting: str | None = None,
+        prompt_version: str = PROMPT_VERSION_DEFAULT,
+    ) -> None:
         if not api_key:
             raise LLMCallError("OPENROUTER_API_KEY is not set")
         self.budget = budget
         self.temperature = temperature
+        self.setting = setting
+        self.prompt_version = prompt_version
         self.cache_dir = cache_dir
         if cache_dir is not None:
             cache_dir.mkdir(parents=True, exist_ok=True)
-        self.cache_hits = 0
+        self.cache_hits = {"write": 0, "query": 0, "read": 0, "judge": 0}
+        self.http_calls = 0
+        self.call_log: list[CallRecord] = []
         self.client = OpenAI(
             base_url="https://openrouter.ai/api/v1",
             api_key=api_key,
@@ -128,12 +224,33 @@ class OpenRouterLLM:
             max_retries=0,
         )
 
-    def _cache_path(self, *, model: str, role: str, messages: list[dict], max_tokens: int, temperature: float) -> Path | None:
+    def _cache_path(
+        self,
+        *,
+        model: str,
+        role: str,
+        messages: list[dict],
+        max_tokens: int,
+        temperature: float,
+        prompt_version: str,
+        setting: str | None,
+    ) -> Path | None:
         if self.cache_dir is None:
             return None
-        blob = json.dumps({"model": model, "role": role, "messages": messages, "max_tokens": max_tokens, "temperature": temperature}, sort_keys=True)
+        blob = json.dumps(
+            {
+                "cache_schema": CACHE_SCHEMA,
+                "setting": setting,
+                "prompt_version": prompt_version,
+                "model": model,
+                "role": role,
+                "messages": messages,
+                "max_tokens": max_tokens,
+                "temperature": temperature,
+            },
+            sort_keys=True,
+        )
         digest = hashlib.sha256(blob.encode("utf-8")).hexdigest()
-        # role and first 8 of hash keep directories shallow but partitioned
         return self.cache_dir / role / f"{digest}.json"
 
     def chat(
@@ -145,28 +262,90 @@ class OpenRouterLLM:
         role: str,
         temperature: float | None = None,
         fallbacks: list[str] | None = None,
+        seed: int | None = None,
+        prompt_version: str | None = None,
+        setting: str | None = None,
     ) -> LLMResult:
         temp = self.temperature if temperature is None else temperature
+        pver = prompt_version or self.prompt_version
+        set_name = setting if setting is not None else self.setting
         models = [model, *(fallbacks or [])]
         last_error: Exception | None = None
         for candidate in models:
-            # Cache write/query only. Reader and judge must hit the API every Gate-1 run
-            # so accuracy is not a replay of another architecture's answers.
             use_cache = role in {"write", "query"}
             cache_path = (
-                self._cache_path(model=candidate, role=role, messages=messages, max_tokens=max_tokens, temperature=temp)
+                self._cache_path(
+                    model=candidate,
+                    role=role,
+                    messages=messages,
+                    max_tokens=max_tokens,
+                    temperature=temp,
+                    prompt_version=pver,
+                    setting=set_name,
+                )
                 if use_cache
                 else None
             )
             if cache_path is not None and cache_path.exists():
                 data = json.loads(cache_path.read_text(encoding="utf-8"))
-                self.cache_hits += 1
-                return LLMResult(text=data["text"], model=data.get("model") or candidate, real=False)
+                self.cache_hits[role] = self.cache_hits.get(role, 0) + 1
+                result = LLMResult(
+                    text=data["text"],
+                    model=data.get("model") or candidate,
+                    real=False,
+                    finish_reason=str(data.get("finish_reason") or "stop"),
+                    cached=True,
+                    max_tokens=max_tokens,
+                    role=role,
+                )
+                self.call_log.append(
+                    CallRecord(
+                        role=role,
+                        model=result.model,
+                        max_tokens=max_tokens,
+                        finish_reason=result.finish_reason,
+                        text=result.text,
+                        cached=True,
+                        real=False,
+                        seed=seed,
+                    )
+                )
+                return result
             try:
-                result = self._call(candidate, messages, max_tokens, temp)
-                if cache_path is not None:
+                result = self._call(candidate, messages, max_tokens, temp, seed=seed)
+                result.role = role
+                result.max_tokens = max_tokens
+                if cache_path is not None and cache_writable(
+                    role=role, text=result.text, finish_reason=result.finish_reason
+                ):
                     cache_path.parent.mkdir(parents=True, exist_ok=True)
-                    cache_path.write_text(json.dumps({"text": result.text, "model": result.model}), encoding="utf-8")
+                    cache_path.write_text(
+                        json.dumps(
+                            {
+                                "text": result.text,
+                                "model": result.model,
+                                "finish_reason": result.finish_reason,
+                                "prompt_version": pver,
+                                "max_tokens": max_tokens,
+                                "cache_schema": CACHE_SCHEMA,
+                                "setting": set_name,
+                                "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                            }
+                        ),
+                        encoding="utf-8",
+                    )
+                self.call_log.append(
+                    CallRecord(
+                        role=role,
+                        model=result.model,
+                        max_tokens=max_tokens,
+                        finish_reason=result.finish_reason,
+                        text=result.text,
+                        cached=False,
+                        real=result.real,
+                        seed=seed,
+                    )
+                )
                 return result
             except LLMCallError as exc:
                 last_error = exc
@@ -174,13 +353,21 @@ class OpenRouterLLM:
                     raise
         raise LLMCallError(f"all models failed: {last_error}")
 
-    def _call(self, model: str, messages: list[dict], max_tokens: int, temperature: float) -> LLMResult:
+    def _call(
+        self,
+        model: str,
+        messages: list[dict],
+        max_tokens: int,
+        temperature: float,
+        *,
+        seed: int | None,
+    ) -> LLMResult:
         delay = 1.0
         last: Exception | None = None
         for _attempt in range(8):
             self.budget.before_call()
             try:
-                response = self._create(model, messages, max_tokens, temperature, reasoning=True)
+                response = self._create(model, messages, max_tokens, temperature, reasoning=True, seed=seed)
             except (APITimeoutError, APIConnectionError) as exc:
                 last = exc
                 time.sleep(delay)
@@ -193,12 +380,13 @@ class OpenRouterLLM:
                     raise LLMCallError(str(exc)) from exc
                 if exc.status_code == 400 and "reasoning" in str(exc).lower():
                     try:
-                        response = self._create(model, messages, max_tokens, temperature, reasoning=False)
+                        response = self._create(
+                            model, messages, max_tokens, temperature, reasoning=False, seed=seed
+                        )
                     except APIStatusError as again:
                         raise LLMCallError(str(again)) from again
                 elif exc.status_code == 429 or exc.status_code >= 500:
                     last = exc
-                    # Free OpenRouter pools often need a longer cool-down than 1s.
                     wait = max(delay, 8.0) if "free-models-per-min" in str(exc).lower() else delay
                     time.sleep(wait)
                     delay = min(delay * 2, 60.0)
@@ -206,18 +394,35 @@ class OpenRouterLLM:
                 else:
                     raise LLMCallError(str(exc)) from exc
             self.budget.after_call()
-            choice = response.choices[0].message
+            self.http_calls += 1
+            choice = response.choices[0]
+            message = choice.message
             used = getattr(response, "model", None) or model
-            return LLMResult(text=_message_text(choice), model=str(used), real=True)
+            finish = getattr(choice, "finish_reason", None) or "stop"
+            return LLMResult(
+                text=_message_text(message),
+                model=str(used),
+                real=True,
+                finish_reason=str(finish),
+            )
         raise LLMCallError(str(last))
 
-    def _create(self, model: str, messages: list[dict], max_tokens: int, temperature: float, *, reasoning: bool):
+    def _create(
+        self,
+        model: str,
+        messages: list[dict],
+        max_tokens: int,
+        temperature: float,
+        *,
+        reasoning: bool,
+        seed: int | None,
+    ):
         kwargs: dict = {
             "model": model,
             "messages": messages,
             "temperature": temperature,
             "max_tokens": max_tokens,
-            "seed": 0,
+            "seed": 0 if seed is None else seed,
         }
         if reasoning:
             kwargs["extra_body"] = {"reasoning": {"enabled": False}}
@@ -228,12 +433,12 @@ def _daily_limit(exc: APIStatusError) -> bool:
     if exc.status_code != 429:
         return False
     text = str(exc).lower()
-    # Per-minute free-pool limits are retried. Only hard daily / credit caps stop the run.
     if "free-models-per-min" in text or "per-min" in text or "per minute" in text:
         return False
     return "daily" in text or "quota" in text or "credits" in text
 
 
 def _fallbackable(exc: LLMCallError) -> bool:
+    """Transport/billing only. Per-minute 429 must wait, not switch model (T18)."""
     text = str(exc).lower()
-    return any(token in text for token in ("401", "402", "403", "404", "timeout", "connection", "429"))
+    return any(token in text for token in ("401", "402", "403", "404", "timeout", "connection"))

@@ -4,7 +4,7 @@ prediction: Fact-augmented keys improve recall.
 data:
   setting: s
 budget:
-  max_calls: 100
+  max_calls: 200
 methods:
   context: F-RETRIEVE
   unit: A-FACTKEY

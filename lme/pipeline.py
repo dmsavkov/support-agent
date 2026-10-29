@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from lme.prompts import COMPACT_V1, assemble_memory, build_reader_messages, render_memory
 from lme.query import plan_query
 from lme.retrieve import ItemIndex, retrieve
 from lme.types import AssembledContext, Gold, MemoryItem, PublicInstance
-from lme.write import build_items_for_arch
+from lme.write import WriteStats, build_items_for_arch
 
 _CONF = re.compile(r"CONFIDENCE:\s*([01](?:\.\d+)?)", re.I)
 
@@ -20,25 +20,33 @@ class PipelineResult:
     assembled: AssembledContext
     confidence: float | None
     estimated_extra_calls: int
+    write_stats: WriteStats = field(default_factory=WriteStats)
+    retrieval_empty: bool = False
+    query_plan: dict | None = None
 
 
 def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
-    """Rough call count for one question (read+judge + write/query extras)."""
+    """Call count for a full set: read+judge + write/query extras (T17)."""
     write = methods.get("write") or "B-STOREALL"
     unit = methods.get("unit") or "A-SESSION"
     query = methods.get("query") or "D-RAW"
     answer = methods.get("answer") or "G-DIRECT"
     batch_n = int(methods.get("batch_n") or 5)
+    store = methods.get("store") or "C-HYBRID"
     calls = 2  # read + judge
     if methods.get("context") in {"F-FULL", "F-ORACLE", "F-NONE"}:
         if answer == "G-SC":
-            calls += 2  # two extra reads
+            calls += 2
         if methods.get("compact"):
             calls += 1
         if query != "D-RAW":
             calls += 1
         return calls * n_questions
-    if write == "B-STOREALL" and unit in {"A-SESSION", "A-ROUND", "A-TURN"}:
+
+    write_calls = 0
+    if store == "C-TREE" or methods.get("tree"):
+        write_calls = (n_sessions + batch_n - 1) // batch_n
+    elif write == "B-STOREALL" and unit in {"A-SESSION", "A-ROUND", "A-TURN"}:
         write_calls = 0
     elif unit == "A-SUMMARY" or "B-BATCH" in str(write) or methods.get("batch"):
         write_calls = (n_sessions + batch_n - 1) // batch_n
@@ -46,7 +54,6 @@ def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
         if methods.get("crud_per_session"):
             write_calls = n_sessions * 2
         else:
-            # batched extract + one CRUD call per question
             write_calls = (n_sessions + batch_n - 1) // batch_n + 1
     elif methods.get("validity") and methods.get("batch"):
         write_calls = (n_sessions + batch_n - 1) // batch_n
@@ -61,6 +68,28 @@ def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
     if answer == "G-SC":
         calls += 2
     return (calls + write_calls) * n_questions
+
+
+def proxies_for(methods: dict) -> list[str]:
+    labels: list[str] = []
+    store = methods.get("store") or ""
+    rank = methods.get("rank") or ""
+    if store in {"C-DENSE", "C-HYBRID"}:
+        labels.append("dense=hash256")
+    if rank == "E-RERANK":
+        labels.append("rerank=overlap")
+    if store == "C-GRAPH":
+        labels.append("graph=no-walk")
+    if methods.get("ppr"):
+        labels.append("graph=no-walk")
+    # unique preserve order
+    seen = set()
+    out = []
+    for label in labels:
+        if label not in seen:
+            seen.add(label)
+            out.append(label)
+    return out
 
 
 def _graph_retrieve(items: list[MemoryItem], question: str, *, k: int, ppr: bool) -> list[tuple[str, float]]:
@@ -94,6 +123,17 @@ def _table_retrieve(items: list[MemoryItem], plan_queries: list[str], date_range
     return scored[:k]
 
 
+def _normalize_rrf_confidence(scores: dict[str, float], *, n_lists: int = 2, rrf_k: int = 60) -> float:
+    """T11: RRF raw max is n_lists/(rrf_k+1); normalize so a perfect top hit is 1.0."""
+    if not scores:
+        return 0.0
+    raw = max(scores.values())
+    denom = n_lists / float(rrf_k + 1)
+    if denom <= 0:
+        return 0.0
+    return min(1.0, raw / denom)
+
+
 def run_pipeline(
     llm,
     instance: PublicInstance,
@@ -103,15 +143,19 @@ def run_pipeline(
     reader_model: str,
     write_model: str | None = None,
     max_tokens: int,
+    query_max_tokens: int = 400,
     temperature: float,
 ) -> PipelineResult:
-    write_model = write_model or reader_model
+    del gold  # T31: pipeline must not use gold for writes/retrieval.
+    del reader_model
+    write_model = write_model or "writer"
     context = methods.get("context") or "F-RETRIEVE"
     k = int(methods.get("k") or 5)
     pool = int(methods.get("pool") or 50)
     store = methods.get("store") or "C-HYBRID"
     rank = methods.get("rank") or "E-TOPK"
     extra_calls = 0
+    write_stats = WriteStats()
 
     if context == "F-NONE":
         assembled = AssembledContext(
@@ -122,43 +166,29 @@ def run_pipeline(
             scores={},
         )
         messages = build_reader_messages(instance, memory=assembled.memory_text, methods=methods)
-        return PipelineResult(messages, assembled, None, 0)
+        return PipelineResult(messages, assembled, None, 0, write_stats)
 
-    if context == "F-ORACLE":
-        # Evidence sessions only: the loaded split already is oracle when setting=oracle.
-        # When pointing at S by mistake, fall back to all sessions in the public instance.
+    if context in {"F-ORACLE", "F-FULL"}:
         assembled = AssembledContext(
             memory_text=render_memory(instance),
             item_ids=[s.session_id for s in instance.sessions],
             session_ids=[s.session_id for s in instance.sessions],
-            original_session_ids=list(gold.context_session_ids),
-            scores={},
-        )
-        messages = build_reader_messages(instance, memory=assembled.memory_text, methods={**methods, "con": methods.get("con")})
-        return PipelineResult(messages, assembled, None, 0)
-
-    if context == "F-FULL":
-        assembled = AssembledContext(
-            memory_text=render_memory(instance),
-            item_ids=[s.session_id for s in instance.sessions],
-            session_ids=[s.session_id for s in instance.sessions],
-            original_session_ids=list(gold.context_session_ids),
+            original_session_ids=[s.session_id for s in instance.sessions],
             scores={},
         )
         messages = build_reader_messages(instance, memory=assembled.memory_text, methods=methods)
-        return PipelineResult(messages, assembled, None, 0)
+        return PipelineResult(messages, assembled, None, 0, write_stats)
 
-    items = build_items_for_arch(
+    items, write_stats = build_items_for_arch(
         llm,
         instance,
-        gold.context_session_ids,
         methods,
         model=write_model,
         max_tokens=max_tokens,
         temperature=temperature,
+        stats=write_stats,
     )
     if methods.get("tiers"):
-        # Core block: first few fact-like items always kept; archival = the rest via retrieval.
         core = items[:3]
         archival = items[3:] or items
     else:
@@ -170,9 +200,13 @@ def run_pipeline(
         instance,
         methods,
         model=write_model,
-        max_tokens=min(max_tokens, 200),
+        max_tokens=query_max_tokens,
         temperature=temperature,
     )
+    query_plan = {
+        "queries": list(plan.queries),
+        "date_range": list(plan.date_range) if plan.date_range else None,
+    }
     if (methods.get("query") or "D-RAW") != "D-RAW":
         extra_calls += 1
 
@@ -182,12 +216,19 @@ def run_pipeline(
     elif store == "C-TABLE":
         ranked = _table_retrieve(index.items, list(plan.queries), plan.date_range, k=k)
     elif store == "C-TREE":
-        # Collapsed tree: retrieve over items as leaves (summaries already folded into keys when present).
         ranked = retrieve(index, plan, store="C-DENSE", rank="E-TOPK", k=k, pool=pool)
     elif store == "C-TIERS":
         ranked = retrieve(index, plan, store="C-HYBRID", rank="E-RRF", k=k, pool=pool)
     else:
-        ranked = retrieve(index, plan, store=store, rank=rank, k=k, pool=pool, mmr_lambda=float(methods.get("mmr_lambda") or 0.7))
+        ranked = retrieve(
+            index,
+            plan,
+            store=store,
+            rank=rank,
+            k=k,
+            pool=pool,
+            mmr_lambda=float(methods.get("mmr_lambda") or 0.7),
+        )
 
     by_id = {item.item_id: item for item in (core + index.items)}
     selected: list[MemoryItem] = list(core)
@@ -198,9 +239,11 @@ def run_pipeline(
             scores[item_id] = float(score)
         if len(selected) >= k + len(core):
             break
-    if not selected and index.items:
-        selected = index.items[:k]
-        scores = {item.item_id: 0.0 for item in selected}
+    retrieval_empty = False
+    # T05: no silent positional fallback.
+    if not selected:
+        retrieval_empty = True
+        scores = {}
 
     assembled = assemble_memory(selected, scores, methods)
     if methods.get("compact"):
@@ -208,7 +251,7 @@ def run_pipeline(
         compacted = llm.chat(
             [{"role": "user", "content": prompt}],
             model=write_model,
-            max_tokens=max_tokens,
+            max_tokens=query_max_tokens,
             role="query",
             temperature=temperature,
         )
@@ -224,11 +267,21 @@ def run_pipeline(
     messages = build_reader_messages(instance, memory=assembled.memory_text, methods=methods)
     confidence = None
     if methods.get("score_abstain") or methods.get("answer") == "G-SCORE":
-        confidence = max(scores.values()) if scores else 0.0
-        # normalize roughly
-        if confidence > 1.0:
-            confidence = min(1.0, confidence / (confidence + 1.0))
-    return PipelineResult(messages, assembled, confidence, extra_calls)
+        if rank == "E-RRF" or store in {"C-HYBRID", "C-TIERS"}:
+            confidence = _normalize_rrf_confidence(scores)
+        else:
+            confidence = max(scores.values()) if scores else 0.0
+            if confidence > 1.0:
+                confidence = min(1.0, confidence / (confidence + 1.0))
+    return PipelineResult(
+        messages,
+        assembled,
+        confidence,
+        extra_calls,
+        write_stats,
+        retrieval_empty=retrieval_empty,
+        query_plan=query_plan,
+    )
 
 
 def parse_confidence(text: str) -> float | None:

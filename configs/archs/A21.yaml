@@ -4,7 +4,7 @@ prediction: Reflection adds notes; may help MS.
 data:
   setting: s
 budget:
-  max_calls: 120
+  max_calls: 250
 methods:
   context: F-RETRIEVE
   unit: A-FACT

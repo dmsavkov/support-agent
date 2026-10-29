@@ -216,15 +216,20 @@ def build_reader_messages(
     memory_text = memory if memory is not None else render_memory(instance)
     if methods.get("context") == "F-NONE":
         memory_text = "(no records)"
-    user = READER_USER_TEMPLATE_V1.format(
-        instructions=instructions_for(methods),
-        memory=memory_text,
-        current_date=instance.question_date_label,
-        question=instance.question,
-    )
     if methods.get("recite") is False:
-        # A36 ablation would put question only at top; default remains question-last.
-        pass
+        # A36 ablation: question once at the top, not after memory.
+        user = (
+            f"{instructions_for(methods)}\n\n"
+            f"Current date: {instance.question_date_label}\nQuestion: {instance.question}\n\n"
+            f"<memory>\n{memory_text}\n</memory>"
+        )
+    else:
+        user = READER_USER_TEMPLATE_V1.format(
+            instructions=instructions_for(methods),
+            memory=memory_text,
+            current_date=instance.question_date_label,
+            question=instance.question,
+        )
     return [
         {"role": "system", "content": SYSTEM_READER_V1},
         {"role": "user", "content": user},

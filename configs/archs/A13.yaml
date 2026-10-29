@@ -4,7 +4,7 @@ prediction: Summaries lose IE detail; may help MS overview.
 data:
   setting: s
 budget:
-  max_calls: 80
+  max_calls: 200
 methods:
   context: F-RETRIEVE
   unit: A-SUMMARY
