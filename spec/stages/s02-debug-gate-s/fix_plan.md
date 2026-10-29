@@ -24,12 +24,13 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 - [done] T13 PROXY labels; T20/T21 metrics; T34 pin file.
 - [done] Gate0 fake A01–A46; `check_gate.py --fake` exits 0.
 - [done] Writer `batch_n=3` after canary truncation at batch_n=5 / 4000 tokens.
+- [done] `proxies_for`: skip F-FULL/F-ORACLE/F-NONE; include C-TIERS/C-TREE. Pre-fix G1 pins still list stale `dense=hash256` on A01–A04 manifests — remanifest/rerun after budget (labels only; answers unchanged).
 
 ## W2 group loop (2026-10-29 UTC day, budget ended at 937/950)
 - [done] Canaries A15/A18/A13/A22/A41/A40 (writers ok after batch_n=3; A41 confidence works).
-- [done] G1–G4 full real debug8 pinned in `results/lme/gate_s02.json`; `check_gate` OK for G1–G4.
+- [done] G1–G4 full real debug8 pinned in `results/lme/gate_s02.json`; `check_gate` OK for G1–G4 (0 issues each).
 - [partial] G5 started A32–A33; remaining A34–A37 + G6–G9 blocked on daily cap.
-- [ ] Formal `audit-experiment-results` / `audit-trajectory` per group (G1–G4 next).
+- [ ] Formal `audit-experiment-results` / `audit-trajectory` per group (G1–G4 next; cloud auditors still running as of merge).
 - [ ] G5–G9 real runs after UTC midnight.
 - [ ] EXPERIMENTS rows after audits (draft pending-audit rows noted; correction INVALID row written).
 

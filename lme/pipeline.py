@@ -71,10 +71,13 @@ def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
 
 
 def proxies_for(methods: dict) -> list[str]:
+    # Full/oracle/none contexts never instantiate dense/rerank/graph stand-ins.
+    if methods.get("context") in {"F-FULL", "F-ORACLE", "F-NONE"}:
+        return []
     labels: list[str] = []
     store = methods.get("store") or ""
     rank = methods.get("rank") or ""
-    if store in {"C-DENSE", "C-HYBRID"}:
+    if store in {"C-DENSE", "C-HYBRID", "C-TIERS", "C-TREE"}:
         labels.append("dense=hash256")
     if rank == "E-RERANK":
         labels.append("rerank=overlap")
@@ -82,6 +85,7 @@ def proxies_for(methods: dict) -> list[str]:
         labels.append("graph=no-walk")
     if methods.get("ppr"):
         labels.append("graph=no-walk")
+
     # unique preserve order
     seen = set()
     out = []
