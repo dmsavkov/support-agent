@@ -315,7 +315,11 @@ def build_items_for_arch(
 
     # Fact families
     fact_map: dict[str, list[dict]]
-    if "B-BATCH" in str(write) or methods.get("batch"):
+    # B-CRUD defaults to batched extract unless batch: false is set explicitly.
+    use_batch = "B-BATCH" in str(write) or methods.get("batch") is True or (
+        write in {"B-CRUD", "B-CRUD+B-VALIDITY"} and methods.get("batch") is not False
+    )
+    if use_batch:
         fact_map = batch_extract_facts(
             llm, sessions, model=model, max_tokens=max_tokens, temperature=temperature, batch_n=batch_n
         )

@@ -1,12 +1,12 @@
-STATUS: done
-RESULT: Pass. `results/lme/A13/20261028_224412` n=8 accuracy=0.125 real_calls=8 setting=s.
+STATUS: partial
+RESULT: Fail. `results/lme/A13/20261028_224412` n=8 accuracy=0.125 real_calls=8 setting=s.
 FILES CHANGED: none
 EVIDENCE: results/lme/A13/20261028_224412 — 8 prediction rows
-OPEN ISSUES: none
+OPEN ISSUES: real_calls=8 below live reader+judge floor of 16
 
 # Run 20261028_224412 (A13)
 
-Verdict: pass. Checklist from `.cursor/agents/run-analyst.md`.
+Verdict: fail. Checklist from `.cursor/agents/run-analyst.md`.
 
 ## Checks
 1. manifest status `success`, mode `real`, setting `s`.

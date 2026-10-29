@@ -9,6 +9,8 @@ methods:
   context: F-RETRIEVE
   unit: A-FACT
   write: B-CRUD
+  batch: true
+  batch_n: 5
   store: C-DENSE
   rank: E-TOPK
   k: 10
