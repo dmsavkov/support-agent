@@ -71,6 +71,7 @@ A25,20261028_221821,real,success,s,8,0.625,3,16,nvidia/nemotron-3.5-super-vl:fre
 A26,20261028_214935,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,SQL-over-facts helps TR date filters.,results/lme/A26/20261028_214935
 A26,20261028_223037,real,success,s,8,0.125,8,8,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,SQL-over-facts helps TR date filters.,results/lme/A26/20261028_223037
 A26,20261028_223211,real,success,s,8,0.125,8,0,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,SQL-over-facts helps TR date filters.,results/lme/A26/20261028_223211
+A26,20261029_001443,real,success,s,8,0.125,8,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,SQL-over-facts helps TR date filters.,results/lme/A26/20261029_001443
 A27,20261028_214938,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Rewrite lifts vague questions.,results/lme/A27/20261028_214938
 A27,20261028_220656,real,success,s,8,0.625,3,24,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Rewrite lifts vague questions.,results/lme/A27/20261028_220656
 A28,20261028_214942,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Time filter helps TR.,results/lme/A28/20261028_214942
@@ -107,8 +108,11 @@ A42,20261028_215036,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Full cheap r
 A42,20261028_223217,real,success,s,8,0.625,2,11,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Full cheap recipe: factkey+hybrid+rerank+time+CoN.,results/lme/A42/20261028_223217
 A43,20261028_215040,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,A42 + validity CRUD.,results/lme/A43/20261028_215040
 A43,20261028_224548,real,success,s,8,0.125,8,8,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,A42 + validity CRUD.,results/lme/A43/20261028_224548
+A43,20261029_001532,real,validation_failed,s,8,0.14285714285714285,7,400,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,A42 + validity CRUD.,results/lme/A43/20261029_001532
+A43,20261029_005326,real,success,s,8,0.125,8,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,A42 + validity CRUD.,results/lme/A43/20261029_005326
 A44,20261028_215043,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Full system with verbal abstain.,results/lme/A44/20261028_215043
 A44,20261028_224600,real,success,s,8,0.125,8,8,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Full system with verbal abstain.,results/lme/A44/20261028_224600
+A44,20261029_005031,real,success,s,8,0.125,7,25,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Full system with verbal abstain.,results/lme/A44/20261029_005031
 A45,20261028_215046,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Cheap-write full system on S (catalogue M deferred).,results/lme/A45/20261028_215046
 A45,20261028_223242,real,success,s,8,0.625,2,9,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Cheap-write full system on S (catalogue M deferred).,results/lme/A45/20261028_223242
 A46,20261028_215050,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Graph + rewrite + abstain.,results/lme/A46/20261028_215050
