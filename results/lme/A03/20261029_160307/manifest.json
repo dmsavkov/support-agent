@@ -48,9 +48,7 @@
     "prompt_version": "v1"
   },
   "judge_prompt": "lme-official@9e0b455f4ef0e2ab8f2e582289761153549043fc",
-  "proxies": [
-    "dense=hash256"
-  ],
+  "proxies": [],
   "placeholder": false,
   "fallback_used": false,
   "question_ids": [
@@ -62,5 +60,6 @@
     "370a8ff4",
     "f4f1d8a4_abs",
     "0a995998"
-  ]
+  ],
+  "proxy_relabel_note": "Relabeled 2026-10-30: F-FULL/ORACLE/NONE never use dense; stale dense=hash256 cleared post proxies_for fix."
 }

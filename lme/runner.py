@@ -182,11 +182,9 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
     # T03: v2 cache root only.
     cache_dir = root / cfg.get("cache_root", "cache") / "llm" / cfg["data"]["setting"] / "v2"
     if mode == "real":
-        room = estimated
-        if (cache_dir / "write").exists():
-            samples = 3 if methods.get("answer") == "G-SC" else 1
-            room = min(estimated, (1 + samples) * len(pairs) + 4)
-        ensure_room(day_path, daily_cap, room)
+        # Always reserve the full estimate. Shrinking when v2/write/ merely
+        # *exists* under-reserved cold writers (~168) down to ~20 (G6 traj #2).
+        ensure_room(day_path, daily_cap, estimated)
     if mode == "replay":
         os.environ["LME_REPLAY"] = "1"
 

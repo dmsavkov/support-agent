@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from lme.prompts import COMPACT_V1, assemble_memory, build_reader_messages, render_memory
+from lme.prompts import COMPACT_V1, assemble_memory, build_reader_messages
 from lme.query import plan_query
 from lme.retrieve import ItemIndex, retrieve
 from lme.types import AssembledContext, Gold, MemoryItem, PublicInstance
@@ -174,17 +174,27 @@ def run_pipeline(
         return PipelineResult(messages, assembled, None, 0, write_stats, ranked_session_ids=[])
 
     if context in {"F-ORACLE", "F-FULL"}:
-        session_ids = [s.session_id for s in instance.sessions]
-        assembled = AssembledContext(
-            memory_text=render_memory(instance),
-            item_ids=list(session_ids),
-            session_ids=list(session_ids),
-            original_session_ids=list(session_ids),
-            scores={},
+        # Route through items + assemble_memory so methods.json / order / etc.
+        # apply (A03 json:true was a no-op when render_memory short-circuited).
+        items, write_stats = build_items_for_arch(
+            llm,
+            instance,
+            methods,
+            model=write_model,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            stats=write_stats,
         )
+        scores = {item.item_id: 0.0 for item in items}
+        assembled = assemble_memory(items, scores, methods)
         messages = build_reader_messages(instance, memory=assembled.memory_text, methods=methods)
         return PipelineResult(
-            messages, assembled, None, 0, write_stats, ranked_session_ids=list(session_ids)
+            messages,
+            assembled,
+            None,
+            0,
+            write_stats,
+            ranked_session_ids=list(assembled.session_ids),
         )
 
     items, write_stats = build_items_for_arch(
@@ -214,6 +224,7 @@ def run_pipeline(
     query_plan = {
         "queries": list(plan.queries),
         "date_range": list(plan.date_range) if plan.date_range else None,
+        "hyde_texts": list(plan.hyde_texts) if plan.hyde_texts else [],
     }
     if (methods.get("query") or "D-RAW") != "D-RAW":
         extra_calls += 1
