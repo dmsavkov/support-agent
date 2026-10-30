@@ -23,7 +23,7 @@ Prep follow-up decisions are in `brief.md` / `orchestration.md` / `plan.md`.
 
 ## Design approval
 - Status: **approved** for s03 freeze (product owner `dmsavkov` / Dmitry; refreshed after audit r3 Majors — stable colours, measured frontier, baseline PROXY tag, Δ CI).
-- Approval commit: filled after freeze push
+- Approval commit: `4f10ab6aa5d5cd9fdbcfcf8d92b70d3babf5b05f`
 - Asset hashes (I13):
   - `report.css` sha256 `5ba997ff2ff73a7a64e4521770138b2b6f9952cee38cbb2fc25dad0359428dbc`
   - `template.html` sha256 `6459bad4dac816e1c12fbcbf392f5d0c4d2d2e2bf282cc3bd0197e948fc934cf`
