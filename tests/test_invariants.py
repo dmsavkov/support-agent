@@ -250,6 +250,62 @@ def test_crud_can_update_late_facts():
     assert any(item.item_id == "f90" for item in related)
 
 
+def test_crud_add_ops_get_unique_fact_ids():
+    """Sequential ADD ops must not all mint session#f0 (G8 traj #1)."""
+    from datetime import datetime
+
+    from lme.llm import LLMResult
+    from lme.types import Session, Turn
+    from lme.write import WriteStats, apply_crud
+
+    class MultiAddLLM(FakeLLM):
+        def chat(self, messages, **kwargs):
+            return LLMResult(
+                text=json.dumps(
+                    {
+                        "ops": [
+                            {"new": 0, "op": "ADD", "id": None, "text": None},
+                            {"new": 1, "op": "ADD", "id": None, "text": None},
+                            {"new": 2, "op": "ADD", "id": None, "text": None},
+                        ]
+                    }
+                ),
+                model="fake-writer",
+                real=False,
+                finish_reason="stop",
+                cached=False,
+                max_tokens=kwargs.get("max_tokens") or 8000,
+                role="write",
+            )
+
+    session = Session(
+        session_id="s008",
+        date_raw="2023/01/01 (Sun) 10:00",
+        date_label="2023-01-01 (Sun)",
+        turns=(Turn(role="user", content="met Sophia"),),
+    )
+    facts = [
+        {"text": "User met Sophia at a coffee shop."},
+        {"text": "Sophia likes indie music."},
+        {"text": "Follow-up for Alex."},
+    ]
+    store = apply_crud(
+        MultiAddLLM(),
+        [],
+        facts,
+        session,
+        "orig",
+        model="x",
+        max_tokens=8000,
+        temperature=0,
+        validity=False,
+        stats=WriteStats(),
+    )
+    ids = [item.item_id for item in store]
+    assert ids == ["s008#f0", "s008#f1", "s008#f2"]
+    assert any("Sophia" in item.value and "coffee" in item.value for item in store)
+
+
 def test_crud_runs_per_session_not_one_shot():
     """B-CRUD must CRUD each session (one-shot consolidate truncates / clobbers ids)."""
     from lme.types import PublicInstance, Session, Turn

@@ -142,6 +142,7 @@ def facts_to_items(
     kind: str = "fact",
     value_from_round: str | None = None,
     with_date_in_key: bool = False,
+    start_index: int = 0,
 ) -> list[MemoryItem]:
     items: list[MemoryItem] = []
     date = parse_lme_date(session.date_raw)
@@ -149,8 +150,11 @@ def facts_to_items(
         text = str(fact.get("text") or "").strip()
         if not text:
             continue
+        fact_index = start_index + index
         turns = fact.get("turns") or []
-        sources = tuple(f"{session.session_id}#t{int(t)}" for t in turns) or (f"{session.session_id}#fact{index}",)
+        sources = tuple(f"{session.session_id}#t{int(t)}" for t in turns) or (
+            f"{session.session_id}#fact{fact_index}",
+        )
         key = f"{session.date_label}: {text}" if with_date_in_key else text
         value = value_from_round if value_from_round is not None else text
         meta = {
@@ -161,7 +165,7 @@ def facts_to_items(
         }
         items.append(
             MemoryItem(
-                item_id=f"{session.session_id}#f{index}",
+                item_id=f"{session.session_id}#f{fact_index}",
                 session_id=session.session_id,
                 round_idx=None,
                 date=date,

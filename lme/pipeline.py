@@ -23,6 +23,8 @@ class PipelineResult:
     write_stats: WriteStats = field(default_factory=WriteStats)
     retrieval_empty: bool = False
     query_plan: dict | None = None
+    # Full writer store (not just assembled top-k) for items/<qid> audits.
+    store_items: list[MemoryItem] = field(default_factory=list)
 
 
 def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
@@ -176,7 +178,7 @@ def run_pipeline(
             scores={},
         )
         messages = build_reader_messages(instance, memory=assembled.memory_text, methods=methods)
-        return PipelineResult(messages, assembled, None, 0, write_stats)
+        return PipelineResult(messages, assembled, None, 0, write_stats, store_items=[])
 
     if context in {"F-ORACLE", "F-FULL"}:
         # Route through items + assemble_memory so methods.json / order / etc.
@@ -193,7 +195,7 @@ def run_pipeline(
         scores = {item.item_id: 0.0 for item in items}
         assembled = assemble_memory(items, scores, methods)
         messages = build_reader_messages(instance, memory=assembled.memory_text, methods=methods)
-        return PipelineResult(messages, assembled, None, 0, write_stats)
+        return PipelineResult(messages, assembled, None, 0, write_stats, store_items=list(items))
 
     items, write_stats = build_items_for_arch(
         llm,
@@ -298,6 +300,7 @@ def run_pipeline(
         write_stats,
         retrieval_empty=retrieval_empty,
         query_plan=query_plan,
+        store_items=list(items),
     )
 
 

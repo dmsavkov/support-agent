@@ -162,19 +162,35 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
             if pipe.query_plan is not None:
                 query_rows.append({"qid": public.qid, **pipe.query_plan})
 
-            # Persist remapped item store (T04).
+            # Persist writer store + assembled retrieval (T04 / G8 traj #3).
+            store_items = list(getattr(pipe, "store_items", None) or [])
+            store_ids = [item.item_id for item in store_items]
             with (out / "items" / f"{public.qid}.jsonl").open("w", encoding="utf-8") as handle:
-                # Reconstruct from assembled ids is incomplete; dump write records only.
                 handle.write(
                     json.dumps(
                         {
                             "item_ids": list(pipe.assembled.item_ids),
                             "session_ids": list(pipe.assembled.session_ids),
-                            "n_items": pipe.write_stats.items_out,
+                            "store_item_ids": store_ids,
+                            "n_items": len(store_ids) if store_ids else pipe.write_stats.items_out,
                         }
                     )
                     + "\n"
                 )
+            if store_items:
+                with (out / "items" / f"{public.qid}.store.jsonl").open("w", encoding="utf-8") as handle:
+                    for item in store_items:
+                        handle.write(
+                            json.dumps(
+                                {
+                                    "item_id": item.item_id,
+                                    "session_id": item.session_id,
+                                    "value": item.value,
+                                    "kind": item.kind,
+                                }
+                            )
+                            + "\n"
+                        )
 
             messages = pipe.messages
             prompt_chunks.append(f"## {public.qid}\n\n{messages[1]['content']}\n")

@@ -211,6 +211,19 @@ def summarize_sessions(
     return out
 
 
+def _next_fact_suffix(by_id: dict[str, MemoryItem], session_id: str) -> int:
+    """Next free #fN under session_id (avoids ADD clobber when facts_to_items([one]))."""
+    prefix = f"{session_id}#f"
+    best = -1
+    for item_id in by_id:
+        if not item_id.startswith(prefix):
+            continue
+        tail = item_id[len(prefix) :]
+        if tail.isdigit():
+            best = max(best, int(tail))
+    return best + 1
+
+
 def apply_crud(
     llm,
     store: list[MemoryItem],
@@ -249,7 +262,8 @@ def apply_crud(
     ops = data.get("ops") if isinstance(data, dict) else None
     _note_call(stats, result, method="crud", parse_ok=ok, n_items=len(ops) if isinstance(ops, list) else 0)
     if not isinstance(ops, list):
-        return store + facts_to_items(new_facts, session, original_session_id)
+        start = _next_fact_suffix({item.item_id: item for item in store}, session.session_id)
+        return store + facts_to_items(new_facts, session, original_session_id, start_index=start)
     by_id = {item.item_id: item for item in store}
     for op in ops:
         if not isinstance(op, dict):
@@ -275,15 +289,17 @@ def apply_crud(
                 meta = dict(old.meta)
                 meta["valid_to"] = session.date_label[:10]
                 by_id[target_id] = MemoryItem(**{**old.__dict__, "meta": meta})
-                added = facts_to_items([fact], session, original_session_id)
-                for item in added:
+                start = _next_fact_suffix(by_id, session.session_id)
+                for item in facts_to_items([fact], session, original_session_id, start_index=start):
                     by_id[item.item_id] = item
             else:
                 text = str(fact.get("text") or old.value)
                 by_id[target_id] = MemoryItem(**{**old.__dict__, "key": text, "value": text})
             continue
         if kind == "ADD" and fact is not None:
-            for item in facts_to_items([fact], session, original_session_id):
+            # Allocate #fN from existing store — never facts_to_items([one]) → always #f0.
+            start = _next_fact_suffix(by_id, session.session_id)
+            for item in facts_to_items([fact], session, original_session_id, start_index=start):
                 by_id[item.item_id] = item
     return list(by_id.values())
 
