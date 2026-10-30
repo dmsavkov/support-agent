@@ -56,6 +56,17 @@ Source: `audits/2026-10-31-audit-experiment-results-r1.md` (sha256 530c9b89…).
 - Reader/writer free id → `nvidia/nemotron-3-ultra-550b-a55b:free` (super-vl:free down).
 - Judge unchanged: `poolside/laguna-s-2.1:free`. Still free-only (`LME_ALLOW_PAID` unset).
 
+
+### Session call cap (2026-10-31 Dmitry leaving; clarified)
+- **Until 00:00 UTC:** keep spending (work hard); use remaining day budget. Free-only ultra+laguna.
+- **After 00:00 UTC reset:** max **+200** real calls from the new day baseline, **plus canaries** if needed.
+- In flight: finish A61 debug8; then more free-only work until midnight; after reset stay ≤200 (+canaries).
+
+
+### Free daily exhausted (2026-10-30 23:56 UTC)
+- A59 canary hit `429 free-models-per-day-high-balance` after A61 full debug8 (54 calls, acc 0.75 free-only).
+- Pause real calls until 00:00 UTC reset; then ≤+200 + canaries.
+
 ## Approvals
 - 2026-10-31 · Dmitry: phase 1 D1+EVREC approved; continue phases 2–3 and real runs as planned.
 - 2026-10-31 · Dmitry: Okapi BM25 + fastembed OK for hybrid (bm25s deferred).
