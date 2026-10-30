@@ -36,7 +36,19 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] Named harness: `check_gate` allows prompt-format ablations (`json`/`con`/`compact`/`recite:false`) when `prompts.md` ≠ parent even if answers+retrieval ≡ parent.
 - [done] Re-gate G5 `G5-20261030_112331.json` ok.
 - [done] G5 experiment audit: [G5 audit-experiment-results](bc-b001d6ca-8156-505d-a8e3-a8032b88f41d) → **TRUSTWORTHY WITH CAVEATS**, blocking none.
-- [ ] G5 trajectory → EXPERIMENTS row done → **immediately G6**.
+- [done] G5 trajectory: [G5 audit-trajectory](bc-09401a92-08bf-524e-92fb-f2b43455b24e) → **CONTINUE**.
+- [ ] **G6 now:** canary A38–A41 on HEAD (`3d86fd0a`) — explicit T11 (A41 confidence>0.05 possible) / T12 (A40 distinct seeds) checks → 1 full each → pin (never `20261028_*`) → gate → audits. Do not pin Oct-28 G6 folders.
+
+### Trajectory dispositions — G5 2026-10-30 ([G5 audit-trajectory](bc-09401a92-08bf-524e-92fb-f2b43455b24e))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 Unpinned G6 → Oct-28 latest | MAJOR | **CONFIRMED** | Fresh canary→full→pin only. |
+| #2 T11/T12 need live canary | MAJOR | **CONFIRMED** | Unit tests green; verify on A40/A41 canaries before full. |
+| #3 Gate Reading B after A35 | MINOR | **CONFIRMED** | Keep; audit-noted. |
+| #4 No A28 thrash on G6 | MAJOR | **CONFIRMED** | 1 canary→1 full discipline. |
+| #5 Flat G5 metrics | NOTE | **CONFIRMED** | No G5 re-sweep. |
+| #6 Budget healthy | NOTE | **CONFIRMED** | Start G6 (828≫120). |
+| Overall | — | **CONTINUE** | G6 next. |
 
 ### Audit dispositions — G5 2026-10-30 ([G5 audit-experiment-results](bc-b001d6ca-8156-505d-a8e3-a8032b88f41d))
 | ID | Severity | Verdict | Disposition |
