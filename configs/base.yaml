@@ -21,17 +21,18 @@ budget:
   approvals_file: results/lme/_budget/approvals.json
   temperature: 0
 reader:
-  model: nvidia/nemotron-3.5-super-vl:free
+  # 2026-10-31: switched from nemotron-3.5-super-vl:free (OpenRouter route down).
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
   max_tokens: 600
   # Paid ids below are ignored unless LME_ALLOW_PAID=1. Default runs are free-only;
   # free per-min 429 waits on the same :free id (T18), it does not switch to paid.
   fallbacks:
-    - nvidia/nemotron-3.5-super-vl
+    - nvidia/nemotron-3-ultra-550b-a55b
 writer:
-  model: nvidia/nemotron-3.5-super-vl:free
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
   max_tokens: 8000
   fallbacks:
-    - nvidia/nemotron-3.5-super-vl
+    - nvidia/nemotron-3-ultra-550b-a55b
 query:
   max_tokens: 400
 

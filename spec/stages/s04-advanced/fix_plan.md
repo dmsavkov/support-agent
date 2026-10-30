@@ -51,6 +51,11 @@ Source: `audits/2026-10-31-audit-experiment-results-r1.md` (sha256 530c9b89…).
 - Observation: judge free OK (~0.6s); reader free times out (≥45–120s) on OpenRouter; paid path not used (`LME_ALLOW_PAID` unset).
 - Action: stopped hung A47 free-only run; real debug8 paused until free answerer responds; phase 3 continues on fake/EVREC (0 calls).
 
+
+### Answerer swap (2026-10-31 Dmitry)
+- Reader/writer free id → `nvidia/nemotron-3-ultra-550b-a55b:free` (super-vl:free down).
+- Judge unchanged: `poolside/laguna-s-2.1:free`. Still free-only (`LME_ALLOW_PAID` unset).
+
 ## Approvals
 - 2026-10-31 · Dmitry: phase 1 D1+EVREC approved; continue phases 2–3 and real runs as planned.
 - 2026-10-31 · Dmitry: Okapi BM25 + fastembed OK for hybrid (bm25s deferred).
