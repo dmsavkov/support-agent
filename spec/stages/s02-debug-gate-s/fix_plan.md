@@ -6,19 +6,33 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - **Never skip** `audit-experiment-results` or `audit-trajectory` because of budget pressure.
 - Finish a group only when: full debug8 + `check_gate` + both audits saved + every blocking issue has CONFIRMED/REFUTED here. **Only then** start the next group.
 - Goal: all G1–G9 with audits saying we are good to go. Non-attributable / incorrect runs are **invalid** as method evidence (do not log as Keep).
+- When an audit flags a **severe/blocking** issue: **diagnose → verify → decide** (fix harness / re-run arch / re-run group / hold with human). Do **not** start later groups until that decision is executed or explicitly deferred here.
 - Remaining ≥ 1.5× group estimate before starting a group; rerun cap ≤2 unless this file names a harness fix first.
 
-## Named harness — A28 D-TIME (before next cold run)
-- [done code] Clamp D-TIME window to **≤28 days** (`lme/query.py` `_DTIME_MAX_DAYS`); 120d left A07 top-5 inside the filter on debug8.
-- [done code] Log `hyde_texts` in `query.jsonl` (`lme/pipeline.py`).
-- [ ] After UTC reset & after G5 audit (order **a**): cold A28 only (≤2 tries); pin must show retrieval ≠ A07; then re-gate G4 + experiment audit until not NOT TRUSTWORTHY on A28. No warm query-cache thrash.
+## Audit-blocker board (diagnose → decide) — 2026-10-30
+| Issue | Verified? | Decision | Scope to re-run |
+|---|---|---|---|
+| **A28** D-TIME retrieval ≡ A07 (G4 BLOCKING) | **YES** 8/8 identical. Root causes: (1) `retrieve.py` **silent no-op** when date filter matches 0 items (`if len(filtered)>=1`); on `370a8ff4` zero S sessions fall in 120d of qdate. (2) 120d window left A07 top-5 intact on 7/8 qids; **28d would drop 4/5 on `26bdc477`** → enough to move retrieval if filter always applied. | **FIX harness** (always apply date filter; keep ≤28d clamp) → **cold re-run A28 only** (≤2). Not whole G4. Success: retrieval ≠ A07 on ≥1 q + gate green. Then re-audit G4. | A28 |
+| **A03** `json:true` inert on F-FULL (G1 BLOCKING) | **YES**. CoN instructions present and answers ≠ A01; memory is plain `[id=s000|…]`, not JSON. Cause: F-FULL short-circuit used `render_memory`, never `assemble_memory`. | **FIX harness** (F-FULL/F-ORACLE → items + `assemble_memory`) → **re-run A03 only**. Prior pin stays CoN-only evidence; new pin required before any JSON claim. Re-gate G1 + refresh G1 experiment audit notes. | A03 |
+| **A25** empty PROXY | **YES** (was []). Relabeled `dense=hash256`. Positional `s000#r0..r2` core = `items[:3]` chrono head — real current method, not preference-aware. | **No re-run.** Keep pin + PROXY + core note. Group G3 stays attribution-OK. | — |
+| **A01–A04** false `dense=hash256` PROXY | **YES** (stale manifests; code fixed). | **Relabel manifests to `[]`** (0 calls). No G1 re-run for labels alone. | manifests only |
+| G5 race started before blockers closed | Canaries A34–A37 OK (9 calls); full A34 aborted incomplete (no manifest). | **Stop G5** until A28+A03 decisions executed and G1/G4 re-audited as needed. | — |
 
-## Next-day runbook (after OpenRouter UTC reset)
-1. Finish **G5** (A34–A37; A32–A33 already pinned) → `check_gate` → experiment audit → trajectory → dispositions → EXPERIMENTS.
+## Named harness — before cold A28 / A03
+- [done] D-TIME clamp ≤28d (`lme/query.py`).
+- [done] Log `hyde_texts` in `query.jsonl`.
+- [done] **Date filter always applied** when `date_range` set (`lme/retrieve.py`) — removes A28 silent no-op.
+- [done] **F-FULL/F-ORACLE use `assemble_memory`** (`lme/pipeline.py`) — makes `json`/`order` real.
+- [ ] Cold **A28** debug8 (≤2); pin; `check_gate --group G4`; experiment audit G4.
+- [ ] Real **A03** debug8; pin; `check_gate --group G1`; update G1 audit dispositions / ledger.
+- [ ] Relabel A01–A04 manifest `proxies: []`.
+- [ ] Only then resume G5 remainder → audit → … 
+
+## Next runbook (after blockers closed)
+1. Finish **G5** (A34–A37; A32–A33 pinned) → gate → experiment audit → trajectory → EXPERIMENTS.
 2. **G6** same loop.
-3. Cold **A28** rework (harness above) → re-close G4 audits if attributable.
-4. **G7→G8→G9** same loop (writers; 2× estimate headroom).
-5. Merge to `master` when each audited slice is ready (default).
+3. **G7→G8→G9** same loop (writers; 2× estimate headroom).
+4. Merge to `master` when each audited slice is ready (default).
 
 ## Prior Gate 1 (INVALID as method evidence)
 1. [done] Phase A–D historically (S setting, Gate0/1, story, reorg, B-CRUD batch).
