@@ -1,174 +1,103 @@
-sha256: 954715a52f7d20e28c396ac0d4cc5fef1034dd1a23fa345455c6b82048da593d
+sha256: 9c4072229dc63afbe018118766233c75e68bc25ef07d3ef7b1570743e23e6f80
 auditor model = Composer (Task inherit)
-source: G8 canary audit-experiment-results (bc-b8ccac24-82ce-51f7-a092-2a3749e1007f)
+source: G8 post-fix canary audit-experiment-results (bc-47e2b093-431f-5273-907c-ff0a70e8036d)
 
 # audit-experiment-results audit - s02-debug-gate-s - 2026-10-30
 
-Snapshot: commit `d994822e60a4f0a6ccd93613ad2389061cf79e6f` (branch `cursor/s02-validity-g59-3637`); canary run `git_sha=714df8a32f53e57955ab0d79dca32f047d9b6bc2` (ancestor of HEAD; A18 also `git_dirty=true`); runs A18=`20261030_154126`, A19=`20261030_154253`, A21=`20261030_154406`, A22=`20261030_154419`, A23=`20261030_154425`, A26=`20261030_154433`; gate `results/lme/_gate/G8-20261030_154756.json` (sha256 `d1d326384cb167bc5eef21b99e3dcaa6ec26809f13994aa016c6472b176575d1`); G8 not in `results/lme/gate_s02.json` pins (expected for canaries). Key artifact hashes (sha256-16): A18 writer `07423ec2c97008b3`, A21 writer `32b7c610f53489f0`, A22/A23/A26 writer `334567564fa3e663`. Auditor model = Composer. Handoff gave pointers only (plus “issues expected on n=1”); no executor conclusions adopted.
+Snapshot: commit `53fc0432a606dde3911628fc1d5c99decca6027d` (B-CRUD per-session; A18/A19 manifests); workspace HEAD `d8b3c06e1818d153cdf039d9078edf5ba51d7cf9`; G8 not in `results/lme/gate_s02.json`; invariant `results/lme/_gate/G8-20261030_161831.json` (sha256 `e4db68ebb2f0fc1e…`); runs A18=`20261030_160736`, A19=`20261030_161253`, A21=`20261030_154406`, A22=`20261030_154419`, A23=`20261030_154425`, A26=`20261030_154433`. Auditor model = Composer (Task inherit). Prior `audits/2026-10-30-audit-experiment-results-G8.md` disregarded as untrustworthy (truncated canaries).
 
-Purpose: Can these results be trusted as evidence for the stage's goal? | Decision it feeds: accept G8 canary smoke and continue to G9 canaries?
+Purpose: Can these results be trusted as evidence for the stage's goal? | Decision it feeds: accept G8 1-qid canary smoke after per-session B-CRUD fix (no debug8 full / no pin / no EXPERIMENTS Keep yet)?
 
 ## Verdict
-**NOT TRUSTWORTHY** — do not accept G8 canary smoke as green writer-validity evidence for the group: A18/A19’s component-under-test (B-CRUD) ends with `finish_reason=length`, which is an explicit brief G8 stop trigger.
+**TRUSTWORTHY WITH CAVEATS** - for the narrow canary-smoke decision, yes: post-fix A18/A19 show `writer_truncated=0` and `finish_reason=length=0`, per-session CRUD ran, and the prior store-clobber failure mode is gone; do not treat n=1 accuracy/attribution as method evidence.
 
-All six runs are real, `setting=s`, n=1 on canary qid `3d86fd0a` only (not debug8), pinned reader/judge/writer models, `fallback_used=false`. In/out per arm: **1 question in → 1 prediction out → 0 excluded**. Headline “accuracy” on n=1 is not a method claim (A21/A23/A26 correct; A18/A19/A22 abstained). Extract stores are non-empty (`writer_items=575`, `items/*/n_items=575` for every arch). PROXY labels present where required (`dense=hash256` on A18/A19/A21; `graph=no-walk` on A22/A23; A26 `proxies=[]`). Gate `ok=false` with eight issues is largely the expected n=1 artifact (abstain 100%, answer≡parent, D-TIME checks keyed to `370a8ff4` / 6-of-8 plans). What is **not** expected noise: A18/A19 CRUD truncation (`writer_truncated=1`, last writer row `finish_reason=length`, `parse_ok=false`, `n_items=0`), also present on prior A18 canary `20261029_155901`. A21’s reflect call likewise failed to parse, leaving answer+retrieval identical to parent A15. Confidence is high on the truncation facts (raw `writer.jsonl`); medium on how far that should block the separate “start G9 canaries” half of the decision under the human canaries-only program.
+The harness change under test is visible in the raw artifacts. Pre-fix A18=`154126` had `writer_truncated=1` / `finish_reason=length`; mid-fix A18=`160004` cleared truncation but left `writer_items=1` (chunked consolidate clobber); post-fix A18=`160736` has 53 real `crud` calls, `writer_items=61`, `writer_truncated=0`. Non-CRUD G8 canaries (A21/A22/A23/A26) remain on git `714df8a` with empty stores nowhere, truncation 0, and labelled proxies — acceptable for this decision because they do not exercise B-CRUD. Gate `ok=false` is only n=1 abstain/parent noise, matching the runbook. Remaining caveats are A18/A19 dense miss + abstain on the canary qid, A21 reflect still parse-failing into A15 identity, and one stop-with-broken-JSON CRUD row that check_gate does not count as truncation.
 
 Blocking, in order of impact:
-1. A18/A19 CRUD `finish_reason=length` (brief G8 stop) (#1)
-2. `check_gate.py` does not enforce truncation / `finish_reason=length` (#2)
+None.
 
 ## Issues
 
-### #1 A18/A19 CRUD writer truncated at max_tokens=8000 - BLOCKING
-**What's wrong.** The distinguishing write for A18 (and inherited by A19) is `method=crud`. That single call finishes with `finish_reason=length`, fails JSON parse, and contributes **0** items. Metrics record `writer_truncated=1`. The 575 store items come only from the 19 cached `batch_extract` rows (same extract digest as A15). Brief G8 expected values: `finish_reason=length = 0`; stop if **any truncation**.
+### #1 A18/A19 canary still abstains with recall 0 despite Sophia fact written - MAJOR
+**What's wrong.** On qid `3d86fd0a` ("Where did I meet Sophia?"), A18 and A19 abstain with `recall_at_k=0.0` and answers identical to the closed-book abstain string. The write path did extract and CRUD-ADD the gold fact, so the failure is retrieval/reading over the post-CRUD dense store, not empty/truncated writes.
+**Evidence.** A18 `writer.jsonl` CRUD call index 8 includes `{"op":"ADD",...,"text":"User met Sophia at a coffee shop in the city; she is into indie music and coffee."}` with `parse_ok=true`. Metrics: `writer_items=61`, `writer_truncated=0`. Prediction: `retrieved_item_ids=['s025#f0','s002#f0',…]`, `reader_raw` abstains with `EVIDENCE: none`, `judge_raw='no'`. Parent A15 canary answers correctly with recall 1.0 over 575 extract facts. Manifest `proxies: ["dense=hash256"]`, store `C-DENSE`.
+**Why it matters for the goal.** Brief G8 expected values include attribution and non-empty facts; facts are non-empty and CRUD ran, but end-to-end “CRUD helps” is not shown on this qid. Severity stays MAJOR (not BLOCKING) because the decision is canary smoke of the truncation/clobber fix, and the handoff treats n=1 abstain/parent gate noise as expected.
+**How it arises.** Per-session CRUD shrinks the store (575 → 61). Hash-embedding dense top-k then returns unrelated `#f0` facts; the reader never sees Sophia.
+**Confidence.** High on the miss and that the fact was written; medium on whether debug8 would still miss (need n=8).
+**How to verify or refute.** `jq -r 'select(.method=="crud")|.text' results/lme/A18/20261030_160736/writer.jsonl | rg -n Sophia`; compare `predictions.jsonl` recall. Refute if a full-store dump shows Sophia absent from the final 61 items.
+**Fix direction.** No harness re-fix required for smoke acceptance. Before pin/debug8 claims, watch dense+CRUD recall; do not log A18/A19 canary accuracy as method success.
 
-**Evidence.**
-```text
-# A18/20261030_154126/metrics.json
-writer_calls=20, writer_parse_ok=19, writer_parse_fail=1, writer_items=575, writer_truncated=1
-
-# writer.jsonl row [19]
-method=crud, finish_reason=length, parse_ok=False, cached=False,
-max_tokens=8000, n_items=0, text_len=28342, model_used=nvidia/nemotron-3.5-super-vl:free
-# text starts {"ops":[...]} and ends mid-string:
-# '...Senator Tom Cotton in June '
-# json.loads → JSONDecodeError: Unterminated string ... char 28256
-# ~162 ADD ops started (new=0..161) before cut
-
-# A19 writer.jsonl sha256 identical to A18 (07423ec2c97008b3) — same truncated CRUD row
-# Prior A18 canary 20261029_155901: also writer_truncated=1, crud fr=length, text_len=28342
-```
-Resolved config has `writer.max_tokens: 8000` (not reader’s 600). Truncated write correctly not cache-written (`cached=False`; ARCHITECTURE: cache only non-truncated parseable writes).
-
-**Why it matters for the goal.** Stage must-have #2 is writer validity; G8 component under test for A18 is CRUD. A non-empty extract store does **not** show that CRUD ran successfully. Severity stays BLOCKING for “accept G8 canary smoke”; the decision’s “continue to G9 canaries?” half is ambiguous (see below) because G9’s parents are not A18.
-
-**How it arises.** One-shot CRUD over the full fact set emits a huge `ops` JSON; 8k completion tokens is insufficient, so the model hits length, JSON breaks, parse yields 0 ops. Re-running without a successful cache entry reproduces the same wall (seen twice).
-
-**Confidence.** High. Refuted only if another field shows a successful non-truncated CRUD apply that `writer.jsonl` omitted.
-
-**How to verify or refute.**
-```bash
-jq -c 'select(.method=="crud")|{finish_reason,parse_ok,n_items,max_tokens,cached,text_len:(.text|length)}' \
-  results/lme/A18/20261030_154126/writer.jsonl
-# Expect length/false/0/8000/false/~28342. If finish_reason=stop and parse_ok=true, this finding is wrong.
-```
-
-**Fix direction.** Chunk CRUD (session batches / op pages), raise writer budget only for CRUD, or fail the run when `finish_reason=length` instead of continuing on extract-only store. Re-canary A18/A19 after the fix; do not pin/log G8 on these IDs.
-
-### #2 Gate script ignores writer truncation - BLOCKING
-**What's wrong.** `scripts/check_gate.py` checks writer parse-fail rate and `writer_items==0`, but never reads `writer_truncated` or `finish_reason`. A18 would pass the writer clause (1/20 fail ≤10%, items=575) despite brief-illegal truncation. `--canary` only sets `"canary": true` in the JSON; it does not relax or tighten checks.
-
-**Evidence.** Grep of `scripts/check_gate.py`: no `writer_truncated` / `finish_reason`. Writer block (~191–196) only:
-`w_fail/w_calls > 0.1 or w_items == 0`. Gate file issues list has no truncation line; issues are abstain/identity/D-TIME n=1 artifacts.
-
-**Why it matters.** Without the auditor, truncated CRUD smoke can look “gate-explained by n=1” and proceed. Severity BLOCKING because it would let the purpose question be answered yes on incomplete evidence; decision elevated this from MAJOR.
-
-**How it arises.** Invariants encode parse/empty-store but not the brief’s `finish_reason=length=0` stop.
-
-**Confidence.** High (code inspection).
-
-**How to verify or refute.** Search `check_gate.py` for `writer_truncated` / `finish_reason`; if present and failing A18, refute.
-
-**Fix direction.** Fail gate when `metrics.writer_truncated > 0` or any `writer.jsonl` row has `finish_reason=length` for writer arches.
-
-### #3 A21 reflect parse failure → null vs parent A15 - MAJOR
-**What's wrong.** A21’s extra write is `method=reflect`. It returns `finish_reason=stop` but `parse_ok=false`, `n_items=0` (invalid JSON: unquoted string after `"text":`). Prediction is **identical** to parent A15 canary `20261030_134246` on answer, `retrieved_item_ids`, and sessions. Gate: `A21: answer+retrieval identical to parent A15`.
-
-**Evidence.**
-```text
-A21 writer.jsonl[19]: method=reflect, fr=stop, parse_ok=False, n_items=0
-text head: {"notes": [{"text": Verbatim transcripts cover...  # missing quotes around value
-A15 answer == A21 answer == 'at a coffee shop in the city'
-A15 retrieved_item_ids == A21 retrieved_item_ids
-```
-
-**Why it matters.** Component under test (reflect) did not land in the store; attribution fails on this qid. Severity MAJOR (not BLOCKING) for *this* decision: unlike CRUD truncation it is not a brief “any truncation” stop, and extract path still produced a non-empty store / correct IE answer. Becomes BLOCKING before pinning/logging A21 or claiming reflect ran.
-
-**How it arises.** Model emitted malformed JSON; parser rejected; pipeline kept extract-only store (=A15).
-
+### #2 A21 reflect still fails to parse → answer+retrieval identical to parent A15 - MAJOR
+**What's wrong.** A21’s component under test (`reflect: true`) produced one reflect call with `parse_ok=false`; the store stays parent-like extract facts; prediction matches A15 exactly on this qid. Gate correctly flags `A21: answer+retrieval identical to parent A15`.
+**Evidence.** `results/lme/A21/20261030_154406/writer.jsonl`: `method=reflect`, `finish_reason=stop`, text starts `{"notes": [{"text": Verbatim transcripts…` (unquoted string → JSON error at column 21). Metrics: `writer_parse_fail=1`, `writer_truncated=0`, `writer_items=575`. Predictions: A21 answer `'at a coffee shop in the city'`, retrieval `['s002#f7','s008#f3','s039#f1',…]` identical to A15=`20261030_134246`. git_sha `714df8a` (pre B-CRUD commit; reflect path unchanged by 53fc043).
+**Why it matters for the goal.** Attribution for A21 is not established. For “accept G8 canary smoke after B-CRUD fix” this is pre-existing debt (not a regression from the fix); it blocks pinning/logging A21, not accepting the CRUD harness smoke.
+**How it arises.** Writer returned malformed JSON; `reflect_items` returns the input store unchanged when notes are not a list.
 **Confidence.** High.
+**How to verify or refute.** Diff A21 vs A15 `retrieved_item_ids` and `answer`; re-parse the reflect text. Refute if a newer A21 run shows `parse_ok=true` and retrieval ≠ A15.
+**Fix direction.** Harden reflect parse / prompt before any G8 pin; optional re-canary A21 only.
 
-**How to verify or refute.** Diff A21 vs A15 predictions; `json.loads` the reflect `text`. If reflect `parse_ok=true` and retrieval≠A15, refute.
+### #3 One CRUD row is truncated JSON with finish_reason=stop - MINOR
+**What's wrong.** A18 (and cached into A19) has 1/72 writer rows with invalid JSON, `n_items=0`, `parse_ok=false`, but `finish_reason=stop` — so `writer_truncated` stays 0 and check_gate’s length check does not fire. Parse-fail rate 1/72 ≈ 1.4% < brief’s 10% stop.
+**Evidence.** Fail row text length 2077, `json.loads` → `Expecting ',' delimiter… char 2077`, brace balance +1; metrics `writer_parse_fail=1`, `writer_truncated=0`; all other writer rows `finish_reason=stop`.
+**Why it matters for the goal.** Brief’s hard stop is `finish_reason=length=0`, which holds. Silent incomplete JSON under `stop` is a residual blind spot in the truncation invariant.
+**How it arises.** Model stopped mid-object without `length`, or provider marked stop despite cut text; fallback path appends raw extracts for that session.
+**Confidence.** High that the row is broken JSON; medium on root cause.
+**How to verify or refute.** Extract the `parse_ok=false` crud row; confirm `finish_reason`. Refute if a looser parser accepts it as complete ops.
+**Fix direction.** Optionally treat non-parseable write outputs as soft failures in gate even when finish_reason≠length; not required to accept this smoke.
 
-**Fix direction.** Tighten reflect schema/prompt or repair-parse; re-canary A21 before any G8 full.
-
-### #4 A18/A19 dense retrieval misses evidence (wrong session) - MAJOR
-**What's wrong.** On the canary IE item, A18/A19 retrieve ten facts all from `s054` (A18 even exposes raw `sharegpt_4L5LmyO_3` in `retrieved_session_ids`), `recall_at_k=0.0`, abstain. Gold evidence session used by A21/A23/A26 is `s008`. Store is C-DENSE with PROXY `dense=hash256`. Order differs A18↔A19 (relevance vs chrono) over the **same** id set — consistent with `order:` config, not with a successful validity/CRUD rewrite of the store (CRUD added nothing).
-
-**Evidence.** A18 items all `s054#f*`; prompts.md has `Sophia` but not `coffee`. A21/A23 cite `s008#f2`. Manifest proxies: `["dense=hash256"]`.
-
-**Why it matters.** Abstain-on-canary alone is n=1 noise (as in G7 A13 NOTE), but here it coincides with failed CRUD and a PROXY dense store collapsing to one irrelevant session. Severity MAJOR for G8 attribution of CRUD/validity; labelled PROXY keeps it from being “unlabelled stand-in” BLOCKING. Decision did not raise to BLOCKING because #1 already blocks smoke accept.
-
-**Confidence.** Medium-high on miss; medium that dense hash is the mechanism (vs CRUD side-effects).
-
-**How to verify or refute.** Compare A18 vs A15/A21 `retrieved_session_ids` on same qid; inspect dense ranking code path.
-
-**Fix direction.** After CRUD fix, re-check whether dense top-k still misses `s008`; keep PROXY label in ledger.
-
-### #5 Gate n=1 false positives (expected) - NOTE
-**What's wrong / not wrong.** Gate issues `abstain rate 100% on non-abs` (A18/A19/A22), `answer vector identical to parent` (A19/A22), `A26: query plans non-null on 1/8`, `A26: D-TIME date_range null on temporal item 370a8ff4` are expected when n=1 and the canary qid is not `370a8ff4`. A26 **does** emit a live D-TIME plan on `3d86fd0a`: `date_range=["2023-05-02","2023-05-30"]`, retrieval ≠ A16 parent — so D-TIME ran.
-
-**Evidence.** Gate JSON `canary: true`, `ok: false`; A26 `query.jsonl` as above; `sets/debug8.json[0]==3d86fd0a`.
-
-**Why it matters.** Do not treat these gate lines as G8 method failures. Handoff correctly flagged them.
-
+### #4 A19 CRUD LLM outputs are a full cache replay of A18 - NOTE
+**What's wrong.** All 53 A19 CRUD response texts are byte-identical to A18’s (52/53 `cached=true`); validity cannot show an LLM-side difference because `CRUD_V1` is shared and validity is applied only when applying DELETE/UPDATE in Python. On this canary, every parsed op is `ADD` (566 ADDs, 0 DELETE/UPDATE), so validity post-processing never fires either. Gate’s `A19: answer vector identical to parent A18` is expected n=1 noise here.
+**Evidence.** MD5 of all 53 CRUD texts match in order; A19 manifest `cache_hits.write=71`, `real_calls=3`; op counter on A18 CRUD = `{ADD: 566}` only; A19 `order: chrono` vs A18 `relevance` changes retrieval order only.
+**Why it matters for the goal.** Does not undermine the B-CRUD per-session smoke; undermines using this canary to claim A19≠A18 attribution.
+**How it arises.** Content-hash write cache (no arch in digest) + identical prompts + validity-only-on-DELETE/UPDATE.
 **Confidence.** High.
+**How to verify or refute.** Diff writer CRUD hashes; inspect op types. Refute if A19 store metas show `valid_to` on this run.
+**Fix direction.** Judge A19 on debug8 where updates/deletes happen; no canary rerun required for smoke.
 
-**Fix direction.** Optional `--canary` relaxations for 6/8 plan count and `370a8ff4`-only D-TIME check; not required to proceed if humans keep reading gate with n=1 literacy.
-
-### #6 Warm-cache real_calls ≪ estimate - NOTE
-**What's wrong.** `real_calls` are 3/3/3/2/2/2 vs estimates 21–22 (ratios ~0.09–0.14), below the brief’s cold-cache 0.5×–1.5× band. Manifests show `cache_hits.write=19` (and A26 `query=1`). Expected for warm extract cache after G7; A18/A19/A21 still paid 1 uncached write (CRUD/reflect) + reader + judge.
-
-**Why it matters.** Does not invalidate smoke; do not use these ratios to claim estimator health on cold G8.
-
-**Confidence.** High.
-
-### #7 A18 raw session ids in predictions - MINOR
-**What's wrong.** A18 `retrieved_session_ids` are raw `sharegpt_4L5LmyO_3`; `reader_context_ids_remapped` is `s054`. T28 prefers remapped ids in stored artifacts. A19 already stores `s054`.
-
-**Confidence.** High. Hygiene only for canary accept.
+### #5 A19 retrieval is heavily s000…s007-prefixed - NOTE
+**What's wrong.** A19 `retrieved_session_ids` are `s000…s007,s025,s033` with all `#f0` items — looks T05-adjacent (positional first-k), though not exactly `s000…s004` only.
+**Evidence.** `predictions.jsonl` as above; A18’s list is different (`s025` first) under relevance ordering.
+**Why it matters for the goal.** Inventory lists empty/`s000..s004` as a known failure signature. On n=1 with hash-dense+chrono this may be ranking degeneracy, not a confirmed positional fallback.
+**How it arises.** Suspected: chrono presentation + weak hash scores → stable early session ids.
+**Confidence.** Low–medium that it is true T05 fallback.
+**How to verify or refute.** Trace retrieve path for C-DENSE on this run; confirm scores. Refute if scores are non-uniform and evidence sessions rank above filler.
+**Fix direction.** Re-check on debug8; do not block canary smoke.
 
 ## What I could not check
-- **Full debug8 attribution / answer vectors on 8 qids.** Scope is canaries only. Risk: CRUD truncation and A21 null-effect persist or worsen at n=8. Needs future debug8 + gate after harness fix.
-- **Cold-cache call counts for G8.** Warm write cache; risk that cold G8 full burns far more than canary×8 if CRUD is reworked into many calls. Check: one cold A18 after fix.
-- **Whether validity filtering changes the fact set when CRUD succeeds.** Here CRUD added 0 ops, so A19 cannot show validity attribution beyond order=`chrono`. Risk: A19 still null after CRUD fix. Check: re-canary A19 post-fix; diff store/retrieval vs A18.
-- **Human agreement with judge** on A21/A23/A26 short IE answers. Low risk.
-- **Live OpenRouter billing vs `budget_day.json` count=264.** Relied on manifests’ `real_calls` / `http_calls`.
+- Full final memory store dump (only `items/<qid>.jsonl` metadata + retrieved ids) — cannot prove Sophia’s final `item_id` without re-running; risk: fact deleted later (unlikely given ADD-only ops).
+- debug8 / variance / paired tests — out of scope for 1-qid canary; ranking claims remain unchecked.
+- Human agreement with judge — single binary labels only; low risk for smoke.
+- A21–A26 re-run on `53fc043` — not present; residual risk only if some shared write helper regressed (no evidence in A18/A19).
+- Prior untrustworthy G8 audit contents — intentionally unread for verdicts.
 
 ## Ambiguities and questions
-1. **Does “continue to G9 canaries” require accepting G8 smoke as green?**  
-   - Reading A (strict brief): fix A18/A19 truncation (and preferably A21 reflect) before any further writer spend, including G9.  
-   - Reading B (human canaries-only runbook in `fix_plan.md`): G7→G8→G9 canary loops without debug8 fulls; G9 parents are A14/A42/A22-family, not A18 — so G9 canaries can proceed **with G8 CRUD debt explicitly open**, and A18/A19 must not be pinned/logged until fixed.  
-   Who decides: human/executor. This audit answers “accept G8 smoke?” with **no**; “G9 canaries?” only under Reading B with debt recorded.
-
-2. **Is extract-only non-empty store enough for “facts non-empty” when CRUD/reflect fail?**  
-   - Reading A: yes for empty-store stop; no for component attribution.  
-   - This report uses Reading A for attribution (#1, #3).
+1. **Scope of “accept smoke”:** (A) accept only that B-CRUD truncation/clobber is fixed on A18/A19, or (B) accept the whole G8 canary set as green for the G7–G9 canary loop. This report assumes (B) with A21 reflect carried as known MAJOR debt (no pin). Executor/human should confirm.
+2. **A18≡A04 abstain string on n=1:** brief stop trigger “= A04 answer vector” is aimed at debug8; check_gate compares to pinned/latest A04 n=8 so it does not fire on n=1. Reading: do not treat canary abstain as that stop trigger.
 
 ## Outside the inventory
-- Prior A18 canary `results/lme/A18/20261029_155901/` — same CRUD length failure (confirms systematic, not snapshot-specific).
-- Older pre-fix G8 `n=8` folders under the same arch dirs — not used; `latest_real` for gate is these canaries.
-- `results/lme/A18/20261030_154126/calls.jsonl` present (22 lines); other G8 canaries in this snapshot lack `calls.jsonl` — inventory listed it as optional/T16-related; not blocking.
-- Budget `cache/budget_day.json` `count=264` on day `2026-10-30`.
+- Older A18/A19 canaries documenting the fix ladder: `154126` (trunc=1), `160004`/`160542` (trunc=0, items=1), `160736`/`161253` (trunc=0, items=61).
+- Prior audit `audits/2026-10-30-audit-experiment-results-G8.md` (labelled NOT TRUSTWORTHY in handoff) — not used as evidence.
+- A22/A23/A26 `writer.jsonl` byte-identical (shared batch_extract cache); expected for B-EXTRACT arms; retrieval/answers still differ across graph/PPR/table.
 
 ## What I checked and found clean
-- n=1 and `question_ids=["3d86fd0a"]` on all six manifests; `sets/debug8.json` first id matches.
-- `setting=s` on manifest, config.yaml, and every prediction row; data_version `cleaned-2025-09`; shared `data_sha256`.
-- Reader `nvidia/nemotron-3.5-super-vl:free`, judge `poolside/laguna-s-2.1:free`, writer same nemotron free; configured==used; judge_prompt `lme-official@9e0b455f…`; no `fallback_used`.
-- `writer.max_tokens=8000` in manifests/config (no reader-600 leakage on writer).
-- Non-empty stores: `writer_items=575` and `items/<qid>.jsonl` `n_items=575` for all six; retrieved_item_ids non-empty; `retrieval_empty=false`.
-- A22/A23/A26 extract rows `finish_reason=stop` only; A21 extract rows stop; only A18/A19 have a length row (CRUD).
-- PROXY labelled for dense/graph; A23 retrieval ≠ A22 (PPR moves ranking; answer becomes correct) — graph/PPR path is live on this qid.
-- A26 D-TIME plan non-null on the canary qid; retrieval differs from A16.
-- Count reconcile: 1 pred line each; `n_scored=1`; `n_errors=0`.
-- Status `success`, mode `real` for all snapshot runs.
+- Catalogue #1 truncation: all six pointed canaries `writer_truncated=0` and zero `finish_reason=length` rows in `writer.jsonl`.
+- Per-session B-CRUD live on A18: 53 uncached `crud` + 19 cached `batch_extract` (vs old 1 consolidate call).
+- Store clobber gone: items 61 vs mid-fix 1.
+- Counts: n_questions=1, predictions=1, qid=`3d86fd0a`, n_errors=0 each arm; in=out.
+- Models pinned reader/judge; `setting=s`; `fallback_used=false`; writer `max_tokens=8000`.
+- Writer parse_fail rates ≤ brief 10% bar; stores non-empty (`61` or `575`).
+- Proxies labelled: A18/A19/A21 `dense=hash256`; A22/A23 `graph=no-walk`; A26 `[]`.
+- A22≠A23 retrieval (PPR changes list); A26 `query.jsonl` has non-null `date_range`.
+- Gate JSON issues match expected n=1 abstain/parent/A21≡A15; **no** truncation lines.
+- G8 absent from pin file (as claimed).
+- No EXPERIMENTS Keep claimed in this decision scope.
+
+Extension verdict extras: n per arm = 1 in / 1 out / 0 excluded for all six; no headline accuracy delta (canary smoke, not a bakeoff); PROXY components present and labelled as above.
 
 ---
 
-**NOT TRUSTWORTHY** — do not accept G8 canary smoke as green writer validity (A18/A19 CRUD `finish_reason=length`).
+TRUSTWORTHY WITH CAVEATS — accept G8 1-qid canary smoke after B-CRUD per-session fix; do not pin, do not debug8 full, do not EXPERIMENTS Keep yet.
 
-Blocking:
-1. A18/A19 CRUD truncation (#1)
-2. `check_gate.py` does not enforce truncation (#2)
+Blocking: None.
 
-Report path: returned in final message (readonly); executor saves verbatim to `spec/stages/s02-debug-gate-s/audits/2026-10-30-audit-experiment-results-G8.md`.
+Report path: `spec/stages/s02-debug-gate-s/audits/2026-10-30-audit-experiment-results-G8.md`

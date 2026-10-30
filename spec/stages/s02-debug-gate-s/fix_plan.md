@@ -59,7 +59,8 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] Re-canary CRUD: A18=`160736`(55, items=61, trunc=0), A19=`161253`(3,61,0), A43=`161308`(46,53,0), A44=`161818`(2,53,0). Budget 408.
 - [done] Re-gate G8 `G8-20261030_161831.json` — **no truncation lines** (remaining: n=1 abstain/parent/A21≡A15).
 - [done] G9 canary gate `G9-20261030_161831.json` (n=1 abstain + A44≡A43 D-TIME).
-- [ ] Refresh G8 experiment audit on post-fix canaries (relaunch after stuck empty agent) → G8 trajectory → G9 experiment audit → G9 trajectory → EXPERIMENTS canary notes → **PR merge** (#11).
+- [done] G8 post-fix experiment audit: [G8 post-fix canary audit](bc-47e2b093-431f-5273-907c-ff0a70e8036d) → **TRUSTWORTHY WITH CAVEATS** (saved; prior truncated audit kept as `…-G8-pre-crud-fix.md`).
+- [ ] G8 trajectory → G9 experiment audit → G9 trajectory → EXPERIMENTS canary notes → **PR merge** (#11).
 - **Merge PR only after G7–G9 canary loops complete** (audits saved; no debug8 fulls until asked).
 - Anti-stall: 25‑min `s02-progress-nudge` kept; on nudge, do not wait on empty RUNNING audits — relaunch.
 
@@ -74,17 +75,23 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 | #6 Dense/CRUD retrieval collapse A18/A19 | NOTE | **CONFIRMED** | Re-check after CRUD fix. |
 | Overall | — | **ADJUST → (a)** | Fix CRUD; re-canary red arches; then G8/G9 audit loops. |
 
-### Audit dispositions — G8 canaries 2026-10-30 ([G8 canary audit](bc-b8ccac24-82ce-51f7-a092-2a3749e1007f))
+### Audit dispositions — G8 canaries (truncated) 2026-10-30 ([G8 canary audit](bc-b8ccac24-82ce-51f7-a092-2a3749e1007f))
 | ID | Severity | Verdict | Disposition |
 |---|---|---|---|
-| #1 A18/A19 CRUD truncated | BLOCKING | **CONFIRMED** | Chunk harness; re-canary; do not pin/log until green. |
+| #1 A18/A19 CRUD truncated | BLOCKING | **CONFIRMED** | Fixed via per-session CRUD; re-canaried. |
 | #2 Gate ignores truncation | BLOCKING | **CONFIRMED** | Fixed. |
-| #3 A21 reflect parse fail → ≡A15 | MAJOR | **CONFIRMED** | Watch; fix before any G8 pin. |
-| #4 Dense miss evidence on canary | MAJOR | **CONFIRMED** | Re-check post-CRUD fix. |
-| #5 Gate n=1 false positives | NOTE | **CONFIRMED** | Expected. |
-| #6 Warm-cache real_calls ≪ est | NOTE | **CONFIRMED** | Expected. |
-| #7 A18 raw session ids | MINOR | **CONFIRMED** | Hygiene. |
-| Overall | — | **NOT TRUSTWORTHY** | Accept smoke? **No.** Re-canary after fix. |
+| #3–#7 | — | **CONFIRMED** | Superseded by post-fix audit below. |
+| Overall | — | **NOT TRUSTWORTHY** | Historical; see post-fix. |
+
+### Audit dispositions — G8 canaries (post-fix) 2026-10-30 ([G8 post-fix canary audit](bc-47e2b093-431f-5273-907c-ff0a70e8036d))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A18/A19 dense miss / abstain despite Sophia ADD | MAJOR | **CONFIRMED** | Smoke OK; no accuracy claim; watch on debug8. |
+| #2 A21 reflect parse fail → ≡A15 | MAJOR | **CONFIRMED** | Pin/log debt; fix reflect before G8 pin. |
+| #3 CRUD JSON fail with finish_reason=stop | MINOR | **CONFIRMED** | Within 10% parse bar; optional gate later. |
+| #4 A19 CRUD cache≡A18; validity inert on ADD-only | NOTE | **CONFIRMED** | Expected; judge A19 on debug8. |
+| #5 A19 s000… retrieval | NOTE | **CONFIRMED** | Re-check on debug8; not smoke block. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Accept G8 canary smoke; continue to G8 trajectory → G9. Reading (B) whole-group smoke with A21 debt open. |
 
 ### Audit dispositions — G7 canaries 2026-10-30 ([G7 canary audit](bc-b6c6c9a9-fb5a-507c-9771-e1e227f791bd))
 | ID | Severity | Verdict | Disposition |
