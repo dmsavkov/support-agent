@@ -193,4 +193,5 @@ def retrieve(
         return mmr(fused, index, queries[0], k=k, lam=mmr_lambda)
     if rank == "E-RERANK":
         return overlap_rerank(queries[0], fused, index, pool=pool, k=k)
+    # Return up to k. Callers that need the pre-cut pool pass k=pool.
     return fused[:k]

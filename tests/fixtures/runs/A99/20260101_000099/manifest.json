@@ -1,0 +1,40 @@
+{
+  "status": "success",
+  "mode": "fake",
+  "arch": "A99",
+  "set": "sets/debug8.json",
+  "setting": "s",
+  "n_questions": 8,
+  "git_sha": "deadbeef",
+  "git_dirty": false,
+  "data_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "split_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+  "config_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "data_version": "cleaned-2025-09",
+  "judge_model": "judge",
+  "judge_model_configured": "judge",
+  "judge_prompt": "lme-official",
+  "reader_model": "reader",
+  "reader_model_configured": "reader",
+  "real_calls": 0,
+  "http_calls": 0,
+  "cache_hits": {
+    "write": 0,
+    "query": 0,
+    "read": 0,
+    "judge": 0
+  },
+  "proxies": [],
+  "usage_captured": false,
+  "question_ids": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "370a8ff4",
+    "0a995998",
+    "q7",
+    "q8"
+  ],
+  "created_at": "2026-10-30T00:00:00+00:00"
+}

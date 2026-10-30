@@ -136,9 +136,10 @@ Claim tags, derived, not stored as `mode`:
 
 | Tag | When | Where it may appear |
 |---|---|---|
-| `PROXY` | `manifest.proxies` is non-empty, or `setting` is `oracle` (A02 today: `mode=real`, `setting=oracle`) | Section 10 only. Never sections 1–8, never `SIGNIFICANT`. |
+| `PROXY` (stand-in) | `manifest.proxies` is non-empty | Sections 1–8 allowed; tag visible; never `SIGNIFICANT` |
+| `PROXY` (oracle setting) | `setting` is `oracle` (A02 today: `mode=real`, `setting=oracle`) | Section 10 only. Never sections 1–8. |
 | `REPLAY` | `mode=replay` and the cache check above passed | Sections 1–8, tag visible on the row |
-| (none) | `mode=real`, `setting=s`, `proxies` empty | Sections 1–8 |
+| (none) | `mode=real`, `setting=s` | Sections 1–8 (stand-ins still get the stand-in `PROXY` tag) |
 
 ## Architecture
 ### Layout (★ = new)
@@ -323,7 +324,7 @@ Checked by `analysis/plot_lint.py` (figures) and on screenshots (page). Each rul
 | I6 | Registry rebuild idempotent | same hash twice |
 | I7 | Report accuracy = `metrics.json.accuracy` | per fixture |
 | I8 | No comparison across differing `judge_prompt`, `judge_model`, `split_sha256`, `setting` | generator refuses |
-| I9 | `fake` never in the report. `PROXY` (`setting=oracle` or non-empty `proxies`) never in sections 1–8 | fixture with a fake run, an oracle run, and a `proxies` run |
+| I9 | `fake` never in sections 1–8. `setting=oracle` never in sections 1–8 (section 10 only). Non-empty `proxies` may appear in 1–8 but never as `SIGNIFICANT` | fixture with fake, oracle, and a stand-in arch |
 | I10 | Replay miss raises, never calls | empty-cache unit test |
 | I11 | Plot-lint passes (§6 rules 1–14) and page-lint on screenshots (15–22) | `python -m analysis.plot_lint`, auditor (Cursor browser screenshots) |
 | I14 | Accuracy table reports all-ids and excl-`sets/label_notes.json` | fixture with those two ids |

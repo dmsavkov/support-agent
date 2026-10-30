@@ -1,0 +1,101 @@
+"""Report generator invariants on fixtures."""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+import pytest
+
+from analysis.report import build_report, _load_bundle
+from analysis.registry import rebuild
+from lme.llm import OpenRouterLLM, Budget, ReplayMiss
+
+ROOT = Path(__file__).resolve().parents[1]
+FIX = ROOT / "tests" / "fixtures" / "runs"
+
+
+def _bundles(arch_ts: list[tuple[str, str]]):
+    return [_load_bundle(FIX / a / t) for a, t in arch_ts]
+
+
+def test_report_byte_identical(tmp_path):
+    bundles = _bundles([("A07", "20260101_000007"), ("A01", "20260101_000001"), ("A05", "20260101_000005")])
+    out1 = tmp_path / "r1"
+    out2 = tmp_path / "r2"
+    build_report(root=ROOT, bundles=bundles, baseline_arch="A07", mode="group", out_dir=out1)
+    build_report(root=ROOT, bundles=bundles, baseline_arch="A07", mode="group", out_dir=out2)
+    # HTML embeds SVGs; matplotlib may still vary. Compare data.json strictly.
+    d1 = (out1 / "data.json").read_text()
+    d2 = (out2 / "data.json").read_text()
+    assert d1 == d2
+    assert (out1 / "index.html").exists()
+
+
+def test_baseline_override_named_in_data(tmp_path):
+    bundles = _bundles([("A07", "20260101_000007"), ("A01", "20260101_000001")])
+    out = tmp_path / "headline"
+    data = build_report(root=ROOT, bundles=bundles, baseline_arch="A01", mode="compare", out_dir=out)
+    assert data["baseline"] == "A01"
+    assert "A01" in (out / "index.html").read_text()
+
+
+def test_proxy_and_fake_excluded_from_claims(tmp_path):
+    bundles = _bundles(
+        [
+            ("A07", "20260101_000007"),
+            ("A02", "20260101_000002"),
+            ("A99", "20260101_000099"),
+        ]
+    )
+    out = tmp_path / "mix"
+    data = build_report(root=ROOT, bundles=bundles, baseline_arch="A07", mode="group", out_dir=out)
+    claim = [r for r in data["runs"] if r["claim_ok"]]
+    assert all(r["arch"] != "A02" for r in claim)
+    assert all(r["arch"] != "A99" for r in claim)
+    assert any(r["arch"] == "A07" for r in claim)
+    html = (out / "index.html").read_text()
+    assert "Proxy / replay" in html
+
+
+def test_label_notes_excl_present(tmp_path):
+    bundles = _bundles([("A07", "20260101_000007")])
+    out = tmp_path / "one"
+    data = build_report(root=ROOT, bundles=bundles, baseline_arch="A07", mode="run", out_dir=out)
+    assert "370a8ff4" in data["label_notes"]
+    assert data["runs"][0]["excl_label_notes"]["n"] == 6
+
+
+def test_replay_miss_raises(tmp_path, monkeypatch):
+    monkeypatch.setenv("LME_REPLAY", "1")
+    cache = tmp_path / "cache"
+    llm = OpenRouterLLM(
+        api_key="sk-test",
+        budget=Budget(5),
+        temperature=0,
+        cache_dir=cache,
+        setting="s",
+    )
+    with pytest.raises(ReplayMiss):
+        llm.chat(
+            [{"role": "user", "content": "hi"}],
+            model="x",
+            max_tokens=10,
+            role="read",
+            temperature=0,
+        )
+
+
+def test_analysis_imports_no_openai():
+    import analysis.report as report
+    import analysis.registry as registry
+    import analysis.stats as stats
+
+    for mod in (report, registry, stats):
+        src = Path(mod.__file__).read_text(encoding="utf-8")
+        assert "import openai" not in src
+        assert "from openai" not in src
+        assert "lme.llm" not in src or mod is report  # report must not
+    assert "lme.llm" not in Path(report.__file__).read_text(encoding="utf-8")
+    assert "lme.runner" not in Path(report.__file__).read_text(encoding="utf-8")
