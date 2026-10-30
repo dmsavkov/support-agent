@@ -45,6 +45,12 @@ Source: `audits/2026-10-31-audit-experiment-results-r1.md` (sha256 530c9b89…).
 - Client now defaults to `:free` only (`LME_ALLOW_PAID=1` required for paid). Free per-min 429 waits ~65s on the same model; free calls paced at ≥3.5s.
 - Contaminated (paid reader) debug8: A72/`20261030_221842`, A62/`20261030_222746` — do not use for claims; re-run free-only.
 
+
+### Free answerer outage (2026-10-31 ~01:40–01:55 Europe/Moscow)
+- Target: reader=`nvidia/nemotron-3.5-super-vl:free`, judge=`poolside/laguna-s-2.1:free`.
+- Observation: judge free OK (~0.6s); reader free times out (≥45–120s) on OpenRouter; paid path not used (`LME_ALLOW_PAID` unset).
+- Action: stopped hung A47 free-only run; real debug8 paused until free answerer responds; phase 3 continues on fake/EVREC (0 calls).
+
 ## Approvals
 - 2026-10-31 · Dmitry: phase 1 D1+EVREC approved; continue phases 2–3 and real runs as planned.
 - 2026-10-31 · Dmitry: Okapi BM25 + fastembed OK for hybrid (bm25s deferred).

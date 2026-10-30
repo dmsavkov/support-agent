@@ -1,0 +1,23 @@
+arch: A61
+parent: A72
+prediction: 2-layer tree with batched summaries improves multi-hop over flat hybrid.
+data:
+  setting: s
+budget:
+  max_calls: 120
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-TREE
+  tree: true
+  batch_n: 10
+  fanout: 8
+  layers: 2
+  rank: E-RRF
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed

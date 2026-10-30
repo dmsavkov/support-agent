@@ -429,6 +429,10 @@ class OpenRouterLLM:
                 response = self._create(model, messages, max_tokens, temperature, reasoning=True, seed=seed)
             except (APITimeoutError, APIConnectionError) as exc:
                 last = exc
+                print(
+                    f"llm {model} {type(exc).__name__} attempt={_attempt+1}/{attempts}; sleep {delay:.0f}s",
+                    flush=True,
+                )
                 if _attempt + 1 >= attempts:
                     raise LLMCallError(str(exc)) from exc
                 time.sleep(delay)
@@ -454,6 +458,7 @@ class OpenRouterLLM:
                         wait = 65.0
                     else:
                         wait = max(delay, 8.0)
+                    print(f"llm {model} HTTP {exc.status_code}; wait {wait:.0f}s (attempt {_attempt+1}/{attempts})", flush=True)
                     time.sleep(wait)
                     delay = min(delay * 2, 60.0)
                     continue
