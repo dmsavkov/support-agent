@@ -60,9 +60,12 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] Re-gate G8 `G8-20261030_161831.json` — **no truncation lines** (remaining: n=1 abstain/parent/A21≡A15).
 - [done] G9 canary gate `G9-20261030_161831.json` (n=1 abstain + A44≡A43 D-TIME).
 - [done] G8 post-fix experiment audit: [G8 post-fix canary audit](bc-47e2b093-431f-5273-907c-ff0a70e8036d) → **TRUSTWORTHY WITH CAVEATS** (saved; prior truncated audit kept as `…-G8-pre-crud-fix.md`).
-- [ ] G8 trajectory → G9 experiment audit → G9 trajectory → EXPERIMENTS canary notes → **PR merge** (#11).
+- [done] G8 trajectory: [G8 canary audit-trajectory](bc-45a6bc8d-de46-52b5-9207-7a08e9bff011) → **ADJUST → (a)** (`#f0` overwrite).
+- [done] Named harness: `facts_to_items(..., start_index=)` + `apply_crud` `_next_fact_suffix`; runner dumps `store_item_ids` + `items/<qid>.store.jsonl`.
+- [done] Re-canary after `#f0` fix: A18=`163623`(54, items=574, Sophia in store, recall=1.0, still abstain), A19=`164240`(6,575), A43=`164305`(3,575, **correct**), A44=`164318`(2,575, **correct**). Budget 473.
+- [ ] Re-gate G8/G9 → refresh G8 experiment audit → G9 experiment audit → G9 trajectory → EXPERIMENTS canary notes → **PR merge** (#11).
 - **Merge PR only after G7–G9 canary loops complete** (audits saved; no debug8 fulls until asked).
-- Anti-stall: 25‑min `s02-progress-nudge` kept; on nudge, do not wait on empty RUNNING audits — relaunch.
+- Anti-stall: 25‑min `s02-progress-nudge` kept; on nudge, do not wait on empty RUNNING audits — relaunch / run local foreground.
 
 ### Trajectory dispositions — G7 canaries 2026-10-30 ([G7 audit-trajectory](bc-80ce404b-4b7b-5bba-94c8-b2e9c735dba8))
 | ID | Severity | Verdict | Disposition |
@@ -86,12 +89,23 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 ### Audit dispositions — G8 canaries (post-fix) 2026-10-30 ([G8 post-fix canary audit](bc-47e2b093-431f-5273-907c-ff0a70e8036d))
 | ID | Severity | Verdict | Disposition |
 |---|---|---|---|
-| #1 A18/A19 dense miss / abstain despite Sophia ADD | MAJOR | **CONFIRMED** | Smoke OK; no accuracy claim; watch on debug8. |
+| #1 A18/A19 dense miss / abstain despite Sophia ADD | MAJOR | **CONFIRMED → superseded** | Root cause = `#f0` overwrite (traj #1), not only dense. |
 | #2 A21 reflect parse fail → ≡A15 | MAJOR | **CONFIRMED** | Pin/log debt; fix reflect before G8 pin. |
 | #3 CRUD JSON fail with finish_reason=stop | MINOR | **CONFIRMED** | Within 10% parse bar; optional gate later. |
 | #4 A19 CRUD cache≡A18; validity inert on ADD-only | NOTE | **CONFIRMED** | Expected; judge A19 on debug8. |
 | #5 A19 s000… retrieval | NOTE | **CONFIRMED** | Re-check on debug8; not smoke block. |
-| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Accept G8 canary smoke; continue to G8 trajectory → G9. Reading (B) whole-group smoke with A21 debt open. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Truncation smoke OK; traj found remaining store bug. |
+
+### Trajectory dispositions — G8 canaries 2026-10-30 ([G8 canary audit-trajectory](bc-45a6bc8d-de46-52b5-9207-7a08e9bff011))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 CRUD `#f0` overwrite drops multi-fact sessions | MAJOR (BLOCKING for CONTINUE→G9) | **CONFIRMED** | **ADJUST (a):** fix id alloc; re-canary A18/A19/A43/A44. |
+| #2 A21 reflect + A22–A26 not on post-CRUD HEAD | MAJOR | **CONFIRMED** | After #1; optional A21/A22 re-canary before pin. |
+| #3 `items/` logs assembled top-k not store | MAJOR | **CONFIRMED** | Fixed: `store_item_ids` + `.store.jsonl`. |
+| #4 G9 CRUD shows same failure; don’t CONTINUE blindly | MAJOR | **CONFIRMED** | Hold G9 accept until #1 re-canary green. |
+| #5 Three A18 canaries / spend | MINOR | **CONFIRMED** | Unit test for multi-ADD ids; one more re-canary. |
+| #6 Assumptions under strain | NOTE | **CONFIRMED** | Stricter writer smoke bar after mechanism known. |
+| Overall | — | **ADJUST → (a)** | Fix `#f0`; re-canary; then G9 audit loop. |
 
 ### Audit dispositions — G7 canaries 2026-10-30 ([G7 canary audit](bc-b6c6c9a9-fb5a-507c-9771-e1e227f791bd))
 | ID | Severity | Verdict | Disposition |
