@@ -39,6 +39,12 @@ Source: `audits/2026-10-31-audit-experiment-results-r1.md` (sha256 530c9b89…).
 - [x] Approve D1 + EVREC screen for phase 2 — **2026-10-31 Dmitry** (chat: continue all phases / runs).
 - [x] Decide #3: in-repo Okapi BM25 + fastembed accepted for this stage (**Reading B**); bm25s remains a deferred improvement, not a phase-2 gate.
 
+
+### Free-only real runs (2026-10-31)
+- User: no paid calls; 429s are likely OpenRouter free ~20 req/min, not daily quota.
+- Client now defaults to `:free` only (`LME_ALLOW_PAID=1` required for paid). Free per-min 429 waits ~65s on the same model; free calls paced at ≥3.5s.
+- Contaminated (paid reader) debug8: A72/`20261030_221842`, A62/`20261030_222746` — do not use for claims; re-run free-only.
+
 ## Approvals
 - 2026-10-31 · Dmitry: phase 1 D1+EVREC approved; continue phases 2–3 and real runs as planned.
 - 2026-10-31 · Dmitry: Okapi BM25 + fastembed OK for hybrid (bm25s deferred).

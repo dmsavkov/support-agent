@@ -23,7 +23,8 @@ budget:
 reader:
   model: nvidia/nemotron-3.5-super-vl:free
   max_tokens: 600
-  # Used only after a transport or billing error, never because the answer looks wrong.
+  # Paid ids below are ignored unless LME_ALLOW_PAID=1. Default runs are free-only;
+  # free per-min 429 waits on the same :free id (T18), it does not switch to paid.
   fallbacks:
     - nvidia/nemotron-3.5-super-vl
 writer:
@@ -35,8 +36,7 @@ query:
   max_tokens: 400
 
 judge:
-  # Stage 2 judge. Free route of Laguna S. The paid id is the same model and
-  # is used only after a transport or billing error, never after a "no" label.
+  # Stage 2 judge. Free route of Laguna S. Paid id is ignored unless LME_ALLOW_PAID=1.
   # A fallback must not switch to a smaller model or to the reader.
   model: poolside/laguna-s-2.1:free
   max_tokens: 10

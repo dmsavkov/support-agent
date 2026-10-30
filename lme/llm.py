@@ -14,6 +14,9 @@ from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI
 
 CACHE_SCHEMA = 2
 PROMPT_VERSION_DEFAULT = "v1"
+# OpenRouter free tier is ~20 req/min shared across free models. Stay under it.
+_FREE_MIN_INTERVAL_S = 3.5
+_FREE_LAST_CALL_AT = 0.0
 
 
 class BudgetExhausted(RuntimeError):
@@ -239,11 +242,12 @@ class OpenRouterLLM:
         self.real_calls_by_role = budget.real_calls_by_role
         self.http_calls = 0
         self.call_log: list[CallRecord] = []
-        # 60s: free routes often hang; fall through to paid fallbacks instead of waiting 8×180s.
+        # Paid models are opt-in (LME_ALLOW_PAID=1). Default stays on :free routes only.
+        self.allow_paid = os.environ.get("LME_ALLOW_PAID", "").strip() in {"1", "true", "yes"}
         self.client = OpenAI(
             base_url="https://openrouter.ai/api/v1",
             api_key=api_key,
-            timeout=60.0,
+            timeout=120.0,
             max_retries=0,
         )
 
@@ -297,7 +301,11 @@ class OpenRouterLLM:
         read_from_cache = role in {"write", "query"} or (replay and role in {"write", "query", "read", "judge"})
         # Write all roles so a later replay can hit; gate still does not read read/judge.
         write_to_cache = role in {"write", "query", "read", "judge"}
-        models = [model, *(fallbacks or [])]
+        models = _filter_models([model, *(fallbacks or [])], allow_paid=self.allow_paid)
+        if not models:
+            raise LLMCallError(
+                f"no allowed models for {model!r} (set LME_ALLOW_PAID=1 to use paid fallbacks)"
+            )
         last_error: Exception | None = None
         for candidate in models:
             cache_path = self._cache_path(
@@ -411,19 +419,20 @@ class OpenRouterLLM:
     ) -> LLMResult:
         delay = 1.0
         last: Exception | None = None
-        # Two tries per model id, then the caller walks fallbacks.
-        for _attempt in range(2):
+        # Free routes: stay on the same id and wait out per-min 429s (do not jump to paid).
+        attempts = 10 if ":free" in model else 4
+        for _attempt in range(attempts):
+            _pace_free_route(model)
             self.budget.before_call()
             started = time.perf_counter()
             try:
                 response = self._create(model, messages, max_tokens, temperature, reasoning=True, seed=seed)
             except (APITimeoutError, APIConnectionError) as exc:
                 last = exc
-                # Free routes time out often — don't burn minutes before the paid fallback.
-                if ":free" in model or _attempt == 1:
+                if _attempt + 1 >= attempts:
                     raise LLMCallError(str(exc)) from exc
                 time.sleep(delay)
-                delay *= 2
+                delay = min(delay * 2, 30.0)
                 continue
             except APIStatusError as exc:
                 if _daily_limit(exc):
@@ -439,9 +448,12 @@ class OpenRouterLLM:
                         raise LLMCallError(str(again)) from again
                 elif exc.status_code == 429 or exc.status_code >= 500:
                     last = exc
-                    if ":free" in model:
-                        raise LLMCallError(str(exc)) from exc
-                    wait = max(delay, 8.0) if "free-models-per-min" in str(exc).lower() else delay
+                    # T18: per-minute free 429 → wait on the same model, never switch to paid.
+                    text = str(exc).lower()
+                    if "free-models-per-min" in text or "per-min" in text or "per minute" in text:
+                        wait = 65.0
+                    else:
+                        wait = max(delay, 8.0)
                     time.sleep(wait)
                     delay = min(delay * 2, 60.0)
                     continue
@@ -451,9 +463,14 @@ class OpenRouterLLM:
             choices = getattr(response, "choices", None) or []
             if not choices:
                 last = LLMCallError(f"empty choices from {model}")
-                raise last
+                if _attempt + 1 >= attempts:
+                    raise last
+                time.sleep(delay)
+                delay = min(delay * 2, 30.0)
+                continue
             self.budget.after_call(role)
             self.http_calls += 1
+            _mark_free_route(model)
             choice = choices[0]
             message = choice.message
             used = getattr(response, "model", None) or model
@@ -462,14 +479,18 @@ class OpenRouterLLM:
             tokens_in = getattr(usage, "prompt_tokens", None) if usage is not None else None
             tokens_out = getattr(usage, "completion_tokens", None) if usage is not None else None
             text = _message_text(message)
-            # Reader: truncated reasoning-only bodies need a fallback with more tokens/headroom.
+            # Reader: truncated reasoning-only body — retry same free model; do not paid-fallback.
             if (
                 role == "read"
                 and finish == "length"
                 and "ANSWER:" not in (text or "")
             ):
                 last = LLMCallError(f"reasoning-only/length from {model}")
-                raise last
+                if _attempt + 1 >= attempts:
+                    raise last
+                time.sleep(delay)
+                delay = min(delay * 2, 30.0)
+                continue
             return LLMResult(
                 text=text,
                 model=str(used),
@@ -512,10 +533,55 @@ def _daily_limit(exc: APIStatusError) -> bool:
     return "daily" in text or "quota" in text or "credits" in text
 
 
+def _is_free_model(model: str) -> bool:
+    return str(model).endswith(":free")
+
+
+def _filter_models(models: list[str], *, allow_paid: bool) -> list[str]:
+    """Default: only :free ids. Paid fallbacks require LME_ALLOW_PAID=1."""
+    out: list[str] = []
+    for mid in models:
+        if not mid:
+            continue
+        if allow_paid or _is_free_model(mid):
+            if mid not in out:
+                out.append(mid)
+    return out
+
+
+def _pace_free_route(model: str) -> None:
+    """Keep free-route traffic under OpenRouter's ~20 req/min shared limit."""
+    global _FREE_LAST_CALL_AT
+    if not _is_free_model(model):
+        return
+    now = time.monotonic()
+    wait = _FREE_MIN_INTERVAL_S - (now - _FREE_LAST_CALL_AT)
+    if wait > 0:
+        time.sleep(wait)
+
+
+def _mark_free_route(model: str) -> None:
+    global _FREE_LAST_CALL_AT
+    if _is_free_model(model):
+        _FREE_LAST_CALL_AT = time.monotonic()
+
+
 def _fallbackable(exc: LLMCallError) -> bool:
     """Transport/billing only. Per-minute 429 must wait, not switch model (T18)."""
     text = str(exc).lower()
+    # Never treat free per-min 429 as a reason to change model.
+    if "free-models-per-min" in text or "per-min" in text or "per minute" in text:
+        return False
     return any(
         token in text
-        for token in ("401", "402", "403", "404", "timeout", "timed out", "connection", "empty choices")
+        for token in (
+            "401",
+            "402",
+            "403",
+            "404",
+            "timeout",
+            "timed out",
+            "connection",
+            "empty choices",
+        )
     )
