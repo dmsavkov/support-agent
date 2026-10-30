@@ -42,7 +42,19 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] G6 full A38=`120641` A39=`120742` A40=`120835` A41=`120937` (budget 212).
 - [done] Diagnose gate A38/A39/A41≡A07: **CoT/verbal prompts live** (A38/A39); A40 answers≠ on 2/8 + sample diversity 4/8; A41 **score conf live** (0.94–1.0) but thr=0.05 never fires → answers≡A07. Not harness no-ops.
 - [done] Named harness: gate Reading B also covers `G-COT`/`G-VERBAL`/`verbal` (prompts≠parent) and `G-SCORE` when `confidence` populated.
-- [ ] Re-gate G6 → experiment audit → trajectory → EXPERIMENTS → **immediately G7**.
+- [done] Re-gate G6 `G6-20261030_132448.json` ok.
+- [done] G6 experiment audit: [G6 audit-experiment-results](bc-43a01475-5ac6-528b-b223-f48cc4ccef57) → **TRUSTWORTHY WITH CAVEATS**, blocking none.
+- [ ] G6 trajectory → then **immediately G7** (writers; 2× headroom).
+
+### Audit dispositions — G6 2026-10-30 ([G6 audit-experiment-results](bc-43a01475-5ac6-528b-b223-f48cc4ccef57))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A38 CoT prompt live, raw≡A07 | MAJOR | **CONFIRMED** | Log null effect; no CoT accuracy claim. |
+| #2 A41 score conf live, thr never fires | MAJOR | **CONFIRMED** | Log T11 fixed; no coverage-win claim. |
+| #3 A39 evidence_cited + CONFIDENCE | MINOR | **CONFIRMED** | Fix parser later; no rerun. |
+| #4 A40 samples omit seed | MINOR | **CONFIRMED** | Persist seed later; SC diversity OK. |
+| #5 Brief All vs Reading B | NOTE | **CONFIRMED** | Ledger notes answers≡A07 where so. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Log G6; continue after trajectory. |
 
 ### Trajectory dispositions — G5 2026-10-30 ([G5 audit-trajectory](bc-09401a92-08bf-524e-92fb-f2b43455b24e))
 | ID | Severity | Verdict | Disposition |
