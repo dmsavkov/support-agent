@@ -78,6 +78,29 @@ def _non_grey_fills(root: ET.Element) -> list[str]:
     return fills
 
 
+_LABEL_RE = re.compile(
+    r"<!-- (?P<txt>[^<>]+?) -->\s*<g transform=\"translate\((?P<x>[-\d.]+) (?P<y>[-\d.]+)\) "
+    r"scale\((?P<s>[\d.]+) -[\d.]+\)\""
+)
+
+
+def text_overlaps(svg_text: str) -> list[tuple[str, str]]:
+    """Overlapping text pairs; boxes estimated from glyph scale (DejaVu ~0.62 em/char)."""
+    boxes = []
+    for m in _LABEL_RE.finditer(svg_text):
+        if "$" in m["txt"]:
+            continue  # mathtext source length is unrelated to rendered width
+        em = float(m["s"]) * 100
+        x, y = float(m["x"]), float(m["y"])
+        boxes.append((m["txt"], x, y - em, x + 0.62 * em * len(m["txt"]), y))
+    pairs = []
+    for i, a in enumerate(boxes):
+        for b in boxes[i + 1:]:
+            if a[1] < b[3] and b[1] < a[3] and a[2] < b[4] and b[2] < a[4]:
+                pairs.append((a[0], b[0]))
+    return pairs
+
+
 def lint_svg(path: Path) -> list[str]:
     issues: list[str] = []
     if not path.exists():
@@ -92,6 +115,9 @@ def lint_svg(path: Path) -> list[str]:
     except ET.ParseError as exc:
         issues.append(f"{path.name}: invalid svg ({exc})")
         return issues
+
+    for a, b in text_overlaps(text):
+        issues.append(f"{path.name}: text '{a}' overlaps '{b}'")
 
     texts = _svg_texts(root)
     joined = " ".join(texts).lower()

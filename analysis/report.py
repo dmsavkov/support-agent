@@ -11,7 +11,7 @@ from pathlib import Path
 
 import yaml
 
-from analysis.plots import measured_frontier_arches, pareto, per_type_dots
+from analysis.plots import has_spread, measured_frontier_arches, pareto, per_type_dots
 from analysis.plot_style import (
     fmt_acc,
     fmt_calls,
@@ -519,7 +519,7 @@ def build_report(
         subtitle=n_sub,
         estimated_marker=False,
         colors=shared_colors,
-    ) if any(p["calls_q"] is not None for p in pareto_points) else None
+    ) if has_spread([p["calls_q"] for p in pareto_points]) else None
 
     series = []
     by_arch_all = {b["arch"]: b for b in ordered}
@@ -550,7 +550,10 @@ def build_report(
         # inline svg for offline single-file friendliness in plots/ sibling; also keep file
         return f'<div class="plot"><div class="muted">{_html_escape(caption)}</div>{raw}</div>'
 
-    pareto_html = svg_block(pareto_tokens, "tokens") + svg_block(pareto_calls, "calls")
+    calls_block = svg_block(pareto_calls, "calls") if pareto_calls else (
+        '<p class="muted">calls: every run uses the same calls/question; plot skipped.</p>'
+    )
+    pareto_html = svg_block(pareto_tokens, "tokens") + calls_block
     per_type_html = svg_block(per_type_path, "per-type")
 
     # Cost table (PROXY collapsed)
