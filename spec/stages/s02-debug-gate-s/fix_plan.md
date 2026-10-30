@@ -2,6 +2,151 @@
 
 Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-dataset-settings.md`. Issues: `context/v1/HANDOFF-technical-issues-stage2.md`. Brief/orchestration: this folder (human commit `c1926d7`).
 
+## Process lock (human confirmed) — do not idle mid-stage
+- **Keep going until Stage 2 is done properly.** Listen to audits; diagnose/fix blockers; finish each group’s full loop; then immediately start the next. Do **not** stop between groups because a turn ended, a subagent is “in flight,” or the day still has budget headroom.
+- **Anti-stall hooks (mandatory):** keep a short `s02-progress-nudge` timer (~20–30 min, recurring or once-renewed). On every nudge: if a group is mid-loop or audits are owed, resume immediately — never wait for a human “are you stuck?”. After launching a long run or audit, the next concrete step must already be queued in this file.
+- **Never skip** `audit-experiment-results` or `audit-trajectory` because of budget pressure.
+- Finish a group only when: full debug8 + `check_gate` + both audits saved + every blocking issue has CONFIRMED/REFUTED here. **Only then** start the next group — and **then start it** (no waiting for a human nudge).
+- Goal: all G1–G9 with audits saying we are good to go. Non-attributable / incorrect runs are **invalid** as method evidence (do not log as Keep).
+- When an audit flags a **severe/blocking** issue: **diagnose → verify → decide** (fix harness / re-run arch / re-run group / hold with human). Do **not** start later groups until that decision is executed or explicitly deferred here.
+- Remaining ≥ 1.5× group estimate before starting a group; rerun cap ≤2 unless this file names a harness fix first. OpenRouter daily headroom is for **continuing** the ladder, not for pausing.
+
+## Audit-blocker board (diagnose → decide) — 2026-10-30
+| Issue | Verified? | Decision | Scope to re-run |
+|---|---|---|---|
+| **A28** D-TIME retrieval ≡ A07 (G4 BLOCKING) | **YES** 8/8 identical. Root causes: (1) `retrieve.py` **silent no-op** when date filter matches 0 items (`if len(filtered)>=1`); on `370a8ff4` zero S sessions fall in 120d of qdate. (2) 120d window left A07 top-5 intact on 7/8 qids; **28d would drop 4/5 on `26bdc477`** → enough to move retrieval if filter always applied. | **FIX harness** (always apply date filter; keep ≤28d clamp) → **cold re-run A28 only** (≤2). Not whole G4. Success: retrieval ≠ A07 on ≥1 q + gate green. Then re-audit G4. | A28 |
+| **A03** `json:true` inert on F-FULL (G1 BLOCKING) | **YES**. CoN instructions present and answers ≠ A01; memory is plain `[id=s000|…]`, not JSON. Cause: F-FULL short-circuit used `render_memory`, never `assemble_memory`. | **FIX harness** (F-FULL/F-ORACLE → items + `assemble_memory`) → **re-run A03 only**. Prior pin stays CoN-only evidence; new pin required before any JSON claim. Re-gate G1 + refresh G1 experiment audit notes. | A03 |
+| **A25** empty PROXY | **YES** (was []). Relabeled `dense=hash256`. Positional `s000#r0..r2` core = `items[:3]` chrono head — real current method, not preference-aware. | **No re-run.** Keep pin + PROXY + core note. Group G3 stays attribution-OK. | — |
+| **A01–A04** false `dense=hash256` PROXY | **YES** (stale manifests; code fixed). | **Relabel manifests to `[]`** (0 calls). No G1 re-run for labels alone. | manifests only |
+| G5 race started before blockers closed | Canaries A34–A37 OK (9 calls); full A34 aborted incomplete (no manifest). | **Stop G5** until A28+A03 decisions executed and G1/G4 re-audited as needed. | — |
+
+## Named harness — before cold A28 / A03
+- [done] D-TIME clamp ≤28d (`lme/query.py`).
+- [done] Log `hyde_texts` in `query.jsonl`.
+- [done] **Date filter always applied** when `date_range` set (`lme/retrieve.py`) — removes A28 silent no-op.
+- [done] **F-FULL/F-ORACLE use `assemble_memory`** (`lme/pipeline.py`) — makes `json`/`order` real.
+- [done] Cold **A28** `20261030_101258`: retrieval ≠ A07 on **2/8** (`26bdc477` moved; `370a8ff4` empty window — honest). Also always-on D-TIME window when LLM nulls (no keyword gate). Gate G4 green after allowing ≤1 D-TIME `retrieval_empty`. Query cache hits=8 (clamp/filter still applied post-cache).
+- [done] Real **A03** `20261030_101354`: JSON memory confirmed in prompts; acc 0.75; ≠ A01 on 4/8; proxies []. Gate G1 green.
+- [done] Relabel A01–A04 manifest `proxies: []`.
+- [done] Re-audit G4 experiment: [G4 audit-experiment-results](bc-f74a9273-1aeb-58b3-b8b6-ce88e1173d21) → **TRUSTWORTHY WITH CAVEATS**, blocking none.
+- [done] G4 `audit-trajectory`: [G4 audit-trajectory](bc-747dcfe7-ebd0-5b25-bf50-bc0d6d79c630) → `audits/2026-10-30-audit-trajectory-G4.md` — **CONTINUE**.
+- [done] Re-audit G1 experiment: [G1 audit-experiment-results](bc-57b0e868-93a3-579b-a9b0-4d9c1b0a2b0e) → **TRUSTWORTHY WITH CAVEATS** (clears trajectory #4 debt).
+- [done] G1 `audit-trajectory`: [G1 audit-trajectory](bc-26e90302-454b-5dc3-9d5a-04a162c8ca33) → **CONTINUE**.
+- [done] G5 full A34–A37: `103617`/`103723`/`103748`/`103839` (keep A32/A33). Budget day count 122 after fulls.
+- [done] Diagnose A35≡A07: **JSON live** in prompts (`"id":` ×40); retrieval same by design; `reader_raw` byte-identical 8/8 → null effect, not harness no-op. Gate was too strict for prompt-format ablations.
+- [done] Named harness: `check_gate` allows prompt-format ablations (`json`/`con`/`compact`/`recite:false`) when `prompts.md` ≠ parent even if answers+retrieval ≡ parent.
+- [done] Re-gate G5 `G5-20261030_112331.json` ok.
+- [done] G5 experiment audit: [G5 audit-experiment-results](bc-b001d6ca-8156-505d-a8e3-a8032b88f41d) → **TRUSTWORTHY WITH CAVEATS**, blocking none.
+- [done] G5 trajectory: [G5 audit-trajectory](bc-09401a92-08bf-524e-92fb-f2b43455b24e) → **CONTINUE**.
+- [done] G6 canaries `113706`/`113715`/`113721`/`113732`: T11 A41 conf≈0.98>0.05; T12 A40 n_samples=3 real_calls=4 (unit seeds distinct; canary texts tied on easy qid).
+- [done] G6 full A38=`120641` A39=`120742` A40=`120835` A41=`120937` (budget 212).
+- [done] Diagnose gate A38/A39/A41≡A07: **CoT/verbal prompts live** (A38/A39); A40 answers≠ on 2/8 + sample diversity 4/8; A41 **score conf live** (0.94–1.0) but thr=0.05 never fires → answers≡A07. Not harness no-ops.
+- [done] Named harness: gate Reading B also covers `G-COT`/`G-VERBAL`/`verbal` (prompts≠parent) and `G-SCORE` when `confidence` populated.
+- [done] Re-gate G6 `G6-20261030_132448.json` ok.
+- [done] G6 experiment audit: [G6 audit-experiment-results](bc-43a01475-5ac6-528b-b223-f48cc4ccef57) → **TRUSTWORTHY WITH CAVEATS**, blocking none.
+- [done] G6 trajectory: [G6 audit-trajectory](bc-092c6294-c8b0-5a80-818f-d7c05650c7dd) → **ADJUST** → choose **(b)**.
+- [done] Named harness: `ensure_room` always uses full `estimated` (no v2/write dir shrink) — G6 traj #2.
+- [done] G7 fake gate green (`G7-20261030_133141.json`).
+- [done] G7 canaries (1-qid `3d86fd0a`, **not** debug8): A13=`134013`(21), A14=`134239`(2), A15=`134246`(2), A16=`134251`(2), A20=`134259`(2), A24=`134306`(3). Budget 244. **No `finish_reason=length`**; writers `max_tokens=8000`. A13 canary abstained (watch). Canary gate issues on n=1 parent-identities expected noise — not a stop for waiting on fulls.
+- **Writer canary cost accepted:** cold 1-qid ≈ **21 real** (≈19 write + 1 read + 1 judge). Do **not** skip real canaries on G7–G9 to “save” — that price buys end-to-end proof. Role breakdown already in `manifest.cache_hits` + `writer.jsonl` (`finish_reason`, `cached`). Warm canaries (A14+) hit write cache → real≪21; still count as the one canary.
+- **HUMAN GATE — no G7–G9 debug8 fulls until the human says so.** Canaries for G7 already done; do not schedule/auto-start writer fulls or val40. Resume only on explicit request.
+
+### Trajectory dispositions — G6 2026-10-30 ([G6 audit-trajectory](bc-092c6294-c8b0-5a80-818f-d7c05650c7dd))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 No headroom for G7 fulls | MAJOR | **CONFIRMED** | No fulls today; ADJUST (b) canaries only. |
+| #2 ensure_room under-reserves | MAJOR | **CONFIRMED** | Fixed: always full estimate. |
+| #3 Brief G7 est 536 stale | MAJOR | **CONFIRMED** | Plan from live ~888–1008 / canary×8. |
+| #4 G6 answers≡A07 | NOTE | **CONFIRMED** | Ledger already notes nulls. |
+| #5 Pre-v2 write cache on disk | NOTE | **CONFIRMED** | Leave; runner uses v2. |
+| #6 A28 thrash history | NOTE | **CONFIRMED** | Keep 1 canary→1 full on G7. |
+| #7 HANDOFF stale open | MINOR | **CONFIRMED** | Refresh later; don’t block. |
+| #8 Estimator first-qid only | MINOR | **CONFIRMED** | Prefer runner prints (conservative). |
+| Overall | — | **ADJUST → (b)** | Canaries today; fulls after UTC reset. |
+
+### Audit dispositions — G6 2026-10-30 ([G6 audit-experiment-results](bc-43a01475-5ac6-528b-b223-f48cc4ccef57))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A38 CoT prompt live, raw≡A07 | MAJOR | **CONFIRMED** | Log null effect; no CoT accuracy claim. |
+| #2 A41 score conf live, thr never fires | MAJOR | **CONFIRMED** | Log T11 fixed; no coverage-win claim. |
+| #3 A39 evidence_cited + CONFIDENCE | MINOR | **CONFIRMED** | Fix parser later; no rerun. |
+| #4 A40 samples omit seed | MINOR | **CONFIRMED** | Persist seed later; SC diversity OK. |
+| #5 Brief All vs Reading B | NOTE | **CONFIRMED** | Ledger notes answers≡A07 where so. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Log G6; continue after trajectory. |
+
+### Trajectory dispositions — G5 2026-10-30 ([G5 audit-trajectory](bc-09401a92-08bf-524e-92fb-f2b43455b24e))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 Unpinned G6 → Oct-28 latest | MAJOR | **CONFIRMED** | Fresh canary→full→pin only. |
+| #2 T11/T12 need live canary | MAJOR | **CONFIRMED** | Unit tests green; verify on A40/A41 canaries before full. |
+| #3 Gate Reading B after A35 | MINOR | **CONFIRMED** | Keep; audit-noted. |
+| #4 No A28 thrash on G6 | MAJOR | **CONFIRMED** | 1 canary→1 full discipline. |
+| #5 Flat G5 metrics | NOTE | **CONFIRMED** | No G5 re-sweep. |
+| #6 Budget healthy | NOTE | **CONFIRMED** | Start G6 (828≫120). |
+| Overall | — | **CONTINUE** | G6 next. |
+
+### Audit dispositions — G5 2026-10-30 ([G5 audit-experiment-results](bc-b001d6ca-8156-505d-a8e3-a8032b88f41d))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A35 JSON null vs A07 | MAJOR | **CONFIRMED** | Log JSON live; **no** accuracy claim. |
+| #2 A33 k=10+position compound | MAJOR | **CONFIRMED** | Log as compound; no clean “position” claim. No re-run required to continue. |
+| #3 A33 +1 on dubious `a89d7624` | MAJOR | **CONFIRMED** | Do not treat +1/8 as method evidence. |
+| #4 debug8 barely discriminates | MAJOR | **CONFIRMED** | Attribution only; no ranking. |
+| #5 A37 nested `<memory>` | MINOR | **CONFIRMED** | Log caveat; optional later strip. |
+| #6 Mixed git_sha A32/A33 vs A34–A37 | MINOR | **CONFIRMED** | Ledger note; no re-run. |
+| #7 ARCHITECTURE vs Reading B | NOTE | **CONFIRMED** | Stage rule = brief+gate; ARCHITECTURE one-liner later. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Log G5; continue to G6 after trajectory. |
+
+### Trajectory dispositions — G1 2026-10-30 ([G1 audit-trajectory](bc-26e90302-454b-5dc3-9d5a-04a162c8ca33))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 G1/G4 blockers cleared | NOTE | **CONFIRMED** | Ladder unblocked. |
+| #2 A28 canary thrash | MAJOR | **CONFIRMED** | Enforce 1 canary→1 full going forward. |
+| #3 G5 canaries raced early | MAJOR | **CONFIRMED** | Mitigated; no full until now. |
+| #4 CoN truncation watch A34 | MAJOR | **CONFIRMED** | Run G5; if A34 truncates ≥1/8, named harness bump before re-pin. |
+| #5 Mixed git_sha / warm A28 | MINOR | **CONFIRMED** | Accept; cite sha. |
+| #6 Stale G5 canary gate | NOTE | **CONFIRMED** | Prefer `100659`; pin only post-gate fulls. |
+| Overall | — | **CONTINUE** | G5 remainder next. |
+
+### Audit dispositions — G4 re-audit 2026-10-30
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A29 omits `hyde_texts` | MAJOR | **CONFIRMED** | Attribution via calls+retrieval OK; optional A29 re-pin for plan logging later — **not required** to close G4 / start G5. |
+| #2 A28 warm query cache | MINOR | **CONFIRMED** | Accept pin; note warm cache in EXPERIMENTS. No cold re-pin required for attribution. |
+| #3 A27 answers ≡ A07 | NOTE | **CONFIRMED** | Follow gate Reading B (retrieval move enough). Log “answers≡A07; retrieval differs”. |
+| #4 A28 effect narrow / TR empty | NOTE | **CONFIRMED** | Log attributable D-TIME; **no TR accuracy claim** on debug8. |
+| #5 `answer_*` in stored ids | NOTE | **CONFIRMED** | T28 later; no G4 rerun. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Log G4; continue to G1 re-audit then G5. |
+
+### Audit dispositions — G1 re-audit 2026-10-30
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A03 `a89d7624` truncated under CoN | MAJOR | **CONFIRMED** | Log CoN+JSON **attribution**; do **not** claim clean +1/8 accuracy (Reading A). Watch G5 CoN token pressure; optional later `finish_reason` logging. No A03 rerun required to continue. |
+| #2 `finish_reason` not on predictions | MINOR | **CONFIRMED** | Add later for G5+; not blocking. |
+| #3 `answer_*` in history ids | MINOR | **CONFIRMED** | T28 later. |
+| #4 config `prompts.reader` vs effective CoN | MINOR | **CONFIRMED** | Behavior OK; improve resolve/manifest later. |
+| #5 `writer_items` on F-FULL | NOTE | **CONFIRMED** | Naming only. |
+| #6 Mixed git_sha A03 vs A01 | NOTE | **CONFIRMED** | Ledger note: comparison var = CoN+JSON. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Log G1 incl. A03 CoN+JSON; continue to G5 after trajectories. |
+
+### Trajectory dispositions — G4 2026-10-30 ([G4 audit-trajectory](bc-747dcfe7-ebd0-5b25-bf50-bc0d6d79c630))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A28≡A07 cleared | NOTE | **CONFIRMED** | Clearance; G4 CONTINUE. |
+| #2 A28 canary thrash >≤2 | MAJOR | **CONFIRMED** | Enforce **1 canary → 1 full → gate** after named harness; no A28 cold re-pin for cache hygiene. |
+| #3 G5 canaries raced early | MAJOR | **CONFIRMED** | Mitigated (no full G5). Keep lock; optional re-canary on HEAD before full. |
+| #4 G1 experiment owed | MAJOR | **CONFIRMED then CLEARED** | `2026-10-30-audit-experiment-results-G1.md` now saved TRUSTWORTHY WITH CAVEATS. |
+| #5 Warm A28 query cache | MINOR | **CONFIRMED** | Accept; no re-burn. |
+| #6 Stale W2 runbook | MINOR | **CONFIRMED** | Struck obsolete G5-first/A28-after line above. |
+| #7 Flat metrics | NOTE | **CONFIRMED** | No action. |
+| Overall | — | **CONTINUE** | After G1 trajectory: G5 full under process lock. | 
+
+## Next runbook (after blockers closed)
+1. Finish **G5** (A34–A37; A32–A33 pinned) → gate → experiment audit → trajectory → EXPERIMENTS.
+2. **G6** same loop.
+3. **G7→G8→G9** same loop (writers; 2× estimate headroom).
+4. Merge to `master` when each audited slice is ready (default).
+
 ## Prior Gate 1 (INVALID as method evidence)
 1. [done] Phase A–D historically (S setting, Gate0/1, story, reorg, B-CRUD batch).
 2. [superseded] Those real runs are **not attributable** (HANDOFF T01–T11). Correction row `stage2-S-debug8-INVALID` written.
@@ -28,11 +173,66 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 
 ## W2 group loop (2026-10-29 UTC day, budget ended at 937/950)
 - [done] Canaries A15/A18/A13/A22/A41/A40 (writers ok after batch_n=3; A41 confidence works).
-- [done] G1–G4 full real debug8 pinned in `results/lme/gate_s02.json`; `check_gate` OK for G1–G4 (0 issues each).
+- [done] G1–G4 full real debug8 pinned in `results/lme/gate_s02.json`.
 - [partial] G5 started A32–A33; remaining A34–A37 + G6–G9 blocked on daily cap.
-- [ ] Formal `audit-experiment-results` / `audit-trajectory` per group (G1–G4 next; cloud auditors still running as of merge).
-- [ ] G5–G9 real runs after UTC midnight.
-- [ ] EXPERIMENTS rows after audits (draft pending-audit rows noted; correction INVALID row written).
+- [done] G1–G2 `audit-experiment-results` saved. Source: [Audit G1–G2 pinned runs](bc-06ed8156-66d5-584a-9e57-399bed5c6151). Verdict TRUSTWORTHY WITH CAVEATS.
+- [done] G3–G4 `audit-experiment-results` saved. Source: [Audit G3–G4 pinned runs](bc-38b87837-be9e-5e07-82e7-45849fcaa56f). Verdict **NOT TRUSTWORTHY** (A25 PROXY, A28=A07).
+- [done] G1–G2 `audit-trajectory` saved. Source: [G1-G2 audit-trajectory](bc-b128a9b0-15c5-5ba3-9ddb-dbbc88f742c1). **ADJUST→(a)**.
+- [done] G3 `audit-trajectory` saved. Source: [G3-G4 audit-trajectory](bc-f0873925-0c4d-50f1-a184-ea6ef1648fe3). **CONTINUE** — G3 attribution-OK post-A25 relabel; leave pins; no G3 rerun. Experiment-audit file still says NOT TRUSTWORTHY (joint G3–G4) — hygiene debt until final/all or G3-only re-check (0 calls); not a spend reason.
+- ~~[obsolete] G4 ADJUST→(a) G5-first / A28 after G5~~ — **superseded** by blocker board + 2026-10-30 G4 trajectory CONTINUE (A28/A03 fixed first).
+- [partial] EXPERIMENTS: G1–G4 Keep (caveats) on 2026-10-30 re-audits; G5+ pending.
+
+### Audit dispositions — G1–G2 (from experiment audit)
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A03 `json:true` inert on F-FULL | BLOCKING | **CONFIRMED** | **(A)** Log A03 pin as **CoN-only**; JSON no-op on F-FULL. No JSON attribution from this pin. Defer path fix+rerun (~16 calls) until claiming JSON-on-full; not required to continue. |
+| #2 G1 manifests false `dense=hash256` | MAJOR | **CONFIRMED** | Code `proxies_for` fixed; ledger PROXY empty for A01–A04. Stale pin manifests noted. |
+| #3 `answer_*` in stored id fields | MINOR | **CONFIRMED** | Do not block logging; remap later (T28). |
+| #4 A10 λ pin 0.7 ≠ YAML 0.35 | MAJOR | **CONFIRMED** | Log λ=**0.7**; aligned `configs/archs/A10.yaml` to 0.7 to match pin. |
+| #5 G2 PROXY must stay in ledger | MAJOR if omitted | **CONFIRMED** | Keep PROXY labels on A06–A10 rows. |
+| #6 Answer vectors close; retrieval is signal | NOTE | **CONFIRMED** | No ranking claims from 1/8 on n=8. |
+| #7 pin git_sha ≠ later handoff | NOTE | **CONFIRMED** | Reproduce from run commit + resolved config. |
+| #8 Pending-audit draft rows | NOTE | **CONFIRMED** | Promote G1–G2 now with caveats above. |
+
+### Audit dispositions — G3–G4 (from experiment audit)
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A25 `proxies: []` with C-TIERS/hash dense | BLOCKING | **CONFIRMED** | Relabeled pin manifest to `dense=hash256` + note. Tightened `check_gate` for C-TIERS/C-TREE and empty proxy lists. Positional core `s000#r0..r2` noted (NOTE #2); not preference-aware. |
+| #2 A28 retrieval identical to A07 | BLOCKING | **CONFIRMED** | **Do not log A28 as D-TIME success.** Attribution-failed / T09 open. Gate now fails D-TIME when retrieval==parent. Cold rerun+tighter window after budget before any positive claim. |
+| #3 A28 warm query cache pin | MAJOR | **CONFIRMED** | Prefer cold pin after cache bump when re-running A28. |
+| #4 HyDE texts omitted from query.jsonl | MINOR | **CONFIRMED** | Log `hyde_texts` later; A29 still attributable via calls+retrieval move. |
+| #5 Gate missed A25/A28; brief/gate diverge | MAJOR | **CONFIRMED** | Gate tightened (above). Group gate JSONs present after re-check: G3=0, G4=1 (A28). |
+| #6 pin git_sha ≠ handoff | MINOR | **CONFIRMED** | Cite run `git_sha` in ledger. |
+| Partial log OK? | — | **CONFIRMED** | Log A11/A12/A17 and A27/A29/A30/A31; hold A28; A25 only with PROXY+core note. Group verdict remains NOT TRUSTWORTHY until A28 fixed. |
+
+### Trajectory dispositions — G1–G2 ([G1-G2 audit-trajectory](bc-b128a9b0-15c5-5ba3-9ddb-dbbc88f742c1))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 Batched past audit gate | MAJOR | **CONFIRMED** | Error (not waived). Catch-up audits kept pins (alt **a**). Going forward: no next group without saved experiment+trajectory audits. |
+| #2 A43 `validation_failed` 400 calls | MAJOR | **CONFIRMED** | Superseded waste; not next-day priority. Reserve ≥1.5× group estimate before starting a group. |
+| #3 A28 thrice | MAJOR | **CONFIRMED** | Rerun cap ≤2; A28 held from experiment audit; no further A28 until cold fix plan. |
+| #4 Identical G1/G2 experiment files | MINOR | **CONFIRMED** | Accepted debt; later groups get separate files. |
+| #5 EXPERIMENTS pending rows early | MINOR | **CONFIRMED** | G3–G4 rows now partial-keep / A28 hold after experiment audit. |
+| #6 `all` gate mixes old/fake | NOTE | **CONFIRMED** | Trust pinned group gates only before G7. |
+| Overall | — | **ADJUST → (a)** | No more real runs today; G3–G4 trajectory catch-up; ordered resume after UTC reset. |
+
+### Trajectory dispositions — G3 ([G3-G4 audit-trajectory](bc-f0873925-0c4d-50f1-a184-ea6ef1648fe3))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 Experiment verdict string still NOT TRUSTWORTHY | MINOR | **CONFIRMED** | G3 scientifically OK post-relabel; keep partial-keep + note until final audit / optional 0-call G3-only re-check. Do not rerun G3 (~64). |
+| #2 A25 positional core | NOTE | **CONFIRMED** | Ledger note only. |
+| #3 Batch-past-audit | NOTE | **CONFIRMED** | Catch-up closed for G3. |
+| Overall | — | **CONTINUE** | Leave G3; resume ladder after UTC reset without re-opening G3. |
+
+### Trajectory dispositions — G4 (same source)
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A28 ≡ A07 / gate red | BLOCKING for G4-complete | **CONFIRMED** | Hold A28; G4 not closed; G5-with-hold OK. |
+| #2 A28 thrice + warm pin | MAJOR | **CONFIRMED** | Cold-only next; ≤2 after harness note; invalidate query cache. |
+| #3 hyde_texts omitted | MINOR | **CONFIRMED** | Log later; no A29 rerun. |
+| #4 Prefer post-tighten gate | NOTE | **CONFIRMED** | Use `G4-20261029_202515.json`. |
+| #5 G5 partial before trajectory | MAJOR | **CONFIRMED** | Restored loop next day. |
+| Overall | — | **ADJUST → (a)** | G5 rem first; then cold A28 after named window/filter change. |
 
 ## W3 closeout
 - [done] T25 correction row `stage2-S-debug8-INVALID`.

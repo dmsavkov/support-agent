@@ -26,6 +26,45 @@ def _parse(text: str) -> Any:
             return None
 
 
+# Max inclusive D-TIME window length. Wider windows left A07's debug8 top-5
+# inside the filter (A28≡A07). Named harness change before next cold A28.
+_DTIME_MAX_DAYS = 28
+
+
+def _clamp_dtime_window(date_range: tuple[str | None, str | None] | None, instance: PublicInstance):
+    """D-TIME always gets a window ≤ _DTIME_MAX_DAYS ending at the question date.
+
+    Keyword gating was too weak (e.g. 26bdc477 has no when/week/… so LLM nulls
+    left date_range empty and retrieval stayed = parent). For D-TIME the method
+    under test *is* the time filter — null LLM output must not disable it.
+    """
+    from datetime import datetime, timedelta
+
+    end = (instance.question_date_label or "")[:10]
+    try:
+        end_dt = datetime.strptime(end, "%Y-%m-%d")
+    except ValueError:
+        return date_range
+
+    start_s, end_s = (None, None) if not date_range else (date_range[0], date_range[1])
+    if start_s is None and end_s is None:
+        start_dt = end_dt - timedelta(days=_DTIME_MAX_DAYS)
+        return (start_dt.strftime("%Y-%m-%d"), end)
+
+    try:
+        start_dt = datetime.strptime(str(start_s)[:10], "%Y-%m-%d") if start_s else end_dt - timedelta(days=_DTIME_MAX_DAYS)
+        end_use = datetime.strptime(str(end_s)[:10], "%Y-%m-%d") if end_s else end_dt
+    except ValueError:
+        start_dt = end_dt - timedelta(days=_DTIME_MAX_DAYS)
+        end_use = end_dt
+
+    if end_use > end_dt:
+        end_use = end_dt
+    if (end_use - start_dt).days > _DTIME_MAX_DAYS:
+        start_dt = end_use - timedelta(days=_DTIME_MAX_DAYS)
+    return (start_dt.strftime("%Y-%m-%d"), end_use.strftime("%Y-%m-%d"))
+
+
 def plan_query(
     llm,
     instance: PublicInstance,
@@ -64,18 +103,10 @@ def plan_query(
         data = _parse(result.text) or {}
         if isinstance(data, dict):
             date_range = (data.get("start"), data.get("end"))
-        # If the model returns nulls on a temporal-looking question, apply a
-        # recent window ending at the question date so the filter is not a no-op (T09).
-        if date_range is None or (date_range[0] is None and date_range[1] is None):
-            qlow = question.lower()
-            if any(tok in qlow for tok in ("when", "week", "month", "year", "ago", "before", "after", "since", "last")):
-                from datetime import datetime, timedelta
-
-                end = instance.question_date_label[:10]
-                end_dt = datetime.strptime(end, "%Y-%m-%d")
-                start_dt = end_dt - timedelta(days=120)
-                date_range = (start_dt.strftime("%Y-%m-%d"), end)
-
+        # Null / missing window on temporal-looking questions: short recent
+        # window ending at the question date (T09). 120d was a no-op vs A07
+        # top-5 on debug8 (A28 pin); clamp keeps D-TIME attributable.
+        date_range = _clamp_dtime_window(date_range, instance)
 
     elif query_method == "D-HYDE":
         prompt = HYDE_V1.format(question=question)

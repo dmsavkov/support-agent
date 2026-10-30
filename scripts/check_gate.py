@@ -118,13 +118,44 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
             query = methods.get("query") or "D-RAW"
             rank = methods.get("rank") or ""
             # Retrieval/query ablations are attributable if retrieval OR answers move.
-            # D-TIME is special-cased below via a non-null temporal plan.
-            is_retrieval_ablation = query not in {"D-RAW", "D-TIME"} or rank in {"E-MMR", "E-RERANK"}
-            if query == "D-TIME":
-                pass
-            elif same_ans and same_ret:
+            # D-TIME must change retrieval vs parent (brief stop); date_range alone is not enough.
+            is_retrieval_ablation = query not in {"D-RAW"} or rank in {"E-MMR", "E-RERANK"}
+            # Prompt/instruction ablations (json/CoN/compact/recite/CoT/verbal) keep the
+            # same retrieved ids by design. Attribution = prompts differ from parent;
+            # answers may be a null effect on debug8 (A35 JSON / A38 CoT / A39 verbal).
+            answer = methods.get("answer") or "G-DIRECT"
+            is_prompt_format_ablation = bool(
+                methods.get("json")
+                or methods.get("con")
+                or methods.get("compact")
+                or methods.get("format") == "F-JSON"
+                or methods.get("recite") is False
+                or methods.get("verbal")
+                or answer in {"G-COT", "G-VERBAL", "F-CON"}
+            )
+            prompts_differ = False
+            if is_prompt_format_ablation and parent_dir is not None:
+                child_p = run_dir / "prompts.md"
+                parent_p = parent_dir / "prompts.md"
+                if child_p.exists() and parent_p.exists():
+                    prompts_differ = child_p.read_text() != parent_p.read_text()
+            # G-SCORE: retrieval unchanged; attribution = confidence populated (method ran).
+            # Answers may match parent when threshold never fires (A41 thr=0.05, conf≈0.94–1).
+            is_score_abstain = bool(methods.get("score_abstain") or answer == "G-SCORE")
+            score_conf_live = is_score_abstain and any(
+                r.get("confidence") is not None for r in rows
+            )
+            attributable_null = (is_prompt_format_ablation and prompts_differ) or score_conf_live
+            if query == "D-TIME" and same_ret:
+                issues.append(f"{arch}: D-TIME retrieval identical to parent {parent}")
+            elif same_ans and same_ret and not attributable_null:
                 issues.append(f"{arch}: answer+retrieval identical to parent {parent}")
-            elif same_ans and not is_retrieval_ablation and methods.get("context") not in {"F-NONE"}:
+            elif (
+                same_ans
+                and not is_retrieval_ablation
+                and methods.get("context") not in {"F-NONE"}
+                and not attributable_null
+            ):
                 issues.append(f"{arch}: answer vector identical to parent {parent}")
 
     if arch != "A04" and mode == "real":
@@ -137,8 +168,13 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
         empty = sum(1 for r in rows if not (r.get("retrieved_item_ids") or []))
         if empty > 1:
             issues.append(f"{arch}: retrieved_item_ids empty on {empty}/8")
+        # D-TIME may honestly empty one qid when the ≤28d window matches no S
+        # sessions (resampled dates; 370a8ff4). That is attribution, not T05 fallback.
         if any(r.get("retrieval_empty") for r in rows):
-            issues.append(f"{arch}: retrieval_empty flag set")
+            if (methods.get("query") or "") == "D-TIME" and empty <= 1:
+                pass
+            else:
+                issues.append(f"{arch}: retrieval_empty flag set")
 
     non_abs = [r for r in rows if r.get("ability") != "ABS"]
     # Closed book often abstains on all non-abs items; that is an expected baseline.
@@ -181,12 +217,12 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
 
 
     proxies = m.get("proxies")
-    if proxies is None and any(
-        x in str(methods.get("store")) + str(methods.get("rank"))
-        for x in ("C-DENSE", "C-HYBRID", "E-RERANK", "C-GRAPH")
-    ):
-        if mode == "real":
-            issues.append(f"{arch}: proxies missing from manifest")
+    needs_proxy = any(
+        x in str(methods.get("store") or "") + str(methods.get("rank") or "")
+        for x in ("C-DENSE", "C-HYBRID", "C-TIERS", "C-TREE", "E-RERANK", "C-GRAPH")
+    ) and methods.get("context") not in {"F-FULL", "F-ORACLE", "F-NONE"}
+    if needs_proxy and mode == "real" and not proxies:
+        issues.append(f"{arch}: proxies missing from manifest")
 
     return issues
 

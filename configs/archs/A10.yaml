@@ -13,6 +13,6 @@ methods:
   rank: E-MMR
   k: 5
   pool: 50
-  mmr_lambda: 0.35
+  mmr_lambda: 0.7
   order: relevance
   answer: G-DIRECT

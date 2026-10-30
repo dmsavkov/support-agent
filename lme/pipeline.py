@@ -173,13 +173,19 @@ def run_pipeline(
         return PipelineResult(messages, assembled, None, 0, write_stats)
 
     if context in {"F-ORACLE", "F-FULL"}:
-        assembled = AssembledContext(
-            memory_text=render_memory(instance),
-            item_ids=[s.session_id for s in instance.sessions],
-            session_ids=[s.session_id for s in instance.sessions],
-            original_session_ids=[s.session_id for s in instance.sessions],
-            scores={},
+        # Route through items + assemble_memory so methods.json / order / etc.
+        # apply (A03 json:true was a no-op when render_memory short-circuited).
+        items, write_stats = build_items_for_arch(
+            llm,
+            instance,
+            methods,
+            model=write_model,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            stats=write_stats,
         )
+        scores = {item.item_id: 0.0 for item in items}
+        assembled = assemble_memory(items, scores, methods)
         messages = build_reader_messages(instance, memory=assembled.memory_text, methods=methods)
         return PipelineResult(messages, assembled, None, 0, write_stats)
 
@@ -210,6 +216,7 @@ def run_pipeline(
     query_plan = {
         "queries": list(plan.queries),
         "date_range": list(plan.date_range) if plan.date_range else None,
+        "hyde_texts": list(plan.hyde_texts) if plan.hyde_texts else [],
     }
     if (methods.get("query") or "D-RAW") != "D-RAW":
         extra_calls += 1

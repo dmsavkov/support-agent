@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "issues": [
+    "A28: D-TIME retrieval identical to parent A07"
+  ],
+  "group": "G4",
+  "canary": false
+}
