@@ -34,7 +34,21 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] G5 full A34–A37: `103617`/`103723`/`103748`/`103839` (keep A32/A33). Budget day count 122 after fulls.
 - [done] Diagnose A35≡A07: **JSON live** in prompts (`"id":` ×40); retrieval same by design; `reader_raw` byte-identical 8/8 → null effect, not harness no-op. Gate was too strict for prompt-format ablations.
 - [done] Named harness: `check_gate` allows prompt-format ablations (`json`/`con`/`compact`/`recite:false`) when `prompts.md` ≠ parent even if answers+retrieval ≡ parent.
-- [ ] Re-gate G5 → experiment audit → trajectory → EXPERIMENTS → **immediately G6**.
+- [done] Re-gate G5 `G5-20261030_112331.json` ok.
+- [done] G5 experiment audit: [G5 audit-experiment-results](bc-b001d6ca-8156-505d-a8e3-a8032b88f41d) → **TRUSTWORTHY WITH CAVEATS**, blocking none.
+- [ ] G5 trajectory → EXPERIMENTS row done → **immediately G6**.
+
+### Audit dispositions — G5 2026-10-30 ([G5 audit-experiment-results](bc-b001d6ca-8156-505d-a8e3-a8032b88f41d))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A35 JSON null vs A07 | MAJOR | **CONFIRMED** | Log JSON live; **no** accuracy claim. |
+| #2 A33 k=10+position compound | MAJOR | **CONFIRMED** | Log as compound; no clean “position” claim. No re-run required to continue. |
+| #3 A33 +1 on dubious `a89d7624` | MAJOR | **CONFIRMED** | Do not treat +1/8 as method evidence. |
+| #4 debug8 barely discriminates | MAJOR | **CONFIRMED** | Attribution only; no ranking. |
+| #5 A37 nested `<memory>` | MINOR | **CONFIRMED** | Log caveat; optional later strip. |
+| #6 Mixed git_sha A32/A33 vs A34–A37 | MINOR | **CONFIRMED** | Ledger note; no re-run. |
+| #7 ARCHITECTURE vs Reading B | NOTE | **CONFIRMED** | Stage rule = brief+gate; ARCHITECTURE one-liner later. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Log G5; continue to G6 after trajectory. |
 
 ### Trajectory dispositions — G1 2026-10-30 ([G1 audit-trajectory](bc-26e90302-454b-5dc3-9d5a-04a162c8ca33))
 | ID | Severity | Verdict | Disposition |

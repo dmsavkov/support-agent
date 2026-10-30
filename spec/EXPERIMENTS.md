@@ -21,5 +21,6 @@ A row is written only after `audit-experiment-results` (or the stage orchestrati
 | s02-A28-D-TIME | 2026-10-29 | D-TIME must change retrieval vs A07 | debug8 | pin A28/20261029_162541 | retrieval identical 8/8 | vs A07 | Invalid / hold | A28 old pin | audit G4 #2 | superseded by s02-A28-D-TIME-v2 |
 | s02-A28-D-TIME-v2 | 2026-10-30 | D-TIME filter always-on + ≤28d clamp | debug8 | A28/20261030_101258 | retrieval ≠ A07 on 2/8; acc 0.625 | vs A07 | Keep (caveats) | G4 audit 2026-10-30 | empty `370a8ff4`; moved `26bdc477`; no TR lift claim; warm query cache |
 | s02-A03-json-v2 | 2026-10-30 | F-FULL honours json via assemble_memory | debug8 | A03/20261030_101354 | acc 0.75; JSON in prompts | vs A01 | Keep (caveats) | G1 audit 2026-10-30 | CoN+JSON attributable; truncated flip on `a89d7624` |
+| s02-G5-context | 2026-10-30 | G5 context ablations vs A07 | debug8 | A32–A33 prior; A34–A37=`20261030_1036*` | A32/A35–A37=0.625; A33=0.75; A34=0.5 | vs A07 | Keep (caveats) | `audits/2026-10-30-audit-experiment-results-G5.md` | A35 JSON live null answers; A33=k10+position compound; no ranking on n=8; A37 nested memory tags |
 
-Conclusion: G1 and G4 re-audited **TRUSTWORTHY WITH CAVEATS** (A03 JSON + A28 D-TIME fixed). Trajectories then G5 under process lock.
+Conclusion: G1–G5 audited **TRUSTWORTHY WITH CAVEATS**. After G5 trajectory → G6 under process lock (keep going).
