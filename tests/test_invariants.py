@@ -250,6 +250,160 @@ def test_crud_can_update_late_facts():
     assert any(item.item_id == "f90" for item in related)
 
 
+def test_crud_consolidate_is_chunked():
+    """One-shot CRUD over a large extract must chunk (brief length-stop)."""
+    import re
+
+    from lme.types import PublicInstance, Session, Turn
+
+    class CountingCRUD(FakeLLM):
+        def __init__(self):
+            super().__init__()
+            self.crud_calls = 0
+            self.max_new_in_prompt = 0
+
+        def chat(self, messages, **kwargs):
+            user = messages[-1]["content"] if messages else ""
+            if "ADD / UPDATE / DELETE" in user or "manage a memory of facts" in user:
+                self.crud_calls += 1
+                # Count "New facts" lines of the form "N: ..."
+                new_block = user.split("New facts:")[-1] if "New facts:" in user else user
+                n_new = sum(1 for line in new_block.splitlines() if re.match(r"^\d+:\s", line.strip()))
+                self.max_new_in_prompt = max(self.max_new_in_prompt, n_new)
+            return super().chat(messages, **kwargs)
+
+    sessions = tuple(
+        Session(
+            session_id=f"s{i:03d}",
+            date_raw="2023/01/01 (Sun) 10:00",
+            date_label="2023-01-01 (Sun)",
+            turns=(Turn(role="user", content=f"fact seed {i}"),),
+        )
+        for i in range(12)
+    )
+    inst = PublicInstance(
+        qid="q",
+        question="q",
+        question_date_raw="2023/02/01 (Wed) 10:00",
+        question_date_label="2023-02-01 (Wed)",
+        sessions=sessions,
+    )
+    llm = CountingCRUD()
+    stats = WriteStats()
+    items, stats = build_items_for_arch(
+        llm,
+        inst,
+        {
+            "unit": "A-FACT",
+            "write": "B-CRUD",
+            "batch": True,
+            "batch_n": 3,
+            "crud_chunk": 5,
+            "context": "F-RETRIEVE",
+            "store": "C-DENSE",
+        },
+        model="x",
+        max_tokens=8000,
+        temperature=0,
+        stats=stats,
+    )
+    # 12 sessions → 12 fake facts (1/session) → ceil(12/5)=3 CRUD chunks
+    assert llm.crud_calls == 3
+    assert llm.max_new_in_prompt <= 5
+    assert stats.truncated == 0
+    assert len(items) >= 1
+    # Estimator must count extract + CRUD chunks (not extract alone).
+    est = estimate_calls(
+        {"unit": "A-FACT", "write": "B-CRUD", "batch": True, "batch_n": 3, "crud_chunk": 25, "store": "C-DENSE"},
+        n_sessions=55,
+        n_questions=1,
+    )
+    assert est > 21  # prior under-count was extract-only ≈21
+
+
+def test_check_gate_flags_writer_truncation(tmp_path):
+    from scripts.check_gate import check_run
+
+    arch_dir = tmp_path / "results" / "lme" / "A18" / "20260101_000000"
+    arch_dir.mkdir(parents=True)
+    (arch_dir / "manifest.json").write_text(
+        json.dumps(
+            {
+                "arch": "A18",
+                "mode": "real",
+                "status": "success",
+                "setting": "s",
+                "proxies": ["dense=hash256"],
+                "question_ids": ["3d86fd0a"],
+            }
+        )
+    )
+    (arch_dir / "metrics.json").write_text(
+        json.dumps(
+            {
+                "writer_calls": 20,
+                "writer_parse_fail": 1,
+                "writer_items": 575,
+                "writer_truncated": 1,
+            }
+        )
+    )
+    (arch_dir / "predictions.jsonl").write_text(
+        json.dumps(
+            {
+                "question_id": "3d86fd0a",
+                "ability": "IE",
+                "answer": "x",
+                "abstained": False,
+                "retrieved_item_ids": ["s001#f0"],
+                "reader_model": "nvidia/nemotron-3.5-super-vl:free",
+                "judge_model": "poolside/laguna-s-2.1:free",
+                "fallback_used": False,
+                "judge_label": 1,
+            }
+        )
+        + "\n"
+    )
+    (arch_dir / "writer.jsonl").write_text(
+        json.dumps(
+            {
+                "qid": "3d86fd0a",
+                "method": "crud",
+                "finish_reason": "length",
+                "parse_ok": False,
+                "n_items": 0,
+                "text": "{",
+                "cached": False,
+                "role": "write",
+            }
+        )
+        + "\n"
+    )
+    (arch_dir / "config.yaml").write_text(
+        yaml.dump(
+            {
+                "methods": {
+                    "context": "F-RETRIEVE",
+                    "unit": "A-FACT",
+                    "write": "B-CRUD",
+                    "batch": True,
+                    "store": "C-DENSE",
+                    "rank": "E-TOPK",
+                    "answer": "G-DIRECT",
+                },
+                "reader": {"model": "nvidia/nemotron-3.5-super-vl:free"},
+                "judge": {"model": "poolside/laguna-s-2.1:free"},
+                "writer": {"model": "nvidia/nemotron-3.5-super-vl:free", "max_tokens": 8000},
+            }
+        )
+    )
+    # check_run loads arch config from repo configs/; pass real root and only assert truncation lines.
+    issues = check_run(ROOT, "A18", arch_dir, mode="real", canary=True)
+    joined = "\n".join(issues)
+    assert "writer_truncated" in joined
+    assert "finish_reason=length" in joined
+
+
 def test_check_gate_fails_on_current_results():
     from scripts.check_gate import evaluate_current
 

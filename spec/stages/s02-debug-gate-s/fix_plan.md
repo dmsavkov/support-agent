@@ -51,7 +51,35 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - **Writer canary cost accepted:** cold ≈21 real; warm cache OK.
 - [done] G7 canaries + experiment audit: [G7 canary audit](bc-b6c6c9a9-fb5a-507c-9771-e1e227f791bd) → **TRUSTWORTHY WITH CAVEATS**.
 - [done] G8 canaries: A18=`154126`(3), A19=`154253`(3), A21=`154406`(3), A22=`154419`(2), A23=`154425`(2), A26=`154433`(2). Budget 259.
-- [ ] G7 trajectory → G8 canary gate + experiment audit → G9 canaries → …
+- [done] G9 canaries (ahead of unpaid audits): A42=`154800`, A43=`154806`, A44=`154923`, A45=`155106`, A46=`155117`. Budget 271.
+- [done] G7 trajectory: [G7 audit-trajectory](bc-80ce404b-4b7b-5bba-94c8-b2e9c735dba8) → **ADJUST → (a)**.
+- [done] G8 experiment audit: [G8 canary audit](bc-b8ccac24-82ce-51f7-a092-2a3749e1007f) → **NOT TRUSTWORTHY** (CRUD `finish_reason=length`).
+- [done] Named harness (ADJUST a): chunk B-CRUD consolidate (`crud_chunk=25`); `check_gate` fails on `writer_truncated` / `finish_reason=length`; runner `writer_failed` on any truncation; canary denominators use `n_q`; estimate_calls counts CRUD chunks.
+- [ ] Re-canary A18/A19/A43/A44 only → re-gate G8 → refresh G8 experiment audit → G8 trajectory → G9 gate + audits → PR merge.
+- **Merge PR only after G7–G9 canary loops complete** (audits saved; no debug8 fulls until asked).
+
+### Trajectory dispositions — G7 canaries 2026-10-30 ([G7 audit-trajectory](bc-80ce404b-4b7b-5bba-94c8-b2e9c735dba8))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 CRUD `finish_reason=length` on A18/A19/A43/A44 | MAJOR | **CONFIRMED** | **ADJUST (a):** chunk CRUD + gate truncation; re-canary those four. |
+| #2 Audit/run order inverted | MAJOR | **CONFIRMED** | Save unpaid audits; do not pipeline new groups ahead of trajectory again. |
+| #3 Gate missing truncation / `/8` on canary | MAJOR | **CONFIRMED** | Fixed in `check_gate.py`. |
+| #4 A20≡A15; A21≡A15 on canary | MAJOR | **CONFIRMED** | Pin/log debt; not blocking re-canary. |
+| #5 G7 canary smoke healthy | NOTE | **CONFIRMED** | Hold debug8 fulls. |
+| #6 Dense/CRUD retrieval collapse A18/A19 | NOTE | **CONFIRMED** | Re-check after CRUD fix. |
+| Overall | — | **ADJUST → (a)** | Fix CRUD; re-canary red arches; then G8/G9 audit loops. |
+
+### Audit dispositions — G8 canaries 2026-10-30 ([G8 canary audit](bc-b8ccac24-82ce-51f7-a092-2a3749e1007f))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A18/A19 CRUD truncated | BLOCKING | **CONFIRMED** | Chunk harness; re-canary; do not pin/log until green. |
+| #2 Gate ignores truncation | BLOCKING | **CONFIRMED** | Fixed. |
+| #3 A21 reflect parse fail → ≡A15 | MAJOR | **CONFIRMED** | Watch; fix before any G8 pin. |
+| #4 Dense miss evidence on canary | MAJOR | **CONFIRMED** | Re-check post-CRUD fix. |
+| #5 Gate n=1 false positives | NOTE | **CONFIRMED** | Expected. |
+| #6 Warm-cache real_calls ≪ est | NOTE | **CONFIRMED** | Expected. |
+| #7 A18 raw session ids | MINOR | **CONFIRMED** | Hygiene. |
+| Overall | — | **NOT TRUSTWORTHY** | Accept smoke? **No.** Re-canary after fix. |
 
 ### Audit dispositions — G7 canaries 2026-10-30 ([G7 canary audit](bc-b6c6c9a9-fb5a-507c-9771-e1e227f791bd))
 | ID | Severity | Verdict | Disposition |

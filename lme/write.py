@@ -477,6 +477,10 @@ def build_items_for_arch(
         rounds_by_session.setdefault(item.session_id, []).append(item)
 
     crud = write in {"B-CRUD", "B-CRUD+B-VALIDITY"} or (methods.get("validity") and write == "B-CRUD")
+    # One-shot CRUD over the full extract set overflows writer.max_tokens (brief
+    # finish_reason=length stop). Chunk new facts; apply_crud already BM25-selects
+    # related existing items (T30). Override via methods.crud_chunk.
+    crud_chunk = max(1, int(methods.get("crud_chunk") or 25))
     if crud and not methods.get("crud_per_session"):
         for index, session in enumerate(sessions):
             original = remapped_ids[index]
@@ -492,18 +496,22 @@ def build_items_for_arch(
                 }
                 for item in store
             ]
-            store = apply_crud(
-                llm,
-                [],
-                all_facts,
-                sessions[-1],
-                remapped_ids[-1],
-                model=model,
-                max_tokens=max_tokens,
-                temperature=temperature,
-                validity=bool(methods.get("validity") or "VALIDITY" in str(write)),
-                stats=stats,
-            )
+            store = []
+            validity = bool(methods.get("validity") or "VALIDITY" in str(write))
+            for start in range(0, len(all_facts), crud_chunk):
+                chunk = all_facts[start : start + crud_chunk]
+                store = apply_crud(
+                    llm,
+                    store,
+                    chunk,
+                    sessions[-1],
+                    remapped_ids[-1],
+                    model=model,
+                    max_tokens=max_tokens,
+                    temperature=temperature,
+                    validity=validity,
+                    stats=stats,
+                )
     else:
         for index, session in enumerate(sessions):
             original = remapped_ids[index]

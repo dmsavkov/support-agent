@@ -295,14 +295,12 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
             needs_write = needs_write or (methods.get("unit") in {"A-SUMMARY", "A-FACTKEY", "A-KVTIME"})
             needs_write = needs_write and methods.get("context") not in {"F-FULL", "F-ORACLE", "F-NONE"}
             if needs_write and pipe.write_stats.calls:
-                fail_rate = pipe.write_stats.parse_fail / max(pipe.write_stats.calls, 1)
-                # Fail hard on empty stores. High parse_fail with a non-empty store is
-                # recorded in metrics and blocks the gate via check_gate, but does not
-                # discard a partially useful run folder.
+                # Fail hard on empty stores or any finish_reason=length (brief G7/G8 stop).
+                # High parse_fail alone with a non-empty store is recorded in metrics and
+                # blocks the gate via check_gate, but does not discard the run folder.
                 if pipe.write_stats.items_out == 0:
                     status = "writer_failed"
-                elif fail_rate > 0.1 and pipe.write_stats.truncated:
-                    # Truncation under the writer budget is still a harness defect.
+                elif pipe.write_stats.truncated:
                     status = "writer_failed"
         except BudgetExhausted as exc:
             row = {
