@@ -48,6 +48,7 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] Named harness: `ensure_room` always uses full `estimated` (no v2/write dir shrink) — G6 traj #2.
 - [done] G7 fake gate green (`G7-20261030_133141.json`).
 - [done] G7 canaries (1-qid `3d86fd0a`, **not** debug8): A13=`134013`(21), A14=`134239`(2), A15=`134246`(2), A16=`134251`(2), A20=`134259`(2), A24=`134306`(3). Budget 244. **No `finish_reason=length`**; writers `max_tokens=8000`. A13 canary abstained (watch). Canary gate issues on n=1 parent-identities expected noise — not a stop for waiting on fulls.
+- **Writer canary cost accepted:** cold 1-qid ≈ **21 real** (≈19 write + 1 read + 1 judge). Do **not** skip real canaries on G7–G9 to “save” — that price buys end-to-end proof. Role breakdown already in `manifest.cache_hits` + `writer.jsonl` (`finish_reason`, `cached`). Warm canaries (A14+) hit write cache → real≪21; still count as the one canary.
 - [ ] **UTC reset → G7 debug8 fulls** (8 qids; live ~888–1008; need rem ≥ 1.5×). Canary ≠ debug8 ≠ val40. Never pin `20261028/29_*`.
 
 ### Trajectory dispositions — G6 2026-10-30 ([G6 audit-trajectory](bc-092c6294-c8b0-5a80-818f-d7c05650c7dd))
