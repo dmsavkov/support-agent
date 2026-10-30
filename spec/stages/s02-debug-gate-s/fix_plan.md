@@ -47,6 +47,16 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] G6 trajectory: [G6 audit-trajectory](bc-092c6294-c8b0-5a80-818f-d7c05650c7dd) → **ADJUST** → choose **(b)**.
 - [done] Named harness: `ensure_room` always uses full `estimated` (no v2/write dir shrink) — G6 traj #2.
 - [done] G7 fake gate green (`G7-20261030_133141.json`).
+- **HUMAN GATE lifted for G7 debug8 only (2026-10-30 ~22:40Z):** with ~410 calls left (~540 used) and another bot sharing the cap, run **G7 debug8 fulls** (A13→A14→A15→A16→A20→A24). **Skip G8/G9 tonight** (CRUD cold A18 alone ≈432+; does not fit with headroom). Leave ≥100 calls for the other bot. A20 methods≡A15 — run for gate completeness but do **not** log as distinct Keep. After gate: experiment audit → trajectory. No val40.
+- [ ] G7 debug8 A13
+- [ ] G7 debug8 A14
+- [ ] G7 debug8 A15
+- [ ] G7 debug8 A16
+- [ ] G7 debug8 A20 (≡A15 methods; attribution debt)
+- [ ] G7 debug8 A24
+- [ ] G7 `check_gate` + pin
+- [ ] G7 experiment audit + trajectory + EXPERIMENTS row
+
 - **Canaries-only for unfinished groups (human):** 1-qid canaries G7→G8→G9 (+ canary gate + experiment audit + trajectory) — **no debug8 fulls / no val40** until asked. Merge PR only after G7–G9 canary loops complete.
 - **Writer canary cost accepted:** cold ≈21 real; warm cache OK.
 - [done] G7 canaries + experiment audit: [G7 canary audit](bc-b6c6c9a9-fb5a-507c-9771-e1e227f791bd) → **TRUSTWORTHY WITH CAVEATS**.
