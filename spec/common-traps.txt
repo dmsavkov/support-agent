@@ -1,0 +1,3 @@
+- I do allow to work with git and merge to master by default!
+- Given that the most work happens in the cloud i need to be able to get external files with high recall - so we shouldn't ignore the git too much.
+- If it's said you have to use a subagent - actually do that, and get it answer and make with this answer what you should do with it! Budget or speed aren't good reasons to skip it - unless user specifically tells you the opposite for some specific case!
