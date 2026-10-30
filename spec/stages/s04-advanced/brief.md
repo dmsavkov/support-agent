@@ -16,7 +16,7 @@ Drafted 2026-10-30 against branch `origin/cursor/s02-validity-g59-3637` @ `dac4e
 >
 > **What good looks like.**
 > - Every method is real as named, with a mechanism card in METHODS-v0.2 (input, intent, calls, parameters, packages).
-> - Every number says where it comes from: `PROXY`, `PROXY-degraded`, `ORACLE` or real; and on which split.
+> - Every number says where it comes from: `EVREC`, `EVREC-degraded`, `ORACLE` or real; and on which split.
 > - Cost per role (write / query / reader / judge) sits next to every accuracy number.
 > - Oracle routing is shown as an upper bound, never as a method.
 > - Cheap configs first; no paid call is spent before the free screen says it is worth it.
@@ -25,7 +25,7 @@ Drafted 2026-10-30 against branch `origin/cursor/s02-validity-g59-3637` @ `dac4e
 > | Bad | Good |
 > |---|---|
 > | "Routing gives +6 pt." (gold tags) | "Oracle routing (upper bound, ORACLE): +6 pt on debug8, n=8, no claim. Rules router: misroute cost −2 pt." |
-> | "Dense retrieval recall 0.9" (hash256) | "Dense = fastembed bge-small; recall@5 0.9 on val40 proxy (PROXY)." |
+> | "Dense retrieval recall 0.9" (hash256) | "Dense = fastembed bge-small; recall@5 0.9 on val40 proxy (EVREC)." |
 > | Proxy hit rate in the accuracy column | Proxy in its own column, named "evidence recall at context" |
 > | "D3 works." | "D3-b10: 5 write calls/Q, +4 pt vs D3-raw on debug8 (no claim); b1 not run (b10 at proxy ceiling)." |
 > | 3 separate "efficiency" arms | Write cache = harness default; cheap-first = run order; batch size = D3 parameter |
@@ -36,7 +36,7 @@ Drafted 2026-10-30 against branch `origin/cursor/s02-validity-g59-3637` @ `dac4e
 ## Conclusion
 - s04 builds the **V3 batch: D1 → D5 + D4 → D3**, in that order, on LongMemEval-S.
 - It builds on s02 (debug8 gate, s02 harness, pinned configs) and on the s03 report infra (registry, call log, report CLI).
-- New harness mode: **oracle-proxy (`PROXY`)** for free screening; **oracle routing (`ORACLE`)** as an upper-bound arm only.
+- New harness mode: **oracle-proxy (`EVREC`)** for free screening; **oracle routing (`ORACLE`)** as an upper-bound arm only.
 - **Moved out:** D6 experience memory (needs the D7 loop and labelled failures); D2 rest (agentic retrieval, verification, DSPy/GEPA); val40 loop (D7); robustness and LoCoMo gates.
 - **Hard stop after D1 + proxy** (phase 1, 0 API calls): human review before phase 2.
 - **Prerequisite, not a phase:** the 1-question canary (qid `3d86fd0a`) already passed; its calls-per-role log must exist, else rerun it once. No audit.
@@ -50,7 +50,7 @@ Real V3 methods (D1, D5+D4, D3) exist, each config has a proxy score, and the pr
 - Cheap over expensive: 0-call configs first, +1 call next, write-heavy last.
 - Branch test over classifier test: oracle routing first; classifiers only matter if a branch wins.
 - One method with a batch parameter over many near-identical methods.
-- **Technically passing but still wrong if:** a stand-in still runs under a real method name; a method reads `question_type` or gold ids outside the documented R1 exceptions; a PROXY or ORACLE number appears as a claim; the D3 ladder spends b1 calls before b10 is read; phase 2 starts before the D1 + proxy review; more than 750 real calls in a day without approval; any accuracy is claimed from debug8 or smoke3.
+- **Technically passing but still wrong if:** a stand-in still runs under a real method name; a method reads `question_type` or gold ids outside the documented R1 exceptions; an EVREC or ORACLE number appears as a claim; the D3 ladder spends b1 calls before b10 is read; phase 2 starts before the D1 + proxy review; more than 750 real calls in a day without approval; any accuracy is claimed from debug8 or smoke3.
 
 ## Scope
 | In | Out (→ where) |
@@ -82,7 +82,7 @@ Real V3 methods (D1, D5+D4, D3) exist, each config has a proxy score, and the pr
 | 13 | Routing tested in two steps, oracle first | Chosen | Tests branches with zero misroutes; skip classifiers if no branch wins. |
 | 14 | Oracle routing as an R1 exception, tag `ORACLE` | Chosen | Label passed by the harness, never read by the method; upper bound only. |
 | 15 | Classifier quality test regardless of step 1 | Chosen | Rules on all 500 = 0 calls; LLM on ~40 Q. |
-| 16 | Oracle-proxy fake LLM, tags `PROXY` / `PROXY-degraded` | Chosen | Free screening; metrics side reads gold ids (R1 exception); never accuracy. |
+| 16 | Oracle-proxy fake LLM, tags `EVREC` / `EVREC-degraded` | Chosen | Free screening; metrics side reads gold ids (R1 exception); never accuracy. |
 | 17 | Step-back query | Chosen, optional | +1 call; overlaps rewrite/HyDE. |
 | 18 | Judge frozen at official prompt, temperature 0, label-issues list | Chosen | Comparability; no mid-stage drift. |
 | 19 | `python -m` entry points, no `make` | Chosen | Windows dev box has no make; one form everywhere. |
@@ -106,7 +106,7 @@ Real V3 methods (D1, D5+D4, D3) exist, each config has a proxy score, and the pr
 ## Must-haves
 | # | Must-have | Depth | Check |
 |---|---|---|---|
-| 1 | No leaks: R1 holds; ORACLE and PROXY only through the harness/metrics side | every new method and mode | A1, A2 |
+| 1 | No leaks: R1 holds; ORACLE and EVREC only through the harness/metrics side | every new method and mode | A1, A2 |
 | 2 | Canary prerequisite confirmed (passed, per-role log exists) | check only; rerun once if missing | A3 |
 | 3 | D1 real replacements match their METHODS cards | all 5 components + A47–A51 | A4 |
 | 4 | P-PROXY mode scores every V3 config, tagged | all V3 configs on debug8 (and val40 if useful) | A5 |
@@ -119,7 +119,7 @@ Real V3 methods (D1, D5+D4, D3) exist, each config has a proxy score, and the pr
 | ID | Rule (pass/fail) |
 |---|---|
 | A1 | No method module reads `answer`, `answer_session_ids`, `has_answer`, `question_type` or `_abs` (R1). Tested. |
-| A2 | `route_label` reaches a method only when `routing.oracle=true`; such runs carry tag `ORACLE`. Proxy rows carry `PROXY` / `PROXY-degraded`. Neither tag appears in a claim table. |
+| A2 | `route_label` reaches a method only when `routing.oracle=true`; such runs carry tag `ORACLE`. Proxy rows carry `EVREC` / `EVREC-degraded`. Neither tag appears in a claim table. |
 | A3 | The canary run folder has a per-role call count (write / query / reader / judge) and cache hit/miss counts. |
 | A4 | No stand-in label (`hash256`, `rerank=overlap`, `graph=no-walk`, flat tree) appears in any run under a real method name. Package and model versions are pinned and logged in the manifest. |
 | A5 | Proxy sanity: oracle-sessions config → 1.0 on non-ABS; closed book → 0.0 non-ABS, 1.0 ABS. |
@@ -145,7 +145,7 @@ Real V3 methods (D1, D5+D4, D3) exist, each config has a proxy score, and the pr
 1. Fake run of every V3 config passes with 0 real calls.
 2. Canary folder for qid `3d86fd0a` shows calls per role.
 3. Leak test (A1) and tag test (A2) pass.
-4. Proxy table for all V3 configs exists, tagged `PROXY`.
+4. Proxy table for all V3 configs exists, tagged `EVREC`.
 5. Real debug8 runs exist for the proxy top 2–3 of phases 2 and 3, each with per-role cost.
 6. Routing step-1 table and rules-classifier confusion matrix exist.
 7. Both auditors report TRUSTWORTHY (or WITH CAVEATS); `fix_plan.md` has no open items.

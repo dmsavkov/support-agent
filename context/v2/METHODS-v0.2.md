@@ -23,7 +23,7 @@ Audience: the coding agent that implements the harness. Not a tutorial for human
    - **R5 (cost declared).** Every method declares its LLM calls per history (`write_calls`) and per question (`read_calls`) before it runs.
    - **R1 exceptions (harness only, never a method).** Both are explicit, tagged, and never claimable:
      - **X1 · ORACLE routing (A71).** The *harness* reads `question_type` and passes it as a routing label to H-ROUTE. The method code still receives only `PublicInstance` plus `route_label`. Runs are tagged `ORACLE`, are an upper bound only, and MUST NOT appear in claim tables as a method. [test: router module imports no `question_type` field; `route_label` set only when `cfg.routing.oracle=true`]
-     - **X2 · PROXY mode (P-PROXY).** The *metrics side* reads gold `answer_session_ids` to score evidence-in-context. The method pipeline never sees them. Rows are tagged `PROXY` / `PROXY-degraded` and reported only as "evidence recall at context", never as accuracy.
+     - **X2 · PROXY mode (P-PROXY).** The *metrics side* reads gold `answer_session_ids` to score evidence-in-context. The method pipeline never sees them. Rows are tagged `EVREC` / `EVREC-degraded` and reported only as "evidence recall at context", never as accuracy.
    - **R6 (traceable items).** Every memory item carries `item_id`, `session_id`, `round_idx` (or `None`), `date`, and `source_turn_ids`. Retrieval and context MUST keep these ids, so recall@k and the error split work.
 
 ---
@@ -429,7 +429,7 @@ All D-methods map `(question, question_date) -> QueryPlan{queries: list[str], da
 - What: one LLM call writes a broader query about the user fact the question depends on ("what did I buy for my sister's birthday?" → "what gifts or purchases has the user mentioned?"). Retrieve with both queries; merge by E-RRF.
 - Prompt intent (`STEPBACK_V1`): "name the general category of user information needed; output one search query; do not answer". Question + `question_date` only.
 - Params: `k2=5` (hits kept from the step-back query); fusion RRF k=60.
-- Cost: +1 call/Q, cached by `(question_id, prompt_v, model)`. In P-PROXY: replay cache or skip → `PROXY-degraded`.
+- Cost: +1 call/Q, cached by `(question_id, prompt_v, model)`. In P-PROXY: replay cache or skip → `EVREC-degraded`.
 - Source: Zheng et al. https://arxiv.org/abs/2310.06117
 
 #### D-RAW — raw question
@@ -682,8 +682,8 @@ F-methods build the reader prompt from retrieved items. They follow §4 exactly.
 ### P · Harness modes (v0.2, not methods)
 
 #### P-PROXY — oracle-proxy fake LLM
-- What: `mode=proxy`. Reader makes no API call: answer = gold answer iff any gold `answer_session_id` is among the session ids of the assembled context (after F-BUDGET); else "not mentioned". Abstention questions inverted: correct iff no gold evidence in context. Judge skipped; `correct = hit`. Row tag `PROXY`.
-- LLM-dependent steps (H-CLS-LLM, D-STEPBACK, B-EXTRACT, C-TREE summaries): replay cache if present, else the rule version (H-CLS-RULES, no step-back, D3-raw) → tag `PROXY-degraded`.
+- What: `mode=proxy`. Reader makes no API call: answer = gold answer iff any gold `answer_session_id` is among the session ids of the assembled context (after F-BUDGET); else "not mentioned". Abstention questions inverted: correct iff no gold evidence in context. Judge skipped; `correct = hit`. Row tag `EVREC`.
+- LLM-dependent steps (H-CLS-LLM, D-STEPBACK, B-EXTRACT, C-TREE summaries): replay cache if present, else the rule version (H-CLS-RULES, no step-back, D3-raw) → tag `EVREC-degraded`.
 - R1: gold ids are read in the metrics module only (exception X2); the pipeline is unchanged.
 - Use: screen and tune k, branches, order, batching for free. Real debug8 only for the top 4–6 configs. Report as "evidence recall at context", never accuracy.
 - Test: config with oracle sessions only → proxy score 1.0 on non-ABS; closed book → 0.0 non-ABS, 1.0 ABS.
@@ -970,7 +970,7 @@ def build_sets(insts, seed=42):
 ### 5.6 Gates (v0.2; v0.1 gate list superseded)
 
 1. Fake: unit tests pass; every arch runs with `FakeLLM`, 0 real calls.
-2. Proxy screen: P-PROXY on debug8/val40 (0 calls), tag PROXY.
+2. Proxy screen: P-PROXY on debug8/val40 (0 calls), tag EVREC.
 3. Canary / smoke3: code validity on real calls only; never log accuracy. Canary = qid `3d86fd0a` (~21 calls measured), with a calls-per-role log (write / query / reader / judge).
 4. debug8 gate (as in s02): top 4–6 proxy configs; no claims. Cheap configs first, write-heavy last.
 5. val40 and above: the only source of claims.
