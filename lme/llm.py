@@ -473,9 +473,6 @@ class OpenRouterLLM:
                 time.sleep(delay)
                 delay = min(delay * 2, 30.0)
                 continue
-            self.budget.after_call(role)
-            self.http_calls += 1
-            _mark_free_route(model)
             choice = choices[0]
             message = choice.message
             used = getattr(response, "model", None) or model
@@ -485,17 +482,25 @@ class OpenRouterLLM:
             tokens_out = getattr(usage, "completion_tokens", None) if usage is not None else None
             text = _message_text(message)
             # Reader: truncated reasoning-only body — retry same free model; do not paid-fallback.
+            # Count the call only after a usable body (else retries inflate the day budget).
             if (
                 role == "read"
                 and finish == "length"
                 and "ANSWER:" not in (text or "")
             ):
                 last = LLMCallError(f"reasoning-only/length from {model}")
+                print(
+                    f"llm {model} reasoning-only/length attempt={_attempt+1}/{attempts}; retry",
+                    flush=True,
+                )
                 if _attempt + 1 >= attempts:
                     raise last
                 time.sleep(delay)
                 delay = min(delay * 2, 30.0)
                 continue
+            self.budget.after_call(role)
+            self.http_calls += 1
+            _mark_free_route(model)
             return LLMResult(
                 text=text,
                 model=str(used),

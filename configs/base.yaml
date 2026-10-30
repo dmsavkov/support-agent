@@ -23,7 +23,8 @@ budget:
 reader:
   # 2026-10-31: switched from nemotron-3.5-super-vl:free (OpenRouter route down).
   model: nvidia/nemotron-3-ultra-550b-a55b:free
-  max_tokens: 600
+  # Ultra free often spends tokens on hidden reasoning; keep headroom for ANSWER:.
+  max_tokens: 1200
   # Paid ids below are ignored unless LME_ALLOW_PAID=1. Default runs are free-only;
   # free per-min 429 waits on the same :free id (T18), it does not switch to paid.
   fallbacks:
