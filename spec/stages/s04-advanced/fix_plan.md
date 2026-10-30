@@ -1,15 +1,22 @@
 # fix_plan — s04-advanced
 
 ## Open items
-- [ ] Known debt from s02 G7/G8: answers identical across arches (A16≡A14, A20≡A15, A19≡A18, A21≡A15, A22≡A19). A22 is fixed by plan 1.6 (graph walk); the rest stay out of s04 scope and must not be cited as distinct results.
+- [ ] **s02 G7/G8 writer debts (not attributable — from final all-groups audit #4):**
+  1. **A20 ≡ A15 structural:** identical `methods` in YAML; fix definition (distinct batch/SPEC merge) or mark placeholder before any A20 claim.
+  2. **A21 ≡ A15:** reflect parse failed; fix reflect parsing and require `writer_parse_fail` ≤ 10% on reflect before any A21 claim.
+  3. **A19 ≡ A18:** validity null on ADD-only canary; judge validity only on KU items with UPDATE/DELETE; log op counts.
+  4. **A16 ≡ A14:** plausible true null on 1 easy SSU; weak evidence either way — do not cite as distinct.
+  5. **A22 ≡ A19:** ill-posed (two variables + abstain identity); graph walk landed in phase 1; re-parent/re-run writers on post-`#f0` HEAD before citing.
 - [ ] Record the start commit (master merge sha) here once merged.
 - [done] Phase 1 code: emb/retrieve backends, EVREC `mode=proxy`, A47–A51/A72 configs, A22 `graph_walk`.
 - [done] EVREC debug8 table at `results/lme/_evrec/table.md` (0 API calls). A47=1.0 vs A06=0.5; A72=0.875 vs A07=0.75.
 - [partial] A22 EVREC-degraded under FakeLLM extracts — walk tested in unit tests; real write cache needed for a fair EVREC score (phase 3 / replay).
-- [ ] Planted-bug test for the s04 auditors (orchestration.md "Before trusting the auditors") before the phase-1 audit.
+- [ ] Planted-bug test for s04 auditors (orchestration.md) — deferred past r1; run before trusting r2 if r1 is not TRUSTWORTHY.
+- [ ] `check_gate` should record which run ids it checked (s02 audit #6).
+- [ ] D3 failure class: abstain-with-recall-hit (s02 audit #7).
 
 ## Deviations
-- (none yet)
+- BM25 path still uses the in-repo Okapi scorer in `lme/retrieve.py`, not the `bm25s` package named in METHODS-v0.2. Dense/rerank are fastembed as planned. Switch to bm25s only if an EVREC ablation shows a gap.
 
 ## Audit verdicts
 - (none yet)

@@ -356,8 +356,16 @@ Source: `audits/2026-10-31-audit-experiment-results-all-groups.md`.
 
 | # | Severity | Disposition | Notes |
 |---|---|---|---|
-| #1 scoped closure vs brief done-test | MAJOR | **CONFIRMED** | Close s02 as scoped: G1–G6 attribution on debug8; G7–G9 canary-only. Not "stage done" under the unamended brief. |
-| #2 G3 audit trail | MAJOR | **CONFIRMED** | Cause fixed (A25 PROXY label); append `s02-G3-units-v2` citing this report. |
+| #1 scoped closure vs brief done-test | MAJOR | **CONFIRMED** | Close s02 as scoped: G1–G6 attribution on debug8; G7–G9 canary-only. Not "stage done" under the unamended brief. **Needs human sign-off** (Approvals below). |
+| #2 G3 audit trail | MAJOR | **CONFIRMED** | Cause fixed (A25 PROXY label); ledger row `s02-G3-units-v2` cites this report. |
 | #3 open fix_plan items | MAJOR | **CONFIRMED** | T22/T24/final audit done this pass; T33/T37 still need human. |
-| #4 G7/G8 answer duplicates | MAJOR | **CONFIRMED** | Carry A16≡A14, A20≡A15, A19≡A18, A21≡A15, A22≡A19 into s04 as not-attributable; A22 fixed by graph walk in s04 phase 1. |
+| #4 G7/G8 answer duplicates | MAJOR | **CONFIRMED** | Copied into s04 `fix_plan.md` as not-attributable (A20 structural; A21 reflect fail; A19 null on ADD-only; A16 weak; A22 re-parented + graph walk in s04). |
+| #5 Ledger pin/metric match; A02 labelling | MINOR | **CONFIRMED** | Metrics match pins. Correction row `s02-G1-A02-oracle-note` marks A02 as oracle in the G1-v2 cell. |
+| #6 Gate JSON lacks run ids; fake folders beside real | MINOR | **CONFIRMED** | Carry to s04: `check_gate` should record checked run ids; fake folders are filtered by `mode` but easy to misread. |
+| #7 Error-analysis note (abstain-with-recall) | NOTE | **CONFIRMED** | s04 D3 should count abstain-with-recall-hit as its own failure type. |
 | Overall | — | **TRUSTWORTHY WITH CAVEATS** | May start s04 on the scoped claim. |
+
+### Approvals pending human
+- [ ] Scoped closure of s02 (G1–G6 attribution; G7–G9 canary-only) — required by audit #1.
+- [ ] T33 SPEC-CHANGE (A03/A45 on S) — confirm or reject.
+- [ ] T37 delete orphan A42 folders after confirm.
