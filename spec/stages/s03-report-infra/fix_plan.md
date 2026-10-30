@@ -72,4 +72,15 @@ Prep follow-up decisions are in `brief.md` / `orchestration.md` / `plan.md`.
 | r6 #2 | Accuracy table vs per-type matrix | CONFIRMED keep MINOR | matrix under Accuracy; brief column layout not restored (I13) |
 | r6 #3 | plot_lint bbox rule 7 | CONFIRMED keep MINOR | residual |
 | r6 #4 | Interactive collapse/nav/theme unclick-tested | NOTE | screenshots + static HTML/JS only |
+| r7 #1 | Accuracy sibling matrix vs single table | CONFIRMED keep MINOR | I13 freeze; amend brief or re-approve to merge |
+| r7 #2 | Cost lacks per-stage / judge column | CONFIRMED keep MINOR | needs measured `calls.jsonl`; ESTIMATED path OK for loop tags |
+| r7 #3 | MDE shown with delta-style `+` | CONFIRMED keep MINOR | cosmetic; does not change verdict |
+| r7 #4 | “Primary (non-PROXY)” caption vs baseline+PROXY | CONFIRMED keep MINOR | caption wording only |
+| r7 #5 | Interactive collapse/nav/theme unclick-tested | NOTE | static + dark screens only |
+
+## Close
+- Audit **r7** (`audits/2026-10-30-audit-base-r7.md`, sha256 `aa7f0d34614be265…`): **TRUSTWORTHY**, I12 passed, no BLOCKING/MAJOR.
+- Soft-cap 4 exceeded (r5–r7 extras after BLOCKING/MAJOR); logged above; loop closed on TRUSTWORTHY.
+- Open items for done-test: **none** (residual MINOR/NOTE accepted; no further action required for loop use).
+- Done-test: pytest green; reports regen identical; design approval + I13 hashes recorded; auditor TRUSTWORTHY.
 
