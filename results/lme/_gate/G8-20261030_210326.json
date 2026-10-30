@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "issues": [
+    "A19: answer vector identical to parent A18",
+    "A21: answer+retrieval identical to parent A15",
+    "A22: answer vector identical to parent A19"
+  ],
+  "warnings": [
+    "WARN A18: abstained on the only canary question",
+    "WARN A19: abstained on the only canary question",
+    "WARN A22: abstained on the only canary question"
+  ],
+  "group": "G8",
+  "canary": true
+}

@@ -1,0 +1,59 @@
+{
+  "status": "success",
+  "mode": "fake",
+  "arch": "A24",
+  "set": "sets/debug8.json",
+  "setting": "s",
+  "n_questions": 1,
+  "prediction": "Tree summaries (session leaves + level-1 summaries) help long histories.",
+  "git_sha": "ceff4e6536c449f0cc756cd1906dc5e3ff494988",
+  "data_version": "cleaned-2025-09",
+  "data_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "cache_key_prefix": "setting=s|arch=A24|data=cleaned-2025-09|v2",
+  "estimated_calls": 21,
+  "created_at": "2026-10-30T13:38:28.467071+00:00",
+  "reader_model_configured": "nvidia/nemotron-3.5-super-vl:free",
+  "writer_model_configured": "nvidia/nemotron-3.5-super-vl:free",
+  "judge_model_configured": "poolside/laguna-s-2.1:free",
+  "reader_model": "fake-reader",
+  "writer_model": "nvidia/nemotron-3.5-super-vl:free",
+  "writer_max_tokens": 8000,
+  "judge_model": "fake-judge",
+  "real_calls": 0,
+  "http_calls": 0,
+  "cache_hits": {
+    "write": 0,
+    "query": 0,
+    "read": 0,
+    "judge": 0
+  },
+  "prompt_versions": {
+    "SYSTEM_READER_V1": "SYSTEM_READER_V1",
+    "INSTR_DIRECT_V1": "INSTR_DIRECT_V1",
+    "INSTR_COT_V1": "INSTR_COT_V1",
+    "INSTR_CON_V1": "INSTR_CON_V1",
+    "CONFIDENCE_SUFFIX_V1": "CONFIDENCE_SUFFIX_V1",
+    "READER_USER_TEMPLATE_V1": "READER_USER_TEMPLATE_V1",
+    "EXTRACT_V1": "EXTRACT_V1",
+    "BATCH_EXTRACT_V1": "BATCH_EXTRACT_V1",
+    "CRUD_V1": "CRUD_V1",
+    "REWRITE_V1": "REWRITE_V1",
+    "DECOMP_V1": "DECOMP_V1",
+    "HYDE_V1": "HYDE_V1",
+    "TIME_V1": "TIME_V1",
+    "MULTI_V1": "MULTI_V1",
+    "COMPACT_V1": "COMPACT_V1",
+    "SUMMARY_V1": "SUMMARY_V1",
+    "REFLECT_V1": "REFLECT_V1",
+    "prompt_version": "v1"
+  },
+  "judge_prompt": "lme-official@9e0b455f4ef0e2ab8f2e582289761153549043fc",
+  "proxies": [
+    "dense=hash256"
+  ],
+  "placeholder": false,
+  "fallback_used": true,
+  "question_ids": [
+    "3d86fd0a"
+  ]
+}
