@@ -337,8 +337,11 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 - [done] T25 correction row `stage2-S-debug8-INVALID`.
 - [done] T26 `sets/label_notes.json`.
 - [partial] `analysis/leaderboard_latest.csv` for current pins; story rebuilt (still mixes old board until all pins).
-- [ ] T22 A02 already rerun with free judge on 2026-10-29.
-- [ ] T24 orphan A42 move; T37 deletes after human confirm.
+- [done] T22 A02 rerun with free judge (EXPERIMENTS row `A02-rejudge-free`).
+- [done] T24 pre-G9 A42 runs (`20261028_*`, `20261029_152711`) moved to `results/lme/_orphan/A42/`; `analysis/leaderboard.csv` and `orchestration.md` paths updated. T37 deletes still wait for a human.
+- [done] Duplicate 2026-10-29 audits removed (identical md5): kept `audit-experiment-results-G1-G2.md`, `-G3-G4.md`; `audit-trajectory-G1.md` renamed `-G1-G2.md` (G2 copy removed). EXPERIMENTS rows s02-G2/G3 now point at the combined files.
+- [done] EXPERIMENTS table repaired: blank line before s02-G7 removed; 12 rows with 10 cells got the missing Run ID cell (`see Key Config`). Row content unchanged otherwise.
+- [done] `check_gate.py`: A44 D-TIME false positive fixed (identical-retrieval check only when the parent's query is not D-TIME); 1-qid canary with 100 % abstain is a WARN. G9 regated ok (`G9-20261030_210326.json`). G7/G8 stay red on known answer-duplicate debts, carried into s04 `fix_plan.md`.
 - [ ] Final all-groups audit.
 
 ## Defaults used (ask if wrong)
