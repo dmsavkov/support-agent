@@ -239,10 +239,11 @@ class OpenRouterLLM:
         self.real_calls_by_role = budget.real_calls_by_role
         self.http_calls = 0
         self.call_log: list[CallRecord] = []
+        # 60s: free routes often hang; fall through to paid fallbacks instead of waiting 8×180s.
         self.client = OpenAI(
             base_url="https://openrouter.ai/api/v1",
             api_key=api_key,
-            timeout=180.0,
+            timeout=60.0,
             max_retries=0,
         )
 
@@ -410,13 +411,17 @@ class OpenRouterLLM:
     ) -> LLMResult:
         delay = 1.0
         last: Exception | None = None
-        for _attempt in range(8):
+        # Two tries per model id, then the caller walks fallbacks.
+        for _attempt in range(2):
             self.budget.before_call()
             started = time.perf_counter()
             try:
                 response = self._create(model, messages, max_tokens, temperature, reasoning=True, seed=seed)
             except (APITimeoutError, APIConnectionError) as exc:
                 last = exc
+                # Free routes time out often — don't burn minutes before the paid fallback.
+                if ":free" in model or _attempt == 1:
+                    raise LLMCallError(str(exc)) from exc
                 time.sleep(delay)
                 delay *= 2
                 continue
@@ -434,6 +439,8 @@ class OpenRouterLLM:
                         raise LLMCallError(str(again)) from again
                 elif exc.status_code == 429 or exc.status_code >= 500:
                     last = exc
+                    if ":free" in model:
+                        raise LLMCallError(str(exc)) from exc
                     wait = max(delay, 8.0) if "free-models-per-min" in str(exc).lower() else delay
                     time.sleep(wait)
                     delay = min(delay * 2, 60.0)
@@ -441,17 +448,30 @@ class OpenRouterLLM:
                 else:
                     raise LLMCallError(str(exc)) from exc
             latency_ms = (time.perf_counter() - started) * 1000.0
+            choices = getattr(response, "choices", None) or []
+            if not choices:
+                last = LLMCallError(f"empty choices from {model}")
+                raise last
             self.budget.after_call(role)
             self.http_calls += 1
-            choice = response.choices[0]
+            choice = choices[0]
             message = choice.message
             used = getattr(response, "model", None) or model
             finish = getattr(choice, "finish_reason", None) or "stop"
             usage = getattr(response, "usage", None)
             tokens_in = getattr(usage, "prompt_tokens", None) if usage is not None else None
             tokens_out = getattr(usage, "completion_tokens", None) if usage is not None else None
+            text = _message_text(message)
+            # Reader: truncated reasoning-only bodies need a fallback with more tokens/headroom.
+            if (
+                role == "read"
+                and finish == "length"
+                and "ANSWER:" not in (text or "")
+            ):
+                last = LLMCallError(f"reasoning-only/length from {model}")
+                raise last
             return LLMResult(
-                text=_message_text(message),
+                text=text,
                 model=str(used),
                 real=True,
                 finish_reason=str(finish),
@@ -495,4 +515,7 @@ def _daily_limit(exc: APIStatusError) -> bool:
 def _fallbackable(exc: LLMCallError) -> bool:
     """Transport/billing only. Per-minute 429 must wait, not switch model (T18)."""
     text = str(exc).lower()
-    return any(token in text for token in ("401", "402", "403", "404", "timeout", "connection"))
+    return any(
+        token in text
+        for token in ("401", "402", "403", "404", "timeout", "timed out", "connection", "empty choices")
+    )

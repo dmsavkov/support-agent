@@ -20,6 +20,7 @@ from lme.metrics import failure_class, recall, summarize
 from lme.parse import abstained, judge_label, parse_reader
 from lme.pipeline import estimate_calls, parse_confidence, proxies_for, run_pipeline
 from lme.prompts import ABSTAIN_TEXT, PROMPT_VERSIONS, SYSTEM_READER_V1
+from lme.route import apply_route, gold_to_route_label
 from lme.write import WriteStats
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -275,17 +276,39 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
     source_tag = None
     if mode == "proxy":
         source_tag = "EVREC-degraded" if evrec_degraded else "EVREC"
+    routing_cfg = dict(cfg.get("routing") or {})
+    if routing_cfg.get("oracle"):
+        source_tag = "ORACLE"
+    # G-CALIB (A64): verbal confidence + threshold abstention.
+    if (methods.get("answer") or "") == "G-CALIB" or methods.get("calib"):
+        methods = dict(methods)
+        methods["verbal"] = True
+        methods["abstain"] = True
+        if methods.get("abstain_threshold") is None:
+            methods["abstain_threshold"] = float(methods.get("tau") or 0.4)
 
     for public, gold in pairs:
         accounted.question_id = public.qid
         q_call_start = len(accounted.calls)
         try:
             id_map = _session_id_map(public, gold)
+            # X1: harness may pass route_label when routing.oracle=true; methods never see gold type.
+            routing_cfg = dict(cfg.get("routing") or {})
+            route_label = None
+            q_methods = methods
+            if routing_cfg.get("oracle"):
+                route_label = gold_to_route_label(gold.question_type)
+                q_methods = apply_route(methods, route_label)
+            elif routing_cfg.get("rules"):
+                from lme.route import classify_rules
+
+                route_label = classify_rules(public.question)
+                q_methods = apply_route(methods, route_label)
             pipe = run_pipeline(
                 llm,
                 public,
                 gold,
-                methods,
+                q_methods,
                 reader_model=cfg["reader"]["model"],
                 write_model=cfg["writer"]["model"],
                 max_tokens=int(cfg["writer"]["max_tokens"]),
@@ -474,7 +497,12 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                 "tokens_in": tokens_in,
                 "tokens_out": tokens_out,
                 "cache_hit": cache_hit,
-                "source_tag": source_tag,
+                "source_tag": (
+                    "ORACLE"
+                    if routing_cfg.get("oracle")
+                    else source_tag
+                ),
+                "route_label": route_label,
                 "error": None,
             }
             row["failure_class"] = failure_class(row)
@@ -637,6 +665,7 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         "judge_prompt": JUDGE_PROMPT_V,
         "proxies": proxies_for(methods),
         "source_tag": source_tag,
+        "routing": dict(cfg.get("routing") or {}),
         "package_versions": _package_versions(),
         **{
             k: v

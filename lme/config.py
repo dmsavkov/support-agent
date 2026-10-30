@@ -22,8 +22,8 @@ BASE_KEYS = {
     "methods",
     "report",
 }
-ARCH_KEYS = BASE_KEYS | {"arch", "parent", "prediction", "methods", "placeholder", "status"}
-NESTED = {"data", "budget", "reader", "writer", "query", "judge", "prompts", "methods", "report"}
+ARCH_KEYS = BASE_KEYS | {"arch", "parent", "prediction", "methods", "placeholder", "status", "routing"}
+NESTED = {"data", "budget", "reader", "writer", "query", "judge", "prompts", "methods", "report", "routing"}
 SETTINGS = {"oracle", "s", "m"}
 
 

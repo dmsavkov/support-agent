@@ -14,6 +14,36 @@ SYSTEM_READER_V1 = (
 
 ABSTAIN_TEXT = "I don't have enough information in our past conversations to answer this."
 
+INSTR_TEMPORAL_V1 = (
+    "The memory is chronological with ISO date headers. The current question date is restated at the end. "
+    "List the relevant dated events, compute any time differences step by step, then write ANSWER. "
+    "If the records do not contain the answer, reply exactly: "
+    + '"{abstain}".\n'
+    "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
+).replace("{abstain}", "I don't have enough information in our past conversations to answer this.")
+
+INSTR_AGG_V1 = (
+    "List every matching item as '- <item> (session <id>, <date>)', remove duplicates, "
+    "then give the count or sum as ANSWER. "
+    "If the records do not contain the answer, reply exactly: "
+    + '"{abstain}".\n'
+    "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
+).replace("{abstain}", "I don't have enough information in our past conversations to answer this.")
+
+INSTR_KU_V1 = (
+    "Prefer the newest dated mention of each fact (latest date wins). "
+    "If the records do not contain the answer, reply exactly: "
+    + '"{abstain}".\n'
+    "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
+).replace("{abstain}", "I don't have enough information in our past conversations to answer this.")
+
+INSTR_PREF_V1 = (
+    "Infer the user's preference from like/dislike statements in the records and answer in a personalised way. "
+    "If the records do not contain the answer, reply exactly: "
+    + '"{abstain}".\n'
+    "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
+).replace("{abstain}", "I don't have enough information in our past conversations to answer this.")
+
 INSTR_DIRECT_V1 = (
     "Use the records below to answer the question. If the records do not contain the answer, reply exactly: "
     + ABSTAIN_TEXT
@@ -154,7 +184,7 @@ def render_item(item: MemoryItem, *, as_json: bool = False) -> str:
 def order_items(items: list[MemoryItem], scores: dict[str, float], order: str) -> list[MemoryItem]:
     if order == "relevance":
         return sorted(items, key=lambda item: (-scores.get(item.item_id, 0.0), item.item_id))
-    if order == "chrono_desc":
+    if order in {"chrono_desc", "newest"}:
         return sorted(items, key=lambda item: (item.date, item.item_id), reverse=True)
     return sorted(items, key=lambda item: (item.date, item.item_id))
 
@@ -199,9 +229,17 @@ def instructions_for(methods: dict) -> str:
         text = INSTR_CON_V1
     elif answer == "G-COT":
         text = INSTR_COT_V1
+    elif answer == "G-TEMPORAL":
+        text = INSTR_TEMPORAL_V1
+    elif answer == "G-AGG":
+        text = INSTR_AGG_V1
+    elif answer == "G-KU":
+        text = INSTR_KU_V1
+    elif answer == "G-PREF":
+        text = INSTR_PREF_V1
     else:
         text = INSTR_DIRECT_V1
-    if methods.get("verbal") or "G-VERBAL" in str(answer):
+    if methods.get("verbal") or "G-VERBAL" in str(answer) or answer == "G-CALIB":
         text = text + CONFIDENCE_SUFFIX_V1
     return text
 

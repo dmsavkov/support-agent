@@ -36,10 +36,13 @@ Source: `audits/2026-10-31-audit-experiment-results-r1.md` (sha256 530c9b89…).
 | Overall | — | **TRUSTWORTHY WITH CAVEATS** | Phase 1 ready for **human review stop**. Do not start phase 2 until approved. |
 
 ### Approvals pending human (phase-1 stop)
-- [ ] Approve D1 + EVREC screen for phase 2 (or list remaining BLOCKING fixes).
-- [ ] Decide #3: is in-repo Okapi BM25 acceptable for “real hybrid”, or must bm25s land first?
+- [x] Approve D1 + EVREC screen for phase 2 — **2026-10-31 Dmitry** (chat: continue all phases / runs).
+- [x] Decide #3: in-repo Okapi BM25 + fastembed accepted for this stage (**Reading B**); bm25s remains a deferred improvement, not a phase-2 gate.
 
 ## Approvals
+- 2026-10-31 · Dmitry: phase 1 D1+EVREC approved; continue phases 2–3 and real runs as planned.
+- 2026-10-31 · Dmitry: Okapi BM25 + fastembed OK for hybrid (bm25s deferred).
+- 2026-10-31 · Dmitry: soft-cap override for UTC 2026-10-30 real spend up to hard cap 950 (continue all runs).
 - 2026-10-31 · Dmitry: phase 1 excludes the 2-layer tree (moved to phase 3).
 - 2026-10-31 · Dmitry: real debug8 runs only for the EVREC top 2–3 per phase.
 - 2026-10-31 · Dmitry: A23 and A25 stay labelled stand-ins this stage.

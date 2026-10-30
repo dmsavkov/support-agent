@@ -79,6 +79,13 @@ def _is_evrec(manifest: dict) -> bool:
     return manifest.get("mode") == "proxy" or str(tag).startswith("EVREC")
 
 
+def _is_oracle_routing(manifest: dict) -> bool:
+    """A71 upper-bound routing — never a method claim."""
+    return (manifest.get("source_tag") or "") == "ORACLE" or bool(
+        (manifest.get("routing") or {}).get("oracle")
+    )
+
+
 def _has_standin(manifest: dict) -> bool:
     return bool(manifest.get("proxies"))
 
@@ -90,6 +97,8 @@ def _claim_ok(manifest: dict) -> bool:
     if _is_oracle_proxy(manifest):
         return False
     if _is_evrec(manifest):
+        return False
+    if _is_oracle_routing(manifest):
         return False
     return True
 
