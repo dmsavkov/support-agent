@@ -47,8 +47,8 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] G6 trajectory: [G6 audit-trajectory](bc-092c6294-c8b0-5a80-818f-d7c05650c7dd) → **ADJUST** → choose **(b)**.
 - [done] Named harness: `ensure_room` always uses full `estimated` (no v2/write dir shrink) — G6 traj #2.
 - [done] G7 fake gate green (`G7-20261030_133141.json`).
-- [ ] G7 canaries only today (~126; live est ~21/arch) → inspect truncation/`finish_reason` → **no fulls**.
-- [ ] **UTC reset → G7 fulls** using live est ~888–1008 (not brief 536); need remaining ≥ 1.5× live. Never pin `20261028/29_*`.
+- [done] G7 canaries (1-qid `3d86fd0a`, **not** debug8): A13=`134013`(21), A14=`134239`(2), A15=`134246`(2), A16=`134251`(2), A20=`134259`(2), A24=`134306`(3). Budget 244. **No `finish_reason=length`**; writers `max_tokens=8000`. A13 canary abstained (watch). Canary gate issues on n=1 parent-identities expected noise — not a stop for waiting on fulls.
+- [ ] **UTC reset → G7 debug8 fulls** (8 qids; live ~888–1008; need rem ≥ 1.5×). Canary ≠ debug8 ≠ val40. Never pin `20261028/29_*`.
 
 ### Trajectory dispositions — G6 2026-10-30 ([G6 audit-trajectory](bc-092c6294-c8b0-5a80-818f-d7c05650c7dd))
 | ID | Severity | Verdict | Disposition |

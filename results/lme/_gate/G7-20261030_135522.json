@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "issues": [
+    "A13: abstain rate 100% on non-abs",
+    "A16: answer vector identical to parent A14",
+    "A20: answer+retrieval identical to parent A15"
+  ],
+  "group": "G7",
+  "canary": true
+}
