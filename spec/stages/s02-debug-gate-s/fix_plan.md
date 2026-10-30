@@ -59,8 +59,9 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] Re-canary CRUD: A18=`160736`(55, items=61, trunc=0), A19=`161253`(3,61,0), A43=`161308`(46,53,0), A44=`161818`(2,53,0). Budget 408.
 - [done] Re-gate G8 `G8-20261030_161831.json` — **no truncation lines** (remaining: n=1 abstain/parent/A21≡A15).
 - [done] G9 canary gate `G9-20261030_161831.json` (n=1 abstain + A44≡A43 D-TIME).
-- [ ] Refresh G8 experiment audit on post-fix canaries → G8 trajectory → G9 experiment audit → G9 trajectory → EXPERIMENTS canary notes → **PR merge**.
+- [ ] Refresh G8 experiment audit on post-fix canaries (relaunch after stuck empty agent) → G8 trajectory → G9 experiment audit → G9 trajectory → EXPERIMENTS canary notes → **PR merge** (#11).
 - **Merge PR only after G7–G9 canary loops complete** (audits saved; no debug8 fulls until asked).
+- Anti-stall: 25‑min `s02-progress-nudge` kept; on nudge, do not wait on empty RUNNING audits — relaunch.
 
 ### Trajectory dispositions — G7 canaries 2026-10-30 ([G7 audit-trajectory](bc-80ce404b-4b7b-5bba-94c8-b2e9c735dba8))
 | ID | Severity | Verdict | Disposition |
