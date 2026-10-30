@@ -342,10 +342,22 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 - [done] Duplicate 2026-10-29 audits removed (identical md5): kept `audit-experiment-results-G1-G2.md`, `-G3-G4.md`; `audit-trajectory-G1.md` renamed `-G1-G2.md` (G2 copy removed). EXPERIMENTS rows s02-G2/G3 now point at the combined files.
 - [done] EXPERIMENTS table repaired: blank line before s02-G7 removed; 12 rows with 10 cells got the missing Run ID cell (`see Key Config`). Row content unchanged otherwise.
 - [done] `check_gate.py`: A44 D-TIME false positive fixed (identical-retrieval check only when the parent's query is not D-TIME); 1-qid canary with 100 % abstain is a WARN. G9 regated ok (`G9-20261030_210326.json`). G7/G8 stay red on known answer-duplicate debts, carried into s04 `fix_plan.md`.
-- [ ] Final all-groups audit.
+- [done] Final all-groups audit → `audits/2026-10-31-audit-experiment-results-all-groups.md` (sha256 c37debae…); verdict TRUSTWORTHY WITH CAVEATS. Dispositions below.
 
 ## Defaults used (ask if wrong)
 - A24: real tree implementation (not placeholder).
 - A09: k=10.
 - T14: proxies only (no new embedder dependency).
 - T37: not deleted yet.
+
+
+## Final all-groups audit dispositions (2026-10-31)
+Source: `audits/2026-10-31-audit-experiment-results-all-groups.md`.
+
+| # | Severity | Disposition | Notes |
+|---|---|---|---|
+| #1 scoped closure vs brief done-test | MAJOR | **CONFIRMED** | Close s02 as scoped: G1–G6 attribution on debug8; G7–G9 canary-only. Not "stage done" under the unamended brief. |
+| #2 G3 audit trail | MAJOR | **CONFIRMED** | Cause fixed (A25 PROXY label); append `s02-G3-units-v2` citing this report. |
+| #3 open fix_plan items | MAJOR | **CONFIRMED** | T22/T24/final audit done this pass; T33/T37 still need human. |
+| #4 G7/G8 answer duplicates | MAJOR | **CONFIRMED** | Carry A16≡A14, A20≡A15, A19≡A18, A21≡A15, A22≡A19 into s04 as not-attributable; A22 fixed by graph walk in s04 phase 1. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | May start s04 on the scoped claim. |

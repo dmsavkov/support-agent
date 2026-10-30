@@ -1,6 +1,6 @@
 arch: A22
 parent: A19
-prediction: Entity graph helps MS aggregation.
+prediction: 1-hop entity walk on C-GRAPH improves MS aggregation (v0.2 real walk).
 data:
   setting: s
 budget:
@@ -18,3 +18,6 @@ methods:
   pool: 50
   order: relevance
   answer: G-DIRECT
+  graph_walk: true
+  entity_source: spacy
+  graph_max_added: 5

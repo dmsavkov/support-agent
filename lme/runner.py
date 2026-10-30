@@ -148,18 +148,19 @@ def _map_ids(ids: list[str], mapping: dict[str, str]) -> list[str]:
 
 
 def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[str] | None = None) -> Path:
-    if mode not in {"fake", "real", "replay"}:
-        raise ConfigError("mode must be fake, real, or replay")
+    if mode not in {"fake", "real", "replay", "proxy"}:
+        raise ConfigError("mode must be fake, real, replay, or proxy")
     cfg = load_run_config(root, arch)
     methods = dict(cfg.get("methods") or {})
+    methods["_root"] = str(root)
     if cfg.get("placeholder"):
         raise ConfigError(f"{arch} is placeholder; skip in gate")
-    if mode in {"real", "replay"} and not str(cfg.get("prediction") or "").strip():
-        raise ConfigError("real/replay run refused: prediction is empty")
-    if mode in {"real", "replay"} and find_fake_success(root, arch) is None:
-        raise ConfigError("real/replay run refused: no successful fake run for this architecture")
+    if mode in {"real", "replay", "proxy"} and not str(cfg.get("prediction") or "").strip():
+        raise ConfigError("real/replay/proxy run refused: prediction is empty")
+    if mode in {"real", "replay", "proxy"} and find_fake_success(root, arch) is None:
+        raise ConfigError("real/replay/proxy run refused: no successful fake run for this architecture")
     if not cfg["data"].get("setting"):
-        raise ConfigError("real/fake/replay run refused: data.setting is missing")
+        raise ConfigError("real/fake/replay/proxy run refused: data.setting is missing")
 
     set_path = root / cfg["set"]
     hist_path = history_path(root, cfg)
@@ -195,10 +196,10 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
 
     prompt_version = str((cfg.get("prompts") or {}).get("version") or "v1")
     if llm is None:
-        llm = (
-            FakeLLM()
-            if mode == "fake"
-            else OpenRouterLLM(
+        if mode in {"fake", "proxy"}:
+            llm = FakeLLM()
+        else:
+            llm = OpenRouterLLM(
                 api_key=os.environ.get("OPENROUTER_API_KEY", ""),
                 budget=budget,
                 temperature=float(cfg["budget"]["temperature"]),
@@ -206,7 +207,6 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                 setting=cfg["data"]["setting"],
                 prompt_version=prompt_version,
             )
-        )
     accounted = _AccountingLLM(llm)
     llm = accounted
 
@@ -219,13 +219,27 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
     writer_rows: list[dict] = []
     query_rows: list[dict] = []
     status = "success"
-    reader_used = cfg["reader"]["model"] if mode == "real" else "fake-reader"
-    judge_used = cfg["judge"]["model"] if mode == "real" else "fake-judge"
-    writer_used = cfg["writer"]["model"] if mode == "real" else "fake-writer"
+    reader_used = cfg["reader"]["model"] if mode == "real" else ("proxy-reader" if mode == "proxy" else "fake-reader")
+    judge_used = cfg["judge"]["model"] if mode == "real" else ("proxy-judge" if mode == "proxy" else "fake-judge")
+    writer_used = cfg["writer"]["model"] if mode == "real" else ("proxy-writer" if mode == "proxy" else "fake-writer")
     abstain_threshold = float(methods.get("abstain_threshold") or 0.35)
     total_write = WriteStats()
     any_fallback = False
     base_seed = int(cfg.get("seed") or 42)
+    # P-PROXY: LLM write/query/compact/SC without a replay cache → EVREC-degraded.
+    write_m = methods.get("write") or "B-STOREALL"
+    query_m = methods.get("query") or "D-RAW"
+    evrec_degraded = mode == "proxy" and (
+        write_m != "B-STOREALL"
+        or query_m != "D-RAW"
+        or bool(methods.get("compact"))
+        or methods.get("answer") == "G-SC"
+        or methods.get("store") == "C-TREE"
+        or bool(methods.get("tree"))
+    )
+    source_tag = None
+    if mode == "proxy":
+        source_tag = "EVREC-degraded" if evrec_degraded else "EVREC"
 
     for public, gold in pairs:
         accounted.question_id = public.qid
@@ -286,82 +300,106 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
             messages = pipe.messages
             prompt_chunks.append(f"## {public.qid}\n\n{messages[1]['content']}\n")
 
-            answers = []
-            reader_raw = ""
-            reader_model = None
-            n_samples = 3 if methods.get("answer") == "G-SC" else 1
-            samples_out = []
-            for sample_index in range(n_samples):
-                reader = llm.chat(
-                    messages,
-                    model=cfg["reader"]["model"],
-                    max_tokens=int(cfg["reader"]["max_tokens"]),
-                    role="read",
-                    temperature=0.7 if n_samples > 1 else float(cfg["budget"]["temperature"]),
-                    fallbacks=list(cfg["reader"].get("fallbacks") or []),
-                    seed=base_seed + sample_index,
-                    prompt_version=prompt_version,
-                    setting=cfg["data"]["setting"],
-                )
-                answer, cited, parse_fallback = parse_reader(reader.text)
-                answers.append((answer, cited, parse_fallback, reader.text, reader.model))
-                samples_out.append({"answer": answer, "raw": reader.text, "model": reader.model})
-                reader_raw = reader.text
-                reader_model = reader.model
-                if reader.model != cfg["reader"]["model"]:
-                    any_fallback = True
-
-            if n_samples > 1:
-                norms = [a[0].strip().lower() for a in answers]
-                best = max(set(norms), key=norms.count)
-                pick = next(a for a in answers if a[0].strip().lower() == best)
-                answer, cited, parse_fallback, reader_raw, reader_model = pick
-                conf = norms.count(best) / len(norms)
-            else:
-                answer, cited, parse_fallback, reader_raw, reader_model = answers[0]
-                conf = parse_confidence(reader_raw)
-                if conf is None:
-                    conf = pipe.confidence
-
-            if methods.get("abstain") and conf is not None and conf < abstain_threshold:
-                answer = ABSTAIN_TEXT
-                cited = "none"
-
-            judge_prompt = get_anscheck_prompt(
-                gold.question_type,
-                public.question,
-                gold.answer,
-                answer,
-                abstention=public.qid.endswith("_abs"),
-            )
-            judged = llm.chat(
-                [{"role": "user", "content": judge_prompt}],
-                model=cfg["judge"]["model"],
-                max_tokens=int(cfg["judge"]["max_tokens"]),
-                role="judge",
-                temperature=0,
-                fallbacks=list(cfg["judge"].get("fallbacks") or []),
-                seed=base_seed,
-                prompt_version=prompt_version,
-                setting=cfg["data"]["setting"],
-            )
-            if judged.model != cfg["judge"]["model"]:
-                any_fallback = True
-
             retrieved_remapped = list(pipe.assembled.session_ids)
             retrieved_original = _map_ids(retrieved_remapped, id_map)
             ranked_remapped = list(pipe.ranked_session_ids)
             ranked_original = _map_ids(ranked_remapped, id_map) if ranked_remapped else []
-            # T21: recall null for full/oracle/none contexts.
             context_mode = methods.get("context")
             if context_mode in {"F-FULL", "F-ORACLE", "F-NONE"}:
                 recall_at_k = None
             else:
                 recall_at_k = recall(list(gold.answer_session_ids), retrieved_original)
 
-            n_calls, tokens_in, tokens_out, cache_hit = _aggregate_call_maps(
-                accounted.calls[q_call_start:], public.qid
-            )
+            samples_out = None
+            n_samples = 1
+            if mode == "proxy":
+                # Evidence recall at context (METHODS P-PROXY). Metrics side only.
+                gold_ids = set(gold.answer_session_ids)
+                hit = any(sid in gold_ids for sid in retrieved_original)
+                is_abs = public.qid.endswith("_abs")
+                # Non-ABS: correct iff evidence in context. ABS: correct iff none.
+                correct = (not hit) if is_abs else hit
+                answer = gold.answer if hit else "not mentioned"
+                if is_abs:
+                    answer = ABSTAIN_TEXT if not hit else gold.answer
+                cited = "proxy"
+                parse_fallback = False
+                reader_raw = f"EVREC hit={hit} correct={correct}"
+                reader_model = "proxy-reader"
+                judged_text = "yes" if correct else "no"
+                judged_model = "proxy-judge"
+                conf = 1.0 if correct else 0.0
+                n_calls, tokens_in, tokens_out, cache_hit = _aggregate_call_maps(
+                    accounted.calls[q_call_start:], public.qid
+                )
+            else:
+                answers = []
+                reader_raw = ""
+                reader_model = None
+                n_samples = 3 if methods.get("answer") == "G-SC" else 1
+                samples_out = []
+                for sample_index in range(n_samples):
+                    reader = llm.chat(
+                        messages,
+                        model=cfg["reader"]["model"],
+                        max_tokens=int(cfg["reader"]["max_tokens"]),
+                        role="read",
+                        temperature=0.7 if n_samples > 1 else float(cfg["budget"]["temperature"]),
+                        fallbacks=list(cfg["reader"].get("fallbacks") or []),
+                        seed=base_seed + sample_index,
+                        prompt_version=prompt_version,
+                        setting=cfg["data"]["setting"],
+                    )
+                    answer, cited, parse_fallback = parse_reader(reader.text)
+                    answers.append((answer, cited, parse_fallback, reader.text, reader.model))
+                    samples_out.append({"answer": answer, "raw": reader.text, "model": reader.model})
+                    reader_raw = reader.text
+                    reader_model = reader.model
+                    if reader.model != cfg["reader"]["model"]:
+                        any_fallback = True
+
+                if n_samples > 1:
+                    norms = [a[0].strip().lower() for a in answers]
+                    best = max(set(norms), key=norms.count)
+                    pick = next(a for a in answers if a[0].strip().lower() == best)
+                    answer, cited, parse_fallback, reader_raw, reader_model = pick
+                    conf = norms.count(best) / len(norms)
+                else:
+                    answer, cited, parse_fallback, reader_raw, reader_model = answers[0]
+                    conf = parse_confidence(reader_raw)
+                    if conf is None:
+                        conf = pipe.confidence
+
+                if methods.get("abstain") and conf is not None and conf < abstain_threshold:
+                    answer = ABSTAIN_TEXT
+                    cited = "none"
+
+                judge_prompt = get_anscheck_prompt(
+                    gold.question_type,
+                    public.question,
+                    gold.answer,
+                    answer,
+                    abstention=public.qid.endswith("_abs"),
+                )
+                judged = llm.chat(
+                    [{"role": "user", "content": judge_prompt}],
+                    model=cfg["judge"]["model"],
+                    max_tokens=int(cfg["judge"]["max_tokens"]),
+                    role="judge",
+                    temperature=0,
+                    fallbacks=list(cfg["judge"].get("fallbacks") or []),
+                    seed=base_seed,
+                    prompt_version=prompt_version,
+                    setting=cfg["data"]["setting"],
+                )
+                if judged.model != cfg["judge"]["model"]:
+                    any_fallback = True
+                judged_text = judged.text
+                judged_model = judged.model
+                n_calls, tokens_in, tokens_out, cache_hit = _aggregate_call_maps(
+                    accounted.calls[q_call_start:], public.qid
+                )
+
             # Persist ORIGINAL session ids for evidence/context/ranked so failure_class
             # and recall share one id space. Remapped prompt ids kept for debug only.
             row = {
@@ -375,9 +413,9 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                 "reader_raw": reader_raw,
                 "evidence_cited": cited,
                 "parse_fallback": parse_fallback,
-                "judge_label": judge_label(judged.text),
-                "judge_raw": judged.text,
-                "judge_model": judged.model,
+                "judge_label": judge_label(judged_text),
+                "judge_raw": judged_text,
+                "judge_model": judged_model,
                 "reader_model": reader_model,
                 "abstained": abstained(answer),
                 "confidence": conf,
@@ -391,21 +429,27 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                 "recall_at_k": recall_at_k,
                 "retrieval_empty": pipe.retrieval_empty,
                 "setting": cfg["data"]["setting"],
-                "fallback_used": reader_model != cfg["reader"]["model"] or judged.model != cfg["judge"]["model"],
+                "fallback_used": (
+                    False
+                    if mode == "proxy"
+                    else reader_model != cfg["reader"]["model"] or judged_model != cfg["judge"]["model"]
+                ),
                 "samples": samples_out if n_samples > 1 else None,
                 "calls": n_calls,
                 "tokens_in": tokens_in,
                 "tokens_out": tokens_out,
                 "cache_hit": cache_hit,
+                "source_tag": source_tag,
                 "error": None,
             }
             row["failure_class"] = failure_class(row)
             reader_used = reader_model or reader_used
-            judge_used = judged.model
-            writer_used = cfg["writer"]["model"]
+            judge_used = judged_model
+            writer_used = cfg["writer"]["model"] if mode == "real" else writer_used
             print(
                 f"{public.qid} judge={row['judge_label']} abstained={row['abstained']} "
-                f"recall={row['recall_at_k']} writer_items={pipe.write_stats.items_out}",
+                f"recall={row['recall_at_k']} writer_items={pipe.write_stats.items_out}"
+                + (f" tag={source_tag}" if source_tag else ""),
                 flush=True,
             )
             rows.append(row)
@@ -482,11 +526,14 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
     metrics = summarize(rows, context_mode=methods.get("context"))
     inner = accounted.inner
     http_calls = getattr(inner, "http_calls", 0)
-    real_calls = 0 if mode in {"fake", "replay"} else http_calls
+    real_calls = 0 if mode in {"fake", "replay", "proxy"} else http_calls
     # Prefer HTTP count (T16); fall back to budget for older fakes.
     if mode == "real" and real_calls == 0:
         real_calls = getattr(getattr(inner, "budget", None), "real_calls", 0)
     metrics["real_calls"] = real_calls
+    if mode == "proxy":
+        metrics["source_tag"] = source_tag
+        metrics["evidence_recall"] = metrics.get("accuracy")
     metrics["estimated_calls"] = estimated
     metrics["writer_calls"] = total_write.calls
     metrics["writer_parse_ok"] = total_write.parse_ok
@@ -531,12 +578,20 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         "writer_max_tokens": int(cfg["writer"]["max_tokens"]),
         "judge_model": judge_used,
         "real_calls": real_calls,
+        "real_calls_by_role": (
+            dict(getattr(inner, "real_calls_by_role", None) or {})
+            if mode == "real"
+            else {"write": 0, "query": 0, "read": 0, "judge": 0}
+        ),
         "http_calls": http_calls,
         "cache_hits": cache_hits,
         "usage_captured": usage_captured,
         "prompt_versions": {**PROMPT_VERSIONS, "prompt_version": prompt_version},
         "judge_prompt": JUDGE_PROMPT_V,
         "proxies": proxies_for(methods),
+        "source_tag": source_tag,
+        "dense_backend": methods.get("dense_backend") or "hash256",
+        "rerank_backend": methods.get("rerank_backend") or "overlap",
         "placeholder": bool(cfg.get("placeholder")),
         "fallback_used": any_fallback,
         "question_ids": ids,
@@ -549,7 +604,7 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run one LongMemEval architecture")
     parser.add_argument("--arch", default="A02")
-    parser.add_argument("--mode", choices=("fake", "real", "replay"), required=True)
+    parser.add_argument("--mode", choices=("fake", "real", "replay", "proxy"), required=True)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--qid", action="append", default=None, help="Optional canary question id(s)")
     args = parser.parse_args()

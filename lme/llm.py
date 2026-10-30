@@ -61,13 +61,16 @@ class Budget:
     def __init__(self, cap: int) -> None:
         self.cap = cap
         self.real_calls = 0
+        self.real_calls_by_role = {"write": 0, "query": 0, "read": 0, "judge": 0}
 
     def before_call(self) -> None:
         if self.real_calls >= self.cap:
             raise BudgetExhausted(f"real call cap {self.cap} reached")
 
-    def after_call(self) -> None:
+    def after_call(self, role: str = "") -> None:
         self.real_calls += 1
+        if role in self.real_calls_by_role:
+            self.real_calls_by_role[role] += 1
 
 
 def _message_text(message: object) -> str:
@@ -111,6 +114,7 @@ class FakeLLM:
         self.call_log: list[CallRecord] = []
         self.http_calls = 0
         self.cache_hits = {"write": 0, "query": 0, "read": 0, "judge": 0}
+        self.real_calls_by_role = {"write": 0, "query": 0, "read": 0, "judge": 0}
         self.last_max_tokens: dict[str, int] = {}
 
     def chat(
@@ -232,6 +236,7 @@ class OpenRouterLLM:
         if cache_dir is not None:
             cache_dir.mkdir(parents=True, exist_ok=True)
         self.cache_hits = {"write": 0, "query": 0, "read": 0, "judge": 0}
+        self.real_calls_by_role = budget.real_calls_by_role
         self.http_calls = 0
         self.call_log: list[CallRecord] = []
         self.client = OpenAI(
@@ -340,7 +345,7 @@ class OpenRouterLLM:
             if replay and read_from_cache:
                 raise ReplayMiss(f"cache miss role={role} model={candidate}")
             try:
-                result = self._call(candidate, messages, max_tokens, temp, seed=seed)
+                result = self._call(candidate, messages, max_tokens, temp, seed=seed, role=role)
                 result.role = role
                 result.max_tokens = max_tokens
                 if (
@@ -401,6 +406,7 @@ class OpenRouterLLM:
         temperature: float,
         *,
         seed: int | None,
+        role: str = "",
     ) -> LLMResult:
         delay = 1.0
         last: Exception | None = None
@@ -435,7 +441,7 @@ class OpenRouterLLM:
                 else:
                     raise LLMCallError(str(exc)) from exc
             latency_ms = (time.perf_counter() - started) * 1000.0
-            self.budget.after_call()
+            self.budget.after_call(role)
             self.http_calls += 1
             choice = response.choices[0]
             message = choice.message

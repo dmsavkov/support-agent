@@ -1,0 +1,20 @@
+arch: A48
+parent: A72
+prediction: Cross-encoder rerank on A72 improves evidence recall at context.
+data:
+  setting: s
+budget:
+  max_calls: 20
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RERANK
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed
+  rerank_backend: crossencoder

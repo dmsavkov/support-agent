@@ -7,6 +7,9 @@ from dataclasses import dataclass, field
 
 from lme.prompts import COMPACT_V1, assemble_memory, build_reader_messages
 from lme.query import plan_query
+from pathlib import Path
+
+from lme.emb import make_embedder
 from lme.retrieve import ItemIndex, retrieve
 from lme.types import AssembledContext, Gold, MemoryItem, PublicInstance
 from lme.write import WriteStats, build_items_for_arch
@@ -80,19 +83,27 @@ def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
 
 
 def proxies_for(methods: dict) -> list[str]:
+    """Stand-in labels from the *actual* backend, not the method id alone."""
     # Full/oracle/none contexts never instantiate dense/rerank/graph stand-ins.
     if methods.get("context") in {"F-FULL", "F-ORACLE", "F-NONE"}:
         return []
     labels: list[str] = []
     store = methods.get("store") or ""
     rank = methods.get("rank") or ""
-    if store in {"C-DENSE", "C-HYBRID", "C-TIERS", "C-TREE"}:
+    dense_backend = (methods.get("dense_backend") or "hash256").lower()
+    rerank_backend = (methods.get("rerank_backend") or "overlap").lower()
+    if store in {"C-DENSE", "C-HYBRID", "C-TIERS", "C-TREE"} and dense_backend in {
+        "hash256",
+        "hash",
+        "standin",
+    }:
         labels.append("dense=hash256")
-    if rank == "E-RERANK":
+    if rank == "E-RERANK" and rerank_backend in {"overlap", "standin"}:
         labels.append("rerank=overlap")
-    if store == "C-GRAPH":
+    graph_walk = bool(methods.get("graph_walk"))
+    if store == "C-GRAPH" and not graph_walk:
         labels.append("graph=no-walk")
-    if methods.get("ppr"):
+    if methods.get("ppr") and not graph_walk:
         labels.append("graph=no-walk")
 
     # unique preserve order
@@ -105,11 +116,60 @@ def proxies_for(methods: dict) -> list[str]:
     return out
 
 
-def _graph_retrieve(items: list[MemoryItem], question: str, *, k: int, ppr: bool) -> list[tuple[str, float]]:
+def _normalize_entity(name: str) -> str:
+    text = re.sub(r"^(the|a|an)\s+", "", (name or "").strip().lower())
+    return text
+
+
+def _spacy_entities(text: str) -> set[str]:
+    """PERSON/ORG/GPE/LOC/PRODUCT/EVENT/WORK_OF_ART + noun-chunk heads. Lazy-loads spaCy."""
+    try:
+        import spacy
+    except ImportError:
+        return set(re.findall(r"[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*", text or ""))
+    if not hasattr(_spacy_entities, "_nlp"):
+        try:
+            _spacy_entities._nlp = spacy.load("en_core_web_sm")  # type: ignore[attr-defined]
+        except OSError:
+            from spacy.cli import download
+
+            download("en_core_web_sm")
+            _spacy_entities._nlp = spacy.load("en_core_web_sm")  # type: ignore[attr-defined]
+    doc = _spacy_entities._nlp(text or "")  # type: ignore[attr-defined]
+    keep = {"PERSON", "ORG", "GPE", "LOC", "PRODUCT", "EVENT", "WORK_OF_ART"}
+    out = {_normalize_entity(ent.text) for ent in doc.ents if ent.label_ in keep}
+    for chunk in doc.noun_chunks:
+        head = _normalize_entity(chunk.root.text)
+        if head:
+            out.add(head)
+    return {e for e in out if e}
+
+
+def _item_entities(item: MemoryItem, *, source: str) -> set[str]:
+    if source == "facts":
+        raw = item.meta.get("entities") or []
+        return {_normalize_entity(str(e)) for e in raw if str(e).strip()}
+    text = f"{item.key}\n{item.value}"
+    return _spacy_entities(text)
+
+
+def _graph_retrieve(
+    items: list[MemoryItem],
+    question: str,
+    *,
+    k: int,
+    ppr: bool,
+    walk: bool = False,
+    max_added: int = 5,
+    entity_source: str = "spacy",
+) -> list[tuple[str, float]]:
+    """Overlap base rank; optional 1-hop entity walk (METHODS C-GRAPH v0.2)."""
     q = set(re.findall(r"[a-z0-9]+", question.lower()))
     scored: list[tuple[str, float]] = []
+    ent_by_id: dict[str, set[str]] = {}
     for item in items:
-        entities = {str(e).lower() for e in (item.meta.get("entities") or [])}
+        entities = _item_entities(item, source=entity_source if walk else "facts")
+        ent_by_id[item.item_id] = entities
         text_toks = set(re.findall(r"[a-z0-9]+", (item.key + " " + item.value).lower()))
         overlap = len(q & (entities | text_toks))
         score = float(overlap)
@@ -117,7 +177,28 @@ def _graph_retrieve(items: list[MemoryItem], question: str, *, k: int, ppr: bool
             score += 0.1 * len(entities & q)
         scored.append((item.item_id, score))
     scored.sort(key=lambda pair: (-pair[1], pair[0]))
-    return scored[:k]
+    if not walk:
+        return scored[:k]
+
+    # 1-hop: from top-k seeds, add sessions sharing ≥1 entity (max_added).
+    seeds = scored[:k]
+    seed_ids = {item_id for item_id, _ in seeds}
+    seed_ents: set[str] = set()
+    for item_id, _ in seeds:
+        seed_ents |= ent_by_id.get(item_id, set())
+    extras: list[tuple[str, float, int]] = []
+    for item_id, base in scored:
+        if item_id in seed_ids:
+            continue
+        shared = len(ent_by_id.get(item_id, set()) & seed_ents)
+        if shared <= 0:
+            continue
+        extras.append((item_id, base, shared))
+    extras.sort(key=lambda t: (-t[2], -t[1], t[0]))
+    out = list(seeds)
+    for item_id, base, shared in extras[:max_added]:
+        out.append((item_id, base + 0.01 * shared))
+    return out
 
 
 def _table_retrieve(items: list[MemoryItem], plan_queries: list[str], date_range, *, k: int) -> list[tuple[str, float]]:
@@ -240,17 +321,28 @@ def run_pipeline(
     if (methods.get("query") or "D-RAW") != "D-RAW":
         extra_calls += 1
 
-    index = ItemIndex(archival if archival else items)
+    root = Path(methods.get("_root") or ".")
+    dense_backend = methods.get("dense_backend") or "hash256"
+    embedder = make_embedder(dense_backend, root=root)
+    index = ItemIndex(archival if archival else items, embedder=embedder)
     # Request the pool (not only top-k) so ranked_session_ids can support assembly_drop.
     # MMR/rerank still return k; TOPK/RRF return up to pool when retrieve is asked for pool.
     if store == "C-GRAPH":
-        ranked_pool = _graph_retrieve(index.items, instance.question, k=pool, ppr=bool(methods.get("ppr")))
+        ranked_pool = _graph_retrieve(
+            index.items,
+            instance.question,
+            k=pool,
+            ppr=bool(methods.get("ppr")),
+            walk=bool(methods.get("graph_walk")),
+            max_added=int(methods.get("graph_max_added") or 5),
+            entity_source=str(methods.get("entity_source") or "spacy"),
+        )
     elif store == "C-TABLE":
         ranked_pool = _table_retrieve(index.items, list(plan.queries), plan.date_range, k=pool)
     elif store == "C-TREE":
-        ranked_pool = retrieve(index, plan, store="C-DENSE", rank="E-TOPK", k=pool, pool=pool)
+        ranked_pool = retrieve(index, plan, store="C-DENSE", rank="E-TOPK", k=pool, pool=pool, root=root)
     elif store == "C-TIERS":
-        ranked_pool = retrieve(index, plan, store="C-HYBRID", rank="E-RRF", k=pool, pool=pool)
+        ranked_pool = retrieve(index, plan, store="C-HYBRID", rank="E-RRF", k=pool, pool=pool, root=root)
     else:
         ranked_pool = retrieve(
             index,
@@ -260,6 +352,9 @@ def run_pipeline(
             k=pool if rank in {"E-TOPK", "E-RRF", ""} or rank is None else k,
             pool=pool,
             mmr_lambda=float(methods.get("mmr_lambda") or 0.7),
+            rrf_k=int(methods.get("rrf_k") or 60),
+            rerank_backend=str(methods.get("rerank_backend") or "overlap"),
+            root=root,
         )
 
     by_id = {item.item_id: item for item in (core + index.items)}

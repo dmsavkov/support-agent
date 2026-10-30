@@ -49,7 +49,7 @@ prompts:
 output_root: results/lme
 cache_root: cache
 report:
-  baseline: A07
+  baseline: A72
 methods:
   context: F-RETRIEVE
   unit: A-SESSION
