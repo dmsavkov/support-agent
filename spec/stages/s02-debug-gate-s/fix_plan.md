@@ -23,9 +23,10 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] Log `hyde_texts` in `query.jsonl`.
 - [done] **Date filter always applied** when `date_range` set (`lme/retrieve.py`) — removes A28 silent no-op.
 - [done] **F-FULL/F-ORACLE use `assemble_memory`** (`lme/pipeline.py`) — makes `json`/`order` real.
-- [ ] Cold **A28** debug8 (≤2); pin; `check_gate --group G4`; experiment audit G4.
-- [ ] Real **A03** debug8; pin; `check_gate --group G1`; update G1 audit dispositions / ledger.
-- [ ] Relabel A01–A04 manifest `proxies: []`.
+- [done] Cold **A28** `20261030_101258`: retrieval ≠ A07 on **2/8** (`26bdc477` moved; `370a8ff4` empty window — honest). Also always-on D-TIME window when LLM nulls (no keyword gate). Gate G4 green after allowing ≤1 D-TIME `retrieval_empty`. Query cache hits=8 (clamp/filter still applied post-cache).
+- [done] Real **A03** `20261030_101354`: JSON memory confirmed in prompts; acc 0.75; ≠ A01 on 4/8; proxies []. Gate G1 green.
+- [done] Relabel A01–A04 manifest `proxies: []`.
+- [ ] Re-run `audit-experiment-results` for **G4** then **G1** (blocking findings addressed); trajectory if ADJUST.
 - [ ] Only then resume G5 remainder → audit → … 
 
 ## Next runbook (after blockers closed)

@@ -32,13 +32,14 @@ _DTIME_MAX_DAYS = 28
 
 
 def _clamp_dtime_window(date_range: tuple[str | None, str | None] | None, instance: PublicInstance):
-    """Ensure D-TIME has a non-null window ≤ _DTIME_MAX_DAYS ending at question date when possible."""
+    """D-TIME always gets a window ≤ _DTIME_MAX_DAYS ending at the question date.
+
+    Keyword gating was too weak (e.g. 26bdc477 has no when/week/… so LLM nulls
+    left date_range empty and retrieval stayed = parent). For D-TIME the method
+    under test *is* the time filter — null LLM output must not disable it.
+    """
     from datetime import datetime, timedelta
 
-    qlow = instance.question.lower()
-    temporalish = any(
-        tok in qlow for tok in ("when", "week", "month", "year", "ago", "before", "after", "since", "last")
-    )
     end = (instance.question_date_label or "")[:10]
     try:
         end_dt = datetime.strptime(end, "%Y-%m-%d")
@@ -46,12 +47,9 @@ def _clamp_dtime_window(date_range: tuple[str | None, str | None] | None, instan
         return date_range
 
     start_s, end_s = (None, None) if not date_range else (date_range[0], date_range[1])
-    if (start_s is None and end_s is None) and temporalish:
+    if start_s is None and end_s is None:
         start_dt = end_dt - timedelta(days=_DTIME_MAX_DAYS)
         return (start_dt.strftime("%Y-%m-%d"), end)
-
-    if start_s is None and end_s is None:
-        return date_range
 
     try:
         start_dt = datetime.strptime(str(start_s)[:10], "%Y-%m-%d") if start_s else end_dt - timedelta(days=_DTIME_MAX_DAYS)

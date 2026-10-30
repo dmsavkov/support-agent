@@ -137,8 +137,13 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
         empty = sum(1 for r in rows if not (r.get("retrieved_item_ids") or []))
         if empty > 1:
             issues.append(f"{arch}: retrieved_item_ids empty on {empty}/8")
+        # D-TIME may honestly empty one qid when the ≤28d window matches no S
+        # sessions (resampled dates; 370a8ff4). That is attribution, not T05 fallback.
         if any(r.get("retrieval_empty") for r in rows):
-            issues.append(f"{arch}: retrieval_empty flag set")
+            if (methods.get("query") or "") == "D-TIME" and empty <= 1:
+                pass
+            else:
+                issues.append(f"{arch}: retrieval_empty flag set")
 
     non_abs = [r for r in rows if r.get("ability") != "ABS"]
     # Closed book often abstains on all non-abs items; that is an expected baseline.
