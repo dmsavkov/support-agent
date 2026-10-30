@@ -45,9 +45,9 @@ a:hover { text-decoration: underline; }
 .layout {
   display: grid;
   grid-template-columns: var(--nav-w) minmax(0, var(--main-w));
-  gap: 2rem;
+  gap: 1.25rem;
   justify-content: center;
-  padding: 1.25rem 1.5rem 3rem;
+  padding: 0.75rem 1rem 1.5rem;
 }
 nav {
   position: sticky;
@@ -71,18 +71,20 @@ main { min-width: 0; }
 .tldr {
   background: var(--bg-accent);
   border-left: 4px solid var(--accent);
-  padding: 0.9rem 1rem;
-  margin: 0 0 1.5rem;
+  padding: 0.65rem 0.85rem;
+  margin: 0 0 0.85rem;
   border-radius: 0 8px 8px 0;
 }
-.tldr p { margin: 0.25rem 0; }
-.tldr .meta { color: var(--muted); font-size: 13px; }
+.tldr p { margin: 0.15rem 0; }
+.tldr .meta { color: var(--muted); font-size: 12.5px; }
 
-h1 { font-size: 1.55rem; margin: 0 0 0.35rem; }
-h2 { font-size: 1.15rem; margin: 2rem 0 0.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
-h3 { font-size: 1rem; margin: 1.2rem 0 0.4rem; }
-.muted { color: var(--muted); font-size: 13px; }
-.mono { font-family: var(--mono); font-size: 12.5px; }
+h1 { font-size: 1.35rem; margin: 0 0 0.25rem; }
+h2 { font-size: 1.05rem; margin: 1.1rem 0 0.4rem; border-bottom: 1px solid var(--border); padding-bottom: 0.15rem; }
+h3 { font-size: 0.95rem; margin: 0.7rem 0 0.3rem; }
+.muted { color: var(--muted); font-size: 12.5px; }
+.mono { font-family: var(--mono); font-size: 12px; }
+details.compact { margin: 0.35rem 0 0.6rem; }
+details.compact > summary { cursor: pointer; font-size: 12.5px; }
 
 .tag {
   display: inline-block;
@@ -112,7 +114,7 @@ table {
   background: var(--card);
 }
 th, td {
-  padding: 0.4rem 0.5rem;
+  padding: 0.28rem 0.4rem;
   border-bottom: 1px solid var(--border);
   text-align: left;
 }
@@ -130,9 +132,9 @@ td.best { background: #ecfdf555; }
 caption { caption-side: bottom; text-align: left; color: var(--muted); font-size: 12.5px; padding-top: 0.4rem; }
 
 .plot {
-  margin: 0.75rem 0 1.25rem;
+  margin: 0.4rem 0 0.7rem;
   background: var(--card);
-  padding: 0.5rem;
+  padding: 0.35rem;
   border: 1px solid var(--border);
   border-radius: 6px;
 }
@@ -142,14 +144,17 @@ details.card {
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--card);
-  margin: 0.4rem 0;
-  padding: 0.35rem 0.6rem;
+  margin: 0.2rem 0;
+  padding: 0.2rem 0.45rem;
 }
 details.card summary {
   cursor: pointer;
   font-weight: 600;
-  font-size: 13.5px;
+  font-size: 12.5px;
 }
+details.card p { margin: 0.2rem 0; font-size: 12.5px; }
+#cards h3 { margin: 0.45rem 0 0.15rem; }
+section { scroll-margin-top: 0.5rem; }
 .toolbar {
   display: flex;
   gap: 0.5rem;

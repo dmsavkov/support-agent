@@ -1,7 +1,8 @@
-# report_assets changelog
+# report_assets CHANGELOG
 
-Design assets are frozen after Dmitry's approval. Log every change with the approval commit.
+## 2026-10-30 — s03 initial design (pending Dmitry visual OK)
 
-| Date | Change | Approval |
-|---|---|---|
-| 2026-10-30 | Initial draft CSS/template/toggle (pre-approval) | pending |
+- `report.css`, `template.html`, `toggle.js`, `plot_style.py` frozen for s03 report infra.
+- Compact density pass after audit r1 (#5): tighter section spacing, PROXY rows in `<details>`, provenance collapsed.
+- Okabe–Ito palette; labelled series uniquified via `unique_arch_colors`.
+- Status: **pending Dmitry approval**. Hashes recorded in `spec/stages/s03-report-infra/fix_plan.md` when approved.

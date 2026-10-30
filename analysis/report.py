@@ -162,8 +162,18 @@ def _compare_pair(a: dict, b: dict, *, exclude: set[str], measured_cost: bool) -
 
 def _acc_cell(rows: list[dict]) -> dict:
     labels = [1 if (r.get("error") is None and r.get("judge_label") is True) else 0 for r in rows]
-    mean, lo, hi = bootstrap_ci(labels, B=2000, seed=0) if labels else (None, None, None)
+    mean, lo, hi = bootstrap_ci(labels, B=10000, seed=0) if labels else (None, None, None)
     return {"n": len(rows), "accuracy": mean, "lo": lo, "hi": hi}
+
+
+def _fmt_p_cell(cmp: dict | None) -> str:
+    """McNemar p, plus Holm when present."""
+    if cmp is None:
+        return "—"
+    cell = fmt_p(cmp["p"])
+    if "p_holm" in cmp:
+        cell = f'{cell} <span class="muted">(Holm {fmt_p(cmp["p_holm"])})</span>'
+    return cell
 
 
 def _html_escape(text: str) -> str:
@@ -217,13 +227,12 @@ def build_report(
             if b["arch"] == baseline_arch:
                 continue
             comparisons[b["arch"]] = _compare_pair(b, baseline, exclude=set(), measured_cost=True)
-    # Holm across group comparisons
+    # Holm across group comparisons: keep McNemar as p; store Holm separately; verdict uses Holm.
     if len(comparisons) > 1:
         archs = list(comparisons)
         adj = holm([comparisons[a]["p"] for a in archs])
         for arch, p_adj in zip(archs, adj, strict=True):
-            comparisons[arch]["p_raw"] = comparisons[arch]["p"]
-            comparisons[arch]["p"] = p_adj
+            comparisons[arch]["p_holm"] = p_adj
             c = comparisons[arch]
             cost_ratio = None
             if (
@@ -234,7 +243,7 @@ def build_report(
                 cost_ratio = (by_arch[arch]["tokens_q"] or 0) / baseline["tokens_q"]
             comparisons[arch]["tags"] = verdict(
                 c["delta"],
-                c["p"],
+                p_adj,
                 c["mde"],
                 cost_ratio=cost_ratio,
                 proxy=bool(by_arch[arch]["proxy"]),
@@ -245,44 +254,72 @@ def build_report(
     if baseline is not None:
         ordered = [baseline] + [b for b in ordered if b["arch"] != baseline_arch]
 
-    def acc_rows(excl: set[str]) -> tuple[list[list[str]], int]:
-        table_rows = []
-        bidx = 0
-        for i, b in enumerate(ordered):
-            rows = [r for r in b["rows"] if r.get("question_id") not in excl]
-            cell = _acc_cell(rows)
-            cmp = comparisons.get(b["arch"])
-            delta = fmt_delta_pt(cmp["delta"]) if cmp else "—"
-            p = fmt_p(cmp["p"]) if cmp else "—"
-            tags = _tags_html(cmp["tags"]) if cmp else (_tags_html(["BASELINE"]) if b["arch"] == baseline_arch else "")
-            src = b["tokens_source"]
-            cost = fmt_tokens(b["tokens_q"])
-            if src == "estimated":
-                cost = f'{cost} <span class="tag ESTIMATED">ESTIMATED</span>'
-            elif src == "none":
-                cost = "not measured"
-            table_rows.append(
-                [
-                    f'<span class="mono">{b["arch"]}</span>',
-                    f'{fmt_acc(cell["accuracy"])} [{fmt_acc(cell["lo"])}, {fmt_acc(cell["hi"])}]',
-                    delta,
-                    p,
-                    tags,
-                    cost,
-                    fmt_calls(b["calls_q"]),
-                ]
-            )
-            if b["arch"] == baseline_arch:
-                bidx = i
-        return table_rows, bidx
+    def acc_row_for(b: dict, excl: set[str]) -> list[str]:
+        rows = [r for r in b["rows"] if r.get("question_id") not in excl]
+        cell = _acc_cell(rows)
+        cmp = comparisons.get(b["arch"])
+        delta = fmt_delta_pt(cmp["delta"]) if cmp else "—"
+        p = _fmt_p_cell(cmp)
+        tags = (
+            _tags_html(cmp["tags"])
+            if cmp
+            else (_tags_html(["BASELINE"]) if b["arch"] == baseline_arch else "")
+        )
+        src = b["tokens_source"]
+        cost = fmt_tokens(b["tokens_q"])
+        if src == "estimated":
+            cost = f'{cost} <span class="tag ESTIMATED">ESTIMATED</span>'
+        elif src == "none":
+            cost = "not measured"
+        return [
+            f'<span class="mono">{b["arch"]}</span>',
+            f'{fmt_acc(cell["accuracy"])} [{fmt_acc(cell["lo"])}, {fmt_acc(cell["hi"])}]',
+            delta,
+            p,
+            tags,
+            cost,
+            fmt_calls(b["calls_q"]),
+        ]
 
-    acc_all, bidx = acc_rows(set())
-    acc_excl, _ = acc_rows(exclude)
-    headers = ["arch", "acc [lo, hi]", "Δ", "p", "tag", "tokens/q", "calls/q"]
-    accuracy_table = _table(headers, acc_all, caption="Sorted by accuracy; baseline first.", baseline_idx=bidx)
-    accuracy_excl_table = _table(
-        headers, acc_excl, caption="Same sort; ids in sets/label_notes.json excluded.", baseline_idx=bidx
+    def split_primary_proxy(excl: set[str]) -> tuple[list[list[str]], list[list[str]], int]:
+        """Primary = baseline + non-PROXY; PROXY arches go in a collapsed block."""
+        primary, proxy_rows = [], []
+        bidx = 0
+        for b in ordered:
+            row = acc_row_for(b, excl)
+            cmp = comparisons.get(b["arch"])
+            is_proxy = bool(cmp and "PROXY" in cmp["tags"])
+            if b["arch"] == baseline_arch or not is_proxy:
+                if b["arch"] == baseline_arch:
+                    bidx = len(primary)
+                primary.append(row)
+            else:
+                proxy_rows.append(row)
+        return primary, proxy_rows, bidx
+
+    headers = ["arch", "acc [lo, hi]", "Δ", "p (McNemar, Holm)", "tag", "tokens/q", "calls/q"]
+    primary_all, proxy_all, bidx = split_primary_proxy(set())
+    primary_excl, proxy_excl, _ = split_primary_proxy(exclude)
+    accuracy_table = _table(
+        headers, primary_all, caption="Sorted by accuracy; baseline first. PROXY arches collapsed below.", baseline_idx=bidx
     )
+    if proxy_all:
+        accuracy_table += (
+            '<details class="compact"><summary class="muted">'
+            f"PROXY arches ({len(proxy_all)}) — stand-ins, never SIGNIFICANT</summary>"
+            + _table(headers, proxy_all, caption="PROXY / stand-in arches.")
+            + "</details>"
+        )
+    accuracy_excl_table = _table(
+        headers, primary_excl, caption="Same sort; ids in sets/label_notes.json excluded.", baseline_idx=bidx
+    )
+    if proxy_excl:
+        accuracy_excl_table += (
+            '<details class="compact"><summary class="muted">'
+            f"PROXY arches excl. label notes ({len(proxy_excl)})</summary>"
+            + _table(headers, proxy_excl, caption="PROXY arches, excl. label notes.")
+            + "</details>"
+        )
 
     # TL;DR
     tldr_lines = []
@@ -292,11 +329,14 @@ def build_report(
             b = by_arch[arch]
             cost = fmt_tokens(b["tokens_q"])
             src = b["tokens_source"]
+            p_bit = f"p={fmt_p(cmp['p'])}"
+            if "p_holm" in cmp:
+                p_bit += f" (Holm {fmt_p(cmp['p_holm'])})"
             tldr_lines.append(
                 "<p>"
                 f'<span class="mono">{arch}</span> vs <span class="mono">{baseline_arch}</span> '
                 f"on <span class=\"mono\">{split}</span> (n={cmp['n']}): "
-                f"Δ {fmt_delta_pt(cmp['delta'])}, p={fmt_p(cmp['p'])}, MDE {fmt_delta_pt(cmp['mde'])} "
+                f"Δ {fmt_delta_pt(cmp['delta'])}, {p_bit}, MDE {fmt_delta_pt(cmp['mde'])} "
                 f"→ {_tags_html(cmp['tags'])}. "
                 f"Cost: {cost} tokens/q ({src}), {fmt_calls(b['calls_q'])} calls/q."
                 "</p>"
@@ -318,6 +358,25 @@ def build_report(
     plots_dir = out_dir / "plots"
     plots_dir.mkdir(parents=True, exist_ok=True)
     n_sub = f"n={len((baseline or claim[0])['rows']) if (baseline or claim) else 0}; split={split}"
+    # Label ≤8: baseline + largest |Δ| non-PROXY, then fill from ordered
+    label_set: list[str] = []
+    if baseline is not None:
+        label_set.append(baseline_arch)
+    for arch, _cmp in sorted(
+        ((a, c) for a, c in comparisons.items() if "PROXY" not in c["tags"]),
+        key=lambda kv: -abs(kv[1]["delta"]),
+    ):
+        if arch not in label_set:
+            label_set.append(arch)
+        if len(label_set) >= 8:
+            break
+    if len(label_set) < 8:
+        for b in ordered:
+            if b["arch"] not in label_set:
+                label_set.append(b["arch"])
+            if len(label_set) >= 8:
+                break
+    label_set = label_set[:8]
     pareto_points = [
         {
             "arch": b["arch"],
@@ -325,7 +384,7 @@ def build_report(
             "tokens_q": b["tokens_q"],
             "calls_q": b["calls_q"],
             "tokens_source": b["tokens_source"],
-            "labelled": True,
+            "labelled": b["arch"] in label_set,
         }
         for b in ordered
         if b["metrics"].get("accuracy") is not None
@@ -349,7 +408,7 @@ def build_report(
         estimated_marker=False,
     ) if any(p["calls_q"] is not None for p in pareto_points) else None
 
-    # per-type
+    # per-type: baseline + top non-PROXY by |Δ|, cap 8
     type_names = sorted(
         {
             r.get("question_type")
@@ -358,8 +417,27 @@ def build_report(
             if r.get("question_type")
         }
     )
+    series_archs: list[str] = []
+    if baseline is not None:
+        series_archs.append(baseline_arch)
+    for arch, _cmp in sorted(
+        ((a, c) for a, c in comparisons.items() if "PROXY" not in c["tags"]),
+        key=lambda kv: -abs(kv[1]["delta"]),
+    ):
+        if arch not in series_archs:
+            series_archs.append(arch)
+        if len(series_archs) >= 8:
+            break
+    if len(series_archs) < 8:
+        for b in ordered:
+            if b["arch"] not in series_archs:
+                series_archs.append(b["arch"])
+            if len(series_archs) >= 8:
+                break
     series = []
-    for b in ordered[:8]:
+    by_arch_all = {b["arch"]: b for b in ordered}
+    for arch in series_archs:
+        b = by_arch_all[arch]
         values = {}
         for t in type_names:
             subset = [r for r in b["rows"] if r.get("question_type") == t]
@@ -387,8 +465,8 @@ def build_report(
     pareto_html = svg_block(pareto_tokens, "tokens") + svg_block(pareto_calls, "calls")
     per_type_html = svg_block(per_type_path, "per-type")
 
-    # Cost table
-    cost_rows = []
+    # Cost table (PROXY collapsed)
+    cost_primary, cost_proxy = [], []
     for b in ordered:
         src = b["tokens_source"]
         tag = f' <span class="tag ESTIMATED">ESTIMATED</span>' if src == "estimated" else ""
@@ -396,36 +474,61 @@ def build_report(
             tok = "not measured"
         else:
             tok = fmt_tokens(b["tokens_q"]) + tag
-        cost_rows.append(
-            [
-                f'<span class="mono">{b["arch"]}</span>',
-                tok,
-                fmt_calls(b["calls_q"]),
-                src,
-                str(b["manifest"].get("real_calls")),
-            ]
-        )
+        row = [
+            f'<span class="mono">{b["arch"]}</span>',
+            tok,
+            fmt_calls(b["calls_q"]),
+            src,
+            str(b["manifest"].get("real_calls")),
+        ]
+        cmp = comparisons.get(b["arch"])
+        if cmp and "PROXY" in cmp["tags"]:
+            cost_proxy.append(row)
+        else:
+            cost_primary.append(row)
+    cost_headers = ["arch", "tokens/q", "calls/q", "source", "real_calls"]
     cost_table = _table(
-        ["arch", "tokens/q", "calls/q", "source", "real_calls"],
-        cost_rows,
-        caption="Judge cost is included in calls; objective excludes judge when measured per-stage.",
+        cost_headers,
+        cost_primary,
+        caption="Judge cost included in calls. PROXY collapsed below.",
     )
+    if cost_proxy:
+        cost_table += (
+            '<details class="compact"><summary class="muted">'
+            f"PROXY cost rows ({len(cost_proxy)})</summary>"
+            + _table(cost_headers, cost_proxy, caption="PROXY cost.")
+            + "</details>"
+        )
 
-    # Failure classes
-    fail_rows = []
+    # Failure classes (PROXY collapsed)
+    fail_primary, fail_proxy = [], []
     for b in ordered:
         counts: dict[str, int] = {}
         for r in b["rows"]:
             fc = r.get("failure_class")
             if fc:
                 counts[fc] = counts.get(fc, 0) + 1
-        fail_rows.append(
-            [
-                f'<span class="mono">{b["arch"]}</span>',
-                ", ".join(f"{k}:{v}" for k, v in sorted(counts.items())) or "—",
-            ]
+        row = [
+            f'<span class="mono">{b["arch"]}</span>',
+            ", ".join(f"{k}:{v}" for k, v in sorted(counts.items())) or "—",
+        ]
+        cmp = comparisons.get(b["arch"])
+        if cmp and "PROXY" in cmp["tags"]:
+            fail_proxy.append(row)
+        else:
+            fail_primary.append(row)
+    fails_table = _table(
+        ["arch", "failure_class counts"],
+        fail_primary,
+        caption="First-match rules from brief. PROXY collapsed below.",
+    )
+    if fail_proxy:
+        fails_table += (
+            '<details class="compact"><summary class="muted">'
+            f"PROXY failure rows ({len(fail_proxy)})</summary>"
+            + _table(["arch", "failure_class counts"], fail_proxy, caption="PROXY failures.")
+            + "</details>"
         )
-    fails_table = _table(["arch", "failure_class counts"], fail_rows, caption="First-match rules from brief.")
 
     # Fixed/broken
     fixed_html = "<p class=\"muted\">Compare/group only.</p>"
@@ -453,22 +556,36 @@ def build_report(
             )
         fixed_html = "".join(blocks) or fixed_html
 
-    # Methods table = same as comparisons sorted by delta
-    methods_rows = []
+    # Methods table = same as comparisons sorted by delta (non-PROXY first; PROXY collapsed)
+    methods_primary, methods_proxy = [], []
     for arch, cmp in sorted(comparisons.items(), key=lambda kv: -kv[1]["delta"]):
-        methods_rows.append(
-            [
-                f'<span class="mono">{arch}</span>',
-                fmt_delta_pt(cmp["delta"]),
-                fmt_p(cmp["p"]),
-                _tags_html(cmp["tags"]),
-            ]
+        row = [
+            f'<span class="mono">{arch}</span>',
+            fmt_delta_pt(cmp["delta"]),
+            _fmt_p_cell(cmp),
+            fmt_delta_pt(cmp["mde"]),
+            _tags_html(cmp["tags"]),
+        ]
+        if "PROXY" in cmp["tags"]:
+            methods_proxy.append(row)
+        else:
+            methods_primary.append(row)
+    m_headers = ["arch", "Δ", "p (McNemar, Holm)", "MDE", "tag"]
+    if methods_primary or methods_proxy:
+        methods_table = _table(
+            m_headers,
+            methods_primary,
+            caption=f"Vs baseline {baseline_arch}; sorted by Δ. PROXY collapsed below.",
         )
-    methods_table = _table(
-        ["arch", "Δ", "p", "tag"],
-        methods_rows,
-        caption=f"Vs baseline {baseline_arch}; sorted by Δ.",
-    ) if methods_rows else "<p class=\"muted\">No comparisons.</p>"
+        if methods_proxy:
+            methods_table += (
+                '<details class="compact"><summary class="muted">'
+                f"PROXY methods ({len(methods_proxy)})</summary>"
+                + _table(m_headers, methods_proxy, caption="PROXY methods.")
+                + "</details>"
+            )
+    else:
+        methods_table = "<p class=\"muted\">No comparisons.</p>"
 
     # Cards: failures + fixed/broken
     card_ids: set[str] = set()
@@ -501,12 +618,16 @@ def build_report(
         by_type.setdefault(type_of.get(qid, "unknown"), []).append(qid)
 
     card_parts = []
+    # Prefer baseline + non-PROXY arches inside cards to keep HTML short
+    card_archs = [b for b in ordered if b["arch"] == baseline_arch or "PROXY" not in (comparisons.get(b["arch"]) or {}).get("tags", [])]
+    if len(card_archs) < 2:
+        card_archs = ordered[:8]
     for t, qids in sorted(by_type.items()):
-        card_parts.append(f"<h3>{_html_escape(t)}</h3>")
+        type_cards = []
         for qid in qids:
             note = " · label-note" if qid in exclude else ""
             inner = []
-            for b in ordered:
+            for b in card_archs:
                 row = next((r for r in b["rows"] if r["question_id"] == qid), None)
                 if not row:
                     continue
@@ -516,14 +637,17 @@ def build_report(
                     f"judge={row.get('judge_label')} class={row.get('failure_class')} "
                     f"recall={row.get('recall_at_k')}</p>"
                 )
-            gold = ""
             sample = next((r for b in ordered for r in b["rows"] if r["question_id"] == qid), {})
             gold = sample.get("gold")
-            card_parts.append(
+            type_cards.append(
                 f'<details class="card"><summary><span class="mono">{qid}</span>{note} · '
-                f'{_html_escape(sample.get("question") or "")[:120]}</summary>'
+                f'{_html_escape(sample.get("question") or "")[:100]}</summary>'
                 f'<p class="muted">gold: {_html_escape(gold)}</p>{"".join(inner)}</details>'
             )
+        card_parts.append(
+            f'<details class="compact"><summary><strong>{_html_escape(t)}</strong> '
+            f'<span class="muted">({len(qids)})</span></summary>{"".join(type_cards)}</details>'
+        )
     cards_html = "".join(card_parts) or "<p class=\"muted\">No failure cards.</p>"
 
     # Proxy section
@@ -554,7 +678,11 @@ def build_report(
             for b in bundles
         ],
     }
-    provenance_html = f'<pre class="mono">{_html_escape(json.dumps(provenance, indent=2))}</pre>'
+    provenance_html = (
+        '<details class="compact"><summary class="muted">Provenance JSON</summary>'
+        f'<pre class="mono">{_html_escape(json.dumps(provenance, indent=2))}</pre>'
+        "</details>"
+    )
 
     css = (ASSETS / "report.css").read_text(encoding="utf-8")
     js = (ASSETS / "toggle.js").read_text(encoding="utf-8")
@@ -590,9 +718,12 @@ def build_report(
             arch: {
                 "delta": c["delta"],
                 "p": c["p"],
+                **({"p_holm": c["p_holm"]} if "p_holm" in c else {}),
                 "mde": c["mde"],
                 "tags": c["tags"],
                 "n": c["n"],
+                "b01": c.get("b01"),
+                "b10": c.get("b10"),
             }
             for arch, c in comparisons.items()
         },

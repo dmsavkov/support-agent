@@ -9,8 +9,6 @@ from pathlib import Path
 import pytest
 
 from analysis.report import build_report, _load_bundle
-from analysis.registry import rebuild
-from lme.llm import OpenRouterLLM, Budget, ReplayMiss
 
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "tests" / "fixtures" / "runs"
@@ -41,6 +39,19 @@ def test_baseline_override_named_in_data(tmp_path):
     assert "A01" in (out / "index.html").read_text()
 
 
+def test_group_exports_mcnemar_and_holm(tmp_path):
+    bundles = _bundles([("A07", "20260101_000007"), ("A01", "20260101_000001"), ("A05", "20260101_000005")])
+    out = tmp_path / "holm"
+    data = build_report(root=ROOT, bundles=bundles, baseline_arch="A07", mode="group", out_dir=out)
+    assert data["comparisons"]
+    for _arch, cmp in data["comparisons"].items():
+        assert "p" in cmp
+        assert "p_holm" in cmp
+    html = (out / "index.html").read_text()
+    assert "Holm" in html
+    assert "p (McNemar, Holm)" in html
+
+
 def test_proxy_and_fake_excluded_from_claims(tmp_path):
     bundles = _bundles(
         [
@@ -68,6 +79,9 @@ def test_label_notes_excl_present(tmp_path):
 
 
 def test_replay_miss_raises(tmp_path, monkeypatch):
+    pytest.importorskip("openai")
+    from lme.llm import Budget, OpenRouterLLM, ReplayMiss
+
     monkeypatch.setenv("LME_REPLAY", "1")
     cache = tmp_path / "cache"
     llm = OpenRouterLLM(

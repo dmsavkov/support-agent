@@ -7,7 +7,13 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from analysis.plot_style import BASELINE_EDGE, GREY, apply_style, arch_color, save_svg
+from analysis.plot_style import (
+    BASELINE_EDGE,
+    GREY,
+    apply_style,
+    save_svg,
+    unique_arch_colors,
+)
 
 
 def _frontier(xs: list[float], ys: list[float]) -> list[tuple[float, float]]:
@@ -33,9 +39,12 @@ def pareto(
 ) -> Path:
     """points: {arch, acc, tokens_q|calls_q, tokens_source, labelled}"""
     apply_style()
-    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    fig, ax = plt.subplots(figsize=(6.4, 3.4))
     labelled = [p for p in points if p.get("labelled", True)][:8]
-    rest = [p for p in points if p not in labelled]
+    labelled_arches = [p["arch"] for p in labelled]
+    if baseline and baseline not in labelled_arches:
+        labelled_arches = [baseline] + labelled_arches
+    colors = unique_arch_colors(labelled_arches)
     xs_f, ys_f = [], []
     for p in points:
         x = p.get(x_key)
@@ -45,7 +54,8 @@ def pareto(
         xs_f.append(float(x))
         ys_f.append(100.0 * float(y))
         arch = p["arch"]
-        color = arch_color(arch) if p in labelled or arch == baseline else GREY
+        is_lab = p in labelled or arch == baseline
+        color = colors.get(arch, GREY) if is_lab else GREY
         marker = "D" if estimated_marker and p.get("tokens_source") == "estimated" else "o"
         edge = BASELINE_EDGE if arch == baseline else color
         lw = 1.8 if arch == baseline else 0.8
@@ -58,10 +68,16 @@ def pareto(
             marker=marker,
             s=55,
             zorder=3 if arch == baseline else 2,
-            label=arch if p in labelled or arch == baseline else None,
+            label=arch if is_lab else None,
         )
-        if p in labelled or arch == baseline:
-            ax.annotate(arch, (x, 100.0 * float(y)), textcoords="offset points", xytext=(5, 4), fontsize=8)
+        if is_lab:
+            ax.annotate(
+                arch,
+                (x, 100.0 * float(y)),
+                textcoords="offset points",
+                xytext=(5, 4),
+                fontsize=10,
+            )
     if len(xs_f) >= 2:
         front = _frontier(xs_f, ys_f)
         if front:
@@ -73,10 +89,10 @@ def pareto(
     if xs_f and max(xs_f) / max(min(xs_f), 1e-9) > 10:
         ax.set_xscale("log")
     ax.set_title(title)
-    ax.text(0.0, 1.02, subtitle, transform=ax.transAxes, fontsize=9, color="#6b7280")
+    ax.text(0.0, 1.02, subtitle, transform=ax.transAxes, fontsize=10, color="#6b7280")
     handles, labels = ax.get_legend_handles_labels()
     if handles:
-        ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1.02, 0.5))
+        ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1.02, 0.5), fontsize=10)
     out.parent.mkdir(parents=True, exist_ok=True)
     save_svg(fig, out)
     plt.close(fig)
@@ -93,13 +109,14 @@ def per_type_dots(
 ) -> Path:
     """series: {arch, values: {type: (acc, lo, hi)}}"""
     apply_style()
-    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    fig, ax = plt.subplots(figsize=(6.4, 3.4))
     n_arch = len(series)
     width = 0.8 / max(n_arch, 1)
     x = np.arange(len(types))
+    colors = unique_arch_colors([s["arch"] for s in series])
     for i, s in enumerate(series):
         arch = s["arch"]
-        color = arch_color(arch)
+        color = colors.get(arch, GREY)
         offsets = x - 0.4 + width / 2 + i * width
         means, los, his = [], [], []
         for t in types:
@@ -128,13 +145,13 @@ def per_type_dots(
             capsize=2,
         )
     ax.set_xticks(x)
-    ax.set_xticklabels([t.replace("-", "-\n") for t in types], fontsize=8)
+    ax.set_xticklabels([t.replace("-", "-\n") for t in types], fontsize=10)
     ax.set_ylabel("accuracy (%)")
     ax.set_ylim(0, 100)
     ax.set_xlabel("question type")
     ax.set_title(title)
-    ax.text(0.0, 1.02, subtitle, transform=ax.transAxes, fontsize=9, color="#6b7280")
-    ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1.02, 0.5))
+    ax.text(0.0, 1.02, subtitle, transform=ax.transAxes, fontsize=10, color="#6b7280")
+    ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1.02, 0.5), fontsize=10)
     out.parent.mkdir(parents=True, exist_ok=True)
     save_svg(fig, out)
     plt.close(fig)

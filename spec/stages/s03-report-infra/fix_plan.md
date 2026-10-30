@@ -22,10 +22,21 @@ Prep follow-up decisions are in `brief.md` / `orchestration.md` / `plan.md`.
 | 2026-10-30 | Report recomputes stand-ins via `proxies_for` on the run's `config.yaml` | Some s02 manifests still list `dense=hash256` on F-FULL/F-NONE (pre-fix) | Avoids false PROXY tags on A01/A04. |
 
 ## Design approval
-- Status: pending Dmitry visual OK
-- Draft assets commit: (this implementation)
-- Asset hashes: pending after approval
+- Status: pending Dmitry visual OK (executor density/colour freeze proposed after r1; awaiting human)
+- Draft assets commit: (see HEAD after r1 fixes)
+- Asset hashes: pending after Dmitry approval (I13)
 
 ## Audit verdicts
-(none yet)
+| Round | Issue | Verdict | Evidence |
+|---|---|---|---|
+| planted-bug | 3 planted bugs | CONFIRMED caught | `audits/2026-10-30-planted-bug-test.md` |
+| r1 #1 | Holm overwrote McNemar `p` | CONFIRMED | A04 raw p=0.125 shown as 1.00; fixed: keep `p`, add `p_holm`, verdict on Holm |
+| r1 #2 | Labelled Pareto colour collisions | CONFIRMED | A09=A33 black; fixed via `unique_arch_colors` |
+| r1 #3 | Design unapproved (I13) | CONFIRMED | still pending Dmitry |
+| r1 #4 | Screenshot pack incomplete / wrong geometry | CONFIRMED | will recapture true viewports + section shots |
+| r1 #5 | Group report ~15 screens | CONFIRMED | PROXY collapsed, denser CSS, smaller figs |
+| r1 #6 | plot_lint hollow | CONFIRMED | now checks rules 1/3/4/8/9/11/13/14 subset |
+| r1 #7 | B=2000 vs brief B=10000 | CONFIRMED | switched report+registry to B=10000 |
+| r1 #8 | MDE floor 0.05 | NOTE — keep | documents floor so zero-discordant arms still show MDE |
+| r1 #9 | A07 PROXY under A01 baseline | REFUTED as defect | `proxies_for(config)` intentional |
 

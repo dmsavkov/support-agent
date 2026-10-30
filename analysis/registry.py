@@ -42,7 +42,7 @@ def row_from_run(path: Path, root: Path) -> dict:
     ]
     acc = metrics.get("accuracy")
     if labels:
-        _mean, lo, hi = bootstrap_ci(labels, B=2000, seed=0)
+        _mean, lo, hi = bootstrap_ci(labels, B=10000, seed=0)
         acc_ci = [lo, hi]
     else:
         acc_ci = None

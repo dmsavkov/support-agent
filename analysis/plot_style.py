@@ -17,6 +17,8 @@ _PALETTE = [
 ]
 
 # Stable arch → colour. A01–A46 covered; extras fall back by hash.
+# Within any single figure, use ``unique_arch_colors`` so ≤8 labelled
+# series never share a fill (palette length == max labelled count).
 ARCH_COLORS: dict[str, str] = {
     f"A{i:02d}": _PALETTE[(i - 1) % len(_PALETTE)] for i in range(1, 47)
 }
@@ -37,7 +39,9 @@ def apply_style() -> None:
             "font.size": 11,
             "axes.titlesize": 12,
             "axes.labelsize": 11,
-            "legend.fontsize": 9,
+            "legend.fontsize": 10,
+            "xtick.labelsize": 10,
+            "ytick.labelsize": 10,
             "svg.hashsalt": "fixed",
             "axes.spines.top": False,
             "axes.spines.right": False,
@@ -49,6 +53,33 @@ def arch_color(arch: str) -> str:
     if arch in ARCH_COLORS:
         return ARCH_COLORS[arch]
     return _PALETTE[sum(ord(c) for c in arch) % len(_PALETTE)]
+
+
+def unique_arch_colors(arches: list[str]) -> dict[str, str]:
+    """Assign distinct palette colours to a labelled set (≤ len(_PALETTE)).
+
+    Prefers each arch's ``ARCH_COLORS`` entry when free; otherwise the next
+    unused Okabe–Ito swatch. Same arch always maps the same way given the
+    same labelled set (deterministic order of ``arches``).
+    """
+    ordered = list(dict.fromkeys(arches))
+    if len(ordered) > len(_PALETTE):
+        ordered = ordered[: len(_PALETTE)]
+    used: set[str] = set()
+    out: dict[str, str] = {}
+    free = [c for c in _PALETTE]
+    for arch in ordered:
+        preferred = arch_color(arch)
+        if preferred not in used:
+            out[arch] = preferred
+            used.add(preferred)
+            continue
+        for cand in free:
+            if cand not in used:
+                out[arch] = cand
+                used.add(cand)
+                break
+    return out
 
 
 def fmt_acc(x: float | None) -> str:
