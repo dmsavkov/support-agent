@@ -23,8 +23,12 @@ Prep follow-up decisions are in `brief.md` / `orchestration.md` / `plan.md`.
 
 ## Design approval
 - Status: pending Dmitry visual OK (executor density/colour freeze proposed after r1; awaiting human)
-- Draft assets commit: (see HEAD after r1 fixes)
-- Asset hashes: pending after Dmitry approval (I13)
+- Draft assets commit: `209f029fa02a061d3ae523ba476802606b8d06ee`
+- Proposed asset hashes (I13 records these on Dmitry OK):
+  - `report.css` sha256 `3a56ebfea0f0c9a1af201d8298005041f660bbd330a36ca70b3630881d84642d`
+  - `template.html` sha256 `6459bad4dac816e1c12fbcbf392f5d0c4d2d2e2bf282cc3bd0197e948fc934cf`
+  - `toggle.js` sha256 `e6d58fd9e25af12f5a4ed1d106ac37a9059552142a8e8501b0c72108d2b3cb06`
+  - `plot_style.py` sha256 `1e220c294f4e3976570cf8abc7d1879265e8e65497d01673a3a13dfb40f6c36b`
 
 ## Audit verdicts
 | Round | Issue | Verdict | Evidence |
