@@ -47,6 +47,7 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] G6 trajectory: [G6 audit-trajectory](bc-092c6294-c8b0-5a80-818f-d7c05650c7dd) → **ADJUST** → choose **(b)**.
 - [done] Named harness: `ensure_room` always uses full `estimated` (no v2/write dir shrink) — G6 traj #2.
 - [done] G7 fake gate green (`G7-20261030_133141.json`).
+- [done] **Reader/writer model switch (human):** `nvidia/nemotron-3.5-super-vl:free` down → `nvidia/nemotron-3-ultra-550b-a55b:free` (paid fallback same id without `:free`). Judge unchanged. A13 `20261030_224413` aborted (VL TypeError on every qid); restart G7 debug8 on ultra. Cache keys change with model → expect cold writers.
 - **HUMAN GATE lifted for G7 debug8 only (2026-10-30 ~22:40Z):** with ~410 calls left (~540 used) and another bot sharing the cap, run **G7 debug8 fulls** (A13→A14→A15→A16→A20→A24). **Skip G8/G9 tonight** (CRUD cold A18 alone ≈432+; does not fit with headroom). Leave ≥100 calls for the other bot. A20 methods≡A15 — run for gate completeness but do **not** log as distinct Keep. After gate: experiment audit → trajectory. No val40.
 - [ ] G7 debug8 A13
 - [ ] G7 debug8 A14
