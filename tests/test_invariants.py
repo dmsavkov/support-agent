@@ -458,7 +458,8 @@ def test_check_gate_fails_on_current_results():
 
     if not (ROOT / "results" / "lme" / "A04").exists():
         pytest.skip("no results")
-    code, issues = evaluate_current(ROOT)
+    code, issues, checked = evaluate_current(ROOT)
     assert code != 0
+    assert isinstance(checked, dict)
     joined = "\n".join(issues)
     assert "A13" in joined or "A15" in joined or "A41" in joined

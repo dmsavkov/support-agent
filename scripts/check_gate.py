@@ -271,9 +271,10 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str, canary: bool =
 
 def evaluate_current(
     root: Path, *, arches: list[str] | None = None, canary: bool = False
-) -> tuple[int, list[str]]:
+) -> tuple[int, list[str], dict[str, str]]:
     arches = arches or [f"A{i:02d}" for i in range(1, 47)]
     issues: list[str] = []
+    checked: dict[str, str] = {}
     for arch in arches:
         cfg = load_run_config(root, arch)
         if cfg.get("placeholder"):
@@ -283,10 +284,11 @@ def evaluate_current(
         if path is None:
             issues.append(f"{arch}: no real success run")
             continue
+        checked[arch] = path.name
         # Auto-detect canary when the run itself is n=1 (or --canary was passed).
         run_n = len(load_run(path)["rows"])
         issues.extend(check_run(root, arch, path, mode="real", canary=canary or run_n < 8))
-    return (1 if blocking(issues) else 0), issues
+    return (1 if blocking(issues) else 0), issues, checked
 
 
 def evaluate_fake(root: Path, *, arches: list[str] | None = None) -> tuple[int, list[str]]:
@@ -342,10 +344,11 @@ def main() -> None:
     arches = args.arch
     if args.group:
         arches = GROUPS[args.group]
+    checked: dict[str, str] = {}
     if args.fake:
         code, issues = evaluate_fake(args.root, arches=arches)
     else:
-        code, issues = evaluate_current(args.root, arches=arches, canary=args.canary)
+        code, issues, checked = evaluate_current(args.root, arches=arches, canary=args.canary)
     out_dir = args.root / "results" / "lme" / "_gate"
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y%m%d_%H%M%S")
@@ -356,6 +359,7 @@ def main() -> None:
         "warnings": [issue for issue in issues if issue.startswith(WARN)],
         "group": label,
         "canary": args.canary,
+        "checked_runs": checked,
     }
     path = out_dir / f"{label}-{stamp}.json"
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

@@ -11,8 +11,8 @@
 - [done] Phase 1 code: emb/retrieve backends, EVREC `mode=proxy`, A47–A51/A72 configs, A22 `graph_walk`.
 - [done] EVREC debug8 table at `results/lme/_evrec/table.md` (0 API calls). A47=1.0 vs A06=0.5; A72=0.875 vs A07=0.75.
 - [partial] A22 EVREC-degraded under FakeLLM extracts — walk tested in unit tests; real write cache needed for a fair EVREC score (phase 3 / replay).
-- [ ] Planted-bug test for s04 auditors (orchestration.md) — deferred past r1; run before trusting r2 if r1 is not TRUSTWORTHY.
-- [ ] `check_gate` should record which run ids it checked (s02 audit #6).
+- [partial] Planted-bug checklist at `audits/2026-10-31-planted-bug-checklist.md`; automated A1/A2/A4 tests cover the planted cases for r1.
+- [done] `check_gate` payload includes `checked_runs` {arch: timestamp}.
 - [ ] D3 failure class: abstain-with-recall-hit (s02 audit #7).
 
 ## Deviations
