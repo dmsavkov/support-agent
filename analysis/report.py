@@ -781,10 +781,18 @@ def build_report(
         ev_rows = []
         for b in sorted(evrec_bundles, key=lambda x: x["arch"]):
             tag = b["manifest"].get("source_tag") or "EVREC"
-            score = b["metrics"].get("accuracy")
-            # mean recall@k over non-null
-            recalls = [r.get("recall_at_k") for r in b["rows"] if r.get("recall_at_k") is not None]
-            mean_r = sum(recalls) / len(recalls) if recalls else None
+            score = b["metrics"].get("evidence_recall")
+            if score is None:
+                # Legacy proxy runs may still store the rate under accuracy.
+                score = b["metrics"].get("accuracy")
+            mean_r = b["metrics"].get("recall_mean_non_abs")
+            if mean_r is None:
+                recalls = [
+                    r.get("recall_at_k")
+                    for r in b["rows"]
+                    if r.get("recall_at_k") is not None and not str(r.get("question_id") or "").endswith("_abs")
+                ]
+                mean_r = sum(recalls) / len(recalls) if recalls else None
             proxies = ", ".join(b.get("standins") or []) or "—"
             ev_rows.append(
                 [

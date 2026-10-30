@@ -147,6 +147,41 @@ def _map_ids(ids: list[str], mapping: dict[str, str]) -> list[str]:
     return [mapping.get(item, item) for item in ids]
 
 
+
+def _package_versions() -> dict[str, str | None]:
+    """Resolved versions for D1 deps (A4). Missing package → None."""
+    out: dict[str, str | None] = {}
+    for name in ("fastembed", "bm25s", "networkx", "spacy", "numpy", "onnxruntime"):
+        try:
+            from importlib.metadata import version
+
+            out[name] = version(name)
+        except Exception:
+            out[name] = None
+    return out
+
+
+def _model_ids(methods: dict) -> dict[str, str | None]:
+    from lme.emb import DENSE_MODEL, CrossEncoderReranker
+
+    store = methods.get("store") or ""
+    rank = methods.get("rank") or ""
+    dense_backend = (methods.get("dense_backend") or "hash256").lower()
+    rerank_backend = (methods.get("rerank_backend") or "overlap").lower()
+    dense_id = None
+    if store in {"C-DENSE", "C-HYBRID", "C-TIERS", "C-TREE"} and dense_backend in {"fastembed", "bge", "real"}:
+        dense_id = DENSE_MODEL
+    elif store in {"C-DENSE", "C-HYBRID", "C-TIERS", "C-TREE"}:
+        dense_id = "hash256"
+    rerank_id = None
+    if rank == "E-RERANK":
+        rerank_id = (
+            CrossEncoderReranker.model_id
+            if rerank_backend in {"crossencoder", "ce", "real", "fastembed"}
+            else "overlap"
+        )
+    return {"dense_model_id": dense_id, "rerank_model_id": rerank_id}
+
 def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[str] | None = None) -> Path:
     if mode not in {"fake", "real", "replay", "proxy"}:
         raise ConfigError("mode must be fake, real, replay, or proxy")
@@ -534,6 +569,18 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
     if mode == "proxy":
         metrics["source_tag"] = source_tag
         metrics["evidence_recall"] = metrics.get("accuracy")
+        # A2/A11: EVREC must not sit in the accuracy field.
+        for key in ("accuracy", "accuracy_all", "accuracy_scored"):
+            if key in metrics:
+                metrics[key] = None
+        if isinstance(metrics.get("by_type"), dict):
+            for cell in metrics["by_type"].values():
+                if isinstance(cell, dict) and "accuracy" in cell:
+                    cell["accuracy"] = None
+        if isinstance(metrics.get("by_ability"), dict):
+            for cell in metrics["by_ability"].values():
+                if isinstance(cell, dict) and "accuracy" in cell:
+                    cell["accuracy"] = None
     metrics["estimated_calls"] = estimated
     metrics["writer_calls"] = total_write.calls
     metrics["writer_parse_ok"] = total_write.parse_ok
@@ -590,8 +637,23 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         "judge_prompt": JUDGE_PROMPT_V,
         "proxies": proxies_for(methods),
         "source_tag": source_tag,
-        "dense_backend": methods.get("dense_backend") or "hash256",
-        "rerank_backend": methods.get("rerank_backend") or "overlap",
+        "package_versions": _package_versions(),
+        **{
+            k: v
+            for k, v in {
+                "dense_backend": (
+                    (methods.get("dense_backend") or "hash256")
+                    if (methods.get("store") or "") in {"C-DENSE", "C-HYBRID", "C-TIERS", "C-TREE"}
+                    else None
+                ),
+                "rerank_backend": (
+                    (methods.get("rerank_backend") or "overlap")
+                    if (methods.get("rank") or "") == "E-RERANK"
+                    else None
+                ),
+                **_model_ids(methods),
+            }.items()
+        },
         "placeholder": bool(cfg.get("placeholder")),
         "fallback_used": any_fallback,
         "question_ids": ids,

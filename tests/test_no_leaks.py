@@ -14,6 +14,7 @@ SCAN = [
     ROOT / "lme" / "write.py",
     ROOT / "lme" / "query.py",
     ROOT / "lme" / "units.py",
+    ROOT / "lme" / "pipeline.py",
 ]
 
 

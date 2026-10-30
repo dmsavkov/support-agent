@@ -19,7 +19,25 @@
 - BM25 path still uses the in-repo Okapi scorer in `lme/retrieve.py`, not the `bm25s` package named in METHODS-v0.2. Dense/rerank are fastembed as planned. Switch to bm25s only if an EVREC ablation shows a gap.
 
 ## Audit verdicts
-- (none yet)
+### 2026-10-31 · audit-experiment-results r1
+Source: `audits/2026-10-31-audit-experiment-results-r1.md` (sha256 530c9b89…). Verdict **TRUSTWORTHY WITH CAVEATS**. Blocking: none.
+
+| # | Severity | Disposition | Notes |
+|---|---|---|---|
+| #1 package/model ids in manifest | MAJOR | **CONFIRMED → fixed** | `package_versions`, `dense_model_id`, `rerank_model_id` now written on every run. Re-proxy not required for human stop; next proxy run will show them. |
+| #2 claim gate admits EVREC | MAJOR | **REFUTED (fixed post-snapshot)** | `_claim_ok` / `_is_evrec` reject `mode=proxy` and `source_tag` EVREC*; `test_evrec_mode_excluded_from_claims`. Auditor read HEAD before `fbf2bb7`. |
+| #3 BM25 ≠ bm25s | MAJOR | **CONFIRMED** | Keep deviation: Okapi + fastembed. A72 prediction + EVREC table updated. **Human decides** whether bm25s is required before phase 2. |
+| #4 metrics `accuracy` on EVREC | MAJOR | **CONFIRMED → fixed** | Proxy mode nulls `accuracy*` and keeps `evidence_recall`. |
+| #5 EXPERIMENTS before audit | MAJOR | **CONFIRMED** | Correction row `s04-phase1-evrec-screen-v2` cites this audit; old row left (append-only). |
+| #6 A22 FakeLLM not comparable | MAJOR | **CONFIRMED** | Separate “EVREC-degraded (not for ranking)” section in `table.md`. |
+| #7 mean recall includes ABS | MINOR | **CONFIRMED → fixed** | Table uses `recall_mean_non_abs`. |
+| #8 unused backend fields | MINOR | **CONFIRMED → fixed** | Manifest logs backends/model ids only when store/rank uses them (else null). |
+| #9 leak scan omits pipeline | NOTE | **CONFIRMED → fixed** | `pipeline.py` added to AST SCAN. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Phase 1 ready for **human review stop**. Do not start phase 2 until approved. |
+
+### Approvals pending human (phase-1 stop)
+- [ ] Approve D1 + EVREC screen for phase 2 (or list remaining BLOCKING fixes).
+- [ ] Decide #3: is in-repo Okapi BM25 acceptable for “real hybrid”, or must bm25s land first?
 
 ## Approvals
 - 2026-10-31 · Dmitry: phase 1 excludes the 2-layer tree (moved to phase 3).
@@ -35,4 +53,4 @@
 ## Phase 1 progress
 - Code + tests landed on `cursor/s04-phase1-d1-evrec-823a`.
 - Fake + proxy runs for A05–A08, A47–A51, A72, A22 (0 real calls).
-- Next: phase-1 `audit-experiment-results`, then **STOP for human review** before phase 2.
+- Phase-1 audit r1 done (WITH CAVEATS); CONFIRMED fixes landed. **STOP — waiting for human review** before phase 2.

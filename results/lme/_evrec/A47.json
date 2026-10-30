@@ -4,8 +4,10 @@
   "tag": "EVREC",
   "proxies": [],
   "evrec": 1.0,
-  "mean_recall_at_k": 0.875,
+  "mean_recall_at_k": 1.0,
   "n": 8,
   "dense_backend": "fastembed",
-  "rerank_backend": "overlap"
+  "rerank_backend": "overlap",
+  "mean_recall_at_k_non_abs": 1.0,
+  "mean_recall_at_k_all": 0.875
 }

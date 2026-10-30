@@ -1,6 +1,7 @@
 arch: A72
 parent: A07
-prediction: Real hybrid (bm25s + bge-small, RRF k=60) is the s04 retrieval baseline.
+prediction: Real hybrid (in-repo Okapi BM25 + fastembed bge-small, RRF k=60) is the
+  s04 retrieval baseline.
 data:
   setting: s
 budget:
