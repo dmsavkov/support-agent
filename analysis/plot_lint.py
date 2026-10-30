@@ -147,6 +147,36 @@ def lint_report_dir(report_dir: Path) -> list[str]:
         issues.append("no plot svgs found")
     for path in plots:
         issues.extend(lint_svg(path))
+        # Rule 2: Pareto should include CI whiskers (errorbar strokes), not bare markers only
+        if "pareto" in path.name:
+            text = path.read_text(encoding="utf-8")
+            # matplotlib errorbar draws vertical line paths; require several stroked paths
+            stroke_paths = text.count("stroke:")
+            if stroke_paths < 3:
+                issues.append(f"{path.name}: Pareto likely missing CI whiskers (rule 2)")
+
+    # Rule 4 risk: if each SVG remapped independently on a different labelled
+    # set, the same arch could get different colours. Flag when independent
+    # remaps of each file's arch set disagree for a shared arch.
+    arch_sets: dict[str, list[str]] = {}
+    for path in plots:
+        try:
+            root = ET.fromstring(path.read_text(encoding="utf-8"))
+        except ET.ParseError:
+            continue
+        arch_sets[path.name] = _labelled_arches(_svg_texts(root))
+    maps = {name: unique_arch_colors(sorted(arches)) for name, arches in arch_sets.items() if arches}
+    names = list(maps)
+    for i, n1 in enumerate(names):
+        for n2 in names[i + 1 :]:
+            common = set(maps[n1]) & set(maps[n2])
+            drift = {a: (maps[n1][a], maps[n2][a]) for a in common if maps[n1][a] != maps[n2][a]}
+            if drift:
+                # Only a problem if the labelled *sets* differ (independent remap).
+                if set(arch_sets[n1]) != set(arch_sets[n2]):
+                    issues.append(
+                        f"{n1} vs {n2}: independent colour remap would drift {drift} (rule 4)"
+                    )
     return issues
 
 

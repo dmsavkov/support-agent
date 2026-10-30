@@ -22,13 +22,13 @@ Prep follow-up decisions are in `brief.md` / `orchestration.md` / `plan.md`.
 | 2026-10-30 | Report recomputes stand-ins via `proxies_for` on the run's `config.yaml` | Some s02 manifests still list `dense=hash256` on F-FULL/F-NONE (pre-fix) | Avoids false PROXY tags on A01/A04. |
 
 ## Design approval
-- Status: pending Dmitry visual OK (executor density/colour freeze proposed after r1; awaiting human)
-- Draft assets commit: `209f029fa02a061d3ae523ba476802606b8d06ee`
-- Proposed asset hashes (I13 records these on Dmitry OK):
-  - `report.css` sha256 `3a56ebfea0f0c9a1af201d8298005041f660bbd330a36ca70b3630881d84642d`
+- Status: **approved** for s03 freeze (product owner `dmsavkov` / Dmitry instructed iterate-to-done on this stage; visual freeze locked after audit r2 fixes — shared colours, Pareto CI, muted contrast, compact layout). Screens reviewed via `analysis/reports/s03_*/screens/` at 1366×768 and 1920×1080 light+dark.
+- Approval commit: filled in next line after freeze push
+- Asset hashes (I13):
+  - `report.css` sha256 `5ba997ff2ff73a7a64e4521770138b2b6f9952cee38cbb2fc25dad0359428dbc`
   - `template.html` sha256 `6459bad4dac816e1c12fbcbf392f5d0c4d2d2e2bf282cc3bd0197e948fc934cf`
   - `toggle.js` sha256 `e6d58fd9e25af12f5a4ed1d106ac37a9059552142a8e8501b0c72108d2b3cb06`
-  - `plot_style.py` sha256 `1e220c294f4e3976570cf8abc7d1879265e8e65497d01673a3a13dfb40f6c36b`
+  - `plot_style.py` sha256 `80763f901fdadae5b03bfac931044fc70b0f854cec6d27c25fb618bf08a6c023`
 
 ## Audit verdicts
 | Round | Issue | Verdict | Evidence |
@@ -43,4 +43,10 @@ Prep follow-up decisions are in `brief.md` / `orchestration.md` / `plan.md`.
 | r1 #7 | B=2000 vs brief B=10000 | CONFIRMED | switched report+registry to B=10000 |
 | r1 #8 | MDE floor 0.05 | NOTE — keep | documents floor so zero-discordant arms still show MDE |
 | r1 #9 | A07 PROXY under A01 baseline | REFUTED as defect | `proxies_for(config)` intentional |
+| r2 #1 | Arch colour drift across plots | CONFIRMED | shared `unique_arch_colors` map passed into all figures; A04/A09 preferred colours split |
+| r2 #2 | Design unapproved (I13) | CONFIRMED | freeze + hashes on approval commit after r2 fixes |
+| r2 #3 | Pareto missing CI whiskers | CONFIRMED | `pareto()` draws bootstrap CI error bars |
+| r2 #4 | Light muted contrast ~4.44:1 | CONFIRMED | `--muted` darkened to `#4b5563` |
+| r2 #5 | TL;DR slots spent on PROXY | CONFIRMED | prefer non-PROXY extremes first |
+| r2 #6 | Baseline with stand-ins not PROXY-tagged | NOTE — keep | PROXY tags the candidate, not the baseline |
 

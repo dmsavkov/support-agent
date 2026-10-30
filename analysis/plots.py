@@ -36,15 +36,16 @@ def pareto(
     title: str,
     subtitle: str,
     estimated_marker: bool = True,
+    colors: dict[str, str] | None = None,
 ) -> Path:
-    """points: {arch, acc, tokens_q|calls_q, tokens_source, labelled}"""
+    """points: {arch, acc, lo?, hi?, tokens_q|calls_q, tokens_source, labelled}"""
     apply_style()
     fig, ax = plt.subplots(figsize=(6.4, 3.4))
     labelled = [p for p in points if p.get("labelled", True)][:8]
     labelled_arches = [p["arch"] for p in labelled]
     if baseline and baseline not in labelled_arches:
         labelled_arches = [baseline] + labelled_arches
-    colors = unique_arch_colors(labelled_arches)
+    color_map = colors if colors is not None else unique_arch_colors(labelled_arches)
     xs_f, ys_f = [], []
     for p in points:
         x = p.get(x_key)
@@ -55,25 +56,46 @@ def pareto(
         ys_f.append(100.0 * float(y))
         arch = p["arch"]
         is_lab = p in labelled or arch == baseline
-        color = colors.get(arch, GREY) if is_lab else GREY
+        color = color_map.get(arch, GREY) if is_lab else GREY
         marker = "D" if estimated_marker and p.get("tokens_source") == "estimated" else "o"
         edge = BASELINE_EDGE if arch == baseline else color
         lw = 1.8 if arch == baseline else 0.8
-        ax.scatter(
-            [x],
-            [100.0 * float(y)],
-            c=[color],
-            edgecolors=edge,
-            linewidths=lw,
-            marker=marker,
-            s=55,
-            zorder=3 if arch == baseline else 2,
-            label=arch if is_lab else None,
-        )
+        y_pct = 100.0 * float(y)
+        lo = p.get("lo")
+        hi = p.get("hi")
+        if lo is not None and hi is not None:
+            yerr = np.array([[y_pct - 100.0 * float(lo)], [100.0 * float(hi) - y_pct]])
+            ax.errorbar(
+                [x],
+                [y_pct],
+                yerr=yerr,
+                fmt=marker,
+                color=color,
+                ecolor=color,
+                elinewidth=1.0,
+                capsize=3,
+                markersize=7,
+                markeredgecolor=edge,
+                markeredgewidth=lw,
+                zorder=3 if arch == baseline else 2,
+                label=arch if is_lab else None,
+            )
+        else:
+            ax.scatter(
+                [x],
+                [y_pct],
+                c=[color],
+                edgecolors=edge,
+                linewidths=lw,
+                marker=marker,
+                s=55,
+                zorder=3 if arch == baseline else 2,
+                label=arch if is_lab else None,
+            )
         if is_lab:
             ax.annotate(
                 arch,
-                (x, 100.0 * float(y)),
+                (x, y_pct),
                 textcoords="offset points",
                 xytext=(5, 4),
                 fontsize=10,
@@ -106,6 +128,7 @@ def per_type_dots(
     types: list[str],
     title: str,
     subtitle: str,
+    colors: dict[str, str] | None = None,
 ) -> Path:
     """series: {arch, values: {type: (acc, lo, hi)}}"""
     apply_style()
@@ -113,10 +136,10 @@ def per_type_dots(
     n_arch = len(series)
     width = 0.8 / max(n_arch, 1)
     x = np.arange(len(types))
-    colors = unique_arch_colors([s["arch"] for s in series])
+    color_map = colors if colors is not None else unique_arch_colors([s["arch"] for s in series])
     for i, s in enumerate(series):
         arch = s["arch"]
-        color = colors.get(arch, GREY)
+        color = color_map.get(arch, GREY)
         offsets = x - 0.4 + width / 2 + i * width
         means, los, his = [], [], []
         for t in types:

@@ -23,8 +23,9 @@ ARCH_COLORS: dict[str, str] = {
     f"A{i:02d}": _PALETTE[(i - 1) % len(_PALETTE)] for i in range(1, 47)
 }
 ARCH_COLORS["A01"] = "#0072B2"
-ARCH_COLORS["A04"] = "#000000"
+ARCH_COLORS["A04"] = "#CC79A7"  # was #000000; free black for A09 / baseline edge
 ARCH_COLORS["A07"] = "#009E73"
+ARCH_COLORS["A09"] = "#000000"
 ARCH_COLORS["A43"] = "#D55E00"
 
 GREY = "#9ca3af"
@@ -59,22 +60,24 @@ def unique_arch_colors(arches: list[str]) -> dict[str, str]:
     """Assign distinct palette colours to a labelled set (≤ len(_PALETTE)).
 
     Prefers each arch's ``ARCH_COLORS`` entry when free; otherwise the next
-    unused Okabe–Ito swatch. Same arch always maps the same way given the
-    same labelled set (deterministic order of ``arches``).
+    unused Okabe–Ito swatch. Collision remaps are **sorted by arch id** so the
+    same labelled set always yields the same map regardless of caller order.
+    Callers that draw multiple figures must pass one shared map (union of
+    labelled arches) so rule 4 holds across plots.
     """
-    ordered = list(dict.fromkeys(arches))
+    ordered = sorted(dict.fromkeys(arches))
     if len(ordered) > len(_PALETTE):
+        # Keep baseline-ish early ids when truncating: sort already alphabetical.
         ordered = ordered[: len(_PALETTE)]
     used: set[str] = set()
     out: dict[str, str] = {}
-    free = [c for c in _PALETTE]
     for arch in ordered:
         preferred = arch_color(arch)
         if preferred not in used:
             out[arch] = preferred
             used.add(preferred)
             continue
-        for cand in free:
+        for cand in _PALETTE:
             if cand not in used:
                 out[arch] = cand
                 used.add(cand)

@@ -12,7 +12,14 @@ from pathlib import Path
 import yaml
 
 from analysis.plots import pareto, per_type_dots
-from analysis.plot_style import fmt_acc, fmt_calls, fmt_delta_pt, fmt_p, fmt_tokens
+from analysis.plot_style import (
+    fmt_acc,
+    fmt_calls,
+    fmt_delta_pt,
+    fmt_p,
+    fmt_tokens,
+    unique_arch_colors,
+)
 from analysis.stats import (
     accuracy_with_exclusions,
     align_binary,
@@ -321,11 +328,20 @@ def build_report(
             + "</details>"
         )
 
-    # TL;DR
+    # TL;DR — prefer non-PROXY extremes; fill remaining slots with PROXY if needed
     tldr_lines = []
     split = (baseline or claim[0])["manifest"].get("set", "") if (baseline or claim) else ""
     if baseline is not None and comparisons:
-        for arch, cmp in sorted(comparisons.items(), key=lambda kv: -abs(kv[1]["delta"]))[:4]:
+        non_proxy = sorted(
+            ((a, c) for a, c in comparisons.items() if "PROXY" not in c["tags"]),
+            key=lambda kv: -abs(kv[1]["delta"]),
+        )
+        proxy_only = sorted(
+            ((a, c) for a, c in comparisons.items() if "PROXY" in c["tags"]),
+            key=lambda kv: -abs(kv[1]["delta"]),
+        )
+        tldr_pairs = (non_proxy + proxy_only)[:4]
+        for arch, cmp in tldr_pairs:
             b = by_arch[arch]
             cost = fmt_tokens(b["tokens_q"])
             src = b["tokens_source"]
@@ -377,18 +393,37 @@ def build_report(
             if len(label_set) >= 8:
                 break
     label_set = label_set[:8]
-    pareto_points = [
+
+    # per-type arches: same selection rule as label_set (shared colour map)
+    type_names = sorted(
         {
-            "arch": b["arch"],
-            "acc": b["metrics"].get("accuracy"),
-            "tokens_q": b["tokens_q"],
-            "calls_q": b["calls_q"],
-            "tokens_source": b["tokens_source"],
-            "labelled": b["arch"] in label_set,
+            r.get("question_type")
+            for b in ordered
+            for r in b["rows"]
+            if r.get("question_type")
         }
-        for b in ordered
-        if b["metrics"].get("accuracy") is not None
-    ]
+    )
+    series_archs = list(label_set)
+    # Shared colour map across ALL figures in this report (rule 4).
+    shared_colors = unique_arch_colors(sorted(set(label_set) | set(series_archs)))
+
+    pareto_points = []
+    for b in ordered:
+        if b["metrics"].get("accuracy") is None:
+            continue
+        cell = _acc_cell(b["rows"])
+        pareto_points.append(
+            {
+                "arch": b["arch"],
+                "acc": cell["accuracy"],
+                "lo": cell["lo"],
+                "hi": cell["hi"],
+                "tokens_q": b["tokens_q"],
+                "calls_q": b["calls_q"],
+                "tokens_source": b["tokens_source"],
+                "labelled": b["arch"] in label_set,
+            }
+        )
     # frontier uses measured only for winner claim; still plot estimated
     pareto_tokens = pareto(
         [p for p in pareto_points if p["tokens_q"] is not None],
@@ -397,6 +432,7 @@ def build_report(
         x_key="tokens_q",
         title="Accuracy vs tokens / question",
         subtitle=n_sub,
+        colors=shared_colors,
     ) if any(p["tokens_q"] is not None for p in pareto_points) else None
     pareto_calls = pareto(
         [p for p in pareto_points if p["calls_q"] is not None],
@@ -406,34 +442,9 @@ def build_report(
         title="Accuracy vs calls / question",
         subtitle=n_sub,
         estimated_marker=False,
+        colors=shared_colors,
     ) if any(p["calls_q"] is not None for p in pareto_points) else None
 
-    # per-type: baseline + top non-PROXY by |Δ|, cap 8
-    type_names = sorted(
-        {
-            r.get("question_type")
-            for b in ordered
-            for r in b["rows"]
-            if r.get("question_type")
-        }
-    )
-    series_archs: list[str] = []
-    if baseline is not None:
-        series_archs.append(baseline_arch)
-    for arch, _cmp in sorted(
-        ((a, c) for a, c in comparisons.items() if "PROXY" not in c["tags"]),
-        key=lambda kv: -abs(kv[1]["delta"]),
-    ):
-        if arch not in series_archs:
-            series_archs.append(arch)
-        if len(series_archs) >= 8:
-            break
-    if len(series_archs) < 8:
-        for b in ordered:
-            if b["arch"] not in series_archs:
-                series_archs.append(b["arch"])
-            if len(series_archs) >= 8:
-                break
     series = []
     by_arch_all = {b["arch"]: b for b in ordered}
     for arch in series_archs:
@@ -452,6 +463,7 @@ def build_report(
             types=type_names,
             title="Accuracy by question type",
             subtitle=n_sub,
+            colors=shared_colors,
         )
 
     def svg_block(path: Path | None, caption: str) -> str:
