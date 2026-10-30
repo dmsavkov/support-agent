@@ -27,11 +27,18 @@ GROUPS = {
 }
 
 
+WARN = "WARN "
+
+
+def blocking(issues: list[str]) -> list[str]:
+    return [issue for issue in issues if not issue.startswith(WARN)]
+
+
 def load_pins(root: Path) -> dict[str, str]:
     path = root / "results" / "lme" / "gate_s02.json"
     if not path.exists():
         return {}
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def latest_real(root: Path, arch: str, *, setting: str | None = None, use_pin: bool = True) -> Path | None:
@@ -139,7 +146,7 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str, canary: bool =
                 child_p = run_dir / "prompts.md"
                 parent_p = parent_dir / "prompts.md"
                 if child_p.exists() and parent_p.exists():
-                    prompts_differ = child_p.read_text() != parent_p.read_text()
+                    prompts_differ = child_p.read_text(encoding="utf-8") != parent_p.read_text(encoding="utf-8")
             # G-SCORE: retrieval unchanged; attribution = confidence populated (method ran).
             # Answers may match parent when threshold never fires (A41 thr=0.05, conf≈0.94–1).
             is_score_abstain = bool(methods.get("score_abstain") or answer == "G-SCORE")
@@ -147,7 +154,10 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str, canary: bool =
                 r.get("confidence") is not None for r in rows
             )
             attributable_null = (is_prompt_format_ablation and prompts_differ) or score_conf_live
-            if query == "D-TIME" and same_ret:
+            # Only when D-TIME is the switch under test. A44 inherits D-TIME from A43
+            # and changes abstention, so identical retrieval there is expected.
+            parent_query = (load_run_config(root, parent).get("methods") or {}).get("query") or "D-RAW"
+            if query == "D-TIME" and parent_query != "D-TIME" and same_ret:
                 issues.append(f"{arch}: D-TIME retrieval identical to parent {parent}")
             elif same_ans and same_ret and not attributable_null:
                 issues.append(f"{arch}: answer+retrieval identical to parent {parent}")
@@ -180,9 +190,12 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str, canary: bool =
 
     non_abs = [r for r in rows if r.get("ability") != "ABS"]
     # Closed book often abstains on all non-abs items; that is an expected baseline.
-    # On n=1 canaries, 100% abstain is expected noise — still record for literacy.
+    # On n=1 canaries one abstention is not a rate: recorded as WARN, does not fail the gate.
     if methods.get("context") != "F-NONE" and non_abs and all(r.get("abstained") for r in non_abs):
-        issues.append(f"{arch}: abstain rate 100% on non-abs")
+        if canary and n_q == 1:
+            issues.append(f"{WARN}{arch}: abstained on the only canary question")
+        else:
+            issues.append(f"{arch}: abstain rate 100% on non-abs")
 
     write = methods.get("write") or "B-STOREALL"
     needs_write = (
@@ -201,7 +214,7 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str, canary: bool =
         wpath = run_dir / "writer.jsonl"
         if wpath.exists():
             length_rows = 0
-            for line in wpath.read_text().splitlines():
+            for line in wpath.read_text(encoding="utf-8").splitlines():
                 if not line.strip():
                     continue
                 rec = json.loads(line)
@@ -215,14 +228,14 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str, canary: bool =
             # writer.jsonl always written by new runner; old fakes may lack it
             pass
         if mode == "fake" and needs_write and wpath.exists():
-            n_lines = sum(1 for _ in wpath.read_text().splitlines() if _.strip())
+            n_lines = sum(1 for _ in wpath.read_text(encoding="utf-8").splitlines() if _.strip())
             if n_lines == 0 and w_calls > 0:
                 issues.append(f"{arch}: writer.jsonl empty")
 
     if (methods.get("query") or "D-RAW") != "D-RAW":
         qpath = run_dir / "query.jsonl"
         if qpath.exists():
-            plans = [json.loads(l) for l in qpath.read_text().splitlines() if l.strip()]
+            plans = [json.loads(l) for l in qpath.read_text(encoding="utf-8").splitlines() if l.strip()]
             non_null = sum(1 for p in plans if p.get("queries"))
             # Require ≥75% non-null plans (6/8 on debug8; 1/1 on canary).
             min_plans = max(1, (n_q * 3 + 3) // 4)
@@ -273,7 +286,7 @@ def evaluate_current(
         # Auto-detect canary when the run itself is n=1 (or --canary was passed).
         run_n = len(load_run(path)["rows"])
         issues.extend(check_run(root, arch, path, mode="real", canary=canary or run_n < 8))
-    return (1 if issues else 0), issues
+    return (1 if blocking(issues) else 0), issues
 
 
 def evaluate_fake(root: Path, *, arches: list[str] | None = None) -> tuple[int, list[str]]:
@@ -308,7 +321,7 @@ def evaluate_fake(root: Path, *, arches: list[str] | None = None) -> tuple[int, 
         if arch == "A36":
             parent = latest_fake(root, "A07")
             if parent and (path / "prompts.md").exists() and (parent / "prompts.md").exists():
-                if (path / "prompts.md").read_text() == (parent / "prompts.md").read_text():
+                if (path / "prompts.md").read_text(encoding="utf-8") == (parent / "prompts.md").read_text(encoding="utf-8"):
                     issues.append("A36: prompts.md identical to A07")
         if arch == "A24":
             # tree items should have level>=1 somewhere in write path; check metrics items
@@ -337,9 +350,15 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y%m%d_%H%M%S")
     label = args.group or ("fake" if args.fake else "all")
-    payload = {"ok": code == 0, "issues": issues, "group": label, "canary": args.canary}
+    payload = {
+        "ok": code == 0,
+        "issues": blocking(issues),
+        "warnings": [issue for issue in issues if issue.startswith(WARN)],
+        "group": label,
+        "canary": args.canary,
+    }
     path = out_dir / f"{label}-{stamp}.json"
-    path.write_text(json.dumps(payload, indent=2) + "\n")
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     for issue in issues:
         print(issue)
     print(f"wrote {path} issues={len(issues)}")
