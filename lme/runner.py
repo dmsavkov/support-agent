@@ -16,13 +16,14 @@ from lme.config import ConfigError, dump_config, history_path, load_run_config
 from lme.data import load_id_list, load_split
 from lme.judge_prompts import JUDGE_PROMPT_V, get_anscheck_prompt
 from lme.llm import Budget, BudgetExhausted, FakeLLM, OpenRouterLLM
-from lme.metrics import recall, summarize
+from lme.metrics import failure_class, recall, summarize
 from lme.parse import abstained, judge_label, parse_reader
 from lme.pipeline import estimate_calls, parse_confidence, proxies_for, run_pipeline
 from lme.prompts import ABSTAIN_TEXT, PROMPT_VERSIONS, SYSTEM_READER_V1
 from lme.write import WriteStats
 
 ROOT = Path(__file__).resolve().parents[1]
+VOLATILE_CONFIG_KEYS = {"prediction"}
 
 
 def _git_sha(root: Path) -> str:
@@ -32,12 +33,91 @@ def _git_sha(root: Path) -> str:
         return "unknown"
 
 
+def _git_dirty(root: Path) -> bool:
+    try:
+        out = subprocess.check_output(["git", "status", "--porcelain"], cwd=root, text=True)
+        return bool(out.strip())
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return False
+
+
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1 << 20), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _config_hash(cfg: dict) -> str:
+    cleaned = {key: value for key, value in cfg.items() if key not in VOLATILE_CONFIG_KEYS}
+    blob = json.dumps(cleaned, sort_keys=True, default=str)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def _prompt_sha256(messages: list[dict]) -> str:
+    blob = json.dumps(messages, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+class _AccountingLLM:
+    """Wraps an LLM, tagging each call with the current question_id for calls.jsonl."""
+
+    def __init__(self, inner) -> None:
+        self.inner = inner
+        self.question_id: str | None = None
+        self.calls: list[dict] = []
+
+    def __getattr__(self, name: str):
+        return getattr(self.inner, name)
+
+    def chat(self, messages: list[dict], **kwargs):
+        result = self.inner.chat(messages, **kwargs)
+        role = kwargs.get("role") or getattr(result, "role", "") or ""
+        configured = kwargs.get("model")
+        fallback_used = bool(configured and result.model and result.model != configured)
+        self.calls.append(
+            {
+                "question_id": self.question_id,
+                "stage": role,
+                "model": result.model,
+                "prompt_sha256": _prompt_sha256(messages),
+                "tokens_in": result.tokens_in,
+                "tokens_out": result.tokens_out,
+                "cached": bool(result.cached),
+                "latency_ms": result.latency_ms,
+                "fallback_used": fallback_used,
+            }
+        )
+        return result
+
+
+def _aggregate_call_maps(calls: list[dict], question_id: str) -> tuple[dict, dict, dict, dict]:
+    stages = ("write", "query", "read", "judge")
+    n_calls = {stage: 0 for stage in stages}
+    tokens_in = {stage: 0 for stage in stages}
+    tokens_out = {stage: 0 for stage in stages}
+    cache_hit = {stage: 0 for stage in stages}
+    null_tokens = False
+    for call in calls:
+        if call.get("question_id") != question_id:
+            continue
+        stage = call.get("stage") or ""
+        if stage not in n_calls:
+            continue
+        n_calls[stage] += 1
+        if call.get("cached"):
+            cache_hit[stage] += 1
+        tin, tout = call.get("tokens_in"), call.get("tokens_out")
+        if tin is None or tout is None:
+            null_tokens = True
+        else:
+            tokens_in[stage] += int(tin)
+            tokens_out[stage] += int(tout)
+    if null_tokens:
+        tokens_in = {stage: None for stage in stages}
+        tokens_out = {stage: None for stage in stages}
+    return n_calls, tokens_in, tokens_out, cache_hit
 
 
 def _new_run_dir(root: Path, output_root: str, arch: str) -> Path:
@@ -68,18 +148,18 @@ def _map_ids(ids: list[str], mapping: dict[str, str]) -> list[str]:
 
 
 def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[str] | None = None) -> Path:
-    if mode not in {"fake", "real"}:
-        raise ConfigError("mode must be fake or real")
+    if mode not in {"fake", "real", "replay"}:
+        raise ConfigError("mode must be fake, real, or replay")
     cfg = load_run_config(root, arch)
     methods = dict(cfg.get("methods") or {})
     if cfg.get("placeholder"):
         raise ConfigError(f"{arch} is placeholder; skip in gate")
-    if mode == "real" and not str(cfg.get("prediction") or "").strip():
-        raise ConfigError("real run refused: prediction is empty")
-    if mode == "real" and find_fake_success(root, arch) is None:
-        raise ConfigError("real run refused: no successful fake run for this architecture")
+    if mode in {"real", "replay"} and not str(cfg.get("prediction") or "").strip():
+        raise ConfigError("real/replay run refused: prediction is empty")
+    if mode in {"real", "replay"} and find_fake_success(root, arch) is None:
+        raise ConfigError("real/replay run refused: no successful fake run for this architecture")
     if not cfg["data"].get("setting"):
-        raise ConfigError("real/fake run refused: data.setting is missing")
+        raise ConfigError("real/fake/replay run refused: data.setting is missing")
 
     set_path = root / cfg["set"]
     hist_path = history_path(root, cfg)
@@ -105,6 +185,8 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         # Always reserve the full estimate. Shrinking when v2/write/ merely
         # *exists* under-reserved cold writers (~168) down to ~20 (G6 traj #2).
         ensure_room(day_path, daily_cap, estimated)
+    if mode == "replay":
+        os.environ["LME_REPLAY"] = "1"
 
     prompt_version = str((cfg.get("prompts") or {}).get("version") or "v1")
     if llm is None:
@@ -120,6 +202,8 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                 prompt_version=prompt_version,
             )
         )
+    accounted = _AccountingLLM(llm)
+    llm = accounted
 
     out = _new_run_dir(root, cfg["output_root"], arch)
     (out / "config.yaml").write_text(dump_config(cfg), encoding="utf-8")
@@ -139,6 +223,8 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
     base_seed = int(cfg.get("seed") or 42)
 
     for public, gold in pairs:
+        accounted.question_id = public.qid
+        q_call_start = len(accounted.calls)
         try:
             id_map = _session_id_map(public, gold)
             pipe = run_pipeline(
@@ -232,7 +318,7 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                 model=cfg["judge"]["model"],
                 max_tokens=int(cfg["judge"]["max_tokens"]),
                 role="judge",
-                temperature=float(cfg["budget"]["temperature"]),
+                temperature=0,
                 fallbacks=list(cfg["judge"].get("fallbacks") or []),
                 seed=base_seed,
                 prompt_version=prompt_version,
@@ -243,6 +329,8 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
 
             retrieved_remapped = list(pipe.assembled.session_ids)
             retrieved_original = _map_ids(retrieved_remapped, id_map)
+            ranked_remapped = list(pipe.ranked_session_ids)
+            ranked_original = _map_ids(ranked_remapped, id_map) if ranked_remapped else []
             # T21: recall null for full/oracle/none contexts.
             context_mode = methods.get("context")
             if context_mode in {"F-FULL", "F-ORACLE", "F-NONE"}:
@@ -250,6 +338,11 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
             else:
                 recall_at_k = recall(list(gold.answer_session_ids), retrieved_original)
 
+            n_calls, tokens_in, tokens_out, cache_hit = _aggregate_call_maps(
+                accounted.calls[q_call_start:], public.qid
+            )
+            # Persist ORIGINAL session ids for evidence/context/ranked so failure_class
+            # and recall share one id space. Remapped prompt ids kept for debug only.
             row = {
                 "question_id": public.qid,
                 "ability": gold.ability,
@@ -269,16 +362,23 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                 "confidence": conf,
                 "evidence_ids": list(gold.answer_session_ids),
                 "history_session_ids": list(gold.context_session_ids),
-                "reader_context_ids": retrieved_remapped,
-                "retrieved_session_ids": retrieved_remapped,
+                "reader_context_ids": retrieved_original,
+                "retrieved_session_ids": retrieved_original,
+                "ranked_session_ids": ranked_original,
+                "reader_context_ids_remapped": retrieved_remapped,
                 "retrieved_item_ids": list(pipe.assembled.item_ids),
                 "recall_at_k": recall_at_k,
                 "retrieval_empty": pipe.retrieval_empty,
                 "setting": cfg["data"]["setting"],
                 "fallback_used": reader_model != cfg["reader"]["model"] or judged.model != cfg["judge"]["model"],
                 "samples": samples_out if n_samples > 1 else None,
+                "calls": n_calls,
+                "tokens_in": tokens_in,
+                "tokens_out": tokens_out,
+                "cache_hit": cache_hit,
                 "error": None,
             }
+            row["failure_class"] = failure_class(row)
             reader_used = reader_model or reader_used
             judge_used = judged.model
             writer_used = cfg["writer"]["model"]
@@ -356,13 +456,17 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         with (out / "query.jsonl").open("w", encoding="utf-8") as handle:
             for row in query_rows:
                 handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    with (out / "calls.jsonl").open("w", encoding="utf-8") as handle:
+        for call in accounted.calls:
+            handle.write(json.dumps(call, ensure_ascii=False) + "\n")
 
     metrics = summarize(rows, context_mode=methods.get("context"))
-    http_calls = getattr(llm, "http_calls", 0)
-    real_calls = 0 if mode == "fake" else http_calls
+    inner = accounted.inner
+    http_calls = getattr(inner, "http_calls", 0)
+    real_calls = 0 if mode in {"fake", "replay"} else http_calls
     # Prefer HTTP count (T16); fall back to budget for older fakes.
     if mode == "real" and real_calls == 0:
-        real_calls = getattr(getattr(llm, "budget", None), "real_calls", 0)
+        real_calls = getattr(getattr(inner, "budget", None), "real_calls", 0)
     metrics["real_calls"] = real_calls
     metrics["estimated_calls"] = estimated
     metrics["writer_calls"] = total_write.calls
@@ -374,9 +478,15 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
     if mode == "real" and real_calls:
         add_calls(day_path, real_calls)
 
-    cache_hits = getattr(llm, "cache_hits", {}) or {}
+    cache_hits = getattr(inner, "cache_hits", {}) or {}
     if isinstance(cache_hits, int):
         cache_hits = {"write": cache_hits}
+    usage_captured = any(
+        call.get("tokens_in") is not None or call.get("tokens_out") is not None for call in accounted.calls
+    )
+    # FakeLLM reports 0 tokens; treat that as captured for fixture accounting tests.
+    if mode == "fake" and accounted.calls:
+        usage_captured = True
     manifest = {
         "status": status,
         "mode": mode,
@@ -386,8 +496,11 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         "n_questions": len(rows),
         "prediction": cfg.get("prediction") or "",
         "git_sha": _git_sha(root),
+        "git_dirty": _git_dirty(root),
         "data_version": cfg["data"]["version"],
         "data_sha256": _sha256(hist_path),
+        "split_sha256": _sha256(set_path),
+        "config_hash": _config_hash(cfg),
         "cache_key_prefix": cache_key_prefix(cfg),
         "estimated_calls": estimated,
         "created_at": datetime.now(timezone.utc).isoformat(),
@@ -401,6 +514,7 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         "real_calls": real_calls,
         "http_calls": http_calls,
         "cache_hits": cache_hits,
+        "usage_captured": usage_captured,
         "prompt_versions": {**PROMPT_VERSIONS, "prompt_version": prompt_version},
         "judge_prompt": JUDGE_PROMPT_V,
         "proxies": proxies_for(methods),
@@ -416,7 +530,7 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run one LongMemEval architecture")
     parser.add_argument("--arch", default="A02")
-    parser.add_argument("--mode", choices=("fake", "real"), required=True)
+    parser.add_argument("--mode", choices=("fake", "real", "replay"), required=True)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--qid", action="append", default=None, help="Optional canary question id(s)")
     args = parser.parse_args()

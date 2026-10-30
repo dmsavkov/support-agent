@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{{ title }}</title>
+<style>{{ css }}</style>
+</head>
+<body>
+<div class="layout">
+  <nav>
+    <div class="brand">LME report</div>
+    <a href="#tldr">TL;DR</a>
+    <a href="#accuracy">Accuracy</a>
+    <a href="#pareto">Pareto</a>
+    <a href="#per-type">Per-type</a>
+    <a href="#cost">Cost</a>
+    <a href="#fails">Where it fails</a>
+    <a href="#fixed">Fixed / broken</a>
+    <a href="#methods">Methods</a>
+    <a href="#cards">Question cards</a>
+    <a href="#proxy">Proxy / replay</a>
+    <a href="#provenance">Provenance</a>
+  </nav>
+  <main>
+    <div class="toolbar"><button type="button" id="theme-toggle">Theme</button></div>
+    <h1>{{ title }}</h1>
+    <p class="muted">Baseline <span class="mono">{{ baseline }}</span> · split <span class="mono">{{ split }}</span> · generated offline</p>
+
+    <section id="tldr" class="tldr">
+      <strong>TL;DR</strong>
+      {{ tldr_html }}
+      <p class="meta">Verdicts are rule-generated. Cost tags: measured vs ESTIMATED.</p>
+    </section>
+
+    <section id="accuracy">
+      <h2>Accuracy</h2>
+      <p class="muted">Sorted by accuracy (baseline pinned first). Cells show acc [lo, hi].</p>
+      {{ accuracy_table }}
+      <h3>Excl. label notes</h3>
+      <p class="muted">Drops ids in <span class="mono">sets/label_notes.json</span>.</p>
+      {{ accuracy_excl_table }}
+    </section>
+
+    <section id="pareto">
+      <h2>Pareto</h2>
+      {{ pareto_html }}
+    </section>
+
+    <section id="per-type">
+      <h2>Per-type</h2>
+      {{ per_type_html }}
+    </section>
+
+    <section id="cost">
+      <h2>Cost</h2>
+      {{ cost_table }}
+    </section>
+
+    <section id="fails">
+      <h2>Where it fails</h2>
+      {{ fails_table }}
+    </section>
+
+    <section id="fixed">
+      <h2>Fixed / broken</h2>
+      {{ fixed_html }}
+    </section>
+
+    <section id="methods">
+      <h2>Methods worked / didn't</h2>
+      {{ methods_table }}
+    </section>
+
+    <section id="cards">
+      <h2>Question cards</h2>
+      <p class="muted">Failures and fixed/broken only. Collapsed by default.</p>
+      {{ cards_html }}
+    </section>
+
+    <section id="proxy">
+      <h2>Proxy / replay</h2>
+      {{ proxy_html }}
+    </section>
+
+    <section id="provenance">
+      <h2>Provenance</h2>
+      {{ provenance_html }}
+    </section>
+  </main>
+</div>
+<script>{{ js }}</script>
+</body>
+</html>

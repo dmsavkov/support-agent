@@ -1,0 +1,3 @@
+# Headline report: full-context naive as baseline.
+pin: results/lme/gate_s02.json
+baseline: A01

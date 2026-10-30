@@ -1,0 +1,16 @@
+{"question_id": "q1", "stage": "read", "model": "m", "prompt_sha256": "x", "tokens_in": 1000, "tokens_out": 20, "cached": false, "latency_ms": 1.0, "fallback_used": false}
+{"question_id": "q1", "stage": "judge", "model": "m", "prompt_sha256": "x", "tokens_in": 50, "tokens_out": 1, "cached": false, "latency_ms": 1.0, "fallback_used": false}
+{"question_id": "q2", "stage": "read", "model": "m", "prompt_sha256": "x", "tokens_in": 1010, "tokens_out": 20, "cached": false, "latency_ms": 1.0, "fallback_used": false}
+{"question_id": "q2", "stage": "judge", "model": "m", "prompt_sha256": "x", "tokens_in": 50, "tokens_out": 1, "cached": false, "latency_ms": 1.0, "fallback_used": false}
+{"question_id": "q3", "stage": "read", "model": "m", "prompt_sha256": "x", "tokens_in": 1020, "tokens_out": 20, "cached": false, "latency_ms": 1.0, "fallback_used": false}
+{"question_id": "q3", "stage": "judge", "model": "m", "prompt_sha256": "x", "tokens_in": 50, "tokens_out": 1, "cached": false, "latency_ms": 1.0, "fallback_used": false}
+{"question_id": "q4", "stage": "read", "model": "m", "prompt_sha256": "x", "tokens_in": 1030, "tokens_out": 20, "cached": false, "latency_ms": 1.0, "fallback_used": false}
+{"question_id": "q4", "stage": "judge", "model": "m", "prompt_sha256": "x", "tokens_in": 50, "tokens_out": 1, "cached": false, "latency_ms": 1.0, "fallback_used": false}
+{"question_id": "370a8ff4", "stage": "read", "model": "m", "prompt_sha256": "x", "tokens_in": 1040, "tokens_out": 20, "cached": false, "latency_ms": 1.0, "fallback_used": false}
+{"question_id": "370a8ff4", "stage": "judge", "model": "m", "prompt_sha256": "x", "tokens_in": 50, "tokens_out": 1, "cached": false, "latency_ms": 1.0, "fallback_used": false}
+{"question_id": "0a995998", "stage": "read", "model": "m", "prompt_sha256": "x", "tokens_in": 1050, "tokens_out": 20, "cached": false, "latency_ms": 1.0, "fallback_used": false}
+{"question_id": "0a995998", "stage": "judge", "model": "m", "prompt_sha256": "x", "tokens_in": 50, "tokens_out": 1, "cached": false, "latency_ms": 1.0, "fallback_used": false}
+{"question_id": "q7", "stage": "read", "model": "m", "prompt_sha256": "x", "tokens_in": 1060, "tokens_out": 20, "cached": false, "latency_ms": 1.0, "fallback_used": false}
+{"question_id": "q7", "stage": "judge", "model": "m", "prompt_sha256": "x", "tokens_in": 50, "tokens_out": 1, "cached": false, "latency_ms": 1.0, "fallback_used": false}
+{"question_id": "q8", "stage": "read", "model": "m", "prompt_sha256": "x", "tokens_in": 1070, "tokens_out": 20, "cached": false, "latency_ms": 1.0, "fallback_used": false}
+{"question_id": "q8", "stage": "judge", "model": "m", "prompt_sha256": "x", "tokens_in": 50, "tokens_out": 1, "cached": false, "latency_ms": 1.0, "fallback_used": false}

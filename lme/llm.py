@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI
@@ -23,6 +24,10 @@ class LLMCallError(RuntimeError):
     pass
 
 
+class ReplayMiss(RuntimeError):
+    """Raised when LME_REPLAY=1 and the cache has no entry. Never hits the network."""
+
+
 @dataclass
 class LLMResult:
     text: str
@@ -32,6 +37,9 @@ class LLMResult:
     cached: bool = False
     max_tokens: int = 0
     role: str = ""
+    tokens_in: int | None = None
+    tokens_out: int | None = None
+    latency_ms: float | None = None
 
 
 @dataclass
@@ -44,6 +52,9 @@ class CallRecord:
     cached: bool
     real: bool
     seed: int | None = None
+    tokens_in: int | None = None
+    tokens_out: int | None = None
+    latency_ms: float | None = None
 
 
 class Budget:
@@ -136,6 +147,9 @@ class FakeLLM:
             cached=False,
             max_tokens=max_tokens,
             role=role,
+            tokens_in=0,
+            tokens_out=0,
+            latency_ms=0.0,
         )
         self.call_log.append(
             CallRecord(
@@ -147,6 +161,9 @@ class FakeLLM:
                 cached=False,
                 real=False,
                 seed=seed,
+                tokens_in=0,
+                tokens_out=0,
+                latency_ms=0.0,
             )
         )
         return result
@@ -269,26 +286,29 @@ class OpenRouterLLM:
         temp = self.temperature if temperature is None else temperature
         pver = prompt_version or self.prompt_version
         set_name = setting if setting is not None else self.setting
+        replay = os.environ.get("LME_REPLAY") == "1"
+        # Gate stays live for read/judge. Replay serves all roles from cache only.
+        read_from_cache = role in {"write", "query"} or (replay and role in {"write", "query", "read", "judge"})
+        # Write all roles so a later replay can hit; gate still does not read read/judge.
+        write_to_cache = role in {"write", "query", "read", "judge"}
         models = [model, *(fallbacks or [])]
         last_error: Exception | None = None
         for candidate in models:
-            use_cache = role in {"write", "query"}
-            cache_path = (
-                self._cache_path(
-                    model=candidate,
-                    role=role,
-                    messages=messages,
-                    max_tokens=max_tokens,
-                    temperature=temp,
-                    prompt_version=pver,
-                    setting=set_name,
-                )
-                if use_cache
-                else None
+            cache_path = self._cache_path(
+                model=candidate,
+                role=role,
+                messages=messages,
+                max_tokens=max_tokens,
+                temperature=temp,
+                prompt_version=pver,
+                setting=set_name,
             )
-            if cache_path is not None and cache_path.exists():
+            if read_from_cache and cache_path is not None and cache_path.exists():
                 data = json.loads(cache_path.read_text(encoding="utf-8"))
                 self.cache_hits[role] = self.cache_hits.get(role, 0) + 1
+                usage = data.get("usage") or {}
+                tokens_in = usage.get("prompt_tokens")
+                tokens_out = usage.get("completion_tokens")
                 result = LLMResult(
                     text=data["text"],
                     model=data.get("model") or candidate,
@@ -297,6 +317,9 @@ class OpenRouterLLM:
                     cached=True,
                     max_tokens=max_tokens,
                     role=role,
+                    tokens_in=tokens_in if tokens_in is None else int(tokens_in),
+                    tokens_out=tokens_out if tokens_out is None else int(tokens_out),
+                    latency_ms=0.0,
                 )
                 self.call_log.append(
                     CallRecord(
@@ -308,16 +331,29 @@ class OpenRouterLLM:
                         cached=True,
                         real=False,
                         seed=seed,
+                        tokens_in=result.tokens_in,
+                        tokens_out=result.tokens_out,
+                        latency_ms=result.latency_ms,
                     )
                 )
                 return result
+            if replay and read_from_cache:
+                raise ReplayMiss(f"cache miss role={role} model={candidate}")
             try:
                 result = self._call(candidate, messages, max_tokens, temp, seed=seed)
                 result.role = role
                 result.max_tokens = max_tokens
-                if cache_path is not None and cache_writable(
-                    role=role, text=result.text, finish_reason=result.finish_reason
+                if (
+                    write_to_cache
+                    and cache_path is not None
+                    and cache_writable(role=role, text=result.text, finish_reason=result.finish_reason)
                 ):
+                    usage_blob = None
+                    if result.tokens_in is not None or result.tokens_out is not None:
+                        usage_blob = {
+                            "prompt_tokens": result.tokens_in,
+                            "completion_tokens": result.tokens_out,
+                        }
                     cache_path.parent.mkdir(parents=True, exist_ok=True)
                     cache_path.write_text(
                         json.dumps(
@@ -329,6 +365,7 @@ class OpenRouterLLM:
                                 "max_tokens": max_tokens,
                                 "cache_schema": CACHE_SCHEMA,
                                 "setting": set_name,
+                                "usage": usage_blob,
                                 "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                             }
                         ),
@@ -344,6 +381,9 @@ class OpenRouterLLM:
                         cached=False,
                         real=result.real,
                         seed=seed,
+                        tokens_in=result.tokens_in,
+                        tokens_out=result.tokens_out,
+                        latency_ms=result.latency_ms,
                     )
                 )
                 return result
@@ -366,6 +406,7 @@ class OpenRouterLLM:
         last: Exception | None = None
         for _attempt in range(8):
             self.budget.before_call()
+            started = time.perf_counter()
             try:
                 response = self._create(model, messages, max_tokens, temperature, reasoning=True, seed=seed)
             except (APITimeoutError, APIConnectionError) as exc:
@@ -393,17 +434,24 @@ class OpenRouterLLM:
                     continue
                 else:
                     raise LLMCallError(str(exc)) from exc
+            latency_ms = (time.perf_counter() - started) * 1000.0
             self.budget.after_call()
             self.http_calls += 1
             choice = response.choices[0]
             message = choice.message
             used = getattr(response, "model", None) or model
             finish = getattr(choice, "finish_reason", None) or "stop"
+            usage = getattr(response, "usage", None)
+            tokens_in = getattr(usage, "prompt_tokens", None) if usage is not None else None
+            tokens_out = getattr(usage, "completion_tokens", None) if usage is not None else None
             return LLMResult(
                 text=_message_text(message),
                 model=str(used),
                 real=True,
                 finish_reason=str(finish),
+                tokens_in=int(tokens_in) if tokens_in is not None else None,
+                tokens_out=int(tokens_out) if tokens_out is not None else None,
+                latency_ms=latency_ms,
             )
         raise LLMCallError(str(last))
 
