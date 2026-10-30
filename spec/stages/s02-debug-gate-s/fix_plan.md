@@ -44,8 +44,24 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] Named harness: gate Reading B also covers `G-COT`/`G-VERBAL`/`verbal` (prompts≠parent) and `G-SCORE` when `confidence` populated.
 - [done] Re-gate G6 `G6-20261030_132448.json` ok.
 - [done] G6 experiment audit: [G6 audit-experiment-results](bc-43a01475-5ac6-528b-b223-f48cc4ccef57) → **TRUSTWORTHY WITH CAVEATS**, blocking none.
-- [ ] G6 trajectory (in flight) → then G7.
-- **Budget gate for G7:** day count=212 → remaining **738** < 1.5×536=804 (and ≪ 2×1072). **Do not start G7 fulls today.** After G6 trajectory CONTINUE: (1) optional G7 fake smoke / canary-only if remaining ≥ canary cost and named here; (2) **UTC midnight reset → G7 canary→full→gate→audits**. Never pin `20261028/29_*` writer folders.
+- [done] G6 trajectory: [G6 audit-trajectory](bc-092c6294-c8b0-5a80-818f-d7c05650c7dd) → **ADJUST** → choose **(b)**.
+- [done] Named harness: `ensure_room` always uses full `estimated` (no v2/write dir shrink) — G6 traj #2.
+- [done] G7 fake gate green (`G7-20261030_133141.json`).
+- [ ] G7 canaries only today (~126; live est ~21/arch) → inspect truncation/`finish_reason` → **no fulls**.
+- [ ] **UTC reset → G7 fulls** using live est ~888–1008 (not brief 536); need remaining ≥ 1.5× live. Never pin `20261028/29_*`.
+
+### Trajectory dispositions — G6 2026-10-30 ([G6 audit-trajectory](bc-092c6294-c8b0-5a80-818f-d7c05650c7dd))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 No headroom for G7 fulls | MAJOR | **CONFIRMED** | No fulls today; ADJUST (b) canaries only. |
+| #2 ensure_room under-reserves | MAJOR | **CONFIRMED** | Fixed: always full estimate. |
+| #3 Brief G7 est 536 stale | MAJOR | **CONFIRMED** | Plan from live ~888–1008 / canary×8. |
+| #4 G6 answers≡A07 | NOTE | **CONFIRMED** | Ledger already notes nulls. |
+| #5 Pre-v2 write cache on disk | NOTE | **CONFIRMED** | Leave; runner uses v2. |
+| #6 A28 thrash history | NOTE | **CONFIRMED** | Keep 1 canary→1 full on G7. |
+| #7 HANDOFF stale open | MINOR | **CONFIRMED** | Refresh later; don’t block. |
+| #8 Estimator first-qid only | MINOR | **CONFIRMED** | Prefer runner prints (conservative). |
+| Overall | — | **ADJUST → (b)** | Canaries today; fulls after UTC reset. |
 
 ### Audit dispositions — G6 2026-10-30 ([G6 audit-experiment-results](bc-43a01475-5ac6-528b-b223-f48cc4ccef57))
 | ID | Severity | Verdict | Disposition |
