@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from lme.artifacts import find_fake_success
-from lme.budget_day import add_calls, ensure_room
+from lme.budget_day import DEFAULT_APPROVALS_FILE, add_calls, day_file, ensure_room, per_run_cap
 from lme.config import ConfigError, dump_config, history_path, load_run_config
 from lme.data import load_id_list, load_split
 from lme.judge_prompts import JUDGE_PROMPT_V, get_anscheck_prompt
@@ -176,15 +176,20 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         flush=True,
     )
 
-    budget = Budget(int(cfg["budget"]["max_calls"]))
-    day_path = root / cfg.get("cache_root", "cache") / "budget_day.json"
+    run_cap = per_run_cap(int(cfg["budget"]["max_calls"]), estimated)
+    print(f"per_run_cap={run_cap}", flush=True)
+    budget = Budget(run_cap)
+    day_path = day_file(root, cfg["budget"])
+    approvals_path = root / str(cfg["budget"].get("approvals_file") or DEFAULT_APPROVALS_FILE)
     daily_cap = int(cfg["budget"].get("daily_cap") or 950)
+    soft_cap = cfg["budget"].get("soft_cap")
+    soft_cap = int(soft_cap) if soft_cap is not None else None
     # T03: v2 cache root only.
     cache_dir = root / cfg.get("cache_root", "cache") / "llm" / cfg["data"]["setting"] / "v2"
     if mode == "real":
         # Always reserve the full estimate. Shrinking when v2/write/ merely
         # *exists* under-reserved cold writers (~168) down to ~20 (G6 traj #2).
-        ensure_room(day_path, daily_cap, estimated)
+        ensure_room(day_path, daily_cap, estimated, soft_cap=soft_cap, approvals_path=approvals_path)
     if mode == "replay":
         os.environ["LME_REPLAY"] = "1"
 

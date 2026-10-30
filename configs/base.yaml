@@ -11,8 +11,14 @@ data:
 set: sets/debug8.json
 seed: 42
 budget:
+  # Floor for the per-run kill switch; the runner raises it to 1.5 × estimate.
   max_calls: 20
   daily_cap: 950
+  # Above soft_cap a day needs a human approval line in fix_plan.md and an entry
+  # in approvals_file ({"YYYY-MM-DD": cap}). Both files are committed.
+  soft_cap: 750
+  day_file: results/lme/_budget/budget_day.json
+  approvals_file: results/lme/_budget/approvals.json
   temperature: 0
 reader:
   model: nvidia/nemotron-3.5-super-vl:free
