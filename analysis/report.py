@@ -340,6 +340,48 @@ def build_report(
             + "</details>"
         )
 
+    # Per-type + abstention matrix (brief §2); primary arches only to stay compact
+    type_names_early = sorted(
+        {
+            r.get("question_type")
+            for b in ordered
+            for r in b["rows"]
+            if r.get("question_type")
+        }
+    )
+    type_headers = ["arch"] + [t.replace("-", "‑") for t in type_names_early] + ["abstention"]
+    type_rows: list[list[str]] = []
+    primary_arch_set = {baseline_arch} | {
+        a for a, c in comparisons.items() if "PROXY" not in c["tags"]
+    }
+    if not comparisons and baseline is not None:
+        primary_arch_set = {baseline_arch}
+    for b in ordered:
+        if b["arch"] not in primary_arch_set and comparisons:
+            continue
+        cells = [f'<span class="mono">{b["arch"]}</span>']
+        for t in type_names_early:
+            subset = [r for r in b["rows"] if r.get("question_type") == t]
+            cell = _acc_cell(subset) if subset else {"accuracy": None}
+            cells.append(fmt_acc(cell["accuracy"]))
+        abs_rows = [r for r in b["rows"] if str(r.get("question_id") or "").endswith("_abs")]
+        if abs_rows:
+            abs_ok = sum(1 for r in abs_rows if r.get("error") is None and r.get("judge_label") is True)
+            cells.append(f"{abs_ok}/{len(abs_rows)}")
+        else:
+            cells.append("—")
+        type_rows.append(cells)
+    if type_rows and type_names_early:
+        accuracy_table += (
+            "<h3>By question type</h3>"
+            + _table(
+                type_headers,
+                type_rows,
+                caption="Primary (non-PROXY) arches; abstention = correct/n on _abs items.",
+                baseline_idx=0 if baseline is not None else None,
+            )
+        )
+
     # TL;DR — prefer non-PROXY extremes; fill remaining slots with PROXY if needed
     tldr_lines = []
     split = (baseline or claim[0])["manifest"].get("set", "") if (baseline or claim) else ""
@@ -633,25 +675,24 @@ def build_report(
     else:
         methods_table = "<p class=\"muted\">No comparisons.</p>"
 
-    # Cards: failures + fixed/broken
+    def _row_ok(r: dict) -> bool:
+        return r.get("error") is None and r.get("judge_label") is True
+
+    # Cards: failure_class failures + fixed/broken vs baseline (not bare abstained)
     card_ids: set[str] = set()
     if baseline is not None:
         base_map = {r["question_id"]: r for r in baseline["rows"]}
         for b in ordered:
             for r in b["rows"]:
-                wrong = r.get("error") is not None or r.get("judge_label") is False or r.get("abstained")
-                if wrong:
+                if failure_class(r) is not None:
                     card_ids.add(r["question_id"])
                 o = base_map.get(r["question_id"])
-                if o:
-                    a_ok = r.get("error") is None and r.get("judge_label") is True
-                    b_ok = o.get("error") is None and o.get("judge_label") is True
-                    if a_ok != b_ok:
-                        card_ids.add(r["question_id"])
+                if o and _row_ok(r) != _row_ok(o):
+                    card_ids.add(r["question_id"])
     else:
         for b in ordered:
             for r in b["rows"]:
-                if r.get("error") is not None or r.get("judge_label") is False:
+                if failure_class(r) is not None:
                     card_ids.add(r["question_id"])
 
     # group by type
@@ -722,13 +763,19 @@ def build_report(
                 config_hash = hashlib.sha256(cfg_path.read_bytes()).hexdigest()
         return {
             "run_id": f"{b['arch']}/{b['timestamp']}",
+            "arch": b["arch"],
+            "mode": manifest.get("mode"),
+            "setting": manifest.get("setting"),
             "config_hash": config_hash,
             "git_sha": manifest.get("git_sha"),
             "git_dirty": manifest.get("git_dirty"),
             "split_sha256": split_sha,
+            "reader_model": manifest.get("reader_model"),
             "judge_model": manifest.get("judge_model"),
             "judge_prompt": manifest.get("judge_prompt"),
             "tokens_source": b["tokens_source"],
+            "standins": list(b.get("standins") or []),
+            "proxy": bool(b.get("proxy")),
         }
 
     provenance = {

@@ -63,4 +63,8 @@ Prep follow-up decisions are in `brief.md` / `orchestration.md` / `plan.md`.
 | r4 #2 | Provenance null split_sha256/config_hash | CONFIRMED | fill from set file / config.yaml bytes |
 | r4 #3 | plot_lint missing bbox rule 7 | CONFIRMED keep MINOR | out of blocking path |
 | r4 #4 | bootstrap CI order sensitivity | NOTE — keep | pins freeze row order; I1 holds |
+| r5 #1 | Correct `_abs` abstention in failure cards | CONFIRMED | cards use `failure_class is not None` ∪ fixed/broken |
+| r5 #2 | Accuracy table missing per-type columns | CONFIRMED | added “By question type” matrix under Accuracy |
+| r5 #3 | Provenance omits arch/setting/reader | CONFIRMED | fields added to provenance export |
+| r5 #4 | plot_lint bbox rule 7 | CONFIRMED keep MINOR | residual |
 

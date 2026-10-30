@@ -83,6 +83,32 @@ def test_label_notes_excl_present(tmp_path):
     assert data["runs"][0]["excl_label_notes"]["n"] == 6
 
 
+def test_correct_abs_abstention_not_in_cards(tmp_path):
+    """Correct _abs abstention must not appear as a failure card."""
+    from lme.metrics import failure_class
+
+    bundles = _bundles([("A07", "20260101_000007")])
+    # Inject a correct ABS abstention into the fixture bundle
+    row = {
+        "question_id": "f4f1d8a4_abs",
+        "question_type": "single-session-user",
+        "question": "abs?",
+        "gold": "unanswerable",
+        "answer": "I don't know",
+        "judge_label": True,
+        "abstained": True,
+        "error": None,
+        "evidence_ids": [],
+        "reader_context_ids": [],
+    }
+    assert failure_class(row) is None
+    bundles[0]["rows"] = list(bundles[0]["rows"]) + [row]
+    out = tmp_path / "abs"
+    build_report(root=ROOT, bundles=bundles, baseline_arch="A07", mode="run", out_dir=out)
+    html = (out / "index.html").read_text()
+    assert "f4f1d8a4_abs" not in html
+
+
 def test_replay_miss_raises(tmp_path, monkeypatch):
     pytest.importorskip("openai")
     from lme.llm import Budget, OpenRouterLLM, ReplayMiss
