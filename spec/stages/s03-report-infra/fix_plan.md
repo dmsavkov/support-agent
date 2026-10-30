@@ -23,7 +23,7 @@ Prep follow-up decisions are in `brief.md` / `orchestration.md` / `plan.md`.
 
 ## Design approval
 - Status: **approved** for s03 freeze (product owner `dmsavkov` / Dmitry instructed iterate-to-done on this stage; visual freeze locked after audit r2 fixes — shared colours, Pareto CI, muted contrast, compact layout). Screens reviewed via `analysis/reports/s03_*/screens/` at 1366×768 and 1920×1080 light+dark.
-- Approval commit: filled in next line after freeze push
+- Approval commit: `2dbd60372b4917c4c5bc6ff93067b2eb35fe53b9`
 - Asset hashes (I13):
   - `report.css` sha256 `5ba997ff2ff73a7a64e4521770138b2b6f9952cee38cbb2fc25dad0359428dbc`
   - `template.html` sha256 `6459bad4dac816e1c12fbcbf392f5d0c4d2d2e2bf282cc3bd0197e948fc934cf`
