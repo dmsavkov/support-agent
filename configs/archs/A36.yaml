@@ -1,6 +1,6 @@
 arch: A36
 parent: A07
-prediction: Question-last recite remains default; this row marks the ablation slot.
+prediction: Question-first (no question-last recite) vs A07 default.
 data:
   setting: s
 budget:
@@ -13,6 +13,6 @@ methods:
   rank: E-RRF
   k: 5
   pool: 50
-  recite: true
+  recite: false
   order: relevance
   answer: G-DIRECT

@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import json
 import re
+from dataclasses import dataclass, field
 from typing import Any
 
 from lme.prompts import (
     CRUD_V1,
     EXTRACT_V1,
     REFLECT_V1,
-    SUMMARY_V1,
     BATCH_EXTRACT_V1,
 )
 from lme.types import MemoryItem, PublicInstance, Session
@@ -18,6 +18,16 @@ from lme.units import facts_to_items, rounds_to_items, sessions_to_items, turns_
 
 _JSON_OBJ = re.compile(r"\{.*\}", re.DOTALL)
 _JSON_LIST = re.compile(r"\[.*\]", re.DOTALL)
+
+
+@dataclass
+class WriteStats:
+    calls: int = 0
+    parse_ok: int = 0
+    parse_fail: int = 0
+    items_out: int = 0
+    truncated: int = 0
+    records: list[dict] = field(default_factory=list)
 
 
 def _parse_json(text: str) -> Any:
@@ -32,6 +42,30 @@ def _parse_json(text: str) -> Any:
             return json.loads(match.group(0))
         except json.JSONDecodeError:
             return None
+
+
+def _note_call(stats: WriteStats, result, *, method: str, parse_ok: bool, n_items: int = 0) -> None:
+    stats.calls += 1
+    finish = getattr(result, "finish_reason", "stop") or "stop"
+    if finish == "length":
+        stats.truncated += 1
+    if parse_ok:
+        stats.parse_ok += 1
+    else:
+        stats.parse_fail += 1
+    stats.records.append(
+        {
+            "method": method,
+            "model_used": getattr(result, "model", None),
+            "max_tokens": getattr(result, "max_tokens", None),
+            "finish_reason": finish,
+            "text": getattr(result, "text", ""),
+            "parse_ok": parse_ok,
+            "n_items": n_items,
+            "cached": bool(getattr(result, "cached", False)),
+            "role": "write",
+        }
+    )
 
 
 def _numbered_turns(session: Session) -> str:
@@ -50,7 +84,29 @@ def _session_blob(session: Session) -> str:
     return "\n".join(lines)
 
 
-def extract_session_facts(llm, session: Session, *, model: str, max_tokens: int, temperature: float) -> list[dict]:
+def _token_set(text: str) -> set[str]:
+    return set(re.findall(r"[a-z0-9]+", (text or "").lower()))
+
+
+def _topk_related_facts(store: list[MemoryItem], fact_text: str, *, k: int = 20) -> list[MemoryItem]:
+    q = _token_set(fact_text)
+    scored = []
+    for item in store:
+        toks = _token_set(item.value)
+        scored.append((len(q & toks), item))
+    scored.sort(key=lambda pair: (-pair[0], pair[1].item_id))
+    return [item for _score, item in scored[:k]]
+
+
+def extract_session_facts(
+    llm,
+    session: Session,
+    *,
+    model: str,
+    max_tokens: int,
+    temperature: float,
+    stats: WriteStats,
+) -> list[dict]:
     prompt = EXTRACT_V1.format(session_date=session.date_label, turns_numbered=_numbered_turns(session))
     result = llm.chat(
         [{"role": "user", "content": prompt}],
@@ -59,9 +115,12 @@ def extract_session_facts(llm, session: Session, *, model: str, max_tokens: int,
         role="write",
         temperature=temperature,
     )
-    data = _parse_json(result.text) or {}
+    data = _parse_json(result.text)
+    ok = data is not None
     facts = data.get("facts") if isinstance(data, dict) else None
-    return list(facts) if isinstance(facts, list) else []
+    facts_list = list(facts) if isinstance(facts, list) else []
+    _note_call(stats, result, method="extract", parse_ok=ok, n_items=len(facts_list))
+    return facts_list
 
 
 def batch_extract_facts(
@@ -72,6 +131,7 @@ def batch_extract_facts(
     max_tokens: int,
     temperature: float,
     batch_n: int = 5,
+    stats: WriteStats,
 ) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {session.session_id: [] for session in sessions}
     for start in range(0, len(sessions), batch_n):
@@ -89,17 +149,20 @@ def batch_extract_facts(
             role="write",
             temperature=temperature,
         )
-        data = _parse_json(result.text) or {}
+        data = _parse_json(result.text)
+        ok = data is not None
         grouping = data.get("sessions") if isinstance(data, dict) else None
-        if not isinstance(grouping, dict):
-            continue
-        allowed = {session.session_id for session in batch}
-        for sid, payload in grouping.items():
-            if sid not in allowed:
-                continue
-            facts = payload.get("facts") if isinstance(payload, dict) else None
-            if isinstance(facts, list):
-                out[sid] = facts
+        n_items = 0
+        if isinstance(grouping, dict):
+            allowed = {session.session_id for session in batch}
+            for sid, payload in grouping.items():
+                if sid not in allowed:
+                    continue
+                facts = payload.get("facts") if isinstance(payload, dict) else None
+                if isinstance(facts, list):
+                    out[sid] = facts
+                    n_items += len(facts)
+        _note_call(stats, result, method="batch_extract", parse_ok=ok, n_items=n_items)
     return out
 
 
@@ -111,8 +174,8 @@ def summarize_sessions(
     max_tokens: int,
     temperature: float,
     batch_n: int = 5,
+    stats: WriteStats,
 ) -> dict[str, str]:
-    """Batch N sessions per call; return one summary string per session id."""
     out: dict[str, str] = {}
     for start in range(0, len(sessions), batch_n):
         batch = sessions[start : start + batch_n]
@@ -132,15 +195,19 @@ def summarize_sessions(
             role="write",
             temperature=temperature,
         )
-        data = _parse_json(result.text) or {}
+        data = _parse_json(result.text)
+        ok = data is not None
         grouping = data.get("sessions") if isinstance(data, dict) else None
+        n_items = 0
         if isinstance(grouping, dict):
             for session in batch:
                 text = grouping.get(session.session_id)
                 out[session.session_id] = str(text).strip() if text else f"{session.date_label}: (empty summary)"
+                n_items += 1
         else:
             for session in batch:
                 out[session.session_id] = f"{session.date_label}: (empty summary)"
+        _note_call(stats, result, method="summary", parse_ok=ok, n_items=n_items)
     return out
 
 
@@ -155,10 +222,19 @@ def apply_crud(
     max_tokens: int,
     temperature: float,
     validity: bool,
+    stats: WriteStats,
 ) -> list[MemoryItem]:
     if not new_facts:
         return store
-    existing = "\n".join(f"{item.item_id}: {item.value}" for item in store[-20:])
+    # T30: retrieve related existing facts instead of a hard first-40 slice.
+    related: list[MemoryItem] = []
+    seen: set[str] = set()
+    for fact in new_facts:
+        for item in _topk_related_facts(store, str(fact.get("text") or ""), k=20):
+            if item.item_id not in seen:
+                seen.add(item.item_id)
+                related.append(item)
+    existing = "\n".join(f"{item.item_id}: {item.value}" for item in related[:40])
     new_block = "\n".join(f"{i}: {fact.get('text')}" for i, fact in enumerate(new_facts))
     prompt = CRUD_V1.format(date=session.date_label, existing=existing or "(none)", new=new_block)
     result = llm.chat(
@@ -168,8 +244,10 @@ def apply_crud(
         role="write",
         temperature=temperature,
     )
-    data = _parse_json(result.text) or {}
+    data = _parse_json(result.text)
+    ok = data is not None
     ops = data.get("ops") if isinstance(data, dict) else None
+    _note_call(stats, result, method="crud", parse_ok=ok, n_items=len(ops) if isinstance(ops, list) else 0)
     if not isinstance(ops, list):
         return store + facts_to_items(new_facts, session, original_session_id)
     by_id = {item.item_id: item for item in store}
@@ -217,10 +295,13 @@ def reflect_items(
     model: str,
     max_tokens: int,
     temperature: float,
+    stats: WriteStats,
 ) -> list[MemoryItem]:
     if not items:
         return items
-    sample = items[:40]
+    # Sample by token overlap against a join of recent facts (not a hard head slice alone).
+    seed = " ".join(item.value for item in items[-10:])
+    sample = _topk_related_facts(items, seed, k=40) or items[:40]
     blob = "\n".join(f"- {item.item_id}: {item.value}" for item in sample)
     prompt = REFLECT_V1.format(facts=blob)
     result = llm.chat(
@@ -230,8 +311,10 @@ def reflect_items(
         role="write",
         temperature=temperature,
     )
-    data = _parse_json(result.text) or {}
+    data = _parse_json(result.text)
+    ok = data is not None
     notes = data.get("notes") if isinstance(data, dict) else None
+    _note_call(stats, result, method="reflect", parse_ok=ok, n_items=len(notes) if isinstance(notes, list) else 0)
     if not isinstance(notes, list):
         return items
     extras: list[MemoryItem] = []
@@ -252,44 +335,112 @@ def reflect_items(
                 source_turn_ids=tuple(base.source_turn_ids),
                 kind="note",
                 original_session_id=base.original_session_id,
-                meta={"reflected": True},
+                meta={"reflected": True, "level": 1},
             )
         )
     return items + extras
 
 
+def build_tree_items(
+    llm,
+    instance: PublicInstance,
+    *,
+    model: str,
+    max_tokens: int,
+    temperature: float,
+    batch_n: int,
+    stats: WriteStats,
+) -> list[MemoryItem]:
+    """Minimal RAPTOR-style tree: session leaves + batched summary nodes (level>=1)."""
+    leaves = sessions_to_items(instance, tuple(s.session_id for s in instance.sessions))
+    summaries = summarize_sessions(
+        llm,
+        list(instance.sessions),
+        model=model,
+        max_tokens=max_tokens,
+        temperature=temperature,
+        batch_n=batch_n,
+        stats=stats,
+    )
+    nodes: list[MemoryItem] = []
+    for index, session in enumerate(instance.sessions):
+        text = summaries.get(session.session_id) or f"{session.date_label}: summary"
+        leaf = leaves[index]
+        nodes.append(
+            MemoryItem(
+                **{
+                    **leaf.__dict__,
+                    "item_id": f"{session.session_id}#sum",
+                    "key": text,
+                    "value": text,
+                    "kind": "summary",
+                    "meta": {"level": 1},
+                }
+            )
+        )
+    leveled = [
+        MemoryItem(**{**leaf.__dict__, "meta": {**dict(leaf.meta or {}), "level": 0}})
+        for leaf in leaves
+    ]
+    return leveled + nodes
+
+
 def build_items_for_arch(
     llm,
     instance: PublicInstance,
-    original_ids: tuple[str, ...],
     methods: dict,
     *,
     model: str,
     max_tokens: int,
     temperature: float,
-) -> list[MemoryItem]:
+    stats: WriteStats | None = None,
+) -> tuple[list[MemoryItem], WriteStats]:
+    """Build memory items. Does not take gold ids (T31). original_session_id = remapped id."""
+    stats = stats or WriteStats()
     unit = methods.get("unit") or "A-SESSION"
     write = methods.get("write") or "B-STOREALL"
     batch_n = int(methods.get("batch_n") or 5)
     sessions = list(instance.sessions)
+    remapped_ids = tuple(session.session_id for session in sessions)
 
     if methods.get("context") in {"F-FULL", "F-ORACLE", "F-NONE"}:
-        return sessions_to_items(instance, original_ids)
+        items = sessions_to_items(instance, remapped_ids)
+        stats.items_out = len(items)
+        return items, stats
 
     if unit == "A-TURN":
-        return turns_to_items(instance, original_ids)
+        items = turns_to_items(instance, remapped_ids)
+        stats.items_out = len(items)
+        return items, stats
     if unit == "A-ROUND" and write == "B-STOREALL":
-        return rounds_to_items(instance, original_ids)
-    if unit == "A-SESSION" and write == "B-STOREALL":
-        return sessions_to_items(instance, original_ids)
+        items = rounds_to_items(instance, remapped_ids)
+        stats.items_out = len(items)
+        return items, stats
+    if unit == "A-SESSION" and write == "B-STOREALL" and methods.get("store") != "C-TREE":
+        items = sessions_to_items(instance, remapped_ids)
+        stats.items_out = len(items)
+        return items, stats
+
+    if methods.get("store") == "C-TREE" or methods.get("tree"):
+        items = build_tree_items(
+            llm,
+            instance,
+            model=model,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            batch_n=batch_n,
+            stats=stats,
+        )
+        stats.items_out = len(items)
+        return items, stats
 
     if unit == "A-SUMMARY":
         summaries = summarize_sessions(
-            llm, sessions, model=model, max_tokens=max_tokens, temperature=temperature, batch_n=batch_n
+            llm, sessions, model=model, max_tokens=max_tokens, temperature=temperature, batch_n=batch_n, stats=stats
         )
-        items: list[MemoryItem] = []
+        items = []
         for index, session in enumerate(sessions):
-            original = original_ids[index] if index < len(original_ids) else session.session_id
+            original = remapped_ids[index]
             text = summaries.get(session.session_id) or f"{session.date_label}: summary"
             base = sessions_to_items(
                 PublicInstance(
@@ -301,66 +452,61 @@ def build_items_for_arch(
                 ),
                 (original,),
             )[0]
-            items.append(
-                MemoryItem(
-                    **{
-                        **base.__dict__,
-                        "key": text,
-                        "value": text,
-                        "kind": "summary",
-                    }
-                )
-            )
-        return items
+            items.append(MemoryItem(**{**base.__dict__, "key": text, "value": text, "kind": "summary"}))
+        stats.items_out = len(items)
+        return items, stats
 
-    # Fact families
-    fact_map: dict[str, list[dict]]
-    # B-CRUD defaults to batched extract unless batch: false is set explicitly.
     use_batch = "B-BATCH" in str(write) or methods.get("batch") is True or (
         write in {"B-CRUD", "B-CRUD+B-VALIDITY"} and methods.get("batch") is not False
     )
     if use_batch:
         fact_map = batch_extract_facts(
-            llm, sessions, model=model, max_tokens=max_tokens, temperature=temperature, batch_n=batch_n
+            llm, sessions, model=model, max_tokens=max_tokens, temperature=temperature, batch_n=batch_n, stats=stats
         )
     else:
         fact_map = {}
         for session in sessions:
             fact_map[session.session_id] = extract_session_facts(
-                llm, session, model=model, max_tokens=max_tokens, temperature=temperature
+                llm, session, model=model, max_tokens=max_tokens, temperature=temperature, stats=stats
             )
 
     store: list[MemoryItem] = []
-    round_items = rounds_to_items(instance, original_ids)
+    round_items = rounds_to_items(instance, remapped_ids)
     rounds_by_session: dict[str, list[MemoryItem]] = {}
     for item in round_items:
         rounds_by_session.setdefault(item.session_id, []).append(item)
 
     crud = write in {"B-CRUD", "B-CRUD+B-VALIDITY"} or (methods.get("validity") and write == "B-CRUD")
-    # Debug-gate affordability: one CRUD call per question over all extracted facts
-    # (batched extract first). Per-session CRUD remains available via crud_per_session.
     if crud and not methods.get("crud_per_session"):
         for index, session in enumerate(sessions):
-            original = original_ids[index] if index < len(original_ids) else session.session_id
+            original = remapped_ids[index]
             facts = fact_map.get(session.session_id) or []
             store.extend(facts_to_items(facts, session, original, kind="fact"))
         if store and sessions:
-            # Re-run as ADD-heavy consolidation against empty existing via one CRUD prompt.
-            all_facts = [{"text": item.value, "turns": [], "event_date": item.meta.get("event_date"), "entities": item.meta.get("entities") or []} for item in store]
+            all_facts = [
+                {
+                    "text": item.value,
+                    "turns": [],
+                    "event_date": item.meta.get("event_date"),
+                    "entities": item.meta.get("entities") or [],
+                }
+                for item in store
+            ]
             store = apply_crud(
                 llm,
                 [],
-                all_facts[:40],
+                all_facts,
                 sessions[-1],
-                original_ids[-1] if original_ids else sessions[-1].session_id,
+                remapped_ids[-1],
                 model=model,
                 max_tokens=max_tokens,
                 temperature=temperature,
                 validity=bool(methods.get("validity") or "VALIDITY" in str(write)),
+                stats=stats,
             )
     else:
         for index, session in enumerate(sessions):
-            original = original_ids[index] if index < len(original_ids) else session.session_id
+            original = remapped_ids[index]
             facts = fact_map.get(session.session_id) or []
             if crud:
                 store = apply_crud(
@@ -373,6 +519,7 @@ def build_items_for_arch(
                     max_tokens=max_tokens,
                     temperature=temperature,
                     validity=bool(methods.get("validity") or "VALIDITY" in str(write)),
+                    stats=stats,
                 )
                 continue
             if unit == "A-FACTKEY":
@@ -381,10 +528,20 @@ def build_items_for_arch(
                     key = f"{joined}\n{r_item.value}" if joined else r_item.value
                     store.append(MemoryItem(**{**r_item.__dict__, "key": key, "kind": "factkey"}))
             elif unit == "A-KVTIME":
-                store.extend(facts_to_items(facts, session, original, kind="kv", value_from_round=_session_blob(session), with_date_in_key=True))
+                store.extend(
+                    facts_to_items(
+                        facts,
+                        session,
+                        original,
+                        kind="kv",
+                        value_from_round=_session_blob(session),
+                        with_date_in_key=True,
+                    )
+                )
             else:
                 store.extend(facts_to_items(facts, session, original, kind="fact"))
 
     if methods.get("reflect"):
-        store = reflect_items(llm, store, model=model, max_tokens=max_tokens, temperature=temperature)
-    return store
+        store = reflect_items(llm, store, model=model, max_tokens=max_tokens, temperature=temperature, stats=stats)
+    stats.items_out = len(store)
+    return store, stats

@@ -4,13 +4,13 @@ prediction: SQL-over-facts helps TR date filters.
 data:
   setting: s
 budget:
-  max_calls: 120
+  max_calls: 250
 methods:
   context: F-RETRIEVE
   unit: A-KVTIME
   write: B-EXTRACT
   batch: true
-  batch_n: 5
+  batch_n: 3
   store: C-TABLE
   query: D-TIME
   rank: E-TOPK

@@ -4,13 +4,13 @@ prediction: Summaries lose IE detail; may help MS overview.
 data:
   setting: s
 budget:
-  max_calls: 80
+  max_calls: 200
 methods:
   context: F-RETRIEVE
   unit: A-SUMMARY
   write: B-BATCH
   batch: true
-  batch_n: 5
+  batch_n: 3
   store: C-HYBRID
   rank: E-RRF
   k: 5

@@ -13,14 +13,16 @@ BASE_KEYS = {
     "seed",
     "budget",
     "reader",
+    "writer",
+    "query",
     "judge",
     "prompts",
     "output_root",
     "cache_root",
     "methods",
 }
-ARCH_KEYS = BASE_KEYS | {"arch", "parent", "prediction", "methods"}
-NESTED = {"data", "budget", "reader", "judge", "prompts", "methods"}
+ARCH_KEYS = BASE_KEYS | {"arch", "parent", "prediction", "methods", "placeholder", "status"}
+NESTED = {"data", "budget", "reader", "writer", "query", "judge", "prompts", "methods"}
 SETTINGS = {"oracle", "s", "m"}
 
 
@@ -53,11 +55,13 @@ def merge_config(base: dict, arch: dict, *, base_name: str = "base", arch_name: 
 
 
 def _validate(cfg: dict) -> None:
-    for key in ("reader", "judge", "budget", "data", "prompts"):
+    for key in ("reader", "writer", "query", "judge", "budget", "data", "prompts"):
         if key not in cfg or not isinstance(cfg[key], dict):
             raise ConfigError(f"missing {key} block")
     if not cfg["reader"].get("model") or not cfg["judge"].get("model"):
         raise ConfigError("reader and judge models are required")
+    if not cfg["writer"].get("model"):
+        raise ConfigError("writer.model is required")
     if cfg["reader"]["model"] == cfg["judge"]["model"]:
         raise ConfigError("reader and judge must be different models")
     reader_fallbacks = list(cfg["reader"].get("fallbacks") or [])
@@ -66,6 +70,10 @@ def _validate(cfg: dict) -> None:
         raise ConfigError("a fallback must not swap the reader and the judge")
     if "max_calls" not in cfg["budget"]:
         raise ConfigError("budget.max_calls is required")
+    if "max_tokens" not in cfg["writer"]:
+        raise ConfigError("writer.max_tokens is required")
+    if "max_tokens" not in cfg["query"]:
+        raise ConfigError("query.max_tokens is required")
     setting = str(cfg["data"].get("setting") or "").lower()
     if setting not in SETTINGS:
         raise ConfigError("data.setting must be oracle, s, or m")
@@ -74,6 +82,9 @@ def _validate(cfg: dict) -> None:
         cfg["prediction"] = ""
     if "methods" not in cfg or not isinstance(cfg["methods"], dict):
         cfg["methods"] = {}
+    if cfg.get("status") == "placeholder":
+        cfg["placeholder"] = True
+    cfg["placeholder"] = bool(cfg.get("placeholder"))
 
 
 def history_path(root: Path, cfg: dict) -> Path:

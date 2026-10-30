@@ -4,13 +4,13 @@ prediction: 'Full cheap recipe: factkey+hybrid+rerank+time+CoN.'
 data:
   setting: s
 budget:
-  max_calls: 120
+  max_calls: 250
 methods:
   context: F-RETRIEVE
   unit: A-FACTKEY
   write: B-EXTRACT
   batch: true
-  batch_n: 5
+  batch_n: 3
   store: C-HYBRID
   rank: E-RERANK
   query: D-TIME
