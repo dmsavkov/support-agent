@@ -68,7 +68,7 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] G9 experiment audit: [G9 canary experiment audit](bc-2fcd730f-cb1a-5ae4-86f0-7d58b634fa41) → **TRUSTWORTHY WITH CAVEATS**.
 - [done] G9 trajectory: [G9 canary audit-trajectory](bc-8a92f4ef-8714-584d-a978-4b058d478895) → **CONTINUE** (canaries-only closeout; not stage done-test).
 - [done] EXPERIMENTS canary notes (G7–G9 Canary OK rows; no Keep/pin).
-- [ ] **PR #11 merge** — resolve conflicts vs `master` (s03 infra landed); then merge. No debug8 fulls.
+- [done] **PR #11 merge conflicts resolved** vs `master` (kept `store_items` + `ranked_session_ids`, HEAD canary gate/docs, master `LME_REPLAY`); push for mergeability. No debug8 fulls.
 - Anti-stall: 25‑min `s02-progress-nudge` kept until PR mergeable / merged.
 
 ### Trajectory dispositions — G7 canaries 2026-10-30 ([G7 audit-trajectory](bc-80ce404b-4b7b-5bba-94c8-b2e9c735dba8))
