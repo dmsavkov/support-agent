@@ -19,5 +19,5 @@ methods:
   order: relevance
   answer: G-DIRECT
   graph_walk: true
-  entity_source: spacy
+  entity_source: facts
   graph_max_added: 5

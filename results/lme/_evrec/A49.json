@@ -1,0 +1,11 @@
+{
+  "arch": "A49",
+  "dir": "results/lme/A49/20261030_211923",
+  "tag": "EVREC",
+  "proxies": [],
+  "evrec": 0.875,
+  "mean_recall_at_k": 1.0,
+  "n": 8,
+  "dense_backend": "fastembed",
+  "rerank_backend": "overlap"
+}

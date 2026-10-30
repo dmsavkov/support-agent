@@ -14,6 +14,7 @@ python3 -m venv .venv
 .venv/bin/pytest
 .venv/bin/python -m lme.runner --arch A02 --mode fake          # plumbing, 0 calls
 .venv/bin/python -m lme.runner --arch A02 --mode real          # real calls, budget-guarded
+.venv/bin/python -m lme.runner --arch A72 --mode proxy         # EVREC screen, 0 calls
 .venv/bin/python -m lme.runner --arch A44 --mode real --qid 3d86fd0a   # 1-question canary
 .venv/bin/python scripts/check_gate.py --group G9 --canary     # gate checks on pinned runs
 .venv/bin/python -m analysis.report --group gate_s02            # HTML report + plots

@@ -1,0 +1,11 @@
+{
+  "arch": "A22",
+  "dir": "results/lme/A22/20261030_211953",
+  "tag": "EVREC-degraded",
+  "proxies": [],
+  "evrec": 0.375,
+  "mean_recall_at_k": 0.25,
+  "n": 8,
+  "dense_backend": "hash256",
+  "rerank_backend": "overlap"
+}

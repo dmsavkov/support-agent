@@ -1,0 +1,11 @@
+{
+  "arch": "A51",
+  "dir": "results/lme/A51/20261030_211930",
+  "tag": "EVREC-degraded",
+  "proxies": [],
+  "evrec": 0.875,
+  "mean_recall_at_k": 1.0,
+  "n": 8,
+  "dense_backend": "fastembed",
+  "rerank_backend": "overlap"
+}

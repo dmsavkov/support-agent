@@ -1,0 +1,14 @@
+{
+  "arch": "A08",
+  "dir": "results/lme/A08/20261030_211852",
+  "tag": "EVREC",
+  "proxies": [
+    "dense=hash256",
+    "rerank=overlap"
+  ],
+  "evrec": 0.75,
+  "mean_recall_at_k": 0.875,
+  "n": 8,
+  "dense_backend": "hash256",
+  "rerank_backend": "overlap"
+}
