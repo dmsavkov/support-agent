@@ -4,6 +4,7 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 
 ## Process lock (human confirmed) — do not idle mid-stage
 - **Keep going until Stage 2 is done properly.** Listen to audits; diagnose/fix blockers; finish each group’s full loop; then immediately start the next. Do **not** stop between groups because a turn ended, a subagent is “in flight,” or the day still has budget headroom.
+- **Anti-stall hooks (mandatory):** keep a short `s02-progress-nudge` timer (~20–30 min, recurring or once-renewed). On every nudge: if a group is mid-loop or audits are owed, resume immediately — never wait for a human “are you stuck?”. After launching a long run or audit, the next concrete step must already be queued in this file.
 - **Never skip** `audit-experiment-results` or `audit-trajectory` because of budget pressure.
 - Finish a group only when: full debug8 + `check_gate` + both audits saved + every blocking issue has CONFIRMED/REFUTED here. **Only then** start the next group — and **then start it** (no waiting for a human nudge).
 - Goal: all G1–G9 with audits saying we are good to go. Non-attributable / incorrect runs are **invalid** as method evidence (do not log as Keep).
