@@ -56,33 +56,30 @@ def arch_color(arch: str) -> str:
     return _PALETTE[sum(ord(c) for c in arch) % len(_PALETTE)]
 
 
-def unique_arch_colors(arches: list[str]) -> dict[str, str]:
-    """Assign distinct palette colours to a labelled set (≤ len(_PALETTE)).
+def stable_arch_colors(arches: list[str]) -> dict[str, str]:
+    """Frozen arch→colour map (rule 4). Never remaps — same arch, every report."""
+    return {a: arch_color(a) for a in dict.fromkeys(arches)}
 
-    Prefers each arch's ``ARCH_COLORS`` entry when free; otherwise the next
-    unused Okabe–Ito swatch. Collision remaps are **sorted by arch id** so the
-    same labelled set always yields the same map regardless of caller order.
-    Callers that draw multiple figures must pass one shared map (union of
-    labelled arches) so rule 4 holds across plots.
+
+def unique_arch_colors(arches: list[str]) -> dict[str, str]:
+    """Deprecated alias: prefer ``stable_arch_colors`` for cross-report identity.
+
+    Kept for tests; now identical to ``stable_arch_colors`` (no per-set remap).
+    Within-plot collisions are disambiguated by marker shape in ``plots.py``.
     """
-    ordered = sorted(dict.fromkeys(arches))
-    if len(ordered) > len(_PALETTE):
-        # Keep baseline-ish early ids when truncating: sort already alphabetical.
-        ordered = ordered[: len(_PALETTE)]
-    used: set[str] = set()
-    out: dict[str, str] = {}
-    for arch in ordered:
-        preferred = arch_color(arch)
-        if preferred not in used:
-            out[arch] = preferred
-            used.add(preferred)
-            continue
-        for cand in _PALETTE:
-            if cand not in used:
-                out[arch] = cand
-                used.add(cand)
-                break
-    return out
+    return stable_arch_colors(arches)
+
+
+_MARKERS = ["o", "s", "^", "D", "v", "P", "X", "*"]
+
+
+def marker_for_arch(arch: str, arches: list[str]) -> str:
+    """Distinct marker among arches that share this arch's colour."""
+    color = arch_color(arch)
+    same = [a for a in dict.fromkeys(arches) if arch_color(a) == color]
+    if arch not in same:
+        return "o"
+    return _MARKERS[same.index(arch) % len(_MARKERS)]
 
 
 def fmt_acc(x: float | None) -> str:

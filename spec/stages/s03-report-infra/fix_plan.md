@@ -22,13 +22,13 @@ Prep follow-up decisions are in `brief.md` / `orchestration.md` / `plan.md`.
 | 2026-10-30 | Report recomputes stand-ins via `proxies_for` on the run's `config.yaml` | Some s02 manifests still list `dense=hash256` on F-FULL/F-NONE (pre-fix) | Avoids false PROXY tags on A01/A04. |
 
 ## Design approval
-- Status: **approved** for s03 freeze (product owner `dmsavkov` / Dmitry instructed iterate-to-done on this stage; visual freeze locked after audit r2 fixes — shared colours, Pareto CI, muted contrast, compact layout). Screens reviewed via `analysis/reports/s03_*/screens/` at 1366×768 and 1920×1080 light+dark.
-- Approval commit: `2dbd60372b4917c4c5bc6ff93067b2eb35fe53b9`
+- Status: **approved** for s03 freeze (product owner `dmsavkov` / Dmitry; refreshed after audit r3 Majors — stable colours, measured frontier, baseline PROXY tag, Δ CI).
+- Approval commit: filled after freeze push
 - Asset hashes (I13):
   - `report.css` sha256 `5ba997ff2ff73a7a64e4521770138b2b6f9952cee38cbb2fc25dad0359428dbc`
   - `template.html` sha256 `6459bad4dac816e1c12fbcbf392f5d0c4d2d2e2bf282cc3bd0197e948fc934cf`
   - `toggle.js` sha256 `e6d58fd9e25af12f5a4ed1d106ac37a9059552142a8e8501b0c72108d2b3cb06`
-  - `plot_style.py` sha256 `80763f901fdadae5b03bfac931044fc70b0f854cec6d27c25fb618bf08a6c023`
+  - `plot_style.py` sha256 `2468891d4769b45615eebf61e547dc533f7ff8e5852b617faa95754c21fc99ef`
 
 ## Audit verdicts
 | Round | Issue | Verdict | Evidence |
@@ -48,5 +48,13 @@ Prep follow-up decisions are in `brief.md` / `orchestration.md` / `plan.md`.
 | r2 #3 | Pareto missing CI whiskers | CONFIRMED | `pareto()` draws bootstrap CI error bars |
 | r2 #4 | Light muted contrast ~4.44:1 | CONFIRMED | `--muted` darkened to `#4b5563` |
 | r2 #5 | TL;DR slots spent on PROXY | CONFIRMED | prefer non-PROXY extremes first |
-| r2 #6 | Baseline with stand-ins not PROXY-tagged | NOTE — keep | PROXY tags the candidate, not the baseline |
+| r2 #6 | Baseline with stand-ins not PROXY-tagged | SUPERSEDED by r3 #4 | dual-tag BASELINE+PROXY when stand-ins |
+| r3 #1 | Estimated points define Pareto frontier | CONFIRMED | measured-only frontier; caption when ESTIMATED-only |
+| r3 #2 | `data.json` incomplete vs HTML | CONFIRMED | export acc CI, failures, per-type, Δ CI, standins, frontier |
+| r3 #3 | Cross-report colour drift via remap | CONFIRMED | `stable_arch_colors` = ARCH_COLORS only; markers disambiguate |
+| r3 #4 | Baseline stand-in not PROXY-tagged | CONFIRMED | BASELINE+PROXY + TL;DR stand-in note |
+| r3 #5 | TL;DR missing Δ CI | CONFIRMED | paired_bootstrap `delta_lo`/`delta_hi` in TL;DR + data.json |
+| r3 #6 | Latent SIGNIFICANT winner without frontier | CONFIRMED | winner line requires measured frontier membership |
+| r3 #7 | Duplicate section screenshots | CONFIRMED | recapture with element clips |
+| r3 #8 | Holm includes PROXY | CONFIRMED as product choice → fixed | Holm over non-PROXY primary only |
 

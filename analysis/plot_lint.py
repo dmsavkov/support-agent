@@ -9,7 +9,7 @@ from pathlib import Path
 
 import matplotlib as mpl
 
-from analysis.plot_style import GREY, _PALETTE, apply_style, unique_arch_colors
+from analysis.plot_style import GREY, _PALETTE, apply_style, arch_color, stable_arch_colors
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -122,17 +122,15 @@ def lint_svg(path: Path) -> list[str]:
         if not has_100:
             issues.append(f"{path.name}: accuracy axis missing 100 tick (rule 9)")
 
-    # Rule 8 / labelled colour uniqueness (via arch annotations + unique_arch_colors contract)
+    # Rule 8: ≤8 labelled; rule 4/11: colours from frozen ARCH_COLORS / Okabe–Ito
     arches = _labelled_arches(texts)
     if len(arches) > 8:
         issues.append(f"{path.name}: {len(arches)} arch labels > 8 (rule 8)")
-    if len(arches) >= 2:
-        mapping = unique_arch_colors(arches)
-        vals = list(mapping.values())
-        if len(vals) != len(set(vals)):
-            issues.append(f"{path.name}: labelled series colour collision {mapping} (rule 4/8)")
-        # also verify palette membership
+    if arches:
+        mapping = stable_arch_colors(arches)
         for arch, col in mapping.items():
+            if col != arch_color(arch):
+                issues.append(f"{path.name}: {arch} remapped away from ARCH_COLORS (rule 4)")
             if col not in _PALETTE:
                 issues.append(f"{path.name}: {arch} colour {col} not in Okabe–Ito palette (rule 11)")
 
@@ -155,28 +153,6 @@ def lint_report_dir(report_dir: Path) -> list[str]:
             if stroke_paths < 3:
                 issues.append(f"{path.name}: Pareto likely missing CI whiskers (rule 2)")
 
-    # Rule 4 risk: if each SVG remapped independently on a different labelled
-    # set, the same arch could get different colours. Flag when independent
-    # remaps of each file's arch set disagree for a shared arch.
-    arch_sets: dict[str, list[str]] = {}
-    for path in plots:
-        try:
-            root = ET.fromstring(path.read_text(encoding="utf-8"))
-        except ET.ParseError:
-            continue
-        arch_sets[path.name] = _labelled_arches(_svg_texts(root))
-    maps = {name: unique_arch_colors(sorted(arches)) for name, arches in arch_sets.items() if arches}
-    names = list(maps)
-    for i, n1 in enumerate(names):
-        for n2 in names[i + 1 :]:
-            common = set(maps[n1]) & set(maps[n2])
-            drift = {a: (maps[n1][a], maps[n2][a]) for a in common if maps[n1][a] != maps[n2][a]}
-            if drift:
-                # Only a problem if the labelled *sets* differ (independent remap).
-                if set(arch_sets[n1]) != set(arch_sets[n2]):
-                    issues.append(
-                        f"{n1} vs {n2}: independent colour remap would drift {drift} (rule 4)"
-                    )
     return issues
 
 

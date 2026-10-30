@@ -11,14 +11,14 @@ from pathlib import Path
 
 import yaml
 
-from analysis.plots import pareto, per_type_dots
+from analysis.plots import measured_frontier_arches, pareto, per_type_dots
 from analysis.plot_style import (
     fmt_acc,
     fmt_calls,
     fmt_delta_pt,
     fmt_p,
     fmt_tokens,
-    unique_arch_colors,
+    stable_arch_colors,
 )
 from analysis.stats import (
     accuracy_with_exclusions,
@@ -28,6 +28,7 @@ from analysis.stats import (
     load_label_note_ids,
     mcnemar_exact,
     mde,
+    paired_bootstrap,
     verdict,
 )
 from analysis.tokens_estimate import estimate_from_prompts_md
@@ -135,6 +136,12 @@ def _compare_pair(a: dict, b: dict, *, exclude: set[str], measured_cost: bool) -
     aa, bb = aligned["a"], aligned["b"]
     n = len(aa)
     mc = mcnemar_exact(aa, bb)
+    boot = paired_bootstrap(aa, bb, B=10000, seed=0) if n else {
+        "delta": float("nan"),
+        "lo": float("nan"),
+        "hi": float("nan"),
+        "p": float("nan"),
+    }
     delta = (sum(aa) / n - sum(bb) / n) if n else 0.0
     disc = (mc["n_discordant"] / n) if n else 0.2
     mde_v = mde(n, discordance=max(disc, 0.05))
@@ -151,12 +158,13 @@ def _compare_pair(a: dict, b: dict, *, exclude: set[str], measured_cost: bool) -
         mc["p"],
         mde_v,
         cost_ratio=cost_ratio,
-        # PROXY tags the candidate under test, not the baseline.
         proxy=bool(a["proxy"]),
     )
     return {
         "n": n,
         "delta": delta,
+        "delta_lo": boot["lo"],
+        "delta_hi": boot["hi"],
         "p": mc["p"],
         "mde": mde_v,
         "tags": tags,
@@ -234,11 +242,11 @@ def build_report(
             if b["arch"] == baseline_arch:
                 continue
             comparisons[b["arch"]] = _compare_pair(b, baseline, exclude=set(), measured_cost=True)
-    # Holm across group comparisons: keep McNemar as p; store Holm separately; verdict uses Holm.
-    if len(comparisons) > 1:
-        archs = list(comparisons)
-        adj = holm([comparisons[a]["p"] for a in archs])
-        for arch, p_adj in zip(archs, adj, strict=True):
+    # Holm over non-PROXY comparisons only; keep McNemar as p; verdict uses Holm.
+    primary_archs = [a for a, c in comparisons.items() if "PROXY" not in c["tags"]]
+    if len(primary_archs) > 1:
+        adj = holm([comparisons[a]["p"] for a in primary_archs])
+        for arch, p_adj in zip(primary_archs, adj, strict=True):
             comparisons[arch]["p_holm"] = p_adj
             c = comparisons[arch]
             cost_ratio = None
@@ -267,11 +275,15 @@ def build_report(
         cmp = comparisons.get(b["arch"])
         delta = fmt_delta_pt(cmp["delta"]) if cmp else "—"
         p = _fmt_p_cell(cmp)
-        tags = (
-            _tags_html(cmp["tags"])
-            if cmp
-            else (_tags_html(["BASELINE"]) if b["arch"] == baseline_arch else "")
-        )
+        if cmp:
+            tags = _tags_html(cmp["tags"])
+        elif b["arch"] == baseline_arch:
+            base_tags = ["BASELINE"]
+            if b.get("proxy"):
+                base_tags.append("PROXY")
+            tags = _tags_html(base_tags)
+        else:
+            tags = ""
         src = b["tokens_source"]
         cost = fmt_tokens(b["tokens_q"])
         if src == "estimated":
@@ -348,11 +360,16 @@ def build_report(
             p_bit = f"p={fmt_p(cmp['p'])}"
             if "p_holm" in cmp:
                 p_bit += f" (Holm {fmt_p(cmp['p_holm'])})"
+            d_ci = (
+                f" [{fmt_delta_pt(cmp.get('delta_lo'))}, {fmt_delta_pt(cmp.get('delta_hi'))}]"
+                if cmp.get("delta_lo") is not None
+                else ""
+            )
             tldr_lines.append(
                 "<p>"
                 f'<span class="mono">{arch}</span> vs <span class="mono">{baseline_arch}</span> '
                 f"on <span class=\"mono\">{split}</span> (n={cmp['n']}): "
-                f"Δ {fmt_delta_pt(cmp['delta'])}, {p_bit}, MDE {fmt_delta_pt(cmp['mde'])} "
+                f"Δ {fmt_delta_pt(cmp['delta'])}{d_ci}, {p_bit}, MDE {fmt_delta_pt(cmp['mde'])} "
                 f"→ {_tags_html(cmp['tags'])}. "
                 f"Cost: {cost} tokens/q ({src}), {fmt_calls(b['calls_q'])} calls/q."
                 "</p>"
@@ -366,9 +383,13 @@ def build_report(
         )
     else:
         tldr_lines.append("<p>No claimable runs in this report.</p>")
-    winners = [a for a, c in comparisons.items() if "SIGNIFICANT" in c["tags"]]
-    if len(winners) == 1:
-        tldr_lines.append(f"<p>One <span class=\"tag SIGNIFICANT\">SIGNIFICANT</span> arch: <span class=\"mono\">{winners[0]}</span>.</p>")
+    if baseline is not None and baseline.get("proxy"):
+        tldr_lines.append(
+            "<p class=\"meta\">Baseline <span class=\"mono\">"
+            f"{baseline_arch}</span> has stand-in components "
+            f"({', '.join(baseline.get('standins') or [])}) → "
+            f"{_tags_html(['BASELINE', 'PROXY'])}.</p>"
+        )
 
     # Plots
     plots_dir = out_dir / "plots"
@@ -404,8 +425,8 @@ def build_report(
         }
     )
     series_archs = list(label_set)
-    # Shared colour map across ALL figures in this report (rule 4).
-    shared_colors = unique_arch_colors(sorted(set(label_set) | set(series_archs)))
+    # Frozen ARCH_COLORS only — same arch same colour across every report (rule 4).
+    shared_colors = stable_arch_colors(sorted(set(label_set) | set(series_archs)))
 
     pareto_points = []
     for b in ordered:
@@ -424,7 +445,20 @@ def build_report(
                 "labelled": b["arch"] in label_set,
             }
         )
-    # frontier uses measured only for winner claim; still plot estimated
+    # Winner prose: exactly one SIGNIFICANT arch that sits on the measured frontier
+    front_arches = set(measured_frontier_arches(pareto_points, x_key="tokens_q"))
+    winners = [
+        a
+        for a, c in comparisons.items()
+        if "SIGNIFICANT" in c["tags"] and a in front_arches
+    ]
+    if len(winners) == 1:
+        tldr_lines.append(
+            f"<p>Winner on measured frontier: "
+            f'<span class="tag SIGNIFICANT">SIGNIFICANT</span> '
+            f'<span class="mono">{winners[0]}</span>.</p>'
+        )
+
     pareto_tokens = pareto(
         [p for p in pareto_points if p["tokens_q"] is not None],
         out=plots_dir / "pareto_tokens.svg",
@@ -720,15 +754,62 @@ def build_report(
         .replace("{{ provenance_html }}", provenance_html)
     )
 
+    # Build rich data.json (every number shown in HTML)
+    run_rows = []
+    for b in bundles:
+        cell = _acc_cell(b["rows"]) if b["claim_ok"] else {
+            "n": len(b["rows"]),
+            "accuracy": b["metrics"].get("accuracy"),
+            "lo": None,
+            "hi": None,
+        }
+        fails: dict[str, int] = {}
+        for r in b["rows"]:
+            fc = r.get("failure_class")
+            if fc:
+                fails[fc] = fails.get(fc, 0) + 1
+        per_type: dict[str, dict] = {}
+        for t in type_names:
+            subset = [r for r in b["rows"] if r.get("question_type") == t]
+            if subset:
+                per_type[t] = _acc_cell(subset)
+        base_tags = []
+        if b["arch"] == baseline_arch:
+            base_tags = ["BASELINE"] + (["PROXY"] if b.get("proxy") else [])
+        run_rows.append(
+            {
+                "arch": b["arch"],
+                "timestamp": b["timestamp"],
+                "accuracy": cell["accuracy"],
+                "lo": cell["lo"],
+                "hi": cell["hi"],
+                "n": cell["n"],
+                "tokens_q": b["tokens_q"],
+                "tokens_source": b["tokens_source"],
+                "calls_q": b["calls_q"],
+                "claim_ok": b["claim_ok"],
+                "proxy": bool(b.get("proxy")),
+                "standins": list(b.get("standins") or []),
+                "failure_class_counts": fails,
+                "per_type": per_type,
+                "tags": comparisons.get(b["arch"], {}).get("tags") or base_tags,
+                "excl_label_notes": accuracy_with_exclusions(b["rows"], exclude),
+            }
+        )
     data = {
         "title": title,
         "baseline": baseline_arch,
+        "baseline_proxy": bool(baseline.get("proxy")) if baseline else False,
+        "baseline_standins": list(baseline.get("standins") or []) if baseline else [],
         "mode": mode,
         "split": split,
         "generator_version": GENERATOR_VERSION,
+        "measured_frontier_arches": sorted(front_arches),
         "comparisons": {
             arch: {
                 "delta": c["delta"],
+                "delta_lo": c.get("delta_lo"),
+                "delta_hi": c.get("delta_hi"),
                 "p": c["p"],
                 **({"p_holm": c["p_holm"]} if "p_holm" in c else {}),
                 "mde": c["mde"],
@@ -739,19 +820,7 @@ def build_report(
             }
             for arch, c in comparisons.items()
         },
-        "runs": [
-            {
-                "arch": b["arch"],
-                "timestamp": b["timestamp"],
-                "accuracy": b["metrics"].get("accuracy"),
-                "tokens_q": b["tokens_q"],
-                "tokens_source": b["tokens_source"],
-                "calls_q": b["calls_q"],
-                "claim_ok": b["claim_ok"],
-                "excl_label_notes": accuracy_with_exclusions(b["rows"], exclude),
-            }
-            for b in bundles
-        ],
+        "runs": run_rows,
         "label_notes": sorted(exclude),
         "provenance": provenance,
     }

@@ -1,14 +1,16 @@
 # report_assets CHANGELOG
 
-## 2026-10-30 — s03 design freeze (I13)
+## 2026-10-30 — s03 design freeze refresh (post-r3)
 
 Approval commit: recorded in `spec/stages/s03-report-infra/fix_plan.md`.
 
-- Shared report-wide arch colour map across Pareto + per-type (rule 4).
-- Pareto points draw bootstrap 95 % CI whiskers (rule 2).
-- Light-theme `--muted` darkened for ≥4.5:1 contrast.
-- Compact density: PROXY rows in `<details>`, tighter spacing (~6 screens).
-- Okabe–Ito palette; A04/A09 preferred colours no longer collide.
+- Arch colours are frozen `ARCH_COLORS` only (no per-report remap); marker shapes disambiguate collisions.
+- Measured-only Pareto frontier; ESTIMATED-only caption when no measured points.
+- Pareto CI whiskers; light `--muted` contrast; compact PROXY `<details>` density.
+
+## 2026-10-30 — s03 design freeze (I13, superseded)
+
+- Initial freeze after r2; colour remap later replaced by stable ARCH_COLORS (above).
 
 ## 2026-10-30 — s03 initial draft
 

@@ -46,10 +46,15 @@ def test_group_exports_mcnemar_and_holm(tmp_path):
     assert data["comparisons"]
     for _arch, cmp in data["comparisons"].items():
         assert "p" in cmp
-        assert "p_holm" in cmp
+        assert "delta_lo" in cmp and "delta_hi" in cmp
+        if "PROXY" not in cmp["tags"]:
+            assert "p_holm" in cmp
     html = (out / "index.html").read_text()
     assert "Holm" in html
     assert "p (McNemar, Holm)" in html
+    # data.json carries CIs / failures used in HTML
+    assert data["runs"][0]["lo"] is not None or data["runs"][0]["accuracy"] is not None
+    assert "failure_class_counts" in data["runs"][0]
 
 
 def test_proxy_and_fake_excluded_from_claims(tmp_path):
