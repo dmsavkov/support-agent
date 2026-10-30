@@ -27,10 +27,10 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] Real **A03** `20261030_101354`: JSON memory confirmed in prompts; acc 0.75; ≠ A01 on 4/8; proxies []. Gate G1 green.
 - [done] Relabel A01–A04 manifest `proxies: []`.
 - [done] Re-audit G4 experiment: [G4 audit-experiment-results](bc-f74a9273-1aeb-58b3-b8b6-ce88e1173d21) → **TRUSTWORTHY WITH CAVEATS**, blocking none.
-- [ ] G4 `audit-trajectory` (in flight / pending save).
-- [done] Re-audit G1 experiment: [G1 audit-experiment-results](bc-57b0e868-93a3-579b-a9b0-4d9c1b0a2b0e) → `audits/2026-10-30-audit-experiment-results-G1.md` — **TRUSTWORTHY WITH CAVEATS**, blocking none. A03 = CoN+JSON attributable.
-- [ ] G1 `audit-trajectory`.
-- [ ] Then resume G5 remainder → audit → …
+- [done] G4 `audit-trajectory`: [G4 audit-trajectory](bc-747dcfe7-ebd0-5b25-bf50-bc0d6d79c630) → `audits/2026-10-30-audit-trajectory-G4.md` — **CONTINUE**.
+- [done] Re-audit G1 experiment: [G1 audit-experiment-results](bc-57b0e868-93a3-579b-a9b0-4d9c1b0a2b0e) → **TRUSTWORTHY WITH CAVEATS** (clears trajectory #4 debt).
+- [ ] G1 `audit-trajectory` (in flight); then G5.
+- [ ] G5 remainder (A34–A37 full) → gate → experiment audit → trajectory → … **one canary → one full** after any harness fix; re-canary on HEAD first (~9 calls) since earlier canaries predate A28/A03 fix commit.
 
 ### Audit dispositions — G4 re-audit 2026-10-30
 | ID | Severity | Verdict | Disposition |
