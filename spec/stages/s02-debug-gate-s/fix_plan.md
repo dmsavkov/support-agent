@@ -29,8 +29,19 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] Re-audit G4 experiment: [G4 audit-experiment-results](bc-f74a9273-1aeb-58b3-b8b6-ce88e1173d21) → **TRUSTWORTHY WITH CAVEATS**, blocking none.
 - [done] G4 `audit-trajectory`: [G4 audit-trajectory](bc-747dcfe7-ebd0-5b25-bf50-bc0d6d79c630) → `audits/2026-10-30-audit-trajectory-G4.md` — **CONTINUE**.
 - [done] Re-audit G1 experiment: [G1 audit-experiment-results](bc-57b0e868-93a3-579b-a9b0-4d9c1b0a2b0e) → **TRUSTWORTHY WITH CAVEATS** (clears trajectory #4 debt).
-- [ ] G1 `audit-trajectory` (in flight); then G5.
-- [ ] G5 remainder (A34–A37 full) → gate → experiment audit → trajectory → … **one canary → one full** after any harness fix; re-canary on HEAD first (~9 calls) since earlier canaries predate A28/A03 fix commit.
+- [done] G1 `audit-trajectory`: [G1 audit-trajectory](bc-26e90302-454b-5dc3-9d5a-04a162c8ca33) → **CONTINUE**.
+- [ ] G5 remainder (A34–A37 full; keep A32/A33) → gate → experiment audit → trajectory. Skip re-canary (trajectory Reading A: F-RETRIEVE path unchanged). Watch A34 CoN truncation. **1 canary → 1 full** only after any new named harness fix.
+
+### Trajectory dispositions — G1 2026-10-30 ([G1 audit-trajectory](bc-26e90302-454b-5dc3-9d5a-04a162c8ca33))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 G1/G4 blockers cleared | NOTE | **CONFIRMED** | Ladder unblocked. |
+| #2 A28 canary thrash | MAJOR | **CONFIRMED** | Enforce 1 canary→1 full going forward. |
+| #3 G5 canaries raced early | MAJOR | **CONFIRMED** | Mitigated; no full until now. |
+| #4 CoN truncation watch A34 | MAJOR | **CONFIRMED** | Run G5; if A34 truncates ≥1/8, named harness bump before re-pin. |
+| #5 Mixed git_sha / warm A28 | MINOR | **CONFIRMED** | Accept; cite sha. |
+| #6 Stale G5 canary gate | NOTE | **CONFIRMED** | Prefer `100659`; pin only post-gate fulls. |
+| Overall | — | **CONTINUE** | G5 remainder next. |
 
 ### Audit dispositions — G4 re-audit 2026-10-30
 | ID | Severity | Verdict | Disposition |
@@ -51,7 +62,19 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 | #4 config `prompts.reader` vs effective CoN | MINOR | **CONFIRMED** | Behavior OK; improve resolve/manifest later. |
 | #5 `writer_items` on F-FULL | NOTE | **CONFIRMED** | Naming only. |
 | #6 Mixed git_sha A03 vs A01 | NOTE | **CONFIRMED** | Ledger note: comparison var = CoN+JSON. |
-| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Log G1 incl. A03 CoN+JSON; continue to G5 after trajectories. | 
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Log G1 incl. A03 CoN+JSON; continue to G5 after trajectories. |
+
+### Trajectory dispositions — G4 2026-10-30 ([G4 audit-trajectory](bc-747dcfe7-ebd0-5b25-bf50-bc0d6d79c630))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A28≡A07 cleared | NOTE | **CONFIRMED** | Clearance; G4 CONTINUE. |
+| #2 A28 canary thrash >≤2 | MAJOR | **CONFIRMED** | Enforce **1 canary → 1 full → gate** after named harness; no A28 cold re-pin for cache hygiene. |
+| #3 G5 canaries raced early | MAJOR | **CONFIRMED** | Mitigated (no full G5). Keep lock; optional re-canary on HEAD before full. |
+| #4 G1 experiment owed | MAJOR | **CONFIRMED then CLEARED** | `2026-10-30-audit-experiment-results-G1.md` now saved TRUSTWORTHY WITH CAVEATS. |
+| #5 Warm A28 query cache | MINOR | **CONFIRMED** | Accept; no re-burn. |
+| #6 Stale W2 runbook | MINOR | **CONFIRMED** | Struck obsolete G5-first/A28-after line above. |
+| #7 Flat metrics | NOTE | **CONFIRMED** | No action. |
+| Overall | — | **CONTINUE** | After G1 trajectory: G5 full under process lock. | 
 
 ## Next runbook (after blockers closed)
 1. Finish **G5** (A34–A37; A32–A33 pinned) → gate → experiment audit → trajectory → EXPERIMENTS.
@@ -91,9 +114,8 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 - [done] G3–G4 `audit-experiment-results` saved. Source: [Audit G3–G4 pinned runs](bc-38b87837-be9e-5e07-82e7-45849fcaa56f). Verdict **NOT TRUSTWORTHY** (A25 PROXY, A28=A07).
 - [done] G1–G2 `audit-trajectory` saved. Source: [G1-G2 audit-trajectory](bc-b128a9b0-15c5-5ba3-9ddb-dbbc88f742c1). **ADJUST→(a)**.
 - [done] G3 `audit-trajectory` saved. Source: [G3-G4 audit-trajectory](bc-f0873925-0c4d-50f1-a184-ea6ef1648fe3). **CONTINUE** — G3 attribution-OK post-A25 relabel; leave pins; no G3 rerun. Experiment-audit file still says NOT TRUSTWORTHY (joint G3–G4) — hygiene debt until final/all or G3-only re-check (0 calls); not a spend reason.
-- [done] G4 `audit-trajectory` saved (same source). **ADJUST→(a)** — A28 held; G4 not closed; G5 remainder first next day; A28 cold fix only after named harness/window change in this file, ≤2 cold tries, no warm thrash.
-- [ ] G5–G9 after UTC midnight: **one group → experiment audit → trajectory → next**; remaining ≥ 1.5× group estimate before start; rerun cap ≤2. Order: **G5 remainder (A34–A37) → audit → trajectory → G6…**; schedule A28 cold rework after G5 audit (or before G6), not as silent G4-complete.
-- [partial] EXPERIMENTS: G1–G2 keep (caveats); G3 partial keep (attribution-OK); G4 partial keep + A28 hold.
+- ~~[obsolete] G4 ADJUST→(a) G5-first / A28 after G5~~ — **superseded** by blocker board + 2026-10-30 G4 trajectory CONTINUE (A28/A03 fixed first).
+- [partial] EXPERIMENTS: G1–G4 Keep (caveats) on 2026-10-30 re-audits; G5+ pending.
 
 ### Audit dispositions — G1–G2 (from experiment audit)
 | ID | Severity | Verdict | Disposition |
