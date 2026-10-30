@@ -54,8 +54,12 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] G9 canaries (ahead of unpaid audits): A42=`154800`, A43=`154806`, A44=`154923`, A45=`155106`, A46=`155117`. Budget 271.
 - [done] G7 trajectory: [G7 audit-trajectory](bc-80ce404b-4b7b-5bba-94c8-b2e9c735dba8) → **ADJUST → (a)**.
 - [done] G8 experiment audit: [G8 canary audit](bc-b8ccac24-82ce-51f7-a092-2a3749e1007f) → **NOT TRUSTWORTHY** (CRUD `finish_reason=length`).
-- [done] Named harness (ADJUST a): chunk B-CRUD consolidate (`crud_chunk=25`); `check_gate` fails on `writer_truncated` / `finish_reason=length`; runner `writer_failed` on any truncation; canary denominators use `n_q`; estimate_calls counts CRUD chunks.
-- [ ] Re-canary A18/A19/A43/A44 only → re-gate G8 → refresh G8 experiment audit → G8 trajectory → G9 gate + audits → PR merge.
+- [done] Named harness (ADJUST a): `check_gate` fails on `writer_truncated` / `finish_reason=length`; runner `writer_failed` on any truncation; canary denominators use `n_q`.
+- [done] B-CRUD **per-session** (one-shot/chunked consolidate under `sessions[-1]` clobbered `#fN` → store size 1). Estimator = extract + n_sessions.
+- [done] Re-canary CRUD: A18=`160736`(55, items=61, trunc=0), A19=`161253`(3,61,0), A43=`161308`(46,53,0), A44=`161818`(2,53,0). Budget 408.
+- [done] Re-gate G8 `G8-20261030_161831.json` — **no truncation lines** (remaining: n=1 abstain/parent/A21≡A15).
+- [done] G9 canary gate `G9-20261030_161831.json` (n=1 abstain + A44≡A43 D-TIME).
+- [ ] Refresh G8 experiment audit on post-fix canaries → G8 trajectory → G9 experiment audit → G9 trajectory → EXPERIMENTS canary notes → **PR merge**.
 - **Merge PR only after G7–G9 canary loops complete** (audits saved; no debug8 fulls until asked).
 
 ### Trajectory dispositions — G7 canaries 2026-10-30 ([G7 audit-trajectory](bc-80ce404b-4b7b-5bba-94c8-b2e9c735dba8))
