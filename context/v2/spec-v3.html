@@ -226,7 +226,7 @@ pre.formula{white-space:pre-wrap}
 <section id="mech"><h2>5c Mechanism blocks (V3)</h2>
 <p class="lead"><b>Each block: what it does, calls per question, key parameters, packages, verdict.</b> Prompts are described by intent, not as literal text. Full cards with the same ids: <code>METHODS-v0.2.md</code>.</p>
 <h3>Runtime (infra, not a method)</h3>
-<p>All D1 parts run on CPU on the Cursor cloud VM (and on the Windows dev box). Pin <code>fastembed</code>, <code>onnxruntime</code>, <code>bm25s</code>, <code>networkx</code>, <code>spacy</code> versions in <code>requirements.txt</code>. Model <code>cache_dir</code> = <code>cache/models/</code>. Use small models only (no bge-large, no reranker-large). The VM is temporary: regenerate vectors for debug8/val40 (seconds to minutes); a full500 pass takes ~15–30 min.</p>
+<p>All D1 parts run on CPU on the Cursor cloud VM (and on the Windows dev box). Pin <code>fastembed</code>, <code>onnxruntime</code>, <code>bm25s</code>, <code>networkx</code>, <code>spacy</code> versions in <code>pyproject.toml</code> (this repo has no <code>requirements.txt</code>). Model <code>cache_dir</code> = <code>cache/models/</code>. Use small models only (no bge-large, no reranker-large). The VM is temporary: regenerate vectors for debug8/val40 (seconds to minutes); a full500 pass takes ~15–30 min.</p>
 <p><b>Why fastembed.</b> Chosen over sentence-transformers: no torch (~2 GB). Chosen over Ollama embeddings: no extra server process. Same bge / MiniLM models on ONNX Runtime.</p>
 <h3>D1 · V3b real replacements</h3>
 <div class="grid">

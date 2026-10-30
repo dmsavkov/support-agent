@@ -193,7 +193,7 @@ Render dates to the model as `2023-04-10 (Mon)`; keep the weekday, it helps TR.
 ## 3. Method cards
 
 Card template: **ID · what · when/why · how · implementation · params · cost · pitfalls · test · source.**
-Shared libraries (v0.1 versions verified on PyPI 2026-10-28; v0.2 additions **unverified — pin the exact versions in `requirements.txt` on first install**): `fastembed` + `onnxruntime` (v0.2, replaces `sentence-transformers` for embed and rerank; no torch), `bm25s 0.3.15`, `rank-bm25 0.2.2`, `spacy` + `en_core_web_sm` (v0.2, entities for C-GRAPH), `faiss-cpu 1.15.1`, `numpy 2.5`, `scipy 1.18`, `networkx 3.7`, `scikit-learn 1.9`, `ijson 3.6`, `openai` (client for OpenRouter), `tiktoken 0.14`.
+Shared libraries (v0.1 versions verified on PyPI 2026-10-28; v0.2 additions **unverified — pin the exact versions in `pyproject.toml` on first install**; this repo has no `requirements.txt`): `fastembed` + `onnxruntime` (v0.2, replaces `sentence-transformers` for embed and rerank; no torch), `bm25s 0.3.15`, `rank-bm25 0.2.2`, `spacy` + `en_core_web_sm` (v0.2, entities for C-GRAPH), `faiss-cpu 1.15.1`, `numpy 2.5`, `scipy 1.18`, `networkx 3.7`, `scikit-learn 1.9`, `ijson 3.6`, `openai` (client for OpenRouter), `tiktoken 0.14`.
 
 Default models (CPU-friendly):
 - Embedder: `BAAI/bge-small-en-v1.5` (384-d). Query prefix: `"Represent this sentence for searching relevant passages: "`; no prefix for items. Alternative: `intfloat/e5-small-v2` (MUST prefix `"query: "` / `"passage: "`).
@@ -974,7 +974,7 @@ def build_sets(insts, seed=42):
 3. Canary / smoke3: code validity on real calls only; never log accuracy. Canary = qid `3d86fd0a` (~21 calls measured), with a calls-per-role log (write / query / reader / judge).
 4. debug8 gate (as in s02): top 4–6 proxy configs; no claims. Cheap configs first, write-heavy last.
 5. val40 and above: the only source of claims.
-- Entry points: `python -m lme.run …`, `python -m analysis.report …` (no `make`). Judge frozen at the official prompt, `temperature=0` hardcoded.
+- Entry points: `python -m lme.runner …`, `python -m analysis.report …` (no `make`; there is no `lme.run` module). Judge frozen at the official prompt, `temperature=0` hardcoded.
 
 ### 5.7 JSONL log schema (one line per question; matches spec §7)
 

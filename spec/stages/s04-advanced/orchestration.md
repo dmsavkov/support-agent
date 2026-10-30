@@ -1,9 +1,9 @@
-# orchestration — s04-methods-v3
+# orchestration — s04-advanced
 
 ## Conclusion
-One executor builds and runs. Two read-only auditors from the s02 family (`.cursor/agents/audit/`, extensions of `audit-base`): **`audit-experiment-results`** (correctness: leaks R1–R6, ORACLE/PROXY tags, method fidelity to METHODS-v0.2 cards, numbers recomputed, report claims) and **`audit-trajectory`** (process: budget, call class per role, cache hits, order cheap-first, stop points). Fresh auditor every round; cap **4 rounds**, then the human decides. Audits run once per phase end, never per architecture. Budget: up to 750 real calls per UTC day without asking; more than 750/day needs human approval (hard cap 950 from OpenRouter). Phase 1 uses 0 API calls; the D1 + proxy stop point stays.
+One executor builds and runs. Two read-only auditors from the s02 family (flat under `.cursor/agents/`, extensions of `audit-base`): **`audit-experiment-results`** (correctness: leaks R1–R6, ORACLE/PROXY tags, method fidelity to METHODS-v0.2 cards, numbers recomputed, report claims) and **`audit-trajectory`** (process: budget, call class per role, cache hits, order cheap-first, stop points). Fresh auditor every round; cap **4 rounds**, then the human decides. Audits run once per phase end, never per architecture. Budget: up to 750 real calls per UTC day without asking; more than 750/day needs human approval (hard cap 950 from OpenRouter). Phase 1 uses 0 API calls; the D1 + proxy stop point stays.
 
-Goal, Vision, acceptance rules, expected values, done test: [`brief.md`](brief.md). Steps: [`plan.md#steps`](plan.md#steps). Do not copy them here.
+Goal, Vision, acceptance rules, expected values, done test: [`brief.md`](brief.md). `plan.md` is not in this folder yet. Mechanism steps live in [`context/v2/spec-v3.html`](../../../context/v2/spec-v3.html) (§5b, §5c) and [`context/v2/METHODS-v0.2.md`](../../../context/v2/METHODS-v0.2.md). Do not copy them here. Do not treat that HTML as a frozen plan until `plan.md` exists and is approved.
 
 ## Agent graph
 ```
@@ -49,15 +49,15 @@ Save as `audits/<date>-planted-bug-test.md`. A miss → fix the agent first.
 ## Subagents
 
 ### audit-experiment-results
-- **Agent file:** `.cursor/agents/audit/audit-experiment-results.md` (extension of `audit-base`).
+- **Agent file:** `.cursor/agents/audit-experiment-results.md` (extension of `.cursor/agents/audit-base.md`). Trajectory: `.cursor/agents/audit-trajectory.md`.
 - **Trigger:** end of each phase (phase 1 before the human review); always before `spec/EXPERIMENTS.md` rows. Never per architecture.
 - **Decision it feeds:** "may these results be logged and used to choose the next configs?"
 - **Inventory:**
   - Stage files: this folder (`brief.md` first: Vision, acceptance rules; `plan.md`; `fix_plan.md` last)
-  - Domain: `context/v1/spec-v3.html`; `context/v1/METHODS-v0.2.md` (cards + R1–R6 + exceptions X1/X2)
+  - Domain: `context/v2/spec-v3.html`; `context/v2/METHODS-v0.2.md` (cards + R1–R6 + exceptions X1/X2). v0.1 cards: `context/v1/METHODS.md`
   - Code: method modules for D1/D3/D4/D5, router, proxy mode, judge prompt file
   - Configs: `configs/base.yaml`, `configs/archs/A47.yaml`–`A71.yaml`, fixes for A07/A22/A24
-  - Sets: `sets/debug8.json`, `sets/smoke3.json`, `sets/val40.json`
+  - Sets: `sets/debug8.json`, `sets/val40.json` (no `sets/smoke3.json`; canary is `python -m lme.runner --qid 3d86fd0a`)
   - Runs: proxy tables; real debug8 folders under `results/lme/A*/`; canary folder (qid `3d86fd0a`)
   - Derived: registry, s04 report HTML (open in the browser)
   - Gotchas: n=8 is a screen; ORACLE = upper bound; PROXY = evidence recall at context; stand-in labels must be gone
@@ -80,7 +80,7 @@ Save as `audits/<date>-planted-bug-test.md`. A miss → fix the agent first.
 ## Handoff template
 ```
 Agent: audit-experiment-results | audit-trajectory
-Stage: spec/stages/s04-methods-v3/
+Stage: spec/stages/s04-advanced/
 Inventory: orchestration.md#audit-experiment-results | orchestration.md#audit-trajectory
 Decision it feeds: <e.g. before the D1 + proxy human review>
 Scope: <optional arch list / phase>
@@ -96,4 +96,4 @@ Prerequisites done: <tests + fake runs output at <path>; report rendered at <pat
 - No auditor makes API calls.
 
 ## Audits folder
-`spec/stages/s04-methods-v3/audits/` — `<YYYY-MM-DD>-<agent>-r<n>.md`; planted-bug test `<date>-planted-bug-test.md`.
+`spec/stages/s04-advanced/audits/` — `<YYYY-MM-DD>-<agent>-r<n>.md`; planted-bug test `<date>-planted-bug-test.md`.
