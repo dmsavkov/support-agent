@@ -21,6 +21,7 @@ Prep follow-up decisions are in `brief.md` / `orchestration.md` / `plan.md`.
 | 2026-10-30 | `manifest.proxies` non-empty still appears in sections 1–8, tagged `PROXY` (never `SIGNIFICANT`). Only `mode=fake` and `setting=oracle` are excluded from 1–8. | Brief polish had said any PROXY out of 1–8; that would drop A07 (dense=hash256) and empty the gate report | Matches verdict rules: stand-in ⇒ tag, not silence. Oracle A02 stays in section 10. |
 | 2026-10-30 | Report recomputes stand-ins via `proxies_for` on the run's `config.yaml` | Some s02 manifests still list `dense=hash256` on F-FULL/F-NONE (pre-fix) | Avoids false PROXY tags on A01/A04. |
 | 2026-10-30 | Audit soft-cap is 4 rounds; r4 found BLOCKING failure_class id-space bug → fix + r5 | Loop decision still blocked; done-test requires TRUSTWORTHY | Extra round logged; no SPEC-CHANGE |
+| 2026-10-30 | Soft-cap extras continue: r5 BLOCKING card `_abs` → r6; r6 MAJOR `data.json` cards → r7 | Same done-test gate | Extra rounds logged; no SPEC-CHANGE |
 | 2026-10-30 | Runner persists original-id `reader_context_ids` / `retrieved_session_ids`; remapped kept as `reader_context_ids_remapped` | Historical rows mixed spaces | Report always recomputes `failure_class`; legacy remapped rows use `recall_at_k` / history |
 
 ## Design approval
@@ -67,4 +68,8 @@ Prep follow-up decisions are in `brief.md` / `orchestration.md` / `plan.md`.
 | r5 #2 | Accuracy table missing per-type columns | CONFIRMED | added “By question type” matrix under Accuracy |
 | r5 #3 | Provenance omits arch/setting/reader | CONFIRMED | fields added to provenance export |
 | r5 #4 | plot_lint bbox rule 7 | CONFIRMED keep MINOR | residual |
+| r6 #1 | `data.json` omits card payloads | CONFIRMED | serialize `cards` (qid/type/gold/per-arch class/recall/answer); HTML from same payload |
+| r6 #2 | Accuracy table vs per-type matrix | CONFIRMED keep MINOR | matrix under Accuracy; brief column layout not restored (I13) |
+| r6 #3 | plot_lint bbox rule 7 | CONFIRMED keep MINOR | residual |
+| r6 #4 | Interactive collapse/nav/theme unclick-tested | NOTE | screenshots + static HTML/JS only |
 

@@ -104,9 +104,18 @@ def test_correct_abs_abstention_not_in_cards(tmp_path):
     assert failure_class(row) is None
     bundles[0]["rows"] = list(bundles[0]["rows"]) + [row]
     out = tmp_path / "abs"
-    build_report(root=ROOT, bundles=bundles, baseline_arch="A07", mode="run", out_dir=out)
+    data = build_report(root=ROOT, bundles=bundles, baseline_arch="A07", mode="run", out_dir=out)
     html = (out / "index.html").read_text()
     assert "f4f1d8a4_abs" not in html
+    assert "cards" in data
+    assert all(c["question_id"] != "f4f1d8a4_abs" for c in data["cards"])
+    # Every HTML card qid is present in data.json with class/recall
+    for c in data["cards"]:
+        assert c["question_id"] in html
+        assert c["arches"]
+        assert "failure_class" in c["arches"][0]
+        assert "recall_at_k" in c["arches"][0]
+    assert json.loads((out / "data.json").read_text())["cards"] == data["cards"]
 
 
 def test_replay_miss_raises(tmp_path, monkeypatch):

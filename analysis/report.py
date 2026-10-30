@@ -704,32 +704,57 @@ def build_report(
     for qid in sorted(card_ids):
         by_type.setdefault(type_of.get(qid, "unknown"), []).append(qid)
 
-    card_parts = []
     # Prefer baseline + non-PROXY arches inside cards to keep HTML short
     card_archs = [b for b in ordered if b["arch"] == baseline_arch or "PROXY" not in (comparisons.get(b["arch"]) or {}).get("tags", [])]
     if len(card_archs) < 2:
         card_archs = ordered[:8]
+
+    # Structured card payloads (same membership / fields as HTML → data.json)
+    cards_payload: list[dict] = []
+    for qid in sorted(card_ids):
+        sample = next((r for b in ordered for r in b["rows"] if r["question_id"] == qid), {})
+        arches = []
+        for b in card_archs:
+            row = next((r for r in b["rows"] if r["question_id"] == qid), None)
+            if not row:
+                continue
+            arches.append(
+                {
+                    "arch": b["arch"],
+                    "answer": row.get("answer"),
+                    "judge_label": row.get("judge_label"),
+                    "failure_class": row.get("failure_class"),
+                    "recall_at_k": row.get("recall_at_k"),
+                }
+            )
+        cards_payload.append(
+            {
+                "question_id": qid,
+                "question_type": type_of.get(qid, "unknown"),
+                "question": sample.get("question"),
+                "gold": sample.get("gold"),
+                "label_note": qid in exclude,
+                "arches": arches,
+            }
+        )
+
+    card_parts = []
     for t, qids in sorted(by_type.items()):
         type_cards = []
         for qid in qids:
-            note = " · label-note" if qid in exclude else ""
-            inner = []
-            for b in card_archs:
-                row = next((r for r in b["rows"] if r["question_id"] == qid), None)
-                if not row:
-                    continue
-                inner.append(
-                    f"<p><span class=\"mono\">{b['arch']}</span>: "
-                    f"answer=<span class=\"mono\">{_html_escape(row.get('answer'))}</span> "
-                    f"judge={row.get('judge_label')} class={row.get('failure_class')} "
-                    f"recall={row.get('recall_at_k')}</p>"
-                )
-            sample = next((r for b in ordered for r in b["rows"] if r["question_id"] == qid), {})
-            gold = sample.get("gold")
+            card = next(c for c in cards_payload if c["question_id"] == qid)
+            note = " · label-note" if card["label_note"] else ""
+            inner = [
+                f"<p><span class=\"mono\">{a['arch']}</span>: "
+                f"answer=<span class=\"mono\">{_html_escape(a.get('answer'))}</span> "
+                f"judge={a.get('judge_label')} class={a.get('failure_class')} "
+                f"recall={a.get('recall_at_k')}</p>"
+                for a in card["arches"]
+            ]
             type_cards.append(
                 f'<details class="card"><summary><span class="mono">{qid}</span>{note} · '
-                f'{_html_escape(sample.get("question") or "")[:100]}</summary>'
-                f'<p class="muted">gold: {_html_escape(gold)}</p>{"".join(inner)}</details>'
+                f'{_html_escape(card.get("question") or "")[:100]}</summary>'
+                f'<p class="muted">gold: {_html_escape(card.get("gold"))}</p>{"".join(inner)}</details>'
             )
         card_parts.append(
             f'<details class="compact"><summary><strong>{_html_escape(t)}</strong> '
@@ -881,6 +906,7 @@ def build_report(
             for arch, c in comparisons.items()
         },
         "runs": run_rows,
+        "cards": cards_payload,
         "label_notes": sorted(exclude),
         "provenance": provenance,
     }
