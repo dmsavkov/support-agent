@@ -50,20 +50,15 @@ def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
     elif write == "B-STOREALL" and unit in {"A-SESSION", "A-ROUND", "A-TURN"}:
         write_calls = 0
     elif is_crud:
-        # Match write.build_items_for_arch: B-CRUD batches unless batch:false.
+        # Match write.build_items_for_arch: B-CRUD batches extract unless batch:false,
+        # then one CRUD call per session (never one-shot full-store consolidate).
         use_batch = (
             "B-BATCH" in str(write)
             or methods.get("batch") is True
             or methods.get("batch") is not False
         )
         extract = (n_sessions + batch_n - 1) // batch_n if use_batch else n_sessions
-        if methods.get("crud_per_session"):
-            write_calls = extract + n_sessions
-        else:
-            crud_chunk = max(1, int(methods.get("crud_chunk") or 25))
-            # Fact count unknown at plan time; ~10 facts/session upper bound for headroom.
-            crud_chunks = max(1, (n_sessions * 10 + crud_chunk - 1) // crud_chunk)
-            write_calls = extract + crud_chunks
+        write_calls = extract + n_sessions
     elif unit == "A-SUMMARY" or "B-BATCH" in str(write) or methods.get("batch"):
         write_calls = (n_sessions + batch_n - 1) // batch_n
     elif methods.get("validity") and methods.get("batch"):

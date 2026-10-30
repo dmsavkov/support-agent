@@ -250,26 +250,20 @@ def test_crud_can_update_late_facts():
     assert any(item.item_id == "f90" for item in related)
 
 
-def test_crud_consolidate_is_chunked():
-    """One-shot CRUD over a large extract must chunk (brief length-stop)."""
-    import re
-
+def test_crud_runs_per_session_not_one_shot():
+    """B-CRUD must CRUD each session (one-shot consolidate truncates / clobbers ids)."""
     from lme.types import PublicInstance, Session, Turn
 
     class CountingCRUD(FakeLLM):
         def __init__(self):
             super().__init__()
             self.crud_calls = 0
-            self.max_new_in_prompt = 0
+            self.sessions_seen: list[str] = []
 
         def chat(self, messages, **kwargs):
             user = messages[-1]["content"] if messages else ""
             if "ADD / UPDATE / DELETE" in user or "manage a memory of facts" in user:
                 self.crud_calls += 1
-                # Count "New facts" lines of the form "N: ..."
-                new_block = user.split("New facts:")[-1] if "New facts:" in user else user
-                n_new = sum(1 for line in new_block.splitlines() if re.match(r"^\d+:\s", line.strip()))
-                self.max_new_in_prompt = max(self.max_new_in_prompt, n_new)
             return super().chat(messages, **kwargs)
 
     sessions = tuple(
@@ -298,7 +292,6 @@ def test_crud_consolidate_is_chunked():
             "write": "B-CRUD",
             "batch": True,
             "batch_n": 3,
-            "crud_chunk": 5,
             "context": "F-RETRIEVE",
             "store": "C-DENSE",
         },
@@ -307,18 +300,18 @@ def test_crud_consolidate_is_chunked():
         temperature=0,
         stats=stats,
     )
-    # 12 sessions → 12 fake facts (1/session) → ceil(12/5)=3 CRUD chunks
-    assert llm.crud_calls == 3
-    assert llm.max_new_in_prompt <= 5
+    assert llm.crud_calls == 12
     assert stats.truncated == 0
-    assert len(items) >= 1
-    # Estimator must count extract + CRUD chunks (not extract alone).
+    # Per-session ids must survive (not collapse onto sessions[-1]#f0).
+    assert len(items) >= 12
+    assert len({item.session_id for item in items}) >= 2
     est = estimate_calls(
-        {"unit": "A-FACT", "write": "B-CRUD", "batch": True, "batch_n": 3, "crud_chunk": 25, "store": "C-DENSE"},
+        {"unit": "A-FACT", "write": "B-CRUD", "batch": True, "batch_n": 3, "store": "C-DENSE"},
         n_sessions=55,
         n_questions=1,
     )
-    assert est > 21  # prior under-count was extract-only ≈21
+    # extract ceil(55/3)=19 + 55 CRUD + read + judge = 76
+    assert est == 76
 
 
 def test_check_gate_flags_writer_truncation(tmp_path):

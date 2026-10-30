@@ -477,77 +477,45 @@ def build_items_for_arch(
         rounds_by_session.setdefault(item.session_id, []).append(item)
 
     crud = write in {"B-CRUD", "B-CRUD+B-VALIDITY"} or (methods.get("validity") and write == "B-CRUD")
-    # One-shot CRUD over the full extract set overflows writer.max_tokens (brief
-    # finish_reason=length stop). Chunk new facts; apply_crud already BM25-selects
-    # related existing items (T30). Override via methods.crud_chunk.
-    crud_chunk = max(1, int(methods.get("crud_chunk") or 25))
-    if crud and not methods.get("crud_per_session"):
-        for index, session in enumerate(sessions):
-            original = remapped_ids[index]
-            facts = fact_map.get(session.session_id) or []
-            store.extend(facts_to_items(facts, session, original, kind="fact"))
-        if store and sessions:
-            all_facts = [
-                {
-                    "text": item.value,
-                    "turns": [],
-                    "event_date": item.meta.get("event_date"),
-                    "entities": item.meta.get("entities") or [],
-                }
-                for item in store
-            ]
-            store = []
-            validity = bool(methods.get("validity") or "VALIDITY" in str(write))
-            for start in range(0, len(all_facts), crud_chunk):
-                chunk = all_facts[start : start + crud_chunk]
-                store = apply_crud(
-                    llm,
-                    store,
-                    chunk,
-                    sessions[-1],
-                    remapped_ids[-1],
-                    model=model,
-                    max_tokens=max_tokens,
-                    temperature=temperature,
-                    validity=validity,
-                    stats=stats,
-                )
-    else:
-        for index, session in enumerate(sessions):
-            original = remapped_ids[index]
-            facts = fact_map.get(session.session_id) or []
-            if crud:
-                store = apply_crud(
-                    llm,
-                    store,
+    # B-CRUD always applies per session. A one-shot consolidate over the full extract
+    # set hits finish_reason=length at writer.max_tokens=8000 (brief G8 stop); chunked
+    # consolidate under sessions[-1] also clobbers item ids (#f0.. per chunk).
+    # apply_crud BM25-selects related existing facts (T30).
+    for index, session in enumerate(sessions):
+        original = remapped_ids[index]
+        facts = fact_map.get(session.session_id) or []
+        if crud:
+            store = apply_crud(
+                llm,
+                store,
+                facts,
+                session,
+                original,
+                model=model,
+                max_tokens=max_tokens,
+                temperature=temperature,
+                validity=bool(methods.get("validity") or "VALIDITY" in str(write)),
+                stats=stats,
+            )
+            continue
+        if unit == "A-FACTKEY":
+            joined = "\n".join(str(f.get("text") or "") for f in facts)
+            for r_item in rounds_by_session.get(session.session_id, []):
+                key = f"{joined}\n{r_item.value}" if joined else r_item.value
+                store.append(MemoryItem(**{**r_item.__dict__, "key": key, "kind": "factkey"}))
+        elif unit == "A-KVTIME":
+            store.extend(
+                facts_to_items(
                     facts,
                     session,
                     original,
-                    model=model,
-                    max_tokens=max_tokens,
-                    temperature=temperature,
-                    validity=bool(methods.get("validity") or "VALIDITY" in str(write)),
-                    stats=stats,
+                    kind="kv",
+                    value_from_round=_session_blob(session),
+                    with_date_in_key=True,
                 )
-                continue
-            if unit == "A-FACTKEY":
-                joined = "\n".join(str(f.get("text") or "") for f in facts)
-                for r_item in rounds_by_session.get(session.session_id, []):
-                    key = f"{joined}\n{r_item.value}" if joined else r_item.value
-                    store.append(MemoryItem(**{**r_item.__dict__, "key": key, "kind": "factkey"}))
-            elif unit == "A-KVTIME":
-                store.extend(
-                    facts_to_items(
-                        facts,
-                        session,
-                        original,
-                        kind="kv",
-                        value_from_round=_session_blob(session),
-                        with_date_in_key=True,
-                    )
-                )
-            else:
-                store.extend(facts_to_items(facts, session, original, kind="fact"))
+            )
+        else:
+            store.extend(facts_to_items(facts, session, original, kind="fact"))
 
     if methods.get("reflect"):
         store = reflect_items(llm, store, model=model, max_tokens=max_tokens, temperature=temperature, stats=stats)
