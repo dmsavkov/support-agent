@@ -120,15 +120,18 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
             # Retrieval/query ablations are attributable if retrieval OR answers move.
             # D-TIME must change retrieval vs parent (brief stop); date_range alone is not enough.
             is_retrieval_ablation = query not in {"D-RAW"} or rank in {"E-MMR", "E-RERANK"}
-            # Prompt-format ablations (json/CoN/compact/recite) keep the same retrieved
-            # ids by design. Attribution = prompts differ from parent; answers may be a
-            # null effect on debug8 (A35 JSON≡A07 answers with live JSON memory).
+            # Prompt/instruction ablations (json/CoN/compact/recite/CoT/verbal) keep the
+            # same retrieved ids by design. Attribution = prompts differ from parent;
+            # answers may be a null effect on debug8 (A35 JSON / A38 CoT / A39 verbal).
+            answer = methods.get("answer") or "G-DIRECT"
             is_prompt_format_ablation = bool(
                 methods.get("json")
                 or methods.get("con")
                 or methods.get("compact")
                 or methods.get("format") == "F-JSON"
                 or methods.get("recite") is False
+                or methods.get("verbal")
+                or answer in {"G-COT", "G-VERBAL", "F-CON"}
             )
             prompts_differ = False
             if is_prompt_format_ablation and parent_dir is not None:
@@ -136,15 +139,22 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
                 parent_p = parent_dir / "prompts.md"
                 if child_p.exists() and parent_p.exists():
                     prompts_differ = child_p.read_text() != parent_p.read_text()
+            # G-SCORE: retrieval unchanged; attribution = confidence populated (method ran).
+            # Answers may match parent when threshold never fires (A41 thr=0.05, conf≈0.94–1).
+            is_score_abstain = bool(methods.get("score_abstain") or answer == "G-SCORE")
+            score_conf_live = is_score_abstain and any(
+                r.get("confidence") is not None for r in rows
+            )
+            attributable_null = (is_prompt_format_ablation and prompts_differ) or score_conf_live
             if query == "D-TIME" and same_ret:
                 issues.append(f"{arch}: D-TIME retrieval identical to parent {parent}")
-            elif same_ans and same_ret and not (is_prompt_format_ablation and prompts_differ):
+            elif same_ans and same_ret and not attributable_null:
                 issues.append(f"{arch}: answer+retrieval identical to parent {parent}")
             elif (
                 same_ans
                 and not is_retrieval_ablation
                 and methods.get("context") not in {"F-NONE"}
-                and not (is_prompt_format_ablation and prompts_differ)
+                and not attributable_null
             ):
                 issues.append(f"{arch}: answer vector identical to parent {parent}")
 

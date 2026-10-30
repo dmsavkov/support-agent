@@ -38,7 +38,10 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] G5 experiment audit: [G5 audit-experiment-results](bc-b001d6ca-8156-505d-a8e3-a8032b88f41d) → **TRUSTWORTHY WITH CAVEATS**, blocking none.
 - [done] G5 trajectory: [G5 audit-trajectory](bc-09401a92-08bf-524e-92fb-f2b43455b24e) → **CONTINUE**.
 - [done] G6 canaries `113706`/`113715`/`113721`/`113732`: T11 A41 conf≈0.98>0.05; T12 A40 n_samples=3 real_calls=4 (unit seeds distinct; canary texts tied on easy qid).
-- [ ] G6 full A38–A41 → pin (never `20261028_*`) → gate → experiment audit → trajectory.
+- [done] G6 full A38=`120641` A39=`120742` A40=`120835` A41=`120937` (budget 212).
+- [done] Diagnose gate A38/A39/A41≡A07: **CoT/verbal prompts live** (A38/A39); A40 answers≠ on 2/8 + sample diversity 4/8; A41 **score conf live** (0.94–1.0) but thr=0.05 never fires → answers≡A07. Not harness no-ops.
+- [done] Named harness: gate Reading B also covers `G-COT`/`G-VERBAL`/`verbal` (prompts≠parent) and `G-SCORE` when `confidence` populated.
+- [ ] Re-gate G6 → experiment audit → trajectory → EXPERIMENTS → **immediately G7**.
 
 ### Trajectory dispositions — G5 2026-10-30 ([G5 audit-trajectory](bc-09401a92-08bf-524e-92fb-f2b43455b24e))
 | ID | Severity | Verdict | Disposition |

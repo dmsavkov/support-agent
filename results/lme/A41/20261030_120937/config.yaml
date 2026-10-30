@@ -1,0 +1,55 @@
+schema_version: 1
+data:
+  version: cleaned-2025-09
+  setting: s
+  oracle_path: data/longmemeval_oracle.json
+  s_path: data/longmemeval_s_cleaned.json
+  m_path: data/longmemeval_m_cleaned.json
+set: sets/debug8.json
+seed: 42
+budget:
+  max_calls: 20
+  daily_cap: 950
+  temperature: 0
+reader:
+  model: nvidia/nemotron-3.5-super-vl:free
+  max_tokens: 600
+  fallbacks:
+  - nvidia/nemotron-3.5-super-vl
+writer:
+  model: nvidia/nemotron-3.5-super-vl:free
+  max_tokens: 8000
+  fallbacks:
+  - nvidia/nemotron-3.5-super-vl
+query:
+  max_tokens: 400
+judge:
+  model: poolside/laguna-s-2.1:free
+  max_tokens: 10
+  fallbacks:
+  - poolside/laguna-s-2.1
+prompts:
+  reader: INSTR_DIRECT_V1
+  reader_template: READER_USER_TEMPLATE_V1
+  version: v1
+output_root: results/lme
+cache_root: cache
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  query: D-RAW
+  order: relevance
+  answer: G-SCORE
+  k: 5
+  pool: 50
+  batch_n: 3
+  score_abstain: true
+  abstain: true
+  abstain_threshold: 0.05
+arch: A41
+parent: A07
+prediction: Retrieval-score abstain is free and calibrated later.
+placeholder: false
