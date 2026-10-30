@@ -24,4 +24,4 @@ A row is written only after `audit-experiment-results` (or the stage orchestrati
 | s02-G5-context | 2026-10-30 | G5 context ablations vs A07 | debug8 | A32–A33 prior; A34–A37=`20261030_1036*` | A32/A35–A37=0.625; A33=0.75; A34=0.5 | vs A07 | Keep (caveats) | `audits/2026-10-30-audit-experiment-results-G5.md` | A35 JSON live null answers; A33=k10+position compound; no ranking on n=8; A37 nested memory tags |
 | s02-G6-answer | 2026-10-30 | G6 answer/abstain vs A07 | debug8 | A38–A41=`20261030_1206*`/`1207*`/`1208*`/`1209*` | all 0.625 | vs A07 | Keep (caveats) | `audits/2026-10-30-audit-experiment-results-G6.md` | A38 CoT prompt null; A39 verbal conf live; A40 SC diversifies 4/8; A41 score conf live thr never fires; no accuracy claims |
 
-Conclusion: G1–G6 audited **TRUSTWORTHY WITH CAVEATS**. After G6 trajectory → G7 under process lock (keep going; anti-stall hooks).
+Conclusion: G1–G6 audited **TRUSTWORTHY WITH CAVEATS**. G6 trajectory **ADJUST(b)**: G7 canaries today; fulls after UTC reset (live est ~888–1008; ensure_room fixed).
