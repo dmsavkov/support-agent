@@ -1,0 +1,36 @@
+{
+  "n": 1,
+  "n_scored": 1,
+  "n_correct": 0,
+  "accuracy": 0.0,
+  "accuracy_all": 0.0,
+  "accuracy_scored": 0.0,
+  "n_abstained": 1,
+  "n_parse_fallback": 0,
+  "n_errors": 0,
+  "recall_mean_non_abs": 0.0,
+  "retrieval_fail": 1,
+  "reading_fail": 0,
+  "by_ability": {
+    "IE": {
+      "n": 1,
+      "accuracy": 0.0
+    }
+  },
+  "by_question_type": {
+    "single-session-user": {
+      "n": 1,
+      "accuracy": 0.0
+    }
+  },
+  "failure_class_counts": {
+    "abstention_error": 1
+  },
+  "real_calls": 3,
+  "estimated_calls": 21,
+  "writer_calls": 20,
+  "writer_parse_ok": 19,
+  "writer_parse_fail": 1,
+  "writer_items": 575,
+  "writer_truncated": 1
+}

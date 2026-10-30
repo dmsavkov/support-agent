@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "issues": [
+    "A18: abstain rate 100% on non-abs",
+    "A19: answer vector identical to parent A18",
+    "A19: abstain rate 100% on non-abs",
+    "A21: answer+retrieval identical to parent A15",
+    "A22: answer vector identical to parent A19",
+    "A22: abstain rate 100% on non-abs",
+    "A26: query plans non-null on 1/8",
+    "A26: D-TIME date_range null on temporal item 370a8ff4"
+  ],
+  "group": "G8",
+  "canary": true
+}

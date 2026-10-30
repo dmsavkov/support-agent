@@ -47,9 +47,20 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] G6 trajectory: [G6 audit-trajectory](bc-092c6294-c8b0-5a80-818f-d7c05650c7dd) → **ADJUST** → choose **(b)**.
 - [done] Named harness: `ensure_room` always uses full `estimated` (no v2/write dir shrink) — G6 traj #2.
 - [done] G7 fake gate green (`G7-20261030_133141.json`).
-- [done] G7 canaries (1-qid `3d86fd0a`, **not** debug8): A13=`134013`(21), A14=`134239`(2), A15=`134246`(2), A16=`134251`(2), A20=`134259`(2), A24=`134306`(3). Budget 244. **No `finish_reason=length`**; writers `max_tokens=8000`. A13 canary abstained (watch). Canary gate issues on n=1 parent-identities expected noise — not a stop for waiting on fulls.
-- **Writer canary cost accepted:** cold 1-qid ≈ **21 real** (≈19 write + 1 read + 1 judge). Do **not** skip real canaries on G7–G9 to “save” — that price buys end-to-end proof. Role breakdown already in `manifest.cache_hits` + `writer.jsonl` (`finish_reason`, `cached`). Warm canaries (A14+) hit write cache → real≪21; still count as the one canary.
-- **Canaries-only for unfinished groups (human):** finish **1-qid** canaries G7→G8→G9 (+ canary gate + experiment audit + trajectory each) — **no debug8 fulls / no val40** until human asks. G7 canaries already done → audit G7 canaries → G8 canaries → … Merge PR only after G7–G9 canary loops complete.
+- **Canaries-only for unfinished groups (human):** 1-qid canaries G7→G8→G9 (+ canary gate + experiment audit + trajectory) — **no debug8 fulls / no val40** until asked. Merge PR only after G7–G9 canary loops complete.
+- **Writer canary cost accepted:** cold ≈21 real; warm cache OK.
+- [done] G7 canaries + experiment audit: [G7 canary audit](bc-b6c6c9a9-fb5a-507c-9771-e1e227f791bd) → **TRUSTWORTHY WITH CAVEATS**.
+- [done] G8 canaries: A18=`154126`(3), A19=`154253`(3), A21=`154406`(3), A22=`154419`(2), A23=`154425`(2), A26=`154433`(2). Budget 259.
+- [ ] G7 trajectory → G8 canary gate + experiment audit → G9 canaries → …
+
+### Audit dispositions — G7 canaries 2026-10-30 ([G7 canary audit](bc-b6c6c9a9-fb5a-507c-9771-e1e227f791bd))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A20≡A15 methods | MAJOR | **CONFIRMED** | Do **not** log A20 as distinct; fix YAML/SPEC before any G7 debug8 pin. Canary smoke OK. |
+| #2 A13 abstain + 1 parse fail | NOTE | **CONFIRMED** | n=1 noise; writer non-empty; watch on future debug8. |
+| #3 A16 ans≡A14, KVTIME live | NOTE | **CONFIRMED** | Retrieval/prompts differ; OK for canary. |
+| #4 Shared write-cache | NOTE | **CONFIRMED** | Expected; units still differ. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Continue G8/G9 canaries. |
 
 ### Trajectory dispositions — G6 2026-10-30 ([G6 audit-trajectory](bc-092c6294-c8b0-5a80-818f-d7c05650c7dd))
 | ID | Severity | Verdict | Disposition |
