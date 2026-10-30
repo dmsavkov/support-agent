@@ -98,9 +98,9 @@ def _standins_for_run(path: Path, manifest: dict) -> list[str]:
 def _load_bundle(path: Path) -> dict:
     run = load_run(path)
     rows = run["rows"]
+    # Always recompute: historical rows may store failure_class from remapped ids.
     for row in rows:
-        if "failure_class" not in row:
-            row["failure_class"] = failure_class(row)
+        row["failure_class"] = failure_class(row)
     est = estimate_from_prompts_md(path / "prompts.md")
     usage = bool(run["manifest"].get("usage_captured"))
     tokens_q = None
@@ -706,23 +706,36 @@ def build_report(
     else:
         proxy_html = "<p class=\"muted\">None.</p>"
 
+    def _run_provenance(b: dict) -> dict:
+        manifest = b["manifest"]
+        split_sha = manifest.get("split_sha256")
+        if not split_sha:
+            set_rel = manifest.get("set")
+            if set_rel:
+                set_path = root / set_rel
+                if set_path.exists():
+                    split_sha = hashlib.sha256(set_path.read_bytes()).hexdigest()
+        config_hash = manifest.get("config_hash")
+        if not config_hash:
+            cfg_path = b["path"] / "config.yaml"
+            if cfg_path.exists():
+                config_hash = hashlib.sha256(cfg_path.read_bytes()).hexdigest()
+        return {
+            "run_id": f"{b['arch']}/{b['timestamp']}",
+            "config_hash": config_hash,
+            "git_sha": manifest.get("git_sha"),
+            "git_dirty": manifest.get("git_dirty"),
+            "split_sha256": split_sha,
+            "judge_model": manifest.get("judge_model"),
+            "judge_prompt": manifest.get("judge_prompt"),
+            "tokens_source": b["tokens_source"],
+        }
+
     provenance = {
         "generator_version": GENERATOR_VERSION,
         "baseline": baseline_arch,
         "mode": mode,
-        "runs": [
-            {
-                "run_id": f"{b['arch']}/{b['timestamp']}",
-                "config_hash": b["manifest"].get("config_hash"),
-                "git_sha": b["manifest"].get("git_sha"),
-                "git_dirty": b["manifest"].get("git_dirty"),
-                "split_sha256": b["manifest"].get("split_sha256"),
-                "judge_model": b["manifest"].get("judge_model"),
-                "judge_prompt": b["manifest"].get("judge_prompt"),
-                "tokens_source": b["tokens_source"],
-            }
-            for b in bundles
-        ],
+        "runs": [_run_provenance(b) for b in bundles],
     }
     provenance_html = (
         '<details class="compact"><summary class="muted">Provenance JSON</summary>'

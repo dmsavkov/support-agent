@@ -20,6 +20,8 @@ Prep follow-up decisions are in `brief.md` / `orchestration.md` / `plan.md`.
 | 2026-10-30 | I1 HTML byte-identity not asserted in CI (data.json is) | matplotlib SVG may still differ in minor attrs across hosts | Regenerating `data.json` twice is identical; HTML compared in audit when needed. |
 | 2026-10-30 | `manifest.proxies` non-empty still appears in sections 1–8, tagged `PROXY` (never `SIGNIFICANT`). Only `mode=fake` and `setting=oracle` are excluded from 1–8. | Brief polish had said any PROXY out of 1–8; that would drop A07 (dense=hash256) and empty the gate report | Matches verdict rules: stand-in ⇒ tag, not silence. Oracle A02 stays in section 10. |
 | 2026-10-30 | Report recomputes stand-ins via `proxies_for` on the run's `config.yaml` | Some s02 manifests still list `dense=hash256` on F-FULL/F-NONE (pre-fix) | Avoids false PROXY tags on A01/A04. |
+| 2026-10-30 | Audit soft-cap is 4 rounds; r4 found BLOCKING failure_class id-space bug → fix + r5 | Loop decision still blocked; done-test requires TRUSTWORTHY | Extra round logged; no SPEC-CHANGE |
+| 2026-10-30 | Runner persists original-id `reader_context_ids` / `retrieved_session_ids`; remapped kept as `reader_context_ids_remapped` | Historical rows mixed spaces | Report always recomputes `failure_class`; legacy remapped rows use `recall_at_k` / history |
 
 ## Design approval
 - Status: **approved** for s03 freeze (product owner `dmsavkov` / Dmitry; refreshed after audit r3 Majors — stable colours, measured frontier, baseline PROXY tag, Δ CI).
@@ -57,4 +59,8 @@ Prep follow-up decisions are in `brief.md` / `orchestration.md` / `plan.md`.
 | r3 #6 | Latent SIGNIFICANT winner without frontier | CONFIRMED | winner line requires measured frontier membership |
 | r3 #7 | Duplicate section screenshots | CONFIRMED | recapture with element clips |
 | r3 #8 | Holm includes PROXY | CONFIRMED as product choice → fixed | Holm over non-PROXY primary only |
+| r4 #1 | failure_class remapped ids → false retrieval_miss | CONFIRMED | original-id context in runner; recompute + recall/history fallback |
+| r4 #2 | Provenance null split_sha256/config_hash | CONFIRMED | fill from set file / config.yaml bytes |
+| r4 #3 | plot_lint missing bbox rule 7 | CONFIRMED keep MINOR | out of blocking path |
+| r4 #4 | bootstrap CI order sensitivity | NOTE — keep | pins freeze row order; I1 holds |
 

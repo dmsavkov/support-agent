@@ -85,3 +85,24 @@ def test_assembly_drop_needs_ranked():
     del row2["ranked_session_ids"]
     row2["reader_context_ids"] = ["e1"]
     assert failure_class(row2) == "evidence_present_wrong"
+
+
+def test_failure_class_remapped_context_uses_recall():
+    """Historical rows: original evidence_ids vs remapped sNNN context."""
+    row = {
+        "question_id": "0a995998",
+        "error": None,
+        "judge_label": False,
+        "abstained": False,
+        "parse_fallback": False,
+        "evidence_ids": ["answer_afa9873b_1", "answer_afa9873b_2"],
+        "reader_context_ids": ["s030", "s019", "s001"],
+        "recall_at_k": 1.0,
+    }
+    assert failure_class(row) == "evidence_present_wrong"
+    row0 = dict(row)
+    row0["recall_at_k"] = 0.0
+    assert failure_class(row0) == "retrieval_miss"
+    row_u = dict(row)
+    del row_u["recall_at_k"]
+    assert failure_class(row_u) == "unknown"

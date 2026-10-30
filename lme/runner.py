@@ -343,6 +343,8 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
             n_calls, tokens_in, tokens_out, cache_hit = _aggregate_call_maps(
                 accounted.calls[q_call_start:], public.qid
             )
+            # Persist ORIGINAL session ids for evidence/context/ranked so failure_class
+            # and recall share one id space. Remapped prompt ids kept for debug only.
             row = {
                 "question_id": public.qid,
                 "ability": gold.ability,
@@ -362,9 +364,10 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                 "confidence": conf,
                 "evidence_ids": list(gold.answer_session_ids),
                 "history_session_ids": list(gold.context_session_ids),
-                "reader_context_ids": retrieved_remapped,
-                "retrieved_session_ids": retrieved_remapped,
-                "ranked_session_ids": ranked_original or ranked_remapped,
+                "reader_context_ids": retrieved_original,
+                "retrieved_session_ids": retrieved_original,
+                "ranked_session_ids": ranked_original,
+                "reader_context_ids_remapped": retrieved_remapped,
                 "retrieved_item_ids": list(pipe.assembled.item_ids),
                 "recall_at_k": recall_at_k,
                 "retrieval_empty": pipe.retrieval_empty,
