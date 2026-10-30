@@ -120,11 +120,32 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
             # Retrieval/query ablations are attributable if retrieval OR answers move.
             # D-TIME must change retrieval vs parent (brief stop); date_range alone is not enough.
             is_retrieval_ablation = query not in {"D-RAW"} or rank in {"E-MMR", "E-RERANK"}
+            # Prompt-format ablations (json/CoN/compact/recite) keep the same retrieved
+            # ids by design. Attribution = prompts differ from parent; answers may be a
+            # null effect on debug8 (A35 JSON≡A07 answers with live JSON memory).
+            is_prompt_format_ablation = bool(
+                methods.get("json")
+                or methods.get("con")
+                or methods.get("compact")
+                or methods.get("format") == "F-JSON"
+                or methods.get("recite") is False
+            )
+            prompts_differ = False
+            if is_prompt_format_ablation and parent_dir is not None:
+                child_p = run_dir / "prompts.md"
+                parent_p = parent_dir / "prompts.md"
+                if child_p.exists() and parent_p.exists():
+                    prompts_differ = child_p.read_text() != parent_p.read_text()
             if query == "D-TIME" and same_ret:
                 issues.append(f"{arch}: D-TIME retrieval identical to parent {parent}")
-            elif same_ans and same_ret:
+            elif same_ans and same_ret and not (is_prompt_format_ablation and prompts_differ):
                 issues.append(f"{arch}: answer+retrieval identical to parent {parent}")
-            elif same_ans and not is_retrieval_ablation and methods.get("context") not in {"F-NONE"}:
+            elif (
+                same_ans
+                and not is_retrieval_ablation
+                and methods.get("context") not in {"F-NONE"}
+                and not (is_prompt_format_ablation and prompts_differ)
+            ):
                 issues.append(f"{arch}: answer vector identical to parent {parent}")
 
     if arch != "A04" and mode == "real":

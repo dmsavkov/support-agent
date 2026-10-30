@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "issues": [
+    "A35: answer+retrieval identical to parent A07"
+  ],
+  "group": "G5",
+  "canary": false
+}

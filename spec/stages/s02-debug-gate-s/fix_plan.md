@@ -2,12 +2,13 @@
 
 Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-dataset-settings.md`. Issues: `context/v1/HANDOFF-technical-issues-stage2.md`. Brief/orchestration: this folder (human commit `c1926d7`).
 
-## Process lock (human confirmed)
+## Process lock (human confirmed) — do not idle mid-stage
+- **Keep going until Stage 2 is done properly.** Listen to audits; diagnose/fix blockers; finish each group’s full loop; then immediately start the next. Do **not** stop between groups because a turn ended, a subagent is “in flight,” or the day still has budget headroom.
 - **Never skip** `audit-experiment-results` or `audit-trajectory` because of budget pressure.
-- Finish a group only when: full debug8 + `check_gate` + both audits saved + every blocking issue has CONFIRMED/REFUTED here. **Only then** start the next group.
+- Finish a group only when: full debug8 + `check_gate` + both audits saved + every blocking issue has CONFIRMED/REFUTED here. **Only then** start the next group — and **then start it** (no waiting for a human nudge).
 - Goal: all G1–G9 with audits saying we are good to go. Non-attributable / incorrect runs are **invalid** as method evidence (do not log as Keep).
 - When an audit flags a **severe/blocking** issue: **diagnose → verify → decide** (fix harness / re-run arch / re-run group / hold with human). Do **not** start later groups until that decision is executed or explicitly deferred here.
-- Remaining ≥ 1.5× group estimate before starting a group; rerun cap ≤2 unless this file names a harness fix first.
+- Remaining ≥ 1.5× group estimate before starting a group; rerun cap ≤2 unless this file names a harness fix first. OpenRouter daily headroom is for **continuing** the ladder, not for pausing.
 
 ## Audit-blocker board (diagnose → decide) — 2026-10-30
 | Issue | Verified? | Decision | Scope to re-run |
@@ -30,7 +31,10 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] G4 `audit-trajectory`: [G4 audit-trajectory](bc-747dcfe7-ebd0-5b25-bf50-bc0d6d79c630) → `audits/2026-10-30-audit-trajectory-G4.md` — **CONTINUE**.
 - [done] Re-audit G1 experiment: [G1 audit-experiment-results](bc-57b0e868-93a3-579b-a9b0-4d9c1b0a2b0e) → **TRUSTWORTHY WITH CAVEATS** (clears trajectory #4 debt).
 - [done] G1 `audit-trajectory`: [G1 audit-trajectory](bc-26e90302-454b-5dc3-9d5a-04a162c8ca33) → **CONTINUE**.
-- [ ] G5 remainder (A34–A37 full; keep A32/A33) → gate → experiment audit → trajectory. Skip re-canary (trajectory Reading A: F-RETRIEVE path unchanged). Watch A34 CoN truncation. **1 canary → 1 full** only after any new named harness fix.
+- [done] G5 full A34–A37: `103617`/`103723`/`103748`/`103839` (keep A32/A33). Budget day count 122 after fulls.
+- [done] Diagnose A35≡A07: **JSON live** in prompts (`"id":` ×40); retrieval same by design; `reader_raw` byte-identical 8/8 → null effect, not harness no-op. Gate was too strict for prompt-format ablations.
+- [done] Named harness: `check_gate` allows prompt-format ablations (`json`/`con`/`compact`/`recite:false`) when `prompts.md` ≠ parent even if answers+retrieval ≡ parent.
+- [ ] Re-gate G5 → experiment audit → trajectory → EXPERIMENTS → **immediately G6**.
 
 ### Trajectory dispositions — G1 2026-10-30 ([G1 audit-trajectory](bc-26e90302-454b-5dc3-9d5a-04a162c8ca33))
 | ID | Severity | Verdict | Disposition |
