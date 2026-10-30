@@ -44,7 +44,8 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] Named harness: gate Reading B also covers `G-COT`/`G-VERBAL`/`verbal` (prompts≠parent) and `G-SCORE` when `confidence` populated.
 - [done] Re-gate G6 `G6-20261030_132448.json` ok.
 - [done] G6 experiment audit: [G6 audit-experiment-results](bc-43a01475-5ac6-528b-b223-f48cc4ccef57) → **TRUSTWORTHY WITH CAVEATS**, blocking none.
-- [ ] G6 trajectory → then **immediately G7** (writers; 2× headroom).
+- [ ] G6 trajectory (in flight) → then G7.
+- **Budget gate for G7:** day count=212 → remaining **738** < 1.5×536=804 (and ≪ 2×1072). **Do not start G7 fulls today.** After G6 trajectory CONTINUE: (1) optional G7 fake smoke / canary-only if remaining ≥ canary cost and named here; (2) **UTC midnight reset → G7 canary→full→gate→audits**. Never pin `20261028/29_*` writer folders.
 
 ### Audit dispositions — G6 2026-10-30 ([G6 audit-experiment-results](bc-43a01475-5ac6-528b-b223-f48cc4ccef57))
 | ID | Severity | Verdict | Disposition |
