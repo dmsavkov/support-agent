@@ -26,8 +26,20 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] Cold **A28** `20261030_101258`: retrieval ≠ A07 on **2/8** (`26bdc477` moved; `370a8ff4` empty window — honest). Also always-on D-TIME window when LLM nulls (no keyword gate). Gate G4 green after allowing ≤1 D-TIME `retrieval_empty`. Query cache hits=8 (clamp/filter still applied post-cache).
 - [done] Real **A03** `20261030_101354`: JSON memory confirmed in prompts; acc 0.75; ≠ A01 on 4/8; proxies []. Gate G1 green.
 - [done] Relabel A01–A04 manifest `proxies: []`.
-- [ ] Re-run `audit-experiment-results` for **G4** then **G1** (blocking findings addressed); trajectory if ADJUST.
-- [ ] Only then resume G5 remainder → audit → … 
+- [done] Re-audit G4 experiment: [G4 audit-experiment-results](bc-f74a9273-1aeb-58b3-b8b6-ce88e1173d21) → `audits/2026-10-30-audit-experiment-results-G4.md` — **TRUSTWORTHY WITH CAVEATS**, blocking none. May log G4 incl. A28.
+- [ ] G4 `audit-trajectory` after dispositions below.
+- [ ] Re-audit G1 experiment (A03 JSON pin) then trajectory.
+- [ ] Only then resume G5 remainder → audit → …
+
+### Audit dispositions — G4 re-audit 2026-10-30
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A29 omits `hyde_texts` | MAJOR | **CONFIRMED** | Attribution via calls+retrieval OK; optional A29 re-pin for plan logging later — **not required** to close G4 / start G5. |
+| #2 A28 warm query cache | MINOR | **CONFIRMED** | Accept pin; note warm cache in EXPERIMENTS. No cold re-pin required for attribution. |
+| #3 A27 answers ≡ A07 | NOTE | **CONFIRMED** | Follow gate Reading B (retrieval move enough). Log “answers≡A07; retrieval differs”. |
+| #4 A28 effect narrow / TR empty | NOTE | **CONFIRMED** | Log attributable D-TIME; **no TR accuracy claim** on debug8. |
+| #5 `answer_*` in stored ids | NOTE | **CONFIRMED** | T28 later; no G4 rerun. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Log G4; continue to G1 re-audit then G5. | 
 
 ## Next runbook (after blockers closed)
 1. Finish **G5** (A34–A37; A32–A33 pinned) → gate → experiment audit → trajectory → EXPERIMENTS.
