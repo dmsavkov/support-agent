@@ -37,7 +37,8 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] Re-gate G5 `G5-20261030_112331.json` ok.
 - [done] G5 experiment audit: [G5 audit-experiment-results](bc-b001d6ca-8156-505d-a8e3-a8032b88f41d) → **TRUSTWORTHY WITH CAVEATS**, blocking none.
 - [done] G5 trajectory: [G5 audit-trajectory](bc-09401a92-08bf-524e-92fb-f2b43455b24e) → **CONTINUE**.
-- [ ] **G6 now:** canary A38–A41 on HEAD (`3d86fd0a`) — explicit T11 (A41 confidence>0.05 possible) / T12 (A40 distinct seeds) checks → 1 full each → pin (never `20261028_*`) → gate → audits. Do not pin Oct-28 G6 folders.
+- [done] G6 canaries `113706`/`113715`/`113721`/`113732`: T11 A41 conf≈0.98>0.05; T12 A40 n_samples=3 real_calls=4 (unit seeds distinct; canary texts tied on easy qid).
+- [ ] G6 full A38–A41 → pin (never `20261028_*`) → gate → experiment audit → trajectory.
 
 ### Trajectory dispositions — G5 2026-10-30 ([G5 audit-trajectory](bc-09401a92-08bf-524e-92fb-f2b43455b24e))
 | ID | Severity | Verdict | Disposition |
