@@ -13,6 +13,8 @@ dependencies = [
     "pyyaml>=6",
     "bm25s>=0.2",
     "numpy>=1.26",
+    "tiktoken>=0.14.0",
+    "matplotlib>=3.11.2",
 ]
 
 [project.optional-dependencies]

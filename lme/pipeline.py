@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from lme.prompts import COMPACT_V1, assemble_memory, build_reader_messages, render_memory
+from lme.prompts import COMPACT_V1, assemble_memory, build_reader_messages
 from lme.query import plan_query
 from lme.retrieve import ItemIndex, retrieve
 from lme.types import AssembledContext, Gold, MemoryItem, PublicInstance
@@ -23,6 +23,9 @@ class PipelineResult:
     write_stats: WriteStats = field(default_factory=WriteStats)
     retrieval_empty: bool = False
     query_plan: dict | None = None
+    # Full writer store (not just assembled top-k) for items/<qid> audits.
+    store_items: list[MemoryItem] = field(default_factory=list)
+    ranked_session_ids: list[str] = field(default_factory=list)
 
 
 def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
@@ -44,17 +47,23 @@ def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
         return calls * n_questions
 
     write_calls = 0
+    is_crud = write in {"B-CRUD", "B-CRUD+B-VALIDITY"} or (methods.get("validity") and write == "B-CRUD")
     if store == "C-TREE" or methods.get("tree"):
         write_calls = (n_sessions + batch_n - 1) // batch_n
     elif write == "B-STOREALL" and unit in {"A-SESSION", "A-ROUND", "A-TURN"}:
         write_calls = 0
+    elif is_crud:
+        # Match write.build_items_for_arch: B-CRUD batches extract unless batch:false,
+        # then one CRUD call per session (never one-shot full-store consolidate).
+        use_batch = (
+            "B-BATCH" in str(write)
+            or methods.get("batch") is True
+            or methods.get("batch") is not False
+        )
+        extract = (n_sessions + batch_n - 1) // batch_n if use_batch else n_sessions
+        write_calls = extract + n_sessions
     elif unit == "A-SUMMARY" or "B-BATCH" in str(write) or methods.get("batch"):
         write_calls = (n_sessions + batch_n - 1) // batch_n
-    elif write in {"B-CRUD", "B-CRUD+B-VALIDITY"} or (methods.get("validity") and write == "B-CRUD"):
-        if methods.get("crud_per_session"):
-            write_calls = n_sessions * 2
-        else:
-            write_calls = (n_sessions + batch_n - 1) // batch_n + 1
     elif methods.get("validity") and methods.get("batch"):
         write_calls = (n_sessions + batch_n - 1) // batch_n
     else:
@@ -170,18 +179,34 @@ def run_pipeline(
             scores={},
         )
         messages = build_reader_messages(instance, memory=assembled.memory_text, methods=methods)
-        return PipelineResult(messages, assembled, None, 0, write_stats)
+        return PipelineResult(
+            messages, assembled, None, 0, write_stats, store_items=[], ranked_session_ids=[]
+        )
 
     if context in {"F-ORACLE", "F-FULL"}:
-        assembled = AssembledContext(
-            memory_text=render_memory(instance),
-            item_ids=[s.session_id for s in instance.sessions],
-            session_ids=[s.session_id for s in instance.sessions],
-            original_session_ids=[s.session_id for s in instance.sessions],
-            scores={},
+        # Route through items + assemble_memory so methods.json / order / etc.
+        # apply (A03 json:true was a no-op when render_memory short-circuited).
+        items, write_stats = build_items_for_arch(
+            llm,
+            instance,
+            methods,
+            model=write_model,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            stats=write_stats,
         )
+        scores = {item.item_id: 0.0 for item in items}
+        assembled = assemble_memory(items, scores, methods)
         messages = build_reader_messages(instance, memory=assembled.memory_text, methods=methods)
-        return PipelineResult(messages, assembled, None, 0, write_stats)
+        return PipelineResult(
+            messages,
+            assembled,
+            None,
+            0,
+            write_stats,
+            store_items=list(items),
+            ranked_session_ids=list(assembled.session_ids),
+        )
 
     items, write_stats = build_items_for_arch(
         llm,
@@ -210,34 +235,48 @@ def run_pipeline(
     query_plan = {
         "queries": list(plan.queries),
         "date_range": list(plan.date_range) if plan.date_range else None,
+        "hyde_texts": list(plan.hyde_texts) if plan.hyde_texts else [],
     }
     if (methods.get("query") or "D-RAW") != "D-RAW":
         extra_calls += 1
 
     index = ItemIndex(archival if archival else items)
+    # Request the pool (not only top-k) so ranked_session_ids can support assembly_drop.
+    # MMR/rerank still return k; TOPK/RRF return up to pool when retrieve is asked for pool.
     if store == "C-GRAPH":
-        ranked = _graph_retrieve(index.items, instance.question, k=k, ppr=bool(methods.get("ppr")))
+        ranked_pool = _graph_retrieve(index.items, instance.question, k=pool, ppr=bool(methods.get("ppr")))
     elif store == "C-TABLE":
-        ranked = _table_retrieve(index.items, list(plan.queries), plan.date_range, k=k)
+        ranked_pool = _table_retrieve(index.items, list(plan.queries), plan.date_range, k=pool)
     elif store == "C-TREE":
-        ranked = retrieve(index, plan, store="C-DENSE", rank="E-TOPK", k=k, pool=pool)
+        ranked_pool = retrieve(index, plan, store="C-DENSE", rank="E-TOPK", k=pool, pool=pool)
     elif store == "C-TIERS":
-        ranked = retrieve(index, plan, store="C-HYBRID", rank="E-RRF", k=k, pool=pool)
+        ranked_pool = retrieve(index, plan, store="C-HYBRID", rank="E-RRF", k=pool, pool=pool)
     else:
-        ranked = retrieve(
+        ranked_pool = retrieve(
             index,
             plan,
             store=store,
             rank=rank,
-            k=k,
+            k=pool if rank in {"E-TOPK", "E-RRF", ""} or rank is None else k,
             pool=pool,
             mmr_lambda=float(methods.get("mmr_lambda") or 0.7),
         )
 
     by_id = {item.item_id: item for item in (core + index.items)}
+    ranked_session_ids: list[str] = []
+    seen_sessions: set[str] = set()
+    for item_id, _score in ranked_pool:
+        item = by_id.get(item_id)
+        if item is None:
+            continue
+        sid = item.session_id
+        if sid not in seen_sessions:
+            seen_sessions.add(sid)
+            ranked_session_ids.append(sid)
+
     selected: list[MemoryItem] = list(core)
     scores = {item.item_id: 1.0 for item in core}
-    for item_id, score in ranked:
+    for item_id, score in ranked_pool:
         if item_id in by_id and all(existing.item_id != item_id for existing in selected):
             selected.append(by_id[item_id])
             scores[item_id] = float(score)
@@ -285,6 +324,8 @@ def run_pipeline(
         write_stats,
         retrieval_empty=retrieval_empty,
         query_plan=query_plan,
+        store_items=list(items),
+        ranked_session_ids=ranked_session_ids,
     )
 
 

@@ -74,12 +74,13 @@ def retrieved_vector(rows: list[dict]) -> tuple:
     return tuple((r.get("question_id"), tuple(r.get("retrieved_item_ids") or [])) for r in rows)
 
 
-def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
+def check_run(root: Path, arch: str, run_dir: Path, *, mode: str, canary: bool = False) -> list[str]:
     issues: list[str] = []
     run = load_run(run_dir)
     m = run["manifest"]
     metrics = run["metrics"]
     rows = run["rows"]
+    n_q = max(1, len(rows))
     cfg = load_run_config(root, arch)
     if cfg.get("placeholder"):
         return []
@@ -118,13 +119,44 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
             query = methods.get("query") or "D-RAW"
             rank = methods.get("rank") or ""
             # Retrieval/query ablations are attributable if retrieval OR answers move.
-            # D-TIME is special-cased below via a non-null temporal plan.
-            is_retrieval_ablation = query not in {"D-RAW", "D-TIME"} or rank in {"E-MMR", "E-RERANK"}
-            if query == "D-TIME":
-                pass
-            elif same_ans and same_ret:
+            # D-TIME must change retrieval vs parent (brief stop); date_range alone is not enough.
+            is_retrieval_ablation = query not in {"D-RAW"} or rank in {"E-MMR", "E-RERANK"}
+            # Prompt/instruction ablations (json/CoN/compact/recite/CoT/verbal) keep the
+            # same retrieved ids by design. Attribution = prompts differ from parent;
+            # answers may be a null effect on debug8 (A35 JSON / A38 CoT / A39 verbal).
+            answer = methods.get("answer") or "G-DIRECT"
+            is_prompt_format_ablation = bool(
+                methods.get("json")
+                or methods.get("con")
+                or methods.get("compact")
+                or methods.get("format") == "F-JSON"
+                or methods.get("recite") is False
+                or methods.get("verbal")
+                or answer in {"G-COT", "G-VERBAL", "F-CON"}
+            )
+            prompts_differ = False
+            if is_prompt_format_ablation and parent_dir is not None:
+                child_p = run_dir / "prompts.md"
+                parent_p = parent_dir / "prompts.md"
+                if child_p.exists() and parent_p.exists():
+                    prompts_differ = child_p.read_text() != parent_p.read_text()
+            # G-SCORE: retrieval unchanged; attribution = confidence populated (method ran).
+            # Answers may match parent when threshold never fires (A41 thr=0.05, conf≈0.94–1).
+            is_score_abstain = bool(methods.get("score_abstain") or answer == "G-SCORE")
+            score_conf_live = is_score_abstain and any(
+                r.get("confidence") is not None for r in rows
+            )
+            attributable_null = (is_prompt_format_ablation and prompts_differ) or score_conf_live
+            if query == "D-TIME" and same_ret:
+                issues.append(f"{arch}: D-TIME retrieval identical to parent {parent}")
+            elif same_ans and same_ret and not attributable_null:
                 issues.append(f"{arch}: answer+retrieval identical to parent {parent}")
-            elif same_ans and not is_retrieval_ablation and methods.get("context") not in {"F-NONE"}:
+            elif (
+                same_ans
+                and not is_retrieval_ablation
+                and methods.get("context") not in {"F-NONE"}
+                and not attributable_null
+            ):
                 issues.append(f"{arch}: answer vector identical to parent {parent}")
 
     if arch != "A04" and mode == "real":
@@ -135,13 +167,20 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
 
     if methods.get("context") == "F-RETRIEVE":
         empty = sum(1 for r in rows if not (r.get("retrieved_item_ids") or []))
-        if empty > 1:
-            issues.append(f"{arch}: retrieved_item_ids empty on {empty}/8")
+        empty_cap = max(1, n_q // 8) if not canary else max(0, n_q - 1)
+        if empty > empty_cap:
+            issues.append(f"{arch}: retrieved_item_ids empty on {empty}/{n_q}")
+        # D-TIME may honestly empty one qid when the ≤28d window matches no S
+        # sessions (resampled dates; 370a8ff4). That is attribution, not T05 fallback.
         if any(r.get("retrieval_empty") for r in rows):
-            issues.append(f"{arch}: retrieval_empty flag set")
+            if (methods.get("query") or "") == "D-TIME" and empty <= max(1, empty_cap):
+                pass
+            else:
+                issues.append(f"{arch}: retrieval_empty flag set")
 
     non_abs = [r for r in rows if r.get("ability") != "ABS"]
     # Closed book often abstains on all non-abs items; that is an expected baseline.
+    # On n=1 canaries, 100% abstain is expected noise — still record for literacy.
     if methods.get("context") != "F-NONE" and non_abs and all(r.get("abstained") for r in non_abs):
         issues.append(f"{arch}: abstain rate 100% on non-abs")
 
@@ -156,13 +195,27 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
         w_calls = metrics.get("writer_calls") or 0
         w_fail = metrics.get("writer_parse_fail") or 0
         w_items = metrics.get("writer_items") or 0
+        w_trunc = metrics.get("writer_truncated") or 0
+        if w_trunc:
+            issues.append(f"{arch}: writer_truncated={w_trunc} (brief finish_reason=length stop)")
+        wpath = run_dir / "writer.jsonl"
+        if wpath.exists():
+            length_rows = 0
+            for line in wpath.read_text().splitlines():
+                if not line.strip():
+                    continue
+                rec = json.loads(line)
+                if (rec.get("finish_reason") or "") == "length":
+                    length_rows += 1
+            if length_rows:
+                issues.append(f"{arch}: writer.jsonl finish_reason=length on {length_rows} call(s)")
         if w_calls and (w_fail / max(w_calls, 1) > 0.1 or w_items == 0):
             issues.append(f"{arch}: writer parse_fail/items bad calls={w_calls} fail={w_fail} items={w_items}")
-        if mode == "fake" and not (run_dir / "writer.jsonl").exists() and needs_write:
+        if mode == "fake" and not wpath.exists() and needs_write:
             # writer.jsonl always written by new runner; old fakes may lack it
             pass
-        if mode == "fake" and needs_write and (run_dir / "writer.jsonl").exists():
-            n_lines = sum(1 for _ in (run_dir / "writer.jsonl").read_text().splitlines() if _.strip())
+        if mode == "fake" and needs_write and wpath.exists():
+            n_lines = sum(1 for _ in wpath.read_text().splitlines() if _.strip())
             if n_lines == 0 and w_calls > 0:
                 issues.append(f"{arch}: writer.jsonl empty")
 
@@ -171,27 +224,41 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str) -> list[str]:
         if qpath.exists():
             plans = [json.loads(l) for l in qpath.read_text().splitlines() if l.strip()]
             non_null = sum(1 for p in plans if p.get("queries"))
-            if non_null < 6:
-                issues.append(f"{arch}: query plans non-null on {non_null}/8")
+            # Require ≥75% non-null plans (6/8 on debug8; 1/1 on canary).
+            min_plans = max(1, (n_q * 3 + 3) // 4)
+            if non_null < min_plans:
+                issues.append(f"{arch}: query plans non-null on {non_null}/{n_q}")
             if (methods.get("query") or "") == "D-TIME":
-                temporal = next((p for p in plans if p.get("qid") == "370a8ff4"), None)
-                dr = (temporal or {}).get("date_range") or [None, None]
-                if not dr[0] and not dr[1]:
-                    issues.append(f"{arch}: D-TIME date_range null on temporal item 370a8ff4")
+                qids = {r.get("question_id") or r.get("qid") for r in rows}
+                if "370a8ff4" in qids:
+                    temporal = next((p for p in plans if p.get("qid") == "370a8ff4"), None)
+                    dr = (temporal or {}).get("date_range") or [None, None]
+                    if not dr[0] and not dr[1]:
+                        issues.append(f"{arch}: D-TIME date_range null on temporal item 370a8ff4")
+                elif canary or n_q < 8:
+                    # Canary/partial sets often omit 370a8ff4; do not fail on its absence.
+                    pass
+                else:
+                    temporal = next((p for p in plans if p.get("qid") == "370a8ff4"), None)
+                    dr = (temporal or {}).get("date_range") or [None, None]
+                    if not dr[0] and not dr[1]:
+                        issues.append(f"{arch}: D-TIME date_range null on temporal item 370a8ff4")
 
 
     proxies = m.get("proxies")
-    if proxies is None and any(
-        x in str(methods.get("store")) + str(methods.get("rank"))
-        for x in ("C-DENSE", "C-HYBRID", "E-RERANK", "C-GRAPH")
-    ):
-        if mode == "real":
-            issues.append(f"{arch}: proxies missing from manifest")
+    needs_proxy = any(
+        x in str(methods.get("store") or "") + str(methods.get("rank") or "")
+        for x in ("C-DENSE", "C-HYBRID", "C-TIERS", "C-TREE", "E-RERANK", "C-GRAPH")
+    ) and methods.get("context") not in {"F-FULL", "F-ORACLE", "F-NONE"}
+    if needs_proxy and mode == "real" and not proxies:
+        issues.append(f"{arch}: proxies missing from manifest")
 
     return issues
 
 
-def evaluate_current(root: Path, *, arches: list[str] | None = None) -> tuple[int, list[str]]:
+def evaluate_current(
+    root: Path, *, arches: list[str] | None = None, canary: bool = False
+) -> tuple[int, list[str]]:
     arches = arches or [f"A{i:02d}" for i in range(1, 47)]
     issues: list[str] = []
     for arch in arches:
@@ -203,7 +270,9 @@ def evaluate_current(root: Path, *, arches: list[str] | None = None) -> tuple[in
         if path is None:
             issues.append(f"{arch}: no real success run")
             continue
-        issues.extend(check_run(root, arch, path, mode="real"))
+        # Auto-detect canary when the run itself is n=1 (or --canary was passed).
+        run_n = len(load_run(path)["rows"])
+        issues.extend(check_run(root, arch, path, mode="real", canary=canary or run_n < 8))
     return (1 if issues else 0), issues
 
 
@@ -263,7 +332,7 @@ def main() -> None:
     if args.fake:
         code, issues = evaluate_fake(args.root, arches=arches)
     else:
-        code, issues = evaluate_current(args.root, arches=arches)
+        code, issues = evaluate_current(args.root, arches=arches, canary=args.canary)
     out_dir = args.root / "results" / "lme" / "_gate"
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y%m%d_%H%M%S")

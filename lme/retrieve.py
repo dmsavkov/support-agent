@@ -186,11 +186,14 @@ def retrieve(
             if end and day > end:
                 continue
             filtered.append((item_id, score))
-        if len(filtered) >= min(k, 1):
-            fused = filtered
+        # Always apply the filter when a date_range was requested. The old
+        # `if len(filtered) >= 1` fallback silently restored the unfiltered
+        # ranking when the window matched nothing (A28≡A07 on 370a8ff4).
+        fused = filtered
 
     if rank == "E-MMR":
         return mmr(fused, index, queries[0], k=k, lam=mmr_lambda)
     if rank == "E-RERANK":
         return overlap_rerank(queries[0], fused, index, pool=pool, k=k)
+    # Return up to k. Callers that need the pre-cut pool pass k=pool.
     return fused[:k]

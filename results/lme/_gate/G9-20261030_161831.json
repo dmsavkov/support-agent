@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "issues": [
+    "A43: abstain rate 100% on non-abs",
+    "A44: D-TIME retrieval identical to parent A43",
+    "A44: abstain rate 100% on non-abs",
+    "A46: abstain rate 100% on non-abs"
+  ],
+  "group": "G9",
+  "canary": true
+}
