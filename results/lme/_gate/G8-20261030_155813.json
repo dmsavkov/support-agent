@@ -1,0 +1,17 @@
+{
+  "ok": false,
+  "issues": [
+    "A18: abstain rate 100% on non-abs",
+    "A18: writer_truncated=1 (brief finish_reason=length stop)",
+    "A18: writer.jsonl finish_reason=length on 1 call(s)",
+    "A19: answer vector identical to parent A18",
+    "A19: abstain rate 100% on non-abs",
+    "A19: writer_truncated=1 (brief finish_reason=length stop)",
+    "A19: writer.jsonl finish_reason=length on 1 call(s)",
+    "A21: answer+retrieval identical to parent A15",
+    "A22: answer vector identical to parent A19",
+    "A22: abstain rate 100% on non-abs"
+  ],
+  "group": "G8",
+  "canary": true
+}

@@ -47,9 +47,108 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] G6 trajectory: [G6 audit-trajectory](bc-092c6294-c8b0-5a80-818f-d7c05650c7dd) → **ADJUST** → choose **(b)**.
 - [done] Named harness: `ensure_room` always uses full `estimated` (no v2/write dir shrink) — G6 traj #2.
 - [done] G7 fake gate green (`G7-20261030_133141.json`).
-- [done] G7 canaries (1-qid `3d86fd0a`, **not** debug8): A13=`134013`(21), A14=`134239`(2), A15=`134246`(2), A16=`134251`(2), A20=`134259`(2), A24=`134306`(3). Budget 244. **No `finish_reason=length`**; writers `max_tokens=8000`. A13 canary abstained (watch). Canary gate issues on n=1 parent-identities expected noise — not a stop for waiting on fulls.
-- **Writer canary cost accepted:** cold 1-qid ≈ **21 real** (≈19 write + 1 read + 1 judge). Do **not** skip real canaries on G7–G9 to “save” — that price buys end-to-end proof. Role breakdown already in `manifest.cache_hits` + `writer.jsonl` (`finish_reason`, `cached`). Warm canaries (A14+) hit write cache → real≪21; still count as the one canary.
-- **HUMAN GATE — no G7–G9 debug8 fulls until the human says so.** Canaries for G7 already done; do not schedule/auto-start writer fulls or val40. Resume only on explicit request.
+- **Canaries-only for unfinished groups (human):** 1-qid canaries G7→G8→G9 (+ canary gate + experiment audit + trajectory) — **no debug8 fulls / no val40** until asked. Merge PR only after G7–G9 canary loops complete.
+- **Writer canary cost accepted:** cold ≈21 real; warm cache OK.
+- [done] G7 canaries + experiment audit: [G7 canary audit](bc-b6c6c9a9-fb5a-507c-9771-e1e227f791bd) → **TRUSTWORTHY WITH CAVEATS**.
+- [done] G8 canaries: A18=`154126`(3), A19=`154253`(3), A21=`154406`(3), A22=`154419`(2), A23=`154425`(2), A26=`154433`(2). Budget 259.
+- [done] G9 canaries (ahead of unpaid audits): A42=`154800`, A43=`154806`, A44=`154923`, A45=`155106`, A46=`155117`. Budget 271.
+- [done] G7 trajectory: [G7 audit-trajectory](bc-80ce404b-4b7b-5bba-94c8-b2e9c735dba8) → **ADJUST → (a)**.
+- [done] G8 experiment audit: [G8 canary audit](bc-b8ccac24-82ce-51f7-a092-2a3749e1007f) → **NOT TRUSTWORTHY** (CRUD `finish_reason=length`).
+- [done] Named harness (ADJUST a): `check_gate` fails on `writer_truncated` / `finish_reason=length`; runner `writer_failed` on any truncation; canary denominators use `n_q`.
+- [done] B-CRUD **per-session** (one-shot/chunked consolidate under `sessions[-1]` clobbered `#fN` → store size 1). Estimator = extract + n_sessions.
+- [done] Re-canary CRUD: A18=`160736`(55, items=61, trunc=0), A19=`161253`(3,61,0), A43=`161308`(46,53,0), A44=`161818`(2,53,0). Budget 408.
+- [done] Re-gate G8 `G8-20261030_161831.json` — **no truncation lines** (remaining: n=1 abstain/parent/A21≡A15).
+- [done] G9 canary gate `G9-20261030_161831.json` (n=1 abstain + A44≡A43 D-TIME).
+- [done] G8 post-fix experiment audit: [G8 post-fix canary audit](bc-47e2b093-431f-5273-907c-ff0a70e8036d) → **TRUSTWORTHY WITH CAVEATS** (saved; prior truncated audit kept as `…-G8-pre-crud-fix.md`).
+- [done] G8 trajectory: [G8 canary audit-trajectory](bc-45a6bc8d-de46-52b5-9207-7a08e9bff011) → **ADJUST → (a)** (`#f0` overwrite).
+- [done] Named harness: `facts_to_items(..., start_index=)` + `apply_crud` `_next_fact_suffix`; runner dumps `store_item_ids` + `items/<qid>.store.jsonl`.
+- [done] Re-canary after `#f0` fix: A18=`163623`(54, items=574, Sophia in store, recall=1.0, still abstain), A19=`164240`(6,575), A43=`164305`(3,575, **correct**), A44=`164318`(2,575, **correct**). Budget 473.
+- [done] Re-gate G8 `G8-20261030_164338.json` / G9 `G9-20261030_164339.json`.
+- [done] G8 post-`#f0` experiment audit: [G8 experiment audit #f0](bc-e8b60dc5-2625-5c40-b400-ea3609cb0be5) → **TRUSTWORTHY WITH CAVEATS**.
+- [done] G9 experiment audit: [G9 canary experiment audit](bc-2fcd730f-cb1a-5ae4-86f0-7d58b634fa41) → **TRUSTWORTHY WITH CAVEATS**.
+- [done] G9 trajectory: [G9 canary audit-trajectory](bc-8a92f4ef-8714-584d-a978-4b058d478895) → **CONTINUE** (canaries-only closeout; not stage done-test).
+- [done] EXPERIMENTS canary notes (G7–G9 Canary OK rows; no Keep/pin).
+- [done] **PR #11 merge conflicts resolved** vs `master` (kept `store_items` + `ranked_session_ids`, HEAD canary gate/docs, master `LME_REPLAY`); push for mergeability. No debug8 fulls.
+- Anti-stall: 25‑min `s02-progress-nudge` kept until PR mergeable / merged.
+
+### Trajectory dispositions — G7 canaries 2026-10-30 ([G7 audit-trajectory](bc-80ce404b-4b7b-5bba-94c8-b2e9c735dba8))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 CRUD `finish_reason=length` on A18/A19/A43/A44 | MAJOR | **CONFIRMED** | **ADJUST (a):** chunk CRUD + gate truncation; re-canary those four. |
+| #2 Audit/run order inverted | MAJOR | **CONFIRMED** | Save unpaid audits; do not pipeline new groups ahead of trajectory again. |
+| #3 Gate missing truncation / `/8` on canary | MAJOR | **CONFIRMED** | Fixed in `check_gate.py`. |
+| #4 A20≡A15; A21≡A15 on canary | MAJOR | **CONFIRMED** | Pin/log debt; not blocking re-canary. |
+| #5 G7 canary smoke healthy | NOTE | **CONFIRMED** | Hold debug8 fulls. |
+| #6 Dense/CRUD retrieval collapse A18/A19 | NOTE | **CONFIRMED** | Re-check after CRUD fix. |
+| Overall | — | **ADJUST → (a)** | Fix CRUD; re-canary red arches; then G8/G9 audit loops. |
+
+### Audit dispositions — G8 canaries (truncated) 2026-10-30 ([G8 canary audit](bc-b8ccac24-82ce-51f7-a092-2a3749e1007f))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A18/A19 CRUD truncated | BLOCKING | **CONFIRMED** | Fixed via per-session CRUD; re-canaried. |
+| #2 Gate ignores truncation | BLOCKING | **CONFIRMED** | Fixed. |
+| #3–#7 | — | **CONFIRMED** | Superseded by post-fix audit below. |
+| Overall | — | **NOT TRUSTWORTHY** | Historical; see post-fix. |
+
+### Audit dispositions — G8 canaries (post-fix) 2026-10-30 ([G8 post-fix canary audit](bc-47e2b093-431f-5273-907c-ff0a70e8036d))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A18/A19 dense miss / abstain despite Sophia ADD | MAJOR | **CONFIRMED → superseded** | Root cause = `#f0` overwrite (traj #1), not only dense. |
+| #2 A21 reflect parse fail → ≡A15 | MAJOR | **CONFIRMED** | Pin/log debt; fix reflect before G8 pin. |
+| #3 CRUD JSON fail with finish_reason=stop | MINOR | **CONFIRMED** | Within 10% parse bar; optional gate later. |
+| #4 A19 CRUD cache≡A18; validity inert on ADD-only | NOTE | **CONFIRMED** | Expected; judge A19 on debug8. |
+| #5 A19 s000… retrieval | NOTE | **CONFIRMED** | Re-check on debug8; not smoke block. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Truncation smoke OK; traj found remaining store bug. |
+
+### Trajectory dispositions — G8 canaries 2026-10-30 ([G8 canary audit-trajectory](bc-45a6bc8d-de46-52b5-9207-7a08e9bff011))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 CRUD `#f0` overwrite drops multi-fact sessions | MAJOR (BLOCKING for CONTINUE→G9) | **CONFIRMED** | **ADJUST (a):** fixed + re-canaried; stores multi-`#fN`. |
+| #2 A21 reflect + A22–A26 not on post-CRUD HEAD | MAJOR | **CONFIRMED** | Pin/log debt; optional before debug8. |
+| #3 `items/` logs assembled top-k not store | MAJOR | **CONFIRMED** | Fixed: `store_item_ids` + `.store.jsonl`. |
+| #4 G9 CRUD shows same failure; don’t CONTINUE blindly | MAJOR | **CONFIRMED → CLEARED** | Post-`#f0` A43/A44 correct; G9 audit TRUSTWORTHY WITH CAVEATS. |
+| #5 Three A18 canaries / spend | MINOR | **CONFIRMED** | Stop further A18 burn without new harness. |
+| #6 Assumptions under strain | NOTE | **CONFIRMED** | Stricter writer smoke bar after mechanism known. |
+| Overall | — | **ADJUST → (a)** | Executed; G8/G9 post-`#f0` experiment audits green w/ caveats. |
+
+### Audit dispositions — G8 canaries (post-`#f0`) 2026-10-30 ([G8 experiment audit #f0](bc-e8b60dc5-2625-5c40-b400-ea3609cb0be5))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A18/A19 abstain w/ recall=1.0 (wrong Sophia fact in top-k) | MAJOR | **CONFIRMED** | Store OK; dense ranking debt; no accuracy claim. |
+| #2 A21 reflect ≡ A15 | MAJOR | **CONFIRMED** | Pin/log debt. |
+| #3 Gate red n=1 abstain literacy | NOTE | **CONFIRMED** | Expected. |
+| #4 A22–A26 not on post-`#f0` HEAD | MINOR | **CONFIRMED** | Optional re-canary before pin. |
+| #5 Parse fails within 10%; trunc=0 | NOTE | **CONFIRMED** | OK. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Accept `#f0` smoke; no pin/debug8. |
+
+### Audit dispositions — G9 canaries 2026-10-30 ([G9 canary experiment audit](bc-2fcd730f-cb1a-5ae4-86f0-7d58b634fa41))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A44 D-TIME≡A43 gate false-positive (verbal delta) | MAJOR | **CONFIRMED** | Gate carve-out later; not smoke block (Reading A). |
+| #2 A46 abstain / graph miss | NOTE | **CONFIRMED** | n=1 PROXY; watch debug8. |
+| #3 Heterogeneous git_sha | NOTE | **CONFIRMED** | CRUD arms on `#f0` HEAD; OK for smoke. |
+| #4 n=1 ≠ G9 expected-value bar | NOTE | **CONFIRMED** | Hold fulls/Keep. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Accept G9 canary smoke; continue to G9 trajectory. |
+
+### Trajectory dispositions — G9 canaries 2026-10-30 ([G9 canary audit-trajectory](bc-8a92f4ef-8714-584d-a978-4b058d478895))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A44 D-TIME gate FP | MAJOR | **CONFIRMED** | Fix before G9 pin; OK for canary merge. |
+| #2 A21/A18–A19/A46 pin debts | MAJOR/NOTE | **CONFIRMED** | Record in EXPERIMENTS; no more A18 burns. |
+| #3 PR #11 CONFLICTING | MAJOR | **CONFIRMED** | Rebase/resolve vs master before merge. |
+| #4 A43/A44 `#f0` smoke trend | NOTE | **CONFIRMED** | Cite `164305`/`164318` as smoke ids. |
+| #5 Not stage done-test CONTINUE | NOTE | **CONFIRMED** | Canaries-only closeout only. |
+| #6 Budget / stop CRUD thrash | NOTE | **CONFIRMED** | Paperwork + conflict resolve. |
+| Overall | — | **CONTINUE** | EXPERIMENTS notes + resolve PR #11; no debug8/pin/Keep. |
+
+### Audit dispositions — G7 canaries 2026-10-30 ([G7 canary audit](bc-b6c6c9a9-fb5a-507c-9771-e1e227f791bd))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A20≡A15 methods | MAJOR | **CONFIRMED** | Do **not** log A20 as distinct; fix YAML/SPEC before any G7 debug8 pin. Canary smoke OK. |
+| #2 A13 abstain + 1 parse fail | NOTE | **CONFIRMED** | n=1 noise; writer non-empty; watch on future debug8. |
+| #3 A16 ans≡A14, KVTIME live | NOTE | **CONFIRMED** | Retrieval/prompts differ; OK for canary. |
+| #4 Shared write-cache | NOTE | **CONFIRMED** | Expected; units still differ. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Continue G8/G9 canaries. |
 
 ### Trajectory dispositions — G6 2026-10-30 ([G6 audit-trajectory](bc-092c6294-c8b0-5a80-818f-d7c05650c7dd))
 | ID | Severity | Verdict | Disposition |

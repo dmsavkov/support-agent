@@ -23,6 +23,8 @@ class PipelineResult:
     write_stats: WriteStats = field(default_factory=WriteStats)
     retrieval_empty: bool = False
     query_plan: dict | None = None
+    # Full writer store (not just assembled top-k) for items/<qid> audits.
+    store_items: list[MemoryItem] = field(default_factory=list)
     ranked_session_ids: list[str] = field(default_factory=list)
 
 
@@ -45,17 +47,23 @@ def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
         return calls * n_questions
 
     write_calls = 0
+    is_crud = write in {"B-CRUD", "B-CRUD+B-VALIDITY"} or (methods.get("validity") and write == "B-CRUD")
     if store == "C-TREE" or methods.get("tree"):
         write_calls = (n_sessions + batch_n - 1) // batch_n
     elif write == "B-STOREALL" and unit in {"A-SESSION", "A-ROUND", "A-TURN"}:
         write_calls = 0
+    elif is_crud:
+        # Match write.build_items_for_arch: B-CRUD batches extract unless batch:false,
+        # then one CRUD call per session (never one-shot full-store consolidate).
+        use_batch = (
+            "B-BATCH" in str(write)
+            or methods.get("batch") is True
+            or methods.get("batch") is not False
+        )
+        extract = (n_sessions + batch_n - 1) // batch_n if use_batch else n_sessions
+        write_calls = extract + n_sessions
     elif unit == "A-SUMMARY" or "B-BATCH" in str(write) or methods.get("batch"):
         write_calls = (n_sessions + batch_n - 1) // batch_n
-    elif write in {"B-CRUD", "B-CRUD+B-VALIDITY"} or (methods.get("validity") and write == "B-CRUD"):
-        if methods.get("crud_per_session"):
-            write_calls = n_sessions * 2
-        else:
-            write_calls = (n_sessions + batch_n - 1) // batch_n + 1
     elif methods.get("validity") and methods.get("batch"):
         write_calls = (n_sessions + batch_n - 1) // batch_n
     else:
@@ -171,7 +179,9 @@ def run_pipeline(
             scores={},
         )
         messages = build_reader_messages(instance, memory=assembled.memory_text, methods=methods)
-        return PipelineResult(messages, assembled, None, 0, write_stats, ranked_session_ids=[])
+        return PipelineResult(
+            messages, assembled, None, 0, write_stats, store_items=[], ranked_session_ids=[]
+        )
 
     if context in {"F-ORACLE", "F-FULL"}:
         # Route through items + assemble_memory so methods.json / order / etc.
@@ -194,6 +204,7 @@ def run_pipeline(
             None,
             0,
             write_stats,
+            store_items=list(items),
             ranked_session_ids=list(assembled.session_ids),
         )
 
@@ -313,6 +324,7 @@ def run_pipeline(
         write_stats,
         retrieval_empty=retrieval_empty,
         query_plan=query_plan,
+        store_items=list(items),
         ranked_session_ids=ranked_session_ids,
     )
 
