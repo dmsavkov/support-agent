@@ -21,7 +21,7 @@ Scope stays open. A block is added when the previous block gives a trusted resul
 ## Blocks
 | Block | Content | State |
 |---|---|---|
-| LongMemEval (S) | 46 architectures A01–A46 over components above. Stages s01 (oracle debug), s02 (S debug gate), then val40, confirm150, full500 | current |
+| LongMemEval (S) | 46 architectures A01–A46 over components above. Stages s01 (oracle debug), s02 (S debug gate), s03 (report infra), then val40, confirm150, full500 | current |
 | LongMemEval (M) | Same IDs, ≈500 sessions. Memory must not fit in context | later |
 | Self-improvement loop | Agent proposes method mutations; fixed metric; keep or revert | later |
 | Other datasets | LoCoMo, MuSiQue, CLINC150 / BANKING77, noisy KB | later |
