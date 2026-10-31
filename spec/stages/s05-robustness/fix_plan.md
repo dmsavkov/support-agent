@@ -5,7 +5,7 @@
 - [done] Auditor planted-bug test (`orchestration.md`) — saved `audits/2026-10-31-planted-bug-test.md` (NOT TRUSTWORTHY on fixtures, as expected; 3/4 plants caught; cache-key plant absent in live code).
 - [done] Mini-trial commit: `426405c03825bcaf0e8b575858423dcea990e7c1`.
 - [ ] `spec/ARCHITECTURE.md` still says auditors live at `.cursor/agents/audit/`. s05 uses the flat files. Leave ARCHITECTURE until stage close.
-- [open] Deletion debug8 drops 4/8 (50%) — answer-string filter on short numeric answers. Date shift debug8 drops 4/8 (relative/weekday in evidence). Brief stop is >25%. Continuing with the kept subset only; no full-debug8 claim for those two until a softer rule is approved. Smoke3 deletion keeps 3/3.
+- [done] Deletion/date_shift kept-subset under AP6. Counts: deletion smoke3 n_in=3 n_kept=3 n_dropped=0; deletion debug8 n_in=8 n_kept=4 n_dropped=4 (50%); date_shift smoke3 n_in=3 n_kept=2 n_dropped=1; date_shift debug8 n_in=8 n_kept=4 n_dropped=4 (50%). No full-debug8 robustness claim.
 - [done] A59 clean→distractors canary under Gemma judge (configured 31B; used 26B free fallback after 429s). Runs `A59__clean_smoke3/20261031_135218_b` (acc 1.0, write cache hits 6) and `A59__distractors_smoke3/20261031_135904_b` (acc 1.0, real_calls 3, write hits 6). A72 d12 re-canary `A72__d12_smoke3/20261031_134540` acc 1.0.
 - [done] d12 r2 audit TRUSTWORTHY WITH CAVEATS (`audits/2026-10-31-audit-experiment-results-d12_smoke3-r2.md`); mutation-diff HTML regenerated.
 - [done] LoCoMo r3 TRUSTWORTHY WITH CAVEATS (`audits/2026-10-31-audit-experiment-results-locomo-r3.md`); r2 denom BLOCKING fixed; MAJOR: no real canary (deferred).
@@ -13,7 +13,7 @@
 - [done] audit-trajectory mutations+datasets checkpoint ADJUST (`audits/2026-10-31-audit-trajectory-mutations-datasets-r1.md`): pause more real calls (budget 249>200); LoCoMo EVREC scored-only already committed; no M/LoCoMo/A59-d12 live canaries today.
 - [done] EXPERIMENTS LoCoMo row after r3 TRUSTWORTHY WITH CAVEATS.
 - [done] Final trajectory CONTINUE (`audits/2026-10-31-audit-trajectory-final-r1.md`) — hand to human; no more same-day canaries without AP8.
-- [open] Final done-test human signoff; explicit Approvals AP6–AP8 (drop-rate kept-subset, D5 noise cache, defer remaining canaries / free-200). Arm table: `checks/arm-coverage.md`.
+- [open] Final done-test human signoff after AP6–AP8 execution. Arm table: `checks/arm-coverage.md`.
 - [open] Budget ledger hole (~13 calls vs surviving logs) — document only; do not lower counter without evidence. Surviving 2026-10-31 real manifests sum ~236; `budget_day.count`=249. Keep counter.
 - [done] Free-only soft note: UTC-day `budget_day.count` 249 (mostly pre-s05); s05 real calls = canaries only; recorded in trajectory mutations+datasets r1.
 
@@ -24,7 +24,7 @@
 | D2 | 2026-10-31 | Date shift also rewrites absolute dates in the question text. | Probe below. Leaving the question text unshifted makes BM25 prefer the unshifted competitor. | done in the rule text; generator built |
 | D3 | 2026-10-31 | Proxy trial uses `C-BM25`, not A72's fastembed hybrid. | A72 would download a model. Deletion EVREC is 0 for any retriever once the gold sessions are gone. A72/A59 yaml is pinned, not executed. | done for the trial |
 | D4 | 2026-10-31 | Judge free route: `poolside/laguna-s-2.1:free` removed from OpenRouter. Approved replacement: `google/gemma-4-31b-it:free` (fallback `google/gemma-4-26b-a4b-it:free`). Reader/writer stay nemotron VL. | OpenRouter `/models` 2026-10-31; human approval after outage. Prior A72 canaries keep Laguna in their manifests. | done (SPEC-CHANGE SC8) |
-| D5 | 2026-10-31 | A59 noise replay vs clean failed (`validation_failed`) — expected when noisy non-evidence sessions share a batch window with frozen evidence (batch prompt changes). Survivor frozen evidence still content-keyed. | `results/lme/A59__noise_smoke3/20261031_125308`. | done (expected; document) |
+| D5 | 2026-10-31 | A59 noise replay vs clean failed (`validation_failed`) — expected when noisy non-evidence sessions share a batch window with frozen evidence (batch prompt changes). Survivor frozen evidence still content-keyed. A59 noise canary write hits=0; write-cache claim rests on clean→distractors (hits=6). AP7 accepted. | `results/lme/A59__noise_smoke3/20261031_124504`; AP7. | done (accepted) |
 
 ## Audit verdicts
 | Variant | Report | Verdict | Issues |
@@ -74,9 +74,9 @@
 | AP2 | 2026-10-31 | Trial tests: 10 passed in `tests/test_robustness_trial.py`. Plus `test_core`, `test_runner`, `test_proxy_mode` (23 passed, 2 skipped). | Local `python3 -m pytest` on this branch. | done |
 | AP3 | 2026-10-31 | Start commit `426405c`. Plan is frozen at that commit. | `git rev-parse HEAD` after the trial commit. | done |
 | AP4 | 2026-10-31 | Full build approved after trial review. | Chat: continue full build to completion. | done |
-| AP6 | 2026-10-31 | **PROPOSED** Continue past brief >25% drop stop for deletion/date_shift **debug8 only**, kept-subset claims only (smoke3 deletion 3/3 kept). No full-debug8 robustness claim. | Traj #3 / open drop-rate item; AP4 full-build continuation. | pending human |
-| AP7 | 2026-10-31 | **PROPOSED** Accept A59 noise batch write misses as D5 (batch prompt includes noisy neighbours); write-cache claim proved on A59 clean→distractors (hits=6). Do not spend more A59 noise canaries. | Traj #2/#3; D5. | pending human |
-| AP8 | 2026-10-31 | **PROPOSED** Defer M / LoCoMo / A59-d12 **live** canaries to next UTC free day (or waive free-200). Offline A59-d12 session-identity proof already saved. Stage may enter human done-test review without those canaries. | Traj ADJUST; A12/A13 partial; budget 249>200. | pending human |
+| AP6 | 2026-10-31 | Accept kept-subset claims for deletion/date_shift past >25% drop stop. Report n_kept with every number: deletion smoke3 n_in=3 n_kept=3 n_dropped=0; deletion debug8 n_in=8 n_kept=4 n_dropped=4; date_shift smoke3 n_in=3 n_kept=2 n_dropped=1; date_shift debug8 n_in=8 n_kept=4 n_dropped=4. No full-debug8 robustness claim. | Chat accept 2026-10-31 ~18:59 Europe/Moscow. | done |
+| AP7 | 2026-10-31 | Accept A59 noise batch write misses as D5 (batch prompt includes noisy neighbours). Write-cache claim proved on A59 clean→distractors (hits=6). Do not spend more A59 noise canaries. Documented in Deviations D5 + arm-coverage. | Chat accept 2026-10-31 ~18:59 Europe/Moscow. | done |
+| AP8 | 2026-10-31 | Waive free-only soft 200 for UTC 2026-10-31. Run live canaries today: A72 `m_smoke3`, A72 `locomo_smoke3`, A59 `d12_smoke3` under Gemma 31B judge. Soft architecture approvals remain `approvals.json` 700. | Chat: waive soft cap today + run those three canaries. | done |
 
 | AP5 | 2026-10-31 | Free judge remains `google/gemma-4-31b-it:free` (fallback `google/gemma-4-26b-a4b-it:free`). Poolside/Laguna free removed; do not revert. | Chat: "Use Gemma 4 31B as the judge form now on" (reconfirmed 2026-10-31 ~16:24 Europe/Moscow after Poolside removal). | done |
 
@@ -95,20 +95,19 @@ Applied to `brief.md` and `orchestration.md` under AP1.
 | SC8 | 2026-10-31 | Free judge model: `google/gemma-4-31b-it:free` (was `poolside/laguna-s-2.1:free`). | Laguna free removed from OpenRouter; human approved Gemma 4 31B (AP5 reconfirmed). | done in `configs/base.yaml` |
 
 
-## STOP → human (executor complete)
-UTC 2026-10-31 14:30Z. Executor offline work for s05 is complete pending your review.
+## STOP → human (updated after AP6–AP8)
+AP6–AP8 accepted 2026-10-31 ~18:59 Europe/Moscow. Free-200 waived for today; remaining live canaries executing under Gemma.
 
-**Ask**
-1. Approve or rewrite **AP6** (kept-subset drop-rate), **AP7** (D5 noise cache), **AP8** (defer remaining canaries).
-2. Done-test signoff (or list gaps).
-3. Optional: after next UTC day, one A72 canary each for `m_smoke3` and `locomo_smoke3` under Gemma 31B.
+**Planted-bug miss:** auditor caught deletion-leak (BLOCKING), date-unshift (MAJOR), noise-in-frozen-evidence (BLOCKING). **Missed / not present to catch:** planted bug #4 (cache key includes dataset/variant/`history_path`) — never injected into live `lme/llm.py` / `lme/runner.py`; A11 holds. Auditor correctly reported absence.
 
-**Do not** launch more real calls today without AP8 free-200 waiver (budget 249).
+**Ask remaining**
+1. Done-test signoff after canary trio lands.
+2. Merge PR #17 once conflicts with master are resolved.
 
 **Evidence**
 - PR #17 branch `cursor/s05-robustness-trial-f28d`
-- Audits: all mutation r1s; d12 r2; LoCoMo r3; trajectory ADJUST
-- EXPERIMENTS rows for TRUSTWORTHY variants
+- Audits: all mutation r1s; d12 r2; LoCoMo r3; trajectory final
+- `checks/arm-coverage.md`, `checks/judge-models-by-verdict.json`
 - `checks/done-test-checklist.json`
 
 ## Trial measurements
