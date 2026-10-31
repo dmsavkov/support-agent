@@ -1,6 +1,9 @@
 # fix_plan — s04-advanced
 
 ## Open items
+- [ ] **A61 C-TREE L2:** wire `layers`/`fanout` + period summaries + top-down retrieve (phase3 audit #1).
+- [ ] **A59 A7 / trunc:** write/Q ≈9 under ultra free; reduce length trunc or SPEC-CHANGE expected b10 cost (phase3 #1/#2).
+- [ ] **A59 card fidelity:** B-CONSOL + B-FACTSFIRST still missing (phase3 #3).
 - [ ] **s02 G7/G8 writer debts (not attributable — from final all-groups audit #4):**
   1. **A20 ≡ A15 structural:** identical `methods` in YAML; fix definition (distinct batch/SPEC merge) or mark placeholder before any A20 claim.
   2. **A21 ≡ A15:** reflect parse failed; fix reflect parsing and require `writer_parse_fail` ≤ 10% on reflect before any A21 claim.
@@ -111,6 +114,39 @@ Agent: [Phase2 experiment audit](bc-1f64c825-950f-5d54-8986-a5dfdaf78b64).
 - Code: `batch_extract_facts` splits on `finish_reason=length`; runner hard-fails only on empty store.
 - Canary `20261031_005140` success (cache warm). Full `20261031_005434` success acc=0.75 real_calls=88 (write=72) free ultra+laguna.
 - Day count after run: 137/200. A61 earlier 0.75; no accuracy lift vs A72 on n=8 screen.
+
+
+### 2026-10-31 · audit-trajectory phase3
+Source: `audits/2026-10-31-audit-trajectory-phase3.md` (sha256 14d427ba…). Verdict **ADJUST**.
+Agent: [Phase3 trajectory audit](bc-0ec031aa-4226-5bcf-a2e9-df86e75a6265).
+
+| # | Severity | Disposition | Notes |
+|---|---|---|---|
+| #1 A59 write/Q fails A7 | MAJOR | **CONFIRMED** | ~9 HTTP write/Q; Screen-only; A7 open debt / human SPEC-CHANGE later. No more reals to “fix A7”. |
+| #2 residual length trunc | MAJOR | **CONFIRMED** | 19 length events on full run; split recovers status≠writer_failed. |
+| #3 flat 0.75 vs A72 | NOTE | **CONFIRMED** | Stop b3/b1; no accuracy reason to deepen ladder. |
+| #4 process / EVREC | MAJOR | **CONFIRMED** | Early A61 already logged; A59 FakeLLM EVREC still not for ranking. |
+| #5 budget/free-only | NOTE | **CONFIRMED** | Leave remaining day budget unspent (except already-done A62@1200 follow-up). |
+
+### 2026-10-31 · audit-experiment-results phase3
+Source: `audits/2026-10-31-audit-experiment-results-phase3.md` (sha256 f0fa329e…). Verdict **TRUSTWORTHY WITH CAVEATS**.
+Agent: [Phase3 experiment audit](bc-7908ce85-03ed-5c73-a12e-bdc56e2b3fca).
+
+| # | Severity | Disposition | Notes |
+|---|---|---|---|
+| #1 A61 ≠ C-TREE v0.2 | BLOCKING (claims) | **CONFIRMED** | Relabel prediction to L1-only; L2/fanout open debt before tree claims. |
+| #2 A59 A7 band | MAJOR | **CONFIRMED** | Disclose ≈9 write/Q on screen row. |
+| #3 missing B-CONSOL/FACTSFIRST | MAJOR | **CONFIRMED** | Narrowed A59.yaml prediction to EXTRACT+BATCH only. |
+| #4 zero delta n=8 | MAJOR | **CONFIRMED** | Screen only / no claim. |
+| #5 residual trunc ~24% | MAJOR | **CONFIRMED** | Caveat on ledger. |
+| #6–#8 | NOTE | **CONFIRMED** | max_tokens / A11 / EVREC-degraded exclusions. |
+| Overall | — | **WITH CAVEATS** | EXPERIMENTS `s04-phase3-free-ultra-screen` allowed with required notes. |
+
+### Phase-3 close (executor)
+- **Stop further D3 real spend** (trajectory ADJUST). Remaining ≈47/200 left unused unless human asks.
+- No b3/b1. No merge-as-done until human dispositions A7 + C-TREE L2 debts.
+- EXPERIMENTS screen row appended.
+
 
 ## Approvals
 - 2026-10-31 · Dmitry: phase 1 D1+EVREC approved; continue phases 2–3 and real runs as planned.

@@ -1,6 +1,6 @@
 arch: A59
 parent: A72
-prediction: Dated fact extraction with b10 batching beats raw hybrid at similar write cost.
+prediction: Dated B-EXTRACT+B-BATCH(N=10) into hybrid (not full A59 card: no B-CONSOL/B-FACTSFIRST).
 data:
   setting: s
 budget:

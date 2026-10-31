@@ -1,6 +1,6 @@
 arch: A61
 parent: A72
-prediction: 2-layer tree with batched summaries improves multi-hop over flat hybrid.
+prediction: L1 session-summary tree only (layers/fanout unused); not METHODS C-TREE v0.2.
 data:
   setting: s
 budget:
