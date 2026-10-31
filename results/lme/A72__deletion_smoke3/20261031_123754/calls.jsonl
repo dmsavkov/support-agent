@@ -1,0 +1,2 @@
+{"question_id": "3d86fd0a", "stage": "read", "model": "fake-reader", "prompt_sha256": "bfaee2ca15dd891e622badc8ab3a702e78b3b9690fe253d871abf4a7072c736e", "tokens_in": 0, "tokens_out": 0, "cached": false, "latency_ms": 0.0, "fallback_used": true}
+{"question_id": "3d86fd0a", "stage": "judge", "model": "fake-judge", "prompt_sha256": "6a729c10438a50ee462b7a6d9c295581132fe8f655aa2f1c0bf1f11b176666e9", "tokens_in": 0, "tokens_out": 0, "cached": false, "latency_ms": 0.0, "fallback_used": true}

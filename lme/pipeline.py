@@ -7,6 +7,9 @@ from dataclasses import dataclass, field
 
 from lme.prompts import COMPACT_V1, assemble_memory, build_reader_messages
 from lme.query import plan_query
+from pathlib import Path
+
+from lme.emb import make_embedder
 from lme.retrieve import ItemIndex, retrieve
 from lme.types import AssembledContext, Gold, MemoryItem, PublicInstance
 from lme.write import WriteStats, build_items_for_arch
@@ -50,6 +53,11 @@ def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
     is_crud = write in {"B-CRUD", "B-CRUD+B-VALIDITY"} or (methods.get("validity") and write == "B-CRUD")
     if store == "C-TREE" or methods.get("tree"):
         write_calls = (n_sessions + batch_n - 1) // batch_n
+        layers = int(methods.get("layers") or 1)
+        if layers >= 2:
+            fanout = max(2, int(methods.get("fanout") or 8))
+            n_periods = (n_sessions + fanout - 1) // fanout
+            write_calls += (n_periods + batch_n - 1) // batch_n
     elif write == "B-STOREALL" and unit in {"A-SESSION", "A-ROUND", "A-TURN"}:
         write_calls = 0
     elif is_crud:
@@ -64,6 +72,11 @@ def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
         write_calls = extract + n_sessions
     elif unit == "A-SUMMARY" or "B-BATCH" in str(write) or methods.get("batch"):
         write_calls = (n_sessions + batch_n - 1) // batch_n
+        # Free VL/ultra batch JSON often hits finish_reason=length; runner splits
+        # the batch and retries (A59 canary: est write 6 → real write 14). Pad ×2
+        # so the <12 canary gate sees a realistic ceiling.
+        if write == "B-EXTRACT" or unit == "A-FACT":
+            write_calls *= 2
     elif methods.get("validity") and methods.get("batch"):
         write_calls = (n_sessions + batch_n - 1) // batch_n
     else:
@@ -80,19 +93,27 @@ def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
 
 
 def proxies_for(methods: dict) -> list[str]:
+    """Stand-in labels from the *actual* backend, not the method id alone."""
     # Full/oracle/none contexts never instantiate dense/rerank/graph stand-ins.
     if methods.get("context") in {"F-FULL", "F-ORACLE", "F-NONE"}:
         return []
     labels: list[str] = []
     store = methods.get("store") or ""
     rank = methods.get("rank") or ""
-    if store in {"C-DENSE", "C-HYBRID", "C-TIERS", "C-TREE"}:
+    dense_backend = (methods.get("dense_backend") or "hash256").lower()
+    rerank_backend = (methods.get("rerank_backend") or "overlap").lower()
+    if store in {"C-DENSE", "C-HYBRID", "C-TIERS", "C-TREE"} and dense_backend in {
+        "hash256",
+        "hash",
+        "standin",
+    }:
         labels.append("dense=hash256")
-    if rank == "E-RERANK":
+    if rank == "E-RERANK" and rerank_backend in {"overlap", "standin"}:
         labels.append("rerank=overlap")
-    if store == "C-GRAPH":
+    graph_walk = bool(methods.get("graph_walk"))
+    if store == "C-GRAPH" and not graph_walk:
         labels.append("graph=no-walk")
-    if methods.get("ppr"):
+    if methods.get("ppr") and not graph_walk:
         labels.append("graph=no-walk")
 
     # unique preserve order
@@ -105,11 +126,60 @@ def proxies_for(methods: dict) -> list[str]:
     return out
 
 
-def _graph_retrieve(items: list[MemoryItem], question: str, *, k: int, ppr: bool) -> list[tuple[str, float]]:
+def _normalize_entity(name: str) -> str:
+    text = re.sub(r"^(the|a|an)\s+", "", (name or "").strip().lower())
+    return text
+
+
+def _spacy_entities(text: str) -> set[str]:
+    """PERSON/ORG/GPE/LOC/PRODUCT/EVENT/WORK_OF_ART + noun-chunk heads. Lazy-loads spaCy."""
+    try:
+        import spacy
+    except ImportError:
+        return set(re.findall(r"[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*", text or ""))
+    if not hasattr(_spacy_entities, "_nlp"):
+        try:
+            _spacy_entities._nlp = spacy.load("en_core_web_sm")  # type: ignore[attr-defined]
+        except OSError:
+            from spacy.cli import download
+
+            download("en_core_web_sm")
+            _spacy_entities._nlp = spacy.load("en_core_web_sm")  # type: ignore[attr-defined]
+    doc = _spacy_entities._nlp(text or "")  # type: ignore[attr-defined]
+    keep = {"PERSON", "ORG", "GPE", "LOC", "PRODUCT", "EVENT", "WORK_OF_ART"}
+    out = {_normalize_entity(ent.text) for ent in doc.ents if ent.label_ in keep}
+    for chunk in doc.noun_chunks:
+        head = _normalize_entity(chunk.root.text)
+        if head:
+            out.add(head)
+    return {e for e in out if e}
+
+
+def _item_entities(item: MemoryItem, *, source: str) -> set[str]:
+    if source == "facts":
+        raw = item.meta.get("entities") or []
+        return {_normalize_entity(str(e)) for e in raw if str(e).strip()}
+    text = f"{item.key}\n{item.value}"
+    return _spacy_entities(text)
+
+
+def _graph_retrieve(
+    items: list[MemoryItem],
+    question: str,
+    *,
+    k: int,
+    ppr: bool,
+    walk: bool = False,
+    max_added: int = 5,
+    entity_source: str = "spacy",
+) -> list[tuple[str, float]]:
+    """Overlap base rank; optional 1-hop entity walk (METHODS C-GRAPH v0.2)."""
     q = set(re.findall(r"[a-z0-9]+", question.lower()))
     scored: list[tuple[str, float]] = []
+    ent_by_id: dict[str, set[str]] = {}
     for item in items:
-        entities = {str(e).lower() for e in (item.meta.get("entities") or [])}
+        entities = _item_entities(item, source=entity_source if walk else "facts")
+        ent_by_id[item.item_id] = entities
         text_toks = set(re.findall(r"[a-z0-9]+", (item.key + " " + item.value).lower()))
         overlap = len(q & (entities | text_toks))
         score = float(overlap)
@@ -117,7 +187,28 @@ def _graph_retrieve(items: list[MemoryItem], question: str, *, k: int, ppr: bool
             score += 0.1 * len(entities & q)
         scored.append((item.item_id, score))
     scored.sort(key=lambda pair: (-pair[1], pair[0]))
-    return scored[:k]
+    if not walk:
+        return scored[:k]
+
+    # 1-hop: from top-k seeds, add sessions sharing ≥1 entity (max_added).
+    seeds = scored[:k]
+    seed_ids = {item_id for item_id, _ in seeds}
+    seed_ents: set[str] = set()
+    for item_id, _ in seeds:
+        seed_ents |= ent_by_id.get(item_id, set())
+    extras: list[tuple[str, float, int]] = []
+    for item_id, base in scored:
+        if item_id in seed_ids:
+            continue
+        shared = len(ent_by_id.get(item_id, set()) & seed_ents)
+        if shared <= 0:
+            continue
+        extras.append((item_id, base, shared))
+    extras.sort(key=lambda t: (-t[2], -t[1], t[0]))
+    out = list(seeds)
+    for item_id, base, shared in extras[:max_added]:
+        out.append((item_id, base + 0.01 * shared))
+    return out
 
 
 def _table_retrieve(items: list[MemoryItem], plan_queries: list[str], date_range, *, k: int) -> list[tuple[str, float]]:
@@ -134,6 +225,145 @@ def _table_retrieve(items: list[MemoryItem], plan_queries: list[str], date_range
         scored.append((item.item_id, float(len(q & toks))))
     scored.sort(key=lambda pair: (-pair[1], pair[0]))
     return scored[:k]
+
+
+def _tree_retrieve(
+    index: ItemIndex,
+    plan,
+    *,
+    items: list[MemoryItem],
+    k: int,
+    pool: int,
+    top_p: int,
+    layers: int,
+    root: Path,
+) -> list[tuple[str, float]]:
+    """C-TREE v0.2 retrieve = collapsed dense over all layers (+ mild period boost).
+
+    Hard top-p period→session gating zeroed canary 3d86fd0a: the gold period
+    ranked 6th (top_p=2) so evidence never entered context. Soft-prepending
+    period-scoped hits still buried gold under wrong-period sessions.
+
+    METHODS also names collapsed-tree (all nodes in one dense index) as RAPTOR's
+    stronger variant. Keep L2 period nodes in that index and apply a small
+    additive boost from period scores so top-down signal can help without veto.
+    """
+    periods = [it for it in items if (it.meta or {}).get("level") == 2]
+    session_sums = [it for it in items if (it.meta or {}).get("level") == 1]
+    leaves = [it for it in items if (it.meta or {}).get("level") == 0]
+    collapsed_items = leaves + session_sums + periods
+    if not collapsed_items:
+        collapsed_items = list(items)
+    collapsed_index = ItemIndex(collapsed_items, embedder=index.embedder)
+    collapsed = retrieve(
+        collapsed_index, plan, store="C-DENSE", rank="E-TOPK", k=max(pool, k), pool=max(pool, k), root=root
+    )
+    if int(layers or 1) < 2 or not periods:
+        return collapsed[:pool]
+
+    # Period scores over *all* periods (not truncated to top_p) → per-session boost.
+    period_index = ItemIndex(periods, embedder=index.embedder)
+    period_hits = retrieve(
+        period_index,
+        plan,
+        store="C-DENSE",
+        rank="E-TOPK",
+        k=len(periods),
+        pool=len(periods),
+        root=root,
+    )
+    by_period = {it.item_id: it for it in periods}
+    session_boost: dict[str, float] = {}
+    for item_id, score in period_hits:
+        period = by_period.get(item_id)
+        if period is None:
+            continue
+        for sid in (period.meta or {}).get("child_session_ids") or []:
+            sid = str(sid)
+            # Keep the best parent period score for each session.
+            session_boost[sid] = max(session_boost.get(sid, 0.0), float(score))
+
+    # Mild boost: enough to break near-ties, not enough to overturn a clear leaf hit.
+    # top_p is retained as a config knob for how many period boosts to apply.
+    top_period_ids = {item_id for item_id, _ in period_hits[: max(1, int(top_p) or 2)]}
+    boosted_sessions = set()
+    for item_id in top_period_ids:
+        period = by_period.get(item_id)
+        if period is None:
+            continue
+        for sid in (period.meta or {}).get("child_session_ids") or []:
+            boosted_sessions.add(str(sid))
+
+    by_item = {it.item_id: it for it in collapsed_items}
+    rescored: list[tuple[str, float]] = []
+    for item_id, score in collapsed:
+        item = by_item.get(item_id)
+        bonus = 0.0
+        if item is not None and item.session_id in boosted_sessions:
+            bonus = 0.05 * session_boost.get(item.session_id, 0.0)
+        rescored.append((item_id, float(score) + bonus))
+    rescored.sort(key=lambda pair: (-pair[1], pair[0]))
+    return rescored[:pool]
+
+
+def _facts_first_retrieve(
+    index: ItemIndex,
+    plan,
+    *,
+    items: list[MemoryItem],
+    store: str,
+    rank: str,
+    k: int,
+    pool: int,
+    theta: float,
+    raw_k: int,
+    mmr_lambda: float,
+    rrf_k: int,
+    rerank_backend: str,
+    root: Path,
+) -> list[tuple[str, float]]:
+    """B-FACTSFIRST: retrieve facts; if empty or top score < θ, add raw turns."""
+    facts = [it for it in items if it.kind in {"fact", "kv"}]
+    raw = [it for it in items if it.kind not in {"fact", "kv", "period", "summary"}]
+    fact_ranked: list[tuple[str, float]] = []
+    if facts:
+        fact_index = ItemIndex(facts, embedder=index.embedder)
+        fact_ranked = retrieve(
+            fact_index,
+            plan,
+            store=store,
+            rank=rank,
+            k=pool if rank in {"E-TOPK", "E-RRF", ""} or rank is None else k,
+            pool=pool,
+            mmr_lambda=mmr_lambda,
+            rrf_k=rrf_k,
+            rerank_backend=rerank_backend,
+            root=root,
+        )
+    top = fact_ranked[0][1] if fact_ranked else 0.0
+    need_raw = (not fact_ranked) or float(top) < float(theta)
+    if not need_raw or not raw:
+        return fact_ranked[:pool]
+    raw_index = ItemIndex(raw, embedder=index.embedder)
+    raw_ranked = retrieve(
+        raw_index,
+        plan,
+        store=store,
+        rank=rank,
+        k=raw_k,
+        pool=max(pool, raw_k),
+        mmr_lambda=mmr_lambda,
+        rrf_k=rrf_k,
+        rerank_backend=rerank_backend,
+        root=root,
+    )
+    merged = list(fact_ranked)
+    seen = {item_id for item_id, _ in merged}
+    for item_id, score in raw_ranked:
+        if item_id not in seen:
+            merged.append((item_id, score))
+            seen.add(item_id)
+    return merged[:pool]
 
 
 def _normalize_rrf_confidence(scores: dict[str, float], *, n_lists: int = 2, rrf_k: int = 60) -> float:
@@ -240,17 +470,53 @@ def run_pipeline(
     if (methods.get("query") or "D-RAW") != "D-RAW":
         extra_calls += 1
 
-    index = ItemIndex(archival if archival else items)
+    root = Path(methods.get("_root") or ".")
+    dense_backend = methods.get("dense_backend") or "hash256"
+    embedder = make_embedder(dense_backend, root=root)
+    index = ItemIndex(archival if archival else items, embedder=embedder)
     # Request the pool (not only top-k) so ranked_session_ids can support assembly_drop.
     # MMR/rerank still return k; TOPK/RRF return up to pool when retrieve is asked for pool.
     if store == "C-GRAPH":
-        ranked_pool = _graph_retrieve(index.items, instance.question, k=pool, ppr=bool(methods.get("ppr")))
+        ranked_pool = _graph_retrieve(
+            index.items,
+            instance.question,
+            k=pool,
+            ppr=bool(methods.get("ppr")),
+            walk=bool(methods.get("graph_walk")),
+            max_added=int(methods.get("graph_max_added") or 5),
+            entity_source=str(methods.get("entity_source") or "spacy"),
+        )
     elif store == "C-TABLE":
         ranked_pool = _table_retrieve(index.items, list(plan.queries), plan.date_range, k=pool)
     elif store == "C-TREE":
-        ranked_pool = retrieve(index, plan, store="C-DENSE", rank="E-TOPK", k=pool, pool=pool)
+        ranked_pool = _tree_retrieve(
+            index,
+            plan,
+            items=list(archival if archival else items),
+            k=k,
+            pool=pool,
+            top_p=int(methods.get("tree_top_p") or 2),
+            layers=int(methods.get("layers") or 1),
+            root=root,
+        )
     elif store == "C-TIERS":
-        ranked_pool = retrieve(index, plan, store="C-HYBRID", rank="E-RRF", k=pool, pool=pool)
+        ranked_pool = retrieve(index, plan, store="C-HYBRID", rank="E-RRF", k=pool, pool=pool, root=root)
+    elif methods.get("facts_first") or methods.get("factsfirst"):
+        ranked_pool = _facts_first_retrieve(
+            index,
+            plan,
+            items=list(archival if archival else items),
+            store=store,
+            rank=rank,
+            k=k,
+            pool=pool,
+            theta=float(methods.get("facts_theta") or 0.05),
+            raw_k=int(methods.get("facts_raw_k") or 5),
+            mmr_lambda=float(methods.get("mmr_lambda") or 0.7),
+            rrf_k=int(methods.get("rrf_k") or 60),
+            rerank_backend=str(methods.get("rerank_backend") or "overlap"),
+            root=root,
+        )
     else:
         ranked_pool = retrieve(
             index,
@@ -260,6 +526,9 @@ def run_pipeline(
             k=pool if rank in {"E-TOPK", "E-RRF", ""} or rank is None else k,
             pool=pool,
             mmr_lambda=float(methods.get("mmr_lambda") or 0.7),
+            rrf_k=int(methods.get("rrf_k") or 60),
+            rerank_backend=str(methods.get("rerank_backend") or "overlap"),
+            root=root,
         )
 
     by_id = {item.item_id: item for item in (core + index.items)}

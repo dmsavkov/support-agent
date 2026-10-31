@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 from pathlib import Path
 
@@ -32,21 +33,57 @@ def _as_answer(value: object) -> str:
     return str(value)
 
 
-def to_pair(row: dict) -> tuple[PublicInstance, Gold]:
+def _parallel_haystack(row: dict) -> list[tuple]:
+    ids = list(row["haystack_session_ids"])
+    dates = list(row["haystack_dates"])
+    sessions = list(row["haystack_sessions"])
+    n = len(ids)
+    if len(dates) != n or len(sessions) != n:
+        raise ValueError(f"{row.get('question_id')}: haystack arrays differ in length")
+    public = list(row.get("public_session_ids") or [None] * n)
+    indexes = list(row.get("write_indexes") or [None] * n)
+    if len(public) != n or len(indexes) != n:
+        raise ValueError(f"{row.get('question_id')}: public id lock has the wrong length")
+    return list(zip(ids, dates, sessions, public, indexes, strict=True))
+
+
+def lock_clean_ids(row: dict) -> dict:
+    """Copy ``row`` with the ``sNNN`` ids ``to_pair`` would assign on the clean file.
+
+    Survivors of a later mutation keep these ids. The clean file itself is not
+    required to store them; the loader assigns ``sNNN`` when the lock is absent.
+    """
+    out = copy.deepcopy(row)
     packed = list(
-        zip(row["haystack_session_ids"], row["haystack_dates"], row["haystack_sessions"], strict=True)
+        zip(out["haystack_session_ids"], out["haystack_dates"], out["haystack_sessions"], strict=True)
     )
+    ordered = sorted(enumerate(packed), key=lambda item: (parse_lme_date(item[1][1]), item[0]))
+    public_of: dict[str, str] = {}
+    index_of: dict[str, int] = {}
+    for new_index, (_old_index, (session_id, _date_raw, _turns)) in enumerate(ordered):
+        if session_id in public_of:
+            raise ValueError(f"{out.get('question_id')}: duplicate session id {session_id}")
+        public_of[session_id] = f"s{new_index:03d}"
+        index_of[session_id] = new_index
+    out["public_session_ids"] = [public_of[sid] for sid in out["haystack_session_ids"]]
+    out["write_indexes"] = [index_of[sid] for sid in out["haystack_session_ids"]]
+    return out
+
+
+def to_pair(row: dict) -> tuple[PublicInstance, Gold]:
+    packed = _parallel_haystack(row)
     ordered = sorted(enumerate(packed), key=lambda item: (parse_lme_date(item[1][1]), item[0]))
     sessions: list[Session] = []
     original_ids: list[str] = []
-    for new_index, (_old_index, (session_id, date_raw, turns)) in enumerate(ordered):
+    for new_index, (_old_index, (session_id, date_raw, turns, public_id, write_index)) in enumerate(ordered):
         public_turns = tuple(Turn(role=turn["role"], content=turn["content"]) for turn in turns)
         sessions.append(
             Session(
-                session_id=f"s{new_index:03d}",
+                session_id=public_id or f"s{new_index:03d}",
                 date_raw=date_raw,
                 date_label=render_lme_date(date_raw),
                 turns=public_turns,
+                write_index=write_index,
             )
         )
         original_ids.append(session_id)
@@ -64,6 +101,7 @@ def to_pair(row: dict) -> tuple[PublicInstance, Gold]:
         answer=_as_answer(row["answer"]),
         answer_session_ids=tuple(row["answer_session_ids"]),
         context_session_ids=tuple(original_ids),
+        expect_abstain=bool(row.get("expect_abstain")),
     )
     return public, gold
 

@@ -22,8 +22,8 @@ BASE_KEYS = {
     "methods",
     "report",
 }
-ARCH_KEYS = BASE_KEYS | {"arch", "parent", "prediction", "methods", "placeholder", "status"}
-NESTED = {"data", "budget", "reader", "writer", "query", "judge", "prompts", "methods", "report"}
+ARCH_KEYS = BASE_KEYS | {"arch", "parent", "prediction", "methods", "placeholder", "status", "routing"}
+NESTED = {"data", "budget", "reader", "writer", "query", "judge", "prompts", "methods", "report", "routing"}
 SETTINGS = {"oracle", "s", "m"}
 
 
@@ -89,6 +89,16 @@ def _validate(cfg: dict) -> None:
 
 
 def history_path(root: Path, cfg: dict) -> Path:
+    """History file for this run.
+
+    ``data.history_path`` overrides the setting file. ``data.setting`` stays
+    ``oracle``, ``s``, or ``m`` and remains part of the cache key. A mutation
+    of S uses setting ``s`` plus a different history file so unchanged
+    sessions keep the S write cache.
+    """
+    override = cfg["data"].get("history_path")
+    if override:
+        return root / str(override)
     setting = cfg["data"]["setting"]
     key = {"oracle": "oracle_path", "s": "s_path", "m": "m_path"}[setting]
     rel = cfg["data"].get(key)

@@ -1,0 +1,52 @@
+{
+  "n": 1986,
+  "n_scored": 1986,
+  "n_correct": 1986,
+  "accuracy": 1.0,
+  "accuracy_all": 1.0,
+  "accuracy_scored": 1.0,
+  "n_abstained": 0,
+  "n_parse_fallback": 0,
+  "n_errors": 0,
+  "recall_mean_non_abs": 0.8340098585683853,
+  "retrieval_fail": 0,
+  "reading_fail": 0,
+  "by_ability": {
+    "TR": {
+      "n": 321,
+      "accuracy": 1.0
+    },
+    "MS": {
+      "n": 378,
+      "accuracy": 1.0
+    },
+    "IE": {
+      "n": 1287,
+      "accuracy": 1.0
+    }
+  },
+  "by_question_type": {
+    "temporal-reasoning": {
+      "n": 321,
+      "accuracy": 1.0
+    },
+    "multi-session": {
+      "n": 378,
+      "accuracy": 1.0
+    },
+    "single-session-user": {
+      "n": 1287,
+      "accuracy": 1.0
+    }
+  },
+  "failure_class_counts": {
+    "abstention_error": 446
+  },
+  "real_calls": 0,
+  "estimated_calls": 3972,
+  "writer_calls": 0,
+  "writer_parse_ok": 0,
+  "writer_parse_fail": 0,
+  "writer_items": 55014,
+  "writer_truncated": 0
+}

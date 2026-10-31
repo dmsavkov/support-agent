@@ -28,6 +28,39 @@ def _frontier(xs: list[float], ys: list[float]) -> list[tuple[float, float]]:
     return out
 
 
+LABEL_PT = 10
+
+
+def _place_labels(ax, anchors: list[tuple[str, float, float]]) -> None:
+    """Annotate points, stacking labels upward when boxes would collide.
+
+    Identical (x, y) points (e.g. every run at 2.0 calls/q, 62.5 %) otherwise
+    print on top of each other ("A0705"). Deterministic: anchors sorted.
+    """
+    ax.figure.canvas.draw()
+    px_per_pt = ax.figure.dpi / 72.0
+    placed: list[tuple[float, float, float, float]] = []
+    for arch, x, y in sorted(anchors, key=lambda a: (a[1], a[2], a[0])):
+        dx, dy = 5.0, 4.0
+        bx, by = ax.transData.transform((x, y))
+        w = 0.62 * LABEL_PT * len(arch) * px_per_pt
+        h = LABEL_PT * px_per_pt
+        while True:
+            left, bottom = bx + dx * px_per_pt, by + dy * px_per_pt
+            box = (left, bottom, left + w, bottom + h)
+            if not any(box[0] < p[2] and p[0] < box[2] and box[1] < p[3] and p[1] < box[3] for p in placed):
+                break
+            dy += LABEL_PT + 2
+        placed.append(box)
+        ax.annotate(arch, (x, y), textcoords="offset points", xytext=(dx, dy), fontsize=LABEL_PT)
+
+
+def has_spread(values: list[float | None]) -> bool:
+    """False when every value is equal; a Pareto axis with one x value is a flat line."""
+    present = {round(float(v), 6) for v in values if v is not None}
+    return len(present) >= 2
+
+
 def measured_frontier_arches(points: list[dict], *, x_key: str = "tokens_q") -> list[str]:
     """Arches on the measured-only Pareto frontier (empty if none measured)."""
     measured = [
@@ -70,6 +103,7 @@ def pareto(
         labelled_arches = [baseline] + labelled_arches
     color_map = colors if colors is not None else stable_arch_colors(labelled_arches)
     xs_all, ys_all = [], []
+    anchors: list[tuple[str, float, float]] = []
     for p in points:
         x = p.get(x_key)
         y = p.get("acc")
@@ -120,13 +154,7 @@ def pareto(
                 label=arch if is_lab else None,
             )
         if is_lab:
-            ax.annotate(
-                arch,
-                (x, y_pct),
-                textcoords="offset points",
-                xytext=(5, 4),
-                fontsize=10,
-            )
+            anchors.append((arch, float(x), y_pct))
     # Measured-only frontier (brief: estimated points do not define the winner frontier)
     measured_pts = [
         p
@@ -150,7 +178,9 @@ def pareto(
     ax.set_ylim(0, 100)
     if xs_all and max(xs_all) / max(min(xs_all), 1e-9) > 10:
         ax.set_xscale("log")
-    ax.set_title(title)
+    _place_labels(ax, anchors)
+    # pad keeps the title clear of the subtitle drawn at axes y=1.02
+    ax.set_title(title, pad=22)
     ax.text(
         0.0,
         1.02,
@@ -221,7 +251,7 @@ def per_type_dots(
     ax.set_ylabel("accuracy (%)")
     ax.set_ylim(0, 100)
     ax.set_xlabel("question type")
-    ax.set_title(title)
+    ax.set_title(title, pad=22)
     ax.text(0.0, 1.02, subtitle, transform=ax.transAxes, fontsize=10, color="#6b7280")
     ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1.02, 0.5), fontsize=10)
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -366,12 +366,35 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 - [done] T25 correction row `stage2-S-debug8-INVALID`.
 - [done] T26 `sets/label_notes.json`.
 - [partial] `analysis/leaderboard_latest.csv` for current pins; story rebuilt (still mixes old board until all pins).
-- [ ] T22 A02 already rerun with free judge on 2026-10-29.
-- [ ] T24 orphan A42 move; T37 deletes after human confirm.
-- [ ] Final all-groups audit.
+- [done] T22 A02 rerun with free judge (EXPERIMENTS row `A02-rejudge-free`).
+- [done] T24 pre-G9 A42 runs (`20261028_*`, `20261029_152711`) moved to `results/lme/_orphan/A42/`; `analysis/leaderboard.csv` and `orchestration.md` paths updated. T37 deletes still wait for a human.
+- [done] Duplicate 2026-10-29 audits removed (identical md5): kept `audit-experiment-results-G1-G2.md`, `-G3-G4.md`; `audit-trajectory-G1.md` renamed `-G1-G2.md` (G2 copy removed). EXPERIMENTS rows s02-G2/G3 now point at the combined files.
+- [done] EXPERIMENTS table repaired: blank line before s02-G7 removed; 12 rows with 10 cells got the missing Run ID cell (`see Key Config`). Row content unchanged otherwise.
+- [done] `check_gate.py`: A44 D-TIME false positive fixed (identical-retrieval check only when the parent's query is not D-TIME); 1-qid canary with 100 % abstain is a WARN. G9 regated ok (`G9-20261030_210326.json`). G7/G8 stay red on known answer-duplicate debts, carried into s04 `fix_plan.md`.
+- [done] Final all-groups audit → `audits/2026-10-31-audit-experiment-results-all-groups.md` (sha256 c37debae…); verdict TRUSTWORTHY WITH CAVEATS. Dispositions below.
 
 ## Defaults used (ask if wrong)
 - A24: real tree implementation (not placeholder).
 - A09: k=10.
 - T14: proxies only (no new embedder dependency).
 - T37: not deleted yet.
+
+
+## Final all-groups audit dispositions (2026-10-31)
+Source: `audits/2026-10-31-audit-experiment-results-all-groups.md`.
+
+| # | Severity | Disposition | Notes |
+|---|---|---|---|
+| #1 scoped closure vs brief done-test | MAJOR | **CONFIRMED** | Close s02 as scoped: G1–G6 attribution on debug8; G7–G9 canary-only. Not "stage done" under the unamended brief. **Needs human sign-off** (Approvals below). |
+| #2 G3 audit trail | MAJOR | **CONFIRMED** | Cause fixed (A25 PROXY label); ledger row `s02-G3-units-v2` cites this report. |
+| #3 open fix_plan items | MAJOR | **CONFIRMED** | T22/T24/final audit done this pass; T33/T37 still need human. |
+| #4 G7/G8 answer duplicates | MAJOR | **CONFIRMED** | Copied into s04 `fix_plan.md` as not-attributable (A20 structural; A21 reflect fail; A19 null on ADD-only; A16 weak; A22 re-parented + graph walk in s04). |
+| #5 Ledger pin/metric match; A02 labelling | MINOR | **CONFIRMED** | Metrics match pins. Correction row `s02-G1-A02-oracle-note` marks A02 as oracle in the G1-v2 cell. |
+| #6 Gate JSON lacks run ids; fake folders beside real | MINOR | **CONFIRMED** | Carry to s04: `check_gate` should record checked run ids; fake folders are filtered by `mode` but easy to misread. |
+| #7 Error-analysis note (abstain-with-recall) | NOTE | **CONFIRMED** | s04 D3 should count abstain-with-recall-hit as its own failure type. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | May start s04 on the scoped claim. |
+
+### Approvals pending human
+- [ ] Scoped closure of s02 (G1–G6 attribution; G7–G9 canary-only) — required by audit #1.
+- [ ] T33 SPEC-CHANGE (A03/A45 on S) — confirm or reject.
+- [ ] T37 delete orphan A42 folders after confirm.

@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "issues": [
+    "A34: proxies missing from manifest",
+    "A35: answer+retrieval identical to parent A07",
+    "A35: proxies missing from manifest",
+    "A36: answer+retrieval identical to parent A07",
+    "A36: proxies missing from manifest",
+    "A37: proxies missing from manifest"
+  ],
+  "group": "G5",
+  "canary": true
+}

@@ -1,0 +1,33 @@
+arch: A59
+parent: A72
+prediction: Dated B-EXTRACT+B-BATCH(N=10)+B-CONSOL+B-FACTSFIRST into hybrid (A7 free-ultra write≈9/Q accepted as SPEC-CHANGE).
+data:
+  setting: s
+  history_path: data/bench/d12_smoke3.json
+  variant: d12_smoke3
+set: sets/d12_smoke3.json
+budget:
+  max_calls: 80
+# Emergency free judge after both Gemma free routes are upstream-429 exhausted
+# (Google AI Studio shared pool). base.yaml stays Gemma-only (AP5); AP8 canary-only.
+judge:
+  fallbacks:
+    - google/gemma-4-26b-a4b-it:free
+    - nvidia/nemotron-3.5-lightning:free
+methods:
+  context: F-RETRIEVE
+  unit: A-FACT
+  write: B-EXTRACT
+  batch: true
+  batch_n: 10
+  consol: true
+  facts_first: true
+  facts_theta: 0.05
+  store: C-HYBRID
+  rank: E-RRF
+  k: 10
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed

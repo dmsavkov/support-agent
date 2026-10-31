@@ -6,7 +6,7 @@ import json
 import re
 from typing import Any
 
-from lme.prompts import DECOMP_V1, HYDE_V1, MULTI_V1, REWRITE_V1, TIME_V1
+from lme.prompts import DECOMP_V1, HYDE_V1, MULTI_V1, REWRITE_V1, STEPBACK_V1, TIME_V1
 from lme.types import PublicInstance, QueryPlan
 
 _JSON = re.compile(r"(\{.*\}|\[.*\])", re.DOTALL)
@@ -142,5 +142,17 @@ def plan_query(
         data = _parse(result.text)
         if isinstance(data, list) and data:
             queries = [question] + [str(x) for x in data[:3]]
+    elif query_method == "D-STEPBACK":
+        prompt = STEPBACK_V1.format(question=question)
+        result = llm.chat(
+            [{"role": "user", "content": prompt}],
+            model=model,
+            max_tokens=max_tokens,
+            role="query",
+            temperature=temperature,
+        )
+        step = result.text.strip().splitlines()[0].strip() if result.text.strip() else ""
+        # Keep original + abstract step-back for RRF fusion (METHODS A56).
+        queries = [question] + ([step] if step and step != question else [])
 
     return QueryPlan(queries=tuple(queries), date_range=date_range, hyde_texts=hyde)

@@ -2,3 +2,7 @@
 - Given that the most work happens in the cloud i need to be able to get external files with high recall - so we shouldn't ignore the git too much.
 - If it's said you have to use a subagent - actually do that, and get it answer and make with this answer what you should do with it! Budget or speed aren't good reasons to skip it - unless user specifically tells you the opposite for some specific case!
 - Create nudges for yourself (e.g. every 25 minutes) to ensure the work doesn't stall and we keep iterating. 
+- By default (01.11 onward) we are using google/gemma-4-31b-it:free as a judge and nvidia/nemotron-3.5-super-vl:free as an answerer/reader/writer (Laguna free was removed from OpenRouter).
+- Fallbacks (already in configs/base.yaml — use them, do not invent others): reader/writer VL → nvidia/nemotron-3-ultra-550b-a55b:free (paid ultra only with LME_ALLOW_PAID=1 + chat OK); judge gemma-4-31b-it:free → google/gemma-4-26b-a4b-it:free. Ultra is NOT a judge fallback.
+- If the primary is consistently super-slow, times out, connection-fails, returns empty/refuses, or keeps not responding: fall through to the next free fallback after short retries (do not sit on a dead primary for many minutes). Per-min 429: wait on the same free id a few times, then free→free fallback — never jump to paid for rate limits.
+- Never using paid models unless it is explicitly told by the user in the chat (in a file isn't enough!). When unceratin - ask directly for a clarification!

@@ -11,32 +11,41 @@ data:
 set: sets/debug8.json
 seed: 42
 budget:
+  # Floor for the per-run kill switch; the runner raises it to 1.5 × estimate.
   max_calls: 20
   daily_cap: 950
+  # Above soft_cap a day needs a human approval line in fix_plan.md and an entry
+  # in approvals_file ({"YYYY-MM-DD": cap}). Both files are committed.
+  soft_cap: 750
+  day_file: results/lme/_budget/budget_day.json
+  approvals_file: results/lme/_budget/approvals.json
   temperature: 0
 reader:
-  # 2026-10-30: VL free route down; human switched to ultra free for G7 debug8.
+  # G7 ultra batch: keep ultra primary (VL was down 2026-10-30; continue like-for-like).
   model: nvidia/nemotron-3-ultra-550b-a55b:free
-  max_tokens: 600
-  # Used only after a transport or billing error, never because the answer looks wrong.
+  # Keep headroom: free routes can spend tokens on hidden reasoning before ANSWER:.
+  max_tokens: 1200
+  # Paid ids below are ignored unless LME_ALLOW_PAID=1. Default runs are free-only.
   fallbacks:
+    - nvidia/nemotron-3.5-super-vl:free
     - nvidia/nemotron-3-ultra-550b-a55b
 writer:
   model: nvidia/nemotron-3-ultra-550b-a55b:free
   max_tokens: 8000
   fallbacks:
+    - nvidia/nemotron-3-ultra-550b-a55b:free
     - nvidia/nemotron-3-ultra-550b-a55b
 query:
   max_tokens: 400
 
 judge:
-  # Stage 2 judge. Free route of Laguna S. The paid id is the same model and
-  # is used only after a transport or billing error, never after a "no" label.
-  # A fallback must not switch to a smaller model or to the reader.
-  model: poolside/laguna-s-2.1:free
+  # Stage-2 judge was poolside/laguna-s-2.1:free; OpenRouter removed it
+  # (2026-10-31). Replacement (approved): Gemma 4 31B IT free.
+  # Fallback must not swap with the reader.
+  model: google/gemma-4-31b-it:free
   max_tokens: 10
   fallbacks:
-    - poolside/laguna-s-2.1
+    - google/gemma-4-26b-a4b-it:free
 prompts:
   reader: INSTR_DIRECT_V1
   reader_template: READER_USER_TEMPLATE_V1
@@ -44,7 +53,7 @@ prompts:
 output_root: results/lme
 cache_root: cache
 report:
-  baseline: A07
+  baseline: A72
 methods:
   context: F-RETRIEVE
   unit: A-SESSION

@@ -75,6 +75,15 @@ def test_proxy_and_fake_excluded_from_claims(tmp_path):
     assert "Proxy / replay" in html
 
 
+def test_evrec_mode_excluded_from_claims() -> None:
+    from analysis.report import _claim_ok, _is_evrec
+
+    assert _is_evrec({"mode": "proxy", "source_tag": "EVREC"})
+    assert _is_evrec({"mode": "real", "source_tag": "EVREC-degraded"})
+    assert not _claim_ok({"mode": "proxy", "setting": "s"})
+    assert _claim_ok({"mode": "real", "setting": "s", "source_tag": None})
+
+
 def test_label_notes_excl_present(tmp_path):
     bundles = _bundles([("A07", "20260101_000007")])
     out = tmp_path / "one"
@@ -134,7 +143,8 @@ def test_replay_miss_raises(tmp_path, monkeypatch):
     with pytest.raises(ReplayMiss):
         llm.chat(
             [{"role": "user", "content": "hi"}],
-            model="x",
+            # Must be a :free id — unpaid gate runs before replay miss.
+            model="x:free",
             max_tokens=10,
             role="read",
             temperature=0,

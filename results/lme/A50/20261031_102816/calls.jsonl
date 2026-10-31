@@ -1,0 +1,2 @@
+{"question_id": "3d86fd0a", "stage": "read", "model": "nvidia/nemotron-3.5-super-vl:free", "prompt_sha256": "b5fed5f2e2e9afe58ec40b1a66330f8987809e4d00a8853f1a363f5365327982", "tokens_in": 11034, "tokens_out": 18, "cached": false, "latency_ms": 1537.0487589971162, "fallback_used": false}
+{"question_id": "3d86fd0a", "stage": "judge", "model": "poolside/laguna-s-2.1:free", "prompt_sha256": "7c0ba653735619ab8de5928fb11c817c2875395ad6e643a5c6ddd52994c50383", "tokens_in": 163, "tokens_out": 1, "cached": false, "latency_ms": 820.8945600053994, "fallback_used": false}

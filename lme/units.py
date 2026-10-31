@@ -162,6 +162,8 @@ def facts_to_items(
             "event_date": fact.get("event_date"),
             "valid_from": fact.get("event_date") or session.date_label[:10],
             "valid_to": fact.get("valid_to"),
+            "subject": fact.get("subject"),
+            "attribute": fact.get("attribute"),
         }
         items.append(
             MemoryItem(

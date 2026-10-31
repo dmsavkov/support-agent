@@ -1,0 +1,11 @@
+{
+  "variant": "locomo_full",
+  "n": 1982,
+  "n_scored": 1536,
+  "evidence_recall": 0.8704427083333334,
+  "out": "results/lme/A72B__locomo_full/20261031_133555",
+  "mode": "proxy",
+  "real_calls": 0,
+  "source_tag": "EVREC",
+  "note": "evidence_recall = n_correct/n_scored (cat5 skips excluded from denom)"
+}
