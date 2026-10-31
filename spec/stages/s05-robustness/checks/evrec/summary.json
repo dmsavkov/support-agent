@@ -55,15 +55,13 @@
     "n": 3
   },
   {
-    "out": "/workspace/results/lme/A72B__d12_smoke3/20261031_123449",
-    "mode": "proxy",
     "variant": "d12_smoke3",
-    "setting": "s",
-    "real_calls": 0,
-    "source_tag": "EVREC",
+    "n": 3,
     "evidence_recall": 1.0,
-    "accuracy": null,
-    "n": 3
+    "out": "results/lme/A72B__d12_smoke3/20261031_132805",
+    "mode": "proxy",
+    "real_calls": 0,
+    "source_tag": "EVREC"
   },
   {
     "out": "/workspace/results/lme/A72B__clean_debug8/20261031_123451",
@@ -132,32 +130,37 @@
     "n": 8
   },
   {
-    "out": "/workspace/results/lme/A72B__locomo_smoke3/20261031_123509",
-    "mode": "proxy",
     "variant": "locomo_smoke3",
-    "setting": "s",
+    "n": 3,
+    "evidence_recall": 0.3333333333333333,
+    "out": "results/lme/A72B__locomo_smoke3/20261031_133446",
+    "mode": "proxy",
     "real_calls": 0,
-    "source_tag": "EVREC",
-    "evidence_recall": 0.6666666666666666,
-    "accuracy": null,
-    "n": 3
+    "source_tag": "EVREC"
   },
   {
-    "out": "/workspace/results/lme/A72B__locomo_debug10/20261031_123516",
-    "mode": "proxy",
     "variant": "locomo_debug10",
-    "setting": "s",
-    "real_calls": 0,
-    "source_tag": "EVREC",
+    "n": 10,
     "evidence_recall": 0.6,
-    "accuracy": null,
-    "n": 10
+    "out": "results/lme/A72B__locomo_debug10/20261031_133453",
+    "mode": "proxy",
+    "real_calls": 0,
+    "source_tag": "EVREC"
   },
   {
     "variant": "locomo_full",
-    "n": 1986,
-    "evidence_recall": 0.8816717019133937,
-    "out": "results/lme/A72B__locomo_full/20261031_131306",
+    "n": 1982,
+    "evidence_recall": 0.6745711402623612,
+    "out": "results/lme/A72B__locomo_full/20261031_133555",
+    "mode": "proxy",
+    "real_calls": 0,
+    "source_tag": "EVREC"
+  },
+  {
+    "variant": "locomo_val100",
+    "n": 100,
+    "evidence_recall": 0.66,
+    "out": "results/lme/A72B__locomo_val100/20261031_133502",
     "mode": "proxy",
     "real_calls": 0,
     "source_tag": "EVREC"
