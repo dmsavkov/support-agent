@@ -106,6 +106,12 @@ Agent: [Phase2 experiment audit](bc-1f64c825-950f-5d54-8986-a5dfdaf78b64).
 - **No new D3 real** under remaining +200 until A59 truncation fix + write-cache EVREC replay (trajectory ADJUST). Remaining day count: see `budget_day.json` (cap 200).
 
 
+
+### A59 trunc fix + free debug8 (2026-10-31)
+- Code: `batch_extract_facts` splits on `finish_reason=length`; runner hard-fails only on empty store.
+- Canary `20261031_005140` success (cache warm). Full `20261031_005434` success acc=0.75 real_calls=88 (write=72) free ultra+laguna.
+- Day count after run: 137/200. A61 earlier 0.75; no accuracy lift vs A72 on n=8 screen.
+
 ## Approvals
 - 2026-10-31 · Dmitry: phase 1 D1+EVREC approved; continue phases 2–3 and real runs as planned.
 - 2026-10-31 · Dmitry: Okapi BM25 + fastembed OK for hybrid (bm25s deferred).
