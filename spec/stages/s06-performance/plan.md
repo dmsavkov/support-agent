@@ -8,7 +8,7 @@ Goal, Vision, acceptance rules, expected values, done test: [`brief.md`](brief.m
 - Two caches stay separate. The transport cache (`cache/llm/<setting>/v2/`) keeps today's rules. A new item ledger (`cache/items/<setting>/v1/`) keys one graded item. Measurement calls do not read the ledger. A replay after the measurement does.
 - Validation re-judges saved answers. It does not run the reader. The 80 pairs and the pass rules are already frozen under `checks/`.
 - Order of real judge calls: 16-pair Gemma single spot check, stop under 90 % vs Laguna; then batch 16; then batch 8; then 4 only if 8 fails; then one shuffle of the winning size (seed 42).
-- The debug8 sweep uses the chosen judge batch size, canary-only method-card arms first, and stops at the free-only 200/UTC-day cap with a remaining list.
+- The debug8 sweep uses the chosen judge batch size, canary-only method-card arms first. No stage-local 200/day free soft stop; the harness soft 750 / hard 950 day rule still applies.
 
 ## Layout
 | Path | Role |
@@ -26,8 +26,6 @@ Goal, Vision, acceptance rules, expected values, done test: [`brief.md`](brief.m
 | `checks/pass-rules.json` | Frozen numeric rules. |
 | `checks/reference-guards.json` | Two synthetic guards. |
 | `checks/validation/` | Raw prompts, replies, and the report. Written at run time. Not a substitute for `fix_plan.md`. |
-| `checks/sweep-remaining.json` | Written when the day cap stops the sweep. |
-
 `checks/` means `spec/stages/s06-performance/checks/`.
 
 ## Switch
@@ -120,7 +118,7 @@ When size 16 passes, the validation total is 16+5+10+5 = 36, plus the canary. Ab
 Used when `batch.judge > 0`. The same per-item functions as today's runner.
 
 1. **Build.** Assemble each question's context. Write `contexts.jsonl` in the run folder. No reader or judge call.
-2. **Answer.** `batch.read == 0`: one reader call per question, as today. `batch.read > 0`: pack reader prompts with the same id parser, map answers back, then the judge sees the parsed answer only. This stage ships the switch and FakeLLM coverage. The real answerer debug8 runs only if the judge validation passed and ≥ 8 free-cap calls remain that day.
+2. **Answer.** `batch.read == 0`: one reader call per question, as today. `batch.read > 0`: pack reader prompts with the same id parser, map answers back, then the judge sees the parsed answer only. This stage ships the switch and FakeLLM coverage. The real answerer debug8 runs only if the judge validation passed and harness day-budget room remains.
 3. **Judge.** Pack by `batch.judge`. Map verdicts by id.
 
 Invariants after each pass, saved as `pass-invariants.json` in the run folder: ids in = ids out + logged exclusions; each id once; no id from another arch in the batch; ledger hits equal the expectation for that pass (`0` when `read_item_cache` is false and the pass is the first grading of those items). A failure stops the pass. The next pass does not start.
@@ -133,7 +131,7 @@ Method-card arms with a config file. Delayed cards with no refreshed card stay o
 Canary-only first (no successful Laguna debug8): A48, A49, A50, A51, A52, A54, A56, A71, A53, A60.
 Then arms that already have Laguna debug8 and still need a batched Gemma debug8: A72, A47, A62, A63, A64, A61, A59.
 
-Before each arm, read `results/lme/_budget/budget_day.json` for the UTC day. Remaining free-cap room is `200 - count`. Skip the arm and append it to `checks/sweep-remaining.json` when the arm's estimate is above the remaining room. Do not start that arm. Writer arms sit at the end so the cap cuts them before the read arms when the day is short. The ratio alarm is judge calls only: debug8 has 8 judge calls in single mode and 1 judge call at size ≥ 8.
+Before each arm, read `results/lme/_budget/budget_day.json`. The harness soft 750 / hard 950 still apply (`ensure_room`). There is **no** stage-local free-only soft stop of 200. Writer arms stay at the end of the order. The ratio alarm is judge calls only: debug8 has 8 judge calls in single mode and 1 judge call at size ≥ 8.
 
 ## Steps
 1. Add the `batch` block and the single-mode key-set snapshot test (A2). Transport-cache test: a judge entry written on a real-shaped call is not read unless `LME_REPLAY=1`.
@@ -142,7 +140,7 @@ Before each arm, read `results/lme/_budget/budget_day.json` for the UTC day. Rem
 4. `scripts/rejudge_batch.py` on a FakeLLM scripted ledger: size 16 then size 8 both issue batch calls (cache reads off); a following replay issues none; a planted id swap fails invariants.
 5. Mechanics audit on the smoke3 FakeLLM run plus one real canary (`--qid 3d86fd0a` on A72, `batch.judge` 8, `fallbacks=[]`). Planted swap fixture included. Stop for the audit before the spot check.
 6. Spot check, then the size sweep, then the shuffle, then the ledger replay. Write `checks/validation/report.md` from `pass-rules.json`. Do not edit the rules.
-7. Validity audit. Then the debug8 sweep under the cap. Then `audit-trajectory` and the done test.
+7. Validity audit. Then the full method-card debug8 sweep. Then `audit-trajectory` and the done test.
 
 ## Tests
 | Test | Acceptance |

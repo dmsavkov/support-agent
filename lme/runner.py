@@ -11,9 +11,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from lme.artifacts import find_fake_success
+from lme.batching import JudgeItem
 from lme.budget_day import DEFAULT_APPROVALS_FILE, add_calls, day_file, ensure_room, per_run_cap
 from lme.config import ConfigError, dump_config, history_path, load_run_config
 from lme.data import load_id_list, load_split
+from lme.judge_batch import run_judge_pass
 from lme.judge_prompts import JUDGE_PROMPT_V, get_anscheck_prompt
 from lme.llm import Budget, BudgetExhausted, FakeLLM, OpenRouterLLM
 from lme.metrics import failure_class, recall, summarize
@@ -264,6 +266,12 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
     writer_rows: list[dict] = []
     query_rows: list[dict] = []
     status = "success"
+    batch_cfg = dict(cfg.get("batch") or {})
+    batch_judge = int(batch_cfg.get("judge") or 0)
+    batch_read = int(batch_cfg.get("read") or 0)
+    read_item_cache = bool(batch_cfg.get("read_item_cache", False))
+    defer_judge = batch_judge > 0 and mode != "proxy"
+    pending_judge: list[JudgeItem] = []
     reader_used = cfg["reader"]["model"] if mode == "real" else ("proxy-reader" if mode == "proxy" else "fake-reader")
     judge_used = cfg["judge"]["model"] if mode == "real" else ("proxy-judge" if mode == "proxy" else "fake-judge")
     writer_used = cfg["writer"]["model"] if mode == "real" else ("proxy-writer" if mode == "proxy" else "fake-writer")
@@ -476,28 +484,42 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                     answer = ABSTAIN_TEXT
                     cited = "none"
 
-                judge_prompt = get_anscheck_prompt(
-                    gold.question_type,
-                    public.question,
-                    gold.answer,
-                    answer,
-                    abstention=public.qid.endswith("_abs") or gold.expect_abstain,
-                )
-                judged = llm.chat(
-                    [{"role": "user", "content": judge_prompt}],
-                    model=cfg["judge"]["model"],
-                    max_tokens=int(cfg["judge"]["max_tokens"]),
-                    role="judge",
-                    temperature=0,
-                    fallbacks=list(cfg["judge"].get("fallbacks") or []),
-                    seed=base_seed,
-                    prompt_version=prompt_version,
-                    setting=cfg["data"]["setting"],
-                )
-                if judged.model != cfg["judge"]["model"]:
-                    any_fallback = True
-                judged_text = judged.text
-                judged_model = judged.model
+                if defer_judge:
+                    judged_text = "pending"
+                    judged_model = cfg["judge"]["model"]
+                    pending_judge.append(
+                        JudgeItem(
+                            item_id=public.qid,
+                            question_type=gold.question_type,
+                            question=public.question,
+                            gold=gold.answer,
+                            answer=answer,
+                            abstention=public.qid.endswith("_abs") or gold.expect_abstain,
+                        )
+                    )
+                else:
+                    judge_prompt = get_anscheck_prompt(
+                        gold.question_type,
+                        public.question,
+                        gold.answer,
+                        answer,
+                        abstention=public.qid.endswith("_abs") or gold.expect_abstain,
+                    )
+                    judged = llm.chat(
+                        [{"role": "user", "content": judge_prompt}],
+                        model=cfg["judge"]["model"],
+                        max_tokens=int(cfg["judge"]["max_tokens"]),
+                        role="judge",
+                        temperature=0,
+                        fallbacks=list(cfg["judge"].get("fallbacks") or []),
+                        seed=base_seed,
+                        prompt_version=prompt_version,
+                        setting=cfg["data"]["setting"],
+                    )
+                    if judged.model != cfg["judge"]["model"]:
+                        any_fallback = True
+                    judged_text = judged.text
+                    judged_model = judged.model
                 n_calls, tokens_in, tokens_out, cache_hit = _aggregate_call_maps(
                     accounted.calls[q_call_start:], public.qid
                 )
@@ -516,7 +538,11 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                 "reader_raw": reader_raw,
                 "evidence_cited": cited,
                 "parse_fallback": parse_fallback,
-                "judge_label": None if judged_text == "skip" else judge_label(judged_text),
+                "judge_label": (
+                    None
+                    if judged_text in {"skip", "pending"}
+                    else judge_label(judged_text)
+                ),
                 "judge_raw": judged_text,
                 "judge_model": judged_model,
                 "reader_model": reader_model,
@@ -617,6 +643,64 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
             rows.append(row)
             print(f"{public.qid} ERROR {row['error']}", flush=True)
             continue
+
+    if defer_judge and pending_judge and status == "success":
+        from lme.batching import ItemLedger
+
+        ledger = ItemLedger(root, setting=cfg["data"]["setting"])
+        # Scoring / debug8 sweep: empty judge fallbacks (s06 plan).
+        judge_fb: list[str] = []
+        pass_result = run_judge_pass(
+            llm,
+            pending_judge,
+            model=cfg["judge"]["model"],
+            batch_size=batch_judge,
+            max_tokens=int(batch_cfg.get("judge_max_tokens") or 800),
+            setting=cfg["data"]["setting"],
+            ledger=ledger,
+            read_item_cache=read_item_cache,
+            guards=[],
+            fallbacks=judge_fb,
+            seed=base_seed,
+        )
+        (out / "pass-invariants.json").write_text(
+            json.dumps(pass_result.invariants, indent=2) + "\n", encoding="utf-8"
+        )
+        if not pass_result.ok:
+            status = "validation_failed"
+        by_id = {r.item_id: r for r in pass_result.rows if not r.is_guard}
+        for row in rows:
+            if row.get("error") or row.get("judge_raw") != "pending":
+                continue
+            judged_row = by_id.get(row["question_id"])
+            if judged_row is None:
+                row["error"] = "batched_judge_missing"
+                row["judge_label"] = None
+                status = "validation_failed"
+                continue
+            row["judge_label"] = judged_row.label
+            row["judge_raw"] = judged_row.raw
+            row["judge_model"] = judged_row.model
+            row["judge_mode"] = judged_row.mode
+            row["judge_batch_size"] = judged_row.batch_size
+            row["judge_batch_position"] = judged_row.batch_position
+            if judged_row.model != cfg["judge"]["model"]:
+                row["fallback_used"] = True
+                any_fallback = True
+            row["failure_class"] = failure_class(row)
+            judge_used = judged_row.model
+            # Refresh per-qid call accounting after the deferred judge pass.
+            n_calls, tokens_in, tokens_out, cache_hit = _aggregate_call_maps(
+                accounted.calls, row["question_id"]
+            )
+            # Judge batches are not tagged per qid in AccountingLLM; keep prior read/write counts.
+            row["tokens_in"] = tokens_in
+            row["tokens_out"] = tokens_out
+            print(
+                f"{row['question_id']} judge={row['judge_label']} "
+                f"(batched size={batch_judge} pos={judged_row.batch_position})",
+                flush=True,
+            )
 
     (out / "prompts.md").write_text("\n".join(prompt_chunks), encoding="utf-8")
     with (out / "predictions.jsonl").open("w", encoding="utf-8") as handle:
@@ -740,6 +824,9 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         "placeholder": bool(cfg.get("placeholder")),
         "fallback_used": any_fallback,
         "question_ids": ids,
+        "batch_judge": batch_judge,
+        "batch_read": batch_read,
+        "read_item_cache": read_item_cache,
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {out} status={status} real_calls={real_calls}", flush=True)

@@ -1,7 +1,7 @@
 # orchestration — s06-performance
 
 ## Conclusion
-One executor (the Cursor coding agent) builds the batched switches and three passes, runs FakeLLM → EVREC → one canary, then the validation, then debug8 on the s04 method-card arms until the free-only day cap. Two read-only audits, both `audit-base` (`.cursor/agents/audit-base.md`) with stage instructions: **mechanics audit** early (after the smoke3 batched run and one canary, before the spot check) and **validity audit** after the size sweep. **`audit-trajectory`** (`.cursor/agents/audit-trajectory.md`) once at close, plus at once on an alarm. No new agent file. Fresh auditor every round; cap **3 rounds**, then the human decides. Invariant checks run after every pass (executor, not a subagent). Real calls: one canary, a 16-pair Gemma single spot check, the batch sweep, one shuffle of the winner, then debug8 under the day cap. Validation stops above 80 calls.
+One executor (the Cursor coding agent) builds the batched switches and three passes, runs FakeLLM → EVREC → one canary, then the validation, then debug8 on every s04 method-card arm. Two read-only audits, both `audit-base` (`.cursor/agents/audit-base.md`) with stage instructions: **mechanics audit** early (after the smoke3 batched run and one canary, before the spot check) and **validity audit** after the size sweep. **`audit-trajectory`** (`.cursor/agents/audit-trajectory.md`) once at close, plus at once on an alarm. No new agent file. Fresh auditor every round; cap **3 rounds**, then the human decides. Invariant checks run after every pass (executor, not a subagent). Real calls: one canary, a 16-pair Gemma single spot check, the batch sweep, one shuffle of the winner, then the full debug8 sweep. Validation stops above 80 calls. No stage-local 200/day free soft stop.
 
 Goal, Vision, acceptance rules, expected values, done test: [`brief.md`](brief.md). Steps: [`plan.md#steps`](plan.md#steps). Do not copy them here.
 
@@ -17,8 +17,8 @@ validate  executor  sample, rules, and guards already frozen in checks/ (fix_pla
           executor  ledger replay of the winner (0 new calls)
           → audit-base: VALIDITY audit
           stop → human if: spot < 90 %, batch 4 fails, monotonic stop, validation calls > 80
-optional  executor  batched answerer real debug8 only if validation passed and ≥ 8 free-cap calls remain
-sweep     executor  debug8 on s04 method-card arms, canary-only first; stop at 200/UTC day; write checks/sweep-remaining.json
+optional  executor  batched answerer real debug8 only if validation passed and harness day-budget room remains
+sweep     executor  debug8 on every s04 method-card arm, canary-only first; harness 750/950 only
 close     audit-trajectory (whole stage) → done test → STOP → human review
 any time  unexpected real call, ledger replay that misses, brief stop trigger → audit-trajectory, then human
           measurement calls are expected to miss the item ledger (read_item_cache false); that miss is not an alarm
@@ -76,7 +76,7 @@ Save as `audits/<date>-planted-bug-test.md`. A miss on plant 1 → fix per-invoc
 - **Trigger:** once at close; at once on an unexpected real call, low cache hit rate, or saving < 3x.
 - **Decision it feeds:** "continue, adjust, or step back before more calls?"
 - **Inventory:** all s06 runs in time order; per-run call logs by role with cache hit/miss; budget day record; latency per pass; fix_plan (last); brief expected values.
-- **Per-invocation instructions:** real calls only for the canary, the validation, and the debug8 sweep; validation calls ≤ 80; judge-call saving vs one call per question (reader and writer calls are not the ratio); hit rates; run order (canary-only arms first); remaining list matches the arms not started after the free-cap stop.
+- **Per-invocation instructions:** real calls only for the canary, the validation, and the debug8 sweep; validation calls ≤ 80; judge-call saving vs one call per question (reader and writer calls are not the ratio); hit rates; run order (canary-only arms first); no stage-local 200 free soft stop.
 
 ## Handoff template
 ```
@@ -92,7 +92,7 @@ Prerequisites done: tests + FakeLLM output; invariant checks; planted-bug fixtur
 
 ## Mechanics
 - Auditors: fresh `generalPurpose` Task, model `inherit`, read-only; no API calls; report returned as final message; executor saves it verbatim with `sha256:`. Record the auditor model in each report.
-- Real calls: one canary, spot check (16), size sweep, one shuffle of the winner, optional answerer check (only with ≥ 8 calls of room), debug8 sweep; within the day rule (brief A14). Validation stops above 80 calls. The sweep stops at 200 free calls on that UTC day.
+- Real calls: one canary, spot check (16), size sweep, one shuffle of the winner, optional answerer check, full debug8 sweep; within the harness day rule (brief A14). Validation stops above 80 calls.
 - Runs in parallel with the messy-documents track; main-track tests must pass unchanged after every change.
 
 ## Audits folder

@@ -48,6 +48,12 @@ judge:
   max_tokens: 10
   fallbacks:
     - google/gemma-4-26b-a4b-it:free
+# s06: batching is a run switch. 0 = today's one-call-per-item path.
+batch:
+  judge: 0
+  read: 0
+  read_item_cache: false
+  judge_max_tokens: 800
 prompts:
   reader: INSTR_DIRECT_V1
   reader_template: READER_USER_TEMPLATE_V1

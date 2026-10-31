@@ -121,8 +121,8 @@ A validated batched judge (largest batch size passing the fixed rules) and debug
 | A10 | Flips reported per item and per direction (lenient, strict), with a Wilson interval on agreement; never only accuracy. The 16-pair separation table (Laguna, Gemma-single, batched) is part of the report. |
 | A11 | Gemma single-mode on the frozen 16 runs before any batched call. Stop if agreement with saved Laguna is under 90 % (14 or fewer of 16). That split is judge-model drift. Batching error is batched ≠ Gemma-single on those same 16. Validation calls use an empty fallback list; a fallback row is excluded, and 2 or more fallback rows on the 16 stops the spot check. |
 | A12 | Rule judge agrees with the LLM judge on all rule-matchable items in the 80; disagreements listed. A12 decides whether rule judging is turned on. The batch size is chosen by A8–A10. |
-| A13 | Batched debug8 for every s04 arm with a method card that fits under the free-only day cap, canary-only arms first, raw writer/answer outputs saved, per-role calls logged. Arms that do not fit are listed in `checks/sweep-remaining.json`. A remaining list is a finished sweep, not a failed stage. |
-| A14 | Real calls within the day rule (≤ 750/UTC day without asking, hard cap 950; free-only cloud cap 200/day). Validation is the 16-pair spot check plus the size sweep plus one shuffle of the winner. Stop the validation above 80 real calls. |
+| A13 | Batched debug8 for every s04 arm with a method card, canary-only arms first, raw writer/answer outputs saved, per-role calls logged. No stage-local free-call soft stop. |
+| A14 | Real calls within the harness day rule (≤ 750/UTC day without asking, hard cap 950). The s05 free-only cloud soft stop of 200/day is **off** for this stage unless Dmitry turns it on in chat. Validation is the 16-pair spot check plus the size sweep plus one shuffle of the winner. Stop the validation above 80 real calls. |
 | A15 | Each new code path: FakeLLM pass → EVREC unchanged → one real canary before the validation; smoke3 used only as a code gate. |
 
 ## Expected values
@@ -136,14 +136,14 @@ A validated batched judge (largest batch size passing the fixed rules) and debug
 | Validation = 16 spot + 5 (size 16) + 10 (size 8) + one shuffle of the winner (5 if size 16, 10 if size 8) = 36 when size 16 passes | > 80 validation calls → stop |
 | Ledger replay of a finished measurement pays 0 calls | unexpected real call or a measurement call that read the item ledger → stop → audit-trajectory |
 | Reference guard correct in every batch | any guard wrong → that batch invalid; rerun once, then stop |
-| Validation done and the sweep either finished or stopped at the day cap with a remaining list | always stop → human review |
+| Validation done and the method-card debug8 sweep finished | always stop → human review |
 
 ## Done test
 1. Main-track tests pass unchanged; A1 diff check clean.
 2. FakeLLM run in single and batched mode: outputs identical where they should be; invariant checks after each pass pass (A3).
 3. Kill-and-resume demo passes (A4); mode switch shows cache hits (A5).
 4. Validation report exists: spot-check 16 vs Laguna, separation table, per-size agreement with a Wilson interval, flips by direction, shuffle result, canaries, reference guards, rule-judge agreement; chosen batch size stated by rule.
-5. Batched debug8 results for every s04 method-card arm that fit under the free-only day cap, with mode, judge model and call counts, plus `checks/sweep-remaining.json` for the rest.
+5. Batched debug8 results for every s04 method-card arm, with mode, judge model and call counts.
 6. Mechanics and validity audits TRUSTWORTHY (or WITH CAVEATS); audit-trajectory CONTINUE; `fix_plan.md` has no open items.
 
 ## Decision log
@@ -165,12 +165,13 @@ A validated batched judge (largest batch size passing the fixed rules) and debug
 | 2026-11-01 | After validation: debug8 on every s04 arm with a method card; val40 next stage | val40 now | Budget; one step at a time |
 | 2026-11-01 | Runs in parallel with messy-documents track; core frozen | sequential | Different code; main-track tests guard |
 | 2026-11-01 | Spot check: 16 Gemma-single calls (A07 and A72, all 8 debug8 questions) before any batched call. Stop under 90 % agreement with Laguna | using only batched Gemma labels to measure drift | Separates judge-model drift from batching error. Confirmed in chat |
-| 2026-11-01 | Measurement calls do not read the item ledger. One shuffle of the winning size only (seed 42). Guards sit in every batch and outside the 80. Sweep stops at the 200/day free cap and lists the rest | shuffle both sizes; guards inside the denominator; sweep until every arm is done | Call budget and a re-runnable pass rule. Confirmed in chat |
+| 2026-11-01 | Measurement calls do not read the item ledger. One shuffle of the winning size only (seed 42). Guards sit in every batch and outside the 80 | shuffle both sizes; guards inside the denominator | Call budget and a re-runnable pass rule. Confirmed in chat |
+| 2026-11-01 | No stage-local 200/day free soft stop on the debug8 sweep; harness 750/950 only unless chat turns a free soft stop on | stop sweep at 200 free and write remaining list | Chat: no planned limits unless told |
 | 2026-11-01 | Correct the ARCHITECTURE judge id and the transport-cache sentence to match the code | leave the stale Laguna / "not disk-cached" lines | They contradict `configs/base.yaml` and `lme/llm.py`. Confirmed in chat |
 
 ## Non-goals
 val40 runs, new methods, new judge search, prompt optimisation, self-improving loop, within-method batching, latency optimisation, failure-analysis tooling.
 
 OPEN:
-- Answerer batching in this stage: build the switch and cover it with FakeLLM. Run its real debug8 check only if judge validation passed and at least 8 free-cap calls remain that day.
+- Answerer batching in this stage: build the switch and cover it with FakeLLM. Run its real debug8 check only if judge validation passed and budget room remains under the harness day rule.
 - Auditor model: default `inherit`; revisit if the planted wrong mapping is missed.

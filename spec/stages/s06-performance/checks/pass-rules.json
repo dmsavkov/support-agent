@@ -43,5 +43,6 @@
   },
   "guards_excluded_from_denominator": true,
   "validation_call_stop": 80,
-  "free_day_cap": 200
+  "free_day_cap": null,
+  "free_day_cap_note": "Disabled for s06 (SC2). Harness soft 750 / hard 950 only unless chat enables a free soft stop."
 }
