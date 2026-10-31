@@ -1,10 +1,26 @@
 {
-  "note": "User 2026-10-31: cover A47\u2013A72 fake+EVREC+canary(<12); skip A60 canary; stop at 700 day calls; no debug8",
+  "note": "Burn300 parallel: A15+A16 ultra debug8 + cheap V2 (A72/A47-A51/A62-A64/A71); A13 already in flight; stop_at 559 (baseline 259+300); skip A20",
   "day": "2026-10-31",
-  "hard_stop_at": 700,
-  "canary_max_estimate": 12,
-  "skip_canary": [
-    "A60"
+  "hard_stop_at": 559,
+  "baseline": 259,
+  "max_spend": 300,
+  "no_debug8": false,
+  "parallel": [
+    "A15",
+    "A16",
+    "A13",
+    "A72",
+    "A47",
+    "A48",
+    "A49",
+    "A50",
+    "A51",
+    "A62",
+    "A63",
+    "A64",
+    "A71"
   ],
-  "no_debug8": true
+  "skip": [
+    "A20"
+  ]
 }

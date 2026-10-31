@@ -1,4 +1,5 @@
 - **Burn 2026-10-31 ~23:06Z (human):** ≤**300** real calls from baseline count (now 259 → stop at ≤559). Merged master (Gemma judge, soft_cap/approvals). Keep ultra reader/writer. Priority: A15→A16 ultra debug8 fulls, then A13 re-full if room (parse fix attempt). Skip A20. Fire now till UTC 00:00.
+- **Burn parallel (human ask ~23:15Z):** yes — A15+A16 ultra debug8 + cheap V2 A72/A47–A51/A62–A64/A71 in parallel with in-flight A13; shared stop_at **559**; fastembed in `.venv` (0.9.1). Skip A20. Judge 429s expected under parallel load.
 # fix_plan — s02-debug-gate-s
 
 Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-dataset-settings.md`. Issues: `context/v1/HANDOFF-technical-issues-stage2.md`. Brief/orchestration: this folder (human commit `c1926d7`).
