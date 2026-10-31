@@ -15,16 +15,17 @@ budget:
   daily_cap: 950
   temperature: 0
 reader:
-  model: nvidia/nemotron-3.5-super-vl:free
+  # 2026-10-30: VL free route down; human switched to ultra free for G7 debug8.
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
   max_tokens: 600
   # Used only after a transport or billing error, never because the answer looks wrong.
   fallbacks:
-    - nvidia/nemotron-3.5-super-vl
+    - nvidia/nemotron-3-ultra-550b-a55b
 writer:
-  model: nvidia/nemotron-3.5-super-vl:free
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
   max_tokens: 8000
   fallbacks:
-    - nvidia/nemotron-3.5-super-vl
+    - nvidia/nemotron-3-ultra-550b-a55b
 query:
   max_tokens: 400
 
