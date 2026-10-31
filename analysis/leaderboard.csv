@@ -104,8 +104,8 @@ A40,20261028_221225,real,validation_failed,s,4,0.6666666666666666,1,12,nvidia/ne
 A40,20261028_221520,real,success,s,8,0.5,4,32,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Self-consistency n=3; debug8 only.,results/lme/A40/20261028_221520
 A41,20261028_215032,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Retrieval-score abstain is free and calibrated later.,results/lme/A41/20261028_215032
 A41,20261028_220633,real,success,s,8,0.125,8,16,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Retrieval-score abstain is free and calibrated later.,results/lme/A41/20261028_220633
-A42,20261028_215036,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Full cheap recipe: factkey+hybrid+rerank+time+CoN.,results/lme/A42/20261028_215036
-A42,20261028_223217,real,success,s,8,0.625,2,11,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Full cheap recipe: factkey+hybrid+rerank+time+CoN.,results/lme/A42/20261028_223217
+A42,20261028_215036,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,Full cheap recipe: factkey+hybrid+rerank+time+CoN.,results/lme/_orphan/A42/20261028_215036
+A42,20261028_223217,real,success,s,8,0.625,2,11,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,Full cheap recipe: factkey+hybrid+rerank+time+CoN.,results/lme/_orphan/A42/20261028_223217
 A43,20261028_215040,fake,success,s,8,1.0,0,0,fake-reader,fake-judge,A42 + validity CRUD.,results/lme/A43/20261028_215040
 A43,20261028_224548,real,success,s,8,0.125,8,8,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,A42 + validity CRUD.,results/lme/A43/20261028_224548
 A43,20261029_001532,real,validation_failed,s,8,0.14285714285714285,7,400,nvidia/nemotron-3.5-super-vl:free,poolside/laguna-s-2.1:free,A42 + validity CRUD.,results/lme/A43/20261029_001532

@@ -62,7 +62,7 @@ pre.formula{white-space:pre-wrap}
 <div class="take"><b>Key decisions (30 Oct 2026, v3)</b><ol>
 <li><b>Objective:</b> max judged accuracy at a fixed token and call budget per question. Report a Pareto frontier. Not the leaderboard.</li>
 <li><b>Routing in two steps:</b> step 1 = oracle routing with dataset tags (upper bound, tag ORACLE). Step 2 = predicted labels only if step 1 wins. Classifier quality is tested anyway (rules: 0 calls).</li>
-<li><b>Screen free first:</b> oracle-proxy mode (tag PROXY) is set up now. Real calls only for the top 4–6 configs on debug8. Claims only from val40+.</li>
+<li><b>Screen free first:</b> oracle-proxy mode (tag EVREC) is set up now. Real calls only for the top 4–6 configs on debug8. Claims only from val40+.</li>
 <li><b>Cost now:</b> measured canary ≈ 21 calls on 1 question (qid <code>3d86fd0a</code>). Run 1 real canary with a calls-per-role log before anything bigger.</li>
 <li><b>Efficiency:</b> shared write cache = harness default; cheap-first = scheduling rule; batch size = a real D3 parameter.</li>
 <li><b>Packages:</b> fastembed (embed + rerank), bm25s, networkx, spacy. All CPU, pinned, on the Cursor cloud VM.</li>
@@ -213,7 +213,7 @@ pre.formula{white-space:pre-wrap}
 <tr><td>Delayed</td><td>D6 experience memory (A65–A67); D2 rest (A55, A57, A58)</td><td>—</td><td>after V3</td><td><b>Delayed.</b> D6 needs the loop and error labels. D2 rest has lower priority.</td></tr></table></div>
 <h3>Run policy</h3>
 <ol class="exp">
-<li><b>Proxy screen</b> every config (0 calls, tag PROXY).</li>
+<li><b>Proxy screen</b> every config (0 calls, tag EVREC).</li>
 <li><b>Real debug8</b> (gate as in s02) only for the top 4–6 configs. Cheap configs first, write-heavy last.</li>
 <li><b>Claims</b> only from val40 and above.</li></ol>
 <div class="hard"><b>Cost note.</b> Measured canary ≈ <b>21 calls on 1 question</b> (qid <code>3d86fd0a</code>). debug8 ≈ 168 calls per arch. G7–G9 on debug8 ≈ 2572–2912 calls (more than one day at cap 950). <b>Now: 1 real canary only.</b> Get the calls-per-role breakdown (write / query / reader / judge) first. If write dominates → batching (D3 ladder) and cache hits fix it. If not → a loop bug; fix before spending.</div>
@@ -226,7 +226,7 @@ pre.formula{white-space:pre-wrap}
 <section id="mech"><h2>5c Mechanism blocks (V3)</h2>
 <p class="lead"><b>Each block: what it does, calls per question, key parameters, packages, verdict.</b> Prompts are described by intent, not as literal text. Full cards with the same ids: <code>METHODS-v0.2.md</code>.</p>
 <h3>Runtime (infra, not a method)</h3>
-<p>All D1 parts run on CPU on the Cursor cloud VM (and on the Windows dev box). Pin <code>fastembed</code>, <code>onnxruntime</code>, <code>bm25s</code>, <code>networkx</code>, <code>spacy</code> versions in <code>requirements.txt</code>. Model <code>cache_dir</code> = <code>cache/models/</code>. Use small models only (no bge-large, no reranker-large). The VM is temporary: regenerate vectors for debug8/val40 (seconds to minutes); a full500 pass takes ~15–30 min.</p>
+<p>All D1 parts run on CPU on the Cursor cloud VM (and on the Windows dev box). Pin <code>fastembed</code>, <code>onnxruntime</code>, <code>bm25s</code>, <code>networkx</code>, <code>spacy</code> versions in <code>pyproject.toml</code> (this repo has no <code>requirements.txt</code>). Model <code>cache_dir</code> = <code>cache/models/</code>. Use small models only (no bge-large, no reranker-large). The VM is temporary: regenerate vectors for debug8/val40 (seconds to minutes); a full500 pass takes ~15–30 min.</p>
 <p><b>Why fastembed.</b> Chosen over sentence-transformers: no torch (~2 GB). Chosen over Ollama embeddings: no extra server process. Same bge / MiniLM models on ONNX Runtime.</p>
 <h3>D1 · V3b real replacements</h3>
 <div class="grid">
@@ -248,7 +248,7 @@ pre.formula{white-space:pre-wrap}
 <div class="card"><h4>Step 1 · oracle routing (A71, tag ORACLE)</h4><b>What:</b> route by the dataset <code>question_type</code>. The <b>harness</b> passes the label; the method never reads it (documented R1 exception). Compare each branch with the baseline on its own type.<br><b>Calls:</b> 0 extra.<br><b>Rule:</b> keep a branch only if it beats the baseline on its type; else that type → baseline. If no branch helps → stop; routing is dead.<br><b>Verdict:</b> Chosen — tests the branches with zero misroutes. Report framing: <b>upper bound, not a deployable method.</b></div>
 <div class="card"><h4>Classifier quality (always tested)</h4><b>Rules v0 (A52):</b> keyword patterns (when / how long ago / before → temporal; how many / total → aggregation; currently / latest / still → KU; recommend / suggest → preference). Scored against gold tags on all 500 Q: 0 calls, confusion matrix.<br><b>LLM v1 (A54):</b> few-shot, returns one of 6 labels. Measured on val40 / debug8 (~40 calls).<br><b>Verdict:</b> Chosen — rules are free; LLM only on a small set.</div>
 <div class="card"><h4>Step 2 · predicted routing (A53)</h4><b>When:</b> only if step 1 wins.<br><b>What:</b> surviving branches fixed; swap only the classifier (rules, then LLM).<br><b>Calls:</b> 0 (rules) or +1/Q (LLM).<br><b>Report:</b> misroute cost = accuracy(predicted) − accuracy(oracle).<br><b>Verdict:</b> Chosen, conditional.</div>
-<div class="card"><h4>Step-back (A56, optional in V3a)</h4><b>What:</b> one call writes a broader query about the user fact the question depends on (e.g. “what gifts or purchases has the user mentioned?”). Retrieve with it; merge hits with the original query's.<br><b>Calls:</b> +1/Q (proxy: replay or skip → PROXY-degraded).<br><b>Params:</b> k2 = 5 (hits from the step-back query); merge by RRF.<br><b>Verdict:</b> Chosen, optional — overlaps rewrite/HyDE; cheap to test.</div>
+<div class="card"><h4>Step-back (A56, optional in V3a)</h4><b>What:</b> one call writes a broader query about the user fact the question depends on (e.g. “what gifts or purchases has the user mentioned?”). Retrieve with it; merge hits with the original query's.<br><b>Calls:</b> +1/Q (proxy: replay or skip → EVREC-degraded).<br><b>Params:</b> k2 = 5 (hits from the step-back query); merge by RRF.<br><b>Verdict:</b> Chosen, optional — overlaps rewrite/HyDE; cheap to test.</div>
 </div>
 <h3>D4 · V3a reasoning</h3>
 <div class="grid">
@@ -401,7 +401,7 @@ ECE         = Σ_bins (|B|/n) · |acc(B) − conf(B)|</pre>
 <rect x="825" y="30" width="130" height="56" rx="8" class="fg"/><text x="834" y="52" font-weight="700">full500</text><text x="834" y="70" class="m">once, final</text>
 <line x1="145" y1="58" x2="163" y2="58" class="ln" marker-end="url(#ar3)"/><line x1="305" y1="58" x2="323" y2="58" class="ln" marker-end="url(#ar3)"/><line x1="475" y1="58" x2="493" y2="58" class="ln" marker-end="url(#ar3)"/><line x1="645" y1="58" x2="663" y2="58" class="ln" marker-end="url(#ar3)"/><line x1="805" y1="58" x2="823" y2="58" class="ln" marker-end="url(#ar3)"/></svg></figure>
 <table><tr><th>Stage</th><th>Job</th><th>Rule</th></tr>
-<tr><td>proxy screen</td><td>rank configs by evidence recall at context, 0 calls</td><td>tag PROXY; never accuracy</td></tr>
+<tr><td>proxy screen</td><td>rank configs by evidence recall at context, 0 calls</td><td>tag EVREC; never accuracy</td></tr>
 <tr><td>canary / smoke3</td><td>code works on real calls; calls-per-role log (canary = qid <code>3d86fd0a</code>, ~21 calls)</td><td>never log accuracy</td></tr>
 <tr><td>debug8 gate (as in s02)</td><td>top 4–6 proxy configs; read outputs by hand</td><td>no claims; cheap configs first, write-heavy last</td></tr>
 <tr><td>val40 loop</td><td>D7 search, D6 rule mining</td><td>count every trial; paired stats; gap &lt; ~8 pts = noise</td></tr>

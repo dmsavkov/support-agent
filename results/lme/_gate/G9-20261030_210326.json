@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "issues": [],
+  "warnings": [
+    "WARN A46: abstained on the only canary question"
+  ],
+  "group": "G9",
+  "canary": true
+}

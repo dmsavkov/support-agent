@@ -40,7 +40,7 @@ Per arch, on the pinned run. Output: `results/lme/_gate/<group>-<UTC stamp>.json
 
 ## Run selection (no ambiguity)
 - The pin file `results/lme/gate_s02.json` maps arch → run id. The executor writes it after step 4. All tools and agents read only pinned runs.
-- Until the pin exists (T34), "latest real run" means: the newest folder under `results/lme/<arch>/` whose `manifest.json` has `mode == "real"`, `status == "success"`, `setting == "s"` (A02: oracle), and `git_sha` equal to the stage's current fix commit. Ignore folders without a manifest (e.g. `A42/20261028_223049`).
+- Until the pin exists (T34), "latest real run" means: the newest folder under `results/lme/<arch>/` whose `manifest.json` has `mode == "real"`, `status == "success"`, `setting == "s"` (A02: oracle), and `git_sha` equal to the stage's current fix commit. Ignore folders without a manifest (e.g. `_orphan/A42/20261028_223049`).
 
 ## Subagents
 

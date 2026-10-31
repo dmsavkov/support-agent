@@ -1,0 +1,25 @@
+arch: A60
+parent: A59
+prediction: A59 + B-VALIDITY stored intervals on consolidated facts (canary skipped by user).
+data:
+  setting: s
+budget:
+  max_calls: 80
+methods:
+  context: F-RETRIEVE
+  unit: A-FACT
+  write: B-EXTRACT
+  batch: true
+  batch_n: 10
+  consol: true
+  facts_first: true
+  facts_theta: 0.05
+  validity: true
+  store: C-HYBRID
+  rank: E-RRF
+  k: 10
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed

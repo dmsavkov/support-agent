@@ -1,0 +1,62 @@
+schema_version: 1
+data:
+  version: cleaned-2025-09
+  setting: s
+  oracle_path: data/longmemeval_oracle.json
+  s_path: data/longmemeval_s_cleaned.json
+  m_path: data/longmemeval_m_cleaned.json
+set: sets/debug8.json
+seed: 42
+budget:
+  max_calls: 120
+  daily_cap: 950
+  soft_cap: 750
+  day_file: results/lme/_budget/budget_day.json
+  approvals_file: results/lme/_budget/approvals.json
+  temperature: 0
+reader:
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
+  max_tokens: 1200
+  fallbacks:
+  - nvidia/nemotron-3-ultra-550b-a55b
+writer:
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
+  max_tokens: 8000
+  fallbacks:
+  - nvidia/nemotron-3-ultra-550b-a55b
+query:
+  max_tokens: 400
+judge:
+  model: poolside/laguna-s-2.1:free
+  max_tokens: 10
+  fallbacks:
+  - poolside/laguna-s-2.1
+prompts:
+  reader: INSTR_DIRECT_V1
+  reader_template: READER_USER_TEMPLATE_V1
+  version: v1
+output_root: results/lme
+cache_root: cache
+report:
+  baseline: A72
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-TREE
+  rank: E-RRF
+  query: D-RAW
+  order: relevance
+  answer: G-DIRECT
+  k: 5
+  pool: 50
+  batch_n: 10
+  tree: true
+  fanout: 8
+  layers: 2
+  rrf_k: 60
+  dense_backend: fastembed
+arch: A61
+parent: A72
+prediction: 2-layer tree with batched summaries improves multi-hop over flat hybrid.
+placeholder: false

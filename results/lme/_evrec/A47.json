@@ -1,0 +1,13 @@
+{
+  "arch": "A47",
+  "dir": "results/lme/A47/20261030_213303",
+  "tag": "EVREC",
+  "proxies": [],
+  "evrec": 1.0,
+  "mean_recall_at_k": 1.0,
+  "n": 8,
+  "dense_backend": "fastembed",
+  "rerank_backend": null,
+  "mean_recall_at_k_non_abs": 1.0,
+  "mean_recall_at_k_all": null
+}
