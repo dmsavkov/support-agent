@@ -100,6 +100,8 @@ results/*
 !results/lme/**
 !results/planner/
 !results/planner/**
+!results/legal/
+!results/legal/**
 analysis/reports/*
 !analysis/reports/.gitkeep
 !analysis/reports/*.md

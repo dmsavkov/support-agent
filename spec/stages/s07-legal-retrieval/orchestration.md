@@ -3,7 +3,7 @@
 ## Conclusion
 One executor (the Cursor coding agent) builds the track (adapters, metric, splits, methods) and runs the ladder. Read-only audits, all from the existing family in `.cursor/agents/` (flat): **`audit-base`** as the **metric/adapter audit** (early, after adapter + metric on smoke4), **`audit-experiment-results`** as the **results audit** per phase (after v1a on val80, after v1b), and **`audit-trajectory`** once at close plus alarms. No new agent file. Fresh auditor every round; cap **3 rounds**, then the human decides. v1a: 0 LLM calls. v1b: capped (brief A14). Runs in parallel with s06 cheap-eval; main-track tests must pass unchanged after every change.
 
-Goal, Vision, acceptance rules, expected values, done test: [`brief.md`](brief.md). Methods: [`../LEGAL-METHODS.md`](../LEGAL-METHODS.md). Steps: [`plan.md#steps`](plan.md#steps). Do not copy them here.
+Goal, Vision, acceptance rules, expected values, done test: [`brief.md`](brief.md). Methods: [`LEGAL-METHODS.md`](../../../context/01_b/LEGAL-METHODS.md). Steps: [`plan.md#steps`](plan.md#steps). Do not copy them here.
 
 ## Agent graph
 ```

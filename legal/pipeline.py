@@ -1,0 +1,193 @@
+"""Build chunks, retrieve, score. v1a makes no LLM calls."""
+
+from __future__ import annotations
+
+from collections import defaultdict
+
+from legal.arms import ARMS
+from legal.bm25 import BM25Index
+from legal.chunk import Chunk, make_chunks
+from legal.failure import classify
+from legal.load import Query
+from legal.metric import Span, char_scores, official_char_scores
+from legal.tokenize import Stemmer
+
+KS = (1, 4, 16, 64)
+
+
+def doc_title(file_path: str) -> str:
+    name = file_path.rsplit("/", 1)[-1]
+    if name.endswith(".txt"):
+        name = name[:-4]
+    return name.replace("_", " ")
+
+
+def build_chunks(documents: dict[str, str], arm: dict) -> list[Chunk]:
+    chunks: list[Chunk] = []
+    for file_path, text in documents.items():
+        chunks.extend(
+            make_chunks(
+                file_path,
+                text,
+                doc_title(file_path),
+                arm["chunk"],
+                arm["prefix"],
+            )
+        )
+    return chunks
+
+
+def _question_parts(text: str) -> tuple[str, str]:
+    if ";" not in text:
+        return text, text
+    left, right = text.split(";", 1)
+    right = right.strip()
+    return left.strip(), right or text
+
+
+def retrieve(
+    chunks: list[Chunk],
+    queries: list[Query],
+    arm: dict,
+    lang: str,
+    k: int = 64,
+    documents: dict[str, str] | None = None,
+) -> dict[str, list[tuple[Chunk, float]]]:
+    retriever = arm["retriever"]
+    if retriever not in {"bm25", "dense-e5", "hybrid-e5"}:
+        raise ValueError(f"retriever {retriever!r} is not built")
+    if arm["rerank"] != "none" or arm["assemble"] != "topk" or arm["expand"] != "none" or arm["query"] != "raw":
+        raise ValueError("that factor is registered and not built yet")
+    stem = Stemmer(arm["stem"], lang)
+    if arm["route"] == "none" and retriever == "bm25":
+        index = BM25Index(chunks, stem)
+        return {query.qid: index.query(query.text, k) for query in queries}
+    if arm["route"] != "none" and retriever == "bm25":
+        return _routed(chunks, queries, stem, arm["route"], k, documents or {})
+    return _dense(chunks, queries, arm, lang, k)
+
+
+def _routed(
+    chunks,
+    queries,
+    stem: Stemmer,
+    route: str,
+    k: int,
+    documents: dict[str, str],
+) -> dict[str, list[tuple[Chunk, float]]]:
+    n_docs = 1 if route == "doc1" else 3
+    by_file: dict[str, list[Chunk]] = defaultdict(list)
+    for chunk in chunks:
+        by_file[chunk.file_path].append(chunk)
+    doc_chunks = []
+    for file_path in by_file:
+        body = (documents.get(file_path) or "")[:2000]
+        doc_chunks.append(
+            Chunk(
+                chunk_id=file_path,
+                file_path=file_path,
+                start=0,
+                end=0,
+                text=body,
+                index_text=doc_title(file_path) + "\n" + body,
+            )
+        )
+    doc_index = BM25Index(doc_chunks, stem)
+    file_index = {file_path: BM25Index(group, stem) for file_path, group in by_file.items()}
+    out = {}
+    for query in queries:
+        hint, question = _question_parts(query.text)
+        picked = [chunk.file_path for chunk, _score in doc_index.query(hint, n_docs)]
+        ranked: list[tuple[Chunk, float]] = []
+        for file_path in picked:
+            ranked.extend(file_index[file_path].query(question, k))
+        ranked.sort(key=lambda pair: (-pair[1], pair[0].chunk_id))
+        out[query.qid] = ranked[:k]
+    return out
+
+
+def _dense(chunks, queries, arm: dict, lang: str, k: int) -> dict[str, list[tuple[Chunk, float]]]:
+    from legal.dense import DenseIndex
+    from legal.paths import REPO
+
+    cache = REPO / "cache" / "legal" / "emb"
+    if arm["retriever"] == "dense-e5":
+        index = DenseIndex(chunks, "dense-e5", cache)
+        return {query.qid: index.query(query.text, k) for query in queries}
+    # Hybrid: BM25 and E5, fused with the main-track RRF.
+    from lme.retrieve import rrf
+
+    stem = Stemmer(arm["stem"], lang)
+    lexical = BM25Index(chunks, stem)
+    dense = DenseIndex(chunks, "dense-e5", cache)
+    by_id = {chunk.chunk_id: chunk for chunk in chunks}
+    out = {}
+    for query in queries:
+        bm = [chunk.chunk_id for chunk, _score in lexical.query(query.text, k)]
+        de = [chunk.chunk_id for chunk, _score in dense.query(query.text, k)]
+        fused = rrf([bm, de], k=60)
+        ranked = []
+        for chunk_id, score in fused[:k]:
+            ranked.append((by_id[chunk_id], score))
+        out[query.qid] = ranked
+    return out
+
+
+def score_query(query: Query, ranked: list[tuple[Chunk, float]], doc_chunks: list[Chunk]) -> dict:
+    chunks = [chunk for chunk, _score in ranked]
+    by_k = {}
+    for k in KS:
+        top = chunks[:k]
+        retrieved = [Span(chunk.file_path, chunk.start, chunk.end, chunk.text) for chunk in top]
+        union = char_scores(query.spans, retrieved)
+        official = official_char_scores(query.spans, retrieved)
+        by_k[str(k)] = {
+            **union,
+            "official_precision": official["precision"],
+            "official_recall": official["recall"],
+            "tokens": _tokens([chunk.text for chunk in top]),
+        }
+    label = classify(
+        query.spans,
+        chunks[:64],
+        doc_chunks,
+        recall=by_k["64"]["recall"],
+        precision=by_k["64"]["precision"],
+        short_doc=query.short_doc,
+    )
+    return {"qid": query.qid, "source": query.source, "k": by_k, "failure": label, "llm_calls": 0}
+
+
+def chunks_by_file(chunks: list[Chunk]) -> dict[str, list[Chunk]]:
+    grouped: dict[str, list[Chunk]] = defaultdict(list)
+    for chunk in chunks:
+        grouped[chunk.file_path].append(chunk)
+    return grouped
+
+
+_ENCODER = None
+
+
+def _tokens(texts: list[str]) -> int:
+    global _ENCODER
+    if not texts:
+        return 0
+    if _ENCODER is None:
+        import tiktoken
+
+        _ENCODER = tiktoken.get_encoding("cl100k_base")
+    return sum(len(_ENCODER.encode(text)) for text in texts)
+
+
+def run_arm(arm_name: str, queries: list[Query], documents: dict[str, str], lang: str) -> dict:
+    arm = ARMS[arm_name]
+    if arm["status"] != "ready":
+        raise ValueError(f"{arm_name} is {arm['status']}")
+    chunks = build_chunks(documents, arm)
+    ranked = retrieve(chunks, queries, arm, lang, k=64, documents=documents)
+    grouped = chunks_by_file(chunks)
+    rows = []
+    for query in queries:
+        doc_chunks = grouped.get(query.file_path, [])
+        rows.append(score_query(query, ranked.get(query.qid, []), doc_chunks))
+    return {"arm": arm_name, "language": lang, "n_chunks": len(chunks), "rows": rows, "llm_calls": 0}
