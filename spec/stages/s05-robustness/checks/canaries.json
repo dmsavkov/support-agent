@@ -1,0 +1,149 @@
+[
+  {
+    "arch": "A72__clean_smoke3",
+    "variant": "clean_smoke3",
+    "run": "results/lme/A72__clean_smoke3/20261031_123745",
+    "real_calls": 2,
+    "by_role": {
+      "write": 0,
+      "query": 0,
+      "read": 1,
+      "judge": 1
+    },
+    "cache_hits": {
+      "write": 0,
+      "query": 0,
+      "read": 0,
+      "judge": 0
+    },
+    "accuracy": 1.0,
+    "n": 1,
+    "qid": "3d86fd0a"
+  },
+  {
+    "arch": "A72__d12_smoke3",
+    "variant": "d12_smoke3",
+    "run": "results/lme/A72__d12_smoke3/20261031_125316",
+    "real_calls": 2,
+    "by_role": {
+      "write": 0,
+      "query": 0,
+      "read": 1,
+      "judge": 1
+    },
+    "cache_hits": {
+      "write": 0,
+      "query": 0,
+      "read": 0,
+      "judge": 0
+    },
+    "accuracy": 1.0,
+    "n": 1,
+    "qid": "3d86fd0a"
+  },
+  {
+    "arch": "A72__date_shift_smoke3",
+    "variant": "date_shift_smoke3",
+    "run": "results/lme/A72__date_shift_smoke3/20261031_125309",
+    "real_calls": 2,
+    "by_role": {
+      "write": 0,
+      "query": 0,
+      "read": 1,
+      "judge": 1
+    },
+    "cache_hits": {
+      "write": 0,
+      "query": 0,
+      "read": 0,
+      "judge": 0
+    },
+    "accuracy": 1.0,
+    "n": 1,
+    "qid": "3d86fd0a"
+  },
+  {
+    "arch": "A72__deletion_smoke3",
+    "variant": "deletion_smoke3",
+    "run": "results/lme/A72__deletion_smoke3/20261031_123755",
+    "real_calls": 2,
+    "by_role": {
+      "write": 0,
+      "query": 0,
+      "read": 1,
+      "judge": 1
+    },
+    "cache_hits": {
+      "write": 0,
+      "query": 0,
+      "read": 0,
+      "judge": 0
+    },
+    "accuracy": 1.0,
+    "n": 1,
+    "qid": "3d86fd0a"
+  },
+  {
+    "arch": "A72__distractors_smoke3",
+    "variant": "distractors_smoke3",
+    "run": "results/lme/A72__distractors_smoke3/20261031_124023",
+    "real_calls": 2,
+    "by_role": {
+      "write": 0,
+      "query": 0,
+      "read": 1,
+      "judge": 1
+    },
+    "cache_hits": {
+      "write": 0,
+      "query": 0,
+      "read": 0,
+      "judge": 0
+    },
+    "accuracy": 1.0,
+    "n": 1,
+    "qid": "3d86fd0a"
+  },
+  {
+    "arch": "A72__noise_smoke3",
+    "variant": "noise_smoke3",
+    "run": "results/lme/A72__noise_smoke3/20261031_123911",
+    "real_calls": 2,
+    "by_role": {
+      "write": 0,
+      "query": 0,
+      "read": 1,
+      "judge": 1
+    },
+    "cache_hits": {
+      "write": 0,
+      "query": 0,
+      "read": 0,
+      "judge": 0
+    },
+    "accuracy": 1.0,
+    "n": 1,
+    "qid": "3d86fd0a"
+  },
+  {
+    "arch": "A59__noise_smoke3",
+    "variant": "noise_smoke3",
+    "run": "results/lme/A59__noise_smoke3/20261031_124504",
+    "real_calls": 10,
+    "by_role": {
+      "write": 8,
+      "query": 0,
+      "read": 1,
+      "judge": 1
+    },
+    "cache_hits": {
+      "write": 0,
+      "query": 0,
+      "read": 0,
+      "judge": 0
+    },
+    "accuracy": 1.0,
+    "n": 1,
+    "qid": "3d86fd0a"
+  }
+]

@@ -18,6 +18,12 @@ TYPE_TO_ABILITY = {
     "multi-session": "MS",
     "knowledge-update": "KU",
     "temporal-reasoning": "TR",
+    # LoCoMo adapter (official eval-code names).
+    "single-hop": "IE",
+    "multi-hop": "MS",
+    "temporal": "TR",
+    "open-domain": "MS",
+    "adversarial": "ABS",
 }
 
 IE_TYPES = (

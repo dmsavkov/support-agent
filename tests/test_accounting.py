@@ -106,3 +106,29 @@ def test_failure_class_remapped_context_uses_recall():
     row_u = dict(row)
     del row_u["recall_at_k"]
     assert failure_class(row_u) == "unknown"
+
+
+def test_deletion_abstention_not_abstention_error():
+    """s05 deletion keeps the id; correct abstention is not a failure_class."""
+    from lme.metrics import _abstention_mismatch, summarize
+
+    row = {
+        "question_id": "3d86fd0a",
+        "ability": "IE",
+        "question_type": "single-session-user",
+        "error": None,
+        "judge_label": True,
+        "abstained": True,
+        "deletion_abstention": True,
+        "parse_fallback": False,
+        "evidence_ids": ["answer_19c24c11"],
+        "reader_context_ids": [],
+        "ranked_session_ids": [],
+        "recall_at_k": 0.0,
+    }
+    assert _abstention_mismatch(row) is False
+    assert failure_class(row) is None
+    summary = summarize([row])
+    assert summary["failure_class_counts"] == {}
+    assert summary["retrieval_fail"] == 0
+    assert summary["n_abstained"] == 1

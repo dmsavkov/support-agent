@@ -1,0 +1,43 @@
+{
+  "name": "date_shift",
+  "seed": 42,
+  "split": "smoke3",
+  "expectations": {
+    "days": 400,
+    "shift_question_text": true,
+    "shift_evidence_text": true,
+    "leave_non_evidence_intext": true,
+    "skip_relative_weekday_season_holiday": true,
+    "evrec_stop": "mean drop > ~0.15 on debug8 (provisional)"
+  },
+  "n_in": 3,
+  "n_kept": 2,
+  "n_dropped": 1,
+  "log": [
+    {
+      "question_id": "3d86fd0a",
+      "op": "date_shift",
+      "days": 400,
+      "kept": true,
+      "reason": "shifted",
+      "n_evidence_dates_shifted": 0
+    },
+    {
+      "question_id": "70b3e69b",
+      "op": "date_shift",
+      "days": 400,
+      "kept": true,
+      "reason": "shifted",
+      "n_evidence_dates_shifted": 0
+    },
+    {
+      "question_id": "a89d7624",
+      "op": "date_shift",
+      "days": 400,
+      "kept": false,
+      "reason": "relative/weekday/season/holiday in evidence",
+      "n_evidence_dates_shifted": 0
+    }
+  ],
+  "sha256": "de38f0c83fbfcd5d231d321822be094b30cc99310c17902c7343206fd458d5f4"
+}

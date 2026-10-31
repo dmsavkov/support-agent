@@ -1,0 +1,11 @@
+{
+  "out": "/workspace/results/lme/A72B__noise_smoke3/20261031_123447",
+  "mode": "proxy",
+  "variant": "noise_smoke3",
+  "setting": "s",
+  "real_calls": 0,
+  "source_tag": "EVREC",
+  "evidence_recall": 1.0,
+  "accuracy": null,
+  "n": 3
+}

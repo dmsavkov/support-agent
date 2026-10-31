@@ -1,8 +1,4 @@
-"""Rule-based LongMemEval mutations. No LLM calls. Original rows are not edited.
-
-The mini-trial covers deletion and simple-safe distractors. Date shift here is
-only the text shifter plus a BM25 probe; the full date-shift variant is later.
-"""
+"""Rule-based LongMemEval mutations. No LLM calls. Original rows are not edited."""
 
 from __future__ import annotations
 
@@ -37,10 +33,34 @@ _DMY = re.compile(
     r"\b(\d{1,2}) (" + "|".join(MONTHS) + r") (\d{4})\b",
     re.IGNORECASE,
 )
+_YMD_SLASH = re.compile(r"\b(\d{4})/(\d{1,2})/(\d{1,2})\b")
+_YMD_DASH = re.compile(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b")
 _WEEKDAY = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+_RELATIVE = re.compile(
+    r"\b("
+    r"yesterday|today|tomorrow|tonight|last night|"
+    r"last (week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|"
+    r"next (week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|"
+    r"(this|last|next) (spring|summer|autumn|fall|winter)|"
+    r"(monday|tuesday|wednesday|thursday|friday|saturday|sunday)|"
+    r"(christmas|thanksgiving|halloween|easter|new year'?s?)"
+    r")\b",
+    re.IGNORECASE,
+)
+_FILLERS = (
+    "hmm okay",
+    "got it",
+    "sure",
+    "alright",
+    "yeah",
+    "ok thanks",
+    "makes sense",
+    "right",
+)
 
 # Stated before generation. The trial asserts these, then generates.
 TRIAL_SEED = 42
+DATE_SHIFT_DAYS = 400
 TRIAL_EXPECTATIONS = {
     "seed": TRIAL_SEED,
     "deletion": {
@@ -57,6 +77,21 @@ TRIAL_EXPECTATIONS = {
         "reject_answer_string": True,
         "survivor_ids_stable": True,
         "new_ids_fresh": True,
+    },
+    "date_shift": {
+        "days": DATE_SHIFT_DAYS,
+        "shift_question_text": True,
+        "shift_evidence_text": True,
+        "leave_non_evidence_intext": True,
+        "skip_relative_weekday_season_holiday": True,
+        "evrec_stop": "mean drop > ~0.15 on debug8 (provisional)",
+    },
+    "noise": {
+        "levels": "L1+L2",
+        "typo_rate": 0.02,
+        "filler_turns_per_session": (1, 3),
+        "evidence_frozen": True,
+        "l3": False,
     },
     "date_shift_stop": "provisional; set from the BM25 probe, not from any nonzero delta",
 }
@@ -216,16 +251,18 @@ def apply_distractors(
     *,
     seed: int = TRIAL_SEED,
     n_insert: int = 1,
+    candidate_pool: list[dict] | None = None,
 ) -> MutationResult:
     """Insert other-type sessions. Survivors keep clean ``sNNN`` and write indexes."""
     source = [copy.deepcopy(row) for row in rows]
+    pool = [copy.deepcopy(row) for row in (candidate_pool if candidate_pool is not None else source)]
     by_id = {row["question_id"]: row for row in source}
     kept: list[dict] = []
     log: list[dict] = []
     for qid in sorted(by_id):
         locked = lock_clean_ids(by_id[qid])
         rng = random.Random(f"{seed}:{qid}")
-        candidates = _candidate_sessions(source, locked)
+        candidates = _candidate_sessions(pool, locked)
         rng.shuffle(candidates)
         gaps = _insert_dates(locked, n_insert, random.Random(f"{seed}:{qid}:gap"))
         inserted = []
@@ -269,10 +306,19 @@ def apply_distractors(
     )
 
 
-def shift_dmy_phrases(text: str, days: int) -> str:
-    """Shift ``D Month YYYY`` phrases by ``days``. Other text stays."""
+def _shift_ymd(match: re.Match[str], days: int, sep: str) -> str:
+    year, month, day = int(match.group(1)), int(match.group(2)), int(match.group(3))
+    try:
+        shifted = datetime(year, month, day) + timedelta(days=days)
+    except ValueError:
+        return match.group(0)
+    return f"{shifted.year:04d}{sep}{shifted.month:02d}{sep}{shifted.day:02d}"
 
-    def repl(match: re.Match[str]) -> str:
+
+def shift_dmy_phrases(text: str, days: int) -> str:
+    """Shift absolute date phrases by ``days``. Relative wording is left alone."""
+
+    def repl_dmy(match: re.Match[str]) -> str:
         day = int(match.group(1))
         month = _MONTH_INDEX[match.group(2).lower()]
         year = int(match.group(3))
@@ -282,7 +328,235 @@ def shift_dmy_phrases(text: str, days: int) -> str:
             return match.group(0)
         return f"{shifted.day} {MONTHS[shifted.month - 1]} {shifted.year}"
 
-    return _DMY.sub(repl, text)
+    out = _DMY.sub(repl_dmy, text)
+    out = _YMD_SLASH.sub(lambda match: _shift_ymd(match, days, "/"), out)
+    out = _YMD_DASH.sub(lambda match: _shift_ymd(match, days, "-"), out)
+    return out
+
+
+def evidence_has_relative(row: dict) -> bool:
+    evidence = set(row["answer_session_ids"])
+    for sid, turns in zip(row["haystack_session_ids"], row["haystack_sessions"], strict=True):
+        if sid not in evidence:
+            continue
+        if _RELATIVE.search(session_text(turns)):
+            return True
+    return False
+
+
+def apply_date_shift(
+    rows: list[dict],
+    *,
+    seed: int = TRIAL_SEED,
+    days: int = DATE_SHIFT_DAYS,
+) -> MutationResult:
+    """Shift metadata + absolute dates in evidence, answer, and question text."""
+    kept: list[dict] = []
+    log: list[dict] = []
+    for row in sorted((copy.deepcopy(item) for item in rows), key=lambda item: item["question_id"]):
+        locked = lock_clean_ids(row)
+        entry = {
+            "question_id": locked["question_id"],
+            "op": "date_shift",
+            "days": days,
+            "kept": False,
+            "reason": "",
+            "n_evidence_dates_shifted": 0,
+        }
+        if evidence_has_relative(locked):
+            entry["reason"] = "relative/weekday/season/holiday in evidence"
+            log.append(entry)
+            continue
+        evidence = set(locked["answer_session_ids"])
+        new_sessions = []
+        new_dates = []
+        shifted_count = 0
+        for sid, date_raw, turns in zip(
+            locked["haystack_session_ids"], locked["haystack_dates"], locked["haystack_sessions"], strict=True
+        ):
+            new_dates.append(render_lme_datetime(parse_lme_date(date_raw) + timedelta(days=days)))
+            if sid in evidence:
+                new_turns = []
+                for turn in turns:
+                    content = str(turn.get("content") or "")
+                    shifted = shift_dmy_phrases(content, days)
+                    if shifted != content:
+                        shifted_count += 1
+                    new_turns.append({"role": turn.get("role") or "user", "content": shifted})
+                new_sessions.append(new_turns)
+            else:
+                new_sessions.append(_strip_turns(turns))
+        locked["haystack_dates"] = new_dates
+        locked["haystack_sessions"] = new_sessions
+        locked["question_date"] = render_lme_datetime(parse_lme_date(row["question_date"]) + timedelta(days=days))
+        locked["question"] = shift_dmy_phrases(str(row["question"]), days)
+        locked["answer"] = (
+            shift_dmy_phrases(str(row["answer"]), days) if row.get("answer") is not None else row["answer"]
+        )
+        # public_session_ids / write_indexes come from lock_clean_ids on the pre-shift row.
+        entry["kept"] = True
+        entry["reason"] = "shifted"
+        entry["n_evidence_dates_shifted"] = shifted_count
+        log.append(entry)
+        kept.append(locked)
+    return MutationResult(
+        rows=kept,
+        log=log,
+        name="date_shift",
+        seed=seed,
+        expectations=dict(TRIAL_EXPECTATIONS["date_shift"]),
+    )
+
+
+def _typo_word(word: str, rng: random.Random) -> str:
+    letters = [ch for ch in word]
+    if len(letters) < 3:
+        return word
+    index = rng.randrange(1, len(letters) - 1)
+    letters[index] = rng.choice("abcdefghijklmnopqrstuvwxyz")
+    return "".join(letters)
+
+
+def _noise_text(text: str, rng: random.Random, *, typo_rate: float) -> str:
+    words = re.findall(r"\w+|\W+", text)
+    out = []
+    for token in words:
+        if token.isalpha() and rng.random() < typo_rate:
+            out.append(_typo_word(token, rng))
+        elif token.isalpha() and rng.random() < 0.05:
+            out.append(token.swapcase() if token.islower() or token.isupper() else token)
+        else:
+            out.append(token)
+    joined = "".join(out)
+    joined = re.sub(r" {2,}", " ", joined)
+    if rng.random() < 0.2 and joined and joined[-1] not in ".!?":
+        joined += rng.choice([".", "!", ""]) 
+    return joined
+
+
+def _noise_session(turns: list[dict], rng: random.Random, *, typo_rate: float) -> list[dict]:
+    # L1: format noise
+    noisy = [
+        {"role": turn.get("role") or "user", "content": _noise_text(str(turn.get("content") or ""), rng, typo_rate=typo_rate)}
+        for turn in turns
+    ]
+    # L2: split long turns
+    split: list[dict] = []
+    for turn in noisy:
+        content = turn["content"]
+        if len(content) > 120 and " " in content and rng.random() < 0.5:
+            mid = content.rfind(" ", 0, len(content) // 2 + 1)
+            if mid > 20:
+                split.append({"role": turn["role"], "content": content[:mid].strip()})
+                split.append({"role": turn["role"], "content": content[mid:].strip()})
+                continue
+        split.append(turn)
+    # L2: merge short neighbours of the same role
+    merged: list[dict] = []
+    for turn in split:
+        if (
+            merged
+            and merged[-1]["role"] == turn["role"]
+            and len(merged[-1]["content"]) < 40
+            and len(turn["content"]) < 40
+            and rng.random() < 0.5
+        ):
+            merged[-1]["content"] = f"{merged[-1]['content']} {turn['content']}".strip()
+        else:
+            merged.append(turn)
+    # L2: 1–3 filler turns
+    n_fill = rng.randint(1, 3)
+    for _ in range(n_fill):
+        pos = rng.randrange(0, len(merged) + 1)
+        role = rng.choice(["user", "assistant"])
+        merged.insert(pos, {"role": role, "content": rng.choice(_FILLERS)})
+    return merged
+
+
+def apply_noise(
+    rows: list[dict],
+    *,
+    seed: int = TRIAL_SEED,
+    typo_rate: float = 0.02,
+) -> MutationResult:
+    """L1+L2 noise on non-evidence sessions. Evidence sessions stay byte-identical."""
+    kept: list[dict] = []
+    log: list[dict] = []
+    for row in sorted((copy.deepcopy(item) for item in rows), key=lambda item: item["question_id"]):
+        locked = lock_clean_ids(row)
+        evidence = set(locked["answer_session_ids"])
+        rng = random.Random(f"{seed}:noise:{locked['question_id']}")
+        new_sessions = []
+        n_touched = 0
+        n_frozen = 0
+        for sid, turns in zip(locked["haystack_session_ids"], locked["haystack_sessions"], strict=True):
+            if sid in evidence:
+                new_sessions.append(_strip_turns(turns))
+                n_frozen += 1
+            else:
+                new_sessions.append(_noise_session(turns, rng, typo_rate=typo_rate))
+                n_touched += 1
+        locked["haystack_sessions"] = new_sessions
+        log.append(
+            {
+                "question_id": locked["question_id"],
+                "op": "noise",
+                "kept": True,
+                "reason": "L1+L2 on non-evidence",
+                "n_noisy_sessions": n_touched,
+                "n_frozen_evidence": n_frozen,
+            }
+        )
+        kept.append(locked)
+    return MutationResult(
+        rows=kept,
+        log=log,
+        name="noise",
+        seed=seed,
+        expectations=dict(TRIAL_EXPECTATIONS["noise"]),
+    )
+
+
+def apply_paraphrases(
+    rows: list[dict],
+    paraphrases: dict[str, str],
+    *,
+    seed: int = TRIAL_SEED,
+) -> MutationResult:
+    """Replace the question text from a pre-written map. Same ids and answers."""
+    kept: list[dict] = []
+    log: list[dict] = []
+    for row in sorted((copy.deepcopy(item) for item in rows), key=lambda item: item["question_id"]):
+        locked = lock_clean_ids(row)
+        qid = locked["question_id"]
+        entry = {"question_id": qid, "op": "d12", "kept": False, "reason": "", "original": locked["question"]}
+        if qid not in paraphrases:
+            entry["reason"] = "no paraphrase"
+            log.append(entry)
+            continue
+        text = paraphrases[qid].strip()
+        if not text or text == locked["question"]:
+            entry["reason"] = "empty or identical"
+            log.append(entry)
+            continue
+        answer = str(locked.get("answer") or "")
+        if answer and contains_answer(answer, text):
+            entry["reason"] = "paraphrase contains answer"
+            log.append(entry)
+            continue
+        locked["question"] = text
+        entry["kept"] = True
+        entry["reason"] = "paraphrased"
+        entry["paraphrase"] = text
+        log.append(entry)
+        kept.append(locked)
+    return MutationResult(
+        rows=kept,
+        log=log,
+        name="d12",
+        seed=seed,
+        expectations={"source": "executor-written", "openrouter_calls": 0},
+    )
 
 
 def renumber_public_ids(row: dict) -> dict:

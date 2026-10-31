@@ -1,0 +1,83 @@
+{
+  "name": "date_shift",
+  "seed": 42,
+  "split": "debug8",
+  "expectations": {
+    "days": 400,
+    "shift_question_text": true,
+    "shift_evidence_text": true,
+    "leave_non_evidence_intext": true,
+    "skip_relative_weekday_season_holiday": true,
+    "evrec_stop": "mean drop > ~0.15 on debug8 (provisional)"
+  },
+  "n_in": 8,
+  "n_kept": 4,
+  "n_dropped": 4,
+  "log": [
+    {
+      "question_id": "0a995998",
+      "op": "date_shift",
+      "days": 400,
+      "kept": false,
+      "reason": "relative/weekday/season/holiday in evidence",
+      "n_evidence_dates_shifted": 0
+    },
+    {
+      "question_id": "26bdc477",
+      "op": "date_shift",
+      "days": 400,
+      "kept": true,
+      "reason": "shifted",
+      "n_evidence_dates_shifted": 0
+    },
+    {
+      "question_id": "370a8ff4",
+      "op": "date_shift",
+      "days": 400,
+      "kept": false,
+      "reason": "relative/weekday/season/holiday in evidence",
+      "n_evidence_dates_shifted": 0
+    },
+    {
+      "question_id": "3d86fd0a",
+      "op": "date_shift",
+      "days": 400,
+      "kept": true,
+      "reason": "shifted",
+      "n_evidence_dates_shifted": 0
+    },
+    {
+      "question_id": "6456829e",
+      "op": "date_shift",
+      "days": 400,
+      "kept": true,
+      "reason": "shifted",
+      "n_evidence_dates_shifted": 0
+    },
+    {
+      "question_id": "70b3e69b",
+      "op": "date_shift",
+      "days": 400,
+      "kept": true,
+      "reason": "shifted",
+      "n_evidence_dates_shifted": 0
+    },
+    {
+      "question_id": "a89d7624",
+      "op": "date_shift",
+      "days": 400,
+      "kept": false,
+      "reason": "relative/weekday/season/holiday in evidence",
+      "n_evidence_dates_shifted": 0
+    },
+    {
+      "question_id": "f4f1d8a4_abs",
+      "op": "date_shift",
+      "days": 400,
+      "kept": false,
+      "reason": "relative/weekday/season/holiday in evidence",
+      "n_evidence_dates_shifted": 0
+    }
+  ],
+  "sha256": "6d4c2730df4d4d33399acc63f2cad3d3e55d117736c318b90612ee56ee992b2c"
+}

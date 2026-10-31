@@ -1,0 +1,11 @@
+{
+  "out": "/workspace/results/lme/A72B__locomo_val100/20261031_125807",
+  "mode": "proxy",
+  "variant": "locomo_val100",
+  "setting": "s",
+  "real_calls": 0,
+  "source_tag": "EVREC",
+  "evidence_recall": 0.88,
+  "accuracy": null,
+  "n": 100
+}

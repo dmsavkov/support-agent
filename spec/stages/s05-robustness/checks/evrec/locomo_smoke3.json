@@ -1,0 +1,11 @@
+{
+  "out": "/workspace/results/lme/A72B__locomo_smoke3/20261031_123509",
+  "mode": "proxy",
+  "variant": "locomo_smoke3",
+  "setting": "s",
+  "real_calls": 0,
+  "source_tag": "EVREC",
+  "evidence_recall": 0.6666666666666666,
+  "accuracy": null,
+  "n": 3
+}

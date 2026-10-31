@@ -40,11 +40,13 @@ query:
   max_tokens: 400
 
 judge:
-  # Stage 2 judge. Free route of Laguna S. Paid id is ignored unless LME_ALLOW_PAID=1.
+  # Free judge. poolside/laguna-s-2.1:free was removed from OpenRouter (2026-10-31);
+  # s05 mid-stage switch to Gemma 4 31B IT free. Paid laguna kept as opt-in only.
   # A fallback must not switch to a smaller model or to the reader.
-  model: poolside/laguna-s-2.1:free
+  model: google/gemma-4-31b-it:free
   max_tokens: 10
   fallbacks:
+    - google/gemma-4-26b-a4b-it:free
     - poolside/laguna-s-2.1
 prompts:
   reader: INSTR_DIRECT_V1

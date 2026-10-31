@@ -1,0 +1,78 @@
+{
+  "seed": 42,
+  "rule": "executor-written; same meaning and answer; no answer hints; not near-copies",
+  "items": {
+    "3d86fd0a": {
+      "original": "Where did I meet Sophia?",
+      "paraphrases": [
+        "Remind me where Sophia and I first met.",
+        "In which place did my meeting with Sophia happen?",
+        "Can you recall the location of my encounter with Sophia?"
+      ],
+      "primary": 0
+    },
+    "70b3e69b": {
+      "original": "I was going through our previous conversation about the impact of the political climate in Catalonia on its literature and arts. Can you remind me who was the Catalan musician I mentioned?",
+      "paraphrases": [
+        "From our earlier talk on Catalonia's politics and the arts, which Catalan musician did I bring up?",
+        "Remind me of the Catalan musician I named when we discussed the political climate and culture there.",
+        "Who was the Catalan musician I referred to in that conversation about politics and the arts in Catalonia?"
+      ],
+      "primary": 0
+    },
+    "a89d7624": {
+      "original": "I'm planning a trip to Denver soon. Any suggestions on what to do there?",
+      "paraphrases": [
+        "I have a Denver trip coming up — what would you suggest I do while I'm there?",
+        "Could you recommend things to do for my upcoming visit to Denver?",
+        "What activities would you suggest for someone heading to Denver soon?"
+      ],
+      "primary": 0
+    },
+    "6456829e": {
+      "original": "How many plants did I initially plant for tomatoes and cucumbers?",
+      "paraphrases": [
+        "Remind me how many tomato and cucumber plants I planted at the start.",
+        "What was the initial number of tomato and cucumber plants I put in?",
+        "At the beginning, how many plants for tomatoes and cucumbers did I plant?"
+      ],
+      "primary": 0
+    },
+    "26bdc477": {
+      "original": "How many trips have I taken my Canon EOS 80D camera on?",
+      "paraphrases": [
+        "On how many trips have I brought my Canon EOS 80D?",
+        "Remind me how often I have taken that Canon EOS 80D camera traveling.",
+        "How many journeys included my Canon EOS 80D camera?"
+      ],
+      "primary": 0
+    },
+    "370a8ff4": {
+      "original": "How many weeks had passed since I recovered from the flu when I went on my 10th jog outdoors?",
+      "paraphrases": [
+        "After recovering from the flu, how many weeks later was my 10th outdoor jog?",
+        "Remind me how many weeks separated my flu recovery from my tenth outdoor jog.",
+        "When I completed my 10th outdoor jog, how many weeks had it been since I got over the flu?"
+      ],
+      "primary": 0
+    },
+    "f4f1d8a4_abs": {
+      "original": "What did my dad gave me as a birthday gift?",
+      "paraphrases": [
+        "What birthday present did my dad give me?",
+        "Remind me what gift I received from my dad for my birthday.",
+        "Do you know what my father got me for my birthday?"
+      ],
+      "primary": 0
+    },
+    "0a995998": {
+      "original": "How many items of clothing do I need to pick up or return from a store?",
+      "paraphrases": [
+        "How many clothing items am I supposed to collect or take back to a store?",
+        "Remind me how many pieces of clothing I still need to pick up or return.",
+        "What is the number of clothing items I need to retrieve or return from a shop?"
+      ],
+      "primary": 0
+    }
+  }
+}

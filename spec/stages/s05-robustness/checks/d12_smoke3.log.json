@@ -1,0 +1,39 @@
+{
+  "name": "d12",
+  "seed": 42,
+  "split": "smoke3",
+  "expectations": {
+    "source": "executor-written",
+    "openrouter_calls": 0
+  },
+  "n_in": 3,
+  "n_kept": 3,
+  "n_dropped": 0,
+  "log": [
+    {
+      "question_id": "3d86fd0a",
+      "op": "d12",
+      "kept": true,
+      "reason": "paraphrased",
+      "original": "Where did I meet Sophia?",
+      "paraphrase": "Remind me where Sophia and I first met."
+    },
+    {
+      "question_id": "70b3e69b",
+      "op": "d12",
+      "kept": true,
+      "reason": "paraphrased",
+      "original": "I was going through our previous conversation about the impact of the political climate in Catalonia on its literature and music. Can you remind me of the example you gave of a Spanish-Catalan singer-songwriter who supports unity between Catalonia and Spain?",
+      "paraphrase": "From our earlier talk on Catalonia's politics and the arts, which Catalan musician did I bring up?"
+    },
+    {
+      "question_id": "a89d7624",
+      "op": "d12",
+      "kept": true,
+      "reason": "paraphrased",
+      "original": "I'm planning a trip to Denver soon. Any suggestions on what to do there?",
+      "paraphrase": "I have a Denver trip coming up — what would you suggest I do while I'm there?"
+    }
+  ],
+  "sha256": "628ec32b1e6604dc893f9a81da0120c584aa57c0e0f19fcbcb05225acb43add0"
+}

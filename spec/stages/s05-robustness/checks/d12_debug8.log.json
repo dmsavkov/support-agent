@@ -1,0 +1,79 @@
+{
+  "name": "d12",
+  "seed": 42,
+  "split": "debug8",
+  "expectations": {
+    "source": "executor-written",
+    "openrouter_calls": 0
+  },
+  "n_in": 8,
+  "n_kept": 8,
+  "n_dropped": 0,
+  "log": [
+    {
+      "question_id": "0a995998",
+      "op": "d12",
+      "kept": true,
+      "reason": "paraphrased",
+      "original": "How many items of clothing do I need to pick up or return from a store?",
+      "paraphrase": "How many clothing items am I supposed to collect or take back to a store?"
+    },
+    {
+      "question_id": "26bdc477",
+      "op": "d12",
+      "kept": true,
+      "reason": "paraphrased",
+      "original": "How many trips have I taken my Canon EOS 80D camera on?",
+      "paraphrase": "On how many trips have I brought my Canon EOS 80D?"
+    },
+    {
+      "question_id": "370a8ff4",
+      "op": "d12",
+      "kept": true,
+      "reason": "paraphrased",
+      "original": "How many weeks had passed since I recovered from the flu when I went on my 10th jog outdoors?",
+      "paraphrase": "After recovering from the flu, how many weeks later was my 10th outdoor jog?"
+    },
+    {
+      "question_id": "3d86fd0a",
+      "op": "d12",
+      "kept": true,
+      "reason": "paraphrased",
+      "original": "Where did I meet Sophia?",
+      "paraphrase": "Remind me where Sophia and I first met."
+    },
+    {
+      "question_id": "6456829e",
+      "op": "d12",
+      "kept": true,
+      "reason": "paraphrased",
+      "original": "How many plants did I initially plant for tomatoes and cucumbers?",
+      "paraphrase": "Remind me how many tomato and cucumber plants I planted at the start."
+    },
+    {
+      "question_id": "70b3e69b",
+      "op": "d12",
+      "kept": true,
+      "reason": "paraphrased",
+      "original": "I was going through our previous conversation about the impact of the political climate in Catalonia on its literature and music. Can you remind me of the example you gave of a Spanish-Catalan singer-songwriter who supports unity between Catalonia and Spain?",
+      "paraphrase": "From our earlier talk on Catalonia's politics and the arts, which Catalan musician did I bring up?"
+    },
+    {
+      "question_id": "a89d7624",
+      "op": "d12",
+      "kept": true,
+      "reason": "paraphrased",
+      "original": "I'm planning a trip to Denver soon. Any suggestions on what to do there?",
+      "paraphrase": "I have a Denver trip coming up — what would you suggest I do while I'm there?"
+    },
+    {
+      "question_id": "f4f1d8a4_abs",
+      "op": "d12",
+      "kept": true,
+      "reason": "paraphrased",
+      "original": "What did my dad gave me as a birthday gift?",
+      "paraphrase": "What birthday present did my dad give me?"
+    }
+  ],
+  "sha256": "9108b12342c878f389b86e8e44d5c2f626a377fbcc619540fae2f0aa0a85aad1"
+}

@@ -1,0 +1,35 @@
+{
+  "source": "/workspace/data/locomo/locomo10.json",
+  "category_mapping": {
+    "1": "multi-hop",
+    "2": "temporal",
+    "3": "open-domain",
+    "4": "single-hop",
+    "5": "adversarial"
+  },
+  "speaker_roles": {
+    "a": "user",
+    "b": "assistant"
+  },
+  "image_turns": "blip_caption included as text",
+  "leaks_excluded": [
+    "session_summary",
+    "event_summary",
+    "observation"
+  ],
+  "n_conversations": 10,
+  "n_questions": 1986,
+  "by_category": {
+    "multi-hop": 282,
+    "temporal": 321,
+    "open-domain": 96,
+    "single-hop": 841,
+    "adversarial": 446
+  },
+  "ladders": {
+    "smoke3": 3,
+    "debug10": 10,
+    "val100": 100
+  },
+  "sha256": "715eb108ac6f25dfaca7c0b97caacaa7c3c20350fb660fed25a1b8296ac4483b"
+}

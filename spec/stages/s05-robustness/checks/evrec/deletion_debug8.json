@@ -1,0 +1,11 @@
+{
+  "out": "/workspace/results/lme/A72B__deletion_debug8/20261031_123453",
+  "mode": "proxy",
+  "variant": "deletion_debug8",
+  "setting": "s",
+  "real_calls": 0,
+  "source_tag": "EVREC",
+  "evidence_recall": 0.25,
+  "accuracy": null,
+  "n": 4
+}

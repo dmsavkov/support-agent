@@ -116,13 +116,24 @@ def failure_class(row: dict) -> str | None:
     return "unknown"
 
 
-def _abstention_mismatch(row: dict) -> bool:
+def _expects_abstention(row: dict) -> bool:
+    """True when gold is abstention: legacy ``*_abs`` ids or s05 deletion rows."""
     qid = str(row.get("question_id") or "")
-    is_abs = qid.endswith("_abs")
-    did_abstain = bool(row.get("abstained"))
-    if is_abs and not did_abstain:
+    if qid.endswith("_abs"):
         return True
-    if (not is_abs) and did_abstain:
+    if row.get("deletion_abstention"):
+        return True
+    if row.get("expect_abstain"):
+        return True
+    return False
+
+
+def _abstention_mismatch(row: dict) -> bool:
+    expects = _expects_abstention(row)
+    did_abstain = bool(row.get("abstained"))
+    if expects and not did_abstain:
+        return True
+    if (not expects) and did_abstain:
         return True
     return False
 
@@ -157,7 +168,10 @@ def summarize(rows: list[dict], *, context_mode: str | None = None) -> dict:
         r = row.get("recall_at_k")
         if r is not None:
             recalls.append(float(r))
-        wrong = row.get("judge_label") is False or row.get("abstained")
+        # Expected abstention (ABS / deletion) is not a retrieval/reading failure.
+        wrong = row.get("judge_label") is False or (
+            row.get("abstained") and not _expects_abstention(row)
+        )
         if wrong and row.get("error") is None:
             if r is not None and float(r) >= 1.0:
                 reading_fail += 1

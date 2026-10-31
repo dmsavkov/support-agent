@@ -1,0 +1,18 @@
+arch: A72B
+parent: A72
+prediction: BM25-only EVREC screen for s05 variants (no dense download).
+data:
+  setting: s
+budget:
+  max_calls: 20
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-BM25
+  rank: E-TOPK
+  k: 5
+  pool: 50
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: hash256

@@ -1,0 +1,11 @@
+{
+  "out": "/workspace/results/lme/A72B__locomo_debug10/20261031_123516",
+  "mode": "proxy",
+  "variant": "locomo_debug10",
+  "setting": "s",
+  "real_calls": 0,
+  "source_tag": "EVREC",
+  "evidence_recall": 0.6,
+  "accuracy": null,
+  "n": 10
+}
