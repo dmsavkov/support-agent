@@ -16,7 +16,9 @@ Deletion: use mean `recall_at_k` (0.0). Proxy `evidence_recall` inflates on `*_a
 | distractors_debug8 | distractors_debug8 | 8 | 0.875 | +0.000 |  |
 | distractors_smoke3 | distractors_smoke3 | 3 | 1.000 | +0.000 |  |
 | locomo_debug10 | locomo_debug10 | 10 | 0.600 |  |  |
+| locomo_full | locomo_full | 1986 | 0.882 |  |  |
 | locomo_smoke3 | locomo_smoke3 | 3 | 0.667 | -0.333 |  |
+| locomo_val100 | locomo_val100 | 100 | 0.880 |  |  |
 | m_debug8 | m_debug8 | 8 | 0.875 | +0.000 |  |
 | m_smoke3 | m_smoke3 | 3 | 1.000 | +0.000 |  |
 | noise_debug8 | noise_debug8 | 8 | 0.875 | +0.000 |  |

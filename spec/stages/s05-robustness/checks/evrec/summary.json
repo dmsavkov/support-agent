@@ -152,5 +152,14 @@
     "evidence_recall": 0.6,
     "accuracy": null,
     "n": 10
+  },
+  {
+    "variant": "locomo_full",
+    "n": 1986,
+    "evidence_recall": 0.8816717019133937,
+    "out": "results/lme/A72B__locomo_full/20261031_131306",
+    "mode": "proxy",
+    "real_calls": 0,
+    "source_tag": "EVREC"
   }
 ]
