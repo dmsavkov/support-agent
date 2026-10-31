@@ -1,4 +1,5 @@
 - **Burn 2026-10-31 ~23:06Z (human):** ≤**300** real calls from baseline count (now 259 → stop at ≤559). Merged master (Gemma judge, soft_cap/approvals). Keep ultra reader/writer. Priority: A15→A16 ultra debug8 fulls, then A13 re-full if room (parse fix attempt). Skip A20. Fire now till UTC 00:00.
+- **Park V2 (~23:20Z):** killed A72/A47–A51/A62–A64/A71 mid-run — free-tier judge 429 storm froze spend at 259; keep A15+A16+A13. Relaunch V2 if headroom after G7 progress.
 - **Burn parallel (human ask ~23:15Z):** yes — A15+A16 ultra debug8 + cheap V2 A72/A47–A51/A62–A64/A71 in parallel with in-flight A13; shared stop_at **559**; fastembed in `.venv` (0.9.1). Skip A20. Judge 429s expected under parallel load.
 # fix_plan — s02-debug-gate-s
 
