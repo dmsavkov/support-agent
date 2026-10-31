@@ -8,10 +8,11 @@
 - [open] Deletion debug8 drops 4/8 (50%) — answer-string filter on short numeric answers. Date shift debug8 drops 4/8 (relative/weekday in evidence). Brief stop is >25%. Continuing with the kept subset only; no full-debug8 claim for those two until a softer rule is approved. Smoke3 deletion keeps 3/3.
 - [done] A59 clean→distractors canary under Gemma judge (configured 31B; used 26B free fallback after 429s). Runs `A59__clean_smoke3/20261031_135218_b` (acc 1.0, write cache hits 6) and `A59__distractors_smoke3/20261031_135904_b` (acc 1.0, real_calls 3, write hits 6). A72 d12 re-canary `A72__d12_smoke3/20261031_134540` acc 1.0.
 - [done] d12 r2 audit TRUSTWORTHY WITH CAVEATS (`audits/2026-10-31-audit-experiment-results-d12_smoke3-r2.md`); mutation-diff HTML regenerated.
-- [open] LoCoMo r2 NOT TRUSTWORTHY on EVREC denom (cat5 skip counted as miss) → fixed `evidence_recall=accuracy_scored`; re-EVREC numbers refreshed; r3 audit pending.
+- [done] LoCoMo r3 TRUSTWORTHY WITH CAVEATS (`audits/2026-10-31-audit-experiment-results-locomo-r3.md`); r2 denom BLOCKING fixed; MAJOR: no real canary (deferred).
 - [done] Trajectory mutations checkpoint ADJUST (`audits/2026-10-31-audit-trajectory-mutations-r1.md`); A59 clean/distractors later landed under Gemma — partial supersession of #1/#4.
 - [done] audit-trajectory mutations+datasets checkpoint ADJUST (`audits/2026-10-31-audit-trajectory-mutations-datasets-r1.md`): pause more real calls (budget 249>200); LoCoMo EVREC scored-only already committed; no M/LoCoMo/A59-d12 live canaries today.
-- [open] EXPERIMENTS LoCoMo row after r3 TRUSTWORTHY; final done-test human signoff; explicit Approvals for drop-rate kept-subset + D5 noise cache + free-200 waiver if continuing canaries same UTC day.
+- [done] EXPERIMENTS LoCoMo row after r3 TRUSTWORTHY WITH CAVEATS.
+- [open] Final done-test human signoff; explicit Approvals for drop-rate kept-subset + D5 noise cache + free-200 waiver if continuing canaries same UTC day.
 - [open] Budget ledger hole (~13 calls vs surviving logs) — document only; do not lower counter without evidence.
 - [open] Free-only soft note: UTC-day `budget_day.count` already >200 before s05 canaries (mostly earlier A59/A61 work). s05 real calls kept to canaries; record in trajectory audit.
 
@@ -34,7 +35,7 @@
 | date_shift_smoke3 | `audits/…-date_shift_smoke3-r1.md` | TRUSTWORTHY WITH CAVEATS | drop rate MAJOR; kept-subset only |
 | d12_smoke3 | `audits/…-d12_smoke3-r2.md` | TRUSTWORTHY WITH CAVEATS | r1 BLOCKING paraphrase fixed; MAJOR: A59 d12 cache demo, acceptance semantics, judge-fallback canary |
 | longmemeval-m | `audits/…-longmemeval-m-r1.md` | TRUSTWORTHY WITH CAVEATS | canary/repro MAJOR |
-| locomo | `audits/…-locomo-r2.md` | NOT TRUSTWORTHY → fixing | r2 BLOCKING: cat5 skip still in EVREC denom → CONFIRMED; fixed to scored-only (~0.870 full); r3 pending |
+| locomo | `audits/…-locomo-r3.md` | TRUSTWORTHY WITH CAVEATS | scored-only EVREC ~0.870; MAJOR no real canary (deferred per trajectory ADJUST) |
 
 ## Confirmed / refuted (trajectory mutations+datasets r1)
 | # | Finding | Status | Evidence |
@@ -45,6 +46,7 @@
 | traj2 #3 | drop-rate / D5 without Approvals waiver | OPEN | needs human AP line |
 | traj2 #4 | second real d12 canary vs replay | CONFIRMED (SC8 justified) | Gemma re-canary after Laguna removal |
 | traj2 #5 | budget 13-call hole | CONFIRMED (accounting) | document; keep counter |
+| locomo-r3 | EVREC scored-only + ladders valid | CONFIRMED TRUSTWORTHY WITH CAVEATS | r3 audit; real canary MAJOR deferred |
 
 ## Confirmed / refuted (d12 r2 + LoCoMo r2 + trajectory)
 | # | Finding | Status | Evidence |
