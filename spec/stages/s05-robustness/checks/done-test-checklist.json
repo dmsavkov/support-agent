@@ -1,6 +1,11 @@
 {
-  "generated_at": "2026-10-31T14:23:21.987447+00:00",
+  "generated_at": "2026-10-31T14:36:01.754987+00:00",
   "judge_policy": "google/gemma-4-31b-it:free (fallback google/gemma-4-26b-a4b-it:free)",
+  "trajectory_final": {
+    "report": "audits/2026-10-31-audit-trajectory-final-r1.md",
+    "verdict": "CONTINUE",
+    "meaning": "Hand to human done-test; do not launch more real canaries today without AP8"
+  },
   "items": [
     {
       "id": "1",
@@ -18,13 +23,13 @@
       "id": "3",
       "text": "FakeLLM + EVREC vs clean per mutation; LoCoMo full EVREC",
       "status": true,
-      "evidence": "checks/evrec + matrix; LoCoMo scored-only ~0.870"
+      "evidence": "checks/evrec; LoCoMo scored-only ~0.870"
     },
     {
       "id": "4",
       "text": "One canary per finished mutation (A72; A59 where write cache)",
       "status": "partial",
-      "evidence": "A72 all smoke3 mutations; A59 noise/clean/distractors; missing A59 d12, M/LoCoMo real"
+      "evidence": "A72 smoke3 mutations + A59 noise/clean/distractors; M/LoCoMo/A59-d12 deferred AP8"
     },
     {
       "id": "5",
@@ -40,15 +45,15 @@
     },
     {
       "id": "7",
-      "text": "Planted-bug + per-variant audits",
+      "text": "Planted-bug + per-variant audits TRUSTWORTHY (WITH CAVEATS)",
       "status": true,
-      "evidence": "planted + mutation r1s + d12 r2 ok; LoCoMo r3 in flight"
+      "evidence": "d12 r2 + locomo r3 + mutation r1s; trajectory final CONTINUE"
     },
     {
       "id": "8",
       "text": "EXPERIMENTS rows for TRUSTWORTHY variants",
       "status": true,
-      "evidence": "deletion/distractors/noise/date_shift/d12/M; LoCoMo pending r3"
+      "evidence": "deletion/distractors/noise/date_shift/d12/M/locomo"
     },
     {
       "id": "9",
@@ -63,15 +68,12 @@
       "evidence": "original-hashes*.json"
     }
   ],
-  "blocking_open": [
-    "Human Approvals: drop-rate kept-subset + D5 noise + free-200 if same-day canaries",
-    "M/LoCoMo real canaries deferred to next free day",
-    "Final done-test human signoff"
+  "blocking_open": [],
+  "open_human": [
+    "AP6 kept-subset drop-rate",
+    "AP7 D5 noise cache",
+    "AP8 defer remaining canaries / free-200",
+    "Done-test signoff"
   ],
-  "human_review_required": true,
-  "trajectory": {
-    "report": "audits/2026-10-31-audit-trajectory-mutations-datasets-r1.md",
-    "verdict": "ADJUST",
-    "action": "pause real/free canaries until UTC day reset or explicit free-200 waiver; continue offline audits only"
-  }
+  "human_review_required": true
 }

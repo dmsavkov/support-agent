@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-31T14:23:21.987630+00:00",
+  "generated_at": "2026-10-31T14:36:01.755251+00:00",
   "A1_hashes": true,
   "A2_regenerate_offline": true,
   "acceptance_offline": true,
@@ -49,6 +49,7 @@
     "2026-10-31-audit-experiment-results-locomo-r3.md",
     "2026-10-31-audit-experiment-results-longmemeval-m-r1.md",
     "2026-10-31-audit-experiment-results-noise_smoke3-r1.md",
+    "2026-10-31-audit-trajectory-final-r1.md",
     "2026-10-31-audit-trajectory-mutations-datasets-r1.md",
     "2026-10-31-audit-trajectory-mutations-r1.md",
     "2026-10-31-planted-bug-test.md"
@@ -56,8 +57,10 @@
   "judge_policy": "google/gemma-4-31b-it:free (fallback google/gemma-4-26b-a4b-it:free)",
   "open_blocking_fixes": [],
   "open_human": [
-    "done-test signoff",
-    "drop-rate / D5 / free-200 Approvals if needed",
-    "optional M/LoCoMo/A59-d12 canaries next UTC day"
-  ]
+    "AP6 kept-subset drop-rate",
+    "AP7 D5 noise cache",
+    "AP8 defer remaining canaries / free-200",
+    "Done-test signoff"
+  ],
+  "trajectory_final": "CONTINUE"
 }
