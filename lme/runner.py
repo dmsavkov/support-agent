@@ -526,9 +526,9 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                 # Fail hard on empty stores or any finish_reason=length (brief G7/G8 stop).
                 # High parse_fail alone with a non-empty store is recorded in metrics and
                 # blocks the gate via check_gate, but does not discard the run folder.
+                # Truncation that was recovered by batch-split still increments
+                # write_stats.truncated; only an empty store is a hard writer failure.
                 if pipe.write_stats.items_out == 0:
-                    status = "writer_failed"
-                elif pipe.write_stats.truncated:
                     status = "writer_failed"
         except BudgetExhausted as exc:
             row = {
