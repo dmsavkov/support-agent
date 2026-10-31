@@ -28,8 +28,7 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 | AP1 | 2026-11-01 | Stage id `s06-performance`. Guards in every batch, outside the 80. Sweep stops at the 200/day free cap and lists the rest. ARCHITECTURE judge id and transport-cache sentence corrected to the code. | Chat confirmation. | done |
 | AP2 | 2026-11-01 | 16-pair Gemma single-mode spot check (A07, A72) before any batched call. Stop if agreement with saved Laguna is under 90 %. Measurement does not read the item ledger. One shuffle of the winning size only. | Chat confirmation, amending the call order. | done |
 | AP3 | 2026-11-01 | Frozen sample, pass rules, and guards: `checks/sample-ids.json`, `checks/pass-rules.json`, `checks/reference-guards.json`. Written before any s06 call. | Brief A7. Hashes are in the sample file. | done |
-
-Start commit: recorded after the plan commit is created (see the next approval row once the sha exists).
+| AP4 | 2026-11-01 | Plan start commit `2eed256a37ad936ba51c339448cbbd79d2f7a33c`. Later plan changes go in this file. | Commit that adds `plan.md` and the frozen checks. | done |
 
 ## SPEC-CHANGE
 | ID | Date | What | Why / evidence | Status |
