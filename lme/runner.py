@@ -407,6 +407,8 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                 # Evidence recall at context (METHODS P-PROXY). Metrics side only.
                 gold_ids = set(gold.answer_session_ids)
                 hit = any(sid in gold_ids for sid in retrieved_original)
+                # `_abs` only. Deletion abstention keeps its id so a missing
+                # evidence session scores 0 here, not a correct abstention.
                 is_abs = public.qid.endswith("_abs")
                 # Non-ABS: correct iff evidence in context. ABS: correct iff none.
                 correct = (not hit) if is_abs else hit
@@ -470,7 +472,7 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                     public.question,
                     gold.answer,
                     answer,
-                    abstention=public.qid.endswith("_abs"),
+                    abstention=public.qid.endswith("_abs") or gold.expect_abstain,
                 )
                 judged = llm.chat(
                     [{"role": "user", "content": judge_prompt}],
@@ -496,6 +498,7 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
             row = {
                 "question_id": public.qid,
                 "ability": gold.ability,
+                "deletion_abstention": bool(gold.expect_abstain),
                 "question_type": gold.question_type,
                 "question_date": public.question_date_label,
                 "question": public.question,
@@ -567,6 +570,7 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
             row = {
                 "question_id": public.qid,
                 "ability": gold.ability,
+                "deletion_abstention": bool(gold.expect_abstain),
                 "question_type": gold.question_type,
                 "question_date": public.question_date_label,
                 "question": public.question,
@@ -587,6 +591,7 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
             row = {
                 "question_id": public.qid,
                 "ability": gold.ability,
+                "deletion_abstention": bool(gold.expect_abstain),
                 "question_type": gold.question_type,
                 "question_date": public.question_date_label,
                 "question": public.question,
@@ -667,6 +672,8 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         "arch": arch,
         "set": cfg["set"],
         "setting": cfg["data"]["setting"],
+        "variant": cfg["data"].get("variant") or None,
+        "history_path": cfg["data"].get("history_path") or None,
         "n_questions": len(rows),
         "prediction": cfg.get("prediction") or "",
         "git_sha": _git_sha(root),
