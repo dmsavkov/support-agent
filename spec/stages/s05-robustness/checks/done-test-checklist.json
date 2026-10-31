@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-31T14:36:01.754987+00:00",
+  "generated_at": "2026-10-31T17:27:52.935117+00:00",
   "judge_policy": "google/gemma-4-31b-it:free (fallback google/gemma-4-26b-a4b-it:free)",
   "trajectory_final": {
     "report": "audits/2026-10-31-audit-trajectory-final-r1.md",
@@ -28,8 +28,8 @@
     {
       "id": "4",
       "text": "One canary per finished mutation (A72; A59 where write cache)",
-      "status": "partial",
-      "evidence": "A72 smoke3 mutations + A59 noise/clean/distractors; M/LoCoMo/A59-d12 deferred AP8; see arm-coverage.md"
+      "status": true,
+      "evidence": "A72 all smoke3 mutations + m + locomo; A59 noise/clean/distractors/d12; see arm-coverage.md + canaries.json"
     },
     {
       "id": "5",
@@ -70,9 +70,6 @@
   ],
   "blocking_open": [],
   "open_human": [
-    "AP6 kept-subset drop-rate",
-    "AP7 D5 noise cache",
-    "AP8 defer remaining canaries / free-200",
     "Done-test signoff"
   ],
   "human_review_required": true

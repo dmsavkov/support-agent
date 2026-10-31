@@ -25,6 +25,7 @@
 | D3 | 2026-10-31 | Proxy trial uses `C-BM25`, not A72's fastembed hybrid. | A72 would download a model. Deletion EVREC is 0 for any retriever once the gold sessions are gone. A72/A59 yaml is pinned, not executed. | done for the trial |
 | D4 | 2026-10-31 | Judge free route: `poolside/laguna-s-2.1:free` removed from OpenRouter. Approved replacement: `google/gemma-4-31b-it:free` (fallback `google/gemma-4-26b-a4b-it:free`). Reader/writer stay nemotron VL. | OpenRouter `/models` 2026-10-31; human approval after outage. Prior A72 canaries keep Laguna in their manifests. | done (SPEC-CHANGE SC8) |
 | D5 | 2026-10-31 | A59 noise replay vs clean failed (`validation_failed`) — expected when noisy non-evidence sessions share a batch window with frozen evidence (batch prompt changes). Survivor frozen evidence still content-keyed. A59 noise canary write hits=0; write-cache claim rests on clean→distractors (hits=6). AP7 accepted. | `results/lme/A59__noise_smoke3/20261031_124504`; AP7. | done (accepted) |
+| D6 | 2026-10-31 | AP8 canary arch YAMLs only: after Gemma 31B→26B free both upstream-429 (Google AI Studio shared pool), allow one extra free judge `nvidia/nemotron-3.5-lightning:free` (≠ reader VL). `configs/base.yaml` unchanged (AP5). | OpenRouter 429 body `upstream_provider_shared_pool` on both Gemma free ids; m_smoke3 already landed on Gemma 31B. | done (canary-only) |
 
 ## Audit verdicts
 | Variant | Report | Verdict | Issues |
@@ -95,20 +96,18 @@ Applied to `brief.md` and `orchestration.md` under AP1.
 | SC8 | 2026-10-31 | Free judge model: `google/gemma-4-31b-it:free` (was `poolside/laguna-s-2.1:free`). | Laguna free removed from OpenRouter; human approved Gemma 4 31B (AP5 reconfirmed). | done in `configs/base.yaml` |
 
 
-## STOP → human (updated after AP6–AP8)
-AP6–AP8 accepted 2026-10-31 ~18:59 Europe/Moscow. Free-200 waived for today; remaining live canaries executing under Gemma.
+## AP6–AP8 execution complete
+AP6–AP8 accepted 2026-10-31 ~18:59 Europe/Moscow. Free-200 waived; canary trio landed (budget day count 259).
 
-**Planted-bug miss:** auditor caught deletion-leak (BLOCKING), date-unshift (MAJOR), noise-in-frozen-evidence (BLOCKING). **Missed / not present to catch:** planted bug #4 (cache key includes dataset/variant/`history_path`) — never injected into live `lme/llm.py` / `lme/runner.py`; A11 holds. Auditor correctly reported absence.
+**n_kept (AP6):** deletion smoke3 n_in=3 n_kept=3 n_dropped=0; deletion debug8 n_in=8 n_kept=4 n_dropped=4 (reason: answer string in remaining history ×4); date_shift smoke3 n_in=3 n_kept=2 n_dropped=1; date_shift debug8 n_in=8 n_kept=4 n_dropped=4 (reason: relative/weekday/season/holiday in evidence).
 
-**Ask remaining**
-1. Done-test signoff after canary trio lands.
-2. Merge PR #17 once conflicts with master are resolved.
+**AP8 canaries:** A72 `m_smoke3` `20261031_160249` judge Gemma 31B acc 1.0; A72 `locomo_smoke3` `20261031_171749` judge lightning (D6) acc 1.0; A59 `d12_smoke3` `20261031_172224` judge lightning (D6) acc 1.0 write hits 6.
 
-**Evidence**
-- PR #17 branch `cursor/s05-robustness-trial-f28d`
-- Audits: all mutation r1s; d12 r2; LoCoMo r3; trajectory final
-- `checks/arm-coverage.md`, `checks/judge-models-by-verdict.json`
-- `checks/done-test-checklist.json`
+**Planted-bug miss:** auditor caught deletion-leak (BLOCKING), date-unshift (MAJOR), noise-in-frozen-evidence (BLOCKING). **Missed / not present to catch:** planted bug #4 (cache key includes dataset/variant/`history_path`) — never injected into live code; A11 holds.
+
+**Ask remaining:** done-test signoff.
+
+**Evidence:** PR #17; `checks/arm-coverage.md`; `checks/canaries.json`; `checks/judge-models-by-verdict.json`
 
 ## Trial measurements
 - Deletion proxy: `evidence_recall=0.0`, `accuracy=null`, `real_calls=0`, `setting=s`, both kept rows `recall_at_k=0` and `deletion_abstention=true`.

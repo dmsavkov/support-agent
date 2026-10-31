@@ -8,6 +8,12 @@ data:
 set: sets/d12_smoke3.json
 budget:
   max_calls: 80
+# Emergency free judge after both Gemma free routes are upstream-429 exhausted
+# (Google AI Studio shared pool). base.yaml stays Gemma-only (AP5); AP8 canary-only.
+judge:
+  fallbacks:
+    - google/gemma-4-26b-a4b-it:free
+    - nvidia/nemotron-3.5-lightning:free
 methods:
   context: F-RETRIEVE
   unit: A-FACT

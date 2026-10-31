@@ -214,5 +214,80 @@
     "reader_model": "nvidia/nemotron-3.5-super-vl:free",
     "judge_model": "google/gemma-4-26b-a4b-it:free",
     "judge_model_configured": "google/gemma-4-31b-it:free"
+  },
+  {
+    "arch": "A72__m_smoke3",
+    "variant": "m_smoke3",
+    "run": "results/lme/A72__m_smoke3/20261031_160249",
+    "real_calls": 2,
+    "by_role": {
+      "write": 0,
+      "query": 0,
+      "read": 1,
+      "judge": 1
+    },
+    "cache_hits": {
+      "write": 0,
+      "query": 0,
+      "read": 0,
+      "judge": 0
+    },
+    "accuracy": 1.0,
+    "n": 1,
+    "qid": "3d86fd0a",
+    "reader_model": "nvidia/nemotron-3.5-super-vl:free",
+    "judge_model": "google/gemma-4-31b-it:free",
+    "judge_model_configured": "google/gemma-4-31b-it:free",
+    "fallback_used": false
+  },
+  {
+    "arch": "A72__locomo_smoke3",
+    "variant": "locomo_smoke3",
+    "run": "results/lme/A72__locomo_smoke3/20261031_171749",
+    "real_calls": 2,
+    "by_role": {
+      "write": 0,
+      "query": 0,
+      "read": 1,
+      "judge": 1
+    },
+    "cache_hits": {
+      "write": 0,
+      "query": 0,
+      "read": 0,
+      "judge": 0
+    },
+    "accuracy": 1.0,
+    "n": 1,
+    "qid": "locomo_c00_q0000",
+    "reader_model": "nvidia/nemotron-3.5-super-vl:free",
+    "judge_model": "nvidia/nemotron-3.5-lightning:free",
+    "judge_model_configured": "google/gemma-4-31b-it:free",
+    "fallback_used": true
+  },
+  {
+    "arch": "A59__d12_smoke3",
+    "variant": "d12_smoke3",
+    "run": "results/lme/A59__d12_smoke3/20261031_172224",
+    "real_calls": 2,
+    "by_role": {
+      "write": 0,
+      "query": 0,
+      "read": 1,
+      "judge": 1
+    },
+    "cache_hits": {
+      "write": 6,
+      "query": 0,
+      "read": 0,
+      "judge": 0
+    },
+    "accuracy": 1.0,
+    "n": 1,
+    "qid": "3d86fd0a",
+    "reader_model": "nvidia/nemotron-3.5-super-vl:free",
+    "judge_model": "nvidia/nemotron-3.5-lightning:free",
+    "judge_model_configured": "google/gemma-4-31b-it:free",
+    "fallback_used": true
   }
 ]
