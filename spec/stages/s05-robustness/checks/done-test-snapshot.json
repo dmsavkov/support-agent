@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-10-31T14:10:30.469944+00:00",
+  "A1_hashes": true,
+  "A2_regenerate_offline": true,
+  "acceptance_offline": true,
+  "fakellm_variants": [
+    "clean",
+    "deletion",
+    "distractors",
+    "date_shift",
+    "noise",
+    "d12",
+    "m",
+    "locomo ladders"
+  ],
+  "evrec_table": true,
+  "locomo_full_evrec": {
+    "n": 1982,
+    "evidence_recall": 0.6745711402623612
+  },
+  "canaries_success": [
+    "A72__clean_smoke3",
+    "A72__deletion_smoke3",
+    "A72__distractors_smoke3",
+    "A72__noise_smoke3",
+    "A72__date_shift_smoke3",
+    "A72__d12_smoke3",
+    "A59__noise_smoke3",
+    "A59__clean_smoke3",
+    "A59__distractors_smoke3"
+  ],
+  "canaries_missing": [
+    "m_smoke3",
+    "locomo_smoke3",
+    "A59__d12_smoke3"
+  ],
+  "stability_matrix": true,
+  "html_diff": true,
+  "d12_review_10": true,
+  "audits": [
+    "2026-10-31-audit-experiment-results-d12_smoke3-r1.md",
+    "2026-10-31-audit-experiment-results-date_shift_smoke3-r1.md",
+    "2026-10-31-audit-experiment-results-deletion_smoke3-r1.md",
+    "2026-10-31-audit-experiment-results-distractors_smoke3-r1.md",
+    "2026-10-31-audit-experiment-results-locomo-r1.md",
+    "2026-10-31-audit-experiment-results-longmemeval-m-r1.md",
+    "2026-10-31-audit-experiment-results-noise_smoke3-r1.md",
+    "2026-10-31-planted-bug-test.md"
+  ],
+  "judge_policy": "google/gemma-4-31b-it:free (fallback google/gemma-4-26b-a4b-it:free)",
+  "open_blocking_fixes": [
+    "d12 re-audit r2 in flight",
+    "locomo re-audit r2 in flight",
+    "M/LoCoMo real canaries optional under free-pool pressure"
+  ]
+}

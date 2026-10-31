@@ -6,7 +6,7 @@
 - [done] Mini-trial commit: `426405c03825bcaf0e8b575858423dcea990e7c1`.
 - [ ] `spec/ARCHITECTURE.md` still says auditors live at `.cursor/agents/audit/`. s05 uses the flat files. Leave ARCHITECTURE until stage close.
 - [open] Deletion debug8 drops 4/8 (50%) — answer-string filter on short numeric answers. Date shift debug8 drops 4/8 (relative/weekday in evidence). Brief stop is >25%. Continuing with the kept subset only; no full-debug8 claim for those two until a softer rule is approved. Smoke3 deletion keeps 3/3.
-- [open] A59 clean→distractors canary under Gemma 31B judge (free-pool 429s; 26b fallback).
+- [done] A59 clean→distractors canary under Gemma judge (configured 31B; used 26B free fallback after 429s). Runs `A59__clean_smoke3/20261031_135218_b` (acc 1.0, write cache hits 6) and `A59__distractors_smoke3/20261031_135904_b` (acc 1.0, real_calls 3, write hits 6). A72 d12 re-canary `A72__d12_smoke3/20261031_134540` acc 1.0.
 - [open] Re-audit d12 + LoCoMo after BLOCKING fixes (paraphrase rewrite; ladder stratification; cat5 EVREC exclude).
 - [open] audit-trajectory checkpoints; EXPERIMENTS rows for TRUSTWORTHY variants; done test.
 - [open] Free-only soft note: UTC-day `budget_day.count` already >200 before s05 canaries (mostly earlier A59/A61 work). s05 real calls kept to canaries; record in trajectory audit.
@@ -25,10 +25,10 @@
 |---|---|---|---|
 | planted-bug fixtures | `audits/2026-10-31-planted-bug-test.md` | NOT TRUSTWORTHY (expected) | deletion leak BLOCKING; date-unshift MAJOR; noise-in-frozen BLOCKING; cache-key plant absent |
 | deletion_smoke3 | `audits/2026-10-31-audit-experiment-results-deletion_smoke3-r1.md` | TRUSTWORTHY WITH CAVEATS | #1–#3 harness/tooling → fixed |
-| distractors_smoke3 | `audits/…-distractors_smoke3-r1.md` | TRUSTWORTHY WITH CAVEATS | A59 canary MAJOR (in flight) |
+| distractors_smoke3 | `audits/…-distractors_smoke3-r1.md` | TRUSTWORTHY WITH CAVEATS | A59 canary landed (Gemma 26b fallback) |
 | noise_smoke3 | `audits/…-noise_smoke3-r1.md` | TRUSTWORTHY WITH CAVEATS | A59 batch write miss MAJOR (documented D5) |
 | date_shift_smoke3 | `audits/…-date_shift_smoke3-r1.md` | TRUSTWORTHY WITH CAVEATS | drop rate MAJOR; kept-subset only |
-| d12_smoke3 | `audits/…-d12_smoke3-r1.md` | NOT TRUSTWORTHY → fixing | #1 paraphrase speaker/constraint BLOCKING → rewritten; re-audit pending |
+| d12_smoke3 | `audits/…-d12_smoke3-r1.md` | NOT TRUSTWORTHY → fixing | #1 paraphrase rewritten; A72 re-canary under Gemma ok; re-audit r2 in flight |
 | longmemeval-m | `audits/…-longmemeval-m-r1.md` | TRUSTWORTHY WITH CAVEATS | canary/repro MAJOR |
 | locomo | `audits/…-locomo-r1.md` | NOT TRUSTWORTHY → fixing | A14 ladders + cat5 EVREC BLOCKING → code fixed; re-EVREC/re-audit pending |
 
@@ -46,6 +46,7 @@
 | AP2 | 2026-10-31 | Trial tests: 10 passed in `tests/test_robustness_trial.py`. Plus `test_core`, `test_runner`, `test_proxy_mode` (23 passed, 2 skipped). | Local `python3 -m pytest` on this branch. | done |
 | AP3 | 2026-10-31 | Start commit `426405c`. Plan is frozen at that commit. | `git rev-parse HEAD` after the trial commit. | done |
 | AP4 | 2026-10-31 | Full build approved after trial review. | Chat: continue full build to completion. | done |
+| AP5 | 2026-10-31 | Free judge remains `google/gemma-4-31b-it:free` (fallback `google/gemma-4-26b-a4b-it:free`). Poolside/Laguna free removed; do not revert. | Chat confirmation after SC8: "Use Gemma 4 31B as the judge form now on". | done |
 
 ## SPEC-CHANGE
 Applied to `brief.md` and `orchestration.md` under AP1.
@@ -58,8 +59,8 @@ Applied to `brief.md` and `orchestration.md` under AP1.
 | SC4 | 2026-10-31 | Deletion ids do not gain `_abs`. | Approved. Proxy polarity stays `_abs`-only. | done |
 | SC5 | 2026-10-31 | Date-shift stop is mean EVREC drop > ~0.15 on debug8, not any difference. Question text dates shift too. | Probe: offset 400 days, `10 April 2023` → `14 May 2024`. Unshifted question ranks the competitor first. Shifted question ranks gold first (drop 0 on this one pair). | done as the provisional line |
 | SC6 | 2026-10-31 | Variants stay `setting: s` with stable survivor ids. | Approved. Cache-key test: variant name and history path do not change `cache_key_prefix`; a different setting does. | done |
-| SC7 | 2026-10-31 | Canaries are A72 and A59. Re-runs use `--mode replay`. | A72 write is `B-STOREALL`. Reader/judge cache is read only in replay. | done (A72 smoke3 canaries complete; A59 in progress) |
-| SC8 | 2026-10-31 | Free judge model: `google/gemma-4-31b-it:free` (was `poolside/laguna-s-2.1:free`). | Laguna free removed from OpenRouter; human approved Gemma 4 31B. | done in `configs/base.yaml` |
+| SC7 | 2026-10-31 | Canaries are A72 and A59. Re-runs use `--mode replay`. | A72 write is `B-STOREALL`. Reader/judge cache is read only in replay. | done (A72 smoke3 + A59 clean/distractors/noise under Gemma) |
+| SC8 | 2026-10-31 | Free judge model: `google/gemma-4-31b-it:free` (was `poolside/laguna-s-2.1:free`). | Laguna free removed from OpenRouter; human approved Gemma 4 31B (AP5 reconfirmed). | done in `configs/base.yaml` |
 
 ## Trial measurements
 - Deletion proxy: `evidence_recall=0.0`, `accuracy=null`, `real_calls=0`, `setting=s`, both kept rows `recall_at_k=0` and `deletion_abstention=true`.

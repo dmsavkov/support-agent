@@ -150,19 +150,67 @@ def main() -> None:
         raise SystemExit("A2 fail: deletion_smoke3 not byte-identical on regenerate")
     print("A2 ok: deletion_smoke3 regenerates identically")
 
+    # LongMemEval-M ladders: copy S ID lists; subset M source in set order.
+    m_path = root / "data" / "longmemeval_m_cleaned.json"
+    m_by_id = {row["question_id"]: row for row in load_rows(m_path)}
+    for split in ("smoke3", "debug8", "val40"):
+        s_ids = json.loads((root / "sets" / f"{split}.json").read_text(encoding="utf-8"))
+        missing = [qid for qid in s_ids if qid not in m_by_id]
+        if missing:
+            raise SystemExit(f"M missing S {split} ids: {missing[:5]}")
+        (root / "sets" / f"m_{split}.json").write_text(json.dumps(s_ids, indent=2) + "\n", encoding="utf-8")
+        if split in {"smoke3", "debug8"}:
+            m_rows = [m_by_id[qid] for qid in s_ids]
+            (bench / f"m_{split}.json").write_text(
+                json.dumps(m_rows, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+        gold_ok = all(
+            set(m_by_id[qid]["answer_session_ids"]).issubset(set(m_by_id[qid]["haystack_session_ids"]))
+            for qid in s_ids
+        )
+        if not gold_ok:
+            raise SystemExit(f"M gold sessions missing for some {split} ids")
+    print("M ladders ok: smoke3/debug8/val40 IDs ⊆ M; gold present")
+
     # LoCoMo
     locomo_rows, locomo_meta = convert_locomo(root / "data" / "locomo" / "locomo10.json")
     locomo_path = bench / "locomo.json"
     locomo_path.write_text(json.dumps(locomo_rows, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     ladders = build_locomo_ladders(locomo_rows, seed=args.seed)
+    empty_od = {
+        row["question_id"]
+        for row in locomo_rows
+        if not row.get("answer_session_ids") and not row.get("expect_abstain")
+    }
     for name, ids in ladders.items():
-        (root / "sets" / f"locomo_{name}.json").write_text(json.dumps(ids, indent=2) + "\n", encoding="utf-8")
+        filtered = [qid for qid in ids if qid not in empty_od]
+        (root / "sets" / f"locomo_{name}.json").write_text(json.dumps(filtered, indent=2) + "\n", encoding="utf-8")
+        ladders[name] = filtered
+    full_ids = [row["question_id"] for row in locomo_rows if row["question_id"] not in empty_od]
+    (root / "sets" / "locomo_full.json").write_text(json.dumps(full_ids, indent=2) + "\n", encoding="utf-8")
     (checks / "locomo_meta.json").write_text(
-        json.dumps({**locomo_meta, "ladders": {k: len(v) for k, v in ladders.items()}, "sha256": _sha(locomo_path)}, indent=2)
+        json.dumps(
+            {
+                **locomo_meta,
+                "ladders": {k: len(v) for k, v in ladders.items()},
+                "sha256": _sha(locomo_path),
+                "empty_evidence_excluded": sorted(empty_od),
+            },
+            indent=2,
+        )
         + "\n",
         encoding="utf-8",
     )
-    print("LoCoMo", locomo_meta["n_questions"], "cats", locomo_meta["by_category"], "ladders", {k: len(v) for k, v in ladders.items()})
+    print(
+        "LoCoMo",
+        locomo_meta["n_questions"],
+        "cats",
+        locomo_meta["by_category"],
+        "ladders",
+        {k: len(v) for k, v in ladders.items()},
+        "full",
+        len(full_ids),
+    )
 
     # Post-hash originals (must match)
     after = {
