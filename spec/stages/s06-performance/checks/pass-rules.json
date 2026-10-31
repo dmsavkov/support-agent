@@ -1,0 +1,47 @@
+{
+  "frozen": "2026-11-01",
+  "zone": "Europe/Moscow",
+  "before_any_s06_call": true,
+  "judge_model": "google/gemma-4-31b-it:free",
+  "fallbacks": [],
+  "spot": {
+    "n": 16,
+    "arches": [
+      "A07",
+      "A72"
+    ],
+    "compare_to": "saved laguna_label",
+    "pass_min_agree": 15,
+    "stop_if_agree_lt": 0.9,
+    "non_primary_rows_stop_at": 2,
+    "max_tokens": 10
+  },
+  "batch": {
+    "order": [
+      16,
+      8
+    ],
+    "size_4_only_if_8_fails": true,
+    "read_item_cache": false,
+    "compare_to": "saved laguna_label",
+    "n_study": 80,
+    "min_agreement": 0.95,
+    "lenient_flips_max": 1,
+    "shuffle": "winning_size_only",
+    "shuffle_seed": 42,
+    "position_disagree_set_max_diff": 1,
+    "named_qids_same_label": [
+      "6456829e",
+      "a89d7624",
+      "370a8ff4",
+      "0a995998"
+    ],
+    "monotonic_stop": "larger_passes_while_smaller_fails",
+    "both_pass_choose": "larger",
+    "judge_max_tokens": 800,
+    "length_retry_max_tokens": 1600
+  },
+  "guards_excluded_from_denominator": true,
+  "validation_call_stop": 80,
+  "free_day_cap": 200
+}
