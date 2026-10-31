@@ -72,6 +72,40 @@ Source: `audits/2026-10-31-audit-experiment-results-r1.md` (sha256 530c9b89…).
 - `A59/20261031_000400` status=`writer_failed` (write truncation on b10 extract with ultra:free, max_tokens=8000); judge still scored the Q.
 - Hold A59 full debug8 until batch/truncation fix; spend remaining ≤200 on no-write arms / audits.
 
+
+### 2026-10-31 · audit-trajectory r1
+Source: `audits/2026-10-31-audit-trajectory-r1.md` (sha256 21e543a5…). Verdict **ADJUST**.
+Agent: [Phase2 trajectory audit](bc-05e233dc-2392-57d4-a05a-306cc983c14c).
+
+| # | Severity | Disposition | Notes |
+|---|---|---|---|
+| #1 D3 before phase-2 audits | MAJOR | **CONFIRMED** | 0-call A59/A61 prep during outage kept (Reading B). **Also CONFIRMED early D3 real:** A61/`20261030_231906` and A59 canary ran before this audit closed — process miss. Hold further A59 full; A61 kept as free screen only (no EXPERIMENTS claim until phase-3 audit). |
+| #2 A59 FakeLLM EVREC-degraded | MAJOR | **CONFIRMED** | Do not rank A59 from `20261030_225623`. Need write-cache replay or real extracts; canary `20261031_000400` hit write truncation. |
+| #3 A53 skip | NOTE | **CONFIRMED** | Documented in `results/lme/_evrec/phase2_a53_skip.md`. |
+| #4 paid contamination | MAJOR | **CONFIRMED (handled)** | Free-only gate + discarded paid runs; keep asserting `:free` on scored rows. |
+| #5 rules 0.54 | MINOR | **CONFIRMED** | Matrix logged; do not reopen A53 on score alone. |
+| #6 A62 calls 17 vs 16 | MINOR | **CONFIRMED** | Cost accounting caveat only. |
+| #7 flat 0.75 | NOTE | **CONFIRMED** | n=8 cannot separate arms. |
+
+### 2026-10-31 · audit-experiment-results phase2
+Source: `audits/2026-10-31-audit-experiment-results-phase2.md` (sha256 c5647813…). Verdict **TRUSTWORTHY WITH CAVEATS**. Blocking: none for screen logging.
+Agent: [Phase2 experiment audit](bc-1f64c825-950f-5d54-8986-a5dfdaf78b64).
+
+| # | Severity | Disposition | Notes |
+|---|---|---|---|
+| #1 EVREC blind to D4 answers | MAJOR | **CONFIRMED** | Skip wording: EVREC = retrieval screen only; answer-side needs real. |
+| #2 max_tokens 600 vs 1200 | MAJOR | **CONFIRMED** | Noted on ledger. **Partial follow-up:** A63/A64 free debug8 at 1200 post-reset both 0.75 (`20261031_001524`, `20261031_002550`). A62@1200 re-run deferred (room in +200 if needed). |
+| #3 n=8 zero delta | MAJOR/NOTE | **CONFIRMED** | Screen only / no ranking. |
+| #4 A62 call mismatch | MINOR | **CONFIRMED** | Same as trajectory #6. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | EXPERIMENTS row `s04-phase2-free-ultra-screen` allowed. |
+
+### Post-audit executor actions (2026-10-31)
+- Saved both audits + sha256 sidecars.
+- Appended EXPERIMENTS screen row for A47/A72/A62.
+- A53 skip note written.
+- **No new D3 real** under remaining +200 until A59 truncation fix + write-cache EVREC replay (trajectory ADJUST). Remaining day count: see `budget_day.json` (cap 200).
+
+
 ## Approvals
 - 2026-10-31 · Dmitry: phase 1 D1+EVREC approved; continue phases 2–3 and real runs as planned.
 - 2026-10-31 · Dmitry: Okapi BM25 + fastembed OK for hybrid (bm25s deferred).
