@@ -179,8 +179,14 @@ class FakeLLM:
         if "Consolidate the facts" in user or "higher-level notes" in user:
             return '{"notes":[{"text":"User has several recorded preferences and events."}]}'
         if "Summarize each period" in user or "<period id=" in user:
+            # Keep child snippets so fake period nodes remain somewhat discriminable.
             ids = re.findall(r'<period id="([^"]+)"', user)
-            return json.dumps({"periods": {pid: f"Fake period summary for {pid}." for pid in ids}})
+            out = {}
+            for pid in ids:
+                block = user.split(f'<period id="{pid}">', 1)[-1].split("</period>", 1)[0]
+                snippet = " ".join(block.split())[:240]
+                out[pid] = f"Fake period {pid}: {snippet}" if snippet else f"Fake period summary for {pid}."
+            return json.dumps({"periods": out})
         if "Summarize the session" in user or "Summarize each session" in user:
             if "<session id=" in user:
                 ids = re.findall(r'<session id="([^"]+)"', user)
