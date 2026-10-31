@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_writer_uses_writer_config():
     base = yaml.safe_load((ROOT / "configs" / "base.yaml").read_text())
     assert base["writer"]["max_tokens"] == 8000
-    assert base["reader"]["max_tokens"] == 600
+    assert base["reader"]["max_tokens"] == 1200
     assert base["query"]["max_tokens"] == 400
     llm = FakeLLM()
     from lme.types import PublicInstance, Session, Turn

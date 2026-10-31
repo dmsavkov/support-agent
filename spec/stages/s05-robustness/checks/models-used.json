@@ -1,0 +1,176 @@
+{
+  "policy": "reader/writer=nvidia/nemotron-3.5-super-vl:free; judge=google/gemma-4-31b-it:free from SC8/AP5 (was poolside/laguna-s-2.1:free until OpenRouter removed it); free\u2192free fallback google/gemma-4-26b-a4b-it:free after 3 rate-limit waits; ultra:free is reader/writer fallback only, not the judge default",
+  "runs": [
+    {
+      "run": "results/lme/A72__clean_smoke3/20261031_123745",
+      "arch": "A72__clean_smoke3",
+      "variant": "clean_smoke3",
+      "status": "success",
+      "real_calls": 2,
+      "reader_model": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_model": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_model": "poolside/laguna-s-2.1:free",
+      "reader_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_configured": "poolside/laguna-s-2.1:free",
+      "cache_hits": {
+        "write": 0,
+        "query": 0,
+        "read": 0,
+        "judge": 0
+      }
+    },
+    {
+      "run": "results/lme/A72__deletion_smoke3/20261031_123755",
+      "arch": "A72__deletion_smoke3",
+      "variant": "deletion_smoke3",
+      "status": "success",
+      "real_calls": 2,
+      "reader_model": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_model": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_model": "poolside/laguna-s-2.1:free",
+      "reader_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_configured": "poolside/laguna-s-2.1:free",
+      "cache_hits": {
+        "write": 0,
+        "query": 0,
+        "read": 0,
+        "judge": 0
+      }
+    },
+    {
+      "run": "results/lme/A72__distractors_smoke3/20261031_124023",
+      "arch": "A72__distractors_smoke3",
+      "variant": "distractors_smoke3",
+      "status": "success",
+      "real_calls": 2,
+      "reader_model": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_model": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_model": "poolside/laguna-s-2.1:free",
+      "reader_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_configured": "poolside/laguna-s-2.1:free",
+      "cache_hits": {
+        "write": 0,
+        "query": 0,
+        "read": 0,
+        "judge": 0
+      }
+    },
+    {
+      "run": "results/lme/A72__noise_smoke3/20261031_123911",
+      "arch": "A72__noise_smoke3",
+      "variant": "noise_smoke3",
+      "status": "success",
+      "real_calls": 2,
+      "reader_model": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_model": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_model": "poolside/laguna-s-2.1:free",
+      "reader_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_configured": "poolside/laguna-s-2.1:free",
+      "cache_hits": {
+        "write": 0,
+        "query": 0,
+        "read": 0,
+        "judge": 0
+      }
+    },
+    {
+      "run": "results/lme/A72__date_shift_smoke3/20261031_125309",
+      "arch": "A72__date_shift_smoke3",
+      "variant": "date_shift_smoke3",
+      "status": "success",
+      "real_calls": 2,
+      "reader_model": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_model": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_model": "poolside/laguna-s-2.1:free",
+      "reader_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_configured": "poolside/laguna-s-2.1:free",
+      "cache_hits": {
+        "write": 0,
+        "query": 0,
+        "read": 0,
+        "judge": 0
+      }
+    },
+    {
+      "run": "results/lme/A72__d12_smoke3/20261031_134540",
+      "arch": "A72__d12_smoke3",
+      "variant": "d12_smoke3",
+      "status": "success",
+      "real_calls": 2,
+      "reader_model": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_model": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_model": "google/gemma-4-26b-a4b-it:free",
+      "reader_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_configured": "google/gemma-4-31b-it:free",
+      "cache_hits": {
+        "write": 0,
+        "query": 0,
+        "read": 0,
+        "judge": 0
+      }
+    },
+    {
+      "run": "results/lme/A59__noise_smoke3/20261031_124504",
+      "arch": "A59__noise_smoke3",
+      "variant": "noise_smoke3",
+      "status": "success",
+      "real_calls": 10,
+      "reader_model": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_model": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_model": "poolside/laguna-s-2.1:free",
+      "reader_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_configured": "poolside/laguna-s-2.1:free",
+      "cache_hits": {
+        "write": 0,
+        "query": 0,
+        "read": 0,
+        "judge": 0
+      }
+    },
+    {
+      "run": "results/lme/A59__clean_smoke3/20261031_135218_b",
+      "arch": "A59__clean_smoke3",
+      "variant": "clean_smoke3",
+      "status": "success",
+      "real_calls": 2,
+      "reader_model": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_model": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_model": "google/gemma-4-26b-a4b-it:free",
+      "reader_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_configured": "google/gemma-4-31b-it:free",
+      "cache_hits": {
+        "write": 6,
+        "query": 0,
+        "read": 0,
+        "judge": 0
+      }
+    },
+    {
+      "run": "results/lme/A59__distractors_smoke3/20261031_135904_b",
+      "arch": "A59__distractors_smoke3",
+      "variant": "distractors_smoke3",
+      "status": "success",
+      "real_calls": 3,
+      "reader_model": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_model": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_model": "google/gemma-4-26b-a4b-it:free",
+      "reader_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "writer_configured": "nvidia/nemotron-3.5-super-vl:free",
+      "judge_configured": "google/gemma-4-31b-it:free",
+      "cache_hits": {
+        "write": 6,
+        "query": 0,
+        "read": 0,
+        "judge": 0
+      }
+    }
+  ]
+}

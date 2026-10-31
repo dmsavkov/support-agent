@@ -51,16 +51,16 @@ Save as `audits/<date>-planted-bug-test.md`. A miss → fix the per-invocation i
 ## Subagents
 
 ### audit-experiment-results (per variant + final)
-- **Agent file:** `.cursor/agents/audit/audit-experiment-results.md` (extension of `audit-base`).
+- **Agent file:** `.cursor/agents/audit-experiment-results.md` (extension of `.cursor/agents/audit-base.md`). The Task tool has no type with this name. The executor starts a fresh `generalPurpose` Task whose prompt is this handoff plus "follow those two files, stay read-only, return the report as the final message". Model: inherit. Do not `resume` an auditor. After it returns, `git status` must show no auditor writes; if it does, discard them and save only the final message.
 - **Trigger:** after the LoCoMo adapter; after LongMemEval-M; after each finished mutation; final (whole stage).
 - **Decision it feeds:** "is this variant valid enough to enter the bench and be run by any architecture?"
 - **Inventory:** brief (Vision, acceptance rules first); plan; fix_plan (read last, incl. the pre-stated rule/seed/expectations); generator rule code; base split and variant data; per-item change log; acceptance-check output; 5-sample self-review; HTML diff page (open in browser); EVREC tables vs clean; canary folder; cache key code; LoCoMo adapter and source file (for LoCoMo).
-- **Per-invocation instructions:** independently sample ≥ 5 items NOT in the executor's self-review; for each, check the label is still true and no new valid answer exists; recompute EVREC for ≥ 3 items; confirm A1–A11, A13–A16 for this variant. Mutation-specific: deletion — grep remaining history for the answer; date shift — scan evidence for unshifted absolute dates; noise — diff frozen sessions byte-for-byte; distractors — check filters and timestamps vs gold sessions; D12 — read ≥ 10 paraphrases for hints and near-copies; LongMemEval-M — ID and gold-presence check; LoCoMo — category mapping, cat 5 → abstention, no summaries/observations reach methods, turn→session evidence mapping.
+- **Per-invocation instructions:** independently sample ≥ 5 items NOT in the executor's self-review; for each, check the label is still true and no new valid answer exists; recompute EVREC for ≥ 3 items; confirm A1–A11, A13–A16 for this variant. On a fixture or smoke set smaller than debug8, re-read every item (a disjoint sample of 5 does not exist). Mutation-specific: deletion — grep remaining history for the source answer, and confirm the id did not gain `_abs`; date shift — scan evidence, answer, and question text for unshifted absolute dates; noise — diff frozen sessions byte-for-byte; distractors — check filters and timestamps vs gold sessions; D12 — read ≥ 10 paraphrases for hints and near-copies; LongMemEval-M — ID and gold-presence check; LoCoMo — category mapping, cat 5 → abstention, no summaries/observations reach methods, turn→session evidence mapping.
 - **Connections:** report → saved verbatim → CONFIRMED/REFUTED in fix_plan → rule fix + regenerate → fresh auditor.
 - **Why:** a broken label is silent; the executor believes its own rule.
 
 ### audit-trajectory (3 checkpoints + alarms)
-- **Agent file:** `.cursor/agents/audit/audit-trajectory.md`.
+- **Agent file:** `.cursor/agents/audit-trajectory.md`. Same Task invocation as audit-experiment-results (fresh `generalPurpose`, model inherit, no resume).
 - **Trigger:** 3 checkpoints only: (1) after all 5 mutations are done, (2) after LongMemEval-M and LoCoMo are done, (3) final close. Alarm trigger, at once: an unexpected real call or a cache hit rate below expectation. Not per variant: canaries cost a few calls each and data errors are caught by audit-experiment-results.
 - **Decision it feeds:** "continue, adjust, or step back before more calls?"
 - **Inventory:** all s05 runs in time order; per-run call logs (per role, cache hit/miss); daily budget record; cache key code; fix_plan (last); brief expected values.
@@ -84,7 +84,7 @@ Prerequisites done: acceptance checks + FakeLLM output at <path>; diff page rend
 
 ## Mechanics
 - Auditors read-only; no API calls; return the report as the final message; executor saves it verbatim with `sha256:`.
-- Different model for auditors than the executor where possible; record it in each report.
+- Auditor model is inherit (approved 2026-10-31). Record the model name in each report. Independence is the fresh context, not a second model.
 - Executor and audit-experiment-results open the HTML diff page and stability matrix in Cursor's browser.
 - Real calls: canaries only (A12). The cloud agent currently runs free-only with a 200/day cap.
 

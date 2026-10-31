@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-10-31T14:36:01.755251+00:00",
+  "A1_hashes": true,
+  "A2_regenerate_offline": true,
+  "acceptance_offline": true,
+  "fakellm_variants": [
+    "clean",
+    "deletion",
+    "distractors",
+    "date_shift",
+    "noise",
+    "d12",
+    "m",
+    "locomo ladders"
+  ],
+  "evrec_table": true,
+  "locomo_full_evrec": {
+    "n": 1982,
+    "n_scored": 1536,
+    "evidence_recall": 0.8704427083333334
+  },
+  "canaries_success": [
+    "A72__clean_smoke3",
+    "A72__deletion_smoke3",
+    "A72__distractors_smoke3",
+    "A72__noise_smoke3",
+    "A72__date_shift_smoke3",
+    "A72__d12_smoke3",
+    "A59__noise_smoke3",
+    "A59__clean_smoke3",
+    "A59__distractors_smoke3"
+  ],
+  "canaries_missing_optional": [
+    "m_smoke3",
+    "locomo_smoke3",
+    "A59__d12_smoke3"
+  ],
+  "stability_matrix": true,
+  "html_diff": true,
+  "d12_review_10": true,
+  "audits": [
+    "2026-10-31-audit-experiment-results-d12_smoke3-r1.md",
+    "2026-10-31-audit-experiment-results-d12_smoke3-r2.md",
+    "2026-10-31-audit-experiment-results-date_shift_smoke3-r1.md",
+    "2026-10-31-audit-experiment-results-deletion_smoke3-r1.md",
+    "2026-10-31-audit-experiment-results-distractors_smoke3-r1.md",
+    "2026-10-31-audit-experiment-results-locomo-r1.md",
+    "2026-10-31-audit-experiment-results-locomo-r2.md",
+    "2026-10-31-audit-experiment-results-locomo-r3.md",
+    "2026-10-31-audit-experiment-results-longmemeval-m-r1.md",
+    "2026-10-31-audit-experiment-results-noise_smoke3-r1.md",
+    "2026-10-31-audit-trajectory-final-r1.md",
+    "2026-10-31-audit-trajectory-mutations-datasets-r1.md",
+    "2026-10-31-audit-trajectory-mutations-r1.md",
+    "2026-10-31-planted-bug-test.md"
+  ],
+  "judge_policy": "google/gemma-4-31b-it:free (fallback google/gemma-4-26b-a4b-it:free)",
+  "open_blocking_fixes": [],
+  "open_human": [
+    "AP6 kept-subset drop-rate",
+    "AP7 D5 noise cache",
+    "AP8 defer remaining canaries / free-200",
+    "Done-test signoff"
+  ],
+  "trajectory_final": "CONTINUE"
+}

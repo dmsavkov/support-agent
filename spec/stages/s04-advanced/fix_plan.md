@@ -1,9 +1,10 @@
 # fix_plan — s04-advanced
 
 ## Open items
-- [done] **A61 C-TREE L2:** wire `layers`/`fanout` + period summaries + top-down retrieve (phase3 audit #1).
+- [done] **A61 C-TREE L2:** wire `layers`/`fanout` + period summaries; retrieve = collapsed dense + mild period boost (hard top-p gating zeroed canary; fixed 2026-10-31, fake/EVREC→1.0; old real canary stale — no new real yet).
 - [done] **A59 A7 / trunc:** SPEC-CHANGE — accept free-ultra/VL write≈9/Q (A7 band miss) as stage expected under free verbosity (user 2026-10-31).
 - [done] **A59 card fidelity:** B-CONSOL + B-FACTSFIRST wired on A59/A60.
+- [done] **A59 canary 16>12:** estimate padded ×2 for B-EXTRACT batch trunc-splits; future canary est≈14 → SKIP under &lt;12 gate. See `_evrec/debug_A61_A59_A56.md`.
 - [ ] **s02 G7/G8 writer debts (not attributable — from final all-groups audit #4):**
   1. **A20 ≡ A15 structural:** identical `methods` in YAML; fix definition (distinct batch/SPEC merge) or mark placeholder before any A20 claim.
   2. **A21 ≡ A15:** reflect parse failed; fix reflect parsing and require `writer_parse_fail` ≤ 10% on reflect before any A21 claim.

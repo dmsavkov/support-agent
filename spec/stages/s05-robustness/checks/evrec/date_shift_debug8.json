@@ -1,0 +1,11 @@
+{
+  "out": "/workspace/results/lme/A72B__date_shift_debug8/20261031_123457",
+  "mode": "proxy",
+  "variant": "date_shift_debug8",
+  "setting": "s",
+  "real_calls": 0,
+  "source_tag": "EVREC",
+  "evidence_recall": 1.0,
+  "accuracy": null,
+  "n": 4
+}

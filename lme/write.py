@@ -13,7 +13,7 @@ from lme.prompts import (
     REFLECT_V1,
     BATCH_EXTRACT_V1,
 )
-from lme.types import MemoryItem, PublicInstance, Session
+from lme.types import WRITE_INDEX_SUFFIX, MemoryItem, PublicInstance, Session
 from lme.units import facts_to_items, rounds_to_items, sessions_to_items, turns_to_items
 
 _JSON_OBJ = re.compile(r"\{.*\}", re.DOTALL)
@@ -107,7 +107,7 @@ def extract_session_facts(
     temperature: float,
     stats: WriteStats,
 ) -> list[dict]:
-    prompt = EXTRACT_V1.format(session_date=session.date_label, turns_numbered=_numbered_turns(session))
+    prompt = render_extract_prompt(session)
     result = llm.chat(
         [{"role": "user", "content": prompt}],
         model=model,
@@ -123,6 +123,49 @@ def extract_session_facts(
     return facts_list
 
 
+def iter_batch_windows(sessions: list[Session], batch_n: int) -> list[list[Session]]:
+    """Batch windows whose prompts can stay byte-identical across a mutation.
+
+    Clean sessions (``write_index is None``) batch by list order, as before.
+    Locked sessions batch the clean prefix by ``write_index`` and batch new
+    sessions (index >= ``WRITE_INDEX_SUFFIX``) on their own, so an inserted
+    distractor does not rewrite the survivor prompts.
+    """
+    if batch_n < 1:
+        raise ValueError("batch_n must be positive")
+    if not any(session.write_index is not None for session in sessions):
+        return [sessions[start : start + batch_n] for start in range(0, len(sessions), batch_n)]
+    base = [session for session in sessions if session.write_index is not None and session.write_index < WRITE_INDEX_SUFFIX]
+    base_ids = {id(session) for session in base}
+    extra = [session for session in sessions if id(session) not in base_ids]
+    base.sort(key=lambda session: (session.write_index if session.write_index is not None else 0, session.session_id))
+    extra.sort(
+        key=lambda session: (
+            session.write_index if session.write_index is not None else WRITE_INDEX_SUFFIX,
+            session.session_id,
+        )
+    )
+    windows: list[list[Session]] = []
+    for group in (base, extra):
+        for start in range(0, len(group), batch_n):
+            chunk = group[start : start + batch_n]
+            if chunk:
+                windows.append(chunk)
+    return windows
+
+
+def render_extract_prompt(session: Session) -> str:
+    return EXTRACT_V1.format(session_date=session.date_label, turns_numbered=_numbered_turns(session))
+
+
+def render_batch_prompt(batch: list[Session]) -> str:
+    blocks = [
+        f'<session id="{session.session_id}" date="{session.date_label}">\n{_session_blob(session)}\n</session>'
+        for session in batch
+    ]
+    return BATCH_EXTRACT_V1.format(sessions="\n\n".join(blocks))
+
+
 def _batch_extract_once(
     llm,
     batch: list[Session],
@@ -133,12 +176,7 @@ def _batch_extract_once(
     stats: WriteStats,
 ) -> tuple[dict[str, list[dict]], bool]:
     """One BATCH_EXTRACT call. Returns (facts_by_sid, truncated)."""
-    blocks = []
-    for session in batch:
-        blocks.append(
-            f'<session id="{session.session_id}" date="{session.date_label}">\n{_session_blob(session)}\n</session>'
-        )
-    prompt = BATCH_EXTRACT_V1.format(sessions="\n\n".join(blocks))
+    prompt = render_batch_prompt(batch)
     result = llm.chat(
         [{"role": "user", "content": prompt}],
         model=model,
@@ -177,9 +215,7 @@ def batch_extract_facts(
 ) -> dict[str, list[dict]]:
     """Batched extract. On finish_reason=length, split the batch (keeps D3-b10 intent without dying)."""
     out: dict[str, list[dict]] = {session.session_id: [] for session in sessions}
-    queue: list[list[Session]] = []
-    for start in range(0, len(sessions), batch_n):
-        queue.append(sessions[start : start + batch_n])
+    queue: list[list[Session]] = iter_batch_windows(sessions, batch_n)
     while queue:
         batch = queue.pop(0)
         chunk, truncated = _batch_extract_once(
@@ -210,13 +246,11 @@ def summarize_sessions(
     stats: WriteStats,
 ) -> dict[str, str]:
     out: dict[str, str] = {}
-    for start in range(0, len(sessions), batch_n):
-        batch = sessions[start : start + batch_n]
-        blocks = []
-        for session in batch:
-            blocks.append(
-                f'<session id="{session.session_id}" date="{session.date_label}">\n{_session_blob(session)}\n</session>'
-            )
+    for batch in iter_batch_windows(sessions, batch_n):
+        blocks = [
+            f'<session id="{session.session_id}" date="{session.date_label}">\n{_session_blob(session)}\n</session>'
+            for session in batch
+        ]
         prompt = (
             "Summarize each session in at most 120 words. Keep facts, names, numbers, dates. "
             'Return JSON: {"sessions":{"<id>":"<summary>"}}.\n\n' + "\n\n".join(blocks)

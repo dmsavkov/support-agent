@@ -1,0 +1,138 @@
+{
+  "seed": 42,
+  "rule": "LoCoMo A16 self-review: one id per category (+extra OD); check cat5 abstention, evidence subset, no summary/obs fields",
+  "n": 6,
+  "items": [
+    {
+      "qid": "locomo_c02_q0033",
+      "category": "multi-hop",
+      "category_id": 1,
+      "question": "What types of yoga has Maria practiced?",
+      "answer": "Aerial, kundalini",
+      "n_evidence": 3,
+      "expect_abstain": false,
+      "verdicts": [
+        [
+          "evidence in haystack",
+          "ok"
+        ],
+        [
+          "no summary/obs on row",
+          "ok"
+        ]
+      ],
+      "overall": "label ok"
+    },
+    {
+      "qid": "locomo_c04_q0063",
+      "category": "temporal",
+      "category_id": 2,
+      "question": "When did John organize a basketball camp for kids?",
+      "answer": "summer 2023",
+      "n_evidence": 1,
+      "expect_abstain": false,
+      "verdicts": [
+        [
+          "evidence in haystack",
+          "ok"
+        ],
+        [
+          "no summary/obs on row",
+          "ok"
+        ]
+      ],
+      "overall": "label ok"
+    },
+    {
+      "qid": "locomo_c05_q0020",
+      "category": "open-domain",
+      "category_id": 3,
+      "question": "Which meat does Audrey prefer eating more than others?",
+      "answer": "chicken",
+      "n_evidence": 1,
+      "expect_abstain": false,
+      "verdicts": [
+        [
+          "evidence in haystack",
+          "ok"
+        ],
+        [
+          "no summary/obs on row",
+          "ok"
+        ]
+      ],
+      "overall": "label ok"
+    },
+    {
+      "qid": "locomo_c08_q0091",
+      "category": "single-hop",
+      "category_id": 4,
+      "question": "What did Sam agree to try instead of soda and candy?",
+      "answer": "flavored seltzer water and dark chocolate with high cocoa content",
+      "n_evidence": 1,
+      "expect_abstain": false,
+      "verdicts": [
+        [
+          "evidence in haystack",
+          "ok"
+        ],
+        [
+          "no summary/obs on row",
+          "ok"
+        ]
+      ],
+      "overall": "label ok"
+    },
+    {
+      "qid": "locomo_c05_q0137",
+      "category": "adversarial",
+      "category_id": 5,
+      "question": "What type of classes did Andrew start with his pups recently on 4 August, 2023?",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "n_evidence": 0,
+      "expect_abstain": true,
+      "verdicts": [
+        [
+          "cat5 abstention gold",
+          "ok"
+        ],
+        [
+          "no summary/obs on row",
+          "ok"
+        ]
+      ],
+      "overall": "label ok"
+    },
+    {
+      "qid": "locomo_c00_q0002",
+      "category": "open-domain",
+      "category_id": 3,
+      "question": "What fields would Caroline be likely to pursue in her educaton?",
+      "answer": "Psychology, counseling certification",
+      "n_evidence": 1,
+      "expect_abstain": false,
+      "verdicts": [
+        [
+          "evidence in haystack",
+          "ok"
+        ],
+        [
+          "no summary/obs on row",
+          "ok"
+        ]
+      ],
+      "overall": "label ok"
+    }
+  ],
+  "ladders": {
+    "smoke3": 3,
+    "debug10": 10,
+    "val100": 100
+  },
+  "empty_evidence_excluded": [
+    "locomo_c00_q0030",
+    "locomo_c00_q0046",
+    "locomo_c09_q0039",
+    "locomo_c09_q0042"
+  ]
+}

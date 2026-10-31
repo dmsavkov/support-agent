@@ -1,13 +1,13 @@
 {
   "arch": "A61",
-  "dir": "results/lme/A61/20261031_102648",
+  "dir": "results/lme/A61/20261031_114240",
   "tag": "EVREC-degraded",
   "proxies": [],
-  "evrec": 0.25,
-  "mean_recall_at_k": 0.047619047619047616,
+  "evrec": 1.0,
+  "mean_recall_at_k": 1.0,
   "n": 8,
   "dense_backend": "fastembed",
-  "rerank_backend": null,
-  "mean_recall_at_k_non_abs": 0.047619047619047616,
-  "mean_recall_at_k_all": null
+  "mean_recall_at_k_non_abs": 1.0,
+  "mean_recall_at_k_all": null,
+  "note": "L2 collapsed retrieve fix; EVREC restored to 1.0 (still degraded tag for tree writes)"
 }
