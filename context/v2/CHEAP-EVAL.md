@@ -1,5 +1,5 @@
 # Cheap evaluation (batched judge and answerer) — LongMemEval track
-Owner: Dmitry Savkov. Written 2026-11-01 (Europe/Moscow, UTC+3). Persistent record of the chat discussion on making evaluation cheaper (2026-10-31 to 2026-11-01). It records decisions and reasons only. Paths, layout, CLI and schemas live in the stage plan (`spec/stages/s06-cheap-eval/plan.md`, drafted by the coding agent). Repo state checked: master `52d4f81`, s05 branch `cursor/s05-robustness-trial-f28d` @ `d6ed5ff` (PR #16).
+Owner: Dmitry Savkov. Written 2026-11-01 (Europe/Moscow, UTC+3). Persistent record of the chat discussion on making evaluation cheaper (2026-10-31 to 2026-11-01). It records decisions and reasons only. Paths, layout, CLI and schemas live in the stage plan (`spec/stages/s06-performance/plan.md`, drafted by the coding agent). The stage folder on master is `spec/stages/s06-performance/` (the discussion name was s06-cheap-eval). Repo state checked: master `52d4f81`, s05 branch `cursor/s05-robustness-trial-f28d` @ `d6ed5ff` (PR #16).
 
 ## Conclusion
 - **Goal:** make evaluation about 5–10x cheaper in real calls, so debug8 on every s04 arm, and later val40 on the top 3–5 arms, fit the daily budget. Then failure analysis over saved raw outputs is free.

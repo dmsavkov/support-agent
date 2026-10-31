@@ -1,4 +1,4 @@
-# orchestration — s06-cheap-eval
+# orchestration — s06-performance
 
 ## Conclusion
 One executor (the Cursor coding agent) builds the batched switches and three passes, runs FakeLLM → EVREC → one canary, then the validation, then debug8 on the s04 arms. Two read-only audits, both `audit-base` (`.cursor/agents/audit-base.md`) with stage instructions: **mechanics audit** early (after the first small batched run on smoke3) and **validity audit** at the end of the validation. **`audit-trajectory`** (`.cursor/agents/audit-trajectory.md`) once at close, plus at once on an alarm. No new agent file. Fresh auditor every round; cap **3 rounds**, then the human decides. Invariant checks run after every pass (executor, not a subagent). Real calls: canary + validation (~15) + debug8 sweep, within the day rule.
@@ -78,7 +78,7 @@ Save as `audits/<date>-planted-bug-test.md`. A miss on plant 1 → fix per-invoc
 ## Handoff template
 ```
 Agent: audit-base (mechanics | validity) | audit-trajectory
-Stage: spec/stages/s06-cheap-eval/
+Stage: spec/stages/s06-performance/
 Inventory: orchestration.md#mechanics-audit-audit-base-early | orchestration.md#validity-audit-audit-base-end-of-validation | orchestration.md#audit-trajectory-close--alarms
 Decision it feeds: <from the subagent block>
 Scope: smoke3 batched run | validation sample (~80) | whole stage
@@ -93,7 +93,7 @@ Prerequisites done: tests + FakeLLM output; invariant checks; planted-bug fixtur
 - Runs in parallel with the messy-documents track; main-track tests must pass unchanged after every change.
 
 ## Audits folder
-`spec/stages/s06-cheap-eval/audits/` — `<YYYY-MM-DD>-audit-base-mechanics-r<n>.md`, `<YYYY-MM-DD>-audit-base-validity-r<n>.md`, `<YYYY-MM-DD>-audit-trajectory-final-r<n>.md`, `<YYYY-MM-DD>-planted-bug-test.md`.
+`spec/stages/s06-performance/audits/` — `<YYYY-MM-DD>-audit-base-mechanics-r<n>.md`, `<YYYY-MM-DD>-audit-base-validity-r<n>.md`, `<YYYY-MM-DD>-audit-trajectory-final-r<n>.md`, `<YYYY-MM-DD>-planted-bug-test.md`.
 
 OPEN:
 - Auditor model: default `inherit` (s05 planted-bug test caught 3/4); revisit if plant 1 is missed.
