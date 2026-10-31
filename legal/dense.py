@@ -1,7 +1,7 @@
 """Dense retrieval via fastembed. Not invoked by the v1a reference gate.
 
-``query_embed`` / ``passage_embed`` apply the model prefix (BGE instruction,
-E5 ``query:`` / ``passage:``). Callers pass raw text and do not add a second prefix.
+fastembed does not add E5 prefixes. This module adds ``query: `` and ``passage: ``
+once. Callers pass raw text.
 """
 
 from __future__ import annotations
@@ -18,6 +18,20 @@ MODELS = {
     "dense-mpnet": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
 }
 
+# fastembed's query_embed does not add these. E5 requires them; the others do not.
+PREFIXES = {
+    "dense-e5": ("query: ", "passage: "),
+    "dense-bge": ("", ""),
+    "dense-mpnet": ("", ""),
+}
+
+
+def apply_prefix(text: str, prefix: str) -> str:
+    """Add a model prefix once. An existing prefix is left alone."""
+    if not prefix or text.startswith(prefix):
+        return text
+    return prefix + text
+
 
 class DenseIndex:
     def __init__(self, chunks: list[Chunk], model_key: str, cache_dir: Path) -> None:
@@ -28,16 +42,20 @@ class DenseIndex:
         self.chunks = list(chunks)
         self.model_key = model_key
         self.model_id = MODELS[model_key]
+        self.query_prefix, self.passage_prefix = PREFIXES[model_key]
         cache_dir.mkdir(parents=True, exist_ok=True)
         self._model = TextEmbedding(self.model_id, cache_dir=str(cache_dir))
-        texts = [chunk.index_text for chunk in self.chunks]
+        texts = [apply_prefix(chunk.index_text, self.passage_prefix) for chunk in self.chunks]
         vectors = [np.asarray(vec, dtype=np.float64) for vec in self._model.passage_embed(texts)]
         self._matrix = _normalize(np.stack(vectors)) if vectors else np.zeros((0, 1))
 
     def query(self, text: str, k: int) -> list[tuple[Chunk, float]]:
         if not self.chunks or k <= 0:
             return []
-        query = np.asarray(next(iter(self._model.query_embed([text]))), dtype=np.float64)
+        query = np.asarray(
+            next(iter(self._model.query_embed([apply_prefix(text, self.query_prefix)]))),
+            dtype=np.float64,
+        )
         query = _normalize(query.reshape(1, -1))[0]
         scores = self._matrix @ query
         k = min(k, len(self.chunks))

@@ -7,13 +7,13 @@ from legal.tokenize import Stemmer
 
 
 class BM25Index:
-    def __init__(self, chunks: list[Chunk], stem: Stemmer) -> None:
+    def __init__(self, chunks: list[Chunk], stem: Stemmer, method: str = "lucene") -> None:
         import bm25s
 
         self.chunks = list(chunks)
         self.stem = stem
         tokens = [stem.tokens(chunk.index_text) or [""] for chunk in self.chunks]
-        self._bm25 = bm25s.BM25(k1=1.5, b=0.75, method="lucene")
+        self._bm25 = bm25s.BM25(k1=1.5, b=0.75, method=method)
         self._bm25.index(tokens, show_progress=False)
 
     def query(self, text: str, k: int) -> list[tuple[Chunk, float]]:

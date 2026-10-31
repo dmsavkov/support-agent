@@ -72,7 +72,7 @@ def _recursive(text: str, start: int, end: int, size: int, sep_i: int) -> list[t
     if len(cuts) == 2:
         return _recursive(text, start, end, size, sep_i + 1)
     pieces: list[tuple[int, int]] = []
-    for left, right in zip(cuts, cuts[1:], strict=True):
+    for left, right in zip(cuts, cuts[1:]):
         if right > left:
             pieces.append((left, right))
     return _merge_pieces(text, pieces, size, sep_i)

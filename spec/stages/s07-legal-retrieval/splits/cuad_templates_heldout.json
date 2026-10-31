@@ -1,0 +1,40 @@
+{
+  "seed": 42,
+  "fraction": 0.2,
+  "held_out": [
+    "Are any of the licenses granted under this contract irrevocable or perpetual?",
+    "Does this contract include an exclusivity agreement?",
+    "Does this contract include any revenue or profit-sharing arrangements?",
+    "What are the audit rights under this contract?",
+    "What is the expiration date of this contract?",
+    "What licenses are granted under this contract?"
+  ],
+  "seen": [
+    "Are the licenses granted under this contract non-transferable?",
+    "Are there any exceptions to competitive restrictions in this contract?",
+    "Are there any services to be provided after the termination of this contract?",
+    "Are there any third-party beneficiaries designated in this contract?",
+    "Can this contract be terminated for convenience, and under what conditions?",
+    "Does the licensee's affiliates have any licensing rights under this contract?",
+    "Does this contract include any right of first refusal, right of first offer, or right of first negotiation?",
+    "Does this contract include any volume restrictions?",
+    "Does this contract provide for joint intellectual property ownership?",
+    "How is intellectual property ownership assigned in this contract?",
+    "Is there a cap on liability under this contract?",
+    "Is there a clause preventing the solicitation of customers in this contract?",
+    "Is there a clause preventing the solicitation of employees in this contract?",
+    "Is there a covenant not to sue included in this contract?",
+    "Is there a minimum commitment required under this contract?",
+    "Is there a most favored nation clause in this contract?",
+    "Is there a non-compete clause in this contract?",
+    "Is there a non-disparagement clause in this contract?",
+    "Is there an anti-assignment clause in this contract?",
+    "Is there uncapped liability under this contract?",
+    "What are the insurance requirements under this contract?",
+    "What happens in the event of a change of control of one of the parties in this contract?",
+    "What is the duration of any warranties provided in this contract?",
+    "What is the governing law for this contract?",
+    "What is the notice period required to terminate the renewal?",
+    "What is the renewal term for this contract?"
+  ]
+}

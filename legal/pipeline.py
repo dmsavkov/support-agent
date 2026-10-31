@@ -189,5 +189,8 @@ def run_arm(arm_name: str, queries: list[Query], documents: dict[str, str], lang
     rows = []
     for query in queries:
         doc_chunks = grouped.get(query.file_path, [])
-        rows.append(score_query(query, ranked.get(query.qid, []), doc_chunks))
+        row = score_query(query, ranked.get(query.qid, []), doc_chunks)
+        row["short_doc"] = query.short_doc
+        row["language"] = lang
+        rows.append(row)
     return {"arm": arm_name, "language": lang, "n_chunks": len(chunks), "rows": rows, "llm_calls": 0}

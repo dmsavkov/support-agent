@@ -1,0 +1,13 @@
+{
+  "model": "intfloat/multilingual-e5-large",
+  "llm_calls": 0,
+  "query_raw": "What are the exceptions to the non-compete?",
+  "passage_raw": "Nothing in this Section shall prevent the Seller from owning securities.",
+  "query_sent": "query: What are the exceptions to the non-compete?",
+  "passage_sent": "passage: Nothing in this Section shall prevent the Seller from owning securities.",
+  "query_sent_twice": "query: What are the exceptions to the non-compete?",
+  "doubled": false,
+  "query_dim": 1024,
+  "passage_dim": 1024,
+  "cosine": 0.7455
+}

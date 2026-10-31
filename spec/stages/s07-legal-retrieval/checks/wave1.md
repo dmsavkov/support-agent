@@ -1,0 +1,38 @@
+# Wave-1 BM25
+
+Order: val80 English reference, shared index, n=80: FC4 25, FC2 24, ok 15, FC5 8, FC6 6, FC1 1. FC4 and FC2 are tied, so B3 (clause, max 2000) and B1 (longer windows) are the boundary arms, and C1 is the wrong-clause arm. D3/D4 are not in this table. Recall is character recall@64, in percent. Russian rows drop short documents (CUAD n=19, all n=39).
+
+## Why
+
+Reference precision@64 stays at 0.10–1.03, and mean retrieved tokens stay near 6–7k. The metric is not swallowing whole documents.
+
+B1-2000 raises English all-set recall from 33.5 to 67.6. Privacy reaches 100 on n=20 because a 2000-character window plus 64 hits covers those short policies (mean retrieved tokens 23,678). Precision stays at 1.14, so the gain is coverage, not a double-counted score.
+
+B3-2000 moves the same way (all-set 60.7) with tokens near 20k. It is the clause chunker, not a second copy of B1: MAUD, which has headings (mean 62 per mini doc), goes 5.9 → 15.9, while B1-2000 on MAUD is 17.0.
+
+C1-path keeps tokens near 6k, so it is not a bigger chunk. English all-set recall goes 33.5 → 62.0, and MAUD goes 5.9 → 38.3. The prefix is the filename title plus the heading path when the parser finds one. Twelve of 18 ContractNLI mini docs and 12 of 29 CUAD mini docs have no detected heading, so on those files the only new text is the title. Russian CUAD goes the other way, 47.1 → 38.4, while Russian ContractNLI goes 55.1 → 83.4.
+
+D6-doc1 is the largest English gain (all-set 86.5). Only 1 of 80 reference queries had no gold-document chunk in the top 64, so the reference usually sees the right document and then fills the rest of the list from other documents. Routing spends all 64 slots inside the document picked from the text before `;`. Privacy precision rises to 6.04 because the chosen document is short (mean tokens 4,077), not because overlaps are counted twice.
+
+B2-500 is below the reference on the English all-set (29.4 vs 33.5).
+
+Russian stems beat raw forms on this split: CUAD 47.1 vs 27.3, ContractNLI 55.1 vs 52.0. Lemmas match stems on ContractNLI (55.5) and trail them on CUAD (41.0 vs 47.1) at n=19.
+
+| Arm | Lang | privacy | contractnli | maud | cuad | all |
+|---|---|---|---|---|---|---|
+| reference | en | 30.2 | 63.0 | 5.9 | 62.8 | 33.5 |
+| B3-2000 | en | 98.1 | 80.0 | 15.9 | 90.4 | 60.7 |
+| C1-path | en | 56.0 | 89.9 | 38.3 | 77.7 | 62.0 |
+| B1-1000 | en | 69.2 | 75.5 | 9.4 | 68.8 | 52.5 |
+| B1-2000 | en | 100.0 | 95.0 | 17.0 | 90.6 | 67.6 |
+| B2-500 | en | 25.3 | 63.1 | 3.3 | 49.8 | 29.4 |
+| D6-doc1 | en | 100.0 | 95.0 | 57.8 | 93.2 | 86.5 |
+| reference | ru |  | 55.1 |  | 47.1 | 48.0 |
+| B3-2000 | ru |  | 92.7 |  | 63.8 | 71.8 |
+| C1-path | ru |  | 83.4 |  | 38.4 | 57.5 |
+| B1-1000 | ru |  | 79.4 |  | 57.5 | 64.8 |
+| B1-2000 | ru |  | 89.5 |  | 74.4 | 75.1 |
+| B2-500 | ru |  | 53.7 |  | 36.1 | 42.1 |
+| D6-doc1 | ru |  | 100.0 |  | 82.0 | 91.2 |
+| D2-raw | ru |  | 52.0 |  | 27.3 | 35.1 |
+| D2-lemma | ru |  | 55.5 |  | 41.0 | 48.2 |
