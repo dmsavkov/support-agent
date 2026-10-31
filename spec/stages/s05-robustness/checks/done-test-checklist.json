@@ -35,7 +35,7 @@
       "id": "5",
       "text": "Stability matrix view",
       "status": true,
-      "evidence": "checks/stability-matrix.md"
+      "evidence": "checks/stability-matrix.md (deletion headline = mean recall_at_k=0.000)"
     },
     {
       "id": "6",
