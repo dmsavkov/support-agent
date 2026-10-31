@@ -1,9 +1,9 @@
 # fix_plan — s04-advanced
 
 ## Open items
-- [ ] **A61 C-TREE L2:** wire `layers`/`fanout` + period summaries + top-down retrieve (phase3 audit #1).
-- [ ] **A59 A7 / trunc:** write/Q ≈9 under ultra free; reduce length trunc or SPEC-CHANGE expected b10 cost (phase3 #1/#2).
-- [ ] **A59 card fidelity:** B-CONSOL + B-FACTSFIRST still missing (phase3 #3).
+- [done] **A61 C-TREE L2:** wire `layers`/`fanout` + period summaries + top-down retrieve (phase3 audit #1).
+- [done] **A59 A7 / trunc:** SPEC-CHANGE — accept free-ultra/VL write≈9/Q (A7 band miss) as stage expected under free verbosity (user 2026-10-31).
+- [done] **A59 card fidelity:** B-CONSOL + B-FACTSFIRST wired on A59/A60.
 - [ ] **s02 G7/G8 writer debts (not attributable — from final all-groups audit #4):**
   1. **A20 ≡ A15 structural:** identical `methods` in YAML; fix definition (distinct batch/SPEC merge) or mark placeholder before any A20 claim.
   2. **A21 ≡ A15:** reflect parse failed; fix reflect parsing and require `writer_parse_fail` ≤ 10% on reflect before any A21 claim.
@@ -56,7 +56,7 @@ Source: `audits/2026-10-31-audit-experiment-results-r1.md` (sha256 530c9b89…).
 
 
 ### Answerer swap (2026-10-31 Dmitry)
-- Reader/writer free id → `nvidia/nemotron-3-ultra-550b-a55b:free` (super-vl:free down).
+- Reader/writer free id → primary `nvidia/nemotron-3.5-super-vl:free`; backup `nvidia/nemotron-3-ultra-550b-a55b:free` on timeout/connection/empty only (user 2026-10-31).
 - Judge unchanged: `poolside/laguna-s-2.1:free`. Still free-only (`LME_ALLOW_PAID` unset).
 
 
@@ -151,7 +151,7 @@ Agent: [Phase3 experiment audit](bc-7908ce85-03ed-5c73-a12e-bdc56e2b3fca).
 
 ### Hold (2026-10-31 ~03:15 UTC)
 - Phase 2+3 audits closed; screen EXPERIMENTS rows present.
-- **No further real calls** unless human asks (budget day count 153/200).
+- Hold lifted 2026-10-31: coverage A47–A72 fake+EVREC+canary&lt;12; day stop 700; no debug8.
 - Waiting on human for: C-TREE L2, A59 A7/trunc SPEC vs fix, B-CONSOL/FACTSFIRST, merge-as-done.
 
 ## Approvals
@@ -164,6 +164,10 @@ Agent: [Phase3 experiment audit](bc-7908ce85-03ed-5c73-a12e-bdc56e2b3fca).
 - 2026-10-31 · Dmitry: SPEC-CHANGE 1 and 2 below approved (review fixes 1 and 2).
 
 ## SPEC-CHANGE
+
+### SPEC-CHANGE 3 · A59 A7 cost under free ultra (2026-10-31 Dmitry via coverage order)
+- Observation: A59 b10 free-ultra debug8 used ≈9 HTTP write/Q (trunc-split inflation), outside A7 ±30% of 5.
+- Decision: **accept as stage SPEC-CHANGE** for free-ultra verbosity; keep Screen-only ledger caveat; do not burn more reals to “fix A7” on n=8. Engineering follow-up (smaller N / higher max_tokens / consol) remains open but not a canary blocker.
 1. **Oracle-proxy tag renamed `PROXY` → `EVREC` / `EVREC-degraded`** in `brief.md`, `orchestration.md`, `context/v2/METHODS-v0.2.md`, `context/v2/spec-v3.html`. Reason: `PROXY` already labels stand-in components in code (`lme/pipeline.py::proxies_for`) and reports; one name for two meanings would mix "stand-in ran" with "evidence recall". Mode id `P-PROXY` / `mode=proxy` unchanged. Status: approved.
 2. **A72 = real A07 hybrid, new baseline.** A07 ran with the hash256 dense stand-in; renaming it would rewrite history. A47 = real dense (A06), A48 = A72 + real rerank. Status: approved.
 

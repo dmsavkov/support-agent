@@ -178,6 +178,9 @@ class FakeLLM:
     def _write_text(self, user: str) -> str:
         if "Consolidate the facts" in user or "higher-level notes" in user:
             return '{"notes":[{"text":"User has several recorded preferences and events."}]}'
+        if "Summarize each period" in user or "<period id=" in user:
+            ids = re.findall(r'<period id="([^"]+)"', user)
+            return json.dumps({"periods": {pid: f"Fake period summary for {pid}." for pid in ids}})
         if "Summarize the session" in user or "Summarize each session" in user:
             if "<session id=" in user:
                 ids = re.findall(r'<session id="([^"]+)"', user)
@@ -195,15 +198,22 @@ class FakeLLM:
                             "turns": [0],
                             "event_date": None,
                             "entities": ["user"],
+                            "subject": "user",
+                            "attribute": "detail",
                         }
                     ]
                 }
                 for sid in ids
             }
             return json.dumps({"sessions": sessions})
-        return '{"facts":[{"text":"User mentioned a fake detail.","turns":[0],"event_date":null,"entities":["user"]}]}'
+        return (
+            '{"facts":[{"text":"User mentioned a fake detail.","turns":[0],'
+            '"event_date":null,"entities":["user"],"subject":"user","attribute":"detail"}]}'
+        )
 
     def _query_text(self, user: str) -> str:
+        if "Classify the user question" in user:
+            return "single-session-user"
         if "JSON list of 3 strings" in user:
             return '["q1","q2","q3"]'
         if "JSON list of strings" in user:
@@ -215,6 +225,8 @@ class FakeLLM:
             return user.split("<memory>")[-1].split("</memory>")[0].strip() or "none"
         if "2-3 sentences" in user:
             return "I once said a plausible fake answer in chat."
+        if "step-back" in user.lower() or "more abstract" in user.lower():
+            return "what general facts has the user mentioned?"
         return "fake search query"
 
 
@@ -228,6 +240,7 @@ class OpenRouterLLM:
         cache_dir: Path | None = None,
         setting: str | None = None,
         prompt_version: str = PROMPT_VERSION_DEFAULT,
+        default_fallbacks: list[str] | None = None,
     ) -> None:
         if not api_key:
             raise LLMCallError("OPENROUTER_API_KEY is not set")
@@ -242,6 +255,8 @@ class OpenRouterLLM:
         self.real_calls_by_role = budget.real_calls_by_role
         self.http_calls = 0
         self.call_log: list[CallRecord] = []
+        # Applied when chat(..., fallbacks=None) — covers write/query which omit the kwarg.
+        self.default_fallbacks = list(default_fallbacks or [])
         # Paid models are opt-in (LME_ALLOW_PAID=1). Default stays on :free routes only.
         self.allow_paid = os.environ.get("LME_ALLOW_PAID", "").strip() in {"1", "true", "yes"}
         self.client = OpenAI(
@@ -301,13 +316,16 @@ class OpenRouterLLM:
         read_from_cache = role in {"write", "query"} or (replay and role in {"write", "query", "read", "judge"})
         # Write all roles so a later replay can hit; gate still does not read read/judge.
         write_to_cache = role in {"write", "query", "read", "judge"}
-        models = _filter_models([model, *(fallbacks or [])], allow_paid=self.allow_paid)
+        # Explicit fallbacks=... wins; None → client default (writer/query path).
+        fb = self.default_fallbacks if fallbacks is None else list(fallbacks)
+        models = _filter_models([model, *fb], allow_paid=self.allow_paid)
         if not models:
             raise LLMCallError(
                 f"no allowed models for {model!r} (set LME_ALLOW_PAID=1 to use paid fallbacks)"
             )
         last_error: Exception | None = None
-        for candidate in models:
+        for index, candidate in enumerate(models):
+            has_more = index + 1 < len(models)
             cache_path = self._cache_path(
                 model=candidate,
                 role=role,
@@ -354,7 +372,17 @@ class OpenRouterLLM:
             if replay and read_from_cache:
                 raise ReplayMiss(f"cache miss role={role} model={candidate}")
             try:
-                result = self._call(candidate, messages, max_tokens, temp, seed=seed, role=role)
+                # When a free backup remains, bail after 1–2 timeouts so VL hangs
+                # do not burn minutes before ultra:free (global primary/backup rule).
+                result = self._call(
+                    candidate,
+                    messages,
+                    max_tokens,
+                    temp,
+                    seed=seed,
+                    role=role,
+                    has_more_models=has_more,
+                )
                 result.role = role
                 result.max_tokens = max_tokens
                 if (
@@ -405,6 +433,8 @@ class OpenRouterLLM:
                 last_error = exc
                 if not _fallbackable(exc):
                     raise
+                if has_more:
+                    print(f"llm {candidate} fallbackable: {exc}; try next model", flush=True)
         raise LLMCallError(f"all models failed: {last_error}")
 
     def _call(
@@ -416,11 +446,14 @@ class OpenRouterLLM:
         *,
         seed: int | None,
         role: str = "",
+        has_more_models: bool = False,
     ) -> LLMResult:
         delay = 1.0
         last: Exception | None = None
         # Free routes: stay on the same id and wait out per-min 429s (do not jump to paid).
+        # Transport failures with a backup available: short retry then fall through.
         attempts = 10 if ":free" in model else 4
+        transport_attempts = 2 if has_more_models else attempts
         for _attempt in range(attempts):
             _pace_free_route(model)
             self.budget.before_call()
@@ -433,7 +466,7 @@ class OpenRouterLLM:
                     f"llm {model} {type(exc).__name__} attempt={_attempt+1}/{attempts}; sleep {delay:.0f}s",
                     flush=True,
                 )
-                if _attempt + 1 >= attempts:
+                if _attempt + 1 >= transport_attempts:
                     raise LLMCallError(str(exc)) from exc
                 time.sleep(delay)
                 delay = min(delay * 2, 30.0)
@@ -476,7 +509,7 @@ class OpenRouterLLM:
             choices = getattr(response, "choices", None) or []
             if not choices:
                 last = LLMCallError(f"empty choices from {model}")
-                if _attempt + 1 >= attempts:
+                if _attempt + 1 >= transport_attempts:
                     raise last
                 time.sleep(delay)
                 delay = min(delay * 2, 30.0)

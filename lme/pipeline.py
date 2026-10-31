@@ -53,6 +53,11 @@ def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
     is_crud = write in {"B-CRUD", "B-CRUD+B-VALIDITY"} or (methods.get("validity") and write == "B-CRUD")
     if store == "C-TREE" or methods.get("tree"):
         write_calls = (n_sessions + batch_n - 1) // batch_n
+        layers = int(methods.get("layers") or 1)
+        if layers >= 2:
+            fanout = max(2, int(methods.get("fanout") or 8))
+            n_periods = (n_sessions + fanout - 1) // fanout
+            write_calls += (n_periods + batch_n - 1) // batch_n
     elif write == "B-STOREALL" and unit in {"A-SESSION", "A-ROUND", "A-TURN"}:
         write_calls = 0
     elif is_crud:
@@ -217,6 +222,122 @@ def _table_retrieve(items: list[MemoryItem], plan_queries: list[str], date_range
     return scored[:k]
 
 
+def _tree_retrieve(
+    index: ItemIndex,
+    plan,
+    *,
+    items: list[MemoryItem],
+    k: int,
+    pool: int,
+    top_p: int,
+    layers: int,
+    root: Path,
+) -> list[tuple[str, float]]:
+    """C-TREE v0.2: top-p periods → sessions inside → raw leaves; L1-only falls back to dense."""
+    if int(layers or 1) < 2:
+        return retrieve(index, plan, store="C-DENSE", rank="E-TOPK", k=pool, pool=pool, root=root)
+
+    periods = [it for it in items if (it.meta or {}).get("level") == 2]
+    session_sums = [it for it in items if (it.meta or {}).get("level") == 1]
+    leaves = [it for it in items if (it.meta or {}).get("level") == 0]
+    if not periods:
+        return retrieve(index, plan, store="C-DENSE", rank="E-TOPK", k=pool, pool=pool, root=root)
+
+    period_index = ItemIndex(periods, embedder=index.embedder)
+    top_periods = retrieve(
+        period_index, plan, store="C-DENSE", rank="E-TOPK", k=max(1, top_p), pool=max(1, top_p), root=root
+    )
+    allowed_sessions: set[str] = set()
+    for item_id, _score in top_periods:
+        for it in periods:
+            if it.item_id == item_id:
+                for sid in (it.meta or {}).get("child_session_ids") or []:
+                    allowed_sessions.add(str(sid))
+    scoped_sums = [it for it in session_sums if it.session_id in allowed_sessions] or session_sums
+    sum_index = ItemIndex(scoped_sums, embedder=index.embedder)
+    top_sums = retrieve(
+        sum_index, plan, store="C-DENSE", rank="E-TOPK", k=max(k, 5), pool=max(pool, 5), root=root
+    )
+    chosen_sessions = {it.session_id for it in scoped_sums if any(it.item_id == sid for sid, _ in top_sums)}
+    if not chosen_sessions:
+        chosen_sessions = {sid for sid, _ in top_sums}  # unused; keep leaves path robust
+        chosen_sessions = {
+            it.session_id for it in scoped_sums if any(pid == it.item_id for pid, _ in top_sums)
+        }
+    scoped_leaves = [it for it in leaves if it.session_id in chosen_sessions] or leaves
+    # Prefer session summaries + their raw leaves in the ranked pool.
+    ranked: list[tuple[str, float]] = list(top_sums)
+    seen = {item_id for item_id, _ in ranked}
+    leaf_index = ItemIndex(scoped_leaves, embedder=index.embedder)
+    for item_id, score in retrieve(
+        leaf_index, plan, store="C-DENSE", rank="E-TOPK", k=pool, pool=pool, root=root
+    ):
+        if item_id not in seen:
+            ranked.append((item_id, score))
+            seen.add(item_id)
+    return ranked[:pool]
+
+
+def _facts_first_retrieve(
+    index: ItemIndex,
+    plan,
+    *,
+    items: list[MemoryItem],
+    store: str,
+    rank: str,
+    k: int,
+    pool: int,
+    theta: float,
+    raw_k: int,
+    mmr_lambda: float,
+    rrf_k: int,
+    rerank_backend: str,
+    root: Path,
+) -> list[tuple[str, float]]:
+    """B-FACTSFIRST: retrieve facts; if empty or top score < θ, add raw turns."""
+    facts = [it for it in items if it.kind in {"fact", "kv"}]
+    raw = [it for it in items if it.kind not in {"fact", "kv", "period", "summary"}]
+    fact_ranked: list[tuple[str, float]] = []
+    if facts:
+        fact_index = ItemIndex(facts, embedder=index.embedder)
+        fact_ranked = retrieve(
+            fact_index,
+            plan,
+            store=store,
+            rank=rank,
+            k=pool if rank in {"E-TOPK", "E-RRF", ""} or rank is None else k,
+            pool=pool,
+            mmr_lambda=mmr_lambda,
+            rrf_k=rrf_k,
+            rerank_backend=rerank_backend,
+            root=root,
+        )
+    top = fact_ranked[0][1] if fact_ranked else 0.0
+    need_raw = (not fact_ranked) or float(top) < float(theta)
+    if not need_raw or not raw:
+        return fact_ranked[:pool]
+    raw_index = ItemIndex(raw, embedder=index.embedder)
+    raw_ranked = retrieve(
+        raw_index,
+        plan,
+        store=store,
+        rank=rank,
+        k=raw_k,
+        pool=max(pool, raw_k),
+        mmr_lambda=mmr_lambda,
+        rrf_k=rrf_k,
+        rerank_backend=rerank_backend,
+        root=root,
+    )
+    merged = list(fact_ranked)
+    seen = {item_id for item_id, _ in merged}
+    for item_id, score in raw_ranked:
+        if item_id not in seen:
+            merged.append((item_id, score))
+            seen.add(item_id)
+    return merged[:pool]
+
+
 def _normalize_rrf_confidence(scores: dict[str, float], *, n_lists: int = 2, rrf_k: int = 60) -> float:
     """T11: RRF raw max is n_lists/(rrf_k+1); normalize so a perfect top hit is 1.0."""
     if not scores:
@@ -340,9 +461,34 @@ def run_pipeline(
     elif store == "C-TABLE":
         ranked_pool = _table_retrieve(index.items, list(plan.queries), plan.date_range, k=pool)
     elif store == "C-TREE":
-        ranked_pool = retrieve(index, plan, store="C-DENSE", rank="E-TOPK", k=pool, pool=pool, root=root)
+        ranked_pool = _tree_retrieve(
+            index,
+            plan,
+            items=list(archival if archival else items),
+            k=k,
+            pool=pool,
+            top_p=int(methods.get("tree_top_p") or 2),
+            layers=int(methods.get("layers") or 1),
+            root=root,
+        )
     elif store == "C-TIERS":
         ranked_pool = retrieve(index, plan, store="C-HYBRID", rank="E-RRF", k=pool, pool=pool, root=root)
+    elif methods.get("facts_first") or methods.get("factsfirst"):
+        ranked_pool = _facts_first_retrieve(
+            index,
+            plan,
+            items=list(archival if archival else items),
+            store=store,
+            rank=rank,
+            k=k,
+            pool=pool,
+            theta=float(methods.get("facts_theta") or 0.05),
+            raw_k=int(methods.get("facts_raw_k") or 5),
+            mmr_lambda=float(methods.get("mmr_lambda") or 0.7),
+            rrf_k=int(methods.get("rrf_k") or 60),
+            rerank_backend=str(methods.get("rerank_backend") or "overlap"),
+            root=root,
+        )
     else:
         ranked_pool = retrieve(
             index,

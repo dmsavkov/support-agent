@@ -1,6 +1,6 @@
 arch: A61
 parent: A72
-prediction: L1 session-summary tree only (layers/fanout unused); not METHODS C-TREE v0.2.
+prediction: C-TREE v0.2 2-layer (L1 session + L2 period fanout=8, top-down retrieve).
 data:
   setting: s
 budget:
@@ -14,6 +14,7 @@ methods:
   batch_n: 10
   fanout: 8
   layers: 2
+  tree_top_p: 2
   rank: E-RRF
   k: 5
   pool: 50

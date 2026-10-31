@@ -21,18 +21,20 @@ budget:
   approvals_file: results/lme/_budget/approvals.json
   temperature: 0
 reader:
-  # 2026-10-31: switched from nemotron-3.5-super-vl:free (OpenRouter route down).
-  model: nvidia/nemotron-3-ultra-550b-a55b:free
-  # Ultra free often spends tokens on hidden reasoning; keep headroom for ANSWER:.
+  # Global (2026-10-31): primary = nemotron-3.5-super-vl:free; ultra:free only when
+  # VL times out / connection fails / empty response. Per-min 429 stays on the same id (T18).
+  model: nvidia/nemotron-3.5-super-vl:free
+  # Keep headroom: VL and ultra free can spend tokens on hidden reasoning before ANSWER:.
   max_tokens: 1200
-  # Paid ids below are ignored unless LME_ALLOW_PAID=1. Default runs are free-only;
-  # free per-min 429 waits on the same :free id (T18), it does not switch to paid.
+  # Paid ids below are ignored unless LME_ALLOW_PAID=1. Default runs are free-only.
   fallbacks:
+    - nvidia/nemotron-3-ultra-550b-a55b:free
     - nvidia/nemotron-3-ultra-550b-a55b
 writer:
-  model: nvidia/nemotron-3-ultra-550b-a55b:free
+  model: nvidia/nemotron-3.5-super-vl:free
   max_tokens: 8000
   fallbacks:
+    - nvidia/nemotron-3-ultra-550b-a55b:free
     - nvidia/nemotron-3-ultra-550b-a55b
 query:
   max_tokens: 400

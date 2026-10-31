@@ -1,9 +1,10 @@
 {
-  "note": "Post 00:00 UTC 2026-10-31: \u2264+200 real from new-day baseline 0 + canaries",
-  "post_midnight_day": "2026-10-31",
-  "post_midnight_baseline": 0,
-  "post_midnight_max_additional": 200,
-  "hard_stop_at": 200,
-  "canaries_ok": true,
-  "approvals_today": 200
+  "note": "User 2026-10-31: cover A47\u2013A72 fake+EVREC+canary(<12); skip A60 canary; stop at 700 day calls; no debug8",
+  "day": "2026-10-31",
+  "hard_stop_at": 700,
+  "canary_max_estimate": 12,
+  "skip_canary": [
+    "A60"
+  ],
+  "no_debug8": true
 }

@@ -1,9 +1,11 @@
-"""H-CLS-RULES and H-ROUTE branch overlays (D5). Methods never read gold question_type."""
+"""H-CLS-RULES / H-CLS-LLM and H-ROUTE branch overlays (D5). Methods never read gold question_type."""
 
 from __future__ import annotations
 
 import re
 from copy import deepcopy
+
+from lme.prompts import CLASSIFY_V1
 
 # Gold LongMemEval tags → route labels used in METHODS H-ROUTE.
 GOLD_TO_ROUTE = {
@@ -22,6 +24,11 @@ ROUTE_LABELS = (
     "preference",
     "single-session-user",
     "single-session-assistant",
+)
+
+_LABEL_RE = re.compile(
+    r"(temporal|multi-session|knowledge-update|preference|single-session-user|single-session-assistant)",
+    re.I,
 )
 
 # First-match keyword rules (METHODS H-CLS-RULES). Question text only.
@@ -63,6 +70,31 @@ def classify_rules(question: str) -> str:
         if pattern.search(text):
             return label
     return "single-session-user"
+
+
+def classify_llm(
+    llm,
+    question: str,
+    *,
+    model: str,
+    max_tokens: int = 20,
+    temperature: float = 0.0,
+) -> str:
+    """H-CLS-LLM: CLASSIFY_V1 → one ROUTE_LABELS value (+1 call)."""
+    prompt = CLASSIFY_V1.format(question=question or "")
+    result = llm.chat(
+        [{"role": "user", "content": prompt}],
+        model=model,
+        max_tokens=max_tokens,
+        role="query",
+        temperature=temperature,
+    )
+    text = (result.text or "").strip().lower()
+    match = _LABEL_RE.search(text.replace("_", "-"))
+    if match:
+        return match.group(1).lower()
+    # Fall back to rules if the model returns garbage.
+    return classify_rules(question)
 
 
 def branch_overrides(route_label: str) -> dict:

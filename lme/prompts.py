@@ -74,13 +74,15 @@ EXTRACT_V1 = (
     "Extract atomic facts about the user and about what the assistant told the user from the conversation below. "
     "Each fact must be one standalone sentence (resolve pronouns), include names, numbers and places exactly, "
     "and convert relative dates using the session date. Ignore small talk. "
-    "Return JSON: {{\"facts\": [{{\"text\": str, \"turns\": [int], \"event_date\": \"YYYY-MM-DD\" or null, \"entities\": [str]}}]}}.\n\n"
+    "Return JSON: {{\"facts\": [{{\"text\": str, \"turns\": [int], \"event_date\": \"YYYY-MM-DD\" or null, "
+    "\"entities\": [str], \"subject\": str, \"attribute\": str}}]}}.\n\n"
     "Session date: {session_date}\n<conversation>\n{turns_numbered}\n</conversation>"
 )
 
 BATCH_EXTRACT_V1 = (
     "Extract atomic facts from each session below. "
-    "Return JSON: {{\"sessions\": {{\"<id>\": {{\"facts\": [{{\"text\": str, \"turns\": [int], \"event_date\": str or null, \"entities\": [str]}}]}}}}}}.\n\n"
+    "Return JSON: {{\"sessions\": {{\"<id>\": {{\"facts\": [{{\"text\": str, \"turns\": [int], \"event_date\": str or null, "
+    "\"entities\": [str], \"subject\": str, \"attribute\": str}}]}}}}}}.\n\n"
     "{sessions}"
 )
 
@@ -95,6 +97,26 @@ CRUD_V1 = (
 REWRITE_V1 = (
     "Rewrite the question as one search query for finding relevant past conversation records. "
     "Keep names, objects and time words. Do not answer it. Output only the query.\n\nQuestion: {question}"
+)
+
+STEPBACK_V1 = (
+    "Rewrite the question as a more abstract step-back question that would help find the right "
+    "past conversations (higher-level concept, not the final answer). "
+    "Output only the step-back question.\n\nQuestion: {question}"
+)
+
+CLASSIFY_V1 = (
+    "Classify the user question into exactly one label from: "
+    "temporal, multi-session, knowledge-update, preference, "
+    "single-session-user, single-session-assistant.\n"
+    "Examples (not from the eval set):\n"
+    "- temporal: How many weeks after the flu did I start jogging?\n"
+    "- multi-session: How many plants did I plant in total?\n"
+    "- knowledge-update: What is my current phone number?\n"
+    "- preference: Any tips for a trip to Denver?\n"
+    "- single-session-assistant: What did you recommend for my backache?\n"
+    "- single-session-user: Where did I meet Sophia?\n"
+    "Reply with only the label.\n\nQuestion: {question}"
 )
 
 DECOMP_V1 = (

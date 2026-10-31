@@ -1,0 +1,21 @@
+arch: A53
+parent: A72
+prediction: H-CLS-RULES + H-ROUTE predicted-label routing (D5 step 2).
+data:
+  setting: s
+budget:
+  max_calls: 20
+routing:
+  rules: true
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed

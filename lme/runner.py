@@ -207,6 +207,12 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
 
     n_sessions = len(pairs[0][0].sessions) if pairs else 0
     estimated = estimate_calls(methods, n_sessions, n_questions=len(pairs))
+    routing_cfg_est = dict(cfg.get("routing") or {})
+    # H-CLS-LLM is +1 call/Q (always, or only on rules-default when llm_fallback).
+    if routing_cfg_est.get("llm"):
+        estimated += len(pairs)
+    elif routing_cfg_est.get("llm_fallback"):
+        estimated += max(1, len(pairs) // 3)  # rough: ~1/3 hit default branch
     print(
         f"estimate_calls={estimated} setting={cfg['data']['setting']} sessions≈{n_sessions} "
         f"cache={cache_key_prefix(cfg)}",
@@ -235,6 +241,8 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         if mode in {"fake", "proxy"}:
             llm = FakeLLM()
         else:
+            # Writer/query chat() omit fallbacks=; client default covers VL→ultra backup.
+            writer_fb = list(cfg["writer"].get("fallbacks") or [])
             llm = OpenRouterLLM(
                 api_key=os.environ.get("OPENROUTER_API_KEY", ""),
                 budget=budget,
@@ -242,6 +250,7 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                 cache_dir=cache_dir,
                 setting=cfg["data"]["setting"],
                 prompt_version=prompt_version,
+                default_fallbacks=writer_fb,
             )
     accounted = _AccountingLLM(llm)
     llm = accounted
@@ -265,6 +274,7 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
     # P-PROXY: LLM write/query/compact/SC without a replay cache → EVREC-degraded.
     write_m = methods.get("write") or "B-STOREALL"
     query_m = methods.get("query") or "D-RAW"
+    routing_cfg = dict(cfg.get("routing") or {})
     evrec_degraded = mode == "proxy" and (
         write_m != "B-STOREALL"
         or query_m != "D-RAW"
@@ -272,11 +282,12 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         or methods.get("answer") == "G-SC"
         or methods.get("store") == "C-TREE"
         or bool(methods.get("tree"))
+        or bool(routing_cfg.get("llm"))
+        or bool(routing_cfg.get("llm_fallback"))
     )
     source_tag = None
     if mode == "proxy":
         source_tag = "EVREC-degraded" if evrec_degraded else "EVREC"
-    routing_cfg = dict(cfg.get("routing") or {})
     if routing_cfg.get("oracle"):
         source_tag = "ORACLE"
     # G-CALIB (A64): verbal confidence + threshold abstention.
@@ -299,10 +310,32 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
             if routing_cfg.get("oracle"):
                 route_label = gold_to_route_label(gold.question_type)
                 q_methods = apply_route(methods, route_label)
+            elif routing_cfg.get("llm"):
+                from lme.route import classify_llm
+
+                route_label = classify_llm(
+                    llm,
+                    public.question,
+                    model=cfg["reader"]["model"],
+                    max_tokens=int(cfg["query"]["max_tokens"]),
+                    temperature=float(cfg["budget"]["temperature"]),
+                )
+                q_methods = apply_route(methods, route_label)
             elif routing_cfg.get("rules"):
                 from lme.route import classify_rules
 
                 route_label = classify_rules(public.question)
+                # Optional: H-CLS-LLM only when rules hit the default branch.
+                if routing_cfg.get("llm_fallback") and route_label == "single-session-user":
+                    from lme.route import classify_llm
+
+                    route_label = classify_llm(
+                        llm,
+                        public.question,
+                        model=cfg["reader"]["model"],
+                        max_tokens=int(cfg["query"]["max_tokens"]),
+                        temperature=float(cfg["budget"]["temperature"]),
+                    )
                 q_methods = apply_route(methods, route_label)
             pipe = run_pipeline(
                 llm,

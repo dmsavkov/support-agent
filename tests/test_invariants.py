@@ -133,6 +133,9 @@ def test_429_does_not_fallback():
 
     assert not _fallbackable(LLMCallError("429 free-models-per-min"))
     assert _fallbackable(LLMCallError("401 unauthorized"))
+    # Global VL→ultra backup: timeout / empty response may switch free models.
+    assert _fallbackable(LLMCallError("Request timed out."))
+    assert _fallbackable(LLMCallError("empty choices from nvidia/nemotron-3.5-super-vl:free"))
 
 
 def test_rrf_confidence_in_unit_range():
