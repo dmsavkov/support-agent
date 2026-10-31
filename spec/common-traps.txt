@@ -2,5 +2,5 @@
 - Given that the most work happens in the cloud i need to be able to get external files with high recall - so we shouldn't ignore the git too much.
 - If it's said you have to use a subagent - actually do that, and get it answer and make with this answer what you should do with it! Budget or speed aren't good reasons to skip it - unless user specifically tells you the opposite for some specific case!
 - Create nudges for yourself (e.g. every 25 minutes) to ensure the work doesn't stall and we keep iterating. 
-- By default (31.10 onward) we are using poolside/laguna-s-2.1:free as a jduge and nvidia/nemotron-3.5-super-vl:free as an answerer.
+- By default (01.11 onward) we are using google/gemma-4-31b-it:free as a judge and nvidia/nemotron-3.5-super-vl:free as an answerer (Laguna free was removed from OpenRouter).
 - Never using paid models unless it is explicitly told by the user in the chat (in a file isn't enough!). When unceratin - ask directly for a clarification!
