@@ -40,13 +40,13 @@ query:
   max_tokens: 400
 
 judge:
-  # Free judge. poolside/laguna-s-2.1:free was removed from OpenRouter (2026-10-31);
-  # s05 mid-stage switch to Gemma 4 31B IT free. Paid laguna kept as opt-in only.
-  # A fallback must not switch to a smaller model or to the reader.
-  model: google/gemma-4-31b-it:free
+  # Free judge. poolside/laguna-s-2.1:free was removed from OpenRouter (2026-10-31).
+  # gemma-4-31b-it:free rate-limits hard on the shared free pool; prefer 26b-a4b.
+  # Paid laguna kept as opt-in only. Fallback must not swap with the reader.
+  model: google/gemma-4-26b-a4b-it:free
   max_tokens: 10
   fallbacks:
-    - google/gemma-4-26b-a4b-it:free
+    - google/gemma-4-31b-it:free
     - poolside/laguna-s-2.1
 prompts:
   reader: INSTR_DIRECT_V1

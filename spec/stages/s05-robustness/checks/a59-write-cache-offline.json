@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "qid": "3d86fd0a",
+      "base_batch_match": true,
+      "survivor_extract_match": true,
+      "n_clean_sessions": 55,
+      "n_dist_sessions": 56,
+      "n_windows_clean": 6,
+      "n_windows_dist": 7
+    },
+    {
+      "qid": "70b3e69b",
+      "base_batch_match": true,
+      "survivor_extract_match": true,
+      "n_clean_sessions": 48,
+      "n_dist_sessions": 49,
+      "n_windows_clean": 5,
+      "n_windows_dist": 6
+    },
+    {
+      "qid": "a89d7624",
+      "base_batch_match": true,
+      "survivor_extract_match": true,
+      "n_clean_sessions": 49,
+      "n_dist_sessions": 50,
+      "n_windows_clean": 5,
+      "n_windows_dist": 6
+    }
+  ],
+  "pass": true
+}
