@@ -1,9 +1,9 @@
 {
-  "note": "Until 00:00 UTC: use remaining day budget. After reset: max +200 real + canaries only.",
-  "pre_midnight": "work hard; no artificial +200 from 610",
-  "post_midnight_baseline": null,
+  "note": "Post 00:00 UTC 2026-10-31: \u2264+200 real from new-day baseline 0 + canaries",
+  "post_midnight_day": "2026-10-31",
+  "post_midnight_baseline": 0,
   "post_midnight_max_additional": 200,
+  "hard_stop_at": 200,
   "canaries_ok": true,
-  "day_at_write": "2026-10-30",
-  "count_at_write": 610
+  "approvals_today": 200
 }

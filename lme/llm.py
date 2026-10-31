@@ -454,8 +454,16 @@ class OpenRouterLLM:
                     last = exc
                     # T18: per-minute free 429 → wait on the same model, never switch to paid.
                     text = str(exc).lower()
-                    if "free-models-per-min" in text or "per-min" in text or "per minute" in text:
-                        wait = 65.0
+                    if (
+                        "free-models-per-min" in text
+                        or "per-min" in text
+                        or "per minute" in text
+                        or (":free" in model and "429" in text)
+                        or (":free" in model and "rate" in text)
+                    ):
+                        wait = 65.0 if ":free" in model else max(delay, 8.0)
+                    elif ":free" in model:
+                        wait = max(delay, 20.0)  # generic free-route 429 / provider blip
                     else:
                         wait = max(delay, 8.0)
                     print(f"llm {model} HTTP {exc.status_code}; wait {wait:.0f}s (attempt {_attempt+1}/{attempts})", flush=True)

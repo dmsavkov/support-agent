@@ -67,6 +67,11 @@ Source: `audits/2026-10-31-audit-experiment-results-r1.md` (sha256 530c9b89…).
 - A59 canary hit `429 free-models-per-day-high-balance` after A61 full debug8 (54 calls, acc 0.75 free-only).
 - Pause real calls until 00:00 UTC reset; then ≤+200 + canaries.
 
+
+### A59 canary 2026-10-31 (post-reset)
+- `A59/20261031_000400` status=`writer_failed` (write truncation on b10 extract with ultra:free, max_tokens=8000); judge still scored the Q.
+- Hold A59 full debug8 until batch/truncation fix; spend remaining ≤200 on no-write arms / audits.
+
 ## Approvals
 - 2026-10-31 · Dmitry: phase 1 D1+EVREC approved; continue phases 2–3 and real runs as planned.
 - 2026-10-31 · Dmitry: Okapi BM25 + fastembed OK for hybrid (bm25s deferred).
