@@ -1,0 +1,11 @@
+{
+  "out": "/workspace/results/lme/A72B__clean_debug8/20261031_123451",
+  "mode": "proxy",
+  "variant": "clean_debug8",
+  "setting": "s",
+  "real_calls": 0,
+  "source_tag": "EVREC",
+  "evidence_recall": 0.875,
+  "accuracy": null,
+  "n": 8
+}

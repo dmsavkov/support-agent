@@ -1,0 +1,56 @@
+{
+  "n": 1986,
+  "n_scored": 1986,
+  "n_correct": 1751,
+  "accuracy": null,
+  "accuracy_all": null,
+  "accuracy_scored": null,
+  "n_abstained": 414,
+  "n_parse_fallback": 0,
+  "n_errors": 0,
+  "recall_mean_non_abs": 0.8340098585683853,
+  "retrieval_fail": 231,
+  "reading_fail": 0,
+  "by_ability": {
+    "TR": {
+      "n": 321,
+      "accuracy": null
+    },
+    "MS": {
+      "n": 378,
+      "accuracy": null
+    },
+    "IE": {
+      "n": 1287,
+      "accuracy": null
+    }
+  },
+  "by_question_type": {
+    "temporal-reasoning": {
+      "n": 321,
+      "accuracy": 0.838006230529595
+    },
+    "multi-session": {
+      "n": 378,
+      "accuracy": 0.7566137566137566
+    },
+    "single-session-user": {
+      "n": 1287,
+      "accuracy": 0.9292929292929293
+    }
+  },
+  "failure_class_counts": {
+    "assembly_drop": 199,
+    "unknown": 4,
+    "abstention_error": 32
+  },
+  "real_calls": 0,
+  "source_tag": "EVREC",
+  "evidence_recall": 0.8816717019133937,
+  "estimated_calls": 3972,
+  "writer_calls": 0,
+  "writer_parse_ok": 0,
+  "writer_parse_fail": 0,
+  "writer_items": 55014,
+  "writer_truncated": 0
+}

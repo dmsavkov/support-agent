@@ -1,0 +1,27 @@
+{
+  "arch": "A59",
+  "claim": "d12 only changes question text; haystack session bodies identical to clean \u2192 content-keyed write cache must hit on frozen sessions",
+  "batch_n": 10,
+  "items": [
+    {
+      "qid": "3d86fd0a",
+      "sessions_byte_identical": true,
+      "question_changed": true,
+      "answer_unchanged": true
+    },
+    {
+      "qid": "70b3e69b",
+      "sessions_byte_identical": true,
+      "question_changed": true,
+      "answer_unchanged": true
+    },
+    {
+      "qid": "a89d7624",
+      "sessions_byte_identical": true,
+      "question_changed": true,
+      "answer_unchanged": true
+    }
+  ],
+  "all_sessions_identical": true,
+  "note": "Offline proof only. Live A59__d12 canary still optional under free-pool pressure."
+}

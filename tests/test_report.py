@@ -143,7 +143,8 @@ def test_replay_miss_raises(tmp_path, monkeypatch):
     with pytest.raises(ReplayMiss):
         llm.chat(
             [{"role": "user", "content": "hi"}],
-            model="x",
+            # Must be a :free id — unpaid gate runs before replay miss.
+            model="x:free",
             max_tokens=10,
             role="read",
             temperature=0,

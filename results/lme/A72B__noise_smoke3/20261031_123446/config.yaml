@@ -1,0 +1,62 @@
+schema_version: 1
+data:
+  version: cleaned-2025-09
+  setting: s
+  oracle_path: data/longmemeval_oracle.json
+  s_path: data/longmemeval_s_cleaned.json
+  m_path: data/longmemeval_m_cleaned.json
+  history_path: data/bench/noise_smoke3.json
+  variant: noise_smoke3
+set: sets/noise_smoke3.json
+seed: 42
+budget:
+  max_calls: 20
+  daily_cap: 950
+  soft_cap: 750
+  day_file: results/lme/_budget/budget_day.json
+  approvals_file: results/lme/_budget/approvals.json
+  temperature: 0
+reader:
+  model: nvidia/nemotron-3.5-super-vl:free
+  max_tokens: 1200
+  fallbacks:
+  - nvidia/nemotron-3-ultra-550b-a55b:free
+  - nvidia/nemotron-3-ultra-550b-a55b
+writer:
+  model: nvidia/nemotron-3.5-super-vl:free
+  max_tokens: 8000
+  fallbacks:
+  - nvidia/nemotron-3-ultra-550b-a55b:free
+  - nvidia/nemotron-3-ultra-550b-a55b
+query:
+  max_tokens: 400
+judge:
+  model: poolside/laguna-s-2.1:free
+  max_tokens: 10
+  fallbacks:
+  - poolside/laguna-s-2.1
+prompts:
+  reader: INSTR_DIRECT_V1
+  reader_template: READER_USER_TEMPLATE_V1
+  version: v1
+output_root: results/lme
+cache_root: cache
+report:
+  baseline: A72
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-BM25
+  rank: E-TOPK
+  query: D-RAW
+  order: relevance
+  answer: G-DIRECT
+  k: 5
+  pool: 50
+  batch_n: 3
+  dense_backend: hash256
+arch: A72B
+parent: A72
+prediction: BM25-only EVREC screen for s05 variants (no dense download).
+placeholder: false

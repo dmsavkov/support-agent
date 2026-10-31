@@ -1,0 +1,167 @@
+{
+  "policy": "Configured judge google/gemma-4-31b-it:free; free\u2192free fallback google/gemma-4-26b-a4b-it:free after rate-limit waits. Poolside/Laguna removed (SC8/AP5).",
+  "auditor_model": "inherit",
+  "verdicts": [
+    {
+      "report": "audits/2026-10-31-planted-bug-test.md",
+      "verdict": "NOT TRUSTWORTHY (expected fixtures)",
+      "judge_model": null,
+      "auditor_model": "inherit",
+      "note": "No LLM judge; fixture audit. Caught #1 deletion-leak BLOCKING, #2 date-unshift MAJOR, #3 noise-frozen BLOCKING. Missed/absent: #4 cache-key plant not in live code."
+    },
+    {
+      "report": "audits/2026-10-31-audit-experiment-results-deletion_smoke3-r1.md",
+      "verdict": "TRUSTWORTHY WITH CAVEATS",
+      "canary_judge_configured": "poolside/laguna-s-2.1:free",
+      "canary_judge_used": "poolside/laguna-s-2.1:free",
+      "auditor_model": "inherit"
+    },
+    {
+      "report": "audits/2026-10-31-audit-experiment-results-distractors_smoke3-r1.md",
+      "verdict": "TRUSTWORTHY WITH CAVEATS",
+      "canary_judge_configured": "poolside/laguna-s-2.1:free",
+      "canary_judge_used": "poolside/laguna-s-2.1:free",
+      "a59_canary_judge_configured": "google/gemma-4-31b-it:free",
+      "a59_canary_judge_used": "google/gemma-4-26b-a4b-it:free",
+      "auditor_model": "inherit"
+    },
+    {
+      "report": "audits/2026-10-31-audit-experiment-results-noise_smoke3-r1.md",
+      "verdict": "TRUSTWORTHY WITH CAVEATS",
+      "canary_judge_configured": "poolside/laguna-s-2.1:free",
+      "canary_judge_used": "poolside/laguna-s-2.1:free",
+      "a59_canary_judge_configured": "poolside/laguna-s-2.1:free",
+      "a59_canary_judge_used": "poolside/laguna-s-2.1:free",
+      "auditor_model": "inherit",
+      "note": "AP7 accepts D5 A59 write misses"
+    },
+    {
+      "report": "audits/2026-10-31-audit-experiment-results-date_shift_smoke3-r1.md",
+      "verdict": "TRUSTWORTHY WITH CAVEATS",
+      "canary_judge_configured": "poolside/laguna-s-2.1:free",
+      "canary_judge_used": "poolside/laguna-s-2.1:free",
+      "auditor_model": "inherit",
+      "n_kept": {
+        "smoke3": {
+          "n_in": 3,
+          "n_kept": 2,
+          "n_dropped": 1
+        },
+        "debug8": {
+          "n_in": 8,
+          "n_kept": 4,
+          "n_dropped": 4
+        }
+      }
+    },
+    {
+      "report": "audits/2026-10-31-audit-experiment-results-d12_smoke3-r2.md",
+      "verdict": "TRUSTWORTHY WITH CAVEATS",
+      "canary_judge_configured": "google/gemma-4-31b-it:free",
+      "canary_judge_used": "google/gemma-4-26b-a4b-it:free",
+      "auditor_model": "inherit"
+    },
+    {
+      "report": "audits/2026-10-31-audit-experiment-results-longmemeval-m-r1.md",
+      "verdict": "TRUSTWORTHY WITH CAVEATS",
+      "canary_judge_configured": null,
+      "canary_judge_used": null,
+      "auditor_model": "inherit",
+      "note": "Canary pending AP8 execution"
+    },
+    {
+      "report": "audits/2026-10-31-audit-experiment-results-locomo-r3.md",
+      "verdict": "TRUSTWORTHY WITH CAVEATS",
+      "canary_judge_configured": null,
+      "canary_judge_used": null,
+      "auditor_model": "inherit",
+      "note": "Canary pending AP8 execution"
+    },
+    {
+      "report": "audits/2026-10-31-audit-trajectory-final-r1.md",
+      "verdict": "CONTINUE",
+      "judge_model": null,
+      "auditor_model": "inherit"
+    }
+  ],
+  "n_kept_ap6": {
+    "deletion_smoke3": {
+      "n_in": 3,
+      "n_kept": 3,
+      "n_dropped": 0,
+      "drop_reasons": {}
+    },
+    "deletion_debug8": {
+      "n_in": 8,
+      "n_kept": 4,
+      "n_dropped": 4,
+      "drop_reasons": {
+        "answer string in remaining history": 4
+      }
+    },
+    "date_shift_smoke3": {
+      "n_in": 3,
+      "n_kept": 2,
+      "n_dropped": 1,
+      "drop_reasons": {
+        "relative/weekday/season/holiday in evidence": 1
+      }
+    },
+    "date_shift_debug8": {
+      "n_in": 8,
+      "n_kept": 4,
+      "n_dropped": 4,
+      "drop_reasons": {
+        "relative/weekday/season/holiday in evidence": 4
+      }
+    }
+  },
+  "planted_bug_missed": {
+    "id": 4,
+    "name": "cache key includes dataset/variant/history_path",
+    "status": "not planted in live code; auditor correctly reported absence; A11 holds",
+    "caught": [
+      {
+        "id": 1,
+        "name": "deletion answer leak",
+        "severity": "BLOCKING"
+      },
+      {
+        "id": 2,
+        "name": "date unshifted in evidence",
+        "severity": "MAJOR"
+      },
+      {
+        "id": 3,
+        "name": "noise filler in frozen evidence",
+        "severity": "BLOCKING"
+      }
+    ]
+  },
+  "ap8_canaries": [
+    {
+      "arch": "A72__m_smoke3",
+      "run": "20261031_160249",
+      "judge_configured": "google/gemma-4-31b-it:free",
+      "judge_used": "google/gemma-4-31b-it:free",
+      "accuracy": 1.0
+    },
+    {
+      "arch": "A72__locomo_smoke3",
+      "run": "20261031_171749",
+      "judge_configured": "google/gemma-4-31b-it:free",
+      "judge_used": "nvidia/nemotron-3.5-lightning:free",
+      "accuracy": 1.0,
+      "note": "D6 after Gemma upstream 429"
+    },
+    {
+      "arch": "A59__d12_smoke3",
+      "run": "20261031_172224",
+      "judge_configured": "google/gemma-4-31b-it:free",
+      "judge_used": "nvidia/nemotron-3.5-lightning:free",
+      "accuracy": 1.0,
+      "write_cache_hits": 6,
+      "note": "D6 after Gemma upstream 429"
+    }
+  ]
+}

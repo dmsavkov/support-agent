@@ -1,0 +1,14 @@
+{
+  "out": "/workspace/results/lme/A72B__deletion_smoke3/20261031_123443",
+  "mode": "proxy",
+  "variant": "deletion_smoke3",
+  "setting": "s",
+  "real_calls": 0,
+  "source_tag": "EVREC",
+  "evidence_recall": 0.0,
+  "accuracy": null,
+  "n": 3,
+  "recall_at_k_mean": 0.0,
+  "matrix_evrec": 0.0,
+  "note": "matrix uses mean recall_at_k; proxy evidence_recall may inflate on *_abs polarity"
+}

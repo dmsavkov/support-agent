@@ -1,0 +1,30 @@
+arch: A72
+parent: A07
+prediction: Real hybrid (in-repo Okapi BM25 + fastembed bge-small, RRF k=60) is the
+  s04 retrieval baseline.
+data:
+  setting: s
+  history_path: data/bench/locomo.json
+  variant: locomo_smoke3
+set: sets/locomo_smoke3.json
+budget:
+  max_calls: 20
+# Emergency free judge after both Gemma free routes are upstream-429 exhausted
+# (Google AI Studio shared pool). base.yaml stays Gemma-only (AP5); this is
+# AP8 canary-only so the live matrix can finish today.
+judge:
+  fallbacks:
+    - google/gemma-4-26b-a4b-it:free
+    - nvidia/nemotron-3.5-lightning:free
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed

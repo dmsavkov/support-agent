@@ -1,0 +1,104 @@
+{
+  "name": "deletion",
+  "seed": 42,
+  "split": "debug8",
+  "expectations": {
+    "question_ids_unchanged": true,
+    "no_abs_suffix_added": true,
+    "gold_answer": "I don't have enough information in our past conversations to answer this.",
+    "evidence_ids_kept": true,
+    "evrec": 0.0,
+    "drop_when_answer_remains": true
+  },
+  "n_in": 8,
+  "n_kept": 4,
+  "n_dropped": 4,
+  "log": [
+    {
+      "question_id": "0a995998",
+      "op": "deletion",
+      "source_answer": "3",
+      "removed_session_ids": [
+        "answer_afa9873b_2",
+        "answer_afa9873b_3",
+        "answer_afa9873b_1"
+      ],
+      "kept": false,
+      "reason": "answer string in remaining history"
+    },
+    {
+      "question_id": "26bdc477",
+      "op": "deletion",
+      "source_answer": "five",
+      "removed_session_ids": [
+        "answer_f762ad8d_1",
+        "answer_f762ad8d_2"
+      ],
+      "kept": false,
+      "reason": "answer string in remaining history"
+    },
+    {
+      "question_id": "370a8ff4",
+      "op": "deletion",
+      "source_answer": "15",
+      "removed_session_ids": [
+        "answer_61d1be50_1",
+        "answer_61d1be50_2"
+      ],
+      "kept": false,
+      "reason": "answer string in remaining history"
+    },
+    {
+      "question_id": "3d86fd0a",
+      "op": "deletion",
+      "source_answer": "a coffee shop in the city",
+      "removed_session_ids": [
+        "answer_19c24c11"
+      ],
+      "kept": true,
+      "reason": "evidence removed; answer absent from the rest"
+    },
+    {
+      "question_id": "6456829e",
+      "op": "deletion",
+      "source_answer": "8",
+      "removed_session_ids": [
+        "answer_743f03a1_2",
+        "answer_743f03a1_1"
+      ],
+      "kept": false,
+      "reason": "answer string in remaining history"
+    },
+    {
+      "question_id": "70b3e69b",
+      "op": "deletion",
+      "source_answer": "Manolo García",
+      "removed_session_ids": [
+        "answer_ultrachat_334948"
+      ],
+      "kept": true,
+      "reason": "evidence removed; answer absent from the rest"
+    },
+    {
+      "question_id": "a89d7624",
+      "op": "deletion",
+      "source_answer": "The user would prefer responses that take into account their previous experience in Denver, specifically their interest in live music and memorable encounter with Brandon Flowers. They might appreciate suggestions that revisit or build upon this experience, such as revisiting the same bar or exploring similar music venues in the area. The user may not prefer general tourist recommendations or activities unrelated to their interest in live music.",
+      "removed_session_ids": [
+        "answer_8f15ac24"
+      ],
+      "kept": true,
+      "reason": "evidence removed; answer absent from the rest"
+    },
+    {
+      "question_id": "f4f1d8a4_abs",
+      "op": "deletion",
+      "source_answer": "You did not mention this information. You mentioned receiving a birthday gift from your sister, but not your dad.",
+      "removed_session_ids": [
+        "answer_f5b33470_abs"
+      ],
+      "kept": true,
+      "reason": "evidence removed; answer absent from the rest"
+    }
+  ],
+  "sha256": "7682af81a0e391ad1c21986ec7c2f2c80a438d1181755d2795d6409599a273c6"
+}

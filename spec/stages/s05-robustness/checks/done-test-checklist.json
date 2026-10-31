@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-10-31T17:27:52.935117+00:00",
+  "judge_policy": "google/gemma-4-31b-it:free (fallback google/gemma-4-26b-a4b-it:free)",
+  "trajectory_final": {
+    "report": "audits/2026-10-31-audit-trajectory-final-r1.md",
+    "verdict": "CONTINUE",
+    "meaning": "Hand to human done-test; do not launch more real canaries today without AP8"
+  },
+  "items": [
+    {
+      "id": "1",
+      "text": "Variants exist (clean + 5 mutations + M + LoCoMo ladders/full)",
+      "status": true,
+      "evidence": "data/bench + sets"
+    },
+    {
+      "id": "2",
+      "text": "A4\u2013A11 acceptance checks saved",
+      "status": true,
+      "evidence": "checks/acceptance-offline.json + logs"
+    },
+    {
+      "id": "3",
+      "text": "FakeLLM + EVREC vs clean per mutation; LoCoMo full EVREC",
+      "status": true,
+      "evidence": "checks/evrec; LoCoMo scored-only ~0.870"
+    },
+    {
+      "id": "4",
+      "text": "One canary per finished mutation (A72; A59 where write cache)",
+      "status": true,
+      "evidence": "A72 all smoke3 mutations + m + locomo; A59 noise/clean/distractors/d12; see arm-coverage.md + canaries.json"
+    },
+    {
+      "id": "5",
+      "text": "Stability matrix view",
+      "status": true,
+      "evidence": "checks/stability-matrix.md (deletion headline = mean recall_at_k=0.000)"
+    },
+    {
+      "id": "6",
+      "text": "D12 sample of 10 for Dmitry",
+      "status": true,
+      "evidence": "checks/d12-paraphrase-review.html"
+    },
+    {
+      "id": "7",
+      "text": "Planted-bug + per-variant audits TRUSTWORTHY (WITH CAVEATS)",
+      "status": true,
+      "evidence": "d12 r2 + locomo r3 + mutation r1s; trajectory final CONTINUE"
+    },
+    {
+      "id": "8",
+      "text": "EXPERIMENTS rows for TRUSTWORTHY variants",
+      "status": true,
+      "evidence": "deletion/distractors/noise/date_shift/d12/M/locomo"
+    },
+    {
+      "id": "9",
+      "text": "Cache hit rates reported on canaries",
+      "status": true,
+      "evidence": "canaries.json / manifests"
+    },
+    {
+      "id": "10",
+      "text": "Originals untouched (A1)",
+      "status": true,
+      "evidence": "original-hashes*.json"
+    }
+  ],
+  "blocking_open": [],
+  "open_human": [
+    "Done-test signoff"
+  ],
+  "human_review_required": true
+}

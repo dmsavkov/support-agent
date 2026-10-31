@@ -40,12 +40,14 @@ query:
   max_tokens: 400
 
 judge:
-  # Stage 2 judge. Free route of Laguna S. Paid id is ignored unless LME_ALLOW_PAID=1.
-  # A fallback must not switch to a smaller model or to the reader.
-  model: poolside/laguna-s-2.1:free
+  # Stage-2 judge was poolside/laguna-s-2.1:free; OpenRouter removed it
+  # (2026-10-31). Replacement (approved): Gemma 4 31B IT free.
+  # Reader/writer stay nvidia/nemotron-3.5-super-vl:free. Ultra is not the
+  # judge default. Fallback must not swap with the reader.
+  model: google/gemma-4-31b-it:free
   max_tokens: 10
   fallbacks:
-    - poolside/laguna-s-2.1
+    - google/gemma-4-26b-a4b-it:free
 prompts:
   reader: INSTR_DIRECT_V1
   reader_template: READER_USER_TEMPLATE_V1

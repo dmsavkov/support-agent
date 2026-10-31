@@ -1,0 +1,49 @@
+{
+  "name": "deletion",
+  "seed": 42,
+  "split": "smoke3",
+  "expectations": {
+    "question_ids_unchanged": true,
+    "no_abs_suffix_added": true,
+    "gold_answer": "I don't have enough information in our past conversations to answer this.",
+    "evidence_ids_kept": true,
+    "evrec": 0.0,
+    "drop_when_answer_remains": true
+  },
+  "n_in": 3,
+  "n_kept": 3,
+  "n_dropped": 0,
+  "log": [
+    {
+      "question_id": "3d86fd0a",
+      "op": "deletion",
+      "source_answer": "a coffee shop in the city",
+      "removed_session_ids": [
+        "answer_19c24c11"
+      ],
+      "kept": true,
+      "reason": "evidence removed; answer absent from the rest"
+    },
+    {
+      "question_id": "70b3e69b",
+      "op": "deletion",
+      "source_answer": "Manolo García",
+      "removed_session_ids": [
+        "answer_ultrachat_334948"
+      ],
+      "kept": true,
+      "reason": "evidence removed; answer absent from the rest"
+    },
+    {
+      "question_id": "a89d7624",
+      "op": "deletion",
+      "source_answer": "The user would prefer responses that take into account their previous experience in Denver, specifically their interest in live music and memorable encounter with Brandon Flowers. They might appreciate suggestions that revisit or build upon this experience, such as revisiting the same bar or exploring similar music venues in the area. The user may not prefer general tourist recommendations or activities unrelated to their interest in live music.",
+      "removed_session_ids": [
+        "answer_8f15ac24"
+      ],
+      "kept": true,
+      "reason": "evidence removed; answer absent from the rest"
+    }
+  ],
+  "sha256": "35077a494333de7cc60ba3d4a5ce2d9e8a87222898be9432127d9c5245f48999"
+}

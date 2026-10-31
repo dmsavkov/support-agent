@@ -460,6 +460,9 @@ class OpenRouterLLM:
         # Transport failures with a backup available: short retry then fall through.
         attempts = 10 if ":free" in model else 4
         transport_attempts = 2 if has_more_models else attempts
+        # T18: stay on the same free id through per-min 429s (never jump to paid).
+        # When another *free* backup remains, bail after a few waits and try it.
+        rate_limit_attempts = 3 if (has_more_models and ":free" in model) else attempts
         for _attempt in range(attempts):
             _pace_free_route(model)
             self.budget.before_call()
@@ -506,6 +509,10 @@ class OpenRouterLLM:
                     else:
                         wait = max(delay, 8.0)
                     print(f"llm {model} HTTP {exc.status_code}; wait {wait:.0f}s (attempt {_attempt+1}/{attempts})", flush=True)
+                    if _attempt + 1 >= rate_limit_attempts:
+                        raise LLMCallError(
+                            f"free-route-exhausted on {model} after {_attempt+1} rate-limit waits"
+                        ) from exc
                     time.sleep(wait)
                     delay = min(delay * 2, 60.0)
                     continue
@@ -660,9 +667,15 @@ def _looks_like_refusal(text: str) -> bool:
 
 
 def _fallbackable(exc: LLMCallError) -> bool:
-    """Transport / empty / refusal only. Per-minute 429 must wait, not switch model (T18)."""
+    """Transport / empty / refusal only. Per-minute 429 must wait, not switch to paid (T18).
+
+    After ``free-route-exhausted``, a *free* backup may be tried. Paid still
+    requires ``LME_ALLOW_PAID``.
+    """
     text = str(exc).lower()
-    # Never treat free per-min 429 as a reason to change model.
+    if "free-route-exhausted" in text:
+        return True
+    # Mid-wait free per-min 429 must not skip to the next model.
     if "free-models-per-min" in text or "per-min" in text or "per minute" in text:
         return False
     return any(
