@@ -148,6 +148,12 @@ Agent: [Phase3 experiment audit](bc-7908ce85-03ed-5c73-a12e-bdc56e2b3fca).
 - EXPERIMENTS screen row appended.
 
 
+
+### Hold (2026-10-31 ~03:15 UTC)
+- Phase 2+3 audits closed; screen EXPERIMENTS rows present.
+- **No further real calls** unless human asks (budget day count 153/200).
+- Waiting on human for: C-TREE L2, A59 A7/trunc SPEC vs fix, B-CONSOL/FACTSFIRST, merge-as-done.
+
 ## Approvals
 - 2026-10-31 · Dmitry: phase 1 D1+EVREC approved; continue phases 2–3 and real runs as planned.
 - 2026-10-31 · Dmitry: Okapi BM25 + fastembed OK for hybrid (bm25s deferred).
