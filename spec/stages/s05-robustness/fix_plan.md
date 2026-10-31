@@ -78,7 +78,7 @@
 | AP7 | 2026-10-31 | **PROPOSED** Accept A59 noise batch write misses as D5 (batch prompt includes noisy neighbours); write-cache claim proved on A59 clean→distractors (hits=6). Do not spend more A59 noise canaries. | Traj #2/#3; D5. | pending human |
 | AP8 | 2026-10-31 | **PROPOSED** Defer M / LoCoMo / A59-d12 **live** canaries to next UTC free day (or waive free-200). Offline A59-d12 session-identity proof already saved. Stage may enter human done-test review without those canaries. | Traj ADJUST; A12/A13 partial; budget 249>200. | pending human |
 
-| AP5 | 2026-10-31 | Free judge remains `google/gemma-4-31b-it:free` (fallback `google/gemma-4-26b-a4b-it:free`). Poolside/Laguna free removed; do not revert. | Chat confirmation after SC8: "Use Gemma 4 31B as the judge form now on". | done |
+| AP5 | 2026-10-31 | Free judge remains `google/gemma-4-31b-it:free` (fallback `google/gemma-4-26b-a4b-it:free`). Poolside/Laguna free removed; do not revert. | Chat: "Use Gemma 4 31B as the judge form now on" (reconfirmed 2026-10-31 ~16:24 Europe/Moscow after Poolside removal). | done |
 
 ## SPEC-CHANGE
 Applied to `brief.md` and `orchestration.md` under AP1.

@@ -19,7 +19,10 @@
     "source_tag": "EVREC",
     "evidence_recall": 0.0,
     "accuracy": null,
-    "n": 3
+    "n": 3,
+    "recall_at_k_mean": 0.0,
+    "matrix_evrec": 0.0,
+    "note": "matrix uses mean recall_at_k; proxy evidence_recall may inflate on *_abs polarity"
   },
   {
     "out": "/workspace/results/lme/A72B__distractors_smoke3/20261031_123444_b",
@@ -84,7 +87,10 @@
     "source_tag": "EVREC",
     "evidence_recall": 0.25,
     "accuracy": null,
-    "n": 4
+    "n": 4,
+    "recall_at_k_mean": 0.0,
+    "matrix_evrec": 0.0,
+    "note": "matrix uses mean recall_at_k; proxy evidence_recall may inflate on *_abs polarity"
   },
   {
     "out": "/workspace/results/lme/A72B__distractors_debug8/20261031_123455",

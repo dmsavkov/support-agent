@@ -13,8 +13,8 @@ LoCoMo / transfer rows: no Δ vs LongMemEval clean. LoCoMo EVREC is scored-only
 | d12_smoke3 | d12_smoke3 | 3 | 1.000 | +0.000 |  |
 | date_shift_debug8 | date_shift_debug8 | 4 | 1.000 | +0.125 | kept subset only (4/8); relative-date skips |
 | date_shift_smoke3 | date_shift_smoke3 | 2 | 1.000 | +0.000 |  |
-| deletion_debug8 | deletion_debug8 | 4 | 0.250 | -0.625 | kept subset only (4/8); short-answer drops |
-| deletion_smoke3 | deletion_smoke3 | 3 | 0.000 | -1.000 | report recall_at_k=0.0 (checked); proxy EVREC may include _abs polarity |
+| deletion_debug8 | deletion_debug8 | 4 | 0.000 |  | kept subset only (4/8); short-answer drops; matrix uses mean recall_at_k=0.000; proxy evidence_recall=0.25 (may include *_abs polarity) |
+| deletion_smoke3 | deletion_smoke3 | 3 | 0.000 |  | matrix uses mean recall_at_k=0.000; proxy evidence_recall=0.0 (may include *_abs polarity) |
 | distractors_debug8 | distractors_debug8 | 8 | 0.875 | +0.000 |  |
 | distractors_smoke3 | distractors_smoke3 | 3 | 1.000 | +0.000 |  |
 | locomo_debug10 | locomo_debug10 | 10 | 0.857 |  | transfer; scored-only EVREC (cat5 skips excluded); n_scored=7 |

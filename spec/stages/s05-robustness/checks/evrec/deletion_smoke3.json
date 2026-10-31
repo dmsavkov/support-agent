@@ -7,5 +7,8 @@
   "source_tag": "EVREC",
   "evidence_recall": 0.0,
   "accuracy": null,
-  "n": 3
+  "n": 3,
+  "recall_at_k_mean": 0.0,
+  "matrix_evrec": 0.0,
+  "note": "matrix uses mean recall_at_k; proxy evidence_recall may inflate on *_abs polarity"
 }

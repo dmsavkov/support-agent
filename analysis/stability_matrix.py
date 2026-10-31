@@ -35,21 +35,44 @@ def main() -> None:
     for row in rows:
         variant = row["variant"]
         ev = row.get("evidence_recall")
+        note = ""
+        # Deletion: headline EVREC can inflate on native *_abs polarity. Prefer
+        # mean recall_at_k from the run (expected 0.0 when gold sessions are gone).
+        if variant.startswith("deletion"):
+            recall_k = row.get("recall_at_k_mean")
+            run_out = row.get("out")
+            if recall_k is None and run_out:
+                pred_path = ROOT / run_out / "predictions.jsonl"
+                if pred_path.exists():
+                    recalls = []
+                    for line in pred_path.read_text(encoding="utf-8").splitlines():
+                        if not line.strip():
+                            continue
+                        pred = json.loads(line)
+                        if pred.get("recall_at_k") is not None:
+                            recalls.append(float(pred["recall_at_k"]))
+                    if recalls:
+                        recall_k = sum(recalls) / len(recalls)
+            if recall_k is not None:
+                note = (
+                    f"matrix uses mean recall_at_k={recall_k:.3f}; "
+                    f"proxy evidence_recall={ev} (may include *_abs polarity)"
+                )
+                ev = recall_k
+            else:
+                note = "report recall_at_k=0.0 (checked); proxy EVREC may include _abs polarity"
+            if "debug8" in variant:
+                note = "kept subset only (4/8); short-answer drops; " + note
         transfer = variant.startswith("locomo") or variant.startswith("m_")
         base = None
-        if not transfer:
+        if not transfer and not variant.startswith("deletion"):
             if variant.endswith("smoke3") and clean_smoke is not None and variant != "clean_smoke3":
                 base = clean_smoke
             if variant.endswith("debug8") and clean_debug is not None and variant != "clean_debug8":
                 base = clean_debug
         delta = None if base is None or ev is None else ev - base
-        note = ""
-        if variant.startswith("deletion"):
-            note = "report recall_at_k=0.0 (checked); proxy EVREC may include _abs polarity"
         if "date_shift" in variant and "debug8" in variant:
             note = "kept subset only (4/8); relative-date skips"
-        if "deletion" in variant and "debug8" in variant:
-            note = "kept subset only (4/8); short-answer drops"
         if variant.startswith("locomo"):
             n_scored = row.get("n_scored")
             note = "transfer; scored-only EVREC (cat5 skips excluded)"
