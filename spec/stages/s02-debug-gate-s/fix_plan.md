@@ -48,6 +48,20 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] Named harness: `ensure_room` always uses full `estimated` (no v2/write dir shrink) — G6 traj #2.
 - [done] G7 fake gate green (`G7-20261030_133141.json`).
 - [done] **Post-UTC ≤200 spend closed at 131:** A14 ultra debug8 `20261031_000100` real=122 success; canaries A15/A16/A20/A24 real≈2–3 each. Gate G7 `G7-20261031_021250` **ok=false**: (1) A13 parse_fail 19/132>10%; (2) A20≡A15 (known). Ultra fulls landed: A13+A14+A24. Remaining 69 calls — not enough to re-full A13. Next: experiment audit on landed ultra runs; no G8.
+
+### Audit dispositions — G7 ultra partial 2026-10-31 ([G7 ultra partial experiment audit](bc-fca50b96-487c-5033-a160-320cc0aa8650))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A13 parse_fail 19/132 >10% | BLOCKING (pin) | **CONFIRMED** | No pin/Keep A13 until parse ≤10% + re-full; OK to log partial caveat. |
+| #2 A15/A16 (A20) canary-only | BLOCKING (complete) | **CONFIRMED** | Need ultra debug8 fulls before pin/Keep; canary smoke only. |
+| #3 A20≡A15 methods+canary | MAJOR | **CONFIRMED** | Do not Keep A20 as distinct; YAML/SPEC debt. |
+| #4 A24 warm write cache (real≪est) | MAJOR | **CONFIRMED** | Log tree attribution + warm caveat; optional cold re-pin. |
+| #5 Parent deltas cross-model (VL vs ultra) | MAJOR | **CONFIRMED** | No method effect-size claims vs VL parents. |
+| #6 A15/A16 canary 100% write-cache | NOTE | **CONFIRMED** | Expected; not cold extract proof. |
+| #7 A13 abstain/retrieval misses | NOTE | **CONFIRMED** | Attribution ≠ quality; no ranking. |
+| #8 Heterogeneous dirty git_sha | MINOR | **CONFIRMED** | Cite run shas in ledger. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Log partial ultra batch; **no pin / no group Keep / no debug8-complete**. |
+
 - [done] **UTC midnight wind-down:** burn killed incomplete parallel runs (guard kept finished A24 by mistake; budget file lagged day). **A13**+**A24** ultra debug8 success only. Post-00:00: reset day count=0; **≤200** — started **A14 full**, then canaries for A15/A16/A20 if room. No G8.
 - **Burn plan (human 2026-10-30 ~23:40Z):** Until **00:00 UTC** burn remaining day hard (~20 calls/min; parallel G7 fulls A14–A16/A20/A24). **After 00:00 UTC: ≤200 real calls total** on the new day (finish last in-flight only). Local `daily_cap` temporarily raised for parallel `ensure_room`; restore 950 after midnight (do not commit 5000).
 - **Spend cap (human leave 2026-10-30 ~23:37Z):** ≤**200** real calls until further notice (UTC day reset 00:00 does **not** lift this). A13 ultra debug8 `230249` = **148** success. Killed A14 full start. Remainder: **canaries only** A14→A15→A16→A24 (skip A20≡A15); stop at 200. No G8/G9.
@@ -60,7 +74,7 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] G7 A20 ultra canary `021215` (≡A15; gate debt)
 - [done] G7 debug8 A24 ultra `234049` real=35
 - [partial] G7 check_gate ok=false (A13 parse + A20≡A15); no pin
-- [ ] G7 experiment audit + trajectory + EXPERIMENTS row
+- [done] G7 ultra-partial experiment audit saved; trajectory deferred until A15/A16 fulls / A13 parse fix
 
 - **Canaries-only for unfinished groups (human):** 1-qid canaries G7→G8→G9 (+ canary gate + experiment audit + trajectory) — **no debug8 fulls / no val40** until asked. Merge PR only after G7–G9 canary loops complete.
 - **Writer canary cost accepted:** cold ≈21 real; warm cache OK.
