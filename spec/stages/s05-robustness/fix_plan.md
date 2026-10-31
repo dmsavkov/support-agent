@@ -3,7 +3,7 @@
 ## Open items
 - [ ] Human review of the mini-trial. Full build (real S/M download, smoke3 file, date shift, noise, D12, LoCoMo, canaries, auditor planted-bug test, stability matrix) stays stopped until that review.
 - [ ] Auditor planted-bug test (`orchestration.md`) has not been run. The trial's planted bug is the unit checker `deletion_leak`, not a subagent.
-- [ ] Record the mini-trial commit sha under Approvals after it is pushed.
+- [done] Mini-trial commit: `426405c03825bcaf0e8b575858423dcea990e7c1`.
 - [ ] `spec/ARCHITECTURE.md` still says auditors live at `.cursor/agents/audit/`. s05 uses the flat files. Leave ARCHITECTURE until stage close.
 
 ## Deviations
@@ -21,6 +21,7 @@ None. No auditor has been started.
 |---|---|---|---|---|
 | AP1 | 2026-10-31 | Mini-trial approved. SPEC-CHANGEs below approved. Auditor model inherit. Canary A72 + A59. Re-runs are replay unless asked. Stop after the trial. | Chat confirmation, 2026-10-31 14:58 Moscow. | done |
 | AP2 | 2026-10-31 | Trial tests: 10 passed in `tests/test_robustness_trial.py`. Plus `test_core`, `test_runner`, `test_proxy_mode` (23 passed, 2 skipped). | Local `python3 -m pytest` on this branch. | done |
+| AP3 | 2026-10-31 | Start commit `426405c`. Plan is frozen at that commit. | `git rev-parse HEAD` after the trial commit. | done |
 
 ## SPEC-CHANGE
 Applied to `brief.md` and `orchestration.md` under AP1.
