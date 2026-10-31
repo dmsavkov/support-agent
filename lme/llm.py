@@ -522,7 +522,20 @@ class OpenRouterLLM:
             tokens_in = getattr(usage, "prompt_tokens", None) if usage is not None else None
             tokens_out = getattr(usage, "completion_tokens", None) if usage is not None else None
             text = _message_text(message)
-            # Reader: truncated reasoning-only body — retry same free model; do not paid-fallback.
+            # Empty / refusal body: short retry, then fall through to ultra when available.
+            if not (text or "").strip() or _looks_like_refusal(text):
+                last = LLMCallError(f"empty/refused response from {model}")
+                print(
+                    f"llm {model} empty/refused attempt={_attempt+1}/{attempts}; "
+                    f"{'fallback next' if has_more_models and _attempt + 1 >= transport_attempts else 'retry'}",
+                    flush=True,
+                )
+                if _attempt + 1 >= transport_attempts:
+                    raise last
+                time.sleep(delay)
+                delay = min(delay * 2, 30.0)
+                continue
+            # Reader: truncated reasoning-only body — retry; with a free backup, fall through sooner.
             # Count the call only after a usable body (else retries inflate the day budget).
             if (
                 role == "read"
@@ -534,7 +547,8 @@ class OpenRouterLLM:
                     f"llm {model} reasoning-only/length attempt={_attempt+1}/{attempts}; retry",
                     flush=True,
                 )
-                if _attempt + 1 >= attempts:
+                length_cap = transport_attempts if has_more_models else attempts
+                if _attempt + 1 >= length_cap:
                     raise last
                 time.sleep(delay)
                 delay = min(delay * 2, 30.0)
@@ -617,8 +631,30 @@ def _mark_free_route(model: str) -> None:
         _FREE_LAST_CALL_AT = time.monotonic()
 
 
+def _looks_like_refusal(text: str) -> bool:
+    """Provider/model declined to answer (not a wrong answer)."""
+    low = (text or "").strip().lower()
+    if not low:
+        return True
+    needles = (
+        "i cannot assist",
+        "i can't assist",
+        "i'm not able to",
+        "i am not able to",
+        "cannot fulfill",
+        "can't fulfill",
+        "as an ai",
+        "i must refuse",
+        "i have to refuse",
+        "content policy",
+        "will not answer",
+        "won't answer",
+    )
+    return any(n in low for n in needles) and "answer:" not in low
+
+
 def _fallbackable(exc: LLMCallError) -> bool:
-    """Transport/billing only. Per-minute 429 must wait, not switch model (T18)."""
+    """Transport / empty / refusal only. Per-minute 429 must wait, not switch model (T18)."""
     text = str(exc).lower()
     # Never treat free per-min 429 as a reason to change model.
     if "free-models-per-min" in text or "per-min" in text or "per minute" in text:
@@ -634,5 +670,7 @@ def _fallbackable(exc: LLMCallError) -> bool:
             "timed out",
             "connection",
             "empty choices",
+            "empty/refused",
+            "reasoning-only/length",
         )
     )
