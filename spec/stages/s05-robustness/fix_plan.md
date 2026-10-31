@@ -4,7 +4,7 @@
 - [done] Human review of the mini-trial — approved; full build in progress.
 - [done] Auditor planted-bug test (`orchestration.md`) — saved `audits/2026-10-31-planted-bug-test.md` (NOT TRUSTWORTHY on fixtures, as expected; 3/4 plants caught; cache-key plant absent in live code).
 - [done] Mini-trial commit: `426405c03825bcaf0e8b575858423dcea990e7c1`.
-- [ ] `spec/ARCHITECTURE.md` still says auditors live at `.cursor/agents/audit/`. s05 uses the flat files. Leave ARCHITECTURE until stage close.
+- [done] `spec/ARCHITECTURE.md` already documents flat auditor paths (`.cursor/agents/audit-*.md`).
 - [done] Deletion/date_shift kept-subset under AP6. Counts: deletion smoke3 n_in=3 n_kept=3 n_dropped=0; deletion debug8 n_in=8 n_kept=4 n_dropped=4 (50%); date_shift smoke3 n_in=3 n_kept=2 n_dropped=1; date_shift debug8 n_in=8 n_kept=4 n_dropped=4 (50%). No full-debug8 robustness claim.
 - [done] A59 clean→distractors canary under Gemma judge (configured 31B; used 26B free fallback after 429s). Runs `A59__clean_smoke3/20261031_135218_b` (acc 1.0, write cache hits 6) and `A59__distractors_smoke3/20261031_135904_b` (acc 1.0, real_calls 3, write hits 6). A72 d12 re-canary `A72__d12_smoke3/20261031_134540` acc 1.0.
 - [done] d12 r2 audit TRUSTWORTHY WITH CAVEATS (`audits/2026-10-31-audit-experiment-results-d12_smoke3-r2.md`); mutation-diff HTML regenerated.
@@ -14,7 +14,7 @@
 - [done] EXPERIMENTS LoCoMo row after r3 TRUSTWORTHY WITH CAVEATS.
 - [done] Final trajectory CONTINUE (`audits/2026-10-31-audit-trajectory-final-r1.md`) — hand to human; no more same-day canaries without AP8.
 - [open] Final done-test human signoff after AP6–AP8 execution. Arm table: `checks/arm-coverage.md`.
-- [open] Budget ledger hole (~13 calls vs surviving logs) — document only; do not lower counter without evidence. Surviving 2026-10-31 real manifests sum ~236; `budget_day.count`=249. Keep counter.
+- [done] Budget ledger hole (~13 calls vs surviving logs at pause) — documented only; counter not lowered. After AP8 canaries `budget_day.count`=259. Keep counter.
 - [done] Free-only soft note: UTC-day `budget_day.count` 249 (mostly pre-s05); s05 real calls = canaries only; recorded in trajectory mutations+datasets r1.
 
 ## Deviations
