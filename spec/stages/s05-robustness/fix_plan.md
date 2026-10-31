@@ -10,7 +10,9 @@
 - [done] d12 r2 audit TRUSTWORTHY WITH CAVEATS (`audits/2026-10-31-audit-experiment-results-d12_smoke3-r2.md`); mutation-diff HTML regenerated.
 - [open] LoCoMo r2 NOT TRUSTWORTHY on EVREC denom (cat5 skip counted as miss) → fixed `evidence_recall=accuracy_scored`; re-EVREC numbers refreshed; r3 audit pending.
 - [done] Trajectory mutations checkpoint ADJUST (`audits/2026-10-31-audit-trajectory-mutations-r1.md`); A59 clean/distractors later landed under Gemma — partial supersession of #1/#4.
-- [open] audit-trajectory checkpoints; EXPERIMENTS rows for TRUSTWORTHY variants; done test.
+- [done] audit-trajectory mutations+datasets checkpoint ADJUST (`audits/2026-10-31-audit-trajectory-mutations-datasets-r1.md`): pause more real calls (budget 249>200); LoCoMo EVREC scored-only already committed; no M/LoCoMo/A59-d12 live canaries today.
+- [open] EXPERIMENTS LoCoMo row after r3 TRUSTWORTHY; final done-test human signoff; explicit Approvals for drop-rate kept-subset + D5 noise cache + free-200 waiver if continuing canaries same UTC day.
+- [open] Budget ledger hole (~13 calls vs surviving logs) — document only; do not lower counter without evidence.
 - [open] Free-only soft note: UTC-day `budget_day.count` already >200 before s05 canaries (mostly earlier A59/A61 work). s05 real calls kept to canaries; record in trajectory audit.
 
 ## Deviations
@@ -33,6 +35,16 @@
 | d12_smoke3 | `audits/…-d12_smoke3-r2.md` | TRUSTWORTHY WITH CAVEATS | r1 BLOCKING paraphrase fixed; MAJOR: A59 d12 cache demo, acceptance semantics, judge-fallback canary |
 | longmemeval-m | `audits/…-longmemeval-m-r1.md` | TRUSTWORTHY WITH CAVEATS | canary/repro MAJOR |
 | locomo | `audits/…-locomo-r2.md` | NOT TRUSTWORTHY → fixing | r2 BLOCKING: cat5 skip still in EVREC denom → CONFIRMED; fixed to scored-only (~0.870 full); r3 pending |
+
+## Confirmed / refuted (trajectory mutations+datasets r1)
+| # | Finding | Status | Evidence |
+|---|---|---|---|
+| traj2 #1 | free-day 249>200 | CONFIRMED → pause real calls | `budget_day.json`; no more canaries this UTC day |
+| traj2 #2 | M/LoCoMo/A59-d12 canaries missing | CONFIRMED (defer) | offline A59 d12 proof + LoCoMo EVREC fix landed; live canaries after UTC reset or waiver |
+| traj2 #2b | LoCoMo EVREC mid-repair | CONFIRMED → fixed pre-audit commit | `2d7fadc` scored-only ≈0.870; r3 audit still in flight |
+| traj2 #3 | drop-rate / D5 without Approvals waiver | OPEN | needs human AP line |
+| traj2 #4 | second real d12 canary vs replay | CONFIRMED (SC8 justified) | Gemma re-canary after Laguna removal |
+| traj2 #5 | budget 13-call hole | CONFIRMED (accounting) | document; keep counter |
 
 ## Confirmed / refuted (d12 r2 + LoCoMo r2 + trajectory)
 | # | Finding | Status | Evidence |

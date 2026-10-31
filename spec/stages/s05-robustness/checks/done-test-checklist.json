@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-31T14:17:07.419404+00:00",
+  "generated_at": "2026-10-31T14:18:57.096421+00:00",
   "judge_policy": "google/gemma-4-31b-it:free (fallback google/gemma-4-26b-a4b-it:free)",
   "items": [
     {
@@ -64,7 +64,14 @@
     }
   ],
   "blocking_open": [
-    "LoCoMo r3 audit after scored-only EVREC"
+    "LoCoMo r3 audit (in flight)",
+    "Human Approvals: drop-rate kept-subset + D5 noise + free-200 if same-day canaries",
+    "M/LoCoMo real canaries deferred to next free day"
   ],
-  "human_review_required": true
+  "human_review_required": true,
+  "trajectory": {
+    "report": "audits/2026-10-31-audit-trajectory-mutations-datasets-r1.md",
+    "verdict": "ADJUST",
+    "action": "pause real/free canaries until UTC day reset or explicit free-200 waiver; continue offline audits only"
+  }
 }
