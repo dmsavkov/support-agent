@@ -21,7 +21,7 @@ Where this file and `plan.md` disagree, this file wins.
 | ID | Date | What | Why / evidence | Status |
 |---|---|---|---|---|
 | AP1 | 2026-11-01 | Chat approval of the prep design: rename to `s07-legal-retrieval`, link fixes, wave-1 registry, reference = fixed 500 / bm25s / Snowball, union metric. | User message 2026-11-01 02:02 Europe/Moscow. | done |
-| AP2 | | Start commit sha | Filled when this plan is committed. | open |
+| AP2 | 2026-11-01 | Start commit `db323e6db1851dc8ddc45a5a9766fbfc8ee1d6c4` | Commit that adds `plan.md`. | done |
 
 ## SPEC-CHANGE
 | ID | Date | What | Why / evidence | Status |
