@@ -13,7 +13,7 @@
 - [done] audit-trajectory mutations+datasets checkpoint ADJUST (`audits/2026-10-31-audit-trajectory-mutations-datasets-r1.md`): pause more real calls (budget 249>200); LoCoMo EVREC scored-only already committed; no M/LoCoMo/A59-d12 live canaries today.
 - [done] EXPERIMENTS LoCoMo row after r3 TRUSTWORTHY WITH CAVEATS.
 - [done] Final trajectory CONTINUE (`audits/2026-10-31-audit-trajectory-final-r1.md`) — hand to human; no more same-day canaries without AP8.
-- [open] Final done-test human signoff; explicit Approvals AP6–AP8 (drop-rate kept-subset, D5 noise cache, defer remaining canaries / free-200).
+- [open] Final done-test human signoff; explicit Approvals AP6–AP8 (drop-rate kept-subset, D5 noise cache, defer remaining canaries / free-200). Arm table: `checks/arm-coverage.md`.
 - [open] Budget ledger hole (~13 calls vs surviving logs) — document only; do not lower counter without evidence. Surviving 2026-10-31 real manifests sum ~236; `budget_day.count`=249. Keep counter.
 - [done] Free-only soft note: UTC-day `budget_day.count` 249 (mostly pre-s05); s05 real calls = canaries only; recorded in trajectory mutations+datasets r1.
 

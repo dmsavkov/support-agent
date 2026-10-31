@@ -29,7 +29,7 @@
       "id": "4",
       "text": "One canary per finished mutation (A72; A59 where write cache)",
       "status": "partial",
-      "evidence": "A72 smoke3 mutations + A59 noise/clean/distractors; M/LoCoMo/A59-d12 deferred AP8"
+      "evidence": "A72 smoke3 mutations + A59 noise/clean/distractors; M/LoCoMo/A59-d12 deferred AP8; see arm-coverage.md"
     },
     {
       "id": "5",
