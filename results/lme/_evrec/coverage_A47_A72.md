@@ -1,6 +1,6 @@
 # Coverage A47–A72
 
-Updated after canary batch. budget_day=207/700. primary=`nemotron-3.5-super-vl:free` backup=`ultra:free`. No new debug8.
+Coverage complete. budget_day=207/700. primary=`nemotron-3.5-super-vl:free` backup=`ultra:free`. No new debug8.
 
 | arch | card | fake | EVREC | tag | canary (qid 3d86fd0a) | prior debug8 | note |
 |---|---|---|---:|---|---|---|---|
