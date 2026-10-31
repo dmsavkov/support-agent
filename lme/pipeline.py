@@ -72,6 +72,11 @@ def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
         write_calls = extract + n_sessions
     elif unit == "A-SUMMARY" or "B-BATCH" in str(write) or methods.get("batch"):
         write_calls = (n_sessions + batch_n - 1) // batch_n
+        # Free VL/ultra batch JSON often hits finish_reason=length; runner splits
+        # the batch and retries (A59 canary: est write 6 → real write 14). Pad ×2
+        # so the <12 canary gate sees a realistic ceiling.
+        if write == "B-EXTRACT" or unit == "A-FACT":
+            write_calls *= 2
     elif methods.get("validity") and methods.get("batch"):
         write_calls = (n_sessions + batch_n - 1) // batch_n
     else:
@@ -233,49 +238,72 @@ def _tree_retrieve(
     layers: int,
     root: Path,
 ) -> list[tuple[str, float]]:
-    """C-TREE v0.2: top-p periods → sessions inside → raw leaves; L1-only falls back to dense."""
-    if int(layers or 1) < 2:
-        return retrieve(index, plan, store="C-DENSE", rank="E-TOPK", k=pool, pool=pool, root=root)
+    """C-TREE v0.2 retrieve = collapsed dense over all layers (+ mild period boost).
 
+    Hard top-p period→session gating zeroed canary 3d86fd0a: the gold period
+    ranked 6th (top_p=2) so evidence never entered context. Soft-prepending
+    period-scoped hits still buried gold under wrong-period sessions.
+
+    METHODS also names collapsed-tree (all nodes in one dense index) as RAPTOR's
+    stronger variant. Keep L2 period nodes in that index and apply a small
+    additive boost from period scores so top-down signal can help without veto.
+    """
     periods = [it for it in items if (it.meta or {}).get("level") == 2]
     session_sums = [it for it in items if (it.meta or {}).get("level") == 1]
     leaves = [it for it in items if (it.meta or {}).get("level") == 0]
-    if not periods:
-        return retrieve(index, plan, store="C-DENSE", rank="E-TOPK", k=pool, pool=pool, root=root)
+    collapsed_items = leaves + session_sums + periods
+    if not collapsed_items:
+        collapsed_items = list(items)
+    collapsed_index = ItemIndex(collapsed_items, embedder=index.embedder)
+    collapsed = retrieve(
+        collapsed_index, plan, store="C-DENSE", rank="E-TOPK", k=max(pool, k), pool=max(pool, k), root=root
+    )
+    if int(layers or 1) < 2 or not periods:
+        return collapsed[:pool]
 
+    # Period scores over *all* periods (not truncated to top_p) → per-session boost.
     period_index = ItemIndex(periods, embedder=index.embedder)
-    top_periods = retrieve(
-        period_index, plan, store="C-DENSE", rank="E-TOPK", k=max(1, top_p), pool=max(1, top_p), root=root
+    period_hits = retrieve(
+        period_index,
+        plan,
+        store="C-DENSE",
+        rank="E-TOPK",
+        k=len(periods),
+        pool=len(periods),
+        root=root,
     )
-    allowed_sessions: set[str] = set()
-    for item_id, _score in top_periods:
-        for it in periods:
-            if it.item_id == item_id:
-                for sid in (it.meta or {}).get("child_session_ids") or []:
-                    allowed_sessions.add(str(sid))
-    scoped_sums = [it for it in session_sums if it.session_id in allowed_sessions] or session_sums
-    sum_index = ItemIndex(scoped_sums, embedder=index.embedder)
-    top_sums = retrieve(
-        sum_index, plan, store="C-DENSE", rank="E-TOPK", k=max(k, 5), pool=max(pool, 5), root=root
-    )
-    chosen_sessions = {it.session_id for it in scoped_sums if any(it.item_id == sid for sid, _ in top_sums)}
-    if not chosen_sessions:
-        chosen_sessions = {sid for sid, _ in top_sums}  # unused; keep leaves path robust
-        chosen_sessions = {
-            it.session_id for it in scoped_sums if any(pid == it.item_id for pid, _ in top_sums)
-        }
-    scoped_leaves = [it for it in leaves if it.session_id in chosen_sessions] or leaves
-    # Prefer session summaries + their raw leaves in the ranked pool.
-    ranked: list[tuple[str, float]] = list(top_sums)
-    seen = {item_id for item_id, _ in ranked}
-    leaf_index = ItemIndex(scoped_leaves, embedder=index.embedder)
-    for item_id, score in retrieve(
-        leaf_index, plan, store="C-DENSE", rank="E-TOPK", k=pool, pool=pool, root=root
-    ):
-        if item_id not in seen:
-            ranked.append((item_id, score))
-            seen.add(item_id)
-    return ranked[:pool]
+    by_period = {it.item_id: it for it in periods}
+    session_boost: dict[str, float] = {}
+    for item_id, score in period_hits:
+        period = by_period.get(item_id)
+        if period is None:
+            continue
+        for sid in (period.meta or {}).get("child_session_ids") or []:
+            sid = str(sid)
+            # Keep the best parent period score for each session.
+            session_boost[sid] = max(session_boost.get(sid, 0.0), float(score))
+
+    # Mild boost: enough to break near-ties, not enough to overturn a clear leaf hit.
+    # top_p is retained as a config knob for how many period boosts to apply.
+    top_period_ids = {item_id for item_id, _ in period_hits[: max(1, int(top_p) or 2)]}
+    boosted_sessions = set()
+    for item_id in top_period_ids:
+        period = by_period.get(item_id)
+        if period is None:
+            continue
+        for sid in (period.meta or {}).get("child_session_ids") or []:
+            boosted_sessions.add(str(sid))
+
+    by_item = {it.item_id: it for it in collapsed_items}
+    rescored: list[tuple[str, float]] = []
+    for item_id, score in collapsed:
+        item = by_item.get(item_id)
+        bonus = 0.0
+        if item is not None and item.session_id in boosted_sessions:
+            bonus = 0.05 * session_boost.get(item.session_id, 0.0)
+        rescored.append((item_id, float(score) + bonus))
+    rescored.sort(key=lambda pair: (-pair[1], pair[0]))
+    return rescored[:pool]
 
 
 def _facts_first_retrieve(
