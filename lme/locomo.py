@@ -129,6 +129,9 @@ def convert_locomo(path: Path) -> tuple[list[dict], dict]:
                 expect_abstain = True
                 # Harness judge uses LME types; adversarial → abstention rubric via expect_abstain.
                 harness_type = "single-session-user"
+                # Cat 5 is abstention, not evidence recall. Clearing evidence ids so
+                # proxy EVREC excludes these rows (trap-session hits must not score 1).
+                evidence_sessions = []
             else:
                 answer = qa.get("answer")
                 if answer is None:
@@ -166,51 +169,137 @@ def convert_locomo(path: Path) -> tuple[list[dict], dict]:
 
 
 def build_locomo_ladders(rows: list[dict], *, seed: int = 42) -> dict[str, list[str]]:
-    """smoke3 / debug10 / val100 id lists. Fixed seeds. Stratify where required."""
+    """smoke3 / debug10 / val100 id lists. Fixed seeds. Stratify where required.
+
+    val100: 10 per conversation and ≥15 per category when the corpus allows.
+    debug10: one id per conversation covering all five categories when possible.
+    """
     import random
-    from collections import defaultdict
+    from collections import Counter, defaultdict
 
     by_conv: dict[int, list[dict]] = defaultdict(list)
+    by_cat: dict[int, list[dict]] = defaultdict(list)
     for row in rows:
         by_conv[int(row["locomo"]["conversation_index"])].append(row)
+        by_cat[int(row["locomo"]["category"])].append(row)
+
     rng = random.Random(seed)
+
+    # smoke3: first conversation, up to 3 distinct categories
     smoke3: list[str] = []
-    # one conversation, mixed categories
-    conv0 = sorted(by_conv[0], key=lambda row: row["question_id"])
-    cats_seen = set()
-    for row in conv0:
-        cat = row["locomo"]["category"]
-        if cat not in cats_seen or len(smoke3) < 3:
-            if len(smoke3) < 3:
-                smoke3.append(row["question_id"])
-                cats_seen.add(cat)
+    cats_seen: set[int] = set()
+    for row in sorted(by_conv[0], key=lambda item: item["question_id"]):
+        cat = int(row["locomo"]["category"])
+        if cat in cats_seen:
+            continue
+        smoke3.append(row["question_id"])
+        cats_seen.add(cat)
         if len(smoke3) >= 3:
             break
+    while len(smoke3) < 3:
+        for row in sorted(by_conv[0], key=lambda item: item["question_id"]):
+            if row["question_id"] not in smoke3:
+                smoke3.append(row["question_id"])
+            if len(smoke3) >= 3:
+                break
+
+    # debug10: one per conversation; force category coverage 1–5 first, then fill
     debug10: list[str] = []
+    used: set[str] = set()
+    for cat in sorted(LOCOMO_CATEGORY):
+        pool = list(by_cat.get(cat) or [])
+        rng.shuffle(pool)
+        for row in pool:
+            if row["question_id"] in used:
+                continue
+            debug10.append(row["question_id"])
+            used.add(row["question_id"])
+            break
     for conv_index in sorted(by_conv):
+        if len(debug10) >= 10:
+            break
         pool = list(by_conv[conv_index])
         rng.shuffle(pool)
-        # prefer covering categories
-        pool.sort(key=lambda row: (row["locomo"]["category"], row["question_id"]))
-        debug10.append(pool[0]["question_id"])
-    # ensure all categories appear in debug10 if possible
-    present = {next(r for r in rows if r["question_id"] == qid)["locomo"]["category"] for qid in debug10}
-    for cat in sorted(LOCOMO_CATEGORY):
-        if cat in present:
-            continue
-        for row in rows:
-            if row["locomo"]["category"] == cat and row["question_id"] not in debug10:
-                debug10[-1] = row["question_id"]
-                present.add(cat)
-                break
-    val100: list[str] = []
+        for row in pool:
+            if row["question_id"] in used:
+                continue
+            # prefer conversations not already represented
+            if any(
+                next(r for r in rows if r["question_id"] == qid)["locomo"]["conversation_index"] == conv_index
+                for qid in debug10
+            ):
+                continue
+            debug10.append(row["question_id"])
+            used.add(row["question_id"])
+            break
+    for row in rows:
+        if len(debug10) >= 10:
+            break
+        if row["question_id"] not in used:
+            debug10.append(row["question_id"])
+            used.add(row["question_id"])
+
+    # val100: 10 per conversation with global per-category floor (~15)
+    target_per_cat = 15
+    val_selected: list[dict] = []
+    selected_ids: set[str] = set()
+    cat_counts: Counter[int] = Counter()
+    # Pass 1: take category-starved items first within each conversation budget
     for conv_index in sorted(by_conv):
-        pool = sorted(by_conv[conv_index], key=lambda row: row["question_id"])
+        pool = list(by_conv[conv_index])
         rng_c = random.Random(f"{seed}:{conv_index}")
         rng_c.shuffle(pool)
-        # 10 per conversation
-        chosen = pool[:10]
-        # try to keep category spread inside the conversation
-        chosen.sort(key=lambda row: (row["locomo"]["category"], row["question_id"]))
-        val100.extend(row["question_id"] for row in chosen[:10])
+        picked: list[dict] = []
+        # Prefer categories still under target
+        pool.sort(
+            key=lambda row: (
+                0 if cat_counts[int(row["locomo"]["category"])] < target_per_cat else 1,
+                int(row["locomo"]["category"]),
+                row["question_id"],
+            )
+        )
+        for row in pool:
+            if len(picked) >= 10:
+                break
+            picked.append(row)
+            selected_ids.add(row["question_id"])
+            cat_counts[int(row["locomo"]["category"])] += 1
+        val_selected.extend(picked)
+    # Pass 2: if any category still short, swap within conversations
+    for cat in sorted(LOCOMO_CATEGORY):
+        while cat_counts[cat] < target_per_cat:
+            donor = None
+            for row in by_cat.get(cat) or []:
+                if row["question_id"] in selected_ids:
+                    continue
+                donor = row
+                break
+            if donor is None:
+                break
+            conv_index = int(donor["locomo"]["conversation_index"])
+            # replace a surplus-category item from the same conversation when possible
+            replace_at = None
+            for index, row in enumerate(val_selected):
+                if int(row["locomo"]["conversation_index"]) != conv_index:
+                    continue
+                other_cat = int(row["locomo"]["category"])
+                if other_cat != cat and cat_counts[other_cat] > target_per_cat:
+                    replace_at = index
+                    break
+            if replace_at is None:
+                # allow replacing any non-cat item in that conversation
+                for index, row in enumerate(val_selected):
+                    if int(row["locomo"]["conversation_index"]) == conv_index and int(row["locomo"]["category"]) != cat:
+                        replace_at = index
+                        break
+            if replace_at is None:
+                break
+            old = val_selected[replace_at]
+            selected_ids.remove(old["question_id"])
+            cat_counts[int(old["locomo"]["category"])] -= 1
+            val_selected[replace_at] = donor
+            selected_ids.add(donor["question_id"])
+            cat_counts[cat] += 1
+
+    val100 = [row["question_id"] for row in sorted(val_selected, key=lambda row: row["question_id"])]
     return {"smoke3": smoke3, "debug10": debug10[:10], "val100": val100}

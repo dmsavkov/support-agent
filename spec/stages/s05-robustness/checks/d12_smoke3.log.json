@@ -24,7 +24,7 @@
       "kept": true,
       "reason": "paraphrased",
       "original": "I was going through our previous conversation about the impact of the political climate in Catalonia on its literature and music. Can you remind me of the example you gave of a Spanish-Catalan singer-songwriter who supports unity between Catalonia and Spain?",
-      "paraphrase": "From our earlier talk on Catalonia's politics and the arts, which Catalan musician did I bring up?"
+      "paraphrase": "Looking back at our Catalonia politics and music discussion, what Spanish-Catalan singer-songwriter example did you give of someone who supports unity between Catalonia and Spain?"
     },
     {
       "question_id": "a89d7624",
@@ -32,8 +32,8 @@
       "kept": true,
       "reason": "paraphrased",
       "original": "I'm planning a trip to Denver soon. Any suggestions on what to do there?",
-      "paraphrase": "I have a Denver trip coming up — what would you suggest I do while I'm there?"
+      "paraphrase": "I have a Denver trip coming up \u2014 what would you suggest I do while I'm there?"
     }
   ],
-  "sha256": "628ec32b1e6604dc893f9a81da0120c584aa57c0e0f19fcbcb05225acb43add0"
+  "sha256": "6601dbdb24a40151b88f369e99788221355e304b311611062f40255611016137"
 }

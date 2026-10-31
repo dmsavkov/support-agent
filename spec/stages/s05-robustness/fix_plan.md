@@ -6,7 +6,9 @@
 - [done] Mini-trial commit: `426405c03825bcaf0e8b575858423dcea990e7c1`.
 - [ ] `spec/ARCHITECTURE.md` still says auditors live at `.cursor/agents/audit/`. s05 uses the flat files. Leave ARCHITECTURE until stage close.
 - [open] Deletion debug8 drops 4/8 (50%) — answer-string filter on short numeric answers. Date shift debug8 drops 4/8 (relative/weekday in evidence). Brief stop is >25%. Continuing with the kept subset only; no full-debug8 claim for those two until a softer rule is approved. Smoke3 deletion keeps 3/3.
-- [open] LoCoMo full-set EVREC + remaining variant audits in flight; A59 clean→distractors canary re-run after judge switch.
+- [open] A59 clean→distractors canary under Gemma 31B judge (free-pool 429s; 26b fallback).
+- [open] Re-audit d12 + LoCoMo after BLOCKING fixes (paraphrase rewrite; ladder stratification; cat5 EVREC exclude).
+- [open] audit-trajectory checkpoints; EXPERIMENTS rows for TRUSTWORTHY variants; done test.
 - [open] Free-only soft note: UTC-day `budget_day.count` already >200 before s05 canaries (mostly earlier A59/A61 work). s05 real calls kept to canaries; record in trajectory audit.
 
 ## Deviations
@@ -22,7 +24,13 @@
 | Variant | Report | Verdict | Issues |
 |---|---|---|---|
 | planted-bug fixtures | `audits/2026-10-31-planted-bug-test.md` | NOT TRUSTWORTHY (expected) | deletion leak BLOCKING; date-unshift MAJOR; noise-in-frozen BLOCKING; cache-key plant absent |
-| deletion_smoke3 | `audits/2026-10-31-audit-experiment-results-deletion_smoke3-r1.md` | TRUSTWORTHY WITH CAVEATS | #1 `_abstention_mismatch` MAJOR → CONFIRMED fixed; #2 acceptance `_abs` tautology MAJOR → CONFIRMED fixed; #3 `n_in` null MINOR → CONFIRMED fixed |
+| deletion_smoke3 | `audits/2026-10-31-audit-experiment-results-deletion_smoke3-r1.md` | TRUSTWORTHY WITH CAVEATS | #1–#3 harness/tooling → fixed |
+| distractors_smoke3 | `audits/…-distractors_smoke3-r1.md` | TRUSTWORTHY WITH CAVEATS | A59 canary MAJOR (in flight) |
+| noise_smoke3 | `audits/…-noise_smoke3-r1.md` | TRUSTWORTHY WITH CAVEATS | A59 batch write miss MAJOR (documented D5) |
+| date_shift_smoke3 | `audits/…-date_shift_smoke3-r1.md` | TRUSTWORTHY WITH CAVEATS | drop rate MAJOR; kept-subset only |
+| d12_smoke3 | `audits/…-d12_smoke3-r1.md` | NOT TRUSTWORTHY → fixing | #1 paraphrase speaker/constraint BLOCKING → rewritten; re-audit pending |
+| longmemeval-m | `audits/…-longmemeval-m-r1.md` | TRUSTWORTHY WITH CAVEATS | canary/repro MAJOR |
+| locomo | `audits/…-locomo-r1.md` | NOT TRUSTWORTHY → fixing | A14 ladders + cat5 EVREC BLOCKING → code fixed; re-EVREC/re-audit pending |
 
 ## Confirmed / refuted (from deletion_smoke3 r1)
 | # | Finding | Status | Evidence |

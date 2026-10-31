@@ -1,5 +1,5 @@
 {
-  "source": "/workspace/data/locomo/locomo10.json",
+  "source": "data/locomo/locomo10.json",
   "category_mapping": {
     "1": "multi-hop",
     "2": "temporal",
@@ -31,5 +31,11 @@
     "debug10": 10,
     "val100": 100
   },
-  "sha256": "715eb108ac6f25dfaca7c0b97caacaa7c3c20350fb660fed25a1b8296ac4483b"
+  "sha256": "f0b3a73a8fbea9c1b2dc6b191cd40ba976b3f8c7a92c77b2606b1ac5d494b0ad",
+  "empty_evidence_excluded": [
+    "locomo_c00_q0030",
+    "locomo_c00_q0046",
+    "locomo_c09_q0039",
+    "locomo_c09_q0042"
+  ]
 }

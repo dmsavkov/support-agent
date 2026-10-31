@@ -410,18 +410,27 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                 # `_abs` only. Deletion abstention keeps its id so a missing
                 # evidence session scores 0 here, not a correct abstention.
                 is_abs = public.qid.endswith("_abs")
-                # Non-ABS: correct iff evidence in context. ABS: correct iff none.
-                correct = (not hit) if is_abs else hit
-                answer = gold.answer if hit else "not mentioned"
-                if is_abs:
-                    answer = ABSTAIN_TEXT if not hit else gold.answer
+                # LoCoMo cat 5: expect_abstain with empty evidence ids — exclude
+                # from EVREC (trap-session retrieval must not count as success).
+                if gold.expect_abstain and not gold_ids and not is_abs:
+                    correct = None
+                    answer = ABSTAIN_TEXT
+                    judged_text = "skip"
+                    conf = None
+                    reader_raw = "EVREC skip expect_abstain_no_evidence"
+                else:
+                    # Non-ABS: correct iff evidence in context. ABS: correct iff none.
+                    correct = (not hit) if is_abs else hit
+                    answer = gold.answer if hit else "not mentioned"
+                    if is_abs:
+                        answer = ABSTAIN_TEXT if not hit else gold.answer
+                    judged_text = "yes" if correct else "no"
+                    conf = 1.0 if correct else 0.0
+                    reader_raw = f"EVREC hit={hit} correct={correct}"
                 cited = "proxy"
                 parse_fallback = False
-                reader_raw = f"EVREC hit={hit} correct={correct}"
                 reader_model = "proxy-reader"
-                judged_text = "yes" if correct else "no"
                 judged_model = "proxy-judge"
-                conf = 1.0 if correct else 0.0
                 n_calls, tokens_in, tokens_out, cache_hit = _aggregate_call_maps(
                     accounted.calls[q_call_start:], public.qid
                 )
@@ -507,7 +516,7 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                 "reader_raw": reader_raw,
                 "evidence_cited": cited,
                 "parse_fallback": parse_fallback,
-                "judge_label": judge_label(judged_text),
+                "judge_label": None if judged_text == "skip" else judge_label(judged_text),
                 "judge_raw": judged_text,
                 "judge_model": judged_model,
                 "reader_model": reader_model,
