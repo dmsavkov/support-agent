@@ -14,6 +14,36 @@ SYSTEM_READER_V1 = (
 
 ABSTAIN_TEXT = "I don't have enough information in our past conversations to answer this."
 
+INSTR_TEMPORAL_V1 = (
+    "The memory is chronological with ISO date headers. The current question date is restated at the end. "
+    "List the relevant dated events, compute any time differences step by step, then write ANSWER. "
+    "If the records do not contain the answer, reply exactly: "
+    + '"{abstain}".\n'
+    "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
+).replace("{abstain}", "I don't have enough information in our past conversations to answer this.")
+
+INSTR_AGG_V1 = (
+    "List every matching item as '- <item> (session <id>, <date>)', remove duplicates, "
+    "then give the count or sum as ANSWER. "
+    "If the records do not contain the answer, reply exactly: "
+    + '"{abstain}".\n'
+    "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
+).replace("{abstain}", "I don't have enough information in our past conversations to answer this.")
+
+INSTR_KU_V1 = (
+    "Prefer the newest dated mention of each fact (latest date wins). "
+    "If the records do not contain the answer, reply exactly: "
+    + '"{abstain}".\n'
+    "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
+).replace("{abstain}", "I don't have enough information in our past conversations to answer this.")
+
+INSTR_PREF_V1 = (
+    "Infer the user's preference from like/dislike statements in the records and answer in a personalised way. "
+    "If the records do not contain the answer, reply exactly: "
+    + '"{abstain}".\n'
+    "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
+).replace("{abstain}", "I don't have enough information in our past conversations to answer this.")
+
 INSTR_DIRECT_V1 = (
     "Use the records below to answer the question. If the records do not contain the answer, reply exactly: "
     + ABSTAIN_TEXT
@@ -44,13 +74,15 @@ EXTRACT_V1 = (
     "Extract atomic facts about the user and about what the assistant told the user from the conversation below. "
     "Each fact must be one standalone sentence (resolve pronouns), include names, numbers and places exactly, "
     "and convert relative dates using the session date. Ignore small talk. "
-    "Return JSON: {{\"facts\": [{{\"text\": str, \"turns\": [int], \"event_date\": \"YYYY-MM-DD\" or null, \"entities\": [str]}}]}}.\n\n"
+    "Return JSON: {{\"facts\": [{{\"text\": str, \"turns\": [int], \"event_date\": \"YYYY-MM-DD\" or null, "
+    "\"entities\": [str], \"subject\": str, \"attribute\": str}}]}}.\n\n"
     "Session date: {session_date}\n<conversation>\n{turns_numbered}\n</conversation>"
 )
 
 BATCH_EXTRACT_V1 = (
     "Extract atomic facts from each session below. "
-    "Return JSON: {{\"sessions\": {{\"<id>\": {{\"facts\": [{{\"text\": str, \"turns\": [int], \"event_date\": str or null, \"entities\": [str]}}]}}}}}}.\n\n"
+    "Return JSON: {{\"sessions\": {{\"<id>\": {{\"facts\": [{{\"text\": str, \"turns\": [int], \"event_date\": str or null, "
+    "\"entities\": [str], \"subject\": str, \"attribute\": str}}]}}}}}}.\n\n"
     "{sessions}"
 )
 
@@ -65,6 +97,26 @@ CRUD_V1 = (
 REWRITE_V1 = (
     "Rewrite the question as one search query for finding relevant past conversation records. "
     "Keep names, objects and time words. Do not answer it. Output only the query.\n\nQuestion: {question}"
+)
+
+STEPBACK_V1 = (
+    "Rewrite the question as a more abstract step-back question that would help find the right "
+    "past conversations (higher-level concept, not the final answer). "
+    "Output only the step-back question.\n\nQuestion: {question}"
+)
+
+CLASSIFY_V1 = (
+    "Classify the user question into exactly one label from: "
+    "temporal, multi-session, knowledge-update, preference, "
+    "single-session-user, single-session-assistant.\n"
+    "Examples (not from the eval set):\n"
+    "- temporal: How many weeks after the flu did I start jogging?\n"
+    "- multi-session: How many plants did I plant in total?\n"
+    "- knowledge-update: What is my current phone number?\n"
+    "- preference: Any tips for a trip to Denver?\n"
+    "- single-session-assistant: What did you recommend for my backache?\n"
+    "- single-session-user: Where did I meet Sophia?\n"
+    "Reply with only the label.\n\nQuestion: {question}"
 )
 
 DECOMP_V1 = (
@@ -154,7 +206,7 @@ def render_item(item: MemoryItem, *, as_json: bool = False) -> str:
 def order_items(items: list[MemoryItem], scores: dict[str, float], order: str) -> list[MemoryItem]:
     if order == "relevance":
         return sorted(items, key=lambda item: (-scores.get(item.item_id, 0.0), item.item_id))
-    if order == "chrono_desc":
+    if order in {"chrono_desc", "newest"}:
         return sorted(items, key=lambda item: (item.date, item.item_id), reverse=True)
     return sorted(items, key=lambda item: (item.date, item.item_id))
 
@@ -199,9 +251,17 @@ def instructions_for(methods: dict) -> str:
         text = INSTR_CON_V1
     elif answer == "G-COT":
         text = INSTR_COT_V1
+    elif answer == "G-TEMPORAL":
+        text = INSTR_TEMPORAL_V1
+    elif answer == "G-AGG":
+        text = INSTR_AGG_V1
+    elif answer == "G-KU":
+        text = INSTR_KU_V1
+    elif answer == "G-PREF":
+        text = INSTR_PREF_V1
     else:
         text = INSTR_DIRECT_V1
-    if methods.get("verbal") or "G-VERBAL" in str(answer):
+    if methods.get("verbal") or "G-VERBAL" in str(answer) or answer == "G-CALIB":
         text = text + CONFIDENCE_SUFFIX_V1
     return text
 

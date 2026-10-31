@@ -11,7 +11,7 @@ from pathlib import Path
 
 import yaml
 
-from analysis.plots import measured_frontier_arches, pareto, per_type_dots
+from analysis.plots import has_spread, measured_frontier_arches, pareto, per_type_dots
 from analysis.plot_style import (
     fmt_acc,
     fmt_calls,
@@ -73,15 +73,32 @@ def _is_oracle_proxy(manifest: dict) -> bool:
     return manifest.get("setting") == "oracle"
 
 
+def _is_evrec(manifest: dict) -> bool:
+    """P-PROXY / EVREC screen — evidence recall at context, never accuracy."""
+    tag = manifest.get("source_tag") or ""
+    return manifest.get("mode") == "proxy" or str(tag).startswith("EVREC")
+
+
+def _is_oracle_routing(manifest: dict) -> bool:
+    """A71 upper-bound routing — never a method claim."""
+    return (manifest.get("source_tag") or "") == "ORACLE" or bool(
+        (manifest.get("routing") or {}).get("oracle")
+    )
+
+
 def _has_standin(manifest: dict) -> bool:
     return bool(manifest.get("proxies"))
 
 
 def _claim_ok(manifest: dict) -> bool:
-    """Eligible for sections 1–8. Fake and oracle-setting are not."""
+    """Eligible for sections 1–8. Fake, oracle-setting, and EVREC are not."""
     if manifest.get("mode") == "fake":
         return False
     if _is_oracle_proxy(manifest):
+        return False
+    if _is_evrec(manifest):
+        return False
+    if _is_oracle_routing(manifest):
         return False
     return True
 
@@ -519,7 +536,7 @@ def build_report(
         subtitle=n_sub,
         estimated_marker=False,
         colors=shared_colors,
-    ) if any(p["calls_q"] is not None for p in pareto_points) else None
+    ) if has_spread([p["calls_q"] for p in pareto_points]) else None
 
     series = []
     by_arch_all = {b["arch"]: b for b in ordered}
@@ -550,7 +567,10 @@ def build_report(
         # inline svg for offline single-file friendliness in plots/ sibling; also keep file
         return f'<div class="plot"><div class="muted">{_html_escape(caption)}</div>{raw}</div>'
 
-    pareto_html = svg_block(pareto_tokens, "tokens") + svg_block(pareto_calls, "calls")
+    calls_block = svg_block(pareto_calls, "calls") if pareto_calls else (
+        '<p class="muted">calls: every run uses the same calls/question; plot skipped.</p>'
+    )
+    pareto_html = svg_block(pareto_tokens, "tokens") + calls_block
     per_type_html = svg_block(per_type_path, "per-type")
 
     # Cost table (PROXY collapsed)
@@ -762,15 +782,56 @@ def build_report(
         )
     cards_html = "".join(card_parts) or "<p class=\"muted\">No failure cards.</p>"
 
-    # Proxy section
-    if proxy_bundles:
-        proxy_html = "<ul>" + "".join(
-            f'<li class="mono">{b["arch"]}/{b["timestamp"]} mode={b["manifest"].get("mode")} '
-            f'setting={b["manifest"].get("setting")} proxies={b["manifest"].get("proxies")}</li>'
-            for b in proxy_bundles
-        ) + "</ul>"
-    else:
-        proxy_html = "<p class=\"muted\">None.</p>"
+    # Proxy / EVREC section — stand-ins listed; EVREC is evidence recall, never accuracy.
+    evrec_bundles = [b for b in bundles if _is_evrec(b["manifest"])]
+    standin_only = [b for b in proxy_bundles if not _is_evrec(b["manifest"])]
+    parts: list[str] = []
+    if evrec_bundles:
+        ev_rows = []
+        for b in sorted(evrec_bundles, key=lambda x: x["arch"]):
+            tag = b["manifest"].get("source_tag") or "EVREC"
+            score = b["metrics"].get("evidence_recall")
+            if score is None:
+                # Legacy proxy runs may still store the rate under accuracy.
+                score = b["metrics"].get("accuracy")
+            mean_r = b["metrics"].get("recall_mean_non_abs")
+            if mean_r is None:
+                recalls = [
+                    r.get("recall_at_k")
+                    for r in b["rows"]
+                    if r.get("recall_at_k") is not None and not str(r.get("question_id") or "").endswith("_abs")
+                ]
+                mean_r = sum(recalls) / len(recalls) if recalls else None
+            proxies = ", ".join(b.get("standins") or []) or "—"
+            ev_rows.append(
+                [
+                    b["arch"],
+                    f"{score:.3f}" if score is not None else "—",
+                    f"{mean_r:.3f}" if mean_r is not None else "—",
+                    tag,
+                    proxies,
+                ]
+            )
+        parts.append(
+            "<p class=\"muted\">EVREC = evidence recall at context (mode=proxy). "
+            "Not accuracy — never compare these to judged scores.</p>"
+            + _table(
+                ["arch", "EVREC", "mean recall@k", "tag", "proxies"],
+                ev_rows,
+                caption="EVREC screen.",
+            )
+        )
+    if standin_only:
+        parts.append(
+            "<ul>"
+            + "".join(
+                f'<li class="mono">{b["arch"]}/{b["timestamp"]} mode={b["manifest"].get("mode")} '
+                f'setting={b["manifest"].get("setting")} proxies={b.get("standins")}</li>'
+                for b in standin_only
+            )
+            + "</ul>"
+        )
+    proxy_html = "".join(parts) or "<p class=\"muted\">None.</p>"
 
     def _run_provenance(b: dict) -> dict:
         manifest = b["manifest"]

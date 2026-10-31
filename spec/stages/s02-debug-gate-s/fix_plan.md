@@ -47,6 +47,35 @@ Stage 2 only. Spec: `context/v1/spec.html`. Decision: `context/v1/DECISION-001-d
 - [done] G6 trajectory: [G6 audit-trajectory](bc-092c6294-c8b0-5a80-818f-d7c05650c7dd) → **ADJUST** → choose **(b)**.
 - [done] Named harness: `ensure_room` always uses full `estimated` (no v2/write dir shrink) — G6 traj #2.
 - [done] G7 fake gate green (`G7-20261030_133141.json`).
+- [done] **Post-UTC ≤200 spend closed at 131:** A14 ultra debug8 `20261031_000100` real=122 success; canaries A15/A16/A20/A24 real≈2–3 each. Gate G7 `G7-20261031_021250` **ok=false**: (1) A13 parse_fail 19/132>10%; (2) A20≡A15 (known). Ultra fulls landed: A13+A14+A24. Remaining 69 calls — not enough to re-full A13. Next: experiment audit on landed ultra runs; no G8.
+
+### Audit dispositions — G7 ultra partial 2026-10-31 ([G7 ultra partial experiment audit](bc-fca50b96-487c-5033-a160-320cc0aa8650))
+| ID | Severity | Verdict | Disposition |
+|---|---|---|---|
+| #1 A13 parse_fail 19/132 >10% | BLOCKING (pin) | **CONFIRMED** | No pin/Keep A13 until parse ≤10% + re-full; OK to log partial caveat. |
+| #2 A15/A16 (A20) canary-only | BLOCKING (complete) | **CONFIRMED** | Need ultra debug8 fulls before pin/Keep; canary smoke only. |
+| #3 A20≡A15 methods+canary | MAJOR | **CONFIRMED** | Do not Keep A20 as distinct; YAML/SPEC debt. |
+| #4 A24 warm write cache (real≪est) | MAJOR | **CONFIRMED** | Log tree attribution + warm caveat; optional cold re-pin. |
+| #5 Parent deltas cross-model (VL vs ultra) | MAJOR | **CONFIRMED** | No method effect-size claims vs VL parents. |
+| #6 A15/A16 canary 100% write-cache | NOTE | **CONFIRMED** | Expected; not cold extract proof. |
+| #7 A13 abstain/retrieval misses | NOTE | **CONFIRMED** | Attribution ≠ quality; no ranking. |
+| #8 Heterogeneous dirty git_sha | MINOR | **CONFIRMED** | Cite run shas in ledger. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | Log partial ultra batch; **no pin / no group Keep / no debug8-complete**. |
+
+- [done] **UTC midnight wind-down:** burn killed incomplete parallel runs (guard kept finished A24 by mistake; budget file lagged day). **A13**+**A24** ultra debug8 success only. Post-00:00: reset day count=0; **≤200** — started **A14 full**, then canaries for A15/A16/A20 if room. No G8.
+- **Burn plan (human 2026-10-30 ~23:40Z):** Until **00:00 UTC** burn remaining day hard (~20 calls/min; parallel G7 fulls A14–A16/A20/A24). **After 00:00 UTC: ≤200 real calls total** on the new day (finish last in-flight only). Local `daily_cap` temporarily raised for parallel `ensure_room`; restore 950 after midnight (do not commit 5000).
+- **Spend cap (human leave 2026-10-30 ~23:37Z):** ≤**200** real calls until further notice (UTC day reset 00:00 does **not** lift this). A13 ultra debug8 `230249` = **148** success. Killed A14 full start. Remainder: **canaries only** A14→A15→A16→A24 (skip A20≡A15); stop at 200. No G8/G9.
+- [done] **Reader/writer model switch (human):** `nvidia/nemotron-3.5-super-vl:free` down → `nvidia/nemotron-3-ultra-550b-a55b:free` (paid fallback same id without `:free`). Judge unchanged. A13 `20261030_224413` aborted (VL TypeError on every qid); restart G7 debug8 on ultra. Cache keys change with model → expect cold writers.
+- **HUMAN GATE lifted for G7 debug8 only (2026-10-30 ~22:40Z):** with ~410 calls left (~540 used) and another bot sharing the cap, run **G7 debug8 fulls** (A13→A14→A15→A16→A20→A24). **Skip G8/G9 tonight** (CRUD cold A18 alone ≈432+; does not fit with headroom). Leave ≥100 calls for the other bot. A20 methods≡A15 — run for gate completeness but do **not** log as distinct Keep. After gate: experiment audit → trajectory. No val40.
+- [done] G7 debug8 A13 ultra `230249` real=148
+- [done] G7 debug8 A14 ultra `000100` real=122
+- [done] G7 A15 ultra canary only `021159` (no full under 200)
+- [done] G7 A16 ultra canary only `021207`
+- [done] G7 A20 ultra canary `021215` (≡A15; gate debt)
+- [done] G7 debug8 A24 ultra `234049` real=35
+- [partial] G7 check_gate ok=false (A13 parse + A20≡A15); no pin
+- [done] G7 ultra-partial experiment audit saved; trajectory deferred until A15/A16 fulls / A13 parse fix
+
 - **Canaries-only for unfinished groups (human):** 1-qid canaries G7→G8→G9 (+ canary gate + experiment audit + trajectory) — **no debug8 fulls / no val40** until asked. Merge PR only after G7–G9 canary loops complete.
 - **Writer canary cost accepted:** cold ≈21 real; warm cache OK.
 - [done] G7 canaries + experiment audit: [G7 canary audit](bc-b6c6c9a9-fb5a-507c-9771-e1e227f791bd) → **TRUSTWORTHY WITH CAVEATS**.
@@ -337,12 +366,35 @@ SPEC-CHANGE? open, accepted for this stage pending human confirm (T33):
 - [done] T25 correction row `stage2-S-debug8-INVALID`.
 - [done] T26 `sets/label_notes.json`.
 - [partial] `analysis/leaderboard_latest.csv` for current pins; story rebuilt (still mixes old board until all pins).
-- [ ] T22 A02 already rerun with free judge on 2026-10-29.
-- [ ] T24 orphan A42 move; T37 deletes after human confirm.
-- [ ] Final all-groups audit.
+- [done] T22 A02 rerun with free judge (EXPERIMENTS row `A02-rejudge-free`).
+- [done] T24 pre-G9 A42 runs (`20261028_*`, `20261029_152711`) moved to `results/lme/_orphan/A42/`; `analysis/leaderboard.csv` and `orchestration.md` paths updated. T37 deletes still wait for a human.
+- [done] Duplicate 2026-10-29 audits removed (identical md5): kept `audit-experiment-results-G1-G2.md`, `-G3-G4.md`; `audit-trajectory-G1.md` renamed `-G1-G2.md` (G2 copy removed). EXPERIMENTS rows s02-G2/G3 now point at the combined files.
+- [done] EXPERIMENTS table repaired: blank line before s02-G7 removed; 12 rows with 10 cells got the missing Run ID cell (`see Key Config`). Row content unchanged otherwise.
+- [done] `check_gate.py`: A44 D-TIME false positive fixed (identical-retrieval check only when the parent's query is not D-TIME); 1-qid canary with 100 % abstain is a WARN. G9 regated ok (`G9-20261030_210326.json`). G7/G8 stay red on known answer-duplicate debts, carried into s04 `fix_plan.md`.
+- [done] Final all-groups audit → `audits/2026-10-31-audit-experiment-results-all-groups.md` (sha256 c37debae…); verdict TRUSTWORTHY WITH CAVEATS. Dispositions below.
 
 ## Defaults used (ask if wrong)
 - A24: real tree implementation (not placeholder).
 - A09: k=10.
 - T14: proxies only (no new embedder dependency).
 - T37: not deleted yet.
+
+
+## Final all-groups audit dispositions (2026-10-31)
+Source: `audits/2026-10-31-audit-experiment-results-all-groups.md`.
+
+| # | Severity | Disposition | Notes |
+|---|---|---|---|
+| #1 scoped closure vs brief done-test | MAJOR | **CONFIRMED** | Close s02 as scoped: G1–G6 attribution on debug8; G7–G9 canary-only. Not "stage done" under the unamended brief. **Needs human sign-off** (Approvals below). |
+| #2 G3 audit trail | MAJOR | **CONFIRMED** | Cause fixed (A25 PROXY label); ledger row `s02-G3-units-v2` cites this report. |
+| #3 open fix_plan items | MAJOR | **CONFIRMED** | T22/T24/final audit done this pass; T33/T37 still need human. |
+| #4 G7/G8 answer duplicates | MAJOR | **CONFIRMED** | Copied into s04 `fix_plan.md` as not-attributable (A20 structural; A21 reflect fail; A19 null on ADD-only; A16 weak; A22 re-parented + graph walk in s04). |
+| #5 Ledger pin/metric match; A02 labelling | MINOR | **CONFIRMED** | Metrics match pins. Correction row `s02-G1-A02-oracle-note` marks A02 as oracle in the G1-v2 cell. |
+| #6 Gate JSON lacks run ids; fake folders beside real | MINOR | **CONFIRMED** | Carry to s04: `check_gate` should record checked run ids; fake folders are filtered by `mode` but easy to misread. |
+| #7 Error-analysis note (abstain-with-recall) | NOTE | **CONFIRMED** | s04 D3 should count abstain-with-recall-hit as its own failure type. |
+| Overall | — | **TRUSTWORTHY WITH CAVEATS** | May start s04 on the scoped claim. |
+
+### Approvals pending human
+- [ ] Scoped closure of s02 (G1–G6 attribution; G7–G9 canary-only) — required by audit #1.
+- [ ] T33 SPEC-CHANGE (A03/A45 on S) — confirm or reject.
+- [ ] T37 delete orphan A42 folders after confirm.

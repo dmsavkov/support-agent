@@ -123,6 +123,48 @@ def extract_session_facts(
     return facts_list
 
 
+def _batch_extract_once(
+    llm,
+    batch: list[Session],
+    *,
+    model: str,
+    max_tokens: int,
+    temperature: float,
+    stats: WriteStats,
+) -> tuple[dict[str, list[dict]], bool]:
+    """One BATCH_EXTRACT call. Returns (facts_by_sid, truncated)."""
+    blocks = []
+    for session in batch:
+        blocks.append(
+            f'<session id="{session.session_id}" date="{session.date_label}">\n{_session_blob(session)}\n</session>'
+        )
+    prompt = BATCH_EXTRACT_V1.format(sessions="\n\n".join(blocks))
+    result = llm.chat(
+        [{"role": "user", "content": prompt}],
+        model=model,
+        max_tokens=max_tokens,
+        role="write",
+        temperature=temperature,
+    )
+    truncated = str(result.finish_reason or "") == "length"
+    data = _parse_json(result.text)
+    ok = data is not None and not truncated
+    grouping = data.get("sessions") if isinstance(data, dict) else None
+    out: dict[str, list[dict]] = {session.session_id: [] for session in batch}
+    n_items = 0
+    if isinstance(grouping, dict):
+        allowed = {session.session_id for session in batch}
+        for sid, payload in grouping.items():
+            if sid not in allowed:
+                continue
+            facts = payload.get("facts") if isinstance(payload, dict) else None
+            if isinstance(facts, list):
+                out[sid] = facts
+                n_items += len(facts)
+    _note_call(stats, result, method="batch_extract", parse_ok=ok, n_items=n_items)
+    return out, truncated
+
+
 def batch_extract_facts(
     llm,
     sessions: list[Session],
@@ -133,36 +175,27 @@ def batch_extract_facts(
     batch_n: int = 5,
     stats: WriteStats,
 ) -> dict[str, list[dict]]:
+    """Batched extract. On finish_reason=length, split the batch (keeps D3-b10 intent without dying)."""
     out: dict[str, list[dict]] = {session.session_id: [] for session in sessions}
+    queue: list[list[Session]] = []
     for start in range(0, len(sessions), batch_n):
-        batch = sessions[start : start + batch_n]
-        blocks = []
-        for session in batch:
-            blocks.append(
-                f'<session id="{session.session_id}" date="{session.date_label}">\n{_session_blob(session)}\n</session>'
-            )
-        prompt = BATCH_EXTRACT_V1.format(sessions="\n\n".join(blocks))
-        result = llm.chat(
-            [{"role": "user", "content": prompt}],
+        queue.append(sessions[start : start + batch_n])
+    while queue:
+        batch = queue.pop(0)
+        chunk, truncated = _batch_extract_once(
+            llm,
+            batch,
             model=model,
             max_tokens=max_tokens,
-            role="write",
             temperature=temperature,
+            stats=stats,
         )
-        data = _parse_json(result.text)
-        ok = data is not None
-        grouping = data.get("sessions") if isinstance(data, dict) else None
-        n_items = 0
-        if isinstance(grouping, dict):
-            allowed = {session.session_id for session in batch}
-            for sid, payload in grouping.items():
-                if sid not in allowed:
-                    continue
-                facts = payload.get("facts") if isinstance(payload, dict) else None
-                if isinstance(facts, list):
-                    out[sid] = facts
-                    n_items += len(facts)
-        _note_call(stats, result, method="batch_extract", parse_ok=ok, n_items=n_items)
+        if truncated and len(batch) > 1:
+            mid = max(1, len(batch) // 2)
+            queue.insert(0, batch[mid:])
+            queue.insert(0, batch[:mid])
+            continue
+        out.update(chunk)
     return out
 
 
@@ -357,6 +390,77 @@ def reflect_items(
     return items + extras
 
 
+def _normalize_consol_key(text: str) -> str:
+    """Lowercase, strip articles — cheap stand-in for spacy lemmatize on D3 consol."""
+    toks = re.findall(r"[a-z0-9]+", (text or "").lower())
+    skip = {"a", "an", "the", "user", "my", "i"}
+    return " ".join(t for t in toks if t not in skip)
+
+
+def consolidate_facts(items: list[MemoryItem], *, validity: bool = False) -> list[MemoryItem]:
+    """B-CONSOL: newest (subject, attribute) wins; older tagged superseded (0 calls)."""
+    if not items:
+        return items
+    # Group key from extract fields when present; else entities+normalized text head.
+    groups: dict[str, list[MemoryItem]] = {}
+    for item in items:
+        if item.kind not in {"fact", "kv"}:
+            continue
+        meta = dict(item.meta or {})
+        subject = str(meta.get("subject") or "").strip()
+        attribute = str(meta.get("attribute") or "").strip()
+        if not subject:
+            ents = meta.get("entities") or []
+            subject = str(ents[0]) if ents else "user"
+        if not attribute:
+            attribute = _normalize_consol_key(item.value)[:80] or item.item_id
+        key = f"{_normalize_consol_key(subject)}::{_normalize_consol_key(attribute)}"
+        groups.setdefault(key, []).append(item)
+
+    winners: dict[str, MemoryItem] = {}
+    for key, group in groups.items():
+        ordered = sorted(
+            group,
+            key=lambda it: (
+                str((it.meta or {}).get("event_date") or it.date_label or ""),
+                it.date,
+                it.item_id,
+            ),
+        )
+        winners[key] = ordered[-1]
+
+    out: list[MemoryItem] = []
+    for item in items:
+        if item.kind not in {"fact", "kv"}:
+            out.append(item)
+            continue
+        meta = dict(item.meta or {})
+        subject = str(meta.get("subject") or "").strip()
+        attribute = str(meta.get("attribute") or "").strip()
+        if not subject:
+            ents = meta.get("entities") or []
+            subject = str(ents[0]) if ents else "user"
+        if not attribute:
+            attribute = _normalize_consol_key(item.value)[:80] or item.item_id
+        key = f"{_normalize_consol_key(subject)}::{_normalize_consol_key(attribute)}"
+        winner = winners[key]
+        if item.item_id == winner.item_id:
+            meta = {**meta, "status": "current"}
+            out.append(MemoryItem(**{**item.__dict__, "meta": meta}))
+            continue
+        meta = {
+            **meta,
+            "status": "superseded",
+            "superseded_by": winner.item_id,
+        }
+        if validity:
+            meta["valid_to"] = str(
+                (winner.meta or {}).get("event_date") or winner.date_label or winner.date.date().isoformat()
+            )
+        out.append(MemoryItem(**{**item.__dict__, "meta": meta}))
+    return out
+
+
 def build_tree_items(
     llm,
     instance: PublicInstance,
@@ -366,8 +470,10 @@ def build_tree_items(
     temperature: float,
     batch_n: int,
     stats: WriteStats,
+    layers: int = 1,
+    fanout: int = 8,
 ) -> list[MemoryItem]:
-    """Minimal RAPTOR-style tree: session leaves + batched summary nodes (level>=1)."""
+    """C-TREE: L1 session summaries; L2 consecutive period summaries when layers>=2."""
     leaves = sessions_to_items(instance, tuple(s.session_id for s in instance.sessions))
     summaries = summarize_sessions(
         llm,
@@ -390,7 +496,7 @@ def build_tree_items(
                     "key": text,
                     "value": text,
                     "kind": "summary",
-                    "meta": {"level": 1},
+                    "meta": {"level": 1, "child_session_ids": [session.session_id]},
                 }
             )
         )
@@ -398,7 +504,80 @@ def build_tree_items(
         MemoryItem(**{**leaf.__dict__, "meta": {**dict(leaf.meta or {}), "level": 0}})
         for leaf in leaves
     ]
-    return leveled + nodes
+    if int(layers or 1) < 2:
+        return leveled + nodes
+
+    # L2: consecutive groups of `fanout` sessions (by date order) → period summaries.
+    fan = max(2, int(fanout or 8))
+    period_nodes: list[MemoryItem] = []
+    sessions = list(instance.sessions)
+    period_batches: list[tuple[int, list[Session], list[MemoryItem]]] = []
+    for start in range(0, len(sessions), fan):
+        group = sessions[start : start + fan]
+        child_sums = nodes[start : start + fan]
+        period_batches.append((start // fan, group, child_sums))
+
+    # Batch LLM period summaries (reuse summarize_sessions shape via synthetic blobs).
+    for start in range(0, len(period_batches), batch_n):
+        chunk = period_batches[start : start + batch_n]
+        blocks = []
+        for p_idx, group, child_sums in chunk:
+            body = "\n".join(
+                f"- {s.session_id} ({s.date_label}): {c.value}" for s, c in zip(group, child_sums)
+            )
+            blocks.append(f'<period id="p{p_idx}">\n{body}\n</period>')
+        prompt = (
+            "Summarize each period (group of consecutive sessions) in at most 120 words. "
+            "Keep facts, names, numbers, dates. "
+            'Return JSON: {"periods":{"<id>":"<summary>"}}.\n\n' + "\n\n".join(blocks)
+        )
+        result = llm.chat(
+            [{"role": "user", "content": prompt}],
+            model=model,
+            max_tokens=max_tokens,
+            role="write",
+            temperature=temperature,
+        )
+        data = _parse_json(result.text)
+        ok = data is not None
+        grouping = data.get("periods") if isinstance(data, dict) else None
+        n_items = 0
+        for p_idx, group, child_sums in chunk:
+            pid = f"p{p_idx}"
+            text = None
+            if isinstance(grouping, dict):
+                text = grouping.get(pid)
+            if not text:
+                text = f"Period {p_idx}: " + "; ".join(c.value[:80] for c in child_sums[:3])
+            text = str(text).strip()
+            first = group[0]
+            last = group[-1]
+            child_ids = [s.session_id for s in group]
+            turn_ids: list[str] = []
+            for child in child_sums:
+                turn_ids.extend(child.source_turn_ids)
+            period_nodes.append(
+                MemoryItem(
+                    item_id=f"period#{pid}",
+                    session_id=first.session_id,
+                    round_idx=None,
+                    date=child_sums[0].date,
+                    date_label=f"{first.date_label}–{last.date_label}",
+                    key=text,
+                    value=text,
+                    source_turn_ids=tuple(turn_ids),
+                    kind="period",
+                    original_session_id=child_sums[0].original_session_id,
+                    meta={
+                        "level": 2,
+                        "child_session_ids": child_ids,
+                        "fanout": fan,
+                    },
+                )
+            )
+            n_items += 1
+        _note_call(stats, result, method="period_summary", parse_ok=ok, n_items=n_items)
+    return leveled + nodes + period_nodes
 
 
 def build_items_for_arch(
@@ -446,6 +625,8 @@ def build_items_for_arch(
             temperature=temperature,
             batch_n=batch_n,
             stats=stats,
+            layers=int(methods.get("layers") or 1),
+            fanout=int(methods.get("fanout") or 8),
         )
         stats.items_out = len(items)
         return items, stats
@@ -535,5 +716,14 @@ def build_items_for_arch(
 
     if methods.get("reflect"):
         store = reflect_items(llm, store, model=model, max_tokens=max_tokens, temperature=temperature, stats=stats)
+    # B-CONSOL: 0-call newest-wins on (subject, attribute); B-VALIDITY tags valid_to.
+    if methods.get("consol") or "B-CONSOL" in str(write):
+        store = consolidate_facts(
+            store,
+            validity=bool(methods.get("validity") or "VALIDITY" in str(write)),
+        )
+    # B-FACTSFIRST needs raw rounds in the same store for θ fallback at retrieve time.
+    if methods.get("facts_first") or methods.get("factsfirst"):
+        store = list(store) + rounds_to_items(instance, remapped_ids)
     stats.items_out = len(store)
     return store, stats

@@ -100,6 +100,10 @@ def test_config_rejects_unknown_keys_and_same_model():
     assert merged["data"]["setting"] == "oracle"
     assert base["judge"]["model"] == "poolside/laguna-s-2.1:free"
     assert base["judge"]["fallbacks"] == ["poolside/laguna-s-2.1"]
+    assert base["reader"]["model"] == "nvidia/nemotron-3.5-super-vl:free"
+    assert base["writer"]["model"] == "nvidia/nemotron-3.5-super-vl:free"
+    assert base["reader"]["fallbacks"][0] == "nvidia/nemotron-3-ultra-550b-a55b:free"
+    assert base["writer"]["fallbacks"][0] == "nvidia/nemotron-3-ultra-550b-a55b:free"
     with pytest.raises(ConfigError):
         merge_config(base, {"arch": "A02", "prediction": "x", "methods": {}, "nope": 1})
     same = dict(arch)

@@ -1,0 +1,1 @@
+{"question_id": "3d86fd0a", "ability": "IE", "question_type": "single-session-user", "question_date": "2023-05-30 (Tue)", "question": "Where did I meet Sophia?", "gold": "a coffee shop in the city", "answer": null, "error": "LLMCallError: Request timed out.", "judge_label": null, "abstained": false, "parse_fallback": false, "recall_at_k": null, "setting": "s"}

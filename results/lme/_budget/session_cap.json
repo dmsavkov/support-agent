@@ -1,0 +1,10 @@
+{
+  "note": "User 2026-10-31: cover A47\u2013A72 fake+EVREC+canary(<12); skip A60 canary; stop at 700 day calls; no debug8",
+  "day": "2026-10-31",
+  "hard_stop_at": 700,
+  "canary_max_estimate": 12,
+  "skip_canary": [
+    "A60"
+  ],
+  "no_debug8": true
+}

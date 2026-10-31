@@ -1,0 +1,64 @@
+{
+  "n": 500,
+  "accuracy": 0.54,
+  "labels": [
+    "temporal",
+    "multi-session",
+    "knowledge-update",
+    "preference",
+    "single-session-user",
+    "single-session-assistant"
+  ],
+  "confusion": {
+    "temporal": {
+      "temporal": 101,
+      "knowledge-update": 3,
+      "single-session-user": 29
+    },
+    "multi-session": {
+      "multi-session": 78,
+      "temporal": 20,
+      "single-session-user": 34,
+      "knowledge-update": 1
+    },
+    "knowledge-update": {
+      "single-session-user": 30,
+      "multi-session": 29,
+      "temporal": 11,
+      "knowledge-update": 8
+    },
+    "preference": {
+      "preference": 15,
+      "single-session-user": 14,
+      "knowledge-update": 1
+    },
+    "single-session-user": {
+      "single-session-user": 56,
+      "temporal": 4,
+      "multi-session": 8,
+      "knowledge-update": 2
+    },
+    "single-session-assistant": {
+      "single-session-user": 33,
+      "temporal": 7,
+      "single-session-assistant": 12,
+      "multi-session": 4
+    }
+  },
+  "per_type_recall": {
+    "temporal": 0.7593984962406015,
+    "multi-session": 0.5864661654135338,
+    "knowledge-update": 0.10256410256410256,
+    "preference": 0.5,
+    "single-session-user": 0.8,
+    "single-session-assistant": 0.21428571428571427
+  },
+  "gold_type_map": {
+    "temporal-reasoning": "temporal",
+    "multi-session": "multi-session",
+    "knowledge-update": "knowledge-update",
+    "single-session-preference": "preference",
+    "single-session-user": "single-session-user",
+    "single-session-assistant": "single-session-assistant"
+  }
+}

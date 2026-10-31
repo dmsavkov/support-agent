@@ -1,0 +1,13 @@
+{
+  "arch": "A60",
+  "dir": "results/lme/A60/20261031_102641",
+  "tag": "EVREC-degraded",
+  "proxies": [],
+  "evrec": 0.375,
+  "mean_recall_at_k": 0.19047619047619047,
+  "n": 8,
+  "dense_backend": "fastembed",
+  "rerank_backend": null,
+  "mean_recall_at_k_non_abs": 0.19047619047619047,
+  "mean_recall_at_k_all": null
+}

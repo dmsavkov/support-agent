@@ -14,6 +14,9 @@ from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI
 
 CACHE_SCHEMA = 2
 PROMPT_VERSION_DEFAULT = "v1"
+# OpenRouter free tier is ~20 req/min shared across free models. Stay under it.
+_FREE_MIN_INTERVAL_S = 3.5
+_FREE_LAST_CALL_AT = 0.0
 
 
 class BudgetExhausted(RuntimeError):
@@ -61,13 +64,16 @@ class Budget:
     def __init__(self, cap: int) -> None:
         self.cap = cap
         self.real_calls = 0
+        self.real_calls_by_role = {"write": 0, "query": 0, "read": 0, "judge": 0}
 
     def before_call(self) -> None:
         if self.real_calls >= self.cap:
             raise BudgetExhausted(f"real call cap {self.cap} reached")
 
-    def after_call(self) -> None:
+    def after_call(self, role: str = "") -> None:
         self.real_calls += 1
+        if role in self.real_calls_by_role:
+            self.real_calls_by_role[role] += 1
 
 
 def _message_text(message: object) -> str:
@@ -111,6 +117,7 @@ class FakeLLM:
         self.call_log: list[CallRecord] = []
         self.http_calls = 0
         self.cache_hits = {"write": 0, "query": 0, "read": 0, "judge": 0}
+        self.real_calls_by_role = {"write": 0, "query": 0, "read": 0, "judge": 0}
         self.last_max_tokens: dict[str, int] = {}
 
     def chat(
@@ -171,6 +178,9 @@ class FakeLLM:
     def _write_text(self, user: str) -> str:
         if "Consolidate the facts" in user or "higher-level notes" in user:
             return '{"notes":[{"text":"User has several recorded preferences and events."}]}'
+        if "Summarize each period" in user or "<period id=" in user:
+            ids = re.findall(r'<period id="([^"]+)"', user)
+            return json.dumps({"periods": {pid: f"Fake period summary for {pid}." for pid in ids}})
         if "Summarize the session" in user or "Summarize each session" in user:
             if "<session id=" in user:
                 ids = re.findall(r'<session id="([^"]+)"', user)
@@ -188,15 +198,22 @@ class FakeLLM:
                             "turns": [0],
                             "event_date": None,
                             "entities": ["user"],
+                            "subject": "user",
+                            "attribute": "detail",
                         }
                     ]
                 }
                 for sid in ids
             }
             return json.dumps({"sessions": sessions})
-        return '{"facts":[{"text":"User mentioned a fake detail.","turns":[0],"event_date":null,"entities":["user"]}]}'
+        return (
+            '{"facts":[{"text":"User mentioned a fake detail.","turns":[0],'
+            '"event_date":null,"entities":["user"],"subject":"user","attribute":"detail"}]}'
+        )
 
     def _query_text(self, user: str) -> str:
+        if "Classify the user question" in user:
+            return "single-session-user"
         if "JSON list of 3 strings" in user:
             return '["q1","q2","q3"]'
         if "JSON list of strings" in user:
@@ -208,6 +225,8 @@ class FakeLLM:
             return user.split("<memory>")[-1].split("</memory>")[0].strip() or "none"
         if "2-3 sentences" in user:
             return "I once said a plausible fake answer in chat."
+        if "step-back" in user.lower() or "more abstract" in user.lower():
+            return "what general facts has the user mentioned?"
         return "fake search query"
 
 
@@ -221,6 +240,7 @@ class OpenRouterLLM:
         cache_dir: Path | None = None,
         setting: str | None = None,
         prompt_version: str = PROMPT_VERSION_DEFAULT,
+        default_fallbacks: list[str] | None = None,
     ) -> None:
         if not api_key:
             raise LLMCallError("OPENROUTER_API_KEY is not set")
@@ -232,12 +252,17 @@ class OpenRouterLLM:
         if cache_dir is not None:
             cache_dir.mkdir(parents=True, exist_ok=True)
         self.cache_hits = {"write": 0, "query": 0, "read": 0, "judge": 0}
+        self.real_calls_by_role = budget.real_calls_by_role
         self.http_calls = 0
         self.call_log: list[CallRecord] = []
+        # Applied when chat(..., fallbacks=None) — covers write/query which omit the kwarg.
+        self.default_fallbacks = list(default_fallbacks or [])
+        # Paid models are opt-in (LME_ALLOW_PAID=1). Default stays on :free routes only.
+        self.allow_paid = os.environ.get("LME_ALLOW_PAID", "").strip() in {"1", "true", "yes"}
         self.client = OpenAI(
             base_url="https://openrouter.ai/api/v1",
             api_key=api_key,
-            timeout=180.0,
+            timeout=120.0,
             max_retries=0,
         )
 
@@ -291,9 +316,16 @@ class OpenRouterLLM:
         read_from_cache = role in {"write", "query"} or (replay and role in {"write", "query", "read", "judge"})
         # Write all roles so a later replay can hit; gate still does not read read/judge.
         write_to_cache = role in {"write", "query", "read", "judge"}
-        models = [model, *(fallbacks or [])]
+        # Explicit fallbacks=... wins; None → client default (writer/query path).
+        fb = self.default_fallbacks if fallbacks is None else list(fallbacks)
+        models = _filter_models([model, *fb], allow_paid=self.allow_paid)
+        if not models:
+            raise LLMCallError(
+                f"no allowed models for {model!r} (set LME_ALLOW_PAID=1 to use paid fallbacks)"
+            )
         last_error: Exception | None = None
-        for candidate in models:
+        for index, candidate in enumerate(models):
+            has_more = index + 1 < len(models)
             cache_path = self._cache_path(
                 model=candidate,
                 role=role,
@@ -340,7 +372,17 @@ class OpenRouterLLM:
             if replay and read_from_cache:
                 raise ReplayMiss(f"cache miss role={role} model={candidate}")
             try:
-                result = self._call(candidate, messages, max_tokens, temp, seed=seed)
+                # When a free backup remains, bail after 1–2 timeouts so VL hangs
+                # do not burn minutes before ultra:free (global primary/backup rule).
+                result = self._call(
+                    candidate,
+                    messages,
+                    max_tokens,
+                    temp,
+                    seed=seed,
+                    role=role,
+                    has_more_models=has_more,
+                )
                 result.role = role
                 result.max_tokens = max_tokens
                 if (
@@ -391,6 +433,8 @@ class OpenRouterLLM:
                 last_error = exc
                 if not _fallbackable(exc):
                     raise
+                if has_more:
+                    print(f"llm {candidate} fallbackable: {exc}; try next model", flush=True)
         raise LLMCallError(f"all models failed: {last_error}")
 
     def _call(
@@ -401,18 +445,31 @@ class OpenRouterLLM:
         temperature: float,
         *,
         seed: int | None,
+        role: str = "",
+        has_more_models: bool = False,
     ) -> LLMResult:
         delay = 1.0
         last: Exception | None = None
-        for _attempt in range(8):
+        # Free routes: stay on the same id and wait out per-min 429s (do not jump to paid).
+        # Transport failures with a backup available: short retry then fall through.
+        attempts = 10 if ":free" in model else 4
+        transport_attempts = 2 if has_more_models else attempts
+        for _attempt in range(attempts):
+            _pace_free_route(model)
             self.budget.before_call()
             started = time.perf_counter()
             try:
                 response = self._create(model, messages, max_tokens, temperature, reasoning=True, seed=seed)
             except (APITimeoutError, APIConnectionError) as exc:
                 last = exc
+                print(
+                    f"llm {model} {type(exc).__name__} attempt={_attempt+1}/{attempts}; sleep {delay:.0f}s",
+                    flush=True,
+                )
+                if _attempt + 1 >= transport_attempts:
+                    raise LLMCallError(str(exc)) from exc
                 time.sleep(delay)
-                delay *= 2
+                delay = min(delay * 2, 30.0)
                 continue
             except APIStatusError as exc:
                 if _daily_limit(exc):
@@ -428,24 +485,79 @@ class OpenRouterLLM:
                         raise LLMCallError(str(again)) from again
                 elif exc.status_code == 429 or exc.status_code >= 500:
                     last = exc
-                    wait = max(delay, 8.0) if "free-models-per-min" in str(exc).lower() else delay
+                    # T18: per-minute free 429 → wait on the same model, never switch to paid.
+                    text = str(exc).lower()
+                    if (
+                        "free-models-per-min" in text
+                        or "per-min" in text
+                        or "per minute" in text
+                        or (":free" in model and "429" in text)
+                        or (":free" in model and "rate" in text)
+                    ):
+                        wait = 65.0 if ":free" in model else max(delay, 8.0)
+                    elif ":free" in model:
+                        wait = max(delay, 20.0)  # generic free-route 429 / provider blip
+                    else:
+                        wait = max(delay, 8.0)
+                    print(f"llm {model} HTTP {exc.status_code}; wait {wait:.0f}s (attempt {_attempt+1}/{attempts})", flush=True)
                     time.sleep(wait)
                     delay = min(delay * 2, 60.0)
                     continue
                 else:
                     raise LLMCallError(str(exc)) from exc
             latency_ms = (time.perf_counter() - started) * 1000.0
-            self.budget.after_call()
-            self.http_calls += 1
-            choice = response.choices[0]
+            choices = getattr(response, "choices", None) or []
+            if not choices:
+                last = LLMCallError(f"empty choices from {model}")
+                if _attempt + 1 >= transport_attempts:
+                    raise last
+                time.sleep(delay)
+                delay = min(delay * 2, 30.0)
+                continue
+            choice = choices[0]
             message = choice.message
             used = getattr(response, "model", None) or model
             finish = getattr(choice, "finish_reason", None) or "stop"
             usage = getattr(response, "usage", None)
             tokens_in = getattr(usage, "prompt_tokens", None) if usage is not None else None
             tokens_out = getattr(usage, "completion_tokens", None) if usage is not None else None
+            text = _message_text(message)
+            # Empty / refusal body: short retry, then fall through to ultra when available.
+            if not (text or "").strip() or _looks_like_refusal(text):
+                last = LLMCallError(f"empty/refused response from {model}")
+                print(
+                    f"llm {model} empty/refused attempt={_attempt+1}/{attempts}; "
+                    f"{'fallback next' if has_more_models and _attempt + 1 >= transport_attempts else 'retry'}",
+                    flush=True,
+                )
+                if _attempt + 1 >= transport_attempts:
+                    raise last
+                time.sleep(delay)
+                delay = min(delay * 2, 30.0)
+                continue
+            # Reader: truncated reasoning-only body — retry; with a free backup, fall through sooner.
+            # Count the call only after a usable body (else retries inflate the day budget).
+            if (
+                role == "read"
+                and finish == "length"
+                and "ANSWER:" not in (text or "")
+            ):
+                last = LLMCallError(f"reasoning-only/length from {model}")
+                print(
+                    f"llm {model} reasoning-only/length attempt={_attempt+1}/{attempts}; retry",
+                    flush=True,
+                )
+                length_cap = transport_attempts if has_more_models else attempts
+                if _attempt + 1 >= length_cap:
+                    raise last
+                time.sleep(delay)
+                delay = min(delay * 2, 30.0)
+                continue
+            self.budget.after_call(role)
+            self.http_calls += 1
+            _mark_free_route(model)
             return LLMResult(
-                text=_message_text(message),
+                text=text,
                 model=str(used),
                 real=True,
                 finish_reason=str(finish),
@@ -486,7 +598,79 @@ def _daily_limit(exc: APIStatusError) -> bool:
     return "daily" in text or "quota" in text or "credits" in text
 
 
+def _is_free_model(model: str) -> bool:
+    return str(model).endswith(":free")
+
+
+def _filter_models(models: list[str], *, allow_paid: bool) -> list[str]:
+    """Default: only :free ids. Paid fallbacks require LME_ALLOW_PAID=1."""
+    out: list[str] = []
+    for mid in models:
+        if not mid:
+            continue
+        if allow_paid or _is_free_model(mid):
+            if mid not in out:
+                out.append(mid)
+    return out
+
+
+def _pace_free_route(model: str) -> None:
+    """Keep free-route traffic under OpenRouter's ~20 req/min shared limit."""
+    global _FREE_LAST_CALL_AT
+    if not _is_free_model(model):
+        return
+    now = time.monotonic()
+    wait = _FREE_MIN_INTERVAL_S - (now - _FREE_LAST_CALL_AT)
+    if wait > 0:
+        time.sleep(wait)
+
+
+def _mark_free_route(model: str) -> None:
+    global _FREE_LAST_CALL_AT
+    if _is_free_model(model):
+        _FREE_LAST_CALL_AT = time.monotonic()
+
+
+def _looks_like_refusal(text: str) -> bool:
+    """Provider/model declined to answer (not a wrong answer)."""
+    low = (text or "").strip().lower()
+    if not low:
+        return True
+    needles = (
+        "i cannot assist",
+        "i can't assist",
+        "i'm not able to",
+        "i am not able to",
+        "cannot fulfill",
+        "can't fulfill",
+        "as an ai",
+        "i must refuse",
+        "i have to refuse",
+        "content policy",
+        "will not answer",
+        "won't answer",
+    )
+    return any(n in low for n in needles) and "answer:" not in low
+
+
 def _fallbackable(exc: LLMCallError) -> bool:
-    """Transport/billing only. Per-minute 429 must wait, not switch model (T18)."""
+    """Transport / empty / refusal only. Per-minute 429 must wait, not switch model (T18)."""
     text = str(exc).lower()
-    return any(token in text for token in ("401", "402", "403", "404", "timeout", "connection"))
+    # Never treat free per-min 429 as a reason to change model.
+    if "free-models-per-min" in text or "per-min" in text or "per minute" in text:
+        return False
+    return any(
+        token in text
+        for token in (
+            "401",
+            "402",
+            "403",
+            "404",
+            "timeout",
+            "timed out",
+            "connection",
+            "empty choices",
+            "empty/refused",
+            "reasoning-only/length",
+        )
+    )
