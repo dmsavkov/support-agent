@@ -1,9 +1,11 @@
 {
   "variant": "locomo_val100",
   "n": 100,
-  "evidence_recall": 0.66,
+  "n_scored": 80,
+  "evidence_recall": 0.825,
   "out": "results/lme/A72B__locomo_val100/20261031_133502",
   "mode": "proxy",
   "real_calls": 0,
-  "source_tag": "EVREC"
+  "source_tag": "EVREC",
+  "note": "evidence_recall = n_correct/n_scored (cat5 skips excluded from denom)"
 }

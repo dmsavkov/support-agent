@@ -2,6 +2,8 @@
 
 Free signal only. Accuracy columns are reserved; canary/debug numbers are not claims.
 Deletion: use mean `recall_at_k` (0.0). Proxy `evidence_recall` inflates on `*_abs` items.
+LoCoMo / transfer rows: no Δ vs LongMemEval clean. LoCoMo EVREC is scored-only
+(cat-5 skips with empty evidence excluded from the denominator).
 
 | Variant | Split | n | EVREC | Δ vs clean | Notes |
 |---|---|---:|---:|---:|---|
@@ -15,11 +17,11 @@ Deletion: use mean `recall_at_k` (0.0). Proxy `evidence_recall` inflates on `*_a
 | deletion_smoke3 | deletion_smoke3 | 3 | 0.000 | -1.000 | report recall_at_k=0.0 (checked); proxy EVREC may include _abs polarity |
 | distractors_debug8 | distractors_debug8 | 8 | 0.875 | +0.000 |  |
 | distractors_smoke3 | distractors_smoke3 | 3 | 1.000 | +0.000 |  |
-| locomo_debug10 | locomo_debug10 | 10 | 0.600 |  |  |
-| locomo_full | locomo_full | 1982 | 0.675 |  |  |
-| locomo_smoke3 | locomo_smoke3 | 3 | 0.333 | -0.667 |  |
-| locomo_val100 | locomo_val100 | 100 | 0.660 |  |  |
-| m_debug8 | m_debug8 | 8 | 0.875 | +0.000 |  |
-| m_smoke3 | m_smoke3 | 3 | 1.000 | +0.000 |  |
+| locomo_debug10 | locomo_debug10 | 10 | 0.857 |  | transfer; scored-only EVREC (cat5 skips excluded); n_scored=7 |
+| locomo_full | locomo_full | 1982 | 0.870 |  | transfer; scored-only EVREC (cat5 skips excluded); n_scored=1536 |
+| locomo_smoke3 | locomo_smoke3 | 3 | 0.333 |  | transfer; scored-only EVREC (cat5 skips excluded); n_scored=3 |
+| locomo_val100 | locomo_val100 | 100 | 0.825 |  | transfer; scored-only EVREC (cat5 skips excluded); n_scored=80 |
+| m_debug8 | m_debug8 | 8 | 0.875 |  | transfer (LongMemEval-M); Δ vs S clean N/A |
+| m_smoke3 | m_smoke3 | 3 | 1.000 |  | transfer (LongMemEval-M); Δ vs S clean N/A |
 | noise_debug8 | noise_debug8 | 8 | 0.875 | +0.000 |  |
 | noise_smoke3 | noise_smoke3 | 3 | 1.000 | +0.000 |  |

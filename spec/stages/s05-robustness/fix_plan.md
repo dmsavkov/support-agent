@@ -7,7 +7,9 @@
 - [ ] `spec/ARCHITECTURE.md` still says auditors live at `.cursor/agents/audit/`. s05 uses the flat files. Leave ARCHITECTURE until stage close.
 - [open] Deletion debug8 drops 4/8 (50%) — answer-string filter on short numeric answers. Date shift debug8 drops 4/8 (relative/weekday in evidence). Brief stop is >25%. Continuing with the kept subset only; no full-debug8 claim for those two until a softer rule is approved. Smoke3 deletion keeps 3/3.
 - [done] A59 clean→distractors canary under Gemma judge (configured 31B; used 26B free fallback after 429s). Runs `A59__clean_smoke3/20261031_135218_b` (acc 1.0, write cache hits 6) and `A59__distractors_smoke3/20261031_135904_b` (acc 1.0, real_calls 3, write hits 6). A72 d12 re-canary `A72__d12_smoke3/20261031_134540` acc 1.0.
-- [open] Re-audit d12 + LoCoMo after BLOCKING fixes (paraphrase rewrite; ladder stratification; cat5 EVREC exclude).
+- [done] d12 r2 audit TRUSTWORTHY WITH CAVEATS (`audits/2026-10-31-audit-experiment-results-d12_smoke3-r2.md`); mutation-diff HTML regenerated.
+- [open] LoCoMo r2 NOT TRUSTWORTHY on EVREC denom (cat5 skip counted as miss) → fixed `evidence_recall=accuracy_scored`; re-EVREC numbers refreshed; r3 audit pending.
+- [done] Trajectory mutations checkpoint ADJUST (`audits/2026-10-31-audit-trajectory-mutations-r1.md`); A59 clean/distractors later landed under Gemma — partial supersession of #1/#4.
 - [open] audit-trajectory checkpoints; EXPERIMENTS rows for TRUSTWORTHY variants; done test.
 - [open] Free-only soft note: UTC-day `budget_day.count` already >200 before s05 canaries (mostly earlier A59/A61 work). s05 real calls kept to canaries; record in trajectory audit.
 
@@ -28,9 +30,19 @@
 | distractors_smoke3 | `audits/…-distractors_smoke3-r1.md` | TRUSTWORTHY WITH CAVEATS | A59 canary landed (Gemma 26b fallback) |
 | noise_smoke3 | `audits/…-noise_smoke3-r1.md` | TRUSTWORTHY WITH CAVEATS | A59 batch write miss MAJOR (documented D5) |
 | date_shift_smoke3 | `audits/…-date_shift_smoke3-r1.md` | TRUSTWORTHY WITH CAVEATS | drop rate MAJOR; kept-subset only |
-| d12_smoke3 | `audits/…-d12_smoke3-r1.md` | NOT TRUSTWORTHY → fixing | #1 paraphrase rewritten; A72 re-canary under Gemma ok; re-audit r2 in flight |
+| d12_smoke3 | `audits/…-d12_smoke3-r2.md` | TRUSTWORTHY WITH CAVEATS | r1 BLOCKING paraphrase fixed; MAJOR: A59 d12 cache demo, acceptance semantics, judge-fallback canary |
 | longmemeval-m | `audits/…-longmemeval-m-r1.md` | TRUSTWORTHY WITH CAVEATS | canary/repro MAJOR |
-| locomo | `audits/…-locomo-r1.md` | NOT TRUSTWORTHY → fixing | A14 ladders + cat5 EVREC BLOCKING → code fixed; re-EVREC/re-audit pending |
+| locomo | `audits/…-locomo-r2.md` | NOT TRUSTWORTHY → fixing | r2 BLOCKING: cat5 skip still in EVREC denom → CONFIRMED; fixed to scored-only (~0.870 full); r3 pending |
+
+## Confirmed / refuted (d12 r2 + LoCoMo r2 + trajectory)
+| # | Finding | Status | Evidence |
+|---|---|---|---|
+| d12-r1 #1 | 70b3e69b speaker/constraint paraphrase | CONFIRMED → fixed | regenerated bench + r2 TRUSTWORTHY WITH CAVEATS |
+| d12-r2 #1 | stale mutation-diff HTML | CONFIRMED → fixed | regenerated `checks/mutation-diff-smoke3.html` |
+| locomo-r2 #1 | cat5 skip in EVREC denominator | CONFIRMED → fixed | `runner.py` uses `accuracy_scored`; full EVREC 0.870 on n_scored=1536 |
+| traj #1 | free-day >200 + Gemma thrash | CONFIRMED (partial) | day count high; canaries later completed via 26b fallback |
+| traj #2 | A59 noise 0 write hits | CONFIRMED / documented D5 | A59 clean→distractors later proved write hits=6 |
+| traj #3 | drop-rate >25% without human close | OPEN | kept-subset continuation under AP4; still needs explicit waiver line |
 
 ## Confirmed / refuted (from deletion_smoke3 r1)
 | # | Finding | Status | Evidence |

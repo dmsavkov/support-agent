@@ -1,11 +1,10 @@
 {
-  "out": "/workspace/results/lme/A72B__d12_debug8/20261031_123501",
-  "mode": "proxy",
   "variant": "d12_debug8",
-  "setting": "s",
-  "real_calls": 0,
-  "source_tag": "EVREC",
+  "n": 8,
+  "n_scored": 8,
   "evidence_recall": 0.875,
-  "accuracy": null,
-  "n": 8
+  "out": "results/lme/A72B__d12_debug8/20261031_141457",
+  "mode": "proxy",
+  "real_calls": 0,
+  "source_tag": "EVREC"
 }

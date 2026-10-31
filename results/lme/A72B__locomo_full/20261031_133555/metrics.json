@@ -28,15 +28,15 @@
   "by_question_type": {
     "temporal-reasoning": {
       "n": 321,
-      "accuracy": 0.838006230529595
+      "accuracy": null
     },
     "multi-session": {
       "n": 374,
-      "accuracy": 0.7647058823529411
+      "accuracy": null
     },
     "single-session-user": {
       "n": 841,
-      "accuracy": 0.929845422116528
+      "accuracy": null
     }
   },
   "failure_class_counts": {
@@ -45,11 +45,12 @@
   },
   "real_calls": 0,
   "source_tag": "EVREC",
-  "evidence_recall": 0.6745711402623612,
+  "evidence_recall": 0.8704427083333334,
   "estimated_calls": 3964,
   "writer_calls": 0,
   "writer_parse_ok": 0,
   "writer_parse_fail": 0,
   "writer_items": 54916,
-  "writer_truncated": 0
+  "writer_truncated": 0,
+  "n_evrec_scored": 1536
 }

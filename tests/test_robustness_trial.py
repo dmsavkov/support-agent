@@ -343,6 +343,39 @@ def test_proxy_writer_arm_is_degraded_and_free(tmp_path: Path) -> None:
     assert manifest["setting"] == "s"
 
 
+def test_proxy_empty_abstention_excluded_from_evrec_denominator(tmp_path: Path) -> None:
+    """LoCoMo cat-5 style: expect_abstain + empty evidence → skip, not a scored miss."""
+    rows = fixture_rows()
+    rows.append(
+        {
+            "question_id": "q_adv",
+            "question_type": "single-session-user",
+            "question": "Did I say the sky is green?",
+            "answer": ABSTAIN_TEXT,
+            "question_date": "2023/06/01 (Thu) 12:00",
+            "answer_session_ids": [],
+            "expect_abstain": True,
+            "haystack_session_ids": ["a_trap"],
+            "haystack_dates": ["2023/04/01 (Sat) 09:00"],
+            "haystack_sessions": [_turns("The sky is green today.")],
+        }
+    )
+    ids = [row["question_id"] for row in rows]
+    out = _run_proxy(tmp_path, rows, ids, variant="locomo_like", write="B-STOREALL")
+    metrics = json.loads((out / "metrics.json").read_text(encoding="utf-8"))
+    preds = [json.loads(line) for line in (out / "predictions.jsonl").read_text().splitlines()]
+    skipped = [row for row in preds if row["question_id"] == "q_adv"]
+    assert len(skipped) == 1
+    assert skipped[0]["judge_label"] is None
+    scored = [row for row in preds if row["judge_label"] is not None]
+    assert len(scored) == 3
+    assert all(row["judge_label"] is True for row in scored)
+    # Exclude skipped from denom: 3/3, not 3/4.
+    assert metrics["evidence_recall"] == 1.0
+    assert metrics.get("n_evrec_scored") == 3
+    assert metrics["accuracy"] is None
+
+
 def test_date_shift_probe_ranks() -> None:
     """Question text left unshifted drops the gold session. Shifting it keeps gold first.
 

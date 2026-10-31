@@ -26,6 +26,8 @@ def main() -> None:
         "",
         "Free signal only. Accuracy columns are reserved; canary/debug numbers are not claims.",
         "Deletion: use mean `recall_at_k` (0.0). Proxy `evidence_recall` inflates on `*_abs` items.",
+        "LoCoMo / transfer rows: no Δ vs LongMemEval clean. LoCoMo EVREC is scored-only",
+        "(cat-5 skips with empty evidence excluded from the denominator).",
         "",
         "| Variant | Split | n | EVREC | Δ vs clean | Notes |",
         "|---|---|---:|---:|---:|---|",
@@ -33,11 +35,13 @@ def main() -> None:
     for row in rows:
         variant = row["variant"]
         ev = row.get("evidence_recall")
+        transfer = variant.startswith("locomo") or variant.startswith("m_")
         base = None
-        if "smoke3" in variant and clean_smoke is not None and variant != "clean_smoke3":
-            base = clean_smoke
-        if "debug8" in variant and clean_debug is not None and variant != "clean_debug8":
-            base = clean_debug
+        if not transfer:
+            if variant.endswith("smoke3") and clean_smoke is not None and variant != "clean_smoke3":
+                base = clean_smoke
+            if variant.endswith("debug8") and clean_debug is not None and variant != "clean_debug8":
+                base = clean_debug
         delta = None if base is None or ev is None else ev - base
         note = ""
         if variant.startswith("deletion"):
@@ -46,6 +50,13 @@ def main() -> None:
             note = "kept subset only (4/8); relative-date skips"
         if "deletion" in variant and "debug8" in variant:
             note = "kept subset only (4/8); short-answer drops"
+        if variant.startswith("locomo"):
+            n_scored = row.get("n_scored")
+            note = "transfer; scored-only EVREC (cat5 skips excluded)"
+            if n_scored is not None:
+                note += f"; n_scored={n_scored}"
+        if variant.startswith("m_"):
+            note = "transfer (LongMemEval-M); Δ vs S clean N/A"
         lines.append(
             f"| {variant} | {variant} | {row.get('n')} | "
             f"{'' if ev is None else f'{ev:.3f}'} | "

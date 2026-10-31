@@ -643,19 +643,24 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
     metrics["real_calls"] = real_calls
     if mode == "proxy":
         metrics["source_tag"] = source_tag
-        metrics["evidence_recall"] = metrics.get("accuracy")
+        # Prefer scored-only recall so skipped rows (LoCoMo cat-5 EVREC exclude:
+        # expect_abstain + empty evidence → judge_label None) leave the denominator.
+        # Fall back to accuracy_all only when nothing was scored.
+        scored = metrics.get("accuracy_scored")
+        metrics["evidence_recall"] = (
+            scored if scored is not None else metrics.get("accuracy_all", metrics.get("accuracy"))
+        )
+        metrics["n_evrec_scored"] = metrics.get("n_scored")
         # A2/A11: EVREC must not sit in the accuracy field.
         for key in ("accuracy", "accuracy_all", "accuracy_scored"):
             if key in metrics:
                 metrics[key] = None
-        if isinstance(metrics.get("by_type"), dict):
-            for cell in metrics["by_type"].values():
-                if isinstance(cell, dict) and "accuracy" in cell:
-                    cell["accuracy"] = None
-        if isinstance(metrics.get("by_ability"), dict):
-            for cell in metrics["by_ability"].values():
-                if isinstance(cell, dict) and "accuracy" in cell:
-                    cell["accuracy"] = None
+        for bag_key in ("by_type", "by_question_type", "by_ability"):
+            bag = metrics.get(bag_key)
+            if isinstance(bag, dict):
+                for cell in bag.values():
+                    if isinstance(cell, dict) and "accuracy" in cell:
+                        cell["accuracy"] = None
     metrics["estimated_calls"] = estimated
     metrics["writer_calls"] = total_write.calls
     metrics["writer_parse_ok"] = total_write.parse_ok

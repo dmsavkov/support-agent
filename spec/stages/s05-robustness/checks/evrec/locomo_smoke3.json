@@ -1,9 +1,11 @@
 {
   "variant": "locomo_smoke3",
   "n": 3,
+  "n_scored": 3,
   "evidence_recall": 0.3333333333333333,
   "out": "results/lme/A72B__locomo_smoke3/20261031_133446",
   "mode": "proxy",
   "real_calls": 0,
-  "source_tag": "EVREC"
+  "source_tag": "EVREC",
+  "note": "evidence_recall = n_correct/n_scored (cat5 skips excluded from denom)"
 }

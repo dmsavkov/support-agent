@@ -20,15 +20,15 @@
   "by_question_type": {
     "single-session-user": {
       "n": 1,
-      "accuracy": 1.0
+      "accuracy": null
     },
     "single-session-assistant": {
       "n": 1,
-      "accuracy": 1.0
+      "accuracy": null
     },
     "single-session-preference": {
       "n": 1,
-      "accuracy": 1.0
+      "accuracy": null
     }
   },
   "failure_class_counts": {},
@@ -40,5 +40,6 @@
   "writer_parse_ok": 0,
   "writer_parse_fail": 0,
   "writer_items": 152,
-  "writer_truncated": 0
+  "writer_truncated": 0,
+  "n_evrec_scored": 3
 }

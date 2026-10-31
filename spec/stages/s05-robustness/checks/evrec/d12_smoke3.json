@@ -1,6 +1,7 @@
 {
   "variant": "d12_smoke3",
   "n": 3,
+  "n_scored": 3,
   "evidence_recall": 1.0,
   "out": "results/lme/A72B__d12_smoke3/20261031_132805",
   "mode": "proxy",

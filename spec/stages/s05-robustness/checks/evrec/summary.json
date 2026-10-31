@@ -57,6 +57,7 @@
   {
     "variant": "d12_smoke3",
     "n": 3,
+    "n_scored": 3,
     "evidence_recall": 1.0,
     "out": "results/lme/A72B__d12_smoke3/20261031_132805",
     "mode": "proxy",
@@ -119,10 +120,64 @@
     "n": 8
   },
   {
-    "out": "/workspace/results/lme/A72B__d12_debug8/20261031_123501",
-    "mode": "proxy",
     "variant": "d12_debug8",
-    "setting": "s",
+    "n": 8,
+    "n_scored": 8,
+    "evidence_recall": 0.875,
+    "out": "results/lme/A72B__d12_debug8/20261031_141457",
+    "mode": "proxy",
+    "real_calls": 0,
+    "source_tag": "EVREC"
+  },
+  {
+    "variant": "locomo_smoke3",
+    "n": 3,
+    "n_scored": 3,
+    "evidence_recall": 0.3333333333333333,
+    "out": "results/lme/A72B__locomo_smoke3/20261031_133446",
+    "mode": "proxy",
+    "real_calls": 0,
+    "source_tag": "EVREC",
+    "note": "evidence_recall = n_correct/n_scored (cat5 skips excluded from denom)"
+  },
+  {
+    "variant": "locomo_debug10",
+    "n": 10,
+    "n_scored": 7,
+    "evidence_recall": 0.8571428571428571,
+    "out": "results/lme/A72B__locomo_debug10/20261031_133453",
+    "mode": "proxy",
+    "real_calls": 0,
+    "source_tag": "EVREC",
+    "note": "evidence_recall = n_correct/n_scored (cat5 skips excluded from denom)"
+  },
+  {
+    "variant": "locomo_full",
+    "n": 1982,
+    "n_scored": 1536,
+    "evidence_recall": 0.8704427083333334,
+    "out": "results/lme/A72B__locomo_full/20261031_133555",
+    "mode": "proxy",
+    "real_calls": 0,
+    "source_tag": "EVREC",
+    "note": "evidence_recall = n_correct/n_scored (cat5 skips excluded from denom)"
+  },
+  {
+    "variant": "locomo_val100",
+    "n": 100,
+    "n_scored": 80,
+    "evidence_recall": 0.825,
+    "out": "results/lme/A72B__locomo_val100/20261031_133502",
+    "mode": "proxy",
+    "real_calls": 0,
+    "source_tag": "EVREC",
+    "note": "evidence_recall = n_correct/n_scored (cat5 skips excluded from denom)"
+  },
+  {
+    "out": "/workspace/results/lme/A72B__m_debug8/20261031_123713",
+    "mode": "proxy",
+    "variant": "m_debug8",
+    "setting": "m",
     "real_calls": 0,
     "source_tag": "EVREC",
     "evidence_recall": 0.875,
@@ -130,39 +185,14 @@
     "n": 8
   },
   {
-    "variant": "locomo_smoke3",
-    "n": 3,
-    "evidence_recall": 0.3333333333333333,
-    "out": "results/lme/A72B__locomo_smoke3/20261031_133446",
+    "out": "/workspace/results/lme/A72B__m_smoke3/20261031_123553",
     "mode": "proxy",
+    "variant": "m_smoke3",
+    "setting": "m",
     "real_calls": 0,
-    "source_tag": "EVREC"
-  },
-  {
-    "variant": "locomo_debug10",
-    "n": 10,
-    "evidence_recall": 0.6,
-    "out": "results/lme/A72B__locomo_debug10/20261031_133453",
-    "mode": "proxy",
-    "real_calls": 0,
-    "source_tag": "EVREC"
-  },
-  {
-    "variant": "locomo_full",
-    "n": 1982,
-    "evidence_recall": 0.6745711402623612,
-    "out": "results/lme/A72B__locomo_full/20261031_133555",
-    "mode": "proxy",
-    "real_calls": 0,
-    "source_tag": "EVREC"
-  },
-  {
-    "variant": "locomo_val100",
-    "n": 100,
-    "evidence_recall": 0.66,
-    "out": "results/lme/A72B__locomo_val100/20261031_133502",
-    "mode": "proxy",
-    "real_calls": 0,
-    "source_tag": "EVREC"
+    "source_tag": "EVREC",
+    "evidence_recall": 1.0,
+    "accuracy": null,
+    "n": 3
   }
 ]
