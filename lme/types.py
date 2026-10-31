@@ -12,12 +12,21 @@ class Turn:
     content: str
 
 
+# Write batches at or above this index are new sessions (distractors, fillers).
+# Survivor sessions keep the clean haystack's write index so an unchanged
+# batch prompt stays byte-identical and hits the write cache.
+WRITE_INDEX_SUFFIX = 1_000_000
+
+
 @dataclass(frozen=True)
 class Session:
     session_id: str
     date_raw: str
     date_label: str
     turns: tuple[Turn, ...]
+    # None: batch by list order (clean LongMemEval). Set: batch base sessions
+    # by this index, and batch new sessions on their own.
+    write_index: int | None = None
 
 
 @dataclass(frozen=True)
@@ -40,6 +49,9 @@ class Gold:
     answer_session_ids: tuple[str, ...]
     # Original session ids aligned with PublicInstance.sessions.
     context_session_ids: tuple[str, ...]
+    # Deletion abstention. The question id does not gain `_abs`, so EVREC
+    # keeps the non-abstention polarity. The judge still uses the abstention rubric.
+    expect_abstain: bool = False
 
 
 @dataclass(frozen=True)
