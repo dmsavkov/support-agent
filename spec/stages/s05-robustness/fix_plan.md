@@ -14,7 +14,7 @@
 - [done] EXPERIMENTS LoCoMo row after r3 TRUSTWORTHY WITH CAVEATS.
 - [open] Final done-test human signoff; explicit Approvals for drop-rate kept-subset + D5 noise cache + free-200 waiver if continuing canaries same UTC day.
 - [open] Budget ledger hole (~13 calls vs surviving logs) — document only; do not lower counter without evidence.
-- [open] Free-only soft note: UTC-day `budget_day.count` already >200 before s05 canaries (mostly earlier A59/A61 work). s05 real calls kept to canaries; record in trajectory audit.
+- [done] Free-only soft note: UTC-day `budget_day.count` 249 (mostly pre-s05); s05 real calls = canaries only; recorded in trajectory mutations+datasets r1.
 
 ## Deviations
 | ID | Date | What | Why / evidence | Status |
@@ -72,6 +72,10 @@
 | AP2 | 2026-10-31 | Trial tests: 10 passed in `tests/test_robustness_trial.py`. Plus `test_core`, `test_runner`, `test_proxy_mode` (23 passed, 2 skipped). | Local `python3 -m pytest` on this branch. | done |
 | AP3 | 2026-10-31 | Start commit `426405c`. Plan is frozen at that commit. | `git rev-parse HEAD` after the trial commit. | done |
 | AP4 | 2026-10-31 | Full build approved after trial review. | Chat: continue full build to completion. | done |
+| AP6 | 2026-10-31 | **PROPOSED** Continue past brief >25% drop stop for deletion/date_shift **debug8 only**, kept-subset claims only (smoke3 deletion 3/3 kept). No full-debug8 robustness claim. | Traj #3 / open drop-rate item; AP4 full-build continuation. | pending human |
+| AP7 | 2026-10-31 | **PROPOSED** Accept A59 noise batch write misses as D5 (batch prompt includes noisy neighbours); write-cache claim proved on A59 clean→distractors (hits=6). Do not spend more A59 noise canaries. | Traj #2/#3; D5. | pending human |
+| AP8 | 2026-10-31 | **PROPOSED** Defer M / LoCoMo / A59-d12 **live** canaries to next UTC free day (or waive free-200). Offline A59-d12 session-identity proof already saved. Stage may enter human done-test review without those canaries. | Traj ADJUST; A12/A13 partial; budget 249>200. | pending human |
+
 | AP5 | 2026-10-31 | Free judge remains `google/gemma-4-31b-it:free` (fallback `google/gemma-4-26b-a4b-it:free`). Poolside/Laguna free removed; do not revert. | Chat confirmation after SC8: "Use Gemma 4 31B as the judge form now on". | done |
 
 ## SPEC-CHANGE
@@ -87,6 +91,23 @@ Applied to `brief.md` and `orchestration.md` under AP1.
 | SC6 | 2026-10-31 | Variants stay `setting: s` with stable survivor ids. | Approved. Cache-key test: variant name and history path do not change `cache_key_prefix`; a different setting does. | done |
 | SC7 | 2026-10-31 | Canaries are A72 and A59. Re-runs use `--mode replay`. | A72 write is `B-STOREALL`. Reader/judge cache is read only in replay. | done (A72 smoke3 + A59 clean/distractors/noise under Gemma) |
 | SC8 | 2026-10-31 | Free judge model: `google/gemma-4-31b-it:free` (was `poolside/laguna-s-2.1:free`). | Laguna free removed from OpenRouter; human approved Gemma 4 31B (AP5 reconfirmed). | done in `configs/base.yaml` |
+
+
+## STOP → human (executor complete)
+UTC 2026-10-31 14:30Z. Executor offline work for s05 is complete pending your review.
+
+**Ask**
+1. Approve or rewrite **AP6** (kept-subset drop-rate), **AP7** (D5 noise cache), **AP8** (defer remaining canaries).
+2. Done-test signoff (or list gaps).
+3. Optional: after next UTC day, one A72 canary each for `m_smoke3` and `locomo_smoke3` under Gemma 31B.
+
+**Do not** launch more real calls today without AP8 free-200 waiver (budget 249).
+
+**Evidence**
+- PR #17 branch `cursor/s05-robustness-trial-f28d`
+- Audits: all mutation r1s; d12 r2; LoCoMo r3; trajectory ADJUST
+- EXPERIMENTS rows for TRUSTWORTHY variants
+- `checks/done-test-checklist.json`
 
 ## Trial measurements
 - Deletion proxy: `evidence_recall=0.0`, `accuracy=null`, `real_calls=0`, `setting=s`, both kept rows `recall_at_k=0` and `deletion_abstention=true`.
