@@ -1,0 +1,13 @@
+{
+  "arch": "A52",
+  "dir": "results/lme/A52/20261030_213255",
+  "tag": "EVREC",
+  "proxies": [],
+  "evrec": 0.875,
+  "mean_recall_at_k": 1.0,
+  "n": 8,
+  "dense_backend": "fastembed",
+  "rerank_backend": null,
+  "mean_recall_at_k_non_abs": 1.0,
+  "mean_recall_at_k_all": null
+}
