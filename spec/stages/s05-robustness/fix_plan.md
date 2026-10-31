@@ -15,7 +15,7 @@
 | D1 | 2026-10-31 | A59 deletion batches miss the write cache when the removed session sat in the window. Per-session extract prompts of survivors still match. Distractor base batches match. | `tests/test_robustness_trial.py::test_survivor_ids_stable_and_batch_prompts`. A59 caches the whole batch prompt. | done (expected) |
 | D2 | 2026-10-31 | Date shift also rewrites absolute dates in the question text. | Probe below. Leaving the question text unshifted makes BM25 prefer the unshifted competitor. | done in the rule text; generator built |
 | D3 | 2026-10-31 | Proxy trial uses `C-BM25`, not A72's fastembed hybrid. | A72 would download a model. Deletion EVREC is 0 for any retriever once the gold sessions are gone. A72/A59 yaml is pinned, not executed. | done for the trial |
-| D4 | 2026-10-31 | Judge free route switched mid-stage: `poolside/laguna-s-2.1:free` removed from OpenRouter. Free judge `google/gemma-4-26b-a4b-it:free` (31b rate-limits; fallback 31b then paid laguna). Paid laguna remains opt-in only. | OpenRouter `/models` 2026-10-31; A59 clean canary failed with 404 on laguna; A72 canaries already completed under laguna and keep those manifests. | done (SPEC-CHANGE SC8) |
+| D4 | 2026-10-31 | Judge free route: `poolside/laguna-s-2.1:free` removed from OpenRouter. Approved replacement: `google/gemma-4-31b-it:free` (fallback `google/gemma-4-26b-a4b-it:free`). Reader/writer stay nemotron VL. | OpenRouter `/models` 2026-10-31; human approval after outage. Prior A72 canaries keep Laguna in their manifests. | done (SPEC-CHANGE SC8) |
 | D5 | 2026-10-31 | A59 noise replay vs clean failed (`validation_failed`) — expected when noisy non-evidence sessions share a batch window with frozen evidence (batch prompt changes). Survivor frozen evidence still content-keyed. | `results/lme/A59__noise_smoke3/20261031_125308`. | done (expected; document) |
 
 ## Audit verdicts
@@ -51,7 +51,7 @@ Applied to `brief.md` and `orchestration.md` under AP1.
 | SC5 | 2026-10-31 | Date-shift stop is mean EVREC drop > ~0.15 on debug8, not any difference. Question text dates shift too. | Probe: offset 400 days, `10 April 2023` → `14 May 2024`. Unshifted question ranks the competitor first. Shifted question ranks gold first (drop 0 on this one pair). | done as the provisional line |
 | SC6 | 2026-10-31 | Variants stay `setting: s` with stable survivor ids. | Approved. Cache-key test: variant name and history path do not change `cache_key_prefix`; a different setting does. | done |
 | SC7 | 2026-10-31 | Canaries are A72 and A59. Re-runs use `--mode replay`. | A72 write is `B-STOREALL`. Reader/judge cache is read only in replay. | done (A72 smoke3 canaries complete; A59 in progress) |
-| SC8 | 2026-10-31 | Free judge model: `google/gemma-4-26b-a4b-it:free` (was `poolside/laguna-s-2.1:free`; 31b tried then demoted for free-pool 429s). | OpenRouter removed laguna free mid-stage; 31b:free 429s on canary. | done in `configs/base.yaml` |
+| SC8 | 2026-10-31 | Free judge model: `google/gemma-4-31b-it:free` (was `poolside/laguna-s-2.1:free`). | Laguna free removed from OpenRouter; human approved Gemma 4 31B. | done in `configs/base.yaml` |
 
 ## Trial measurements
 - Deletion proxy: `evidence_recall=0.0`, `accuracy=null`, `real_calls=0`, `setting=s`, both kept rows `recall_at_k=0` and `deletion_abstention=true`.

@@ -40,14 +40,14 @@ query:
   max_tokens: 400
 
 judge:
-  # Free judge. poolside/laguna-s-2.1:free was removed from OpenRouter (2026-10-31).
-  # gemma-4-31b-it:free rate-limits hard on the shared free pool; prefer 26b-a4b.
-  # Paid laguna kept as opt-in only. Fallback must not swap with the reader.
-  model: google/gemma-4-26b-a4b-it:free
+  # Stage-2 judge was poolside/laguna-s-2.1:free; OpenRouter removed it
+  # (2026-10-31). Replacement (approved): Gemma 4 31B IT free.
+  # Reader/writer stay nvidia/nemotron-3.5-super-vl:free. Ultra is not the
+  # judge default. Fallback must not swap with the reader.
+  model: google/gemma-4-31b-it:free
   max_tokens: 10
   fallbacks:
-    - google/gemma-4-31b-it:free
-    - poolside/laguna-s-2.1
+    - google/gemma-4-26b-a4b-it:free
 prompts:
   reader: INSTR_DIRECT_V1
   reader_template: READER_USER_TEMPLATE_V1
