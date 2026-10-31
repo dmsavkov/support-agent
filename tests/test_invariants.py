@@ -463,3 +463,28 @@ def test_check_gate_fails_on_current_results():
     assert isinstance(checked, dict)
     joined = "\n".join(issues)
     assert "A13" in joined or "A15" in joined or "A41" in joined
+
+
+def test_batch_extract_splits_on_length():
+    import json, re
+    from lme.llm import LLMResult
+    from lme.types import Session, Turn
+    from lme.write import WriteStats, batch_extract_facts
+
+    class TruncFake:
+        def chat(self, messages, *, model, max_tokens, role, temperature=None, fallbacks=None, seed=None, prompt_version=None, setting=None):
+            text = messages[0]["content"]
+            if text.count("<session id=") >= 3:
+                return LLMResult(text='{"sessions":{', model=model, real=False, finish_reason="length")
+            ids = re.findall(r'<session id="([^"]+)"', text)
+            body = {sid: {"facts": [{"text": "x", "date": "2020-01-01"}]} for sid in ids}
+            return LLMResult(text=json.dumps({"sessions": body}), model=model, real=False, finish_reason="stop")
+
+    sessions = [
+        Session(session_id=f"s{i}", date_raw="2020", date_label="2020-01-01", turns=(Turn("user", "hi"),))
+        for i in range(4)
+    ]
+    stats = WriteStats()
+    out = batch_extract_facts(TruncFake(), sessions, model="m", max_tokens=100, temperature=0, batch_n=4, stats=stats)
+    assert all(out[s.session_id] for s in sessions)
+    assert stats.truncated >= 1

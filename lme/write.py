@@ -123,6 +123,48 @@ def extract_session_facts(
     return facts_list
 
 
+def _batch_extract_once(
+    llm,
+    batch: list[Session],
+    *,
+    model: str,
+    max_tokens: int,
+    temperature: float,
+    stats: WriteStats,
+) -> tuple[dict[str, list[dict]], bool]:
+    """One BATCH_EXTRACT call. Returns (facts_by_sid, truncated)."""
+    blocks = []
+    for session in batch:
+        blocks.append(
+            f'<session id="{session.session_id}" date="{session.date_label}">\n{_session_blob(session)}\n</session>'
+        )
+    prompt = BATCH_EXTRACT_V1.format(sessions="\n\n".join(blocks))
+    result = llm.chat(
+        [{"role": "user", "content": prompt}],
+        model=model,
+        max_tokens=max_tokens,
+        role="write",
+        temperature=temperature,
+    )
+    truncated = str(result.finish_reason or "") == "length"
+    data = _parse_json(result.text)
+    ok = data is not None and not truncated
+    grouping = data.get("sessions") if isinstance(data, dict) else None
+    out: dict[str, list[dict]] = {session.session_id: [] for session in batch}
+    n_items = 0
+    if isinstance(grouping, dict):
+        allowed = {session.session_id for session in batch}
+        for sid, payload in grouping.items():
+            if sid not in allowed:
+                continue
+            facts = payload.get("facts") if isinstance(payload, dict) else None
+            if isinstance(facts, list):
+                out[sid] = facts
+                n_items += len(facts)
+    _note_call(stats, result, method="batch_extract", parse_ok=ok, n_items=n_items)
+    return out, truncated
+
+
 def batch_extract_facts(
     llm,
     sessions: list[Session],
@@ -133,36 +175,27 @@ def batch_extract_facts(
     batch_n: int = 5,
     stats: WriteStats,
 ) -> dict[str, list[dict]]:
+    """Batched extract. On finish_reason=length, split the batch (keeps D3-b10 intent without dying)."""
     out: dict[str, list[dict]] = {session.session_id: [] for session in sessions}
+    queue: list[list[Session]] = []
     for start in range(0, len(sessions), batch_n):
-        batch = sessions[start : start + batch_n]
-        blocks = []
-        for session in batch:
-            blocks.append(
-                f'<session id="{session.session_id}" date="{session.date_label}">\n{_session_blob(session)}\n</session>'
-            )
-        prompt = BATCH_EXTRACT_V1.format(sessions="\n\n".join(blocks))
-        result = llm.chat(
-            [{"role": "user", "content": prompt}],
+        queue.append(sessions[start : start + batch_n])
+    while queue:
+        batch = queue.pop(0)
+        chunk, truncated = _batch_extract_once(
+            llm,
+            batch,
             model=model,
             max_tokens=max_tokens,
-            role="write",
             temperature=temperature,
+            stats=stats,
         )
-        data = _parse_json(result.text)
-        ok = data is not None
-        grouping = data.get("sessions") if isinstance(data, dict) else None
-        n_items = 0
-        if isinstance(grouping, dict):
-            allowed = {session.session_id for session in batch}
-            for sid, payload in grouping.items():
-                if sid not in allowed:
-                    continue
-                facts = payload.get("facts") if isinstance(payload, dict) else None
-                if isinstance(facts, list):
-                    out[sid] = facts
-                    n_items += len(facts)
-        _note_call(stats, result, method="batch_extract", parse_ok=ok, n_items=n_items)
+        if truncated and len(batch) > 1:
+            mid = max(1, len(batch) // 2)
+            queue.insert(0, batch[mid:])
+            queue.insert(0, batch[:mid])
+            continue
+        out.update(chunk)
     return out
 
 
