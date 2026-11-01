@@ -5,9 +5,9 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 ## Open items
 | ID | Date | What | Why / evidence | Status |
 |---|---|---|---|---|
-| O1 | 2026-11-01 | Implement plan steps 1–4 (switch, ledger, parser, rule judge, FakeLLM, rejudge driver). No real calls. | Stage is specified; code is not written. | open |
-| O2 | 2026-11-01 | Mechanics audit after smoke3 FakeLLM and one A72 canary, including the planted swap. | Orchestration: before the spot check spends calls. | open |
-| O3 | 2026-11-01 | Spot check, then batch 16 → 8 (→ 4), then one shuffle of the winner, then ledger replay. | Brief A9, A11. Do not start until O2 is TRUSTWORTHY. | open |
+| O1 | 2026-11-01 | Implement plan steps 1–4 (switch, ledger, parser, rule judge, FakeLLM, rejudge driver). No real calls. | Code + offline tests landed; FakeLLM rejudge driver green. | done |
+| O2 | 2026-11-01 | Mechanics audit after smoke3 FakeLLM and one A72 canary, including the planted swap. | Mechanics r1 WITH CAVEATS; canary still blocked on Gemma free 429 (AV1). Kill-resume demo saved (AV2). | open |
+| O3 | 2026-11-01 | Spot check, then batch 16 → 8 (→ 4), then one shuffle of the winner, then ledger replay. | Brief A9, A11. Do not start until canary closes AV1 (or human waives A15). | open |
 | O4 | 2026-11-01 | Validity audit of `checks/validation/`. | Brief A8–A12. | open |
 | O5 | 2026-11-01 | Batched debug8 sweep of every s04 method-card arm (no stage-local 200 free soft stop). | Brief A13, A14 (SC2). | open |
 | O6 | 2026-11-01 | `audit-trajectory`, done test, empty this section. | Stage close. | open |
@@ -15,12 +15,17 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 ## Deviations
 | ID | Date | What | Why / evidence | Status |
 |---|---|---|---|---|
-| — | — | none | — | — |
+| D1 | 2026-11-01 | Runner batched judge uses config free fallbacks (31B→26B) on 429. Validation driver still passes `fallbacks=[]`. | common-traps free→free; canary1 with empty fb never left 31B. Recorded after mechanics #4. | done |
+| D2 | 2026-11-01 | Resume path pulls ledger hits before chunking so partial resumes do not re-pay finished items. | Mechanics #2; demo in `checks/kill-resume-demo.json`. | done |
+| D3 | 2026-11-01 | Runner dumps `judge-pass.prompts.jsonl` / `replies.jsonl` on batched runs. | Mechanics #3. | done |
 
 ## Audit verdicts
 | ID | Date | What | Why / evidence | Status |
 |---|---|---|---|---|
-| — | — | none yet | — | — |
+| AV1 | 2026-11-01 | Mechanics r1 #1 missing real canary — CONFIRMED. | Gemma free 429 ×2 attempts; mapping not implicated. | open |
+| AV2 | 2026-11-01 | Mechanics r1 #2 kill-resume demo — CONFIRMED then fixed. | `checks/kill-resume-demo.json` full+partial resume. | done |
+| AV3 | 2026-11-01 | Mechanics r1 #3 missing judge prompt dump — CONFIRMED then fixed. | Runner now writes judge-pass jsonl. | done |
+| AV4 | 2026-11-01 | Mechanics r1 #4 fallbacks NOTE — CONFIRMED as D1. | See D1. | done |
 
 ## Approvals
 | ID | Date | What | Why / evidence | Status |

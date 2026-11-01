@@ -648,8 +648,9 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         from lme.batching import ItemLedger
 
         ledger = ItemLedger(root, setting=cfg["data"]["setting"])
-        # Scoring / debug8 sweep: empty judge fallbacks (s06 plan).
-        judge_fb: list[str] = []
+        # Normal runs keep the free judge fallback chain. Validation
+        # (`scripts/rejudge_batch.py`) passes fallbacks=[] itself.
+        judge_fb = list(cfg["judge"].get("fallbacks") or [])
         pass_result = run_judge_pass(
             llm,
             pending_judge,
@@ -666,6 +667,14 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         (out / "pass-invariants.json").write_text(
             json.dumps(pass_result.invariants, indent=2) + "\n", encoding="utf-8"
         )
+        if pass_result.prompts:
+            with (out / "judge-pass.prompts.jsonl").open("w", encoding="utf-8") as handle:
+                for row in pass_result.prompts:
+                    handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+        if pass_result.replies:
+            with (out / "judge-pass.replies.jsonl").open("w", encoding="utf-8") as handle:
+                for row in pass_result.replies:
+                    handle.write(json.dumps(row, ensure_ascii=False) + "\n")
         if not pass_result.ok:
             status = "validation_failed"
         by_id = {r.item_id: r for r in pass_result.rows if not r.is_guard}

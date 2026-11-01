@@ -191,44 +191,41 @@ def run_judge_pass(
         result.errors = list(inv.errors)
         return result
 
-    # Batched mode.
-    chunks = chunk_items(ordered, size)
+    # Batched mode. When reading the ledger, pull hits first so a resume
+    # only pays for the remaining items (A4).
+    pending = list(ordered)
+    if ledger is not None and read_item_cache:
+        still: list[JudgeItem] = []
+        for it in pending:
+            hit = ledger.get(_blob_for(it, model=model))
+            if hit is None:
+                still.append(it)
+                continue
+            result.ledger_hits += 1
+            row = JudgedRow(
+                item_id=it.item_id,
+                label=bool(hit["label"]),
+                model=str(hit.get("model") or model),
+                raw=str(hit.get("raw") or ""),
+                mode="batched",
+                batch_size=size,
+                batch_position=None,
+                batch_index=None,
+                cached=True,
+                real=False,
+                finish_reason="stop",
+            )
+            result.rows.append(row)
+            result.study_labels[it.item_id] = row.label
+            ids_out.append(it.item_id)
+        pending = still
+
+    chunks = chunk_items(pending, size) if pending else []
     for batch_index, chunk in enumerate(chunks):
         attempt = 0
         tokens = max_tokens
         while True:
             spec = pack_judge_batch(chunk, batch_index=batch_index, guards=guards)
-            # Ledger short-circuit for whole chunk only when every study item hits.
-            if ledger is not None and read_item_cache:
-                cached_labels: dict[str, JudgedRow] = {}
-                all_hit = True
-                for it in chunk:
-                    blob = _blob_for(it, model=model)
-                    hit = ledger.get(blob)
-                    if hit is None:
-                        all_hit = False
-                        break
-                    cached_labels[it.item_id] = JudgedRow(
-                        item_id=it.item_id,
-                        label=bool(hit["label"]),
-                        model=str(hit.get("model") or model),
-                        raw=str(hit.get("raw") or ""),
-                        mode="batched",
-                        batch_size=size,
-                        batch_position=None,
-                        batch_index=batch_index,
-                        cached=True,
-                        real=False,
-                        finish_reason="stop",
-                    )
-                if all_hit:
-                    result.ledger_hits += len(chunk)
-                    for it in chunk:
-                        row = cached_labels[it.item_id]
-                        result.rows.append(row)
-                        result.study_labels[it.item_id] = row.label
-                        ids_out.append(it.item_id)
-                    break
 
             judged = llm.chat(
                 [{"role": "user", "content": spec.prompt}],
