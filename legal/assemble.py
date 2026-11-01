@@ -47,34 +47,42 @@ def mmr(
 ) -> list[tuple[Chunk, float]]:
     if not ranked:
         return []
-    remaining = list(ranked)
-    chosen: list[tuple[Chunk, float]] = []
-    # Normalize relevance to [0,1] by rank score shift.
-    scores = [score for _chunk, score in remaining]
+    # Cap the candidate pool — full pairwise Jaccard on 100 long chunks is too slow.
+    pool = ranked[: min(len(ranked), max(k, 80))]
+    token_sets = [set(raw_tokens(chunk.text)) for chunk, _score in pool]
+    scores = [score for _chunk, score in pool]
     lo, hi = min(scores), max(scores)
     span = (hi - lo) or 1.0
+    remaining = list(range(len(pool)))
+    chosen_idx: list[int] = []
 
-    def rel(score: float) -> float:
-        return (score - lo) / span
+    def jacc(i: int, j: int) -> float:
+        a, b = token_sets[i], token_sets[j]
+        if not a or not b:
+            return 0.0
+        return len(a & b) / len(a | b)
 
-    while remaining and len(chosen) < k:
-        best_i = 0
+    while remaining and len(chosen_idx) < k:
+        best_i = remaining[0]
         best_val = float("-inf")
-        for i, (chunk, score) in enumerate(remaining):
-            if chosen and max(_jaccard(chunk.text, other.text) for other, _ in chosen) >= dedup:
-                # Near-duplicate of an already chosen chunk.
-                penalty = 1.0
+        for i in remaining:
+            if chosen_idx:
+                sims = [jacc(i, j) for j in chosen_idx]
+                if max(sims) >= dedup:
+                    penalty = 1.0
+                else:
+                    penalty = max(sims)
             else:
-                penalty = max((_jaccard(chunk.text, other.text) for other, _ in chosen), default=0.0)
-            value = lam * rel(score) - (1.0 - lam) * penalty
+                penalty = 0.0
+            value = lam * ((scores[i] - lo) / span) - (1.0 - lam) * penalty
             if value > best_val:
                 best_val = value
                 best_i = i
-        pick = remaining.pop(best_i)
-        if chosen and max(_jaccard(pick[0].text, other.text) for other, _ in chosen) >= dedup:
+        remaining.remove(best_i)
+        if chosen_idx and max(jacc(best_i, j) for j in chosen_idx) >= dedup:
             continue
-        chosen.append(pick)
-    return chosen
+        chosen_idx.append(best_i)
+    return [pool[i] for i in chosen_idx]
 
 
 _SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
