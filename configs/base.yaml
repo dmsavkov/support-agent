@@ -15,24 +15,24 @@ budget:
   approvals_file: results/lme/_budget/approvals.json
   temperature: 0
 reader:
-  # SC4: judge is VL, so reader must differ (config invariant).
-  model: nvidia/nemotron-3-ultra-550b-a55b:free
+  # SC6: VL is the primary executor (reader/writer). Ultra free is judge only.
+  model: nvidia/nemotron-3.5-super-vl:free
   max_tokens: 1200
   fallbacks:
   - nvidia/nemotron-3-ultra-550b-a55b
 writer:
-  model: nvidia/nemotron-3-ultra-550b-a55b:free
+  model: nvidia/nemotron-3.5-super-vl:free
   max_tokens: 8000
   fallbacks:
   - nvidia/nemotron-3-ultra-550b-a55b
 query:
   max_tokens: 400
 judge:
-  # SC4 (2026-11-01): Gemma free shared-pool 429 — use Nemotron VL as judge.
-  # No Ultra-free fallback: that is the reader (swap forbidden).
-  model: nvidia/nemotron-3.5-super-vl:free
+  # SC6: Ultra free primary judge (Gemma free unusable). No Gemma in the chain.
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
   max_tokens: 200
-  fallbacks: []
+  fallbacks:
+  - nvidia/nemotron-3-ultra-550b-a55b
 batch:
   judge: 8
   read: 0

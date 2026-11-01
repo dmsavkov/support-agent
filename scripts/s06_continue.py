@@ -23,7 +23,12 @@ STATE = ROOT / "spec" / "stages" / "s06-performance" / "checks" / "session-progr
 SKIP = {"A15", "A16", "A13"}
 FORCE_BATCHED_D8 = ["A72"]
 NEED_D8 = ["A48", "A49", "A50", "A51", "A52", "A54", "A56", "A71", "A53", "A60"]
-JUDGE = "nvidia/nemotron-3.5-super-vl:free"
+# SC6: Ultra free is the primary judge; VL is reader/writer.
+JUDGE_CHAIN = [
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia/nemotron-3-ultra-550b-a55b",
+]
+JUDGE = JUDGE_CHAIN[0]
 
 
 def _now() -> str:
@@ -75,33 +80,34 @@ def _room(state: dict, need: int) -> bool:
     return True
 
 
-def _probe() -> bool:
+def _probe() -> str | None:
+    """Return first live model in the judge chain (Ultra free is last)."""
     import httpx
 
     key = os.environ.get("OPENROUTER_API_KEY", "")
-    try:
-        r = httpx.post(
-            "https://openrouter.ai/api/v1/chat/completions",
-            headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-            json={
-                "model": JUDGE,
-                "messages": [
-                    {
-                        "role": "user",
-                        "content": (
-                            "Reply with exactly one line and no other text:\n"
-                            "probe yes"
-                        ),
-                    }
-                ],
-                "max_tokens": 64,
-                "temperature": 0,
-            },
-            timeout=90,
-        )
-        return r.status_code == 200
-    except Exception:
-        return False
+    for model in JUDGE_CHAIN:
+        try:
+            r = httpx.post(
+                "https://openrouter.ai/api/v1/chat/completions",
+                headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                json={
+                    "model": model,
+                    "messages": [
+                        {
+                            "role": "user",
+                            "content": "Reply with exactly one line and no other text:\nprobe yes",
+                        }
+                    ],
+                    "max_tokens": 64,
+                    "temperature": 0,
+                },
+                timeout=90,
+            )
+            if r.status_code == 200:
+                return model
+        except Exception:
+            continue
+    return None
 
 
 def _run(args: list[str], state: dict, step: str) -> int:
@@ -175,13 +181,14 @@ def main() -> int:
             _log(state, f"STOP soft_cap reached session={state['session_calls']}")
             return 0
 
-        if not _probe():
-            _log(state, f"judge busy; sleep {backoff}s session={state.get('session_calls')}")
+        live = _probe()
+        if not live:
+            _log(state, f"judge chain busy; sleep {backoff}s session={state.get('session_calls')}")
             time.sleep(backoff)
             backoff = min(300, int(backoff * 1.4))
             continue
         backoff = 30
-        _log(state, f"judge ready ({JUDGE})")
+        _log(state, f"judge chain live via {live}")
 
         # 1) Batched canary on A72
         if not _latest_real_ok("A72", 1):
