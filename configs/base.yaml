@@ -50,7 +50,7 @@ judge:
     - google/gemma-4-26b-a4b-it:free
 # s06: batching is a run switch. 0 = today's one-call-per-item path.
 batch:
-  judge: 0
+  judge: 8
   read: 0
   read_item_cache: false
   judge_max_tokens: 800

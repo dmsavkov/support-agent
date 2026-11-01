@@ -1,0 +1,9 @@
+{
+  "started_at": "2026-11-01T00:22:33.229136+00:00",
+  "session_calls": 0,
+  "soft_cap": 400,
+  "steps": {},
+  "log": [
+    "2026-11-01T00:22:33.717050+00:00 Gemma busy; sleep 120s session=0"
+  ]
+}

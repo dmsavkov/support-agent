@@ -34,9 +34,11 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 | AP2 | 2026-11-01 | 16-pair Gemma single-mode spot check (A07, A72) before any batched call. Stop if agreement with saved Laguna is under 90 %. Measurement does not read the item ledger. One shuffle of the winning size only. | Chat confirmation, amending the call order. | done |
 | AP3 | 2026-11-01 | Frozen sample, pass rules, and guards: `checks/sample-ids.json`, `checks/pass-rules.json`, `checks/reference-guards.json`. Written before any s06 call. | Brief A7. Hashes are in the sample file. | done |
 | AP4 | 2026-11-01 | Plan start commit `2eed256a37ad936ba51c339448cbbd79d2f7a33c`. Later plan changes go in this file. | Commit that adds `plan.md` and the frozen checks. | done |
+| AP5 | 2026-11-01 | Soft free-call budget 300–500 for this continuation; reuse tomorrow quota OK; do not re-ask for routine progress. | Chat. | done |
 
 ## SPEC-CHANGE
 | ID | Date | What | Why / evidence | Status |
 |---|---|---|---|---|
 | SC1 | 2026-11-01 | Brief A5 and A7–A14, expected values, done test, decision log, and the closed OPEN items match AP1 and AP2. | The drafted brief still described the ~15-call order and an open 90 % threshold. | done |
 | SC2 | 2026-11-01 | Drop the stage-local 200/UTC-day free soft stop and `sweep-remaining.json`. Sweep every method-card arm; harness soft 750 / hard 950 only. No free soft stop unless chat turns one on. | Chat: no planned limits unless told; 200 was s05 practice, not a standing order. | done |
+| SC3 | 2026-11-01 | This continuation soft-caps free spend at ~400 (range 300–500). Skip A15/A16/A13 and already-finished Laguna debug8 re-runs except **A72 batched debug8** (explicit). Prefer proving batching (canary) then A72 batched d8, then validation, then canary-only arms without d8. Keep going without asking unless critically blocked. | Chat 2026-11-01. | done |
