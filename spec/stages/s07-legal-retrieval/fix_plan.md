@@ -5,8 +5,9 @@ Where this file and `plan.md` disagree, this file wins.
 
 ## Open items
 - [done] Prep and unit tests. `checks/prep.json`: SHA256 ok, 0 span mismatches, 544/544 Russian passages located, 8 duplicate passages, 45 short docs, grid-fit 0.3757 / 0.583 / 0.7674. Splits written.
-- [done] v1a scoring and both v1a audits. Gate stays outside ±1 on four cells; the reference is the harness reference, not the field guide. v1b is not started. It waits on a human look. confirm200 ids sit inside the mini gate predictions and are not a winner run.
+- [done] v1a scoring and both v1a audits. Gate stays outside ±1 on four cells; the reference is the harness reference, not the field guide.
 - [done] Prefix probe. `checks/dense-prefix.json`: one query and one passage, dim 1024, prefix not doubled, cosine 0.7455, 0 LLM calls. D3/D4 val80 scoring started after that.
+- [open] Human accepted the reference as the harness baseline (4 gate misses documented). Split D6 into D6-route (full query) and D6-short. Run debug16 side-by-side on reference / B1-2000 / D6-route / D6-short → results audit → confirm200 on top 2–3 → rewrite stored jsonl labels and drop duplicate rows → 10-line summary + 5 examples → stop before v1b.
 
 ## Deviations
 | ID | Date | What | Why / evidence | Status |
@@ -14,6 +15,9 @@ Where this file and `plan.md` disagree, this file wins.
 | D1 | 2026-11-01 | `legal/*.py` was started before `plan.md` and `fix_plan.md` existed. | Process miss. The approved design was only in the chat. This plan freezes that design; the modules already on disk follow it (`legal/arms.py`, `legal/metric.py`, `legal/load.py`, `legal/pipeline.py`, and the chunk/tokenize/corpus helpers). No further behaviour change until it is recorded here first. | done |
 | D2 | 2026-11-01 | The plan says stop and do not start wave-1 when mini recall@64 is outside ±1. Four cells are outside. The reference stays fixed-500 / overlap 0 / bm25s Lucene / `\w+` / Snowball. Wave-1 BM25 arms still run on that written reference. | `checks/gate.json` (run `results/legal/gate/20261031_232452`, 0 LLM calls). EN: PrivacyQA 48.30 (48.2), ContractNLI 65.11 (65.0), MAUD 4.74 (5.4), All 34.38 (35.0) inside ±1; CUAD 45.79 vs 48.1 (2.31 outside). RU Snowball, short docs dropped: ContractNLI 56.42 vs 54.9, CUAD 35.23 vs 38.4. RU raw: ContractNLI 46.77 (47.2) inside; CUAD 23.12 vs 24.6. Precision@64 is 0.17–1.58, so the metric is not double-counting. Probes that were not adopted: `method=robertson` ContractNLI 63.17; bm25s stopword tokenizer 66.56; recursive-500 CUAD 41.29 (further away); overlap 100 CUAD 48.36 but that changes the written reference; single-document CUAD 88.4. The user asked to finish the build rather than wait on a retune. | done |
 | D3 | 2026-11-01 | fastembed 0.7's `query_embed` / `passage_embed` for `intfloat/multilingual-e5-large` do not add `query: ` / `passage: `. `legal/dense.py` adds each prefix once. A string that already starts with the prefix is left as-is. | The model card in `fastembed/text/pooled_embedding.py` says prefixes are necessary. `OnnxTextEmbedding.query_embed` only forwards the raw string. Doubling would happen if both layers added it. Recorded before the wrapper change. Probe: `checks/dense-prefix.json` (dim 1024, doubled false). val80 scores: `checks/dense.md`. | done |
+| D4 | 2026-11-01 | Human accepts the reference as the harness baseline. The four mini-gate cells outside ±1 stay documented and are not retuned. | User message 2026-11-01 19:11 Europe/Moscow. Cells: EN CUAD 45.79 vs 48.1; RU Snowball ContractNLI 56.42 vs 54.9; RU Snowball CUAD 35.23 vs 38.4; RU raw CUAD 23.12 vs 24.6. | done |
+| D5 | 2026-11-01 | Split old D6-doc1 into D6-route (route only, full query) and D6-short (route + query text after `;`). D6-doc1 stays held as the historical short name. | Results audit #3: MAUD full-query-on-routed 43.8 vs shortened 57.8. One-factor registry: D6-route changes `route`; D6-short parents on D6-route and changes `query`. | done |
+| D6 | 2026-11-01 | Run debug16 side-by-side, then confirm200 on the top 2–3 arms, before v1b. Rewrite stored `predictions.jsonl` with `index`/`arm` and drop duplicate rows. | User message 2026-11-01 19:11 Europe/Moscow. | open |
 
 ## Audit verdicts
 
@@ -42,6 +46,7 @@ Results audit r1, [s07 v1a results audit](bc-1fbac7cf-cb8d-5f23-818f-dbe17229dc6
 |---|---|---|---|---|
 | AP1 | 2026-11-01 | Chat approval of the prep design: rename to `s07-legal-retrieval`, link fixes, wave-1 registry, reference = fixed 500 / bm25s / Snowball, union metric. | User message 2026-11-01 02:02 Europe/Moscow. | done |
 | AP2 | 2026-11-01 | Start commit `db323e6db1851dc8ddc45a5a9766fbfc8ee1d6c4` | Commit that adds `plan.md`. | done |
+| AP3 | 2026-11-01 | Accept reference as harness baseline; split D6; debug16 → audit → confirm200; rewrite jsonl; stop before v1b. | User message 2026-11-01 19:11 Europe/Moscow. | open |
 
 ## SPEC-CHANGE
 | ID | Date | What | Why / evidence | Status |

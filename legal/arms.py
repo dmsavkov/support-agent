@@ -46,7 +46,28 @@ ARMS: dict[str, dict] = {
     "B2-500": _arm("reference", "chunk", "ready", ["FC4"], "both", chunk={"kind": "recursive", "size": 500, "overlap": 0}),
     "B3-2000": _arm("reference", "chunk", "ready", ["FC4", "FC2"], "both", chunk={"kind": "clause", "size": 2000, "overlap": 0}),
     "C1-path": _arm("reference", "prefix", "ready", ["FC1", "FC2"], "both", prefix="both"),
-    "D6-doc1": _arm("reference", "route", "ready", ["FC1"], "both", route="doc1"),
+    # D6-route: one document, full query inside it. D6-short: same route, query is
+    # only the text after ";". The old D6-doc1 folder is the short variant; kept
+    # as held so historical paths stay readable and the registry stays one-factor.
+    "D6-route": _arm("reference", "route", "ready", ["FC1"], "both", route="doc1"),
+    "D6-short": _arm(
+        "D6-route",
+        "query",
+        "ready",
+        ["FC1", "FC2"],
+        "both",
+        route="doc1",
+        query="short",
+    ),
+    "D6-doc1": _arm(
+        "D6-route",
+        "query",
+        "held",
+        ["FC1", "FC2"],
+        "both",
+        route="doc1",
+        query="short",
+    ),
     "D3-e5": _arm("reference", "retriever", "ready", ["FC2"], "both", retriever="dense-e5"),
     "D4-rrf": _arm("reference", "retriever", "ready", ["FC2"], "both", retriever="hybrid-e5"),
     "D2-raw": _arm("reference", "stem", "ready", ["FC7"], "ru", stem="raw"),

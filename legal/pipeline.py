@@ -56,14 +56,18 @@ def retrieve(
     retriever = arm["retriever"]
     if retriever not in {"bm25", "dense-e5", "hybrid-e5"}:
         raise ValueError(f"retriever {retriever!r} is not built")
-    if arm["rerank"] != "none" or arm["assemble"] != "topk" or arm["expand"] != "none" or arm["query"] != "raw":
+    if arm["rerank"] != "none" or arm["assemble"] != "topk" or arm["expand"] != "none":
         raise ValueError("that factor is registered and not built yet")
+    if arm["query"] not in {"raw", "short"}:
+        raise ValueError(f"query mode {arm['query']!r} is not built")
+    if arm["query"] == "short" and arm["route"] == "none":
+        raise ValueError("query=short is only built for a routed arm")
     stem = Stemmer(arm["stem"], lang)
     if arm["route"] == "none" and retriever == "bm25":
         index = BM25Index(chunks, stem)
         return {query.qid: index.query(query.text, k) for query in queries}
     if arm["route"] != "none" and retriever == "bm25":
-        return _routed(chunks, queries, stem, arm["route"], k, documents or {})
+        return _routed(chunks, queries, stem, arm["route"], arm["query"], k, documents or {})
     return _dense(chunks, queries, arm, lang, k)
 
 
@@ -72,6 +76,7 @@ def _routed(
     queries,
     stem: Stemmer,
     route: str,
+    query_mode: str,
     k: int,
     documents: dict[str, str],
 ) -> dict[str, list[tuple[Chunk, float]]]:
@@ -96,9 +101,10 @@ def _routed(
     file_index = {file_path: BM25Index(group, stem) for file_path, group in by_file.items()}
     out = {}
     for query in queries:
-        # Routing is one registry factor. The chunk query is only the text after
-        # ";", which is a second change. Stored D6 numbers include both.
-        hint, question = _question_parts(query.text)
+        # Router always uses the text before ";". The chunk query is either the
+        # full string (D6-route) or only the text after ";" (D6-short).
+        hint, short = _question_parts(query.text)
+        question = short if query_mode == "short" else query.text
         picked = [chunk.file_path for chunk, _score in doc_index.query(hint, n_docs)]
         ranked: list[tuple[Chunk, float]] = []
         for file_path in picked:

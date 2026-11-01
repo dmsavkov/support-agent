@@ -294,7 +294,7 @@ def arm_main(arm: str, split: str, lang: str) -> int:
     return 0
 
 
-EN_WAVE = ("reference", "B3-2000", "C1-path", "B1-1000", "B1-2000", "B2-500", "D6-doc1")
+EN_WAVE = ("reference", "B3-2000", "C1-path", "B1-1000", "B1-2000", "B2-500", "D6-route", "D6-short")
 RU_WAVE = EN_WAVE + ("D2-raw", "D2-lemma")
 
 

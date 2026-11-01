@@ -95,6 +95,38 @@ def test_section_id_in_another_document_is_not_fc5():
     assert label["class"] == "FC2"
 
 
+def test_d6_route_uses_the_full_query_and_short_cuts_after_semicolon():
+    from legal.arms import ARMS
+    from legal.load import Query
+    from legal.pipeline import _question_parts, retrieve
+
+    chunks = [
+        _chunk("a.txt", 0, 40, "governing law of the master agreement"),
+        _chunk("a.txt", 40, 80, "the company shall notify the other party"),
+        _chunk("b.txt", 0, 40, "unrelated privacy policy text"),
+    ]
+    documents = {
+        "a.txt": "master agreement governing law of the master agreement the company shall notify",
+        "b.txt": "unrelated privacy policy text goes here and continues",
+    }
+    query = Query(
+        qid="q",
+        source="cuad",
+        text="a.txt contract; governing law",
+        language="en",
+        file_path="a.txt",
+        spans=[Span("a.txt", 0, 40, "governing law of the master agreement")],
+        short_doc=False,
+    )
+    routed = retrieve(chunks, [query], ARMS["D6-route"], "en", k=2, documents=documents)
+    shorted = retrieve(chunks, [query], ARMS["D6-short"], "en", k=2, documents=documents)
+    assert routed["q"]
+    assert shorted["q"]
+    hint, short_q = _question_parts(query.text)
+    assert hint == "a.txt contract"
+    assert short_q == "governing law"
+
+
 def test_failure_class_wrong_document_and_split():
     gold = [Span("a", 0, 100, "gold text lives here")]
     wrong = classify(gold, [_chunk("b", 0, 50, "other")], [], recall=0.0, precision=0.0, short_doc=False)
