@@ -259,6 +259,19 @@ def run_method(method: str, mode: str) -> CanaryResult:
 def ladder(methods: list[str] | None = None, do_canary: bool = False) -> dict:
     """FakeLLM → EVREC/proxy for each method; optional one real VL canary each."""
     names = methods or list(METHODS)
+    # Preserve prior canary rows when re-running FakeLLM/proxy only (do not wipe the pin).
+    prior_by_method: dict[str, dict] = {}
+    prior_meta: dict = {}
+    pin_path = CHECKS / "v1b-ladder.json"
+    if pin_path.exists() and not do_canary:
+        try:
+            prior = json.loads(pin_path.read_text(encoding="utf-8"))
+            prior_meta = {k: prior[k] for k in prior if k != "rows"}
+            for row in prior.get("rows") or []:
+                prior_by_method[str(row.get("method"))] = row
+        except Exception:
+            prior_by_method = {}
+            prior_meta = {}
     rows = []
     for name in names:
         fake = run_method(name, "fake")
@@ -269,8 +282,11 @@ def ladder(methods: list[str] | None = None, do_canary: bool = False) -> dict:
             "fake": asdict(fake),
             "proxy": asdict(proxy),
             "evrec": evrec,
-            "canary": None,
+            "canary": (prior_by_method.get(name) or {}).get("canary"),
         }
+        src = (prior_by_method.get(name) or {}).get("canary_source_run")
+        if src:
+            row["canary_source_run"] = src
         if do_canary:
             print(json.dumps({"canary_start": name, "calls_used": stage_calls_used()}), flush=True)
             row["canary"] = asdict(run_method(name, "canary"))
@@ -301,6 +317,17 @@ def ladder(methods: list[str] | None = None, do_canary: bool = False) -> dict:
         "batched_sweeps": "blocked_until_s06_validated",
         "rows": rows,
     }
+    # Keep assembled-pin metadata when refreshing FakeLLM/proxy only.
+    if not do_canary and prior_meta.get("pin_kind"):
+        for key in (
+            "pin_kind",
+            "assembled_from",
+            "new_calls_this_pin",
+            "cumulative_stage_calls",
+            "note",
+        ):
+            if key in prior_meta:
+                payload[key] = prior_meta[key]
     stamp = _stamp()
     folder = RESULTS / "v1b" / stamp
     folder.mkdir(parents=True, exist_ok=True)
