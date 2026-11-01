@@ -85,6 +85,16 @@ def test_prediction_row_names_its_index(tmp_path):
     assert saved["arm"] == "reference"
 
 
+def test_section_id_in_another_document_is_not_fc5():
+    gold = [Span("a", 0, 100, "see Section 7.1 for the covenant")]
+    ranked = [
+        _chunk("a", 200, 250, "the company shall notify"),
+        _chunk("b", 0, 50, "Section 7.1 of the Agreement"),
+    ]
+    label = classify(gold, ranked, ranked, recall=0.0, precision=0.0, short_doc=False)
+    assert label["class"] == "FC2"
+
+
 def test_failure_class_wrong_document_and_split():
     gold = [Span("a", 0, 100, "gold text lives here")]
     wrong = classify(gold, [_chunk("b", 0, 50, "other")], [], recall=0.0, precision=0.0, short_doc=False)

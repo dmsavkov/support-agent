@@ -1,6 +1,12 @@
 # Wave-1 BM25
 
-Order: val80 English reference, shared index, n=80: FC4 25, FC2 24, ok 15, FC5 8, FC6 6, FC1 1. FC4 and FC2 are tied, so B3 (clause, max 2000) and B1 (longer windows) are the boundary arms, and C1 is the wrong-clause arm. D3/D4 are not in this table. Recall is character recall@64, in percent. Russian rows drop short documents (CUAD n=19, all n=39).
+This is the harness reference (fixed 500, overlap 0, Lucene, Snowball), not a reproduction of the field-guide table. Four mini-gate cells sit outside ±1 point. See `checks/gate.md`.
+
+Columns named privacy, contractnli, maud, and cuad are separate per-benchmark indexes. `all` is one shared index over that language's mini documents. It is not the mean of the source columns. English reference source cells average about 40.5; the shared index is 33.5.
+
+Recall is character recall@64, in percent. Russian headlines drop short documents (CUAD n=19, all n=39). One val80 Russian query is on a short document, `legalbench-rag-8fae7d75-c219-47de-a075-8892dcedff40`.
+
+Order: val80 English reference, shared index, n=80: FC4 25, FC2 24, ok 15, FC5 8, FC6 6, FC1 1, partial 1. FC4 and FC2 are tied, so B1 (longer windows) and B3 (clause, max 2000) are the boundary arms, and C1 is the wrong-clause arm. D3/D4 are in `checks/dense.md`. FC5 counts are not safe input to an xref arm: on the per-benchmark reference, 4 of 9 FC5 labels match a section number only in another document. `maud:1113` is recall 0 on the Eidos/BridgeBio agreement, while `section 7.1` is retrieved from `maud/Select_Bancorp_Inc_First_Bancorp.txt`.
 
 ## Why
 
@@ -12,11 +18,15 @@ B3-2000 moves the same way (all-set 60.7) with tokens near 20k. It is the clause
 
 C1-path keeps tokens near 6k, so it is not a bigger chunk. English all-set recall goes 33.5 → 62.0, and MAUD goes 5.9 → 38.3. The prefix is the filename title plus the heading path when the parser finds one. Twelve of 18 ContractNLI mini docs and 12 of 29 CUAD mini docs have no detected heading, so on those files the only new text is the title. Russian CUAD goes the other way, 47.1 → 38.4, while Russian ContractNLI goes 55.1 → 83.4.
 
-D6-doc1 is the largest English gain (all-set 86.5). Only 1 of 80 reference queries had no gold-document chunk in the top 64, so the reference usually sees the right document and then fills the rest of the list from other documents. Routing spends all 64 slots inside the document picked from the text before `;`. Privacy precision rises to 6.04 because the chosen document is short (mean tokens 4,077), not because overlaps are counted twice.
+D6-doc1 is the largest English gain on the shared index (33.5 → 86.5). The router picked the gold document on 79 of 80 queries. The one miss stays a miss: `legalbench-rag-1889de1b-1b93-42ea-9e3d-74cae4351ca5`, recall 0. On the shared index D6 moves FC4→ok 24 times and FC2→ok 16 times, and does not move that FC1. Privacy precision rises to 6.04 with mean tokens 4,077 because the chosen document is short.
 
-B2-500 is below the reference on the English all-set (29.4 vs 33.5).
+D6 is not routing alone. The chunk query is only the text after `;`. On MAUD, the full query inside the routed document scores 43.8, and the shortened query scores 57.8. The extra 14 points are the query rewrite. Routing with the full query is still a large gain over the reference. A later stack should not treat 57.8 as the pure routing effect.
 
-Russian stems beat raw forms on this split: CUAD 47.1 vs 27.3, ContractNLI 55.1 vs 52.0. Lemmas match stems on ContractNLI (55.5) and trail them on CUAD (41.0 vs 47.1) at n=19.
+B1-2000 moves FC4→ok 21 times on the shared index. Its recall gain is real and the retrieved text is about 26k tokens, against about 6.6k for the reference.
+
+B2-500 is 4.2 points under the reference on the shared index. The paired interval crosses zero, so that dip is not a result at n=80.
+
+Russian stems beat raw forms on CUAD (47.1 vs 27.3; the paired interval stays negative). Lemmas match stems on ContractNLI (55.5 vs 55.1). On CUAD the lemma point estimate is 41.0 vs 47.1, and that interval crosses zero at n=19.
 
 | Arm | Lang | privacy | contractnli | maud | cuad | all |
 |---|---|---|---|---|---|---|

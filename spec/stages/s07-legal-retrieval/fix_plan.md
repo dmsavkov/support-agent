@@ -5,7 +5,7 @@ Where this file and `plan.md` disagree, this file wins.
 
 ## Open items
 - [done] Prep and unit tests. `checks/prep.json`: SHA256 ok, 0 span mismatches, 544/544 Russian passages located, 8 duplicate passages, 45 short docs, grid-fit 0.3757 / 0.583 / 0.7674. Splits written.
-- [open] Gate is outside ±1 on four cells. Reference definition is unchanged. See D2. Wave-1 BM25, D3, and D4 are scored on val80. Metric audit r1 is saved (TRUSTWORTHY WITH CAVEATS). The v1a results audit is still out. v1b is not started.
+- [done] v1a scoring and both v1a audits. Gate stays outside ±1 on four cells; the reference is the harness reference, not the field guide. v1b is not started. It waits on a human look. confirm200 ids sit inside the mini gate predictions and are not a winner run.
 - [done] Prefix probe. `checks/dense-prefix.json`: one query and one passage, dim 1024, prefix not doubled, cosine 0.7455, 0 LLM calls. D3/D4 val80 scoring started after that.
 
 ## Deviations
@@ -26,6 +26,16 @@ Metric/adapter audit r1, [s07 metric audit](bc-3006e277-ae9e-5f4f-95e9-93d14720b
 | #2 `predictions.jsonl` has two unlabeled copies of each query | CONFIRMED | Smoke4 PrivacyQA `privacy_qa:0167` recall@64 is 0.5860864040660737 then 0.4272554002541296. Writer now sets `index` (`source` or `all`) and `arm`. Files already under `results/legal/` were not rewritten, because the v1a results audit is reading them. Headlines stay in `metrics.json`. A naive mean of a jsonl is the wrong number. |
 | #3 Headline `fc8_short_doc` is 0 after short docs are dropped | CONFIRMED | `summarize` now counts that flag, and `excluded_short`, on the pre-drop rows. Stored `metrics.json` files still have the old zero. `unfiltered_n` was already beside the headline. |
 | #4 Failure-class coverage sums overlapping chunks twice | CONFIRMED as a code path; no damage on the reference | `failure._covered_len` now merges. Reference windows do not overlap, so the stored labels are unchanged. A unit test locks the overlapping case as FC5. |
+
+Results audit r1, [s07 v1a results audit](bc-1fbac7cf-cb8d-5f23-818f-dbe17229dc64), model Grok 4.7, snapshot `b47bfc8` (result bytes unchanged at `d5bc5c4`). Saved as `audits/2026-11-01-audit-experiment-results-v1a-r1.md`. Verdict: TRUSTWORTHY WITH CAVEATS. No BLOCKING issue. v1b stays stopped for a human look.
+
+| Issue | Verdict | Evidence |
+|---|---|---|
+| #1 Four mini-gate cells outside ±1 | CONFIRMED | `results/legal/gate/20261031_232452/metrics.json` `pass: false`. Same four cells as D2. Tables now call this the harness reference. |
+| #2 Two unlabeled indexes per val80 file; `all` is not the mean of the source cells | CONFIRMED | Reference English: first copy mean recall@64 40.48, second copy 33.53, and `metrics.json` all is 33.5324. Stored jsonl left byte-for-byte. `checks/wave1.md` and `checks/dense.md` now label the columns. Future rows already carry `index`. |
+| #3 D6 MAUD mixes routing with a shorter query | CONFIRMED | Auditor rescore: full query inside the routed document, MAUD 43.82; D6 as run, 57.85. Router hit the gold document on 79/80. The why now splits those two effects. The stored arm was not rerun. `pipeline._routed` notes the second change. |
+| #4 Class whys omit counts, and FC5 matches section ids in other documents | CONFIRMED | `maud:1113` recall 0, while `section 7.1` is in another MAUD file. 4 of 9 per-benchmark FC5 labels are that shape. Whys now cite the shared-index transitions (B1-2000 FC4→ok 21; D6 FC4→ok 24 and FC2→ok 16; E5 FC2→ok only 2). `failure.classify` now ignores section ids outside the gold file. Stored labels were not relabeled. No debug16 run; the spot check used the val80 rows the auditor read. |
+| #5 Russian fc8 flag is 0, and D3/D4 omit unfiltered recall | CONFIRMED | Dropped val80 id `legalbench-rag-8fae7d75-c219-47de-a075-8892dcedff40`. D3 CUAD 19-row headline 72.9, 20-row mean 69.5, now written in `checks/dense.md`. Stored metrics were not re-stamped. |
 
 ## Approvals
 | ID | Date | What | Why / evidence | Status |

@@ -93,6 +93,9 @@ def classify(
             gold_ids |= _ids(span.text)
     retrieved_ids: set[str] = set()
     for chunk in ranked:
+        # A section number in some other document is not the gold section.
+        if chunk.file_path not in gold_files:
+            continue
         retrieved_ids |= _ids(chunk.text)
     mentioned = bool(gold_ids & retrieved_ids)
     definition = bool(_DEFINITION.search(gold_text))

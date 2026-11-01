@@ -96,6 +96,8 @@ def _routed(
     file_index = {file_path: BM25Index(group, stem) for file_path, group in by_file.items()}
     out = {}
     for query in queries:
+        # Routing is one registry factor. The chunk query is only the text after
+        # ";", which is a second change. Stored D6 numbers include both.
         hint, question = _question_parts(query.text)
         picked = [chunk.file_path for chunk, _score in doc_index.query(hint, n_docs)]
         ranked: list[tuple[Chunk, float]] = []
