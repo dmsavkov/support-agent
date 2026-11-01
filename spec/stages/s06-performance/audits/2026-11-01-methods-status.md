@@ -9,9 +9,9 @@ Snapshot: branch `cursor/s06-performance-paths-436e` after AV9; day budget `resu
 
 ## 1. Summary
 
-**Conclusion.** On val40 under the SC7 Ultra batched judge (size 8), the hybrid baseline **A72 is still ahead** at **31/40 = 0.775**. Dense-only A47 and calibrated-abstention A64 tie at 0.750; temporal A62 and PROXY decomposition A30 sit at 0.725; enumerate-count A63 drops to 0.625 with heavy parse/infra noise. No lever beat A72 on this n=40 slice; Wilson intervals all overlap. Batching the **judge** is validated enough to score with (D7 caveat); batching the **answerer** is rejected (`batch.read` stays 0). Stage hygiene is closed (AV9 CONTINUE); the open work is **human Done-test review**, not more free calls today.
+**Conclusion.** On val40 under Ultra batch-8, **A72 and A30 (fastembed) tie at 31/40 = 0.775**. Dense A47 and calib A64 sit at 0.750; temporal A62 and hash256-PROXY A30 at 0.725; A63 at 0.625 (parse/infra). AP6 accepted Done-test supersession, A72 baseline, defer A59/A61, keep judge pin 8, leave answerer off, drop A60; **3A A30 fastembed re-run done** (`A30/20261101_203129`, proxies=[], 45 real calls with 40 decomp queries transport-cached). Wilson intervals still overlap. Stale §5 files cleaned/superseded.
 
-What was tried: SC7 judge rejudge (Ultra then VL), answerer batch probe, partial batched debug8 sweep of several s04 method-card arms, then six-arm val40 (310/500 calls). What is ahead: human review of Done test + standing caveats; any next science needs a new fix_plan row and a new UTC-day budget. Still open: whether Done-test item 5 is accepted as “val40 six supersedes every method-card debug8”; whether to ever pay for A59/A61 val40; whether A30 should be re-run with fastembed before ranking it with peers. Next step: **you** accept or reject the Done-test reading and pick (or defer) follow-on arms — agent should not start new real calls on 2026-11-01.
+What was tried: SC7 + AP6 A30 fastembed. Ahead: treat A72 (and optionally A30-FE) as carry-forward; no more mandatory s06 calls. Day count **573** after A30-FE (528+45).
 
 ---
 
@@ -30,7 +30,7 @@ Cost columns for val40 use `manifest.real_calls` / `real_calls_by_role` and sums
 | **A62** | temporal answer | Hybrid retrieve + chrono order + date tags + temporal answer prompt. Meant to help “what happened first / how many days ago”. | Parent **A72**. Differs: `order=chrono`, `dates=F-DATES`, `answer=G-TEMPORAL`. | TR / temporal-reasoning errors. | **run** | **val** n=40 (`A62/20261101_164100`) | **0.725** (29/40) **[0.572, 0.839]**; **TR ability 0.50** (worse than A72) | 45 calls; ~14105 / ~48 tok/q; ~2386 ms/q; `n_parse_fallback=1` | **drop** as default add-on on this val40 (hurts TR it targeted) | AV7 |
 | **A64** | calibrated abstention | Hybrid + verbal confidence + abstain if below threshold. | Parent **A72**. Differs: `answer=G-CALIB`, `verbal=true`, `abstain=true`, `abstain_threshold=0.4`. | Wrong answers on thin evidence → prefer abstention_error over evidence_present_wrong. | **run** | **val** n=40 (`A64/20261101_164715`) | **0.750** (30/40) **[0.598, 0.858]**; abstained 9 vs A72’s 10; fcc abstention_error 1 vs A72’s 2 | 45 calls; ~14114 / ~53 tok/q; ~3108 ms/q | **inconclusive** (−1/40 vs A72) | AV7 |
 | **A63** | enumerate-count | Hybrid with larger k and aggregate “list then count” answer; session dedupe. | Parent **A72**. Differs: `k=20`, `answer=G-AGG`, `dedupe_session=true`. | Multi-session counting / aggregation misses. | **run** (noisy) | **val** n=40 (`A63/20261101_165218`) | **0.625** (25/40) **[0.470, 0.758]**; `n_parse_fallback=11`; fcc infra_error **5**, abstention_error 6 | 45 calls but **~53089 in-tok/q** (≈3.8× A72) and ~5385 ms/q | **drop / do not rank** without a clean re-run footnote | AV7 MAJOR #2 |
-| **A30** | query decomposition | Hybrid + LLM query decomposition before retrieve. | Parent **A07**. Differs: `query=D-DECOMP`; **no** `dense_backend` → harness default **hash256** (`manifest.proxies=["dense=hash256"]`). `budget.max_calls=32`. | MS counting via better queries. | **run** but **PROXY** dense | **val** n=40 (`A30/20261101_165832`) | **0.725** (29/40) **[0.572, 0.839]**; MS ability **0.50** (below A72 0.625) | **85** calls (query 40 + read 40 + judge 5); ~13522 / ~74 tok/q; ~2923 ms/q | **inconclusive** as retrieval peer; **keep only as decomp appendix** with PROXY tag | AV7 #1; EXPERIMENTS `s06-sc7-val40-six` |
+| **A30** | query decomposition | Hybrid + LLM query decomposition before retrieve. | Parent **A07**. Differs: `query=D-DECOMP`. **AP6:** `dense_backend=fastembed`, `rrf_k=60`, `max_calls=120`. Prior PROXY run lacked dense_backend → hash256. | MS counting via better queries. | **run** (fastembed) + prior PROXY | **val** n=40 FE `A30/20261101_203129`; PROXY `A30/20261101_165832` | **FE 0.775** (31/40) **[0.625, 0.877]** ties A72; MS 0.625. PROXY was 0.725 / MS 0.50 | FE: **45** real (40 query rows cached from PROXY; 40 read + 5 judge); PROXY: 85 | **keep** as peer of A72 under fastembed; PROXY row historical only | AV7 #1; AP6; EXPERIMENTS `s06-sc7-a30-fastembed` |
 
 Shared val40 pin (all six manifests): `set=sets/val40.json`, reader `nvidia/nemotron-3.5-super-vl:free`, judge `nvidia/nemotron-3-ultra-550b-a55b:free`, `batch_judge=8`, `batch_read=0`, `status=success`. Summary file: `checks/val40-six-summary.json` (spent **310**/500).
 
@@ -91,15 +91,15 @@ From `checks/session-progress.json` + latest success folders. Judge flipped mid-
 
 5. **A63 aggregate path is unsafe to interpret as “aggregation fails.”** 11/40 `parse_fallback`, 5 `infra_error`, 17 abstentions, ~3.8× input tokens/q. Several A72-correct KU/IE items become boilerplate abstention (`eace081b` Hawaii/Oahu; `4b24c848` H&M tops). That is harness/reader fragility under G-AGG, not a clean method comparison (AV7 #2).
 
-6. **A30 decomposition is a PROXY peer.** `dense=hash256` while others use fastembed. It uniquely fixes `ba61f0b9` (“How many women on Rachel’s team?”, gold 6): A72→“5 women”, A30→“6”. It also matches A47 on the airline question. But it **hurts MS** (`67e0d0f2` courses: A72→20 correct, A30→12) and loses TR/KU items to abstention/assembly — so the hypothesis “decomp helps MS counting” is **not** supported on this val40 (MS ability 0.50 vs A72 0.625).
+6. **A30 PROXY (hash256) understated decomp.** PROXY 0.725 / MS 0.50. AP6 fastembed re-run **0.775 / MS 0.625**, tying A72 (`A30/20261101_203129`). Net vs A72: help `gpt4_9a159967` (United Airlines); hurt `71017276` (aunt chandelier weeks → abstain). vs PROXY: recovers `67e0d0f2` courses 12→20, loses unique PROXY win `ba61f0b9` (6→“5 women”). Decomp does **not** beat A72 on this n=40; hash dense was the main drag on the PROXY score.
 
-7. **A60 + validity on debug8 collapsed** to 0.375 with 88 calls vs A59’s earlier Laguna 0.75 — writer-side change under Ultra/VL is not a free upgrade (`A60/20261101_104808`).
+7. **A60 + validity on debug8 collapsed** to 0.375 with 88 calls vs A59’s earlier Laguna 0.75 — writer-side change under Ultra/VL is not a free upgrade (`A60/20261101_104808`). AP6 7A: drop/ignore.
 
 ### Suspected (not proven)
 
 - Ultra batch-8 remaining sensitivity on preference qid `a89d7624` (D7 shuffle) may still flip edge preference items; A59 was the shuffle flip participant and is outside this val40 set.
 - A63’s token blow-up suggests the aggregate prompt packs far more context (k=20) and the reader collapses to abstention; a single-mode or smaller-k re-run might recover score — **not tested**.
-- A30 with fastembed might move MS — **not tested**; current 0.725 mixes decomp with hash dense.
+- A30-FE paid only 45 real calls because 40 decomp query rows were transport-cached from the PROXY run (`calls.jsonl` cached_rows=40). A cold fastembed+decomp val40 would likely cost ~85 again.
 
 ---
 
@@ -107,17 +107,17 @@ From `checks/session-progress.json` + latest success folders. Judge flipped mid-
 
 From each val40 `metrics.json` → `failure_class_counts` (wrong items only; correct = n_correct). ABS ability is 8/8 on every arm.
 
-| class | A72 (ref) | A47 | A64 | A62 | A30 PROXY | A63 |
-|---|---:|---:|---:|---:|---:|---:|
-| correct | 31 | 30 | 30 | 29 | 29 | 25 |
-| evidence_present_wrong | 7 | 6 | 8 | 9 | 5 | 5 |
-| abstention_error | 2 | 4 | 1 | 2 | 3 | 6 |
-| assembly_drop | 1 | 0 | 1 | 0 | 3 | 0 |
-| infra_error | 0 | 0 | 0 | 0 | 0 | **5** |
-| n_parse_fallback (metric) | 0 | 0 | 0 | 1 | 0 | **11** |
-| n_abstained | 10 | 12 | 9 | 10 | 11 | 17 |
-| retrieval_fail (metric) | 2 | 4 | 2 | 2 | 5 | 0 |
-| reading_fail (metric) | 8 | 6 | 8 | 9 | 6 | 15 |
+| class | A72 (ref) | A30 FE | A47 | A64 | A62 | A30 PROXY | A63 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| correct | 31 | 31 | 30 | 30 | 29 | 29 | 25 |
+| evidence_present_wrong | 7 | 7 | 6 | 8 | 9 | 5 | 5 |
+| abstention_error | 2 | 2 | 4 | 1 | 2 | 3 | 6 |
+| assembly_drop | 1 | 1 | 0 | 1 | 0 | 3 | 0 |
+| infra_error | 0 | 0 | 0 | 0 | 0 | 0 | **5** |
+| n_parse_fallback (metric) | 0 | 0 | 0 | 0 | 1 | 0 | **11** |
+| n_abstained | 10 | 10 | 12 | 9 | 10 | 11 | 17 |
+| retrieval_fail (metric) | 2 | 2 | 4 | 2 | 2 | 5 | 0 |
+| reading_fail (metric) | 8 | 6 | 6 | 8 | 9 | 6 | 15 |
 
 **Unaddressed / still dominant:** `evidence_present_wrong` remains the main miss class on the leading arms (reader has evidence, answer wrong) — none of A47/A62/A64/A30 cleared it. Retrieval miss is small on A72/A62/A64 (2) and higher on A47 (4) and PROXY A30 (5). Preference/IE edge cases and TR day-counting still move individual flips. Writer-side memory (A59/A61/A60) and true multi-hop assembly were **not** stressed on val40 this stage.
 
@@ -144,33 +144,9 @@ From each val40 `metrics.json` → `failure_class_counts` (wrong items only; cor
 
 ## 6. Open decisions for you
 
-1. **Accept Done-test item 5 under SC7 supersession (val40 six instead of every method-card debug8)?**  
-   - Options: (A) accept AV9 reading; (B) demand remaining method-card debug8 (A59/A61/…) before stage close.  
-   - **Recommend A** — SC7 froze the arm list and audits already ran on that freeze; finishing every card now reopens budget without changing the val40 conclusion.
+**Resolved AP6 (chat 2026-11-01):** 1A Done-test item 5 via SC7 supersession; 2A A72 carry-forward baseline; 3A A30 fastembed val40 **done** (0.775 ties A72); 4A defer A59/A61; 5A keep Ultra `--batch-judge 8`; 6A leave `batch.read=0`; 7A drop/ignore A60. Stale §5 cleanup done (`pass-rules.json` superseded marker; A15/A16 judge overrides removed; untracked incomplete result dirs deleted).
 
-2. **Treat A72 as the carry-forward baseline for the next stage?**  
-   - Options: (A) yes; (B) also keep A47/A64 as near-ties for a paired confirm; (C) re-run A63 clean before deciding.  
-   - **Recommend A + optional B** — point estimate leader with clean infra; B only if you want a cheap confirm set. Skip C unless you care about aggregate methods specifically.
-
-3. **Re-run A30 with `dense_backend: fastembed` before any peer ranking?**  
-   - Options: (A) re-run (~85 calls); (B) leave as PROXY appendix forever; (C) drop decomp.  
-   - **Recommend A when budget allows** — current MS regression may be hash dense, not decomp; without it the lever is uninterpretable.
-
-4. **Ever schedule A59 / A61 val40?**  
-   - Options: (A) defer to a writer-budget stage; (B) pay now (hundreds of calls); (C) drop.  
-   - **Recommend A** — SC7 excluded them for cost; debug8 under Laguna was already 0.75 tied with A72, so val40 is not urgent relative to reader-side `evidence_present_wrong`.
-
-5. **Keep Ultra `batch.judge=8` scoring pin despite D7 shuffle caveat?**  
-   - Options: (A) keep (status quo); (B) force size 4; (C) single-mode judge for confirm.  
-   - **Recommend A** for sweep scoring; use **C** only for a small confirm set if you distrust preference edges.
-
-6. **Answerer batching?**  
-   - Options: (A) leave off; (B) redesign prompts/packer and re-test.  
-   - **Recommend A** for now — real evidence failed (2/8 match); redesign is a new stage slice.
-
-7. **A60 validity path?**  
-   - Options: (A) drop; (B) diagnose writer 0.375 debug8; (C) ignore until A59 val40.  
-   - **Recommend A or C** — do not build on 3/8 without a failure analysis you explicitly request.
+No further open method decisions for s06 unless you reopen science.
 
 ---
 
