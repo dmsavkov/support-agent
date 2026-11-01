@@ -7,10 +7,10 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 |---|---|---|---|---|
 | O1 | 2026-11-01 | Implement plan steps 1–4 (switch, ledger, parser, rule judge, FakeLLM, rejudge driver). No real calls. | Code + offline tests landed; FakeLLM rejudge driver green. | done |
 | O2 | 2026-11-01 | Mechanics audit after smoke3 FakeLLM and one A72 canary, including the planted swap. | Mechanics r1 WITH CAVEATS; canary still blocked on Gemma free 429 (AV1). Kill-resume demo saved (AV2). | open |
-| O3 | 2026-11-01 | Spot check, then batch 16 → 8 (→ 4), then one shuffle of the winner, then ledger replay. | Brief A9, A11. Do not start until canary closes AV1 (or human waives A15). | open |
-| O4 | 2026-11-01 | Validity audit of `checks/validation/`. | Brief A8–A12. | open |
-| O5 | 2026-11-01 | Batched debug8 sweep of every s04 method-card arm (no stage-local 200 free soft stop). | Brief A13, A14 (SC2). | open |
-| O6 | 2026-11-01 | `audit-trajectory`, done test, empty this section. | Stage close. | open |
+| O3 | 2026-11-01 | Spot check, then batch 16 → 8 (→ 4), then one shuffle of the winner, then ledger replay. | Superseded by SC7 Ultra/VL rejudge + AV5. | cancelled |
+| O4 | 2026-11-01 | Validity audit of `checks/validation/`. | Superseded by SC7 step1 AV5. | cancelled |
+| O5 | 2026-11-01 | Batched debug8 sweep of every s04 method-card arm (no stage-local 200 free soft stop). | Superseded by SC7 val40 six (AV7). | cancelled |
+| O6 | 2026-11-01 | `audit-trajectory`, done test, empty this section. | Stage close after EXPERIMENTS row + SC7 done. | open |
 
 ## Deviations
 | ID | Date | What | Why / evidence | Status |
@@ -34,6 +34,7 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 | AV4 | 2026-11-01 | Mechanics r1 #4 fallbacks NOTE — CONFIRMED as D1. | See D1. | done |
 | AV5 | 2026-11-01 | SC7 step1 audit-base r1 TRUSTWORTHY WITH CAVEATS, blocking none. #1 CONFIRMED (D7 keep size 8). #2 CONFIRMED (shuffle-8 was a supplement). #3 CONFIRMED (for-loop `order = list(order)+[4]` skip; fixed to `order.append(4)`). #4 CONFIRMED as D8. #5 CONFIRMED (pass-rules still pre-SC7; SC7 thresholds stamped in summaries + `checks/pass-rules.sc7.json`). | `audits/2026-11-01-audit-base-sc7-step1-r1.md` sha256 `be8b43a5…`. Val40 may use Ultra `batch.judge=8`. | done |
 | AV6 | 2026-11-01 | SC7 step2 audit-base r1 TRUSTWORTHY WITH CAVEATS, blocking none. Keep `batch.read=0`. #1 CONFIRMED (Ultra score-of-answers not run; string bar already fails — D9 stands). #2 CONFIRMED (fake artifacts overwritten by real). | `audits/2026-11-01-audit-base-sc7-step2-r1.md` sha256 `f36ed84b…`. | done |
+| AV7 | 2026-11-01 | SC7 step3 audit-trajectory r1 CONTINUE — TRUSTWORTHY WITH CAVEATS, blocking none. Six arms may be logged. #1 CONFIRMED (A30 PROXY `dense=hash256`; tagged in EXPERIMENTS). #2 CONFIRMED (A63 parse_fallback=11 / infra_error footnote). #3 CONFIRMED (day count 528 past soft band; no more real arms today). #4 CONFIRMED (git_dirty=true hygiene). #5 CONFIRMED (D7 size-8 shuffle caveat inherited). | `audits/2026-11-01-audit-trajectory-sc7-step3-r1.md` sha256 `39da7beb…`. EXPERIMENTS `s06-sc7-val40-six`. | done |
 
 ## Approvals
 | ID | Date | What | Why / evidence | Status |
@@ -53,7 +54,7 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 | SC4 | 2026-11-01 | (superseded by SC5) Briefly used VL as judge with Ultra reader while Gemma was 429. | Chat then revised. | done |
 | SC5 | 2026-11-01 | (superseded by SC6) Brief Gemma→Ultra-last attempt. | Chat revised. | done |
 | SC6 | 2026-11-01 | **VL** = primary reader/writer. **Ultra free** = primary judge (paid Ultra fallback). Gemma out of the chain. Soft-cap unfinished batched debug8 continues; do not re-run arms already finished. | Chat: Gemma doesn't work; Ultra primary judge; VL primary executor. | done |
-| SC7 | 2026-11-01 | Judge-quality rejudge of the frozen 80 (no new reader calls). Ultra first, then VL, each size 16 then 8 (4 only if 8 fails). Pass = agreement with saved Laguna ≥ 90 % (95 % preferred when picking the larger size). Artifacts under `checks/validation/ultra/` and `checks/validation/vl/`. Answerer batching is the same shape after the judge size is chosen: frozen reader prompts, size 16 then 8, compare answers, then score with the winning judge. Val40 batched, cap 500 calls, arms **A72, A47, A30, A62, A63, A64**. Not A59/A61. Not A15/A16/A13. A00–A46 stay out except A30. Fresh read-only sub-agent audit after each of the three steps. | Steps 1–2 done (AV5/AV6). Val40 six complete (310/500): A72 0.775, A47 0.750, A62 0.725, A64 0.750, A63 0.625, A30 0.725. Step3 audit in flight. | in_progress |
+| SC7 | 2026-11-01 | Judge-quality rejudge of the frozen 80 (no new reader calls). Ultra first, then VL, each size 16 then 8 (4 only if 8 fails). Pass = agreement with saved Laguna ≥ 90 % (95 % preferred when picking the larger size). Artifacts under `checks/validation/ultra/` and `checks/validation/vl/`. Answerer batching is the same shape after the judge size is chosen: frozen reader prompts, size 16 then 8, compare answers, then score with the winning judge. Val40 batched, cap 500 calls, arms **A72, A47, A30, A62, A63, A64**. Not A59/A61. Not A15/A16/A13. A00–A46 stay out except A30. Fresh read-only sub-agent audit after each of the three steps. | Done. AV5/AV6/AV7. Val40 (310/500): A72 0.775, A47/A64 0.750, A62/A30 0.725 (A30 PROXY), A63 0.625 (parse/infra footnote). `batch.judge=8`, `batch.read=0`. EXPERIMENTS `s06-sc7-val40-six`. | done |
 
 ## SC7 execution plan (frozen 2026-11-01)
 
