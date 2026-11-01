@@ -17,7 +17,7 @@ Where this file and `plan.md` disagree, this file wins.
 | D3 | 2026-11-01 | fastembed 0.7's `query_embed` / `passage_embed` for `intfloat/multilingual-e5-large` do not add `query: ` / `passage: `. `legal/dense.py` adds each prefix once. A string that already starts with the prefix is left as-is. | The model card in `fastembed/text/pooled_embedding.py` says prefixes are necessary. `OnnxTextEmbedding.query_embed` only forwards the raw string. Doubling would happen if both layers added it. Recorded before the wrapper change. Probe: `checks/dense-prefix.json` (dim 1024, doubled false). val80 scores: `checks/dense.md`. | done |
 | D4 | 2026-11-01 | Human accepts the reference as the harness baseline. The four mini-gate cells outside ±1 stay documented and are not retuned. | User message 2026-11-01 19:11 Europe/Moscow. Cells: EN CUAD 45.79 vs 48.1; RU Snowball ContractNLI 56.42 vs 54.9; RU Snowball CUAD 35.23 vs 38.4; RU raw CUAD 23.12 vs 24.6. | done |
 | D5 | 2026-11-01 | Split old D6-doc1 into D6-route (route only, full query) and D6-short (route + query text after `;`). D6-doc1 stays held as the historical short name. | Results audit #3: MAUD full-query-on-routed 43.8 vs shortened 57.8. One-factor registry: D6-route changes `route`; D6-short parents on D6-route and changes `query`. | done |
-| D6 | 2026-11-01 | Run debug16 side-by-side, then confirm200 on the top 2–3 arms, before v1b. Rewrite stored `predictions.jsonl` with `index`/`arm` and drop duplicate rows. | User message 2026-11-01 19:11 Europe/Moscow. debug16 + jsonl rewrite done; confirm200 next. | open |
+| D6 | 2026-11-01 | Run debug16 side-by-side, then confirm200 on the top 2–3 arms, before v1b. Rewrite stored `predictions.jsonl` with `index`/`arm` and drop duplicate rows. | User message 2026-11-01 19:11 Europe/Moscow. confirm200 table: `checks/confirm200.md`. | done |
 
 ## Audit verdicts
 
@@ -57,7 +57,7 @@ Debug16 results audit r1, [s07 debug16 results audit](bc-d12e3fc4-ee82-515a-ae5c
 |---|---|---|---|---|
 | AP1 | 2026-11-01 | Chat approval of the prep design: rename to `s07-legal-retrieval`, link fixes, wave-1 registry, reference = fixed 500 / bm25s / Snowball, union metric. | User message 2026-11-01 02:02 Europe/Moscow. | done |
 | AP2 | 2026-11-01 | Start commit `db323e6db1851dc8ddc45a5a9766fbfc8ee1d6c4` | Commit that adds `plan.md`. | done |
-| AP3 | 2026-11-01 | Accept reference as harness baseline; split D6; debug16 → audit → confirm200; rewrite jsonl; stop before v1b. | User message 2026-11-01 19:11 Europe/Moscow. | open |
+| AP3 | 2026-11-01 | Accept reference as harness baseline; split D6; debug16 → audit → confirm200; rewrite jsonl; stop before v1b. | User message 2026-11-01 19:11 Europe/Moscow. Done through confirm200; v1b waits. | done |
 
 ## SPEC-CHANGE
 | ID | Date | What | Why / evidence | Status |
