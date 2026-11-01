@@ -1,7 +1,7 @@
 {
   "started_at": "2026-11-01T16:32:30.251766+00:00",
   "cap": 500,
-  "spent": 135,
+  "spent": 180,
   "arms": {
     "A72": {
       "rc": 0,
@@ -20,6 +20,12 @@
       "spent": 45,
       "at": "2026-11-01T16:47:12.124411+00:00",
       "day_after": 353
+    },
+    "A64": {
+      "rc": 0,
+      "spent": 45,
+      "at": "2026-11-01T16:52:14.973282+00:00",
+      "day_after": 398
     }
   },
   "log": [
@@ -29,6 +35,8 @@
     "2026-11-01T16:40:57.360108+00:00 END A47: rc=0 spent=45 session=90",
     "2026-11-01T16:40:57.362940+00:00 START A62: uv run python -m lme.runner --arch A62 --mode real --set sets/val40.json day=308",
     "2026-11-01T16:47:12.124434+00:00 END A62: rc=0 spent=45 session=135",
-    "2026-11-01T16:47:12.125395+00:00 START A64: uv run python -m lme.runner --arch A64 --mode real --set sets/val40.json day=353"
+    "2026-11-01T16:47:12.125395+00:00 START A64: uv run python -m lme.runner --arch A64 --mode real --set sets/val40.json day=353",
+    "2026-11-01T16:52:14.973302+00:00 END A64: rc=0 spent=45 session=180",
+    "2026-11-01T16:52:14.978388+00:00 START A63: uv run python -m lme.runner --arch A63 --mode real --set sets/val40.json day=398"
   ]
 }
