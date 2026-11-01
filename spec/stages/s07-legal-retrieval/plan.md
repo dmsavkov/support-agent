@@ -75,7 +75,9 @@ One field differs from the parent. `legal.arms.validate_arms` rejects anything e
 | B2-500 | recursive, max 500 | ready | both |
 | B3-2000 | clause/section, max 2000 | ready | both |
 | C1-path | title and section path prefixed on the index text; spans stay raw | ready | both |
-| D6-doc1 | BM25 on title + first 2000 chars picks one document; the question after `;` is searched only there | ready | both |
+| D6-route | BM25 on title + first 2000 chars picks one document; the full query is searched only there | ready | both |
+| D6-short | Same route as D6-route; chunk query is only the text after `;` | ready | both |
+| D6-doc1 | Historical name for D6-short | held | both |
 | D2-raw, D2-lemma | Russian tokenizer: surface forms, or pymorphy3 lemmas; Latin tokens stay as-is | ready | RU |
 | D3-e5 | `intfloat/multilingual-e5-large` via fastembed | ready, not in the gate | both |
 | D4-rrf | RRF (k=60) of reference BM25 and D3 | ready, not in the gate | both |

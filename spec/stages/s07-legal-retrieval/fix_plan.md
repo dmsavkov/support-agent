@@ -7,7 +7,7 @@ Where this file and `plan.md` disagree, this file wins.
 - [done] Prep and unit tests. `checks/prep.json`: SHA256 ok, 0 span mismatches, 544/544 Russian passages located, 8 duplicate passages, 45 short docs, grid-fit 0.3757 / 0.583 / 0.7674. Splits written.
 - [done] v1a scoring and both v1a audits. Gate stays outside ±1 on four cells; the reference is the harness reference, not the field guide.
 - [done] Prefix probe. `checks/dense-prefix.json`: one query and one passage, dim 1024, prefix not doubled, cosine 0.7455, 0 LLM calls. D3/D4 val80 scoring started after that.
-- [open] Human accepted the reference as the harness baseline (4 gate misses documented). Split D6 into D6-route (full query) and D6-short. Run debug16 side-by-side on reference / B1-2000 / D6-route / D6-short → results audit → confirm200 on top 2–3 → rewrite stored jsonl labels and drop duplicate rows → 10-line summary + 5 examples → stop before v1b.
+- [done] Harness baseline accepted; D6 split; debug16 side-by-side; debug16 audit TRUSTWORTHY WITH CAVEATS; inspect tops fixed to full mini; predictions labeled/deduped; confirm200 on D6-short / D6-route / B1-2000 (+ reference). v1b not started — stop for human review.
 
 ## Deviations
 | ID | Date | What | Why / evidence | Status |
@@ -17,7 +17,7 @@ Where this file and `plan.md` disagree, this file wins.
 | D3 | 2026-11-01 | fastembed 0.7's `query_embed` / `passage_embed` for `intfloat/multilingual-e5-large` do not add `query: ` / `passage: `. `legal/dense.py` adds each prefix once. A string that already starts with the prefix is left as-is. | The model card in `fastembed/text/pooled_embedding.py` says prefixes are necessary. `OnnxTextEmbedding.query_embed` only forwards the raw string. Doubling would happen if both layers added it. Recorded before the wrapper change. Probe: `checks/dense-prefix.json` (dim 1024, doubled false). val80 scores: `checks/dense.md`. | done |
 | D4 | 2026-11-01 | Human accepts the reference as the harness baseline. The four mini-gate cells outside ±1 stay documented and are not retuned. | User message 2026-11-01 19:11 Europe/Moscow. Cells: EN CUAD 45.79 vs 48.1; RU Snowball ContractNLI 56.42 vs 54.9; RU Snowball CUAD 35.23 vs 38.4; RU raw CUAD 23.12 vs 24.6. | done |
 | D5 | 2026-11-01 | Split old D6-doc1 into D6-route (route only, full query) and D6-short (route + query text after `;`). D6-doc1 stays held as the historical short name. | Results audit #3: MAUD full-query-on-routed 43.8 vs shortened 57.8. One-factor registry: D6-route changes `route`; D6-short parents on D6-route and changes `query`. | done |
-| D6 | 2026-11-01 | Run debug16 side-by-side, then confirm200 on the top 2–3 arms, before v1b. Rewrite stored `predictions.jsonl` with `index`/`arm` and drop duplicate rows. | User message 2026-11-01 19:11 Europe/Moscow. | open |
+| D6 | 2026-11-01 | Run debug16 side-by-side, then confirm200 on the top 2–3 arms, before v1b. Rewrite stored `predictions.jsonl` with `index`/`arm` and drop duplicate rows. | User message 2026-11-01 19:11 Europe/Moscow. debug16 + jsonl rewrite done; confirm200 next. | open |
 
 ## Audit verdicts
 
@@ -40,6 +40,17 @@ Results audit r1, [s07 v1a results audit](bc-1fbac7cf-cb8d-5f23-818f-dbe17229dc6
 | #3 D6 MAUD mixes routing with a shorter query | CONFIRMED | Auditor rescore: full query inside the routed document, MAUD 43.82; D6 as run, 57.85. Router hit the gold document on 79/80. The why now splits those two effects. The stored arm was not rerun. `pipeline._routed` notes the second change. |
 | #4 Class whys omit counts, and FC5 matches section ids in other documents | CONFIRMED | `maud:1113` recall 0, while `section 7.1` is in another MAUD file. 4 of 9 per-benchmark FC5 labels are that shape. Whys now cite the shared-index transitions (B1-2000 FC4→ok 21; D6 FC4→ok 24 and FC2→ok 16; E5 FC2→ok only 2). `failure.classify` now ignores section ids outside the gold file. Stored labels were not relabeled. No debug16 run; the spot check used the val80 rows the auditor read. |
 | #5 Russian fc8 flag is 0, and D3/D4 omit unfiltered recall | CONFIRMED | Dropped val80 id `legalbench-rag-8fae7d75-c219-47de-a075-8892dcedff40`. D3 CUAD 19-row headline 72.9, 20-row mean 69.5, now written in `checks/dense.md`. Stored metrics were not re-stamped. |
+
+Debug16 results audit r1, [s07 debug16 results audit](bc-d12e3fc4-ee82-515a-ae5c-d2e3529a3622), snapshot `fad83c6` (predictions later labeled at `b1b89ff`). Saved as `audits/2026-11-01-audit-experiment-results-debug16-r1.md`. Verdict: TRUSTWORTHY WITH CAVEATS. confirm200 on D6-short, D6-route, B1-2000 is justified. No BLOCKING issue for that pick.
+
+| Issue | Verdict | Evidence |
+|---|---|---|
+| #1 Inspect tops used the debug16-only corpus while scores used the full mini | CONFIRMED | `inspect._ranked_for` indexed `_select` docs; `score_all` indexed all language mini docs. ContractNLI `…27e81751…` D6-route: stored R=0 FC1, inspect top1 was gold with overlap 0.80. Fixed: tops use the full mini; write-up regenerated with `--reuse-json`. Stored debug16 metrics were not rescored. |
+| #2 EN D6-short vs D6-route overall gap is weak; MAUD gap is the split | CONFIRMED | MAUD +14.0 [+4.3, +25.8]; EN all +3.7 [−0.3, +8.3]. RU favors route 95.0 vs 91.2. Both D6 arms stay on confirm200. |
+| #3 debug16 win counts are directional only | CONFIRMED as NOTE | Exact 4/8/9/11 on EN; val80 preserves order. |
+| #4 Dual-index predictions at fad83c6 | CONFIRMED as NOTE | `b1b89ff` kept one `index=all` row per qid. |
+| #5 D6 can regress a reference win via router FC1 | CONFIRMED as NOTE | `…27e81751…` reference R=1, both D6 R=0 on full corpus. Keeps B1-2000 in confirm200. |
+| #6 plan.md still listed monolithic D6-doc1 as ready | CONFIRMED | plan.md updated to D6-route / D6-short ready, D6-doc1 held. |
 
 ## Approvals
 | ID | Date | What | Why / evidence | Status |

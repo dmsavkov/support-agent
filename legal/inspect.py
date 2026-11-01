@@ -71,13 +71,47 @@ def _score_arm(arm: str, lang: str, split: str, loaded) -> tuple[Path, dict, lis
     return folder, summary, shared_rows, by_qid
 
 
-def _ranked_for(arm: str, lang: str, queries, documents) -> dict:
-    docs = _docs_for(queries, documents)
+def _ranked_for(arm: str, lang: str, score_queries, documents, corpus_queries) -> dict:
+    """Retrieve with the same shared mini corpus score_all uses.
+
+    Index documents from corpus_queries (full language mini). Score only
+    score_queries. Using score_queries alone shrinks the corpus and invents
+    wrong-document wins that the stored recalls do not have.
+    """
+    docs = _docs_for(corpus_queries, documents)
     chunks = build_chunks(docs, ARMS[arm])
-    return retrieve(chunks, queries, ARMS[arm], lang, k=64, documents=docs)
+    return retrieve(chunks, score_queries, ARMS[arm], lang, k=64, documents=docs)
 
 
-def write_report(arms: list[str], split: str, langs: tuple[str, ...] = ("en", "ru")) -> Path:
+def _load_reuse(folder: Path, arm: str) -> tuple[dict, dict]:
+    summary = json.loads((folder / "metrics.json").read_text(encoding="utf-8"))["summary"]
+    by_qid = {}
+    for line in (folder / "predictions.jsonl").read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        # Older dual-index files may still be present; prefer shared-index rows.
+        if row.get("index") and row["index"] != "all":
+            continue
+        by_qid[row["qid"]] = {
+            "qid": row["qid"],
+            "source": row["source"],
+            "k": row["k"],
+            "failure": {"class": row["failure"], "fc8_short_doc": row.get("fc8", False), "fc9_buried": row.get("fc9", False)},
+            "short_doc": row.get("short_doc", False),
+            "language": row.get("language", ""),
+            "index": row.get("index", "all"),
+            "arm": row.get("arm", arm),
+        }
+    return summary, by_qid
+
+
+def write_report(
+    arms: list[str],
+    split: str,
+    langs: tuple[str, ...] = ("en", "ru"),
+    reuse: dict | None = None,
+) -> Path:
     if not data_present():
         raise SystemExit("data/legal is missing")
     loaded = load()
@@ -86,10 +120,11 @@ def write_report(arms: list[str], split: str, langs: tuple[str, ...] = ("en", "r
         f"# debug inspection — {split}",
         "",
         "Each query shows the gold span(s) next to the top retrieved chunks on the shared mini index.",
+        "Tops are retrieved against the full language mini corpus (same docs as score_all).",
         f"Win means recall@64 ≥ {WIN_RECALL}. Arms: " + ", ".join(arms) + ".",
         "",
     ]
-    store: dict = {"split": split, "arms": {}, "llm_calls": 0}
+    store: dict = {"split": split, "arms": {}, "llm_calls": 0, "corpus": "full_mini"}
     for lang in langs:
         ids = read_ids(split)
         if lang == "ru":
@@ -97,13 +132,18 @@ def write_report(arms: list[str], split: str, langs: tuple[str, ...] = ("en", "r
         if not ids:
             continue
         queries = _select(loaded.queries[lang], ids)
+        corpus_queries = loaded.queries[lang]
         documents = loaded.documents[lang]
         lines.append(f"## {lang} (n={len(queries)})")
         lines.append("")
         arm_state = {}
         for arm in arms:
-            folder, summary, _rows, by_qid = _score_arm(arm, lang, split, loaded)
-            ranked = _ranked_for(arm, lang, queries, documents)
+            if reuse and lang in reuse.get("arms", {}) and arm in reuse["arms"][lang]:
+                folder = Path(reuse["arms"][lang][arm]["folder"])
+                summary, by_qid = _load_reuse(folder, arm)
+            else:
+                folder, summary, _rows, by_qid = _score_arm(arm, lang, split, loaded)
+            ranked = _ranked_for(arm, lang, queries, documents, corpus_queries)
             arm_state[arm] = {
                 "folder": str(folder),
                 "summary": summary,
@@ -165,6 +205,11 @@ def main(argv: list[str] | None = None) -> int:
         help="comma-separated ready arms",
     )
     parser.add_argument("--lang", default="both", choices=("en", "ru", "both"))
+    parser.add_argument(
+        "--reuse-json",
+        default="",
+        help="reuse existing result folders from a prior *-inspect.json (do not rescore)",
+    )
     args = parser.parse_args(argv)
     arms = [name.strip() for name in args.arms.split(",") if name.strip()]
     for name in arms:
@@ -172,7 +217,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{name} is not a ready arm", file=sys.stderr)
             return 1
     langs = ("en", "ru") if args.lang == "both" else (args.lang,)
-    path = write_report(arms, args.split, langs)
+    reuse = None
+    if args.reuse_json:
+        reuse = json.loads(Path(args.reuse_json).read_text(encoding="utf-8"))
+    path = write_report(arms, args.split, langs, reuse=reuse)
     print(f"wrote {path}")
     return 0
 
