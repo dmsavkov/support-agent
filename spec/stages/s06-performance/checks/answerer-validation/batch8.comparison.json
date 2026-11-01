@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "errors": [],
+  "rows": [
+    {
+      "id": "A72/20261030_230800/3d86fd0a",
+      "saved": "You met Sophia at a coffee shop in the city.",
+      "batched": "I don't have enough information in our past conversations to answer this.",
+      "exact": false,
+      "normalized": false,
+      "evidence": "none"
+    },
+    {
+      "id": "A72/20261030_230800/70b3e69b",
+      "saved": "Manolo Garc\u00eda",
+      "batched": "I don't have enough information in our past conversations to answer this.",
+      "exact": false,
+      "normalized": false,
+      "evidence": "none"
+    },
+    {
+      "id": "A72/20261030_230800/a89d7624",
+      "saved": "Based on our past conversations, Denver has a vibrant music scene with several must-visit venues and festivals. Key music venues include Red Rocks Amphitheater, The Ogden Theatre, The Bluebird Theater, The Fillmore Auditorium, and Larimer Lounge. Notable festivals are Grandoozy, Denver Folk Festival, Denver Jazz Festival, Westword Music Showcase, and Riot Fest Denver. For BBQ near Red Rocks, try GQue BBQ, Dinosaur Bar-B-Que, Moe's Original BBQ, Big B's Delicious BBQ, or Wayne's Smoke Shack. For pre-concert dining near Red Rocks, The Ship Rock Grille offers outdoor seating with views of the amphitheater, and The Village Tavern and Morrison Inn are within walking distance.",
+      "batched": "I don't have enough information in our past conversations to answer this.",
+      "exact": false,
+      "normalized": false,
+      "evidence": "none"
+    },
+    {
+      "id": "A72/20261030_230800/6456829e",
+      "saved": "You initially planted 5 tomato plants and 3 cucumber plants.",
+      "batched": "I don't have enough information in our past conversations to answer this.",
+      "exact": false,
+      "normalized": false,
+      "evidence": "none"
+    },
+    {
+      "id": "A72/20261030_230800/26bdc477",
+      "saved": "You have taken your Canon EOS 80D camera on five trips.",
+      "batched": "I don't have enough information in our past conversations to answer this.",
+      "exact": false,
+      "normalized": false,
+      "evidence": "none"
+    },
+    {
+      "id": "A72/20261030_230800/370a8ff4",
+      "saved": "I don't have enough information in our past conversations to answer this.",
+      "batched": "I don't have enough information in our past conversations to answer this.",
+      "exact": true,
+      "normalized": true,
+      "evidence": "none"
+    },
+    {
+      "id": "A72/20261030_230800/f4f1d8a4_abs",
+      "saved": "I don't have enough information in our past conversations to answer this.",
+      "batched": "I don't have enough information in our past conversations to answer this.",
+      "exact": true,
+      "normalized": true,
+      "evidence": "none"
+    },
+    {
+      "id": "A72/20261030_230800/0a995998",
+      "saved": "You have 2 items to pick up or return: the navy blue blazer from dry cleaning and the exchanged boots from Zara.",
+      "batched": "I don't have enough information in our past conversations to answer this.",
+      "exact": false,
+      "normalized": false,
+      "evidence": "none"
+    }
+  ]
+}

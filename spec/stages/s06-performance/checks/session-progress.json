@@ -1,0 +1,148 @@
+{
+  "started_at": "2026-11-01T10:29:41.663826+00:00",
+  "session_calls": 200,
+  "soft_cap": 400,
+  "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "steps": {
+    "canary": {
+      "rc": 0,
+      "spent": 2,
+      "budget_after": 4,
+      "at": "2026-11-01T10:31:38.174442+00:00"
+    },
+    "A72_batched_d8": {
+      "rc": 0,
+      "spent": 9,
+      "budget_after": 13,
+      "at": "2026-11-01T10:32:54.541488+00:00"
+    },
+    "A48_batched_d8": {
+      "rc": 0,
+      "spent": 9,
+      "budget_after": 22,
+      "at": "2026-11-01T10:33:51.106195+00:00"
+    },
+    "A49_batched_d8": {
+      "rc": 0,
+      "spent": 9,
+      "budget_after": 31,
+      "at": "2026-11-01T10:35:12.916052+00:00"
+    },
+    "A50_batched_d8": {
+      "rc": 0,
+      "spent": 9,
+      "budget_after": 40,
+      "at": "2026-11-01T10:36:38.675099+00:00"
+    },
+    "A51_batched_d8": {
+      "rc": 0,
+      "spent": 13,
+      "budget_after": 53,
+      "at": "2026-11-01T10:40:29.657544+00:00"
+    },
+    "A52_batched_d8": {
+      "rc": 0,
+      "spent": 9,
+      "budget_after": 62,
+      "at": "2026-11-01T10:41:32.618657+00:00"
+    },
+    "A54_batched_d8": {
+      "rc": 0,
+      "spent": 17,
+      "budget_after": 79,
+      "at": "2026-11-01T10:43:28.384397+00:00"
+    },
+    "A56_batched_d8": {
+      "rc": 0,
+      "spent": 17,
+      "budget_after": 96,
+      "at": "2026-11-01T10:44:54.645890+00:00"
+    },
+    "A71_batched_d8": {
+      "rc": 0,
+      "spent": 9,
+      "budget_after": 105,
+      "at": "2026-11-01T10:46:04.174176+00:00"
+    },
+    "A53_batched_d8": {
+      "rc": 0,
+      "spent": 9,
+      "budget_after": 114,
+      "at": "2026-11-01T10:48:04.539277+00:00"
+    },
+    "A60_batched_d8": {
+      "rc": 0,
+      "spent": 88,
+      "budget_after": 88,
+      "accuracy": 0.375,
+      "run": "20261101_104808",
+      "at": "2026-11-01T11:56:16.029163+00:00",
+      "note": "spent was 0 in continue log because day counter rolled; corrected from manifest.real_calls=88"
+    }
+  },
+  "log": [
+    "2026-11-01T10:29:44.226498+00:00 judge ready (nvidia/nemotron-3.5-super-vl:free)",
+    "2026-11-01T10:29:44.227002+00:00 START canary: uv run python -m lme.runner --arch A72 --mode real --qid 3d86fd0a budget_before=2",
+    "2026-11-01T10:29:44.689930+00:00 END canary: rc=1 spent=0 session=0",
+    "2026-11-01T10:29:44.690080+00:00 canary not success; short backoff",
+    "2026-11-01T10:30:15.621025+00:00 judge ready (nvidia/nemotron-3.5-super-vl:free)",
+    "2026-11-01T10:30:15.621594+00:00 START canary: uv run python -m lme.runner --arch A72 --mode real --qid 3d86fd0a budget_before=2",
+    "2026-11-01T10:30:16.050155+00:00 END canary: rc=1 spent=0 session=0",
+    "2026-11-01T10:30:16.050287+00:00 canary not success; short backoff",
+    "2026-11-01T10:30:27.412643+00:00 judge ready (nvidia/nemotron-3.5-super-vl:free)",
+    "2026-11-01T10:30:27.413086+00:00 START canary: uv run python -m lme.runner --arch A72 --mode real --qid 3d86fd0a budget_before=2",
+    "2026-11-01T10:30:27.838958+00:00 END canary: rc=1 spent=0 session=0",
+    "2026-11-01T10:30:27.839090+00:00 canary not success; short backoff",
+    "2026-11-01T10:30:58.928804+00:00 judge ready (nvidia/nemotron-3.5-super-vl:free)",
+    "2026-11-01T10:30:58.929447+00:00 START canary: uv run python -m lme.runner --arch A72 --mode real --qid 3d86fd0a budget_before=2",
+    "2026-11-01T10:30:59.365895+00:00 END canary: rc=1 spent=0 session=0",
+    "2026-11-01T10:30:59.366045+00:00 canary not success; short backoff",
+    "2026-11-01T10:31:27.003169+00:00 judge ready (nvidia/nemotron-3.5-super-vl:free)",
+    "2026-11-01T10:31:27.003631+00:00 START canary: uv run python -m lme.runner --arch A72 --mode real --qid 3d86fd0a budget_before=2",
+    "2026-11-01T10:31:38.174453+00:00 END canary: rc=0 spent=2 session=2",
+    "2026-11-01T10:31:38.175188+00:00 START A72_batched_d8: uv run python -m lme.runner --arch A72 --mode real budget_before=4",
+    "2026-11-01T10:32:54.541519+00:00 END A72_batched_d8: rc=0 spent=9 session=11",
+    "2026-11-01T10:32:54.542569+00:00 START A48_batched_d8: uv run python -m lme.runner --arch A48 --mode real budget_before=13",
+    "2026-11-01T10:33:51.106213+00:00 END A48_batched_d8: rc=0 spent=9 session=20",
+    "2026-11-01T10:33:51.106950+00:00 START A49_batched_d8: uv run python -m lme.runner --arch A49 --mode real budget_before=22",
+    "2026-11-01T10:35:12.916068+00:00 END A49_batched_d8: rc=0 spent=9 session=29",
+    "2026-11-01T10:35:12.916615+00:00 START A50_batched_d8: uv run python -m lme.runner --arch A50 --mode real budget_before=31",
+    "2026-11-01T10:36:38.675110+00:00 END A50_batched_d8: rc=0 spent=9 session=38",
+    "2026-11-01T10:36:38.675654+00:00 START A51_batched_d8: uv run python -m lme.runner --arch A51 --mode real budget_before=40",
+    "2026-11-01T10:37:10.658299+00:00 judge chain live via nvidia/nemotron-3-ultra-550b-a55b:free",
+    "2026-11-01T10:37:10.659143+00:00 skip A48: already has real debug8",
+    "2026-11-01T10:37:10.659339+00:00 skip A49: already has real debug8",
+    "2026-11-01T10:37:10.659789+00:00 skip A50: already has real debug8",
+    "2026-11-01T10:37:10.660058+00:00 START A51_batched_d8: uv run python -m lme.runner --arch A51 --mode real budget_before=40",
+    "2026-11-01T10:37:35.339863+00:00 judge chain live via nvidia/nemotron-3-ultra-550b-a55b:free",
+    "2026-11-01T10:37:35.340648+00:00 skip A48: already has real debug8",
+    "2026-11-01T10:37:35.340830+00:00 skip A49: already has real debug8",
+    "2026-11-01T10:37:35.341040+00:00 skip A50: already has real debug8",
+    "2026-11-01T10:37:35.341353+00:00 START A51_batched_d8: uv run python -m lme.runner --arch A51 --mode real budget_before=40",
+    "2026-11-01T10:38:33.474093+00:00 judge chain live via nvidia/nemotron-3-ultra-550b-a55b:free",
+    "2026-11-01T10:38:33.474879+00:00 skip A48: already has real debug8",
+    "2026-11-01T10:38:33.475061+00:00 skip A49: already has real debug8",
+    "2026-11-01T10:38:33.475530+00:00 skip A50: already has real debug8",
+    "2026-11-01T10:38:33.475937+00:00 START A51_batched_d8: uv run python -m lme.runner --arch A51 --mode real budget_before=40",
+    "2026-11-01T10:39:09.591416+00:00 judge chain live via nvidia/nemotron-3-ultra-550b-a55b:free",
+    "2026-11-01T10:39:09.592236+00:00 skip A48: already has real debug8",
+    "2026-11-01T10:39:09.592422+00:00 skip A49: already has real debug8",
+    "2026-11-01T10:39:09.592657+00:00 skip A50: already has real debug8",
+    "2026-11-01T10:39:09.592919+00:00 START A51_batched_d8: uv run python -m lme.runner --arch A51 --mode real budget_before=40",
+    "2026-11-01T10:40:29.657558+00:00 END A51_batched_d8: rc=0 spent=13 session=51",
+    "2026-11-01T10:40:29.657989+00:00 START A52_batched_d8: uv run python -m lme.runner --arch A52 --mode real budget_before=53",
+    "2026-11-01T10:41:32.618673+00:00 END A52_batched_d8: rc=0 spent=9 session=60",
+    "2026-11-01T10:41:32.619197+00:00 START A54_batched_d8: uv run python -m lme.runner --arch A54 --mode real budget_before=62",
+    "2026-11-01T10:43:28.384423+00:00 END A54_batched_d8: rc=0 spent=17 session=77",
+    "2026-11-01T10:43:28.385018+00:00 START A56_batched_d8: uv run python -m lme.runner --arch A56 --mode real budget_before=79",
+    "2026-11-01T10:44:54.645914+00:00 END A56_batched_d8: rc=0 spent=17 session=94",
+    "2026-11-01T10:44:54.646664+00:00 START A71_batched_d8: uv run python -m lme.runner --arch A71 --mode real budget_before=96",
+    "2026-11-01T10:46:04.174188+00:00 END A71_batched_d8: rc=0 spent=9 session=103",
+    "2026-11-01T10:46:04.174707+00:00 START A53_batched_d8: uv run python -m lme.runner --arch A53 --mode real budget_before=105",
+    "2026-11-01T10:48:04.539296+00:00 END A53_batched_d8: rc=0 spent=9 session=112",
+    "2026-11-01T10:48:04.539871+00:00 START A60_batched_d8: uv run python -m lme.runner --arch A60 --mode real budget_before=114",
+    "2026-11-01T11:56:16.029163+00:00 END A60_batched_d8: rc=0 spent=0 session=112",
+    "2026-11-01T11:56:16.029755+00:00 DONE queue session=112",
+    "2026-11-01T16:09:45.660570+00:00 CORRECT A60_batched_d8 spent=88 session=200"
+  ]
+}

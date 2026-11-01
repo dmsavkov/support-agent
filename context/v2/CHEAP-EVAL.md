@@ -1,5 +1,5 @@
 # Cheap evaluation (batched judge and answerer) — LongMemEval track
-Owner: Dmitry Savkov. Written 2026-11-01 (Europe/Moscow, UTC+3). Persistent record of the chat discussion on making evaluation cheaper (2026-10-31 to 2026-11-01). It records decisions and reasons only. Paths, layout, CLI and schemas live in the stage plan (`spec/stages/s06-cheap-eval/plan.md`, drafted by the coding agent). Repo state checked: master `52d4f81`, s05 branch `cursor/s05-robustness-trial-f28d` @ `d6ed5ff` (PR #16).
+Owner: Dmitry Savkov. Written 2026-11-01 (Europe/Moscow, UTC+3). Persistent record of the chat discussion on making evaluation cheaper (2026-10-31 to 2026-11-01). It records decisions and reasons only. Paths, layout, CLI and schemas live in the stage plan (`spec/stages/s06-performance/plan.md`, drafted by the coding agent). The stage folder on master is `spec/stages/s06-performance/` (the discussion name was s06-cheap-eval). Repo state checked: master `52d4f81`, s05 branch `cursor/s05-robustness-trial-f28d` @ `d6ed5ff` (PR #16).
 
 ## Conclusion
 - **Goal:** make evaluation about 5–10x cheaper in real calls, so debug8 on every s04 arm, and later val40 on the top 3–5 arms, fit the daily budget. Then failure analysis over saved raw outputs is free.
@@ -65,9 +65,13 @@ Owner: Dmitry Savkov. Written 2026-11-01 (Europe/Moscow, UTC+3). Persistent reco
 ## 4. Judge model change
 - **WHAT.** `poolside/laguna-s-2.1:free` was removed from OpenRouter on 2026-10-31. Judge is now `google/gemma-4-31b-it:free`, fallback `google/gemma-4-26b-a4b-it:free` after 429s (verified in `configs/base.yaml` on the s05 branch). During s05, one canary-only exception also used `nvidia/nemotron-3.5-lightning:free` (s05 fix_plan D6).
 - **WHY.** Old (Laguna) and new (Gemma) accuracy are not comparable until checked.
-- **HOW.** Every verdict logs the judge model that produced it. The fallback is validated too, or disabled for scoring runs. The batched-judge re-judge doubles as the Gemma-vs-saved-Laguna check; result goes in the decision log.
+- **HOW.** Every verdict logs the judge model that produced it. The fallback is validated too, or disabled for scoring runs. The discussion used the batched re-judge as the Gemma-vs-Laguna check. The locked check is a 16-pair Gemma single-mode spot check first (brief, 2026-11-01).
 
-## 5. Validation (lighter version, agreed)
+## 5. Validation (lighter version, agreed; call order superseded)
+
+The call order below is the 2026-11-01 discussion. The locked order is the brief decision log of the same date: a 16-pair Gemma single-mode spot check first (stop under 90 % vs Laguna), then batch 16 and 8 with item-cache reads off, then one shuffle of the winning size. See `spec/stages/s06-performance/brief.md` and `plan.md`. Do not spend calls from this section's "~15 calls" sentence.
+
+## 5b. Validation as discussed on 2026-11-01
 - **Sample:** ~80 saved past question-answer pairs across arms; no answering. Same set for every batch size; one shuffle.
 - **Sizes:** 16 and 8; add 4 only if 8 fails. ~15 calls total.
 - **Pass rules, fixed in advance:** agreement ≥95 % vs single-mode verdicts on the same items; lenient and strict flips counted separately, stop at ≥2 lenient flips; no position effect after shuffle; rule matcher agrees with the judge; leniency canaries `6456829e`, `a89d7624` and questionable golds `370a8ff4`, `0a995998` unchanged or stricter; 2–3 known reference answers inside every batched run as a guard.

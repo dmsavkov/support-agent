@@ -1,0 +1,17 @@
+{
+  "ids_in": [
+    "3d86fd0a",
+    "70b3e69b",
+    "a89d7624"
+  ],
+  "ids_out": [
+    "3d86fd0a",
+    "70b3e69b",
+    "a89d7624"
+  ],
+  "exclusions": [],
+  "ledger_hits": 0,
+  "ledger_hits_expected": 0,
+  "ok": true,
+  "errors": []
+}

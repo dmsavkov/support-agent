@@ -1,0 +1,24 @@
+{
+  "written": "2026-11-01T16:11:40.263394+00:00",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "size": 8,
+  "shuffle_real_calls": 10,
+  "replay_real_calls": 0,
+  "replay_ledger_hits": 80,
+  "disagree_a": [
+    "A62/20261031_030703/a89d7624",
+    "A72/20261030_230800/a89d7624"
+  ],
+  "disagree_b": [
+    "A59/20261031_005434/a89d7624",
+    "A62/20261031_030703/a89d7624",
+    "A72/20261030_230800/a89d7624"
+  ],
+  "symmetric_diff": [
+    "A59/20261031_005434/a89d7624"
+  ],
+  "position_ok": false,
+  "position_errors": [
+    "named qid a89d7624 flipped between shuffles"
+  ]
+}

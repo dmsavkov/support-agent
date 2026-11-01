@@ -139,7 +139,7 @@ class FakeLLM:
         self.last_max_tokens[role] = max_tokens
         user = messages[-1]["content"] if messages else ""
         if role == "judge":
-            text, used = "yes", "fake-judge"
+            text, used = self._judge_text(user), "fake-judge"
         elif role == "write":
             text, used = self._write_text(user), "fake-writer"
         elif role == "query":
@@ -174,6 +174,19 @@ class FakeLLM:
             )
         )
         return result
+
+    def _judge_text(self, user: str) -> str:
+        # Batched judge: one yes/no line per "Item <id>" block.
+        ids = re.findall(r"(?m)^Item (\S+)\s*$", user or "")
+        if ids:
+            lines = []
+            for i in ids:
+                if i == "guard-no":
+                    lines.append(f"{i} no")
+                else:
+                    lines.append(f"{i} yes")
+            return "\n".join(lines)
+        return "yes"
 
     def _write_text(self, user: str) -> str:
         if "Consolidate the facts" in user or "higher-level notes" in user:

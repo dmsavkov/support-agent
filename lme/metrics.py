@@ -2,6 +2,24 @@
 
 from __future__ import annotations
 
+import math
+
+
+def wilson_interval(k: int, n: int, *, z: float = 1.96) -> tuple[float, float] | None:
+    """Wilson score interval for k successes in n trials. Returns (lo, hi) or None if n=0."""
+    if n <= 0:
+        return None
+    if k < 0 or k > n:
+        raise ValueError(f"k={k} out of range for n={n}")
+    phat = k / n
+    z2 = z * z
+    denom = 1.0 + z2 / n
+    centre = phat + z2 / (2.0 * n)
+    margin = z * math.sqrt((phat * (1.0 - phat) + z2 / (4.0 * n)) / n)
+    lo = (centre - margin) / denom
+    hi = (centre + margin) / denom
+    return max(0.0, lo), min(1.0, hi)
+
 
 def recall(evidence_ids: list[str], context_ids: list[str]) -> float | None:
     if not evidence_ids:

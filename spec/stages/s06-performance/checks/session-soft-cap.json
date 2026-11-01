@@ -1,0 +1,29 @@
+{
+  "utc_from": "2026-11-01T00:22:35.761724+00:00",
+  "soft_cap_calls": 400,
+  "soft_cap_range": [
+    300,
+    500
+  ],
+  "skip_arches": [
+    "A15",
+    "A16",
+    "A13"
+  ],
+  "force_batched_d8": [
+    "A72"
+  ],
+  "need_d8_if_missing": [
+    "A48",
+    "A49",
+    "A50",
+    "A51",
+    "A52",
+    "A54",
+    "A56",
+    "A71",
+    "A53",
+    "A60"
+  ],
+  "note": "Chat: keep going; tomorrow quota OK; 300-500 soft; skip executed + A15/16/13; A72 batched d8 yes"
+}
