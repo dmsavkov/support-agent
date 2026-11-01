@@ -6,11 +6,11 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 | ID | Date | What | Why / evidence | Status |
 |---|---|---|---|---|
 | O1 | 2026-11-01 | Implement plan steps 1–4 (switch, ledger, parser, rule judge, FakeLLM, rejudge driver). No real calls. | Code + offline tests landed; FakeLLM rejudge driver green. | done |
-| O2 | 2026-11-01 | Mechanics audit after smoke3 FakeLLM and one A72 canary, including the planted swap. | Mechanics r1 WITH CAVEATS; canary still blocked on Gemma free 429 (AV1). Kill-resume demo saved (AV2). | open |
+| O2 | 2026-11-01 | Mechanics audit after smoke3 FakeLLM and one A72 canary, including the planted swap. | Closed under SC6/SC7: Ultra canary + AV5/AV7; Gemma canary debt cancelled with AV1. | done |
 | O3 | 2026-11-01 | Spot check, then batch 16 → 8 (→ 4), then one shuffle of the winner, then ledger replay. | Superseded by SC7 Ultra/VL rejudge + AV5. | cancelled |
 | O4 | 2026-11-01 | Validity audit of `checks/validation/`. | Superseded by SC7 step1 AV5. | cancelled |
 | O5 | 2026-11-01 | Batched debug8 sweep of every s04 method-card arm (no stage-local 200 free soft stop). | Superseded by SC7 val40 six (AV7). | cancelled |
-| O6 | 2026-11-01 | `audit-trajectory`, done test, empty this section. | Stage close after EXPERIMENTS row + SC7 done. | open |
+| O6 | 2026-11-01 | `audit-trajectory`, done test, empty this section. | Hygiene close AV8: open set cleared; `batch.judge` default restored to 0; STOP → human Done-test review. | done |
 
 ## Deviations
 | ID | Date | What | Why / evidence | Status |
@@ -18,23 +18,24 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 | D1 | 2026-11-01 | Runner batched judge uses config free fallbacks (31B→26B) on 429. Validation driver still passes `fallbacks=[]`. | common-traps free→free; canary1 with empty fb never left 31B. Recorded after mechanics #4. | done |
 | D2 | 2026-11-01 | Resume path pulls ledger hits before chunking so partial resumes do not re-pay finished items. | Mechanics #2; demo in `checks/kill-resume-demo.json`. | done |
 | D3 | 2026-11-01 | Runner dumps `judge-pass.prompts.jsonl` / `replies.jsonl` on batched runs. | Mechanics #3. | done |
-| D4 | 2026-11-01 | While Gemma 31B free shared pool is dead, judge primary temporarily = 26B free (31B as fallback). | Curl proved setup OK; 26B flickers open first. Revert when 31B recovers. | open |
+| D4 | 2026-11-01 | While Gemma 31B free shared pool is dead, judge primary temporarily = 26B free (31B as fallback). | Superseded by SC6 Ultra free primary judge; Gemma out of the chain. | cancelled |
 | D6 | 2026-11-01 | Merged `origin/master` (s07 legalbench docs + s02 G7 notes). Kept SC6 model stack + `batch` block over master's Ultra-reader/Gemma-judge defaults. | Merge conflict in `configs/base.yaml`. | done |
 | D5 | 2026-11-01 | Batched parse: stronger id-line header; one repair call; single-item single-mode fallback if still bad. | Real canary got bare `yes\\nno\\nyes` → `batched_judge_missing`. | done |
-| D7 | 2026-11-01 | Ultra: size 16 (76/80) and size 8 (78/80) both failed the named-qid shuffle check on `a89d7624`; size 4 (78/80) also failed shuffle (sym diff 3). Keep live `batch.judge=8` (78/80=0.975 vs Laguna). Replay at 8 added 0 calls. | `checks/validation/ultra/summary.json` chosen_size=8. | done |
+| D7 | 2026-11-01 | Ultra: size 16 (76/80) and size 8 (78/80) both failed the named-qid shuffle check on `a89d7624`; size 4 (78/80) also failed shuffle (sym diff 3). Keep scoring pin `batch.judge=8` (78/80=0.975 vs Laguna) via `--batch-judge 8` / `pass-rules.sc7.json`; base default stays 0 (AV8). Replay at 8 added 0 calls. | `checks/validation/ultra/summary.json` chosen_size=8. | done |
 | D8 | 2026-11-01 | VL: size 16 = 80/80; size 8 failed named lenient on `370a8ff4`; size 16 shuffle failed only that named-qid flip (sym diff 1). VL is comparison-only; live judge stays Ultra. | `checks/validation/vl/summary.json` chosen_size=16. | done |
 | D9 | 2026-11-01 | Answerer real batch: size 16 parse incomplete (4 ids missing); size 8 parsed but only 2/8 exact and 2/8 normalized vs saved answers. Keep `batch.read=0`. Val40 uses batched judge only. | `checks/answerer-validation/summary.json` chosen_size=null; 2 real calls. | done |
 
 ## Audit verdicts
 | ID | Date | What | Why / evidence | Status |
 |---|---|---|---|---|
-| AV1 | 2026-11-01 | Mechanics r1 #1 missing real canary — CONFIRMED. | Gemma free 429 ×2 attempts; mapping not implicated. | open |
+| AV1 | 2026-11-01 | Mechanics r1 #1 missing real canary — CONFIRMED then superseded. | Gemma free 429; Ultra/SC6 canary + SC7 validation replaced the Gemma gate. | cancelled |
 | AV2 | 2026-11-01 | Mechanics r1 #2 kill-resume demo — CONFIRMED then fixed. | `checks/kill-resume-demo.json` full+partial resume. | done |
 | AV3 | 2026-11-01 | Mechanics r1 #3 missing judge prompt dump — CONFIRMED then fixed. | Runner now writes judge-pass jsonl. | done |
 | AV4 | 2026-11-01 | Mechanics r1 #4 fallbacks NOTE — CONFIRMED as D1. | See D1. | done |
 | AV5 | 2026-11-01 | SC7 step1 audit-base r1 TRUSTWORTHY WITH CAVEATS, blocking none. #1 CONFIRMED (D7 keep size 8). #2 CONFIRMED (shuffle-8 was a supplement). #3 CONFIRMED (for-loop `order = list(order)+[4]` skip; fixed to `order.append(4)`). #4 CONFIRMED as D8. #5 CONFIRMED (pass-rules still pre-SC7; SC7 thresholds stamped in summaries + `checks/pass-rules.sc7.json`). | `audits/2026-11-01-audit-base-sc7-step1-r1.md` sha256 `be8b43a5…`. Val40 may use Ultra `batch.judge=8`. | done |
 | AV6 | 2026-11-01 | SC7 step2 audit-base r1 TRUSTWORTHY WITH CAVEATS, blocking none. Keep `batch.read=0`. #1 CONFIRMED (Ultra score-of-answers not run; string bar already fails — D9 stands). #2 CONFIRMED (fake artifacts overwritten by real). | `audits/2026-11-01-audit-base-sc7-step2-r1.md` sha256 `f36ed84b…`. | done |
 | AV7 | 2026-11-01 | SC7 step3 audit-trajectory r1 CONTINUE — TRUSTWORTHY WITH CAVEATS, blocking none. Six arms may be logged. #1 CONFIRMED (A30 PROXY `dense=hash256`; tagged in EXPERIMENTS). #2 CONFIRMED (A63 parse_fallback=11 / infra_error footnote). #3 CONFIRMED (day count 528 past soft band; no more real arms today). #4 CONFIRMED (git_dirty=true hygiene). #5 CONFIRMED (D7 size-8 shuffle caveat inherited). | `audits/2026-11-01-audit-trajectory-sc7-step3-r1.md` sha256 `39da7beb…`. EXPERIMENTS `s06-sc7-val40-six`. | done |
+| AV8 | 2026-11-01 | Stage-close audit-trajectory r1 ADJUST — TRUSTWORTHY WITH CAVEATS. #1 CONFIRMED then fixed (O2/O6/D4/AV1 closed/cancelled; Open items empty). #2 CONFIRMED then fixed (`configs/base.yaml` `batch.judge` restored to 0; scoring pin `--batch-judge 8` + `pass-rules.sc7.json`). #3–#5 CONFIRMED as standing caveats (D7 / answerer off / A30+A63 footnotes). #6 CONFIRMED (readers use `pass-rules.sc7.json`). #7 CONFIRMED (no more real arms today). | `audits/2026-11-01-audit-trajectory-stage-close-r1.md` sha256 `4ed7f18e…`. Hygiene alt (1) applied; STOP → human Done-test review. | done |
 
 ## Approvals
 | ID | Date | What | Why / evidence | Status |

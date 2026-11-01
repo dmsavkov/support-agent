@@ -30,7 +30,9 @@
   "chosen": {
     "live_judge": "ultra",
     "live_batch_judge": 8,
+    "base_default_batch_judge": 0,
+    "scoring_override": "lme.runner --batch-judge 8",
     "vl_comparison_batch_judge": 16,
-    "caveats": ["D7", "D8", "AV5"]
+    "caveats": ["D7", "D8", "AV5", "AV8"]
   }
 }

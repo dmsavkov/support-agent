@@ -126,6 +126,8 @@ def main() -> int:
             "real",
             "--set",
             "sets/val40.json",
+            "--batch-judge",
+            "8",  # SC7 pin (base.yaml stays single-mode default 0)
         ]
         # Override set via env if runner supports it; else patch via config.
         # Prefer CLI --set when available.

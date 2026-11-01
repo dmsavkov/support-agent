@@ -43,7 +43,9 @@ judge:
   fallbacks:
     - nvidia/nemotron-3-ultra-550b-a55b
 batch:
-  judge: 8
+  # Single-mode default (brief/plan). SC7 scoring pin is 8 via --batch-judge /
+  # pass-rules.sc7.json chosen.live_batch_judge — not this default.
+  judge: 0
   read: 0
   read_item_cache: false
   judge_max_tokens: 800

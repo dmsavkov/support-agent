@@ -188,6 +188,18 @@ def test_single_mode_prediction_keys_unchanged(tmp_path):
     assert "judge_batch_position" not in row
 
 
+def test_batch_judge_cli_override_pins_without_base_default(tmp_path):
+    root = _mini_root(tmp_path)
+    base = yaml.safe_load((root / "configs" / "base.yaml").read_text(encoding="utf-8"))
+    assert int(base["batch"]["judge"]) == 0
+    out = execute(root, "A02", "fake", llm=FakeLLM(), batch_judge=8)
+    man = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert man["batch_judge"] == 8
+    row = json.loads((out / "predictions.jsonl").read_text(encoding="utf-8").splitlines()[0])
+    assert row.get("judge_mode") == "batched"
+    assert row.get("judge_batch_size") == 8
+
+
 def test_pack_parse_round_trip_and_id_errors():
     study = _study(3)
     guards = _guards()

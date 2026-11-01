@@ -193,6 +193,7 @@ def execute(
     llm=None,
     question_ids: list[str] | None = None,
     set_path: str | None = None,
+    batch_judge: int | None = None,
 ) -> Path:
     if mode not in {"fake", "real", "replay", "proxy"}:
         raise ConfigError("mode must be fake, real, replay, or proxy")
@@ -209,6 +210,16 @@ def execute(
         raise ConfigError("real/fake/replay/proxy run refused: data.setting is missing")
     if set_path is not None:
         cfg["set"] = set_path
+    if batch_judge is not None:
+        from lme.config import ALLOWED_JUDGE_BATCH
+
+        if int(batch_judge) not in ALLOWED_JUDGE_BATCH:
+            raise ConfigError(
+                f"batch.judge must be one of {sorted(ALLOWED_JUDGE_BATCH)}, got {batch_judge}"
+            )
+        batch = dict(cfg.get("batch") or {})
+        batch["judge"] = int(batch_judge)
+        cfg["batch"] = batch
 
     set_file = root / cfg["set"]
     hist_path = history_path(root, cfg)
@@ -864,6 +875,13 @@ def main() -> None:
         default=None,
         help="Override configs/*.yaml set path (e.g. sets/val40.json)",
     )
+    parser.add_argument(
+        "--batch-judge",
+        type=int,
+        default=None,
+        choices=sorted({0, 4, 8, 16}),
+        help="Override configs batch.judge (0=single; SC7 scoring pin is 8)",
+    )
     args = parser.parse_args()
     try:
         execute(
@@ -872,6 +890,7 @@ def main() -> None:
             args.mode,
             question_ids=args.qid,
             set_path=args.set_path,
+            batch_judge=args.batch_judge,
         )
     except (ConfigError, RuntimeError) as exc:
         raise SystemExit(str(exc)) from exc
