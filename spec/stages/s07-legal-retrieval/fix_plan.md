@@ -9,8 +9,9 @@ Where this file and `plan.md` disagree, this file wins.
 - [done] Prefix probe. `checks/dense-prefix.json`: one query and one passage, dim 1024, prefix not doubled, cosine 0.7455, 0 LLM calls. D3/D4 val80 scoring started after that.
 - [done] Harness baseline accepted; D6 split; debug16 side-by-side; debug16 audit TRUSTWORTHY WITH CAVEATS; inspect tops fixed to full mini; predictions labeled/deduped; confirm200 on D6-short / D6-route / B1-2000 (+ reference).
 - [done] Wave 2 (0 LLM) justified by reference EN shared-index classes FC4=25 FC2=24 FC5=8 FC6=6 FC9=15 FC3=0: B5/B6 (FC4), D5/E2 (FC2), F1 (FC5/FC6), B4/G2/G3/G4 (FC9). val80 in `checks/wave2.md`; confirm200 winners B5-parent + B4-sent in `checks/confirm200.md`.
-- [done] v1b code + FakeLLM/EVREC/proxy + 1 VL canary/method (6/300 calls after C2 re-canary). Judge = Ultra single-mode (D9); no batched-judge sweeps. Ladder: `checks/v1b-ladder.json`.
-- [open] Audits: wave2 results r1 saved; v1b mechanics r1 saved; results after v1b + trajectory at close still open.
+- [done] v1b code + FakeLLM/EVREC/proxy + 1 VL canary/method (6/300 calls after C2 re-canary). Judge = Ultra single-mode (D9); no batched-judge sweeps. Ladder pin `checks/v1b-ladder.json` (assembled from 210755+212411).
+- [done] Audits: wave2 results r1; v1b mechanics r1; v1b results r1; trajectory r1 → **ADJUST** (mid-v1b hold, not done-test close).
+- [open] **Escalate to human (trajectory ADJUST):** (1) name final ≤3 stack arms from confirm200 set (default recommendation: D6-short, D6-route, B1-2000; B4/B5 documented non-stack); (2) confirm mid-v1b hold until s06 batched judge validates before any debug16/val80 LLM scoring; (3) optional A17 waiver for two confirm rounds / five arms.
 
 ## Deviations
 | ID | Date | What | Why / evidence | Status |
@@ -83,6 +84,30 @@ v1b mechanics audit r1, [s07 v1b mechanics audit](bc-846c0787-630c-5f52-942a-dbe
 | #5 No aggregate cache hit rate | CONFIRMED as MINOR | Deferred. |
 | #6 Judge never canaried | CONFIRMED as NOTE | Intentional until s06 batched judge validates. |
 | #7 EVREC-degraded label | CONFIRMED as NOTE | Correct labelling. |
+
+v1b results audit r1, [s07 v1b results audit](bc-43fd7d7e-df04-519f-8852-918c4b8b39b2), snapshot `1db2d76`. Saved as `audits/2026-11-01-audit-experiment-results-v1b-r1.md`. Verdict: TRUSTWORTHY WITH CAVEATS. Stop before debug16/val80 LLM scoring. No BLOCKING.
+
+| Issue | Verdict | Evidence |
+|---|---|---|
+| #1 Pin is merged composite | CONFIRMED; labelled | `pin_kind=assembled`, `assembled_from=[210755,212411]`, `new_calls_this_pin=1`. |
+| #2 Day ledger first five retroactive | CONFIRMED as MINOR | D10 hook live going forward; day count reconciled to 6. |
+| #3 No aggregate cache hit rate | CONFIRMED as MINOR | Deferred. |
+| #4 H1 read cache not replayed | CONFIRMED as MINOR | Decide before H1 sweeps. |
+| #5 EVREC shape-only | CONFIRMED as NOTE | Labels correct. |
+| #6 Judge unused / sweeps blocked | CONFIRMED as NOTE | Intentional. |
+
+Trajectory audit r1, [s07 trajectory](bc-312224c9-4b42-5389-b660-9ba9d5681b52), snapshot `1db2d76`. Saved as `audits/2026-11-01-audit-trajectory-final-r1.md`. Verdict: **ADJUST** (mid-v1b hold). Recommended alternative (a): stop real calls; append EXPERIMENTS; human names ≤3 stack; await s06.
+
+| Issue | Verdict | Evidence |
+|---|---|---|
+| #1 Premature close vs done test | CONFIRMED | Relabelled mid-v1b hold; done-test not claimed. |
+| #2 Five confirm200 arms vs A17 | CONFIRMED; escalate | D6/D8 authorized; needs human ≤3 pick or A17 waiver. |
+| #3 EXPERIMENTS empty for s07 | CONFIRMED; fixed this close | Rows appended under Legal retrieval. |
+| #4 v1b results audit missing at freeze | CONFIRMED then fixed | File now saved. |
+| #5 plan.md edited after freeze | CONFIRMED as MINOR | fix_plan wins on conflict. |
+| #6 Stale Gemma ladders | CONFIRMED as MINOR | Pin is VL-only checks copy. |
+| #7 Gate outside field guide | CONFIRMED as NOTE | D4 harness baseline. |
+| #8 Wave2 skipped debug16 | CONFIRMED as NOTE | 0-call arms; D8. |
 
 ## Approvals
 | ID | Date | What | Why / evidence | Status |
