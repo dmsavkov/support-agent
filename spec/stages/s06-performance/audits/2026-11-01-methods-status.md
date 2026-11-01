@@ -117,7 +117,7 @@ From each val40 `metrics.json` → `failure_class_counts` (wrong items only; cor
 | n_parse_fallback (metric) | 0 | 0 | 0 | 0 | 1 | 0 | **11** |
 | n_abstained | 10 | 10 | 12 | 9 | 10 | 11 | 17 |
 | retrieval_fail (metric) | 2 | 2 | 4 | 2 | 2 | 5 | 0 |
-| reading_fail (metric) | 8 | 6 | 6 | 8 | 9 | 6 | 15 |
+| reading_fail (metric) | 8 | 8 | 6 | 8 | 9 | 6 | 15 |
 
 **Unaddressed / still dominant:** `evidence_present_wrong` remains the main miss class on the leading arms (reader has evidence, answer wrong) — none of A47/A62/A64/A30 cleared it. Retrieval miss is small on A72/A62/A64 (2) and higher on A47 (4) and PROXY A30 (5). Preference/IE edge cases and TR day-counting still move individual flips. Writer-side memory (A59/A61/A60) and true multi-hop assembly were **not** stressed on val40 this stage.
 
@@ -136,9 +136,11 @@ From each val40 `metrics.json` → `failure_class_counts` (wrong items only; cor
 - **git_dirty=true** on all six val40 manifests (committed mid-sweep).
 - **Day soft band:** AP5 ~300–500 free; day count **528** after val40 — no more real arms that UTC day (AV7/AV9).
 - **Stale / dirty WT (not in the logged six):** untracked `results/lme/A51/20261101_1037*`, early `A72/20261101_00*`, `A72__s06_smoke3/`, `checks/session-progress.pre-nemotron.json` (called out in stage-close audits).
-- **Stale freeze file:** `checks/pass-rules.json` still Gemma-era; SC7 overlay is `pass-rules.sc7.json` (AV5 #5 / AV8 #6).
-- **A15/A16 yaml** still carry lightning/Gemma judge overrides from merge — unused by SC7 but A1-adjacent if someone runs them blindly.
-- **Skipped rungs:** no confirm/full; no EVREC refresh this stage (prior EVREC remains PROXY from s04); no A59/A61 val40.
+- **Stale freeze file:** `checks/pass-rules.json` Gemma-era freeze kept; now stamped `superseded_by: pass-rules.sc7.json` (AP6).
+- **A15/A16 yaml:** lightning/Gemma judge overrides **removed** (AP6); inherit SC6 Ultra from `configs/base.yaml`.
+- **Dirty WT cleanup (AP6):** deleted untracked incomplete/failed dirs `A51/20261101_1037{14,38,37}`, `A72/20261101_{002600,100915,102207}`, untracked smoke3 fragments; left tracked `A72__s06_smoke3/20261031_231930` and `20261101_000932`.
+- **Skipped rungs:** no confirm/full; no EVREC refresh this stage (prior EVREC remains PROXY from s04); no A59/A61 val40 (AP6 4A).
+- **A30-FE cache caveat:** 40/85 call rows were transport-cached decomp queries from the PROXY run; accuracy comparison is still valid, cold-start cost would be ~85.
 
 ---
 
