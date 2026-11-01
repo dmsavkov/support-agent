@@ -1,6 +1,6 @@
 {
   "started_at": "2026-11-01T10:29:41.663826+00:00",
-  "session_calls": 112,
+  "session_calls": 200,
   "soft_cap": 400,
   "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "steps": {
@@ -69,6 +69,15 @@
       "spent": 9,
       "budget_after": 114,
       "at": "2026-11-01T10:48:04.539277+00:00"
+    },
+    "A60_batched_d8": {
+      "rc": 0,
+      "spent": 88,
+      "budget_after": 88,
+      "accuracy": 0.375,
+      "run": "20261101_104808",
+      "at": "2026-11-01T11:56:16.029163+00:00",
+      "note": "spent was 0 in continue log because day counter rolled; corrected from manifest.real_calls=88"
     }
   },
   "log": [
@@ -131,6 +140,9 @@
     "2026-11-01T10:46:04.174188+00:00 END A71_batched_d8: rc=0 spent=9 session=103",
     "2026-11-01T10:46:04.174707+00:00 START A53_batched_d8: uv run python -m lme.runner --arch A53 --mode real budget_before=105",
     "2026-11-01T10:48:04.539296+00:00 END A53_batched_d8: rc=0 spent=9 session=112",
-    "2026-11-01T10:48:04.539871+00:00 START A60_batched_d8: uv run python -m lme.runner --arch A60 --mode real budget_before=114"
+    "2026-11-01T10:48:04.539871+00:00 START A60_batched_d8: uv run python -m lme.runner --arch A60 --mode real budget_before=114",
+    "2026-11-01T11:56:16.029163+00:00 END A60_batched_d8: rc=0 spent=0 session=112",
+    "2026-11-01T11:56:16.029755+00:00 DONE queue session=112",
+    "2026-11-01T16:09:45.660570+00:00 CORRECT A60_batched_d8 spent=88 session=200"
   ]
 }

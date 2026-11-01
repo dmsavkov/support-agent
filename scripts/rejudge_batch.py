@@ -455,61 +455,64 @@ def main() -> int:
         f"passing {passing}, preferred {preferred})"
     )
 
-    # --- Shuffle of winner ---
-    rng = random.Random(int(rules["batch"]["shuffle_seed"]))
-    ids = [it.item_id for it in study_items]
-    shuffled = list(ids)
-    rng.shuffle(shuffled)
-    sh = run_judge_pass(
-        llm,
-        study_items,
-        model=judge_model,
-        batch_size=chosen_size,
-        max_tokens=int(rules["batch"]["judge_max_tokens"]),
-        setting="s",
-        ledger=ledger,
-        read_item_cache=False,
-        guards=guards,
-        fallbacks=[],
-        seed=42,
-        shuffle_ids=shuffled,
-        length_retry_tokens=int(rules["batch"]["length_retry_max_tokens"]),
-    )
-    call_counts[f"shuffle_{chosen_size}"] = sh.real_calls
-    total_real += sh.real_calls
-    dump_jsonl(out_dir / f"shuffle{chosen_size}.prompts.jsonl", sh.prompts)
-    dump_jsonl(out_dir / f"shuffle{chosen_size}.replies.jsonl", sh.replies)
-    first_labels = size_results[chosen_size]["labels"]
-    second_labels = dict(sh.study_labels)
-    base = {i: laguna80[i] for i in first_labels if i in laguna80}
-    d1 = disagree_set(first_labels, base)
-    d2 = disagree_set(second_labels, {i: laguna80[i] for i in second_labels if i in laguna80})
-    pos_ok, pos_errs = position_ok(
-        first_disagree=d1,
-        second_disagree=d2,
-        named_qids=list(rules["batch"]["named_qids_same_label"]),
-        labels_a=first_labels,
-        labels_b=second_labels,
-        max_diff=int(rules["batch"]["position_disagree_set_max_diff"]),
-    )
-    report += [
-        f"## Shuffle (size {chosen_size}, seed {rules['batch']['shuffle_seed']})",
-        f"Disagree-set A: {sorted(d1)}",
-        f"Disagree-set B: {sorted(d2)}",
-        f"Symmetric diff: {sorted(d1.symmetric_difference(d2))}",
-        f"Position pass: {pos_ok} {pos_errs}",
-        "",
-    ]
-    if not pos_ok:
-        # Fall back to next smaller passing size if any.
-        smaller = [s for s in passing if s < chosen_size]
-        if not smaller:
-            report.append("STOP: shuffle position failed and no smaller size passed")
-            (out_dir / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
-            print("\n".join(report))
-            return 4
-        chosen_size = max(smaller)
-        report.append(f"Chosen size after shuffle fail: {chosen_size}")
+    # --- Shuffle of winner (retry on next-smaller size if the larger fails) ---
+    shuffle_candidates = [chosen_size] + [s for s in sorted(passing, reverse=True) if s < chosen_size]
+    shuffle_ok = False
+    for try_size in shuffle_candidates:
+        rng = random.Random(int(rules["batch"]["shuffle_seed"]))
+        ids = [it.item_id for it in study_items]
+        shuffled = list(ids)
+        rng.shuffle(shuffled)
+        sh = run_judge_pass(
+            llm,
+            study_items,
+            model=judge_model,
+            batch_size=try_size,
+            max_tokens=int(rules["batch"]["judge_max_tokens"]),
+            setting="s",
+            ledger=ledger,
+            read_item_cache=False,
+            guards=guards,
+            fallbacks=[],
+            seed=42,
+            shuffle_ids=shuffled,
+            length_retry_tokens=int(rules["batch"]["length_retry_max_tokens"]),
+        )
+        call_counts[f"shuffle_{try_size}"] = sh.real_calls
+        total_real += sh.real_calls
+        dump_jsonl(out_dir / f"shuffle{try_size}.prompts.jsonl", sh.prompts)
+        dump_jsonl(out_dir / f"shuffle{try_size}.replies.jsonl", sh.replies)
+        first_labels = size_results[try_size]["labels"]
+        second_labels = dict(sh.study_labels)
+        base = {i: laguna80[i] for i in first_labels if i in laguna80}
+        d1 = disagree_set(first_labels, base)
+        d2 = disagree_set(second_labels, {i: laguna80[i] for i in second_labels if i in laguna80})
+        pos_ok, pos_errs = position_ok(
+            first_disagree=d1,
+            second_disagree=d2,
+            named_qids=list(rules["batch"]["named_qids_same_label"]),
+            labels_a=first_labels,
+            labels_b=second_labels,
+            max_diff=int(rules["batch"]["position_disagree_set_max_diff"]),
+        )
+        report += [
+            f"## Shuffle (size {try_size}, seed {rules['batch']['shuffle_seed']})",
+            f"Disagree-set A: {sorted(d1)}",
+            f"Disagree-set B: {sorted(d2)}",
+            f"Symmetric diff: {sorted(d1.symmetric_difference(d2))}",
+            f"Position pass: {pos_ok} {pos_errs}",
+            "",
+        ]
+        if pos_ok:
+            chosen_size = try_size
+            shuffle_ok = True
+            break
+        report.append(f"Shuffle failed at size {try_size}; trying next smaller passing size if any.")
+    if not shuffle_ok:
+        report.append("STOP: shuffle position failed for every passing size")
+        (out_dir / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+        print("\n".join(report))
+        return 4
 
     # --- Ledger replay (must be 0 new real calls) ---
     replay = run_judge_pass(
