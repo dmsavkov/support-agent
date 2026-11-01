@@ -114,11 +114,21 @@ def retrieve(
         if arm["expand"] == "xref1":
             from legal.xref import expand_xref
 
+            # Splice xref hits into the top-k window. Appending after the pool
+            # then cutting at k left expand as a no-op for recall@64 (wave2 audit #1).
+            before = len(ranked)
             ranked = expand_xref(ranked, documents, chunks, hops=1, max_add=4)
+            added = ranked[before:]
+            core = ranked[:before]
+            if added:
+                keep_core = max(0, k - len(added))
+                ranked = core[:keep_core] + added + core[keep_core:]
         if arm["rerank"] == "minilm":
             from legal.rerank import rerank_minilm
 
-            ranked = rerank_minilm(qtext, ranked, cache, candidates=50, keep=pool)
+            # Rerank the full pool and keep k so the top-64 set can change
+            # (wave2 audit #2: candidates=50 made recall@64 identical to BM25).
+            ranked = rerank_minilm(qtext, ranked, cache, candidates=pool, keep=k)
         if arm["assemble"] == "mmr":
             from legal.assemble import mmr
 

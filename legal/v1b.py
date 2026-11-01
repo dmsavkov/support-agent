@@ -33,7 +33,9 @@ CACHE = REPO / "cache" / "llm" / "legal"
 # One-factor LLM arms (methods). Retrieval still uses the reference BM25 corpus.
 METHODS = {
     "C2-context": {
-        "role": "write",
+        # query role (not write): LME write cache requires JSON facts; C2 is freeform
+        # prefix text. query role caches under setting=legal (v1b mechanics audit #1).
+        "role": "query",
         "target_fc": ["FC2", "FC6"],
         "prompt": (
             "Write 1-2 sentences that situate this contract passage in its document "
@@ -105,6 +107,11 @@ def _add_stage_calls(n: int) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
     used = stage_calls_used() + n
     path.write_text(json.dumps({"calls": used, "cap": STAGE_CAP}, indent=2) + "\n", encoding="utf-8")
+    # Also advance the shared UTC-day counter (plan.md / A14; mechanics audit #2).
+    if n:
+        from lme.budget_day import DEFAULT_DAY_FILE, add_calls
+
+        add_calls(REPO / DEFAULT_DAY_FILE, n)
     return used
 
 
@@ -250,7 +257,7 @@ def run_method(method: str, mode: str) -> CanaryResult:
 
 
 def ladder(methods: list[str] | None = None, do_canary: bool = False) -> dict:
-    """FakeLLM → EVREC/proxy for each method; optional one real Gemma canary each."""
+    """FakeLLM → EVREC/proxy for each method; optional one real VL canary each."""
     names = methods or list(METHODS)
     rows = []
     for name in names:

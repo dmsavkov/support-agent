@@ -11,7 +11,9 @@ Reference EN all = 33.5; RU all = 48.0. Columns are per-benchmark indexes; `all`
 
 **B4-sent** is a small English gain (39.1) and a large Russian gain (67.2). Shorter chunks help RU CUAD/ContractNLI more than EN. FC9-targeted; precision path, not a recall champion on EN.
 
-**D5-minilm** and **F1-xref** match the reference English all-set (33.5) on this split — rerank and xref expand did not move mean recall@64. F1 still targets remaining FC5/FC6 after D6; D5 did not fix FC2 at n=80.
+**D5-minilm** (after audit fix: rerank full pool=100, keep=64) moves EN all 33.5 → 36.9. First cut used candidates=50 so the top-64 *set* could not change; that run matched reference and is superseded. Still far below B5/B1/D6.
+
+**F1-xref** (after audit fix: splice xref hits into the top-64 window) now differs from reference on EN (33.0). The first cut appended after the pool then cut at 64, so expand was a recall@64 no-op; that run is superseded. RU all stays 48.0 on this split. Not a confirm200 winner.
 
 **E2-template** hurts badly (13.7 EN / 30.3 RU). Hand expansions dilute BM25. Keep the arm as a negative result; do not stack.
 
@@ -24,11 +26,11 @@ Reference EN all = 33.5; RU all = 48.0. Columns are per-benchmark indexes; `all`
 | B4-sent | en | 34.0 | 62.8 | 14.5 | 66.6 | 39.1 |
 | B5-parent | en | 86.3 | 63.7 | 13.2 | 67.4 | 54.0 |
 | E2-template | en | 30.2 | 42.0 | 19.4 | 32.6 | 13.7 |
-| F1-xref | en | 30.2 | 63.0 | 5.9 | 62.8 | 33.5 |
+| F1-xref | en | 30.2 | 63.0 | 8.8 | 62.8 | 33.0 |
 | G2-budget | en | 18.5 | 40.9 | 5.0 | 26.4 | 23.5 |
 | G3-mmr | en | 31.0 | 58.1 | 5.9 | 56.7 | 30.1 |
 | G4-trim | en | 13.0 | 45.9 | 0.9 | 45.2 | 21.2 |
-| D5-minilm | en | 30.2 | 63.0 | 5.9 | 62.8 | 33.5 |
+| D5-minilm | en | 37.9 | 72.1 | 9.3 | 70.3 | 36.9 |
 | B6-semantic | en | 15.3 | 50.1 | 6.6 | 35.6 | 25.9 |
 | B4-sent | ru |  | 87.3 |  | 54.5 | 67.2 |
 | B5-parent | ru |  | 77.0 |  | 50.0 | 56.1 |
@@ -41,4 +43,4 @@ Reference EN all = 33.5; RU all = 48.0. Columns are per-benchmark indexes; `all`
 
 ## Winners for confirm200
 
-Combined with wave-1: D6-short, D6-route, B1-2000 remain the top three on EN all (already scored on confirm200). Wave-2 adds **B5-parent** (best new EN arm) and **B4-sent** (best new RU arm) for a one-shot confirm200.
+Combined with wave-1: D6-short, D6-route, B1-2000 remain the top three on EN all (already scored on confirm200). Wave-2 adds **B5-parent** (best new EN arm) and **B4-sent** (best new RU arm) for a one-shot confirm200. D5’s post-fix +3.4 is real but not enough to displace B5.

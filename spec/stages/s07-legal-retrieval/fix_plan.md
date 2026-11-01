@@ -9,8 +9,8 @@ Where this file and `plan.md` disagree, this file wins.
 - [done] Prefix probe. `checks/dense-prefix.json`: one query and one passage, dim 1024, prefix not doubled, cosine 0.7455, 0 LLM calls. D3/D4 val80 scoring started after that.
 - [done] Harness baseline accepted; D6 split; debug16 side-by-side; debug16 audit TRUSTWORTHY WITH CAVEATS; inspect tops fixed to full mini; predictions labeled/deduped; confirm200 on D6-short / D6-route / B1-2000 (+ reference).
 - [done] Wave 2 (0 LLM) justified by reference EN shared-index classes FC4=25 FC2=24 FC5=8 FC6=6 FC9=15 FC3=0: B5/B6 (FC4), D5/E2 (FC2), F1 (FC5/FC6), B4/G2/G3/G4 (FC9). val80 in `checks/wave2.md`; confirm200 winners B5-parent + B4-sent in `checks/confirm200.md`.
-- [done] v1b code + FakeLLM/EVREC/proxy + 1 VL canary/method (5/300 calls). Judge = Ultra single-mode (D9); no batched-judge sweeps. Ladder: `checks/v1b-ladder.json`.
-- [open] Audits: results after wave2; base after v1b mechanics; results after v1b; trajectory at close.
+- [done] v1b code + FakeLLM/EVREC/proxy + 1 VL canary/method (6/300 calls after C2 re-canary). Judge = Ultra single-mode (D9); no batched-judge sweeps. Ladder: `checks/v1b-ladder.json`.
+- [open] Audits: wave2 results r1 saved; v1b mechanics r1 saved; results after v1b + trajectory at close still open.
 
 ## Deviations
 | ID | Date | What | Why / evidence | Status |
@@ -22,8 +22,9 @@ Where this file and `plan.md` disagree, this file wins.
 | D5 | 2026-11-01 | Split old D6-doc1 into D6-route (route only, full query) and D6-short (route + query text after `;`). D6-doc1 stays held as the historical short name. | Results audit #3: MAUD full-query-on-routed 43.8 vs shortened 57.8. One-factor registry: D6-route changes `route`; D6-short parents on D6-route and changes `query`. | done |
 | D6 | 2026-11-01 | Run debug16 side-by-side, then confirm200 on the top 2–3 arms, before v1b. Rewrite stored `predictions.jsonl` with `index`/`arm` and drop duplicate rows. | User message 2026-11-01 19:11 Europe/Moscow. confirm200 table: `checks/confirm200.md`. | done |
 | D7 | 2026-11-01 | B6-semantic uses adjacent-sentence token Jaccard cuts, not embedding similarity. | Embedding every mini document on each val80 pass was too slow for the wave; lexical cuts keep the arm one-factor and 0-call. | done |
-| D8 | 2026-11-01 | Wave 2 + v1b build after human confirm200 stop. | User message 2026-11-01 23:25 Europe/Moscow: wave2 fully, confirm200 winners, v1b code/FakeLLM/EVREC/proxy/1 canary/method, no batched-judge sweeps until s06 validates. | open |
+| D8 | 2026-11-01 | Wave 2 + v1b build after human confirm200 stop. | User message 2026-11-01 23:25 Europe/Moscow: wave2 fully, confirm200 winners, v1b code/FakeLLM/EVREC/proxy/1 canary/method, no batched-judge sweeps until s06 validates. | done |
 | D9 | 2026-11-02 | v1b canary models: executor = `nvidia/nemotron-3.5-super-vl:free` (fallback Ultra free); judge = `nvidia/nemotron-3-ultra-550b-a55b:free`. Gemma free abandoned for this stage. | User 2026-11-02 ~00:06 Europe/Moscow: Gemma doesn't work; Ultra primary judge; VL primary executor. Probe: both Gemma-4 free ids upstream-429 Google AI Studio shared pool; gemma-3 unpaid 404. `configs/base.yaml` judge still lists Gemma — s07 canaries do not use it. | done |
+| D10 | 2026-11-02 | F1 splice into top-k; D5 rerank full pool keep=k; C2 role=query; v1b advances `budget_day.json`. | Wave2 results audit #1/#2 and v1b mechanics #1/#2. Rescored D5/F1 val80; re-canaried C2 (call 6). | done |
 
 ## Audit verdicts
 
@@ -58,12 +59,38 @@ Debug16 results audit r1, [s07 debug16 results audit](bc-d12e3fc4-ee82-515a-ae5c
 | #5 D6 can regress a reference win via router FC1 | CONFIRMED as NOTE | `…27e81751…` reference R=1, both D6 R=0 on full corpus. Keeps B1-2000 in confirm200. |
 | #6 plan.md still listed monolithic D6-doc1 as ready | CONFIRMED | plan.md updated to D6-route / D6-short ready, D6-doc1 held. |
 
+Wave2 results audit r1, [s07 wave2 results audit](bc-dc328aee-826c-53e8-8814-fea8190aada2), snapshot `c51f611`. Saved as `audits/2026-11-01-audit-experiment-results-wave2-r1.md`. Verdict: TRUSTWORTHY WITH CAVEATS. Keep B5/B4 confirm arms. No BLOCKING.
+
+| Issue | Verdict | Evidence |
+|---|---|---|
+| #1 F1-xref append-then-cut@64 is a no-op | CONFIRMED; fixed (D10) | First EN val80 identical to reference 80/80. After splice into top-k: EN all 33.0 (`20261101_212358`). |
+| #2 D5 candidates=50 cannot change recall@64 set | CONFIRMED; fixed (D10) | First run matched reference. After pool=100 keep=64: EN all 36.9 (`20261101_212325`). |
+| #3 Dual index in metrics vs shared predictions | CONFIRMED as NOTE | Same shape as v1a #2; `all` recomputed from shared predictions. |
+| #4 FC5/FC2 labels unstable at R=0 | CONFIRMED as NOTE | Rescore flips; coarse B5 class moves still huge. |
+| #5 B4 EN val80 CI crosses 0 | CONFIRMED as NOTE | RU justified the pick; confirm200 EN CI positive. |
+| #6 B6 lexical PROXY | CONFIRMED as NOTE | D7. |
+| #7 No per-run manifest | CONFIRMED as MINOR | Not fixed this round. |
+| #8 B5 token budget ~6× | CONFIRMED as NOTE | Informational. |
+
+v1b mechanics audit r1, [s07 v1b mechanics audit](bc-846c0787-630c-5f52-942a-dbe16d924d2d), snapshot `c51f611`. Saved as `audits/2026-11-01-audit-base-v1b-mechanics-r1.md`. Verdict: TRUSTWORTHY WITH CAVEATS. No BLOCKING.
+
+| Issue | Verdict | Evidence |
+|---|---|---|
+| #1 C2 role=write uncacheable | CONFIRMED; fixed (D10) | Remapped to `query`; re-canary cached under `cache/llm/legal/query/` (`c918eafd…`). |
+| #2 Day budget not updated | CONFIRMED; fixed (D10) | `_add_stage_calls` now calls `lme.budget_day.add_calls`. Day file `2026-11-01` count 6. |
+| #3 Stale Gemma labels | CONFIRMED as MINOR | Pin is `checks/v1b-ladder.json` / `20261101_212441`; older Gemma-null ladders superseded. |
+| #4 Per-canary Budget object | CONFIRMED as MINOR | Stage file still gates; OK for one-call canaries. |
+| #5 No aggregate cache hit rate | CONFIRMED as MINOR | Deferred. |
+| #6 Judge never canaried | CONFIRMED as NOTE | Intentional until s06 batched judge validates. |
+| #7 EVREC-degraded label | CONFIRMED as NOTE | Correct labelling. |
+
 ## Approvals
 | ID | Date | What | Why / evidence | Status |
 |---|---|---|---|---|
 | AP1 | 2026-11-01 | Chat approval of the prep design: rename to `s07-legal-retrieval`, link fixes, wave-1 registry, reference = fixed 500 / bm25s / Snowball, union metric. | User message 2026-11-01 02:02 Europe/Moscow. | done |
 | AP2 | 2026-11-01 | Start commit `db323e6db1851dc8ddc45a5a9766fbfc8ee1d6c4` | Commit that adds `plan.md`. | done |
 | AP3 | 2026-11-01 | Accept reference as harness baseline; split D6; debug16 → audit → confirm200; rewrite jsonl; stop before v1b. | User message 2026-11-01 19:11 Europe/Moscow. Done through confirm200; v1b waits. | done |
+| AP4 | 2026-11-02 | Ultra primary judge; VL primary executor for v1b canaries (Gemma free abandoned). | User message 2026-11-02 ~00:06 Europe/Moscow. | done |
 
 ## SPEC-CHANGE
 | ID | Date | What | Why / evidence | Status |

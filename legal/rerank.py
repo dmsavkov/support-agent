@@ -24,9 +24,13 @@ def rerank_minilm(
     query: str,
     ranked: list[tuple[Chunk, float]],
     cache: Path,
-    candidates: int = 50,
+    candidates: int = 100,
     keep: int = 64,
 ) -> list[tuple[Chunk, float]]:
+    """Rerank the first `candidates` hits; return the top `keep`.
+
+    Default candidates ≥ keep so the top-k *set* can change (not only order).
+    """
     if not ranked:
         return []
     head = ranked[:candidates]
@@ -35,5 +39,7 @@ def rerank_minilm(
     scores = list(encoder.rerank(query, docs))
     scored = [(head[i][0], float(scores[i])) for i in range(len(head))]
     scored.sort(key=lambda pair: (-pair[1], pair[0].chunk_id))
+    if candidates >= keep:
+        return scored[:keep]
     tail = ranked[candidates:]
     return (scored + tail)[:keep]

@@ -1,5 +1,5 @@
 {
-  "llm_calls": 5,
+  "llm_calls": 6,
   "cap": 300,
   "model_executor": "nvidia/nemotron-3.5-super-vl:free",
   "model_executor_fallbacks": [
@@ -18,12 +18,12 @@
       "fake": {
         "method": "C2-context",
         "mode": "fake",
-        "model": "fake-writer",
+        "model": "fake-query",
         "real": false,
         "cached": false,
-        "text": "{\"facts\":[{\"text\":\"User mentioned a fake detail.\",\"turns\":[0],\"event_date\":null,\"entities\":[\"user\"],\"subject\":\"user\",\"attribute\":\"detail\"}]}",
+        "text": "fake search query",
         "llm_calls": 0,
-        "role": "write",
+        "role": "query",
         "note": ""
       },
       "proxy": {
@@ -32,16 +32,16 @@
         "model": "proxy-ok",
         "real": false,
         "cached": false,
-        "text": "proxy/EVREC-degraded ok (json_ok)",
+        "text": "proxy/EVREC-degraded ok (query_non_empty)",
         "llm_calls": 0,
-        "role": "write",
+        "role": "query",
         "note": "EVREC-degraded"
       },
       "evrec": {
         "method": "C2-context",
-        "role": "write",
+        "role": "query",
         "ok": true,
-        "detail": "json_ok",
+        "detail": "query_non_empty",
         "source": "EVREC-degraded",
         "note": "no gold expected string for freeform legal canary prompts"
       },
@@ -51,9 +51,9 @@
         "model": "nvidia/nemotron-3.5-super-vl:free",
         "real": true,
         "cached": false,
-        "text": "In the Merger Agreement between [Company Name] and [Counterparty Name], Section 7.1 Interim Operations requires the Company to conduct its business in the ordinary course pending closing.",
+        "text": "In the Merger Agreement between [Company Name] and [Counterparty Name], dated [Date], Section 7.1 Interim Operations requires the Company to conduct its business in the ordinary course pending closing.",
         "llm_calls": 1,
-        "role": "write",
+        "role": "query",
         "note": "executor-vl"
       }
     },
