@@ -31,6 +31,7 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 | AV2 | 2026-11-01 | Mechanics r1 #2 kill-resume demo — CONFIRMED then fixed. | `checks/kill-resume-demo.json` full+partial resume. | done |
 | AV3 | 2026-11-01 | Mechanics r1 #3 missing judge prompt dump — CONFIRMED then fixed. | Runner now writes judge-pass jsonl. | done |
 | AV4 | 2026-11-01 | Mechanics r1 #4 fallbacks NOTE — CONFIRMED as D1. | See D1. | done |
+| AV5 | 2026-11-01 | SC7 step1 audit-base r1 TRUSTWORTHY WITH CAVEATS, blocking none. #1 CONFIRMED (D7 keep size 8). #2 CONFIRMED (shuffle-8 was a supplement). #3 CONFIRMED (for-loop `order = list(order)+[4]` skip; fixed to `order.append(4)`). #4 CONFIRMED as D8. #5 CONFIRMED (pass-rules still pre-SC7; SC7 thresholds stamped in summaries + `checks/pass-rules.sc7.json`). | `audits/2026-11-01-audit-base-sc7-step1-r1.md` sha256 `be8b43a5…`. Val40 may use Ultra `batch.judge=8`. | done |
 
 ## Approvals
 | ID | Date | What | Why / evidence | Status |
@@ -50,7 +51,7 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 | SC4 | 2026-11-01 | (superseded by SC5) Briefly used VL as judge with Ultra reader while Gemma was 429. | Chat then revised. | done |
 | SC5 | 2026-11-01 | (superseded by SC6) Brief Gemma→Ultra-last attempt. | Chat revised. | done |
 | SC6 | 2026-11-01 | **VL** = primary reader/writer. **Ultra free** = primary judge (paid Ultra fallback). Gemma out of the chain. Soft-cap unfinished batched debug8 continues; do not re-run arms already finished. | Chat: Gemma doesn't work; Ultra primary judge; VL primary executor. | done |
-| SC7 | 2026-11-01 | Judge-quality rejudge of the frozen 80 (no new reader calls). Ultra first, then VL, each size 16 then 8 (4 only if 8 fails). Pass = agreement with saved Laguna ≥ 90 % (95 % preferred when picking the larger size). Artifacts under `checks/validation/ultra/` and `checks/validation/vl/`. Answerer batching is the same shape after the judge size is chosen: frozen reader prompts, size 16 then 8, compare answers, then score with the winning judge. Val40 batched, cap 500 calls, arms **A72, A47, A30, A62, A63, A64**. Not A59/A61. Not A15/A16/A13. A00–A46 stay out except A30. Fresh read-only sub-agent audit after each of the three steps. | Chat confirmed 2026-11-01. Procedure frozen in the section below before any SC7 call. | frozen |
+| SC7 | 2026-11-01 | Judge-quality rejudge of the frozen 80 (no new reader calls). Ultra first, then VL, each size 16 then 8 (4 only if 8 fails). Pass = agreement with saved Laguna ≥ 90 % (95 % preferred when picking the larger size). Artifacts under `checks/validation/ultra/` and `checks/validation/vl/`. Answerer batching is the same shape after the judge size is chosen: frozen reader prompts, size 16 then 8, compare answers, then score with the winning judge. Val40 batched, cap 500 calls, arms **A72, A47, A30, A62, A63, A64**. Not A59/A61. Not A15/A16/A13. A00–A46 stay out except A30. Fresh read-only sub-agent audit after each of the three steps. | Step1 done (AV5). Ultra live size 8. Answerer real next, then val40. | in_progress |
 
 ## SC7 execution plan (frozen 2026-11-01)
 

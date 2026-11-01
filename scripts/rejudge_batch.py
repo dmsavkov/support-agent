@@ -424,7 +424,9 @@ def main() -> int:
         if ok:
             passing.append(size)
         if size == 8 and not ok and rules["batch"].get("size_4_only_if_8_fails"):
-            order = list(order) + [4]
+            # Mutate the same list the for-loop is iterating (reassignment would skip 4).
+            if 4 not in order:
+                order.append(4)
 
     if 16 in size_results and 8 in size_results:
         if size_results[16].get("ok") and not size_results[8].get("ok"):

@@ -1,0 +1,36 @@
+{
+  "frozen": "2026-11-01",
+  "zone": "Europe/Moscow",
+  "extends": "pass-rules.json",
+  "note": "SC7 CLI overrides used for Ultra/VL rejudges. Do not use pass-rules.json alone to rescore those runs.",
+  "judge_models": {
+    "ultra": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "vl": "nvidia/nemotron-3.5-super-vl:free"
+  },
+  "spot": {
+    "n": 16,
+    "pass_min_agree": 15,
+    "stop_if_agree_lt": 0.9,
+    "abort_batch_on_spot_fail": false,
+    "max_tokens": 64
+  },
+  "batch": {
+    "order": [16, 8],
+    "size_4_only_if_8_fails": true,
+    "min_agreement": 0.9,
+    "prefer_agreement": 0.95,
+    "lenient_flips_max": 12,
+    "shuffle_seed": 42,
+    "position_disagree_set_max_diff": 1,
+    "named_qids_same_label": ["6456829e", "a89d7624", "370a8ff4", "0a995998"],
+    "judge_max_tokens": 800,
+    "length_retry_max_tokens": 1600
+  },
+  "validation_call_stop": 120,
+  "chosen": {
+    "live_judge": "ultra",
+    "live_batch_judge": 8,
+    "vl_comparison_batch_judge": 16,
+    "caveats": ["D7", "D8", "AV5"]
+  }
+}
