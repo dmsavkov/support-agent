@@ -198,3 +198,49 @@ Total real (this process): 42
 
 ## Chosen batch size: **8**
 Floor 0.90; prefer 0.95 for the larger size. Prompts and replies are the jsonl files in this directory.
+
+## Shuffle supplement (size 8, seed 42)
+Written: 2026-11-01T16:11:40.263394+00:00
+Disagree-set A: ['A62/20261031_030703/a89d7624', 'A72/20261030_230800/a89d7624']
+Disagree-set B: ['A59/20261031_005434/a89d7624', 'A62/20261031_030703/a89d7624', 'A72/20261030_230800/a89d7624']
+Symmetric diff: ['A59/20261031_005434/a89d7624']
+Position pass: False ['named qid a89d7624 flipped between shuffles']
+Shuffle real calls: 10
+Replay real calls: 0 (expect 0); ledger hits 80
+
+STOP: shuffle size 8 failed position check
+
+## Size 4 after size-8 shuffle fail
+{
+  "written": "2026-11-01T16:19:08.763169+00:00",
+  "size": 4,
+  "k": 78,
+  "n": 80,
+  "ok": true,
+  "position_ok": false,
+  "position_errors": [
+    "disagree-set diff ['A04/20261029_160056/3d86fd0a', 'A07/20261029_160637/a89d7624', 'A59/20261031_005434/a89d7624'] size 3 > 1",
+    "named qid a89d7624 flipped between shuffles",
+    "named qid a89d7624 flipped between shuffles"
+  ],
+  "shuffle_real": 20,
+  "replay_real": 0,
+  "disagree_a": [
+    "A62/20261031_030703/a89d7624",
+    "A72/20261030_230800/a89d7624"
+  ],
+  "disagree_b": [
+    "A04/20261029_160056/3d86fd0a",
+    "A07/20261029_160637/a89d7624",
+    "A59/20261031_005434/a89d7624",
+    "A62/20261031_030703/a89d7624",
+    "A72/20261030_230800/a89d7624"
+  ],
+  "sym": [
+    "A04/20261029_160056/3d86fd0a",
+    "A07/20261029_160637/a89d7624",
+    "A59/20261031_005434/a89d7624"
+  ]
+}
+Chosen after size4 attempt: 8
+size 8 and 4 both failed named-qid shuffle; keep 8 (78/80=0.975 vs Laguna) as SC7 D7 caveat

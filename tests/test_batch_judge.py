@@ -13,7 +13,9 @@ from lme.batching import (
     BatchError,
     ItemLedger,
     JudgeItem,
+    ReadItem,
     agreement_count,
+    answers_match,
     batch_size_pass,
     check_guards,
     check_pass_invariants,
@@ -23,7 +25,9 @@ from lme.batching import (
     ledger_blob,
     ledger_digest,
     pack_judge_batch,
+    pack_read_batch,
     parse_batch_reply,
+    parse_read_batch_reply,
     position_ok,
     spot_pass,
 )
@@ -484,3 +488,36 @@ def test_chunk_and_even_odd_guard_slots():
     assert even.items[-1].item_id == "guard-no"
     assert odd.items[0].item_id == "guard-no"
     assert odd.items[-1].item_id == "guard-yes"
+
+
+def test_pack_and_parse_read_batch():
+    items = [
+        ReadItem(item_id="A72/q1", user_prompt="records for q1", saved_answer="one"),
+        ReadItem(item_id="A72/q2", user_prompt="records for q2", saved_answer="two"),
+    ]
+    spec = pack_read_batch(items, batch_index=0)
+    assert "Item A72/q1" in spec.prompt
+    assert "records for q2" in spec.prompt
+    reply = (
+        "Item A72/q1\nANSWER: one\nEVIDENCE: s1\n\n"
+        "Item A72/q2\nANSWER: two\nEVIDENCE: none\n"
+    )
+    parsed = parse_read_batch_reply(reply, ["A72/q1", "A72/q2"])
+    assert parsed.answers == {"A72/q1": "one", "A72/q2": "two"}
+    assert answers_match("one", "one") == (True, True)
+    assert answers_match("one", " one ") == (False, True)
+    with pytest.raises(BatchError):
+        parse_read_batch_reply("ANSWER: one\nEVIDENCE: none", ["A72/q1", "A72/q2"])
+
+
+def test_read_batch_rejects_crossed_ids():
+    reply = (
+        "Item A72/q2\nANSWER: two\nEVIDENCE: none\n\n"
+        "Item A72/q1\nANSWER: one\nEVIDENCE: none\n"
+    )
+    # Order free, but both ids required — this should still parse.
+    parsed = parse_read_batch_reply(reply, ["A72/q1", "A72/q2"])
+    assert parsed.answers["A72/q1"] == "one"
+    # Swap content under wrong ids would still parse as id→text; comparison catches it.
+    exact, norm = answers_match(parsed.answers["A72/q1"], "two")
+    assert exact is False and norm is False

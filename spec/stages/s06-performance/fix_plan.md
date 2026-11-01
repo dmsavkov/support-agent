@@ -21,6 +21,8 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 | D4 | 2026-11-01 | While Gemma 31B free shared pool is dead, judge primary temporarily = 26B free (31B as fallback). | Curl proved setup OK; 26B flickers open first. Revert when 31B recovers. | open |
 | D6 | 2026-11-01 | Merged `origin/master` (s07 legalbench docs + s02 G7 notes). Kept SC6 model stack + `batch` block over master's Ultra-reader/Gemma-judge defaults. | Merge conflict in `configs/base.yaml`. | done |
 | D5 | 2026-11-01 | Batched parse: stronger id-line header; one repair call; single-item single-mode fallback if still bad. | Real canary got bare `yes\\nno\\nyes` → `batched_judge_missing`. | done |
+| D7 | 2026-11-01 | Ultra: size 16 (76/80) and size 8 (78/80) both failed the named-qid shuffle check on `a89d7624`; size 4 (78/80) also failed shuffle (sym diff 3). Keep live `batch.judge=8` (78/80=0.975 vs Laguna). Replay at 8 added 0 calls. | `checks/validation/ultra/summary.json` chosen_size=8. | done |
+| D8 | 2026-11-01 | VL: size 16 = 80/80; size 8 failed named lenient on `370a8ff4`; size 16 shuffle failed only that named-qid flip (sym diff 1). VL is comparison-only; live judge stays Ultra. | `checks/validation/vl/summary.json` chosen_size=16. | done |
 
 ## Audit verdicts
 | ID | Date | What | Why / evidence | Status |

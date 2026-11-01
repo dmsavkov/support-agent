@@ -11,6 +11,7 @@ from pathlib import Path
 from lme.judge_prompts import JUDGE_PROMPT_V, get_anscheck_prompt
 
 ALLOWED_JUDGE_SIZES = {0, 4, 8, 16}
+ALLOWED_READ_SIZES = {0, 4, 8, 16}
 LEDGER_SCHEMA = "item-v1"
 BATCH_HEADER = (
     "Grade each item on its own.\n"
@@ -19,8 +20,20 @@ BATCH_HEADER = (
     "Use the exact item id from the Item line (example: 3d86fd0a yes).\n"
     "Do not reply with bare yes/no. Do not add numbering, bullets, or commentary.\n"
 )
+READ_BATCH_HEADER = (
+    "Answer each item on its own using only that item's records.\n"
+    "Reply with EXACTLY one block per Item id below, and no other text.\n"
+    "Each block MUST start with a line: Item <item-id>\n"
+    "Then exactly:\n"
+    "ANSWER: <short answer>\n"
+    "EVIDENCE: <comma-separated record ids or none>\n"
+    "Use the exact item id from the Item line. Do not merge answers across items.\n"
+)
 _THINK = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 _LINE = re.compile(r"^(\S+)\s+(yes|no)$", re.IGNORECASE)
+_READ_ITEM = re.compile(r"(?mi)^Item\s+(\S+)\s*$")
+_READ_ANSWER = re.compile(r"(?is)ANSWER:\s*(.*?)(?:\n\s*EVIDENCE:|$)")
+_READ_EVIDENCE = re.compile(r"(?is)EVIDENCE:\s*(.*?)(?=\n\s*Item\s+\S+\s*$|\Z)")
 
 
 class BatchError(ValueError):
@@ -39,6 +52,14 @@ class JudgeItem:
     expect: str | None = None  # "yes" | "no" for guards
 
 
+@dataclass(frozen=True)
+class ReadItem:
+    item_id: str
+    user_prompt: str
+    saved_answer: str = ""
+    system_prompt: str = ""
+
+
 @dataclass
 class BatchSpec:
     batch_index: int
@@ -49,9 +70,25 @@ class BatchSpec:
 
 
 @dataclass
+class ReadBatchSpec:
+    batch_index: int
+    items: list[ReadItem]
+    study_ids: list[str]
+    prompt: str
+    positions: dict[str, int]
+
+
+@dataclass
 class ParseResult:
     labels: dict[str, bool]
     raw_lines: list[str]
+
+
+@dataclass
+class ReadParseResult:
+    answers: dict[str, str]
+    evidence: dict[str, str]
+    raw_blocks: dict[str, str]
 
 
 @dataclass
@@ -80,6 +117,13 @@ def validate_batch_size(size: int) -> int:
     n = int(size)
     if n not in ALLOWED_JUDGE_SIZES:
         raise BatchError(f"batch.judge must be one of {sorted(ALLOWED_JUDGE_SIZES)}, got {n}")
+    return n
+
+
+def validate_read_batch_size(size: int) -> int:
+    n = int(size)
+    if n not in ALLOWED_READ_SIZES:
+        raise BatchError(f"batch.read must be one of {sorted(ALLOWED_READ_SIZES)}, got {n}")
     return n
 
 
@@ -194,6 +238,53 @@ def pack_judge_batch(
     )
 
 
+def pack_read_batch(study: list[ReadItem], *, batch_index: int) -> ReadBatchSpec:
+    if not study:
+        raise BatchError("empty read batch")
+    positions = {it.item_id: i for i, it in enumerate(study)}
+    blocks = [f"Item {it.item_id}\n{it.user_prompt.strip()}" for it in study]
+    prompt = READ_BATCH_HEADER + "\n\n".join(blocks)
+    return ReadBatchSpec(
+        batch_index=batch_index,
+        items=list(study),
+        study_ids=[it.item_id for it in study],
+        prompt=prompt,
+        positions=positions,
+    )
+
+
+def parse_read_batch_reply(text: str, expected_ids: list[str]) -> ReadParseResult:
+    cleaned = _THINK.sub("", text or "", count=1).strip()
+    if not cleaned:
+        raise BatchError("empty read batch reply")
+    starts = list(_READ_ITEM.finditer(cleaned))
+    if not starts:
+        raise BatchError("no Item <id> headers in read batch reply")
+    answers: dict[str, str] = {}
+    evidence: dict[str, str] = {}
+    raw_blocks: dict[str, str] = {}
+    for i, m in enumerate(starts):
+        item_id = m.group(1)
+        if item_id in answers:
+            raise BatchError(f"duplicate id in read reply: {item_id}")
+        end = starts[i + 1].start() if i + 1 < len(starts) else len(cleaned)
+        block = cleaned[m.end() : end].strip()
+        raw_blocks[item_id] = block
+        am = _READ_ANSWER.search(block)
+        if am is None:
+            raise BatchError(f"missing ANSWER for {item_id}")
+        answers[item_id] = am.group(1).strip()
+        em = re.search(r"(?is)EVIDENCE:\s*(.*)$", block)
+        evidence[item_id] = em.group(1).strip() if em else ""
+    expected = set(expected_ids)
+    got = set(answers)
+    missing = expected - got
+    extra = got - expected
+    if missing or extra:
+        raise BatchError(f"read id mismatch missing={sorted(missing)} extra={sorted(extra)}")
+    return ReadParseResult(answers=answers, evidence=evidence, raw_blocks=raw_blocks)
+
+
 def parse_batch_reply(text: str, expected_ids: list[str]) -> ParseResult:
     cleaned = _THINK.sub("", text or "", count=1).strip()
     lines = [ln.strip() for ln in cleaned.splitlines() if ln.strip()]
@@ -229,11 +320,21 @@ def check_guards(labels: dict[str, bool], guards: list[JudgeItem]) -> list[str]:
     return errors
 
 
-def chunk_items(items: list[JudgeItem], size: int) -> list[list[JudgeItem]]:
+def chunk_items(items: list, size: int) -> list[list]:
     size = validate_batch_size(size)
     if size == 0:
         return [[it] for it in items]
     return [items[i : i + size] for i in range(0, len(items), size)]
+
+
+def normalize_answer(text: str) -> str:
+    return " ".join((text or "").strip().split()).lower()
+
+
+def answers_match(a: str, b: str) -> tuple[bool, bool]:
+    """Return (exact_match, whitespace_normalized_match)."""
+    exact = (a or "") == (b or "")
+    return exact, normalize_answer(a) == normalize_answer(b)
 
 
 def check_pass_invariants(
@@ -386,15 +487,21 @@ def judge_item_from_prediction(
 # Re-export for callers that only import batching.
 __all__ = [
     "ALLOWED_JUDGE_SIZES",
+    "ALLOWED_READ_SIZES",
     "BATCH_HEADER",
+    "READ_BATCH_HEADER",
     "BatchError",
     "BatchSpec",
+    "ReadBatchSpec",
     "ItemLedger",
     "JUDGE_PROMPT_V",
     "JudgeItem",
+    "ReadItem",
     "PassInvariants",
     "ParseResult",
+    "ReadParseResult",
     "agreement_count",
+    "answers_match",
     "batch_size_pass",
     "check_guards",
     "check_pass_invariants",
@@ -406,10 +513,14 @@ __all__ = [
     "ledger_digest",
     "ledger_path",
     "load_guards",
+    "normalize_answer",
     "pack_judge_batch",
+    "pack_read_batch",
     "parse_batch_reply",
+    "parse_read_batch_reply",
     "place_guards",
     "position_ok",
     "spot_pass",
     "validate_batch_size",
+    "validate_read_batch_size",
 ]

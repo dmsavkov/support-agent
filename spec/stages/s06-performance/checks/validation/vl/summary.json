@@ -1,0 +1,43 @@
+{
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "min_agreement": 0.9,
+  "prefer_agreement": 0.95,
+  "lenient_max": 12,
+  "chosen_size": 16,
+  "chosen_note": "SC7 D8: size 16 agreement 80/80; shuffle failed only named-qid 370a8ff4 flip (sym diff size 1). Size 8 failed named lenient on 370a8ff4. Comparison-only; live judge stays Ultra size 8.",
+  "call_counts": {
+    "spot": 16,
+    "batch_16": 5,
+    "batch_8": 10,
+    "shuffle_16": 5
+  },
+  "total_real": 36,
+  "size_results": {
+    "16": {
+      "ok": true,
+      "k": 80,
+      "n": 80,
+      "labels_omitted": true
+    },
+    "8": {
+      "ok": false,
+      "k": 77,
+      "n": 80,
+      "reason": "named qid lenient on 370a8ff4"
+    }
+  },
+  "spot": {
+    "k": 15,
+    "n": 16,
+    "ok": true
+  },
+  "shuffle16": {
+    "position_ok": false,
+    "errors": [
+      "named qid 370a8ff4 flipped between shuffles"
+    ],
+    "sym": [
+      "A47/20261030_231155/370a8ff4"
+    ]
+  }
+}
