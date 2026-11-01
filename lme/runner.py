@@ -11,9 +11,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from lme.artifacts import find_fake_success
+from lme.batching import JudgeItem
 from lme.budget_day import DEFAULT_APPROVALS_FILE, add_calls, day_file, ensure_room, per_run_cap
 from lme.config import ConfigError, dump_config, history_path, load_run_config
 from lme.data import load_id_list, load_split
+from lme.judge_batch import run_judge_pass
 from lme.judge_prompts import JUDGE_PROMPT_V, get_anscheck_prompt
 from lme.llm import Budget, BudgetExhausted, FakeLLM, OpenRouterLLM
 from lme.metrics import failure_class, recall, summarize
@@ -183,7 +185,16 @@ def _model_ids(methods: dict) -> dict[str, str | None]:
         )
     return {"dense_model_id": dense_id, "rerank_model_id": rerank_id}
 
-def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[str] | None = None) -> Path:
+def execute(
+    root: Path,
+    arch: str,
+    mode: str,
+    *,
+    llm=None,
+    question_ids: list[str] | None = None,
+    set_path: str | None = None,
+    batch_judge: int | None = None,
+) -> Path:
     if mode not in {"fake", "real", "replay", "proxy"}:
         raise ConfigError("mode must be fake, real, replay, or proxy")
     cfg = load_run_config(root, arch)
@@ -197,12 +208,24 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         raise ConfigError("real/replay/proxy run refused: no successful fake run for this architecture")
     if not cfg["data"].get("setting"):
         raise ConfigError("real/fake/replay/proxy run refused: data.setting is missing")
+    if set_path is not None:
+        cfg["set"] = set_path
+    if batch_judge is not None:
+        from lme.config import ALLOWED_JUDGE_BATCH
 
-    set_path = root / cfg["set"]
+        if int(batch_judge) not in ALLOWED_JUDGE_BATCH:
+            raise ConfigError(
+                f"batch.judge must be one of {sorted(ALLOWED_JUDGE_BATCH)}, got {batch_judge}"
+            )
+        batch = dict(cfg.get("batch") or {})
+        batch["judge"] = int(batch_judge)
+        cfg["batch"] = batch
+
+    set_file = root / cfg["set"]
     hist_path = history_path(root, cfg)
     if not hist_path.exists():
         raise ConfigError(f"history file missing for setting={cfg['data']['setting']}: {hist_path}")
-    ids = question_ids if question_ids is not None else load_id_list(set_path)
+    ids = question_ids if question_ids is not None else load_id_list(set_file)
     pairs = load_split(hist_path, ids)
 
     n_sessions = len(pairs[0][0].sessions) if pairs else 0
@@ -264,6 +287,12 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
     writer_rows: list[dict] = []
     query_rows: list[dict] = []
     status = "success"
+    batch_cfg = dict(cfg.get("batch") or {})
+    batch_judge = int(batch_cfg.get("judge") or 0)
+    batch_read = int(batch_cfg.get("read") or 0)
+    read_item_cache = bool(batch_cfg.get("read_item_cache", False))
+    defer_judge = batch_judge > 0 and mode != "proxy"
+    pending_judge: list[JudgeItem] = []
     reader_used = cfg["reader"]["model"] if mode == "real" else ("proxy-reader" if mode == "proxy" else "fake-reader")
     judge_used = cfg["judge"]["model"] if mode == "real" else ("proxy-judge" if mode == "proxy" else "fake-judge")
     writer_used = cfg["writer"]["model"] if mode == "real" else ("proxy-writer" if mode == "proxy" else "fake-writer")
@@ -476,28 +505,42 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                     answer = ABSTAIN_TEXT
                     cited = "none"
 
-                judge_prompt = get_anscheck_prompt(
-                    gold.question_type,
-                    public.question,
-                    gold.answer,
-                    answer,
-                    abstention=public.qid.endswith("_abs") or gold.expect_abstain,
-                )
-                judged = llm.chat(
-                    [{"role": "user", "content": judge_prompt}],
-                    model=cfg["judge"]["model"],
-                    max_tokens=int(cfg["judge"]["max_tokens"]),
-                    role="judge",
-                    temperature=0,
-                    fallbacks=list(cfg["judge"].get("fallbacks") or []),
-                    seed=base_seed,
-                    prompt_version=prompt_version,
-                    setting=cfg["data"]["setting"],
-                )
-                if judged.model != cfg["judge"]["model"]:
-                    any_fallback = True
-                judged_text = judged.text
-                judged_model = judged.model
+                if defer_judge:
+                    judged_text = "pending"
+                    judged_model = cfg["judge"]["model"]
+                    pending_judge.append(
+                        JudgeItem(
+                            item_id=public.qid,
+                            question_type=gold.question_type,
+                            question=public.question,
+                            gold=gold.answer,
+                            answer=answer,
+                            abstention=public.qid.endswith("_abs") or gold.expect_abstain,
+                        )
+                    )
+                else:
+                    judge_prompt = get_anscheck_prompt(
+                        gold.question_type,
+                        public.question,
+                        gold.answer,
+                        answer,
+                        abstention=public.qid.endswith("_abs") or gold.expect_abstain,
+                    )
+                    judged = llm.chat(
+                        [{"role": "user", "content": judge_prompt}],
+                        model=cfg["judge"]["model"],
+                        max_tokens=int(cfg["judge"]["max_tokens"]),
+                        role="judge",
+                        temperature=0,
+                        fallbacks=list(cfg["judge"].get("fallbacks") or []),
+                        seed=base_seed,
+                        prompt_version=prompt_version,
+                        setting=cfg["data"]["setting"],
+                    )
+                    if judged.model != cfg["judge"]["model"]:
+                        any_fallback = True
+                    judged_text = judged.text
+                    judged_model = judged.model
                 n_calls, tokens_in, tokens_out, cache_hit = _aggregate_call_maps(
                     accounted.calls[q_call_start:], public.qid
                 )
@@ -516,7 +559,11 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
                 "reader_raw": reader_raw,
                 "evidence_cited": cited,
                 "parse_fallback": parse_fallback,
-                "judge_label": None if judged_text == "skip" else judge_label(judged_text),
+                "judge_label": (
+                    None
+                    if judged_text in {"skip", "pending"}
+                    else judge_label(judged_text)
+                ),
                 "judge_raw": judged_text,
                 "judge_model": judged_model,
                 "reader_model": reader_model,
@@ -618,6 +665,73 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
             print(f"{public.qid} ERROR {row['error']}", flush=True)
             continue
 
+    if defer_judge and pending_judge and status == "success":
+        from lme.batching import ItemLedger
+
+        ledger = ItemLedger(root, setting=cfg["data"]["setting"])
+        # Normal runs keep the free judge fallback chain. Validation
+        # (`scripts/rejudge_batch.py`) passes fallbacks=[] itself.
+        judge_fb = list(cfg["judge"].get("fallbacks") or [])
+        pass_result = run_judge_pass(
+            llm,
+            pending_judge,
+            model=cfg["judge"]["model"],
+            batch_size=batch_judge,
+            max_tokens=int(batch_cfg.get("judge_max_tokens") or 800),
+            setting=cfg["data"]["setting"],
+            ledger=ledger,
+            read_item_cache=read_item_cache,
+            guards=[],
+            fallbacks=judge_fb,
+            seed=base_seed,
+        )
+        (out / "pass-invariants.json").write_text(
+            json.dumps(pass_result.invariants, indent=2) + "\n", encoding="utf-8"
+        )
+        if pass_result.prompts:
+            with (out / "judge-pass.prompts.jsonl").open("w", encoding="utf-8") as handle:
+                for row in pass_result.prompts:
+                    handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+        if pass_result.replies:
+            with (out / "judge-pass.replies.jsonl").open("w", encoding="utf-8") as handle:
+                for row in pass_result.replies:
+                    handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+        if not pass_result.ok:
+            status = "validation_failed"
+        by_id = {r.item_id: r for r in pass_result.rows if not r.is_guard}
+        for row in rows:
+            if row.get("error") or row.get("judge_raw") != "pending":
+                continue
+            judged_row = by_id.get(row["question_id"])
+            if judged_row is None:
+                row["error"] = "batched_judge_missing"
+                row["judge_label"] = None
+                status = "validation_failed"
+                continue
+            row["judge_label"] = judged_row.label
+            row["judge_raw"] = judged_row.raw
+            row["judge_model"] = judged_row.model
+            row["judge_mode"] = judged_row.mode
+            row["judge_batch_size"] = judged_row.batch_size
+            row["judge_batch_position"] = judged_row.batch_position
+            if judged_row.model != cfg["judge"]["model"]:
+                row["fallback_used"] = True
+                any_fallback = True
+            row["failure_class"] = failure_class(row)
+            judge_used = judged_row.model
+            # Refresh per-qid call accounting after the deferred judge pass.
+            n_calls, tokens_in, tokens_out, cache_hit = _aggregate_call_maps(
+                accounted.calls, row["question_id"]
+            )
+            # Judge batches are not tagged per qid in AccountingLLM; keep prior read/write counts.
+            row["tokens_in"] = tokens_in
+            row["tokens_out"] = tokens_out
+            print(
+                f"{row['question_id']} judge={row['judge_label']} "
+                f"(batched size={batch_judge} pos={judged_row.batch_position})",
+                flush=True,
+            )
+
     (out / "prompts.md").write_text("\n".join(prompt_chunks), encoding="utf-8")
     with (out / "predictions.jsonl").open("w", encoding="utf-8") as handle:
         for row in rows:
@@ -694,7 +808,7 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         "git_dirty": _git_dirty(root),
         "data_version": cfg["data"]["version"],
         "data_sha256": _sha256(hist_path),
-        "split_sha256": _sha256(set_path),
+        "split_sha256": _sha256(set_file),
         "config_hash": _config_hash(cfg),
         "cache_key_prefix": cache_key_prefix(cfg),
         "estimated_calls": estimated,
@@ -740,6 +854,9 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         "placeholder": bool(cfg.get("placeholder")),
         "fallback_used": any_fallback,
         "question_ids": ids,
+        "batch_judge": batch_judge,
+        "batch_read": batch_read,
+        "read_item_cache": read_item_cache,
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {out} status={status} real_calls={real_calls}", flush=True)
@@ -752,9 +869,29 @@ def main() -> None:
     parser.add_argument("--mode", choices=("fake", "real", "replay", "proxy"), required=True)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--qid", action="append", default=None, help="Optional canary question id(s)")
+    parser.add_argument(
+        "--set",
+        dest="set_path",
+        default=None,
+        help="Override configs/*.yaml set path (e.g. sets/val40.json)",
+    )
+    parser.add_argument(
+        "--batch-judge",
+        type=int,
+        default=None,
+        choices=sorted({0, 4, 8, 16}),
+        help="Override configs batch.judge (0=single; SC7 scoring pin is 8)",
+    )
     args = parser.parse_args()
     try:
-        execute(args.root, args.arch, args.mode, question_ids=args.qid)
+        execute(
+            args.root,
+            args.arch,
+            args.mode,
+            question_ids=args.qid,
+            set_path=args.set_path,
+            batch_judge=args.batch_judge,
+        )
     except (ConfigError, RuntimeError) as exc:
         raise SystemExit(str(exc)) from exc
 

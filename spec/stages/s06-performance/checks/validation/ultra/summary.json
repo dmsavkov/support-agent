@@ -1,0 +1,129 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "min_agreement": 0.9,
+  "prefer_agreement": 0.95,
+  "lenient_max": 12,
+  "chosen_size": 8,
+  "call_counts": {
+    "spot": 16,
+    "batch_16": 8,
+    "batch_8": 12,
+    "shuffle_16": 6,
+    "replay_8": 0,
+    "shuffle_8": 10,
+    "batch_4": 20,
+    "shuffle_4": 20,
+    "replay_4": 0
+  },
+  "total_real": 92,
+  "size_results": {
+    "16": {
+      "ok": true,
+      "k": 76,
+      "n": 80,
+      "lenient": [],
+      "strict": [
+        "A72/20261030_230800/a89d7624",
+        "A40/20261030_120835/3d86fd0a",
+        "A59/20261031_005434/a89d7624",
+        "A62/20261031_030703/a89d7624"
+      ],
+      "real_calls": 8,
+      "errors": [],
+      "guard_errors": []
+    },
+    "8": {
+      "ok": true,
+      "k": 78,
+      "n": 80,
+      "lenient": [],
+      "strict": [
+        "A72/20261030_230800/a89d7624",
+        "A62/20261031_030703/a89d7624"
+      ],
+      "real_calls": 12,
+      "errors": [],
+      "guard_errors": []
+    },
+    "4": {
+      "ok": true,
+      "k": 78,
+      "n": 80,
+      "lenient": [],
+      "strict": [
+        "A72/20261030_230800/a89d7624",
+        "A62/20261031_030703/a89d7624"
+      ],
+      "real_calls": 20,
+      "errors": [],
+      "guard_errors": []
+    }
+  },
+  "rule_disagreements": [
+    {
+      "id": "A07/20261029_160637/6456829e",
+      "rule": false,
+      "batched": true
+    },
+    {
+      "id": "A72/20261030_230800/6456829e",
+      "rule": false,
+      "batched": true
+    },
+    {
+      "id": "A27/20261029_161337/6456829e",
+      "rule": false,
+      "batched": true
+    },
+    {
+      "id": "A34/20261030_103617/6456829e",
+      "rule": false,
+      "batched": true
+    },
+    {
+      "id": "A40/20261030_120835/6456829e",
+      "rule": false,
+      "batched": true
+    },
+    {
+      "id": "A47/20261030_231155/6456829e",
+      "rule": false,
+      "batched": true
+    },
+    {
+      "id": "A59/20261031_005434/6456829e",
+      "rule": false,
+      "batched": true
+    },
+    {
+      "id": "A62/20261031_030703/6456829e",
+      "rule": false,
+      "batched": true
+    }
+  ],
+  "shuffle_supplement": {
+    "written": "2026-11-01T16:11:40.263394+00:00",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "size": 8,
+    "shuffle_real_calls": 10,
+    "replay_real_calls": 0,
+    "replay_ledger_hits": 80,
+    "disagree_a": [
+      "A62/20261031_030703/a89d7624",
+      "A72/20261030_230800/a89d7624"
+    ],
+    "disagree_b": [
+      "A59/20261031_005434/a89d7624",
+      "A62/20261031_030703/a89d7624",
+      "A72/20261030_230800/a89d7624"
+    ],
+    "symmetric_diff": [
+      "A59/20261031_005434/a89d7624"
+    ],
+    "position_ok": false,
+    "position_errors": [
+      "named qid a89d7624 flipped between shuffles"
+    ]
+  },
+  "chosen_note": "size 8 and 4 both failed named-qid shuffle; keep 8 (78/80=0.975 vs Laguna) as SC7 D7 caveat"
+}

@@ -1,0 +1,1 @@
+{"batch_index": 0, "mode": "batched", "raw": "3d86fd0a yes\n70b3e69b yes\na89d7624 yes\n6456829e yes\n26bdc477 yes\n370a8ff4 no\nf4f1d8a4_abs yes\n0a995998 no", "model": "nvidia/nemotron-3.5-super-vl:free", "finish_reason": "stop"}

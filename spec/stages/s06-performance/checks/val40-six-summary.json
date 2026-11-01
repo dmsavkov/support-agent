@@ -1,0 +1,79 @@
+{
+  "cap": 500,
+  "spent": 310,
+  "day_count": 528,
+  "arms": [
+    {
+      "arch": "A72",
+      "run": "20261101_163235",
+      "accuracy": 0.775,
+      "n_correct": 31,
+      "n": 40,
+      "real_calls": 45,
+      "batch_judge": 8,
+      "batch_read": 0,
+      "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "reader": "nvidia/nemotron-3.5-super-vl:free"
+    },
+    {
+      "arch": "A47",
+      "run": "20261101_163701",
+      "accuracy": 0.75,
+      "n_correct": 30,
+      "n": 40,
+      "real_calls": 45,
+      "batch_judge": 8,
+      "batch_read": 0,
+      "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "reader": "nvidia/nemotron-3.5-super-vl:free"
+    },
+    {
+      "arch": "A62",
+      "run": "20261101_164100",
+      "accuracy": 0.725,
+      "n_correct": 29,
+      "n": 40,
+      "real_calls": 45,
+      "batch_judge": 8,
+      "batch_read": 0,
+      "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "reader": "nvidia/nemotron-3.5-super-vl:free"
+    },
+    {
+      "arch": "A64",
+      "run": "20261101_164715",
+      "accuracy": 0.75,
+      "n_correct": 30,
+      "n": 40,
+      "real_calls": 45,
+      "batch_judge": 8,
+      "batch_read": 0,
+      "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "reader": "nvidia/nemotron-3.5-super-vl:free"
+    },
+    {
+      "arch": "A63",
+      "run": "20261101_165218",
+      "accuracy": 0.625,
+      "n_correct": 25,
+      "n": 40,
+      "real_calls": 45,
+      "batch_judge": 8,
+      "batch_read": 0,
+      "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "reader": "nvidia/nemotron-3.5-super-vl:free"
+    },
+    {
+      "arch": "A30",
+      "run": "20261101_165832",
+      "accuracy": 0.725,
+      "n_correct": 29,
+      "n": 40,
+      "real_calls": 85,
+      "batch_judge": 8,
+      "batch_read": 0,
+      "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "reader": "nvidia/nemotron-3.5-super-vl:free"
+    }
+  ]
+}

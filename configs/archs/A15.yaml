@@ -5,6 +5,8 @@ data:
   setting: s
 budget:
   max_calls: 200
+# Judge inherits configs/base.yaml (SC6 Ultra free). Prior lightning/Gemma arch
+# override removed 2026-11-01 (methods-status §5 / AP6 stale cleanup).
 methods:
   context: F-RETRIEVE
   unit: A-FACT

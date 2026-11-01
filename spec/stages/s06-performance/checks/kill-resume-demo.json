@@ -1,0 +1,14 @@
+{
+  "full_then_resume": {
+    "first_calls": 1,
+    "resume_calls": 0,
+    "resume_hits": 4,
+    "ok": true
+  },
+  "partial_two_then_batch": {
+    "seed_calls": 2,
+    "resume_calls": 1,
+    "resume_hits": 2,
+    "ok": true
+  }
+}

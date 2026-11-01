@@ -16,6 +16,7 @@ BASE_KEYS = {
     "writer",
     "query",
     "judge",
+    "batch",
     "prompts",
     "output_root",
     "cache_root",
@@ -23,8 +24,22 @@ BASE_KEYS = {
     "report",
 }
 ARCH_KEYS = BASE_KEYS | {"arch", "parent", "prediction", "methods", "placeholder", "status", "routing"}
-NESTED = {"data", "budget", "reader", "writer", "query", "judge", "prompts", "methods", "report", "routing"}
+NESTED = {
+    "data",
+    "budget",
+    "reader",
+    "writer",
+    "query",
+    "judge",
+    "batch",
+    "prompts",
+    "methods",
+    "report",
+    "routing",
+}
 SETTINGS = {"oracle", "s", "m"}
+ALLOWED_JUDGE_BATCH = {0, 4, 8, 16}
+ALLOWED_READ_BATCH = {0, 4, 8, 16}
 
 
 class ConfigError(ValueError):
@@ -86,6 +101,28 @@ def _validate(cfg: dict) -> None:
     if cfg.get("status") == "placeholder":
         cfg["placeholder"] = True
     cfg["placeholder"] = bool(cfg.get("placeholder"))
+    batch = cfg.get("batch")
+    if batch is None:
+        cfg["batch"] = {
+            "judge": 0,
+            "read": 0,
+            "read_item_cache": False,
+            "judge_max_tokens": 800,
+        }
+        batch = cfg["batch"]
+    if not isinstance(batch, dict):
+        raise ConfigError("batch must be a mapping")
+    judge_b = int(batch.get("judge") or 0)
+    read_b = int(batch.get("read") or 0)
+    if judge_b not in ALLOWED_JUDGE_BATCH:
+        raise ConfigError(f"batch.judge must be one of {sorted(ALLOWED_JUDGE_BATCH)}")
+    if read_b not in ALLOWED_READ_BATCH:
+        raise ConfigError(f"batch.read must be one of {sorted(ALLOWED_READ_BATCH)}")
+    batch["judge"] = judge_b
+    batch["read"] = read_b
+    batch["read_item_cache"] = bool(batch.get("read_item_cache", False))
+    batch["judge_max_tokens"] = int(batch.get("judge_max_tokens") or 800)
+    cfg["batch"] = batch
 
 
 def history_path(root: Path, cfg: dict) -> Path:

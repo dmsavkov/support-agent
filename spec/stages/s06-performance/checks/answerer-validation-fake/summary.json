@@ -1,0 +1,29 @@
+{
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "chosen_size": 8,
+  "total_real": 0,
+  "results": {
+    "16": {
+      "ok": true,
+      "errors": [],
+      "real_calls": 0,
+      "n": 16,
+      "exact": 16,
+      "normalized": 16,
+      "exact_rate": 1.0,
+      "normalized_rate": 1.0
+    },
+    "8": {
+      "ok": true,
+      "errors": [],
+      "real_calls": 0,
+      "n": 8,
+      "exact": 8,
+      "normalized": 8,
+      "exact_rate": 1.0,
+      "normalized_rate": 1.0
+    }
+  },
+  "batch_read_still_off": true,
+  "note": "configs/base.yaml batch.read stays 0 until step-2 audit accepts a size"
+}

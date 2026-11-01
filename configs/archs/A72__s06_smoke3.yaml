@@ -1,0 +1,26 @@
+arch: A72__s06_smoke3
+parent: A07
+prediction: Real hybrid (in-repo Okapi BM25 + fastembed bge-small, RRF k=60) is the
+  s04 retrieval baseline.
+data:
+  setting: s
+budget:
+  max_calls: 20
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed
+set: sets/smoke3.json
+batch:
+  judge: 8
+  read: 0
+  read_item_cache: false
+  judge_max_tokens: 800

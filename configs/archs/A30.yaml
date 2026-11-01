@@ -4,7 +4,8 @@ prediction: Decomposition helps MS counting.
 data:
   setting: s
 budget:
-  max_calls: 32
+  # val40 decomp ≈40 query + 40 read + 5 judge; per_run_cap uses estimate×1.5
+  max_calls: 120
 methods:
   context: F-RETRIEVE
   unit: A-SESSION
@@ -14,5 +15,8 @@ methods:
   query: D-DECOMP
   k: 5
   pool: 50
+  rrf_k: 60
   order: relevance
   answer: G-DIRECT
+  # AP6 / methods-status 3A: peer with A72/A47 (was hash256 PROXY on prior val40)
+  dense_backend: fastembed
