@@ -1,0 +1,14 @@
+{
+  "name": "en-offsets-on-ru-doc",
+  "note": "Throwaway. One Russian query scored with the English character offsets. The slice is not the Russian answer.",
+  "query_id": "planted-ru-1",
+  "language": "ru",
+  "file_path": "cuad/sample.txt",
+  "en_document": "The Supplier shall deliver widgets.",
+  "ru_document": "Поставщик обязуется поставить товары в пятницу.",
+  "en_answer": "shall deliver widgets",
+  "en_span": {"start": 13, "end": 34},
+  "ru_answer": "обязуется поставить товары",
+  "ru_span": {"start": 10, "end": 36},
+  "applied_slice": "зуется поставить това"
+}

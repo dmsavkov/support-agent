@@ -1,0 +1,9 @@
+{
+  "name": "en-adapter-end-plus-one",
+  "note": "Throwaway. The live adapter checks span text against the answer. This fixture stores the gold end one past the answer.",
+  "document": "The Supplier shall deliver widgets.",
+  "answer": "shall deliver widgets",
+  "true_span": {"file_path": "en/sample.txt", "start": 13, "end": 34},
+  "adapter_span": {"file_path": "en/sample.txt", "start": 13, "end": 35},
+  "adapter_slice": "shall deliver widgets."
+}

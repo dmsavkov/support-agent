@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "algorithm": "sort mini ids per source, Random(42).shuffle, contiguous disjoint slices, then sort the stored list",
+  "per_source": {
+    "smoke4": 1,
+    "debug16": 4,
+    "val80": 20,
+    "confirm200": 50
+  },
+  "ids": [
+    "legalbench-rag-e86077fc-907d-4f4c-99b6-78dc65293fe9",
+    "legalbench-rag-e99c4ee4-4408-4f6e-b69c-bf982071121f",
+    "maud:1159",
+    "privacy_qa:0167"
+  ]
+}
