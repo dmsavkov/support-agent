@@ -1,0 +1,18 @@
+{
+  "started_at": "2026-11-01T16:32:30.251766+00:00",
+  "cap": 500,
+  "spent": 45,
+  "arms": {
+    "A72": {
+      "rc": 0,
+      "spent": 45,
+      "at": "2026-11-01T16:36:56.990486+00:00",
+      "day_after": 263
+    }
+  },
+  "log": [
+    "2026-11-01T16:32:30.254603+00:00 START A72: uv run python -m lme.runner --arch A72 --mode real --set sets/val40.json day=218",
+    "2026-11-01T16:36:56.990517+00:00 END A72: rc=0 spent=45 session=45",
+    "2026-11-01T16:36:56.992099+00:00 START A47: uv run python -m lme.runner --arch A47 --mode real --set sets/val40.json day=263"
+  ]
+}

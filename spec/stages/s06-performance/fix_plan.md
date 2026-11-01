@@ -33,6 +33,7 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 | AV3 | 2026-11-01 | Mechanics r1 #3 missing judge prompt dump — CONFIRMED then fixed. | Runner now writes judge-pass jsonl. | done |
 | AV4 | 2026-11-01 | Mechanics r1 #4 fallbacks NOTE — CONFIRMED as D1. | See D1. | done |
 | AV5 | 2026-11-01 | SC7 step1 audit-base r1 TRUSTWORTHY WITH CAVEATS, blocking none. #1 CONFIRMED (D7 keep size 8). #2 CONFIRMED (shuffle-8 was a supplement). #3 CONFIRMED (for-loop `order = list(order)+[4]` skip; fixed to `order.append(4)`). #4 CONFIRMED as D8. #5 CONFIRMED (pass-rules still pre-SC7; SC7 thresholds stamped in summaries + `checks/pass-rules.sc7.json`). | `audits/2026-11-01-audit-base-sc7-step1-r1.md` sha256 `be8b43a5…`. Val40 may use Ultra `batch.judge=8`. | done |
+| AV6 | 2026-11-01 | SC7 step2 audit-base r1 TRUSTWORTHY WITH CAVEATS, blocking none. Keep `batch.read=0`. #1 CONFIRMED (Ultra score-of-answers not run; string bar already fails — D9 stands). #2 CONFIRMED (fake artifacts overwritten by real). | `audits/2026-11-01-audit-base-sc7-step2-r1.md` sha256 `f36ed84b…`. | done |
 
 ## Approvals
 | ID | Date | What | Why / evidence | Status |
