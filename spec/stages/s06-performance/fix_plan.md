@@ -46,6 +46,7 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 | AP3 | 2026-11-01 | Frozen sample, pass rules, and guards: `checks/sample-ids.json`, `checks/pass-rules.json`, `checks/reference-guards.json`. Written before any s06 call. | Brief A7. Hashes are in the sample file. | done |
 | AP4 | 2026-11-01 | Plan start commit `2eed256a37ad936ba51c339448cbbd79d2f7a33c`. Later plan changes go in this file. | Commit that adds `plan.md` and the frozen checks. | done |
 | AP5 | 2026-11-01 | Soft free-call budget 300–500 for this continuation; reuse tomorrow quota OK; do not re-ask for routine progress. | Chat. | done |
+| AP6 | 2026-11-01 | Methods-status decisions: 1A Done-test item 5 via SC7 supersession; 2A A72 carry-forward baseline; 3A re-run A30 val40 with `dense_backend: fastembed` (~85 calls, ~140 headroom); 4A defer A59/A61 val40; 5A keep Ultra `--batch-judge 8` pin; 6A leave `batch.read=0`; 7A drop/ignore A60. Stale cleanup: mark `pass-rules.json` superseded by `pass-rules.sc7.json`; remove A15/A16 lightning/Gemma judge overrides; delete untracked incomplete/failed result folders listed in methods-status §5. | Chat after `audits/2026-11-01-methods-status.md`. | done |
 
 ## SPEC-CHANGE
 | ID | Date | What | Why / evidence | Status |

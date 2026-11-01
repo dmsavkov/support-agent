@@ -2,6 +2,8 @@
   "frozen": "2026-11-01",
   "zone": "Europe/Moscow",
   "before_any_s06_call": true,
+  "superseded_by": "pass-rules.sc7.json",
+  "superseded_note": "Gemma-era freeze kept for history (AP3). SC7 Ultra/VL thresholds and live scoring pin live in pass-rules.sc7.json (AV5 #5 / AP6). Do not rescore SC7 artifacts with this file alone.",
   "judge_model": "google/gemma-4-31b-it:free",
   "fallbacks": [],
   "spot": {

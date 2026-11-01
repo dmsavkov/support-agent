@@ -5,12 +5,8 @@ data:
   setting: s
 budget:
   max_calls: 200
-# D6 burn emergency: Gemma free pool hard-429; lightning primary for A16 debug8.
-judge:
-  model: nvidia/nemotron-3.5-lightning:free
-  fallbacks:
-    - google/gemma-4-31b-it:free
-    - google/gemma-4-26b-a4b-it:free
+# Judge inherits configs/base.yaml (SC6 Ultra free). Prior lightning/Gemma arch
+# override removed 2026-11-01 (methods-status §5 / AP6 stale cleanup).
 methods:
   context: F-RETRIEVE
   unit: A-KVTIME
