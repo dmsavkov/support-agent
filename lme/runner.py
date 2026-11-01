@@ -797,7 +797,7 @@ def execute(
         "git_dirty": _git_dirty(root),
         "data_version": cfg["data"]["version"],
         "data_sha256": _sha256(hist_path),
-        "split_sha256": _sha256(set_path),
+        "split_sha256": _sha256(set_file),
         "config_hash": _config_hash(cfg),
         "cache_key_prefix": cache_key_prefix(cfg),
         "estimated_calls": estimated,
