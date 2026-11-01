@@ -5,7 +5,7 @@ Where this file and `plan.md` disagree, this file wins.
 
 ## Open items
 - [done] Prep and unit tests. `checks/prep.json`: SHA256 ok, 0 span mismatches, 544/544 Russian passages located, 8 duplicate passages, 45 short docs, grid-fit 0.3757 / 0.583 / 0.7674. Splits written.
-- [open] Gate is outside ±1 on four cells. Reference definition is unchanged. See D2. Wave-1 BM25, D3, and D4 are scored on val80 (`checks/wave1.md`, `checks/dense.md`). Audits are the remaining v1a step. v1b is not started.
+- [open] Gate is outside ±1 on four cells. Reference definition is unchanged. See D2. Wave-1 BM25, D3, and D4 are scored on val80. Metric audit r1 is saved (TRUSTWORTHY WITH CAVEATS). The v1a results audit is still out. v1b is not started.
 - [done] Prefix probe. `checks/dense-prefix.json`: one query and one passage, dim 1024, prefix not doubled, cosine 0.7455, 0 LLM calls. D3/D4 val80 scoring started after that.
 
 ## Deviations
