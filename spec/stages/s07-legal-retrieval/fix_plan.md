@@ -8,7 +8,9 @@ Where this file and `plan.md` disagree, this file wins.
 - [done] v1a scoring and both v1a audits. Gate stays outside ±1 on four cells; the reference is the harness reference, not the field guide.
 - [done] Prefix probe. `checks/dense-prefix.json`: one query and one passage, dim 1024, prefix not doubled, cosine 0.7455, 0 LLM calls. D3/D4 val80 scoring started after that.
 - [done] Harness baseline accepted; D6 split; debug16 side-by-side; debug16 audit TRUSTWORTHY WITH CAVEATS; inspect tops fixed to full mini; predictions labeled/deduped; confirm200 on D6-short / D6-route / B1-2000 (+ reference).
-- [open] Wave 2 (0 LLM) justified by reference EN shared-index classes FC4=25 FC2=24 FC5=8 FC6=6 FC9=15 FC3=0: enable B5/B6 (FC4), D5/E2 (FC2), F1 (FC5/FC6), B4/G2/G3/G4 (FC9). Score val80 → results audit → confirm200 winners. Then v1b code + FakeLLM/EVREC/proxy + 1 Gemma canary/method (≤300), no batched-judge sweeps until s06 validates. Audits: base after v1b mechanics; results after wave2 and v1b; trajectory at close.
+- [done] Wave 2 (0 LLM) justified by reference EN shared-index classes FC4=25 FC2=24 FC5=8 FC6=6 FC9=15 FC3=0: B5/B6 (FC4), D5/E2 (FC2), F1 (FC5/FC6), B4/G2/G3/G4 (FC9). val80 in `checks/wave2.md`; confirm200 winners B5-parent + B4-sent in `checks/confirm200.md`.
+- [done] v1b code + FakeLLM/EVREC/proxy + 1 VL canary/method (5/300 calls). Judge = Ultra single-mode (D9); no batched-judge sweeps. Ladder: `checks/v1b-ladder.json`.
+- [open] Audits: results after wave2; base after v1b mechanics; results after v1b; trajectory at close.
 
 ## Deviations
 | ID | Date | What | Why / evidence | Status |
@@ -19,6 +21,9 @@ Where this file and `plan.md` disagree, this file wins.
 | D4 | 2026-11-01 | Human accepts the reference as the harness baseline. The four mini-gate cells outside ±1 stay documented and are not retuned. | User message 2026-11-01 19:11 Europe/Moscow. Cells: EN CUAD 45.79 vs 48.1; RU Snowball ContractNLI 56.42 vs 54.9; RU Snowball CUAD 35.23 vs 38.4; RU raw CUAD 23.12 vs 24.6. | done |
 | D5 | 2026-11-01 | Split old D6-doc1 into D6-route (route only, full query) and D6-short (route + query text after `;`). D6-doc1 stays held as the historical short name. | Results audit #3: MAUD full-query-on-routed 43.8 vs shortened 57.8. One-factor registry: D6-route changes `route`; D6-short parents on D6-route and changes `query`. | done |
 | D6 | 2026-11-01 | Run debug16 side-by-side, then confirm200 on the top 2–3 arms, before v1b. Rewrite stored `predictions.jsonl` with `index`/`arm` and drop duplicate rows. | User message 2026-11-01 19:11 Europe/Moscow. confirm200 table: `checks/confirm200.md`. | done |
+| D7 | 2026-11-01 | B6-semantic uses adjacent-sentence token Jaccard cuts, not embedding similarity. | Embedding every mini document on each val80 pass was too slow for the wave; lexical cuts keep the arm one-factor and 0-call. | done |
+| D8 | 2026-11-01 | Wave 2 + v1b build after human confirm200 stop. | User message 2026-11-01 23:25 Europe/Moscow: wave2 fully, confirm200 winners, v1b code/FakeLLM/EVREC/proxy/1 canary/method, no batched-judge sweeps until s06 validates. | open |
+| D9 | 2026-11-02 | v1b canary models: executor = `nvidia/nemotron-3.5-super-vl:free` (fallback Ultra free); judge = `nvidia/nemotron-3-ultra-550b-a55b:free`. Gemma free abandoned for this stage. | User 2026-11-02 ~00:06 Europe/Moscow: Gemma doesn't work; Ultra primary judge; VL primary executor. Probe: both Gemma-4 free ids upstream-429 Google AI Studio shared pool; gemma-3 unpaid 404. `configs/base.yaml` judge still lists Gemma — s07 canaries do not use it. | done |
 
 ## Audit verdicts
 

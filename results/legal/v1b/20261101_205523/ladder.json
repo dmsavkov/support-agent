@@ -1,0 +1,129 @@
+{
+  "llm_calls": 0,
+  "cap": 300,
+  "model_canary": "google/gemma-3-27b-it:free",
+  "judge": "single-mode-gemma-canary-only",
+  "batched_sweeps": "blocked_until_s06_validated",
+  "rows": [
+    {
+      "method": "C2-context",
+      "fake": {
+        "method": "C2-context",
+        "mode": "fake",
+        "model": "fake-writer",
+        "real": false,
+        "cached": false,
+        "text": "{\"facts\":[{\"text\":\"User mentioned a fake detail.\",\"turns\":[0],\"event_date\":null,\"entities\":[\"user\"],\"subject\":\"user\",\"attribute\":\"detail\"}]}",
+        "llm_calls": 0,
+        "role": "write"
+      },
+      "proxy": {
+        "method": "C2-context",
+        "mode": "proxy",
+        "model": "proxy-ok",
+        "real": false,
+        "cached": false,
+        "text": "proxy: FakeLLM schema ok; no network",
+        "llm_calls": 0,
+        "role": "write"
+      },
+      "canary": null
+    },
+    {
+      "method": "E3-decomp",
+      "fake": {
+        "method": "E3-decomp",
+        "mode": "fake",
+        "model": "fake-query",
+        "real": false,
+        "cached": false,
+        "text": "fake search query",
+        "llm_calls": 0,
+        "role": "query"
+      },
+      "proxy": {
+        "method": "E3-decomp",
+        "mode": "proxy",
+        "model": "proxy-ok",
+        "real": false,
+        "cached": false,
+        "text": "proxy: FakeLLM schema ok; no network",
+        "llm_calls": 0,
+        "role": "query"
+      },
+      "canary": null
+    },
+    {
+      "method": "E4-hyde",
+      "fake": {
+        "method": "E4-hyde",
+        "mode": "fake",
+        "model": "fake-query",
+        "real": false,
+        "cached": false,
+        "text": "fake search query",
+        "llm_calls": 0,
+        "role": "query"
+      },
+      "proxy": {
+        "method": "E4-hyde",
+        "mode": "proxy",
+        "model": "proxy-ok",
+        "real": false,
+        "cached": false,
+        "text": "proxy: FakeLLM schema ok; no network",
+        "llm_calls": 0,
+        "role": "query"
+      },
+      "canary": null
+    },
+    {
+      "method": "F2-iter",
+      "fake": {
+        "method": "F2-iter",
+        "mode": "fake",
+        "model": "fake-query",
+        "real": false,
+        "cached": false,
+        "text": "fake search query",
+        "llm_calls": 0,
+        "role": "query"
+      },
+      "proxy": {
+        "method": "F2-iter",
+        "mode": "proxy",
+        "model": "proxy-ok",
+        "real": false,
+        "cached": false,
+        "text": "proxy: FakeLLM schema ok; no network",
+        "llm_calls": 0,
+        "role": "query"
+      },
+      "canary": null
+    },
+    {
+      "method": "H1-read",
+      "fake": {
+        "method": "H1-read",
+        "mode": "fake",
+        "model": "fake-reader",
+        "real": false,
+        "cached": false,
+        "text": "ANSWER: fake\nEVIDENCE: none\nCONFIDENCE: 0.5",
+        "llm_calls": 0,
+        "role": "read"
+      },
+      "proxy": {
+        "method": "H1-read",
+        "mode": "proxy",
+        "model": "proxy-ok",
+        "real": false,
+        "cached": false,
+        "text": "proxy: FakeLLM schema ok; no network",
+        "llm_calls": 0,
+        "role": "read"
+      },
+      "canary": null
+    }
+  ]
+}
