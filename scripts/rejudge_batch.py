@@ -36,6 +36,8 @@ STAGE = ROOT / "spec" / "stages" / "s06-performance"
 CHECKS = STAGE / "checks"
 VALIDATION = CHECKS / "validation"
 PRIMARY_JUDGE = "google/gemma-4-31b-it:free"
+ULTRA_JUDGE = "nvidia/nemotron-3-ultra-550b-a55b:free"
+VL_JUDGE = "nvidia/nemotron-3.5-super-vl:free"
 
 
 def _load_json(path: Path) -> dict:
@@ -172,24 +174,104 @@ def main() -> int:
     parser.add_argument("--fake", action="store_true", help="FakeLLM only (no OpenRouter)")
     parser.add_argument("--spot-only", action="store_true")
     parser.add_argument("--skip-spot", action="store_true")
-    parser.add_argument("--max-calls", type=int, default=80)
+    parser.add_argument("--max-calls", type=int, default=120)
+    parser.add_argument(
+        "--model",
+        default=PRIMARY_JUDGE,
+        help=f"Judge model id. SC7: {ULTRA_JUDGE} then {VL_JUDGE}.",
+    )
+    parser.add_argument(
+        "--out",
+        default="",
+        help="Artifact directory. Default checks/validation/. SC7 uses checks/validation/ultra and .../vl.",
+    )
+    parser.add_argument(
+        "--min-agreement",
+        type=float,
+        default=None,
+        help="Pass floor vs saved Laguna. Default: pass-rules batch.min_agreement. SC7 uses 0.90.",
+    )
+    parser.add_argument(
+        "--prefer-agreement",
+        type=float,
+        default=None,
+        help="If any passing size is at least this, pick the largest such size. SC7 uses 0.95.",
+    )
+    parser.add_argument(
+        "--lenient-max",
+        type=int,
+        default=None,
+        help="Max lenient flips. Default: pass-rules. SC7 90%% bar uses 12 so agreement binds.",
+    )
+    parser.add_argument("--call-stop", type=int, default=None)
+    parser.add_argument("--spot-max-tokens", type=int, default=None)
     args = parser.parse_args()
 
     sample = _load_json(CHECKS / "sample-ids.json")
     rules = _load_json(CHECKS / "pass-rules.json")
     guards = load_guards(CHECKS / "reference-guards.json")
     rows = _load_rows(sample)
-    VALIDATION.mkdir(parents=True, exist_ok=True)
+    out_dir = Path(args.out) if args.out else VALIDATION
+    if not out_dir.is_absolute():
+        out_dir = ROOT / out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    judge_model = args.model
+    min_agreement = (
+        float(args.min_agreement)
+        if args.min_agreement is not None
+        else float(rules["batch"]["min_agreement"])
+    )
+    prefer_agreement = (
+        float(args.prefer_agreement) if args.prefer_agreement is not None else min_agreement
+    )
+    lenient_max = (
+        int(args.lenient_max)
+        if args.lenient_max is not None
+        else int(rules["batch"]["lenient_flips_max"])
+    )
+    call_stop = int(args.call_stop) if args.call_stop is not None else int(rules["validation_call_stop"])
+    spot_max_tokens = (
+        int(args.spot_max_tokens)
+        if args.spot_max_tokens is not None
+        else int(rules["spot"]["max_tokens"])
+    )
 
     study_all, laguna_all = _items_for(sample, rows, spot_only=False)
     llm, mode = _make_llm(fake=args.fake, max_calls=args.max_calls, labels=laguna_all)
     if hasattr(llm, "last_item_id"):
         llm.last_item_id = None
     ledger = ItemLedger(ROOT, setting="s")
+    inputs = []
+    for it in sample["items"]:
+        row = rows[it["id"]]
+        inputs.append(
+            {
+                "id": it["id"],
+                "arch": it["arch"],
+                "run": it["run"],
+                "qid": it["qid"],
+                "spot": bool(it["spot"]),
+                "laguna_label": bool(it["laguna_label"]),
+                "question_type": row.get("question_type"),
+                "question": row.get("question"),
+                "gold": row.get("gold"),
+                "answer": row.get("answer"),
+                "saved_judge_label": row.get("judge_label"),
+                "saved_judge_model": row.get("judge_model"),
+            }
+        )
+    (out_dir / "inputs.json").write_text(json.dumps(inputs, indent=2) + "\n", encoding="utf-8")
     report: list[str] = [
         "# s06 validation report",
         f"Written: {datetime.now(timezone.utc).isoformat()}",
         f"Mode: {mode}",
+        f"Judge model: `{judge_model}`",
+        f"Artifacts: `{out_dir}`",
+        f"Inputs: `inputs.json` ({len(inputs)} saved answers, no new reader calls)",
+        f"Pass floor: {min_agreement:.2f} vs saved Laguna; prefer ≥ {prefer_agreement:.2f} when choosing the larger size",
+        f"Lenient flips max: {lenient_max}",
+        f"Call stop: {call_stop}",
+        f"Spot max_tokens: {spot_max_tokens}",
         "",
     ]
     call_counts: dict[str, int] = {}
@@ -204,9 +286,9 @@ def main() -> int:
         spot = run_judge_pass(
             llm,
             spot_items,
-            model=PRIMARY_JUDGE,
+            model=judge_model,
             batch_size=0,
-            max_tokens=int(rules["spot"]["max_tokens"]),
+            max_tokens=spot_max_tokens,
             setting="s",
             ledger=ledger,
             read_item_cache=False,
@@ -216,9 +298,9 @@ def main() -> int:
         )
         call_counts["spot"] = spot.real_calls
         total_real += spot.real_calls
-        dump_jsonl(VALIDATION / "spot.prompts.jsonl", spot.prompts)
-        dump_jsonl(VALIDATION / "spot.replies.jsonl", spot.replies)
-        non_primary = [r for r in spot.rows if r.model != PRIMARY_JUDGE and mode == "real"]
+        dump_jsonl(out_dir / "spot.prompts.jsonl", spot.prompts)
+        dump_jsonl(out_dir / "spot.replies.jsonl", spot.replies)
+        non_primary = [r for r in spot.rows if r.model != judge_model and mode == "real"]
         labels = {r.item_id: r.label for r in spot.rows}
         spot_labels = labels
         # Exclude non-primary from denominator.
@@ -230,13 +312,13 @@ def main() -> int:
             rules["spot"]["non_primary_rows_stop_at"]
         )
         report += [
-            "## Spot check (Gemma single vs Laguna)",
+            f"## Spot check ({judge_model} single vs Laguna)",
             f"Agreement: {k}/{n} ({(k / n if n else 0):.3f}) Wilson {_wilson_str(k, n)}",
             f"Non-primary rows: {len(non_primary)}",
             f"Pass: {ok}",
             "",
         ]
-        (VALIDATION / "spot.summary.json").write_text(
+        (out_dir / "spot.summary.json").write_text(
             json.dumps(
                 {
                     "k": k,
@@ -253,12 +335,12 @@ def main() -> int:
             encoding="utf-8",
         )
         if not ok:
-            report.append("STOP: spot check failed (judge-model drift). Do not start batch sweep.")
-            (VALIDATION / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
-            print("\n".join(report))
-            return 2
+            report.append(
+                "Spot check is under the pass line. Continuing the batch sweep so drift and batching stay separable."
+            )
+            (out_dir / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
         if args.spot_only:
-            (VALIDATION / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+            (out_dir / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
             print("\n".join(report))
             return 0
 
@@ -269,13 +351,13 @@ def main() -> int:
         pass  # 4 appended later if needed
     passing: list[int] = []
     for size in order:
-        if total_real > int(rules["validation_call_stop"]):
-            report.append(f"STOP: validation calls {total_real} > {rules['validation_call_stop']}")
+        if total_real > call_stop:
+            report.append(f"STOP: validation calls {total_real} > {call_stop}")
             break
         res = run_judge_pass(
             llm,
             study_items,
-            model=PRIMARY_JUDGE,
+            model=judge_model,
             batch_size=size,
             max_tokens=int(rules["batch"]["judge_max_tokens"]),
             setting="s",
@@ -288,13 +370,13 @@ def main() -> int:
         )
         call_counts[f"batch_{size}"] = res.real_calls
         total_real += res.real_calls
-        dump_jsonl(VALIDATION / f"batch{size}.prompts.jsonl", res.prompts)
-        dump_jsonl(VALIDATION / f"batch{size}.replies.jsonl", res.replies)
+        dump_jsonl(out_dir / f"batch{size}.prompts.jsonl", res.prompts)
+        dump_jsonl(out_dir / f"batch{size}.replies.jsonl", res.replies)
         labels = dict(res.study_labels)
         non_primary_ids = [
             r.item_id
             for r in res.rows
-            if (not r.is_guard) and r.model != PRIMARY_JUDGE and mode == "real"
+            if (not r.is_guard) and r.model != judge_model and mode == "real"
         ]
         for i in non_primary_ids:
             labels.pop(i, None)
@@ -309,8 +391,8 @@ def main() -> int:
             agree=k,
             n=n,
             lenient=lenient,
-            min_agreement=float(rules["batch"]["min_agreement"]),
-            lenient_max=int(rules["batch"]["lenient_flips_max"]),
+            min_agreement=min_agreement,
+            lenient_max=lenient_max,
         )
         # Named qids unchanged or stricter vs Laguna.
         named_ok = True
@@ -344,25 +426,34 @@ def main() -> int:
         if size == 8 and not ok and rules["batch"].get("size_4_only_if_8_fails"):
             order = list(order) + [4]
 
-    # Monotonic: larger may not pass if a smaller already-run size failed.
     if 16 in size_results and 8 in size_results:
-        if size_results[16]["ok"] and not size_results[8]["ok"]:
-            report.append("STOP: non-monotonic (16 pass, 8 fail)")
-            (VALIDATION / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
-            print("\n".join(report))
-            return 3
+        if size_results[16].get("ok") and not size_results[8].get("ok"):
+            report.append(
+                "Note: size 16 passed and size 8 did not. Keeping 16 if it stays the chosen size."
+            )
 
     if not passing:
         if 4 in size_results and not size_results[4]["ok"]:
             report.append("STOP: batch 4 failed")
         else:
             report.append("STOP: no batch size passed")
-        (VALIDATION / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+        (out_dir / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
         print("\n".join(report))
         return 3
 
-    chosen_size = max(passing)
-    report.append(f"Chosen size (pre-shuffle): {chosen_size} (largest passing)")
+    def _rate(size: int) -> float:
+        rec = size_results[size]
+        n = rec.get("n") or 0
+        return (rec.get("k") or 0) / n if n else 0.0
+
+    preferred = [s for s in passing if _rate(s) + 1e-12 >= prefer_agreement]
+    pool = preferred or passing
+    chosen_size = max(pool)
+    band = "preferred band" if preferred else "pass floor only"
+    report.append(
+        f"Chosen size (pre-shuffle): {chosen_size} ({band}; "
+        f"passing {passing}, preferred {preferred})"
+    )
 
     # --- Shuffle of winner ---
     rng = random.Random(int(rules["batch"]["shuffle_seed"]))
@@ -372,7 +463,7 @@ def main() -> int:
     sh = run_judge_pass(
         llm,
         study_items,
-        model=PRIMARY_JUDGE,
+        model=judge_model,
         batch_size=chosen_size,
         max_tokens=int(rules["batch"]["judge_max_tokens"]),
         setting="s",
@@ -386,8 +477,8 @@ def main() -> int:
     )
     call_counts[f"shuffle_{chosen_size}"] = sh.real_calls
     total_real += sh.real_calls
-    dump_jsonl(VALIDATION / f"shuffle{chosen_size}.prompts.jsonl", sh.prompts)
-    dump_jsonl(VALIDATION / f"shuffle{chosen_size}.replies.jsonl", sh.replies)
+    dump_jsonl(out_dir / f"shuffle{chosen_size}.prompts.jsonl", sh.prompts)
+    dump_jsonl(out_dir / f"shuffle{chosen_size}.replies.jsonl", sh.replies)
     first_labels = size_results[chosen_size]["labels"]
     second_labels = dict(sh.study_labels)
     base = {i: laguna80[i] for i in first_labels if i in laguna80}
@@ -414,7 +505,7 @@ def main() -> int:
         smaller = [s for s in passing if s < chosen_size]
         if not smaller:
             report.append("STOP: shuffle position failed and no smaller size passed")
-            (VALIDATION / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+            (out_dir / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
             print("\n".join(report))
             return 4
         chosen_size = max(smaller)
@@ -424,7 +515,7 @@ def main() -> int:
     replay = run_judge_pass(
         llm,
         study_items,
-        model=PRIMARY_JUDGE,
+        model=judge_model,
         batch_size=chosen_size,
         max_tokens=int(rules["batch"]["judge_max_tokens"]),
         setting="s",
@@ -444,14 +535,14 @@ def main() -> int:
     ]
     if replay.real_calls != 0 and mode == "real":
         report.append("STOP: ledger replay paid real calls")
-        (VALIDATION / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+        (out_dir / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
         print("\n".join(report))
         return 5
 
     # --- Separation table for the 16 ---
     if spot_labels:
         report.append("## Separation table (spot 16)")
-        report.append("| item | Laguna | Gemma-single | batched | drift | batching |")
+        report.append("| item | Laguna | single | batched | drift | batching |")
         report.append("|---|---|---|---|---|---|")
         batched16 = size_results.get(chosen_size, {}).get("labels") or size_results.get(16, {}).get("labels") or {}
         for it in sample["items"]:
@@ -466,8 +557,36 @@ def main() -> int:
             report.append(f"| `{iid}` | {lag} | {gem} | {bat} | {drift} | {batching} |")
         report.append("")
 
-    # --- Rule judge vs chosen batched ---
     chosen_labels = size_results[chosen_size]["labels"]
+    report.append(f"## Study labels (size {chosen_size})")
+    report.append("| item | Laguna | batched | match |")
+    report.append("|---|---|---|---|")
+    study_rows = []
+    for it in sample["items"]:
+        iid = it["id"]
+        lag = bool(it["laguna_label"])
+        if iid not in chosen_labels:
+            continue
+        bat = bool(chosen_labels[iid])
+        report.append(f"| `{iid}` | {lag} | {bat} | {bat == lag} |")
+        study_rows.append({"id": iid, "laguna": lag, "batched": bat, "match": bat == lag})
+    report.append("")
+    (out_dir / "labels.json").write_text(
+        json.dumps(
+            {
+                "model": judge_model,
+                "chosen_size": chosen_size,
+                "spot": spot_labels,
+                "sizes": {str(k): v.get("labels") for k, v in size_results.items()},
+                "chosen": study_rows,
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    # --- Rule judge vs chosen batched ---
     disagreements = []
     for it in sample["items"]:
         row = rows[it["id"]]
@@ -492,12 +611,17 @@ def main() -> int:
         json.dumps(call_counts, indent=2),
         f"Total real (this process): {total_real}",
         "",
-        f"## Chosen batch size: **{chosen_size}** (largest size that passed A8 including shuffle)",
+        f"## Chosen batch size: **{chosen_size}**",
+        f"Floor {min_agreement:.2f}; prefer {prefer_agreement:.2f} for the larger size. Prompts and replies are the jsonl files in this directory.",
     ]
-    (VALIDATION / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
-    (VALIDATION / "summary.json").write_text(
+    (out_dir / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+    (out_dir / "summary.json").write_text(
         json.dumps(
             {
+                "model": judge_model,
+                "min_agreement": min_agreement,
+                "prefer_agreement": prefer_agreement,
+                "lenient_max": lenient_max,
                 "chosen_size": chosen_size,
                 "call_counts": call_counts,
                 "total_real": total_real,

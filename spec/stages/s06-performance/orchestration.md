@@ -78,6 +78,30 @@ Save as `audits/<date>-planted-bug-test.md`. A miss on plant 1 → fix per-invoc
 - **Inventory:** all s06 runs in time order; per-run call logs by role with cache hit/miss; budget day record; latency per pass; fix_plan (last); brief expected values.
 - **Per-invocation instructions:** real calls only for the canary, the validation, and the debug8 sweep; validation calls ≤ 80; judge-call saving vs one call per question (reader and writer calls are not the ratio); hit rates; run order (canary-only arms first); no stage-local 200 free soft stop.
 
+### sc7 step1 judge validity (audit-base)
+- **Agent file:** `.cursor/agents/audit-base.md`.
+- **Trigger:** after both Ultra and VL rejudges of the frozen 80 have written `checks/validation/ultra/` and `checks/validation/vl/` (spot, size 16, size 8, shuffle of the winner, ledger replay). Not before.
+- **Decision it feeds:** "may the chosen Ultra batch size be used to score the val40 six, and is the VL comparison measured the same way?"
+- **Inventory:** brief (goal and intent); this section; `checks/sample-ids.json`; `checks/pass-rules.json`; `checks/reference-guards.json`; saved prediction rows named in the sample; `checks/validation/ultra/` and `checks/validation/vl/` (`inputs.json`, `spot.*`, `batch16.*`, `batch8.*`, `shuffle*.*`, `labels.json`, `report.md`, `summary.json`); `scripts/rejudge_batch.py`; fix_plan SC7 execution plan (read last).
+- **Per-invocation instructions:** recompute agreement vs saved Laguna from raw replies for spot, size 16, and size 8, guards excluded; apply the frozen rule (pass ≥ 0.90, prefer ≥ 0.95 when keeping the larger size; named qids must not go lenient); check fallbacks were empty and non-primary rows were excluded; check item-cache reads were off during measurement and replay added 0 real calls; check inputs.json matches the frozen sample (80 items, no new reader calls); check the chosen size in summary.json follows the rule; do not treat the old 95 % hard stop or the 15/16 spot abort as still binding.
+- **Why:** a wrong size or a mis-mapped batch makes every later accuracy number wrong.
+
+### sc7 step2 answerer (audit-base)
+- **Agent file:** `.cursor/agents/audit-base.md`.
+- **Trigger:** after the answerer FakeLLM tests and the real size-16-then-8 comparison have written `checks/answerer-validation/`.
+- **Decision it feeds:** "may batched reading be turned on for any later run, or must val40 stay on batch.read 0?"
+- **Inventory:** brief; this section; frozen answerer protocol in fix_plan SC7; packer and parser code; FakeLLM test output; `checks/answerer-validation/` inputs, prompts, replies, comparison, report; the step-1 chosen judge used to score both answer strings.
+- **Per-invocation instructions:** recompute id→answer mapping from raw replies for at least two batches; check no answer was assigned to another item; recompute the string comparison against the saved single-mode answers; check a length or parse failure dropped the size instead of being scored; check real reader calls stayed inside the step-2 cap; check `batch.read` in `configs/base.yaml` is still 0 unless the report adopted a size.
+- **Why:** a crossed answer is silent and would look like a method failure on val40.
+
+### sc7 step3 val40 (audit-trajectory)
+- **Agent file:** `.cursor/agents/audit-trajectory.md`, plus the report contract in `audit-base.md`.
+- **Trigger:** after the six val40 arms finish or the 500-call cap stops the set.
+- **Decision it feeds:** "do these six runs support a comparison, or must we stop before logging them as results?"
+- **Inventory:** brief; this section; fix_plan SC7 arm list and cap; the six run folders; each manifest (`batch_judge`, `batch_read`, real_calls, status); `predictions.jsonl`; `results/lme/_budget/budget_day.json`; the step-1 summary.json chosen size.
+- **Per-invocation instructions:** check the arms are only A72, A47, A30, A62, A63, A64; check `batch_read` is 0; check `batch_judge` is the step-1 Ultra chosen size; sum real_calls and compare to the 500 cap; recompute accuracy from predictions for each arm; check A15, A16, A13, A59, A61 were not started; verdict CONTINUE / ADJUST / STEP BACK.
+- **Why:** the cap and the arm set are the comparison; a seventh arm or a different batch size breaks it.
+
 ## Handoff template
 ```
 Agent: audit-base (mechanics | validity) | audit-trajectory

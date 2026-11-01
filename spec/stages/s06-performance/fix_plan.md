@@ -48,3 +48,79 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 | SC4 | 2026-11-01 | (superseded by SC5) Briefly used VL as judge with Ultra reader while Gemma was 429. | Chat then revised. | done |
 | SC5 | 2026-11-01 | (superseded by SC6) Brief Gemma→Ultra-last attempt. | Chat revised. | done |
 | SC6 | 2026-11-01 | **VL** = primary reader/writer. **Ultra free** = primary judge (paid Ultra fallback). Gemma out of the chain. Soft-cap unfinished batched debug8 continues; do not re-run arms already finished. | Chat: Gemma doesn't work; Ultra primary judge; VL primary executor. | done |
+| SC7 | 2026-11-01 | Judge-quality rejudge of the frozen 80 (no new reader calls). Ultra first, then VL, each size 16 then 8 (4 only if 8 fails). Pass = agreement with saved Laguna ≥ 90 % (95 % preferred when picking the larger size). Artifacts under `checks/validation/ultra/` and `checks/validation/vl/`. Answerer batching is the same shape after the judge size is chosen: frozen reader prompts, size 16 then 8, compare answers, then score with the winning judge. Val40 batched, cap 500 calls, arms **A72, A47, A30, A62, A63, A64**. Not A59/A61. Not A15/A16/A13. A00–A46 stay out except A30. Fresh read-only sub-agent audit after each of the three steps. | Chat confirmed 2026-11-01. Procedure frozen in the section below before any SC7 call. | frozen |
+
+## SC7 execution plan (frozen 2026-11-01)
+
+This section wins over `plan.md` and over the earlier s06 validation order for the work below. Do not change the arm list, the pass numbers, or the caps after the first real SC7 call. A change is a new fix_plan row written before the next call.
+
+Confirmed from chat: the omission of A00–A46 was deliberate. Those arms exist (debug8 runs 0 through 46). s06 was scoped to s04 method cards, not a re-sweep of every early hybrid tweak. Most of A00–A46 sit at 0.625. The 0.75 Laguna cluster is A03, A29, A30, A31, A33, A47, A59, A61, A62, A63, A64, A72. A30 is the one early arm kept, because it adds query decomposition. A59 and A61 are left out because a val40 of either is hundreds of writer calls. A15, A16, and A13 stay out.
+
+### Order
+1. Judge rejudge (Ultra, then VL). No new reader calls.
+2. Fresh read-only audit of step 1 (`orchestration.md` section `sc7 step1 judge validity`). No step-2 real reader calls while a BLOCKING issue is open.
+3. Answerer batching: tests first, then one real comparison at 16 then 8.
+4. Fresh read-only audit of step 2 (`sc7 step2 answerer`). Val40 does not turn `batch.read` on unless this audit is TRUSTWORTHY or WITH CAVEATS and no BLOCKING issue is open.
+5. Val40 on the six arms, batched judge only, cap 500.
+6. Fresh read-only audit of step 3 (`sc7 step3 val40`).
+
+Each audit is a new `generalPurpose` sub-agent, model inherit, read-only, no API calls. Handoff is pointers only (no executor conclusions). Save the report verbatim to `audits/<YYYY-MM-DD>-<name>-r<n>.md` with a `sha256:` line of the body. Each issue becomes CONFIRMED or REFUTED in this file before the next step's real calls. Cap 3 rounds, then stop for a human. Never reuse an auditor across rounds.
+
+A60 (`results/lme/A60/20261101_104808`) keeps running. Do not start a second continue-driver. The VL rejudge waits until that run has a manifest, because both use the VL free route. The Ultra rejudge may run beside it.
+
+### Step 1 — judge batch quality
+Driver: `scripts/rejudge_batch.py`. Sample: `checks/sample-ids.json` (80 saved answers). Guards from `checks/reference-guards.json`, outside the 80. Fallbacks empty. Item-cache reads off during spot, both sizes, and the shuffle. One shuffle of the winner, seed 42. Ledger replay of the winner must add 0 real calls.
+
+```
+uv run python scripts/rejudge_batch.py \
+  --model nvidia/nemotron-3-ultra-550b-a55b:free \
+  --out spec/stages/s06-performance/checks/validation/ultra \
+  --min-agreement 0.90 --prefer-agreement 0.95 --lenient-max 12 \
+  --call-stop 120 --spot-max-tokens 64 --max-calls 120
+```
+
+Then the same command with `--model nvidia/nemotron-3.5-super-vl:free` and `--out spec/stages/s06-performance/checks/validation/vl`.
+
+Sizes: 16, then 8. Size 4 only if 8 fails the floor. A size passes when agreement with saved Laguna is ≥ 0.90, guards pass, and none of the named qids (`6456829e`, `a89d7624`, `370a8ff4`, `0a995998`) flip lenient. If any passing size is ≥ 0.95, choose the largest such size; otherwise choose the largest size that passed the floor. A spot under 15/16 is recorded and the batch sweep still runs, so model drift and batching stay separable. The old 95 % hard stop and the spot abort are not binding.
+
+Artifacts in each out dir: `inputs.json` (question, gold, answer, saved Laguna label), `spot.prompts.jsonl`, `spot.replies.jsonl`, `batch16.*`, `batch8.*`, `shuffle*.*`, `labels.json`, `report.md`, `summary.json`.
+
+Call budget: about 16 spot + 5 (size 16) + 10 (size 8) + one shuffle, so about 36–50 real calls per model, plus a repair if a reply lacks ids. Stop that model at 120. These calls are not part of the val40 500. Do not write `budget_day.json` from this driver while A60 can still `add_calls`; record `total_real` in `summary.json` and add it to the day file after A60's manifest exists.
+
+Live judge stays Ultra (SC6). Live `batch.judge` becomes Ultra's chosen size after the step-1 audit. If Ultra misses the 0.90 floor and VL passes, stop and record it. Do not switch the live judge to VL in that case.
+
+### Step 2 — answerer batching
+`batch.read` is 0 and the packer is not wired. Build it only after the step-1 audit.
+
+Protocol, frozen now:
+- Select frozen reader prompts from saved successful runs of A72 (`20261030_230800`) and A47 (`20261030_231155`), debug8 questions only. No new questions, no val40 reads in this step.
+- Pack the prompts, require one answer line per item id, parse id → answer.
+- Try size 16, then 8. A length error or a parse failure drops that size. It is not scored.
+- Compare batched answer strings to the saved single-mode answers (exact, then whitespace-normalized).
+- Score both strings with the step-1 Ultra judge at the chosen size, reading the item ledger when the blob matches.
+- Persist under `checks/answerer-validation/`: inputs, prompts, replies, comparison, `report.md`.
+- FakeLLM tests before any real call.
+- Real cap: 4 reader calls. The intended spend is two calls: one packed call of 16 frozen prompts, then one packed call of 8. A length or parse failure drops that size and is not scored. The extra two calls are repair headroom only. Within-method writer batching stays out of this stage.
+- `configs/base.yaml` `batch.read` stays 0 unless the step-2 audit accepts a size.
+
+### Step 3 — six val40 arms
+Start only after the step-1 audit accepts a judge size, and after A60 has a manifest. `batch.read` stays 0 even if step 2 is still open. `batch.judge` is the Ultra size from step 1. `read_item_cache` stays false.
+
+Arms, cheap first: **A72, A47, A62, A64, A63, A30**. Set `sets/val40.json` (40 ids).
+
+Estimates using each val40 question's session count (40 questions, 42–55 sessions), then replacing 40 single judge calls with `ceil(40/size)`:
+
+| arm | lever | single | batch 8 | batch 16 |
+|---|---|---:|---:|---:|
+| A72 | hybrid baseline | 80 | 45 | 43 |
+| A47 | dense store | 80 | 45 | 43 |
+| A62 | temporal answer | 80 | 45 | 43 |
+| A64 | abstention | 80 | 45 | 43 |
+| A63 | enumerate-count | 80 | 45 | 43 |
+| A30 | query decomposition | 120 | 85 | 83 |
+| sum | | 520 | 310 | 298 |
+
+The estimator counts one read per question except self-consistency. Temporal, aggregate, and calibration answers may run a little over that. Headroom to 500 covers it. Before starting an arm, if the running total plus that arm's estimate would exceed 500, do not start it. Not in this set: A59, A61, A15, A16, A13, and the rest of A00–A46.
+
+### Not in this plan
+Gemma. Re-running A00–A46 on debug8. Within-method writer batching. A parallel driver. Changing the six after the first val40 arm has started.
