@@ -7,7 +7,8 @@ Where this file and `plan.md` disagree, this file wins.
 - [done] Prep and unit tests. `checks/prep.json`: SHA256 ok, 0 span mismatches, 544/544 Russian passages located, 8 duplicate passages, 45 short docs, grid-fit 0.3757 / 0.583 / 0.7674. Splits written.
 - [done] v1a scoring and both v1a audits. Gate stays outside ±1 on four cells; the reference is the harness reference, not the field guide.
 - [done] Prefix probe. `checks/dense-prefix.json`: one query and one passage, dim 1024, prefix not doubled, cosine 0.7455, 0 LLM calls. D3/D4 val80 scoring started after that.
-- [done] Harness baseline accepted; D6 split; debug16 side-by-side; debug16 audit TRUSTWORTHY WITH CAVEATS; inspect tops fixed to full mini; predictions labeled/deduped; confirm200 on D6-short / D6-route / B1-2000 (+ reference). v1b not started — stop for human review.
+- [done] Harness baseline accepted; D6 split; debug16 side-by-side; debug16 audit TRUSTWORTHY WITH CAVEATS; inspect tops fixed to full mini; predictions labeled/deduped; confirm200 on D6-short / D6-route / B1-2000 (+ reference).
+- [open] Wave 2 (0 LLM) justified by reference EN shared-index classes FC4=25 FC2=24 FC5=8 FC6=6 FC9=15 FC3=0: enable B5/B6 (FC4), D5/E2 (FC2), F1 (FC5/FC6), B4/G2/G3/G4 (FC9). Score val80 → results audit → confirm200 winners. Then v1b code + FakeLLM/EVREC/proxy + 1 Gemma canary/method (≤300), no batched-judge sweeps until s06 validates. Audits: base after v1b mechanics; results after wave2 and v1b; trajectory at close.
 
 ## Deviations
 | ID | Date | What | Why / evidence | Status |

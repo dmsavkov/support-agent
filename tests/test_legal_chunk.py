@@ -26,6 +26,18 @@ def test_clause_span_includes_the_heading():
     assert path_at(headings, text.index("The price"))[-1] == "1.2 Price"
 
 
+def test_sentence_and_parent_kinds():
+    from legal.chunk import make_chunks
+
+    text = "First sentence here. Second sentence follows. Third one ends."
+    sent = make_chunks("a.txt", text, "A", {"kind": "sentence", "size": 2, "overlap": 0}, "none")
+    assert sent
+    assert all(chunk.end <= len(text) for chunk in sent)
+    parent = make_chunks("a.txt", text, "A", {"kind": "parent", "size": 500, "overlap": 0}, "none")
+    assert parent
+    assert all(chunk.text for chunk in parent)
+
+
 def test_prefix_does_not_move_the_raw_span():
     text = "ARTICLE I\nBody of the article is long enough."
     chunks = make_chunks("doc.txt", text, "Merger", {"kind": "fixed", "size": 500, "overlap": 0}, "both")

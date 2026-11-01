@@ -297,6 +297,9 @@ def arm_main(arm: str, split: str, lang: str) -> int:
 
 EN_WAVE = ("reference", "B3-2000", "C1-path", "B1-1000", "B1-2000", "B2-500", "D6-route", "D6-short")
 RU_WAVE = EN_WAVE + ("D2-raw", "D2-lemma")
+# Cheap lexical arms first; D5 downloads MiniLM; B6 embeds every sentence.
+EN_WAVE2 = ("B4-sent", "B5-parent", "E2-template", "F1-xref", "G2-budget", "G3-mmr", "G4-trim", "D5-minilm", "B6-semantic")
+RU_WAVE2 = ("B4-sent", "B5-parent", "E2-template", "F1-xref", "G2-budget", "G3-mmr", "G4-trim", "B6-semantic")
 
 
 def _one(arm: str, split: str, lang: str, loaded) -> dict:
@@ -351,10 +354,56 @@ def wave(split: str = "val80") -> int:
     return 0
 
 
+def wave2(split: str = "val80") -> int:
+    """Wave-2 arms justified by reference class counts. 0 LLM calls."""
+    if not data_present():
+        print("data/legal is missing", file=sys.stderr)
+        return 1
+    loaded = load()
+    lines = [
+        "# Wave-2",
+        "",
+        "Justified by reference EN shared-index val80 classes: FC4=25, FC2=24, FC5=8, FC6=6, FC9=15, FC3=0.",
+        "B5/B6→FC4; D5/E2→FC2; F1→FC5/FC6; B4/G2/G3/G4→FC9. D5 is English-only. 0 LLM calls.",
+        "",
+        "| Arm | Lang | privacy | contractnli | maud | cuad | all |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    store = {}
+    for lang, names in (("en", EN_WAVE2), ("ru", RU_WAVE2)):
+        for name in names:
+            if ARMS[name]["status"] != "ready":
+                continue
+            # Skip arms that already have a results folder for this split/lang.
+            existing = sorted((RESULTS / name / lang / split).glob("*/metrics.json")) if (RESULTS / name / lang / split).exists() else []
+            if existing:
+                summary = json.loads(existing[-1].read_text(encoding="utf-8"))["summary"]
+                print(f"reuse {name} {lang} {existing[-1].parent}", flush=True)
+            else:
+                summary = _one(name, split, lang, loaded)
+            store[f"{lang}:{name}"] = summary
+
+            def cell(source: str, summary=summary) -> str:
+                row = summary.get(source)
+                return "" if row is None else f"{row['recall_at_64']:.1f}"
+
+            lines.append(
+                f"| {name} | {lang} | {cell('privacy_qa')} | {cell('contractnli')} | {cell('maud')} | {cell('cuad')} | {cell('all')} |"
+            )
+            print(lines[-1], flush=True)
+    text = "\n".join(lines) + "\n"
+    CHECKS.mkdir(parents=True, exist_ok=True)
+    (CHECKS / "wave2.md").write_text(text, encoding="utf-8")
+    (CHECKS / "wave2.json").write_text(json.dumps(store, indent=2) + "\n", encoding="utf-8")
+    print(text)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--gate", action="store_true")
     parser.add_argument("--wave", action="store_true")
+    parser.add_argument("--wave2", action="store_true")
     parser.add_argument("--dense", action="store_true")
     parser.add_argument("--arm", default="reference")
     parser.add_argument("--split", default="val80")
@@ -364,6 +413,8 @@ def main(argv: list[str] | None = None) -> int:
         return gate()
     if args.wave:
         return wave(args.split)
+    if args.wave2:
+        return wave2(args.split)
     if args.dense:
         from legal.dense_wave import main as dense_main
 

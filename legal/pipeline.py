@@ -45,6 +45,20 @@ def _question_parts(text: str) -> tuple[str, str]:
     return left.strip(), right or text
 
 
+def _query_text(query: Query, arm: dict, definitions) -> str:
+    mode = arm["query"]
+    if mode == "raw":
+        return query.text
+    if mode == "short":
+        _hint, short = _question_parts(query.text)
+        return short
+    if mode == "template":
+        from legal.templates import expand_query
+
+        return expand_query(query.text, definitions)
+    raise ValueError(f"query mode {mode!r} is not built")
+
+
 def retrieve(
     chunks: list[Chunk],
     queries: list[Query],
@@ -56,19 +70,71 @@ def retrieve(
     retriever = arm["retriever"]
     if retriever not in {"bm25", "dense-e5", "hybrid-e5"}:
         raise ValueError(f"retriever {retriever!r} is not built")
-    if arm["rerank"] != "none" or arm["assemble"] != "topk" or arm["expand"] != "none":
-        raise ValueError("that factor is registered and not built yet")
-    if arm["query"] not in {"raw", "short"}:
+    if arm["query"] not in {"raw", "short", "template"}:
         raise ValueError(f"query mode {arm['query']!r} is not built")
     if arm["query"] == "short" and arm["route"] == "none":
         raise ValueError("query=short is only built for a routed arm")
+    if arm["rerank"] not in {"none", "minilm"}:
+        raise ValueError(f"rerank {arm['rerank']!r} is not built")
+    if arm["assemble"] not in {"topk", "mmr", "budget", "trim"}:
+        raise ValueError(f"assemble {arm['assemble']!r} is not built")
+    if arm["expand"] not in {"none", "xref1"}:
+        raise ValueError(f"expand {arm['expand']!r} is not built")
+
+    documents = documents or {}
+    definitions = []
+    if arm["query"] == "template":
+        from legal.terms import definitions_for
+
+        definitions = definitions_for(documents)
+
+    # Pull a wider pool when a later stage will cut or reorder.
+    pool = 100 if arm["rerank"] != "none" or arm["assemble"] != "topk" or arm["expand"] != "none" else k
     stem = Stemmer(arm["stem"], lang)
-    if arm["route"] == "none" and retriever == "bm25":
-        index = BM25Index(chunks, stem)
-        return {query.qid: index.query(query.text, k) for query in queries}
+
     if arm["route"] != "none" and retriever == "bm25":
-        return _routed(chunks, queries, stem, arm["route"], arm["query"], k, documents or {})
-    return _dense(chunks, queries, arm, lang, k)
+        # Routed arms keep their own query-mode handling.
+        base = _routed(chunks, queries, stem, arm["route"], arm["query"], pool, documents)
+    elif arm["route"] == "none" and retriever == "bm25":
+        index = BM25Index(chunks, stem)
+        base = {}
+        for query in queries:
+            text = _query_text(query, arm, definitions)
+            base[query.qid] = index.query(text, pool)
+    else:
+        base = _dense(chunks, queries, arm, lang, pool)
+
+    from legal.paths import REPO
+
+    cache = REPO / "cache" / "legal" / "rerank"
+    out: dict[str, list[tuple[Chunk, float]]] = {}
+    for query in queries:
+        ranked = list(base.get(query.qid, []))
+        qtext = _query_text(query, arm, definitions)
+        if arm["expand"] == "xref1":
+            from legal.xref import expand_xref
+
+            ranked = expand_xref(ranked, documents, chunks, hops=1, max_add=4)
+        if arm["rerank"] == "minilm":
+            from legal.rerank import rerank_minilm
+
+            ranked = rerank_minilm(qtext, ranked, cache, candidates=50, keep=pool)
+        if arm["assemble"] == "mmr":
+            from legal.assemble import mmr
+
+            ranked = mmr(ranked, k=k, lam=0.7)
+        elif arm["assemble"] == "budget":
+            from legal.assemble import budget_tokens
+
+            ranked = budget_tokens(ranked, budget=2000)[:k]
+        elif arm["assemble"] == "trim":
+            from legal.assemble import trim_sentences
+
+            ranked = trim_sentences(ranked, qtext, k=k, stem=stem)
+        else:
+            ranked = ranked[:k]
+        out[query.qid] = ranked[:k]
+    return out
 
 
 def _routed(

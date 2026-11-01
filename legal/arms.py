@@ -72,16 +72,17 @@ ARMS: dict[str, dict] = {
     "D4-rrf": _arm("reference", "retriever", "ready", ["FC2"], "both", retriever="hybrid-e5"),
     "D2-raw": _arm("reference", "stem", "ready", ["FC7"], "ru", stem="raw"),
     "D2-lemma": _arm("reference", "stem", "ready", ["FC7"], "ru", stem="lemma"),
-    # Wave 2: registered, not run until the reference class counts still show the class.
-    "D5-minilm": _arm("reference", "rerank", "held", ["FC3", "FC2"], "en", rerank="minilm"),
-    "E2-template": _arm("reference", "query", "held", ["FC2", "FC6"], "both", query="template"),
-    "F1-xref": _arm("reference", "expand", "held", ["FC5", "FC6"], "both", expand="xref1"),
-    "G3-mmr": _arm("reference", "assemble", "held", ["FC3", "FC9"], "both", assemble="mmr"),
-    "B4-sent": _arm("reference", "chunk", "held", ["FC9"], "both", chunk={"kind": "sentence", "size": 3, "overlap": 0}),
-    "B5-parent": _arm("reference", "chunk", "held", ["FC4"], "both", chunk={"kind": "parent", "size": 500, "overlap": 0}),
-    "B6-semantic": _arm("reference", "chunk", "held", ["FC4"], "both", chunk={"kind": "semantic", "size": 500, "overlap": 0}),
-    "G2-budget": _arm("reference", "assemble", "held", ["FC9"], "both", assemble="budget"),
-    "G4-trim": _arm("reference", "assemble", "held", ["FC9"], "both", assemble="trim"),
+    # Wave 2: enabled when reference class counts still show the target class.
+    # Reference EN shared-index val80: FC4=25, FC2=24, FC5=8, FC6=6, FC9=15, FC3=0.
+    "D5-minilm": _arm("reference", "rerank", "ready", ["FC3", "FC2"], "en", rerank="minilm"),
+    "E2-template": _arm("reference", "query", "ready", ["FC2", "FC6"], "both", query="template"),
+    "F1-xref": _arm("reference", "expand", "ready", ["FC5", "FC6"], "both", expand="xref1"),
+    "G3-mmr": _arm("reference", "assemble", "ready", ["FC3", "FC9"], "both", assemble="mmr"),
+    "B4-sent": _arm("reference", "chunk", "ready", ["FC9"], "both", chunk={"kind": "sentence", "size": 3, "overlap": 0}),
+    "B5-parent": _arm("reference", "chunk", "ready", ["FC4"], "both", chunk={"kind": "parent", "size": 500, "overlap": 0}),
+    "B6-semantic": _arm("reference", "chunk", "ready", ["FC4"], "both", chunk={"kind": "semantic", "size": 500, "overlap": 0}),
+    "G2-budget": _arm("reference", "assemble", "ready", ["FC9"], "both", assemble="budget"),
+    "G4-trim": _arm("reference", "assemble", "ready", ["FC9"], "both", assemble="trim"),
 }
 
 
