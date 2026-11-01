@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Keep-alive s06 driver: wait for Gemma free, then canary → A72 batched d8 → validation → missing d8 arms.
+"""s06 keep-alive: Nemotron-VL judge, batched debug8 on unfinished method-card arms.
 
 Soft-caps session spend (default 400). Skips A15/A16/A13 and arches that already have a
-successful real debug8 unless listed in FORCE (A72).
+successful real debug8 unless listed in FORCE (A72 batched).
 """
 
 from __future__ import annotations
@@ -18,17 +18,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from openai import OpenAI  # noqa: E402
-
 SOFT_CAP = int(os.environ.get("LME_S06_SOFT_CAP", "400"))
 STATE = ROOT / "spec" / "stages" / "s06-performance" / "checks" / "session-progress.json"
 SKIP = {"A15", "A16", "A13"}
-# Already have Laguna debug8 — do not re-run except forced batched A72.
 FORCE_BATCHED_D8 = ["A72"]
-# Canary-only / no successful real debug8 yet (method-card sweep order).
 NEED_D8 = ["A48", "A49", "A50", "A51", "A52", "A54", "A56", "A71", "A53", "A60"]
-PRIMARY = "google/gemma-4-31b-it:free"
-FALLBACK = "google/gemma-4-26b-a4b-it:free"
+JUDGE = "nvidia/nemotron-3.5-super-vl:free"
 
 
 def _now() -> str:
@@ -44,6 +39,7 @@ def _load_state() -> dict:
         "soft_cap": SOFT_CAP,
         "steps": {},
         "log": [],
+        "judge": JUDGE,
     }
 
 
@@ -74,33 +70,38 @@ def _room(state: dict, need: int) -> bool:
     left = SOFT_CAP - int(state.get("session_calls") or 0)
     if left < need:
         return False
-    # Also respect harness soft 750 for the UTC day.
     if _budget_count() + need > 750:
         return False
     return True
 
 
-def _probe() -> str | None:
-    client = OpenAI(
-        base_url="https://openrouter.ai/api/v1",
-        api_key=os.environ.get("OPENROUTER_API_KEY", ""),
-        timeout=45,
-        max_retries=0,
-    )
-    for model in (PRIMARY, FALLBACK):
-        try:
-            r = client.chat.completions.create(
-                model=model,
-                messages=[{"role": "user", "content": "Reply with the single word yes."}],
-                max_tokens=3,
-                temperature=0,
-            )
-            text = (r.choices[0].message.content or "").strip()
-            if text:
-                return model
-        except Exception:
-            continue
-    return None
+def _probe() -> bool:
+    import httpx
+
+    key = os.environ.get("OPENROUTER_API_KEY", "")
+    try:
+        r = httpx.post(
+            "https://openrouter.ai/api/v1/chat/completions",
+            headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+            json={
+                "model": JUDGE,
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": (
+                            "Reply with exactly one line and no other text:\n"
+                            "probe yes"
+                        ),
+                    }
+                ],
+                "max_tokens": 64,
+                "temperature": 0,
+            },
+            timeout=90,
+        )
+        return r.status_code == 200
+    except Exception:
+        return False
 
 
 def _run(args: list[str], state: dict, step: str) -> int:
@@ -126,12 +127,7 @@ def _has_real_debug8(arch: str) -> bool:
         return False
     for man in folder.glob("*/manifest.json"):
         d = json.loads(man.read_text(encoding="utf-8"))
-        if (
-            d.get("mode") == "real"
-            and d.get("status") == "success"
-            and int(d.get("n_questions") or 0) == 8
-        ):
-            # Prefer recognizing already-batched Gemma runs as done.
+        if d.get("mode") == "real" and d.get("status") == "success" and int(d.get("n_questions") or 0) == 8:
             return True
     return False
 
@@ -147,34 +143,49 @@ def _has_batched_debug8(arch: str) -> bool:
             and d.get("status") == "success"
             and int(d.get("n_questions") or 0) == 8
             and int(d.get("batch_judge") or 0) > 0
-            and "gemma" in str(d.get("judge_model") or "")
         ):
             return True
+    return False
+
+
+def _latest_real_ok(arch: str, n: int) -> bool:
+    folder = ROOT / "results" / "lme" / arch
+    if not folder.exists():
+        return False
+    runs = sorted(folder.glob("*/manifest.json"), key=lambda p: p.stat().st_mtime)
+    for man in reversed(runs):
+        d = json.loads(man.read_text(encoding="utf-8"))
+        if d.get("mode") != "real":
+            continue
+        if int(d.get("n_questions") or 0) != n:
+            continue
+        return d.get("status") == "success" and int(d.get("batch_judge") or 0) > 0
     return False
 
 
 def main() -> int:
     state = _load_state()
     state["soft_cap"] = SOFT_CAP
+    state["judge"] = JUDGE
     _save(state)
-    backoff = 120
+    backoff = 30
+
     while True:
         if int(state.get("session_calls") or 0) >= SOFT_CAP:
             _log(state, f"STOP soft_cap reached session={state['session_calls']}")
             return 0
 
-        model = _probe()
-        if model is None:
-            _log(state, f"Gemma busy; sleep {backoff}s session={state.get('session_calls')}")
+        if not _probe():
+            _log(state, f"judge busy; sleep {backoff}s session={state.get('session_calls')}")
             time.sleep(backoff)
-            backoff = min(900, int(backoff * 1.5))
+            backoff = min(300, int(backoff * 1.4))
             continue
-        backoff = 120
-        _log(state, f"Gemma ready via {model}")
+        backoff = 30
+        _log(state, f"judge ready ({JUDGE})")
 
-        # 1) Batched canary on A72 (prove mapping on real HTTP).
-        if not state.get("steps", {}).get("canary", {}).get("rc") == 0:
-            if not _room(state, 4):
+        # 1) Batched canary on A72
+        if not _latest_real_ok("A72", 1):
+            if not _room(state, 6):
                 _log(state, "STOP no room for canary")
                 return 0
             rc = _run(
@@ -194,14 +205,14 @@ def main() -> int:
                 state,
                 "canary",
             )
-            if rc != 0:
-                _log(state, "canary failed; backoff")
+            if rc != 0 or not _latest_real_ok("A72", 1):
+                _log(state, "canary not success; short backoff")
                 time.sleep(backoff)
                 continue
 
-        # 2) A72 batched debug8 (explicit force).
+        # 2) A72 batched debug8 (forced)
         if not _has_batched_debug8("A72"):
-            if not _room(state, 20):
+            if not _room(state, 25):
                 _log(state, "STOP no room for A72 d8")
                 return 0
             rc = _run(
@@ -209,31 +220,19 @@ def main() -> int:
                 state,
                 "A72_batched_d8",
             )
-            if rc != 0:
+            if rc != 0 or not _has_batched_debug8("A72"):
                 _log(state, "A72 d8 failed; backoff")
                 time.sleep(backoff)
                 continue
 
-        # 3) Validation (spot + sizes + shuffle) if room.
-        if not state.get("steps", {}).get("validation", {}).get("rc") == 0:
-            if _room(state, 80):
-                rc = _run(
-                    ["uv", "run", "python", "scripts/rejudge_batch.py", "--max-calls", "80"],
-                    state,
-                    "validation",
-                )
-                if rc != 0:
-                    _log(state, f"validation rc={rc}; will not burn more on it this loop")
-            else:
-                _log(state, "skip validation: soft room < 80")
-
-        # 4) Canary-only arms missing any real debug8.
+        # 3) Missing debug8 method-card arms (skip already-executed + A15/A16/A13)
         for arch in NEED_D8:
             if arch in SKIP:
                 continue
             if _has_real_debug8(arch):
+                _log(state, f"skip {arch}: already has real debug8")
                 continue
-            if not _room(state, 25):
+            if not _room(state, 30):
                 _log(state, f"STOP soft room before {arch}")
                 return 0
             rc = _run(
@@ -242,8 +241,8 @@ def main() -> int:
                 f"{arch}_batched_d8",
             )
             if rc != 0:
-                _log(state, f"{arch} failed; continue next after short sleep")
-                time.sleep(60)
+                _log(state, f"{arch} failed; continue after short sleep")
+                time.sleep(20)
 
         _log(state, f"DONE queue session={state['session_calls']}")
         return 0

@@ -18,6 +18,8 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 | D1 | 2026-11-01 | Runner batched judge uses config free fallbacks (31B→26B) on 429. Validation driver still passes `fallbacks=[]`. | common-traps free→free; canary1 with empty fb never left 31B. Recorded after mechanics #4. | done |
 | D2 | 2026-11-01 | Resume path pulls ledger hits before chunking so partial resumes do not re-pay finished items. | Mechanics #2; demo in `checks/kill-resume-demo.json`. | done |
 | D3 | 2026-11-01 | Runner dumps `judge-pass.prompts.jsonl` / `replies.jsonl` on batched runs. | Mechanics #3. | done |
+| D4 | 2026-11-01 | While Gemma 31B free shared pool is dead, judge primary temporarily = 26B free (31B as fallback). | Curl proved setup OK; 26B flickers open first. Revert when 31B recovers. | open |
+| D5 | 2026-11-01 | Batched parse: stronger id-line header; one repair call; single-item single-mode fallback if still bad. | Real canary got bare `yes\\nno\\nyes` → `batched_judge_missing`. | done |
 
 ## Audit verdicts
 | ID | Date | What | Why / evidence | Status |
@@ -42,3 +44,4 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 | SC1 | 2026-11-01 | Brief A5 and A7–A14, expected values, done test, decision log, and the closed OPEN items match AP1 and AP2. | The drafted brief still described the ~15-call order and an open 90 % threshold. | done |
 | SC2 | 2026-11-01 | Drop the stage-local 200/UTC-day free soft stop and `sweep-remaining.json`. Sweep every method-card arm; harness soft 750 / hard 950 only. No free soft stop unless chat turns one on. | Chat: no planned limits unless told; 200 was s05 practice, not a standing order. | done |
 | SC3 | 2026-11-01 | This continuation soft-caps free spend at ~400 (range 300–500). Skip A15/A16/A13 and already-finished Laguna debug8 re-runs except **A72 batched debug8** (explicit). Prefer proving batching (canary) then A72 batched d8, then validation, then canary-only arms without d8. Keep going without asking unless critically blocked. | Chat 2026-11-01. | done |
+| SC4 | 2026-11-01 | Judge: `nvidia/nemotron-3.5-super-vl:free`. Reader/writer: Ultra free (config forbids reader==judge). Gemma free shared-pool 429 made the planned Gemma judge unusable. Judge `max_tokens` 200 (VL reasons). Gemma-vs-Laguna validation deferred. Soft-cap unfinished-method batched debug8 continues. | Chat: use Nemotron VL as judge; run unfinished methods. | done |

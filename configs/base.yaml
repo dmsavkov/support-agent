@@ -1,6 +1,3 @@
-# Frozen defaults. An architecture file overrides only what it changes.
-# The runner merges this file under configs/archs/<id>.yaml and writes the
-# resolved copy into the run directory. Typos in keys are failures.
 schema_version: 1
 data:
   version: cleaned-2025-09
@@ -11,44 +8,31 @@ data:
 set: sets/debug8.json
 seed: 42
 budget:
-  # Floor for the per-run kill switch; the runner raises it to 1.5 × estimate.
   max_calls: 20
   daily_cap: 950
-  # Above soft_cap a day needs a human approval line in fix_plan.md and an entry
-  # in approvals_file ({"YYYY-MM-DD": cap}). Both files are committed.
   soft_cap: 750
   day_file: results/lme/_budget/budget_day.json
   approvals_file: results/lme/_budget/approvals.json
   temperature: 0
 reader:
-  # Global: primary = nemotron-3.5-super-vl:free; ultra:free when VL is slow,
-  # times out, connection fails, empty/refuses. Per-min 429 stays on same id (T18).
-  model: nvidia/nemotron-3.5-super-vl:free
-  # Keep headroom: VL and ultra free can spend tokens on hidden reasoning before ANSWER:.
+  # SC4: judge is VL, so reader must differ (config invariant).
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
   max_tokens: 1200
-  # Paid ids below are ignored unless LME_ALLOW_PAID=1. Default runs are free-only.
   fallbacks:
-    - nvidia/nemotron-3-ultra-550b-a55b:free
-    - nvidia/nemotron-3-ultra-550b-a55b
+  - nvidia/nemotron-3-ultra-550b-a55b
 writer:
-  model: nvidia/nemotron-3.5-super-vl:free
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
   max_tokens: 8000
   fallbacks:
-    - nvidia/nemotron-3-ultra-550b-a55b:free
-    - nvidia/nemotron-3-ultra-550b-a55b
+  - nvidia/nemotron-3-ultra-550b-a55b
 query:
   max_tokens: 400
-
 judge:
-  # Stage-2 judge was poolside/laguna-s-2.1:free; OpenRouter removed it
-  # (2026-10-31). Replacement (approved): Gemma 4 31B IT free.
-  # Reader/writer stay nvidia/nemotron-3.5-super-vl:free. Ultra is not the
-  # judge default. Fallback must not swap with the reader.
-  model: google/gemma-4-31b-it:free
-  max_tokens: 10
-  fallbacks:
-    - google/gemma-4-26b-a4b-it:free
-# s06: batching is a run switch. 0 = today's one-call-per-item path.
+  # SC4 (2026-11-01): Gemma free shared-pool 429 — use Nemotron VL as judge.
+  # No Ultra-free fallback: that is the reader (swap forbidden).
+  model: nvidia/nemotron-3.5-super-vl:free
+  max_tokens: 200
+  fallbacks: []
 batch:
   judge: 8
   read: 0

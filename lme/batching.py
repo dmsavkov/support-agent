@@ -13,9 +13,11 @@ from lme.judge_prompts import JUDGE_PROMPT_V, get_anscheck_prompt
 ALLOWED_JUDGE_SIZES = {0, 4, 8, 16}
 LEDGER_SCHEMA = "item-v1"
 BATCH_HEADER = (
-    "Grade each item on its own. Reply with one line per item and no other text.\n"
-    "<item-id> yes\n"
-    "<item-id> no\n"
+    "Grade each item on its own.\n"
+    "Reply with EXACTLY one line per Item block below, and no other text.\n"
+    "Each line MUST be: <item-id> yes   OR   <item-id> no\n"
+    "Use the exact item id from the Item line (example: 3d86fd0a yes).\n"
+    "Do not reply with bare yes/no. Do not add numbering, bullets, or commentary.\n"
 )
 _THINK = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 _LINE = re.compile(r"^(\S+)\s+(yes|no)$", re.IGNORECASE)

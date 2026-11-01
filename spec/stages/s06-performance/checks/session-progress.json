@@ -1,9 +1,60 @@
 {
-  "started_at": "2026-11-01T00:22:33.229136+00:00",
-  "session_calls": 0,
+  "started_at": "2026-11-01T10:29:41.663826+00:00",
+  "session_calls": 29,
   "soft_cap": 400,
-  "steps": {},
+  "judge": "nvidia/nemotron-3.5-super-vl:free",
+  "steps": {
+    "canary": {
+      "rc": 0,
+      "spent": 2,
+      "budget_after": 4,
+      "at": "2026-11-01T10:31:38.174442+00:00"
+    },
+    "A72_batched_d8": {
+      "rc": 0,
+      "spent": 9,
+      "budget_after": 13,
+      "at": "2026-11-01T10:32:54.541488+00:00"
+    },
+    "A48_batched_d8": {
+      "rc": 0,
+      "spent": 9,
+      "budget_after": 22,
+      "at": "2026-11-01T10:33:51.106195+00:00"
+    },
+    "A49_batched_d8": {
+      "rc": 0,
+      "spent": 9,
+      "budget_after": 31,
+      "at": "2026-11-01T10:35:12.916052+00:00"
+    }
+  },
   "log": [
-    "2026-11-01T00:22:33.717050+00:00 Gemma busy; sleep 120s session=0"
+    "2026-11-01T10:29:44.226498+00:00 judge ready (nvidia/nemotron-3.5-super-vl:free)",
+    "2026-11-01T10:29:44.227002+00:00 START canary: uv run python -m lme.runner --arch A72 --mode real --qid 3d86fd0a budget_before=2",
+    "2026-11-01T10:29:44.689930+00:00 END canary: rc=1 spent=0 session=0",
+    "2026-11-01T10:29:44.690080+00:00 canary not success; short backoff",
+    "2026-11-01T10:30:15.621025+00:00 judge ready (nvidia/nemotron-3.5-super-vl:free)",
+    "2026-11-01T10:30:15.621594+00:00 START canary: uv run python -m lme.runner --arch A72 --mode real --qid 3d86fd0a budget_before=2",
+    "2026-11-01T10:30:16.050155+00:00 END canary: rc=1 spent=0 session=0",
+    "2026-11-01T10:30:16.050287+00:00 canary not success; short backoff",
+    "2026-11-01T10:30:27.412643+00:00 judge ready (nvidia/nemotron-3.5-super-vl:free)",
+    "2026-11-01T10:30:27.413086+00:00 START canary: uv run python -m lme.runner --arch A72 --mode real --qid 3d86fd0a budget_before=2",
+    "2026-11-01T10:30:27.838958+00:00 END canary: rc=1 spent=0 session=0",
+    "2026-11-01T10:30:27.839090+00:00 canary not success; short backoff",
+    "2026-11-01T10:30:58.928804+00:00 judge ready (nvidia/nemotron-3.5-super-vl:free)",
+    "2026-11-01T10:30:58.929447+00:00 START canary: uv run python -m lme.runner --arch A72 --mode real --qid 3d86fd0a budget_before=2",
+    "2026-11-01T10:30:59.365895+00:00 END canary: rc=1 spent=0 session=0",
+    "2026-11-01T10:30:59.366045+00:00 canary not success; short backoff",
+    "2026-11-01T10:31:27.003169+00:00 judge ready (nvidia/nemotron-3.5-super-vl:free)",
+    "2026-11-01T10:31:27.003631+00:00 START canary: uv run python -m lme.runner --arch A72 --mode real --qid 3d86fd0a budget_before=2",
+    "2026-11-01T10:31:38.174453+00:00 END canary: rc=0 spent=2 session=2",
+    "2026-11-01T10:31:38.175188+00:00 START A72_batched_d8: uv run python -m lme.runner --arch A72 --mode real budget_before=4",
+    "2026-11-01T10:32:54.541519+00:00 END A72_batched_d8: rc=0 spent=9 session=11",
+    "2026-11-01T10:32:54.542569+00:00 START A48_batched_d8: uv run python -m lme.runner --arch A48 --mode real budget_before=13",
+    "2026-11-01T10:33:51.106213+00:00 END A48_batched_d8: rc=0 spent=9 session=20",
+    "2026-11-01T10:33:51.106950+00:00 START A49_batched_d8: uv run python -m lme.runner --arch A49 --mode real budget_before=22",
+    "2026-11-01T10:35:12.916068+00:00 END A49_batched_d8: rc=0 spent=9 session=29",
+    "2026-11-01T10:35:12.916615+00:00 START A50_batched_d8: uv run python -m lme.runner --arch A50 --mode real budget_before=31"
   ]
 }

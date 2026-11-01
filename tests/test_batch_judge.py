@@ -85,6 +85,8 @@ def _mini_root(tmp_path: Path) -> Path:
     base = yaml.safe_load((ROOT / "configs" / "base.yaml").read_text())
     base["budget"]["max_calls"] = 8
     base["data"]["setting"] = "oracle"
+    # Fixture is the single-mode key contract — force batch off regardless of workspace base.
+    base["batch"] = {"judge": 0, "read": 0, "read_item_cache": False, "judge_max_tokens": 800}
     (tmp_path / "configs" / "base.yaml").write_text(yaml.safe_dump(base, sort_keys=False))
     arch = {
         "arch": "A02",

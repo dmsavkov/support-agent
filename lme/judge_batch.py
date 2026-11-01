@@ -19,6 +19,7 @@ from lme.batching import (
     parse_batch_reply,
 )
 from lme.judge_prompts import JUDGE_PROMPT_V, get_anscheck_prompt
+from lme.parse import judge_label
 
 
 @dataclass
@@ -137,8 +138,6 @@ def run_judge_pass(
                     prompt_version=JUDGE_PROMPT_V,
                     setting=setting,
                 )
-                from lme.parse import judge_label
-
                 label = judge_label(judged.text)
                 if getattr(judged, "real", False):
                     result.real_calls += 1
@@ -268,12 +267,125 @@ def run_judge_pass(
                 result.errors.append(f"batch {batch_index} finish_reason=length")
                 return result
 
+            expected_ids = [it.item_id for it in spec.items]
             try:
-                parsed = parse_batch_reply(judged.text, [it.item_id for it in spec.items])
+                parsed = parse_batch_reply(judged.text, expected_ids)
             except BatchError as exc:
-                result.ok = False
-                result.errors.append(f"batch {batch_index} parse: {exc}")
-                return result
+                # One repair pass: ask the model to reformat with required ids.
+                if attempt < 1:
+                    attempt += 1
+                    repair = (
+                        spec.prompt
+                        + "\n\nYour previous reply was invalid.\n"
+                        + f"Previous reply:\n{judged.text}\n\n"
+                        + "Resend ONLY lines of the form `<item-id> yes` or `<item-id> no` "
+                        + f"for these ids in any order: {', '.join(expected_ids)}.\n"
+                    )
+                    judged = llm.chat(
+                        [{"role": "user", "content": repair}],
+                        model=model,
+                        max_tokens=tokens,
+                        role="judge",
+                        temperature=0,
+                        fallbacks=fb,
+                        seed=seed + batch_index + 17,
+                        prompt_version=JUDGE_PROMPT_V,
+                        setting=setting,
+                    )
+                    if getattr(judged, "real", False):
+                        result.real_calls += 1
+                    result.replies.append(
+                        {
+                            "batch_index": batch_index,
+                            "mode": "batched-repair",
+                            "raw": judged.text,
+                            "model": judged.model,
+                            "finish_reason": getattr(judged, "finish_reason", "stop"),
+                            "prior_error": str(exc),
+                        }
+                    )
+                    try:
+                        parsed = parse_batch_reply(judged.text, expected_ids)
+                    except BatchError as exc2:
+                        # Single study item, no guards: fall back to official single judge.
+                        if len(chunk) == 1 and not guards:
+                            only = chunk[0]
+                            prompt = get_anscheck_prompt(
+                                only.question_type,
+                                only.question,
+                                only.gold,
+                                only.answer,
+                                abstention=only.abstention,
+                            )
+                            judged = llm.chat(
+                                [{"role": "user", "content": prompt}],
+                                model=model,
+                                max_tokens=max(10, int(max_tokens)),
+                                role="judge",
+                                temperature=0,
+                                fallbacks=fb,
+                                seed=seed + batch_index + 31,
+                                prompt_version=JUDGE_PROMPT_V,
+                                setting=setting,
+                            )
+                            if getattr(judged, "real", False):
+                                result.real_calls += 1
+                            label = judge_label(judged.text)
+                            if label is None:
+                                result.ok = False
+                                result.errors.append(
+                                    f"batch {batch_index} parse: {exc2}; single fallback unparseable"
+                                )
+                                result.invariants = check_pass_invariants(
+                                    ids_in=ids_in, ids_out=ids_out
+                                ).to_dict()
+                                return result
+                            row = JudgedRow(
+                                item_id=only.item_id,
+                                label=bool(label),
+                                model=judged.model,
+                                raw=judged.text,
+                                mode="single-fallback",
+                                batch_size=size,
+                                batch_position=0,
+                                batch_index=batch_index,
+                                cached=bool(getattr(judged, "cached", False)),
+                                real=bool(getattr(judged, "real", False)),
+                                finish_reason=str(getattr(judged, "finish_reason", "stop")),
+                            )
+                            result.rows.append(row)
+                            result.study_labels[only.item_id] = row.label
+                            ids_out.append(only.item_id)
+                            result.replies.append(
+                                {
+                                    "batch_index": batch_index,
+                                    "mode": "single-fallback",
+                                    "raw": judged.text,
+                                    "model": judged.model,
+                                    "label": label,
+                                }
+                            )
+                            if ledger is not None:
+                                ledger.put(
+                                    _blob_for(only, model=model),
+                                    label=bool(label),
+                                    model=judged.model,
+                                    raw=judged.text,
+                                )
+                            break
+                        result.ok = False
+                        result.errors.append(f"batch {batch_index} parse: {exc2}")
+                        result.invariants = check_pass_invariants(
+                            ids_in=ids_in, ids_out=ids_out
+                        ).to_dict()
+                        return result
+                else:
+                    result.ok = False
+                    result.errors.append(f"batch {batch_index} parse: {exc}")
+                    result.invariants = check_pass_invariants(
+                        ids_in=ids_in, ids_out=ids_out
+                    ).to_dict()
+                    return result
 
             g_errs = check_guards(parsed.labels, guards)
             if g_errs:
