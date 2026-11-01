@@ -39,6 +39,7 @@ NESTED = {
 }
 SETTINGS = {"oracle", "s", "m"}
 ALLOWED_JUDGE_BATCH = {0, 4, 8, 16}
+ALLOWED_READ_BATCH = {0, 4, 8, 16}
 
 
 class ConfigError(ValueError):
@@ -115,8 +116,8 @@ def _validate(cfg: dict) -> None:
     read_b = int(batch.get("read") or 0)
     if judge_b not in ALLOWED_JUDGE_BATCH:
         raise ConfigError(f"batch.judge must be one of {sorted(ALLOWED_JUDGE_BATCH)}")
-    if read_b < 0:
-        raise ConfigError("batch.read must be >= 0")
+    if read_b not in ALLOWED_READ_BATCH:
+        raise ConfigError(f"batch.read must be one of {sorted(ALLOWED_READ_BATCH)}")
     batch["judge"] = judge_b
     batch["read"] = read_b
     batch["read_item_cache"] = bool(batch.get("read_item_cache", False))

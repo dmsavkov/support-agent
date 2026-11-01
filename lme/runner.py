@@ -185,7 +185,15 @@ def _model_ids(methods: dict) -> dict[str, str | None]:
         )
     return {"dense_model_id": dense_id, "rerank_model_id": rerank_id}
 
-def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[str] | None = None) -> Path:
+def execute(
+    root: Path,
+    arch: str,
+    mode: str,
+    *,
+    llm=None,
+    question_ids: list[str] | None = None,
+    set_path: str | None = None,
+) -> Path:
     if mode not in {"fake", "real", "replay", "proxy"}:
         raise ConfigError("mode must be fake, real, replay, or proxy")
     cfg = load_run_config(root, arch)
@@ -199,12 +207,14 @@ def execute(root: Path, arch: str, mode: str, *, llm=None, question_ids: list[st
         raise ConfigError("real/replay/proxy run refused: no successful fake run for this architecture")
     if not cfg["data"].get("setting"):
         raise ConfigError("real/fake/replay/proxy run refused: data.setting is missing")
+    if set_path is not None:
+        cfg["set"] = set_path
 
-    set_path = root / cfg["set"]
+    set_file = root / cfg["set"]
     hist_path = history_path(root, cfg)
     if not hist_path.exists():
         raise ConfigError(f"history file missing for setting={cfg['data']['setting']}: {hist_path}")
-    ids = question_ids if question_ids is not None else load_id_list(set_path)
+    ids = question_ids if question_ids is not None else load_id_list(set_file)
     pairs = load_split(hist_path, ids)
 
     n_sessions = len(pairs[0][0].sessions) if pairs else 0
@@ -848,9 +858,21 @@ def main() -> None:
     parser.add_argument("--mode", choices=("fake", "real", "replay", "proxy"), required=True)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--qid", action="append", default=None, help="Optional canary question id(s)")
+    parser.add_argument(
+        "--set",
+        dest="set_path",
+        default=None,
+        help="Override configs/*.yaml set path (e.g. sets/val40.json)",
+    )
     args = parser.parse_args()
     try:
-        execute(args.root, args.arch, args.mode, question_ids=args.qid)
+        execute(
+            args.root,
+            args.arch,
+            args.mode,
+            question_ids=args.qid,
+            set_path=args.set_path,
+        )
     except (ConfigError, RuntimeError) as exc:
         raise SystemExit(str(exc)) from exc
 
