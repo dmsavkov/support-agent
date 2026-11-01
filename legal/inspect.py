@@ -66,7 +66,7 @@ def _score_arm(arm: str, lang: str, split: str, loaded) -> tuple[Path, dict, lis
     summary["all"] = shared["summary"]["all"]
     folder = RESULTS / arm / lang / split / _stamp()
     payload = {"arm": arm, "split": split, "language": lang, "llm_calls": 0, "summary": summary}
-    _write_run(folder, payload, _tag(rows, "source", arm) + _tag(shared_rows, "all", arm))
+    _write_run(folder, payload, _tag(shared_rows, "all", arm))
     by_qid = {row["qid"]: row for row in shared_rows}
     return folder, summary, shared_rows, by_qid
 

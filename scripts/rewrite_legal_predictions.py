@@ -46,22 +46,30 @@ def rewrite_gate(rows: list[dict]) -> list[dict]:
 
 
 def rewrite_arm(rows: list[dict], arm: str) -> list[dict]:
+    """Keep one shared-index row per qid. Source-index copies are dropped.
+
+    Per-benchmark aggregates stay in metrics.json. The dual unlabeled copies in
+    predictions.jsonl were the stored bug; after rewrite each qid appears once
+    with index=all.
+    """
     if not rows:
         return []
     if all(row.get("index") in {"source", "all"} and row.get("arm") for row in rows):
-        return _dedupe(rows)
+        # Prefer already-labeled shared-index rows; if none, fall through.
+        shared = [row for row in rows if row.get("index") == "all"]
+        if shared:
+            return _dedupe(shared)
     n = len(rows)
     if n % 2 == 0:
         half = n // 2
         first, second = rows[:half], rows[half:]
         if [row["qid"] for row in first] == [row["qid"] for row in second]:
-            out = [_label(row, "source", arm) for row in first]
-            out.extend(_label(row, "all", arm) for row in second)
-            return _dedupe(out)
-    # Single block or unknown layout: keep one row per qid on the shared index.
+            # Second block is the shared mini index.
+            return _dedupe([_label(row, "all", arm) for row in second])
+    # Single block or unknown layout: one row per qid on the shared index.
     by_qid: dict[str, dict] = {}
     for row in rows:
-        item = _label(row, row.get("index") or "all", row.get("arm") or arm)
+        item = _label(row, "all", row.get("arm") or arm)
         by_qid[item["qid"]] = item
     return list(by_qid.values())
 

@@ -286,7 +286,8 @@ def arm_main(arm: str, split: str, lang: str) -> int:
     stamp = _stamp()
     folder = RESULTS / arm / lang / split / stamp
     payload = {"arm": arm, "split": split, "language": lang, "llm_calls": 0, "summary": summary}
-    _write_run(folder, payload, _tag(rows, "source", arm) + _tag(shared_rows, "all", arm))
+    # Predictions keep the shared-index rows only. Source aggregates stay in metrics.
+    _write_run(folder, payload, _tag(shared_rows, "all", arm))
     text = markdown_table(f"{arm} {lang} {split}", summary, None)
     (folder / "summary.md").write_text(text, encoding="utf-8")
     print(text)
@@ -312,7 +313,7 @@ def _one(arm: str, split: str, lang: str, loaded) -> dict:
     summary["all"] = shared["summary"]["all"]
     folder = RESULTS / arm / lang / split / _stamp()
     payload = {"arm": arm, "split": split, "language": lang, "llm_calls": 0, "summary": summary}
-    _write_run(folder, payload, _tag(rows, "source", arm) + _tag(shared_rows, "all", arm))
+    _write_run(folder, payload, _tag(shared_rows, "all", arm))
     return summary
 
 

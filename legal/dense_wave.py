@@ -148,7 +148,7 @@ def score_language(lang: str, loaded, model, split: str) -> dict:
         summary["all"] = summarize(shared_rows, drop_short=(lang == "ru"))["all"]
         folder = RESULTS / arm / lang / split / _stamp()
         payload = {"arm": arm, "split": split, "language": lang, "llm_calls": 0, "summary": summary}
-        _write_run(folder, payload, _tag(per_rows, "source", arm) + _tag(shared_rows, "all", arm))
+        _write_run(folder, payload, _tag(shared_rows, "all", arm))
         out[arm] = summary
         print(markdown_table(f"{arm} {lang} {split}", summary), flush=True)
     return out

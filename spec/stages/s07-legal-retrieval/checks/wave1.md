@@ -18,9 +18,9 @@ B3-2000 moves the same way (all-set 60.7) with tokens near 20k. It is the clause
 
 C1-path keeps tokens near 6k, so it is not a bigger chunk. English all-set recall goes 33.5 → 62.0, and MAUD goes 5.9 → 38.3. The prefix is the filename title plus the heading path when the parser finds one. Twelve of 18 ContractNLI mini docs and 12 of 29 CUAD mini docs have no detected heading, so on those files the only new text is the title. Russian CUAD goes the other way, 47.1 → 38.4, while Russian ContractNLI goes 55.1 → 83.4.
 
-D6-doc1 is the largest English gain on the shared index (33.5 → 86.5). The router picked the gold document on 79 of 80 queries. The one miss stays a miss: `legalbench-rag-1889de1b-1b93-42ea-9e3d-74cae4351ca5`, recall 0. On the shared index D6 moves FC4→ok 24 times and FC2→ok 16 times, and does not move that FC1. Privacy precision rises to 6.04 with mean tokens 4,077 because the chosen document is short.
+D6 is split. **D6-route** changes only `route` (full query inside the routed document). **D6-short** parents on D6-route and changes `query` to the text after `;`. The old `D6-doc1` folder is the short variant and is held.
 
-D6 is not routing alone. The chunk query is only the text after `;`. On MAUD, the full query inside the routed document scores 43.8, and the shortened query scores 57.8. The extra 14 points are the query rewrite. Routing with the full query is still a large gain over the reference. A later stack should not treat 57.8 as the pure routing effect.
+D6-route is the largest one-factor English gain on the shared index (33.5 → 82.8). D6-short reaches 86.5. The router picked the gold document on 79 of 80 queries. The one miss stays a miss: `legalbench-rag-1889de1b-1b93-42ea-9e3d-74cae4351ca5`, recall 0. On MAUD, route is 43.8 and short is 57.8 — the extra 14 points are the query rewrite. On Russian, route (95.0) beats short (91.2). Privacy precision rises to 6.04 with mean tokens ~4k because the chosen document is short.
 
 B1-2000 moves FC4→ok 21 times on the shared index. Its recall gain is real and the retrieved text is about 26k tokens, against about 6.6k for the reference.
 
