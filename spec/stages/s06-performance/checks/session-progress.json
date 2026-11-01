@@ -1,6 +1,6 @@
 {
   "started_at": "2026-11-01T10:29:41.663826+00:00",
-  "session_calls": 77,
+  "session_calls": 112,
   "soft_cap": 400,
   "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "steps": {
@@ -51,6 +51,24 @@
       "spent": 17,
       "budget_after": 79,
       "at": "2026-11-01T10:43:28.384397+00:00"
+    },
+    "A56_batched_d8": {
+      "rc": 0,
+      "spent": 17,
+      "budget_after": 96,
+      "at": "2026-11-01T10:44:54.645890+00:00"
+    },
+    "A71_batched_d8": {
+      "rc": 0,
+      "spent": 9,
+      "budget_after": 105,
+      "at": "2026-11-01T10:46:04.174176+00:00"
+    },
+    "A53_batched_d8": {
+      "rc": 0,
+      "spent": 9,
+      "budget_after": 114,
+      "at": "2026-11-01T10:48:04.539277+00:00"
     }
   },
   "log": [
@@ -107,6 +125,12 @@
     "2026-11-01T10:41:32.618673+00:00 END A52_batched_d8: rc=0 spent=9 session=60",
     "2026-11-01T10:41:32.619197+00:00 START A54_batched_d8: uv run python -m lme.runner --arch A54 --mode real budget_before=62",
     "2026-11-01T10:43:28.384423+00:00 END A54_batched_d8: rc=0 spent=17 session=77",
-    "2026-11-01T10:43:28.385018+00:00 START A56_batched_d8: uv run python -m lme.runner --arch A56 --mode real budget_before=79"
+    "2026-11-01T10:43:28.385018+00:00 START A56_batched_d8: uv run python -m lme.runner --arch A56 --mode real budget_before=79",
+    "2026-11-01T10:44:54.645914+00:00 END A56_batched_d8: rc=0 spent=17 session=94",
+    "2026-11-01T10:44:54.646664+00:00 START A71_batched_d8: uv run python -m lme.runner --arch A71 --mode real budget_before=96",
+    "2026-11-01T10:46:04.174188+00:00 END A71_batched_d8: rc=0 spent=9 session=103",
+    "2026-11-01T10:46:04.174707+00:00 START A53_batched_d8: uv run python -m lme.runner --arch A53 --mode real budget_before=105",
+    "2026-11-01T10:48:04.539296+00:00 END A53_batched_d8: rc=0 spent=9 session=112",
+    "2026-11-01T10:48:04.539871+00:00 START A60_batched_d8: uv run python -m lme.runner --arch A60 --mode real budget_before=114"
   ]
 }
