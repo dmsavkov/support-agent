@@ -14,6 +14,10 @@ def _mean(values: list[float]) -> float:
 def summarize(rows: list[dict], *, drop_short: bool = False) -> dict:
     chosen = [row for row in rows if not (drop_short and row.get("short_doc"))]
     grouped: dict[str, list[dict]] = defaultdict(list)
+    before: dict[str, list[dict]] = defaultdict(list)
+    for row in rows:
+        before[row["source"]].append(row)
+    before["all"] = list(rows)
     for row in chosen:
         grouped[row["source"]].append(row)
     grouped["all"] = chosen
@@ -26,9 +30,11 @@ def summarize(rows: list[dict], *, drop_short: bool = False) -> dict:
         covered = [row["k"]["64"]["fully_covered"] for row in group]
         tokens = [row["k"]["64"]["tokens"] for row in group]
         classes = Counter(row["failure"]["class"] for row in group)
+        raw = before.get(name, [])
         flags = {
-            "fc8_short_doc": sum(1 for row in group if row["failure"].get("fc8_short_doc")),
+            "fc8_short_doc": sum(1 for row in raw if row["failure"].get("fc8_short_doc")),
             "fc9_buried": sum(1 for row in group if row["failure"].get("fc9_buried")),
+            "excluded_short": sum(1 for row in raw if row.get("short_doc")),
         }
         examples: dict[str, list[str]] = defaultdict(list)
         for row in group:

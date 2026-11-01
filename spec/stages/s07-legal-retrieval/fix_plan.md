@@ -16,7 +16,16 @@ Where this file and `plan.md` disagree, this file wins.
 | D3 | 2026-11-01 | fastembed 0.7's `query_embed` / `passage_embed` for `intfloat/multilingual-e5-large` do not add `query: ` / `passage: `. `legal/dense.py` adds each prefix once. A string that already starts with the prefix is left as-is. | The model card in `fastembed/text/pooled_embedding.py` says prefixes are necessary. `OnnxTextEmbedding.query_embed` only forwards the raw string. Doubling would happen if both layers added it. Recorded before the wrapper change. Probe: `checks/dense-prefix.json` (dim 1024, doubled false). val80 scores: `checks/dense.md`. | done |
 
 ## Audit verdicts
-(none yet)
+
+Metric/adapter audit r1, [s07 metric audit](bc-3006e277-ae9e-5f4f-95e9-93d14720b8a0), model Grok 4.7, snapshot `36d50d9`. Saved as `audits/2026-11-01-planted-bug-test.md` and `audits/2026-11-01-audit-base-metric-adapter-r1.md`. Planted-bug verdict: TRUSTWORTHY. Metric verdict: TRUSTWORTHY WITH CAVEATS. No BLOCKING issue in live code.
+
+| Issue | Verdict | Evidence |
+|---|---|---|
+| Planted off-by-one, EN offsets on RU, double-counted overlap | CONFIRMED in the fixtures; REFUTED in live code | The three fixture hashes in the planted report. Live English 10,928/10,928 span slices match the answer. Live Russian 0/544 English-offset slices match the needle. `char_scores` on the overlapping unit case is 1.0. Fixtures stay in tree so those hashes remain checkable. |
+| #1 Four gate cells outside ±1 | CONFIRMED | Same deltas as D2 and `checks/gate.json`. Reference definition stays. These cells are not the published-baseline distance. |
+| #2 `predictions.jsonl` has two unlabeled copies of each query | CONFIRMED | Smoke4 PrivacyQA `privacy_qa:0167` recall@64 is 0.5860864040660737 then 0.4272554002541296. Writer now sets `index` (`source` or `all`) and `arm`. Files already under `results/legal/` were not rewritten, because the v1a results audit is reading them. Headlines stay in `metrics.json`. A naive mean of a jsonl is the wrong number. |
+| #3 Headline `fc8_short_doc` is 0 after short docs are dropped | CONFIRMED | `summarize` now counts that flag, and `excluded_short`, on the pre-drop rows. Stored `metrics.json` files still have the old zero. `unfiltered_n` was already beside the headline. |
+| #4 Failure-class coverage sums overlapping chunks twice | CONFIRMED as a code path; no damage on the reference | `failure._covered_len` now merges. Reference windows do not overlap, so the stored labels are unchanged. A unit test locks the overlapping case as FC5. |
 
 ## Approvals
 | ID | Date | What | Why / evidence | Status |

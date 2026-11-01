@@ -42,6 +42,13 @@ def _select(queries, ids: list[str] | None):
     return [query for query in queries if query.qid in wanted]
 
 
+def _tag(rows: list[dict], index: str, arm: str) -> list[dict]:
+    for row in rows:
+        row["index"] = index
+        row["arm"] = arm
+    return rows
+
+
 def _write_run(folder: Path, payload: dict, rows: list[dict]) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "metrics.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
@@ -51,6 +58,8 @@ def _write_run(folder: Path, payload: dict, rows: list[dict]) -> None:
                 "qid": row["qid"],
                 "source": row["source"],
                 "language": row["language"],
+                "index": row.get("index", ""),
+                "arm": row.get("arm", ""),
                 "short_doc": row["short_doc"],
                 "failure": row["failure"]["class"],
                 "fc8": row["failure"]["fc8_short_doc"],
@@ -221,7 +230,14 @@ def gate() -> int:
         "diagnosis": diagnosis,
         "pass": not misses,
     }
-    _write_run(folder, payload, en_rows + en_all_rows + ru_rows + ru_raw_rows)
+    _write_run(
+        folder,
+        payload,
+        _tag(en_rows, "source", "reference")
+        + _tag(en_all_rows, "all", "reference")
+        + _tag(ru_rows, "source", "reference")
+        + _tag(ru_raw_rows, "source", "D2-raw"),
+    )
     text = "\n".join(
         [
             markdown_table("EN reference", en_summary, EN_RECALL_64),
@@ -270,7 +286,7 @@ def arm_main(arm: str, split: str, lang: str) -> int:
     stamp = _stamp()
     folder = RESULTS / arm / lang / split / stamp
     payload = {"arm": arm, "split": split, "language": lang, "llm_calls": 0, "summary": summary}
-    _write_run(folder, payload, rows + shared_rows)
+    _write_run(folder, payload, _tag(rows, "source", arm) + _tag(shared_rows, "all", arm))
     text = markdown_table(f"{arm} {lang} {split}", summary, None)
     (folder / "summary.md").write_text(text, encoding="utf-8")
     print(text)
@@ -296,7 +312,7 @@ def _one(arm: str, split: str, lang: str, loaded) -> dict:
     summary["all"] = shared["summary"]["all"]
     folder = RESULTS / arm / lang / split / _stamp()
     payload = {"arm": arm, "split": split, "language": lang, "llm_calls": 0, "summary": summary}
-    _write_run(folder, payload, rows + shared_rows)
+    _write_run(folder, payload, _tag(rows, "source", arm) + _tag(shared_rows, "all", arm))
     return summary
 
 

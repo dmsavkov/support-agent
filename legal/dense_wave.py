@@ -99,7 +99,7 @@ def _rrf_order(chunks, matrix, qvec, query_text: str, lexical: BM25Index, indexe
 
 
 def score_language(lang: str, loaded, model, split: str) -> dict:
-    from legal.run import _stamp, _write_run
+    from legal.run import _stamp, _tag, _write_run
 
     chunks = _chunks(loaded.documents[lang])
     cache = REPO / "cache" / "legal" / "emb"
@@ -148,7 +148,7 @@ def score_language(lang: str, loaded, model, split: str) -> dict:
         summary["all"] = summarize(shared_rows, drop_short=(lang == "ru"))["all"]
         folder = RESULTS / arm / lang / split / _stamp()
         payload = {"arm": arm, "split": split, "language": lang, "llm_calls": 0, "summary": summary}
-        _write_run(folder, payload, per_rows + shared_rows)
+        _write_run(folder, payload, _tag(per_rows, "source", arm) + _tag(shared_rows, "all", arm))
         out[arm] = summary
         print(markdown_table(f"{arm} {lang} {split}", summary), flush=True)
     return out

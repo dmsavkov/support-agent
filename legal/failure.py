@@ -32,6 +32,33 @@ def _jaccard(left: str, right: str) -> float:
     return len(a & b) / len(a | b)
 
 
+def _covered_len(span: Span, chunks: list[Chunk]) -> int:
+    """Characters of span covered by the union of chunks. Overlaps count once."""
+    ranges: list[tuple[int, int]] = []
+    for chunk in chunks:
+        if chunk.file_path != span.file_path:
+            continue
+        start = max(chunk.start, span.start)
+        end = min(chunk.end, span.end)
+        if end > start:
+            ranges.append((start, end))
+    ranges.sort()
+    total = 0
+    cur_s: int | None = None
+    cur_e = 0
+    for start, end in ranges:
+        if cur_s is None:
+            cur_s, cur_e = start, end
+        elif start <= cur_e:
+            cur_e = max(cur_e, end)
+        else:
+            total += cur_e - cur_s
+            cur_s, cur_e = start, end
+    if cur_s is not None:
+        total += cur_e - cur_s
+    return total
+
+
 def _ids(text: str) -> set[str]:
     return {match.group(0).lower() for match in _SECTION.finditer(text or "")}
 
@@ -61,16 +88,8 @@ def classify(
     gold_ids = set()
     for span in gold:
         # Uncovered when the span is not fully inside the union of retrieved ranges.
-        covered = 0
         length = span.end - span.start
-        for chunk in ranked:
-            if chunk.file_path != span.file_path:
-                continue
-            start = max(chunk.start, span.start)
-            end = min(chunk.end, span.end)
-            if end > start:
-                covered += end - start
-        if length and covered < length:
+        if length and _covered_len(span, ranked) < length:
             gold_ids |= _ids(span.text)
     retrieved_ids: set[str] = set()
     for chunk in ranked:
