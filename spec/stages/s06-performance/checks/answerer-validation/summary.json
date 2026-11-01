@@ -1,27 +1,29 @@
 {
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "chosen_size": 8,
-  "total_real": 0,
+  "chosen_size": null,
+  "total_real": 2,
   "results": {
     "16": {
-      "ok": true,
-      "errors": [],
-      "real_calls": 0,
-      "n": 16,
-      "exact": 16,
-      "normalized": 16,
-      "exact_rate": 1.0,
-      "normalized_rate": 1.0
+      "ok": false,
+      "errors": [
+        "size 16 batch 0 parse: read id mismatch missing=['A72/20261030_230800/0a995998', 'A72/20261030_230800/26bdc477', 'A72/20261030_230800/370a8ff4', 'A72/20261030_230800/f4f1d8a4_abs'] extra=[]"
+      ],
+      "real_calls": 1,
+      "n": 0,
+      "exact": 0,
+      "normalized": 0,
+      "exact_rate": 0.0,
+      "normalized_rate": 0.0
     },
     "8": {
       "ok": true,
       "errors": [],
-      "real_calls": 0,
+      "real_calls": 1,
       "n": 8,
-      "exact": 8,
-      "normalized": 8,
-      "exact_rate": 1.0,
-      "normalized_rate": 1.0
+      "exact": 2,
+      "normalized": 2,
+      "exact_rate": 0.25,
+      "normalized_rate": 0.25
     }
   },
   "batch_read_still_off": true,
