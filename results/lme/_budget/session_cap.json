@@ -1,10 +1,7 @@
 {
-  "note": "User 2026-10-31: cover A47\u2013A72 fake+EVREC+canary(<12); skip A60 canary; stop at 700 day calls; no debug8",
-  "day": "2026-10-31",
-  "hard_stop_at": 700,
-  "canary_max_estimate": 12,
-  "skip_canary": [
-    "A60"
-  ],
-  "no_debug8": true
+  "note": "UTC midnight 2026-11-01: burn300 stopped. A15 partial 3/8 (234145) no manifest; day count still 259 (add_calls on run end only \u2014 understates). No auto post-00:00 spend without new human cap.",
+  "day": "2026-11-01",
+  "hard_stop_at": 0,
+  "no_debug8": true,
+  "stopped_reason": "utc_midnight"
 }

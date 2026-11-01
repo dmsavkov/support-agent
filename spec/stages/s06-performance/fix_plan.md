@@ -19,6 +19,7 @@ Where this file and `plan.md` disagree, this file wins. Entries: ID | date | wha
 | D2 | 2026-11-01 | Resume path pulls ledger hits before chunking so partial resumes do not re-pay finished items. | Mechanics #2; demo in `checks/kill-resume-demo.json`. | done |
 | D3 | 2026-11-01 | Runner dumps `judge-pass.prompts.jsonl` / `replies.jsonl` on batched runs. | Mechanics #3. | done |
 | D4 | 2026-11-01 | While Gemma 31B free shared pool is dead, judge primary temporarily = 26B free (31B as fallback). | Curl proved setup OK; 26B flickers open first. Revert when 31B recovers. | open |
+| D6 | 2026-11-01 | Merged `origin/master` (s07 legalbench docs + s02 G7 notes). Kept SC6 model stack + `batch` block over master's Ultra-reader/Gemma-judge defaults. | Merge conflict in `configs/base.yaml`. | done |
 | D5 | 2026-11-01 | Batched parse: stronger id-line header; one repair call; single-item single-mode fallback if still bad. | Real canary got bare `yes\\nno\\nyes` → `batched_judge_missing`. | done |
 
 ## Audit verdicts
