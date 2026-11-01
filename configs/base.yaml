@@ -21,17 +21,16 @@ budget:
   approvals_file: results/lme/_budget/approvals.json
   temperature: 0
 reader:
-  # Global: primary = nemotron-3.5-super-vl:free; ultra:free when VL is slow,
-  # times out, connection fails, empty/refuses. Per-min 429 stays on same id (T18).
-  model: nvidia/nemotron-3.5-super-vl:free
-  # Keep headroom: VL and ultra free can spend tokens on hidden reasoning before ANSWER:.
+  # G7 ultra batch: keep ultra primary (VL was down 2026-10-30; continue like-for-like).
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
+  # Keep headroom: free routes can spend tokens on hidden reasoning before ANSWER:.
   max_tokens: 1200
   # Paid ids below are ignored unless LME_ALLOW_PAID=1. Default runs are free-only.
   fallbacks:
-    - nvidia/nemotron-3-ultra-550b-a55b:free
+    - nvidia/nemotron-3.5-super-vl:free
     - nvidia/nemotron-3-ultra-550b-a55b
 writer:
-  model: nvidia/nemotron-3.5-super-vl:free
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
   max_tokens: 8000
   fallbacks:
     - nvidia/nemotron-3-ultra-550b-a55b:free
@@ -42,8 +41,7 @@ query:
 judge:
   # Stage-2 judge was poolside/laguna-s-2.1:free; OpenRouter removed it
   # (2026-10-31). Replacement (approved): Gemma 4 31B IT free.
-  # Reader/writer stay nvidia/nemotron-3.5-super-vl:free. Ultra is not the
-  # judge default. Fallback must not swap with the reader.
+  # Fallback must not swap with the reader.
   model: google/gemma-4-31b-it:free
   max_tokens: 10
   fallbacks:
