@@ -27,7 +27,7 @@ from legal.load import Query, load
 from legal.paths import CHECKS, REPO, RESULTS, data_present
 from legal.pipeline import _query_text, _routed, build_chunks, chunks_by_file, score_query
 from legal.report import summarize
-from legal.splits import read_ids, ru_ids
+from legal.splits import read_ids, read_mini, ru_ids
 from legal.tokenize import Stemmer
 from legal.v1b import (
     EXECUTOR_FALLBACKS,
@@ -138,7 +138,7 @@ def _chat(client, prompt: str, *, role: str, mode: str, max_tokens: int = 400) -
 
 def _load_split(lang: str, split: str):
     loaded = load()
-    ids = read_ids(split) if lang == "en" else ru_ids(read_ids(split))
+    ids = read_ids(split) if lang == "en" else ru_ids(read_ids(split), read_mini())
     wanted = set(ids)
     queries = [q for q in loaded.queries[lang] if q.qid in wanted]
     # Shared-index docs = all mini docs for that language (same as score_all).
