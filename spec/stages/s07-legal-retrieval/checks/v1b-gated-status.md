@@ -21,10 +21,10 @@ Stack: **D6-short** (also named: D6-route, B1-2000). Judge Ultra batched **size 
 4. confirm200 — **blocked** (81 left &lt; 200).
 
 ## Open decisions
-1. Raise stage ≥620 / next-day confirm for **E4** (required) and optionally **F2** as #2.
-2. EN vs RU tradeoff weight for the #2 seat.
-3. H1 val80 when headroom exists (done-test completeness).
+1. **AP6 (b) accepted:** confirm200 EN for E4 + F2; stage cap **870**; day approved 950 for 2026-11-02.
+2. H1 val80 still deferred (~50 leftover expected; not enough for honest H1 val80).
+3. Post-confirm: results audit + trajectory re-check.
 
 ## Stop rules
-- Stage headroom &lt; confirm200 → stop (justified; audit agrees).
-- No parse/infra stop; H1 guards OK.
+- Stage 870 / day hard 950 (AP6). Stop if &gt;10% parse/infra or guards fail.
+- Do not spend leftover on C2/E3 pilots.

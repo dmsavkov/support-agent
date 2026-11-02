@@ -40,7 +40,7 @@ from legal.v1b import (
 )
 
 STACK = "D6-short"
-STAGE_CAP = 500
+STAGE_CAP = 870  # AP6 (b): was 500; +confirm200 E4+F2 (~400) + ~50 leftover
 JUDGE_BATCH = 8
 RECALL_LOSS_MAX = 5.0  # percentage points
 BEAT_EPS = 0.5  # pp; ignore float-noise "beats" (audit #2)
@@ -77,8 +77,14 @@ def stage_calls_used() -> int:
 def _add_calls(n: int) -> int:
     path = _budget_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    used = stage_calls_used() + n
-    path.write_text(json.dumps({"calls": used, "cap": STAGE_CAP}, indent=2) + "\n", encoding="utf-8")
+    prior = {}
+    if path.exists():
+        prior = json.loads(path.read_text(encoding="utf-8"))
+    used = int(prior.get("calls", 0)) + n
+    payload = {"calls": used, "cap": int(prior.get("cap", STAGE_CAP) or STAGE_CAP)}
+    if prior.get("note"):
+        payload["note"] = prior["note"]
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     if n:
         from lme.budget_day import DEFAULT_DAY_FILE, add_calls, ensure_room
 
@@ -86,6 +92,13 @@ def _add_calls(n: int) -> int:
         ensure_room(day, daily_cap=950, estimated=n, soft_cap=750, approvals_path=REPO / "results/lme/_budget/approvals.json")
         add_calls(day, n)
     return used
+
+
+def stage_cap() -> int:
+    path = _budget_path()
+    if path.exists():
+        return int(json.loads(path.read_text(encoding="utf-8")).get("cap", STAGE_CAP))
+    return STAGE_CAP
 
 
 def _client(mode: str, role: str = "query"):
@@ -261,8 +274,8 @@ def run_retrieval_method(
     state: GateState,
 ) -> tuple[list[dict], dict]:
     """E3 / E4 / F2 / C2 retrieval variants on the D6-short stack."""
-    if stage_calls_used() >= STAGE_CAP:
-        state.stopped = f"stage cap {STAGE_CAP}"
+    if stage_calls_used() >= stage_cap():
+        state.stopped = f"stage cap {stage_cap()}"
         return [], {"stopped": state.stopped}
     base_ranked, chunks, arm = _d6_retrieve(documents, queries, lang, k=64)
     client = _client(mode, role=METHODS[method]["role"])

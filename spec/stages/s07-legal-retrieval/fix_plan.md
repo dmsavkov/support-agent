@@ -12,7 +12,7 @@ Where this file and `plan.md` disagree, this file wins.
 - [done] v1b code + FakeLLM/EVREC/proxy + 1 VL canary/method (6/300 calls after C2 re-canary). Judge = Ultra single-mode (D9); no batched-judge sweeps. Ladder pin `checks/v1b-ladder.json` (assembled from 210755+212411).
 - [done] Audits: wave2 results r1; v1b mechanics r1; v1b results r1; trajectory r1 → **ADJUST** (mid-v1b hold, not done-test close).
 - [done] Human escalation closed (AP5): stack = D6-short / D6-route / B1-2000; mid-v1b hold lifted after s06 Ultra@8; **no A17 waiver**.
-- [open] **Escalate to human (trajectory ADJUST):** gated v1b at 419/500; confirm200 blocked. Results audit TRUSTWORTHY WITH CAVEATS; trajectory `audits/2026-11-02-audit-trajectory-gated-partial-r1.md`. Choose **(a)** raise stage ≥~620 confirm **E4 only** (recommended), **(b)** E4+F2 (±H1 val80), or **(c)** stop without confirm. No real calls until then.
+- [open] Gated confirm200 under AP6 **(b):** E4-hyde + F2-iter EN. Stage cap raised to **870** (419 + ~400 + ~50). Day soft band approved to hard 950 for 2026-11-02. H1 val80 still deferred (not in 50 leftover).
 
 ## Deviations
 | ID | Date | What | Why / evidence | Status |
@@ -120,6 +120,7 @@ Trajectory audit r1, [s07 trajectory](bc-312224c9-4b42-5389-b660-9ba9d5681b52), 
 | AP3 | 2026-11-01 | Accept reference as harness baseline; split D6; debug16 → audit → confirm200; rewrite jsonl; stop before v1b. | User message 2026-11-01 19:11 Europe/Moscow. Done through confirm200; v1b waits. | done |
 | AP4 | 2026-11-02 | Ultra primary judge; VL primary executor for v1b canaries (Gemma free abandoned). | User message 2026-11-02 ~00:06 Europe/Moscow. | done |
 | AP5 | 2026-11-02 | Lift mid-v1b hold. Stack arms: D6-short, D6-route, B1-2000. No A17 waiver. Run gated v1b (D11) on next UTC-day budget after 00:00 UTC. | User message 2026-11-02 ~00:45 Europe/Moscow. s06 Ultra@8 validated. | done |
+| AP6 | 2026-11-02 | Trajectory ADJUST option **(b):** raise gated stage to **870** and run confirm200 EN for **E4-hyde + F2-iter**. Approve day soft→hard **950** for UTC 2026-11-02 (`results/lme/_budget/approvals.json`). No A17 waiver; do not spend leftover on C2/E3/H1 pilots. | User 2026-11-02 ~12:48 Europe/Moscow: “try (b)… left 50 calls”. | done |
 
 ## SPEC-CHANGE
 | ID | Date | What | Why / evidence | Status |
