@@ -43,6 +43,7 @@ STACK = "D6-short"
 STAGE_CAP = 500
 JUDGE_BATCH = 8
 RECALL_LOSS_MAX = 5.0  # percentage points
+BEAT_EPS = 0.5  # pp; ignore float-noise "beats" (audit #2)
 PARSE_ERROR_MAX = 0.10
 METHOD_IDS = list(METHODS)
 
@@ -159,6 +160,7 @@ def _score_ranked(
     ranked: dict[str, list[tuple[Chunk, float]]],
     chunks: list[Chunk],
     lang: str,
+    method: str,
 ) -> list[dict]:
     grouped = chunks_by_file(chunks)
     rows = []
@@ -168,9 +170,61 @@ def _score_ranked(
         row["short_doc"] = query.short_doc
         row["language"] = lang
         row["index"] = "all"
-        row["arm"] = STACK
+        row["arm"] = method
+        row["stack"] = STACK
         rows.append(row)
     return rows
+
+
+def _headline_recall(rows: list[dict], lang: str) -> tuple[float | None, dict]:
+    """Match D6 runner: RU drops short docs for the headline mean."""
+    drop = lang == "ru"
+    summary = summarize(rows, drop_short=drop)
+    chosen = [row for row in rows if not (drop and row.get("short_doc"))]
+    if not chosen:
+        return None, summary
+    recall = sum(float(r["k"]["64"]["recall"]) * 100.0 for r in chosen) / len(chosen)
+    if drop and len(chosen) != len(rows):
+        summary = dict(summary)
+        summary["unfiltered_n"] = len(rows)
+        summary["unfiltered_recall_at_64"] = sum(float(r["k"]["64"]["recall"]) * 100.0 for r in rows) / len(rows)
+        summary["headline_n"] = len(chosen)
+    return recall, summary
+
+
+def _baseline_rows(split: str, lang: str) -> list[dict]:
+    root = RESULTS / STACK / lang / split
+    if not root.exists():
+        return []
+    run = sorted(root.iterdir())[-1]
+    path = run / "predictions.jsonl"
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def _failure_class(row: dict) -> str | None:
+    failure = row.get("failure")
+    if isinstance(failure, dict):
+        return failure.get("class")
+    if isinstance(failure, str):
+        return failure
+    return None
+
+
+def _class_fix_vs_baseline(method: str, rows: list[dict], baseline_rows: list[dict]) -> bool:
+    """True iff target-FC count falls vs D6-short on the same qids (audit #2)."""
+    targets = set(METHODS[method]["target_fc"])
+    base = {r["qid"]: r for r in baseline_rows}
+    before = after = paired = 0
+    for row in rows:
+        b = base.get(row["qid"])
+        if not b:
+            continue
+        paired += 1
+        before += int(_failure_class(b) in targets)
+        after += int(_failure_class(row) in targets)
+    return paired > 0 and after < before
 
 
 def _rrf_merge(lists: list[list[tuple[Chunk, float]]], k: int = 64) -> list[tuple[Chunk, float]]:
@@ -352,9 +406,14 @@ def run_retrieval_method(
     else:
         raise KeyError(method)
 
-    rows = _score_ranked(queries, out_ranked, chunks, lang)
-    summary = summarize(rows)
-    return rows, {"summary": summary, "call_meta": call_meta, "llm_calls": state.calls}
+    rows = _score_ranked(queries, out_ranked, chunks, lang, method)
+    recall, summary = _headline_recall(rows, lang)
+    return rows, {
+        "summary": summary,
+        "call_meta": call_meta,
+        "recall_at_64": recall,
+        "llm_calls": sum(int(m.get("llm_calls") or 0) for m in call_meta),
+    }
 
 
 def run_h1(
@@ -497,11 +556,32 @@ def promote(method: str, recall: float | None, baseline: float | None, class_fix
         return True  # reading check: promote after smoke+debug16 if no stop
     if recall is None or baseline is None:
         return False
-    if recall > baseline:
+    if recall >= baseline + BEAT_EPS:
         return True
     if class_fix and (baseline - recall) <= RECALL_LOSS_MAX:
         return True
     return False
+
+
+def _merge_check(path: Path, results: dict) -> dict:
+    """Merge methods across per-method CLI invocations (audit #5)."""
+    merged = results
+    if path.exists():
+        prior = json.loads(path.read_text(encoding="utf-8"))
+        if (
+            prior.get("phase") == results.get("phase")
+            and prior.get("lang") == results.get("lang")
+            and prior.get("mode") == results.get("mode")
+        ):
+            methods = dict(prior.get("methods") or {})
+            methods.update(results.get("methods") or {})
+            merged = dict(results)
+            merged["methods"] = methods
+            # Keep cumulative promotions / stage_calls from the latest run.
+            prev_promos = list((prior.get("state") or {}).get("promotions") or [])
+            cur_promos = list((merged.get("state") or {}).get("promotions") or [])
+            merged.setdefault("state", {})["promotions"] = list(dict.fromkeys(prev_promos + cur_promos))
+    return merged
 
 
 def _write_run(folder: Path, payload: dict, rows: list[dict]) -> None:
@@ -526,7 +606,9 @@ def run_gate(
     state = GateState()
     documents, queries = _load_split(lang, phase if phase != "confirm200" else "confirm200")
     # Restrict confirm200 to EN for top methods later; caller sets methods.
-    baseline = _baseline_recall(phase if phase != "smoke4" else "smoke4", lang)
+    split_name = phase if phase != "confirm200" else "confirm200"
+    baseline = _baseline_recall(split_name if phase != "smoke4" else "smoke4", lang)
+    baseline_rows = _baseline_rows(split_name if phase != "smoke4" else "smoke4", lang)
     results = {"phase": phase, "lang": lang, "mode": mode, "baseline_recall": baseline, "methods": {}}
 
     for method in methods:
@@ -535,45 +617,41 @@ def run_gate(
         if stage_calls_used() >= STAGE_CAP:
             state.stopped = f"stage cap {STAGE_CAP}"
             break
-        print(json.dumps({"start": method, "phase": phase, "lang": lang, "mode": mode, "calls": stage_calls_used()}), flush=True)
+        calls_before = stage_calls_used()
+        print(json.dumps({"start": method, "phase": phase, "lang": lang, "mode": mode, "calls": calls_before}), flush=True)
         if method == "H1-read":
             rows, info = run_h1(documents, queries, lang, mode, state)
             recall = None
             class_fix = False
+            method_calls = int(info.get("summary", {}).get("real_calls", 0) or 0)
             payload = {
                 "method": method,
                 "stack": STACK,
                 "split": phase,
                 "language": lang,
-                "llm_calls": info.get("summary", {}).get("real_calls", 0),
+                "llm_calls_method": method_calls,
+                "llm_calls_stage": stage_calls_used(),
                 "summary": info.get("summary", {}),
                 "judge_batch": JUDGE_BATCH,
             }
         else:
             rows, info = run_retrieval_method(method, documents, queries, lang, mode, state)
-            summary = info.get("summary") or {}
-            all_sum = summary.get("all") if isinstance(summary, dict) else None
-            # summarize() returns by-source; compute micro mean recall@64
-            if rows and "k" in rows[0]:
-                recalls = [float(r["k"]["64"]["recall"]) * 100.0 for r in rows]
-                recall = sum(recalls) / len(recalls)
-            else:
-                recall = None
-            # Named FC fix heuristic: fewer target-FC misses than a quarter of the set.
-            class_fix = False
-            if rows:
-                bad = sum(1 for r in rows if r["failure"]["class"] in METHODS[method]["target_fc"])
-                class_fix = bad < max(1, len(rows) // 4)
+            recall = info.get("recall_at_64")
+            class_fix = _class_fix_vs_baseline(method, rows, baseline_rows) if rows else False
+            method_calls = int(info.get("llm_calls") or 0)
             payload = {
                 "method": method,
                 "stack": STACK,
                 "split": phase,
                 "language": lang,
-                "llm_calls": state.calls,
+                "llm_calls_method": method_calls,
+                "llm_calls_stage": stage_calls_used(),
                 "recall_at_64": recall,
                 "baseline_recall_at_64": baseline,
                 "delta_vs_d6_short": None if recall is None or baseline is None else recall - baseline,
                 "summary_rows_n": len(rows),
+                "headline_drop_short": lang == "ru",
+                "class_fix_vs_baseline": class_fix,
                 "summary": info.get("summary"),
             }
         if state.stopped:
@@ -604,14 +682,26 @@ def run_gate(
         if entry["promoted"]:
             state.promotions.append(method)
         results["methods"][method] = entry
-        print(json.dumps({"done": method, "recall": payload.get("recall_at_64"), "promoted": entry["promoted"], "calls": stage_calls_used()}), flush=True)
+        print(
+            json.dumps(
+                {
+                    "done": method,
+                    "recall": payload.get("recall_at_64"),
+                    "promoted": entry["promoted"],
+                    "llm_calls_method": payload.get("llm_calls_method"),
+                    "calls": stage_calls_used(),
+                }
+            ),
+            flush=True,
+        )
 
     results["state"] = asdict(state)
     results["stage_calls"] = stage_calls_used()
     CHECKS.mkdir(parents=True, exist_ok=True)
     out = CHECKS / f"v1b-gated-{phase}-{lang}-{mode}.json"
-    out.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
-    return results
+    merged = _merge_check(out, results)
+    out.write_text(json.dumps(merged, indent=2) + "\n", encoding="utf-8")
+    return merged
 
 
 def main(argv: list[str] | None = None) -> int:
