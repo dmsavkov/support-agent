@@ -627,8 +627,8 @@ def run_gate(
     for method in methods:
         if state.stopped:
             break
-        if stage_calls_used() >= STAGE_CAP:
-            state.stopped = f"stage cap {STAGE_CAP}"
+        if stage_calls_used() >= stage_cap():
+            state.stopped = f"stage cap {stage_cap()}"
             break
         calls_before = stage_calls_used()
         print(json.dumps({"start": method, "phase": phase, "lang": lang, "mode": mode, "calls": calls_before}), flush=True)

@@ -12,7 +12,7 @@ Where this file and `plan.md` disagree, this file wins.
 - [done] v1b code + FakeLLM/EVREC/proxy + 1 VL canary/method (6/300 calls after C2 re-canary). Judge = Ultra single-mode (D9); no batched-judge sweeps. Ladder pin `checks/v1b-ladder.json` (assembled from 210755+212411).
 - [done] Audits: wave2 results r1; v1b mechanics r1; v1b results r1; trajectory r1 → **ADJUST** (mid-v1b hold, not done-test close).
 - [done] Human escalation closed (AP5): stack = D6-short / D6-route / B1-2000; mid-v1b hold lifted after s06 Ultra@8; **no A17 waiver**.
-- [open] Gated confirm200 under AP6 **(b):** E4-hyde + F2-iter EN. Stage cap raised to **870** (419 + ~400 + ~50). Day soft band approved to hard 950 for 2026-11-02. H1 val80 still deferred (not in 50 leftover).
+- [open] AP6 **(b) confirm200 done** (819/870): E4 EN **+4.50**; F2 EN **+0.12** (flat). Leftover 51. H1 val80 still deferred. Post-confirm audit / trajectory re-check; human accept E4 winner vs F2 non-confirm on EN.
 
 ## Deviations
 | ID | Date | What | Why / evidence | Status |
