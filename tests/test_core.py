@@ -98,12 +98,14 @@ def test_config_rejects_unknown_keys_and_same_model():
     assert merged["reader"]["model"] != merged["judge"]["model"]
     assert merged["prediction"]
     assert merged["data"]["setting"] == "oracle"
-    assert base["judge"]["model"] == "google/gemma-4-31b-it:free"
-    assert base["judge"]["fallbacks"][0] == "google/gemma-4-26b-a4b-it:free"
+    assert base["judge"]["model"] == "nvidia/nemotron-3-ultra-550b-a55b:free"
+    assert base["judge"]["fallbacks"][0] == "nvidia/nemotron-3-ultra-550b-a55b"
     assert base["reader"]["model"] == "nvidia/nemotron-3.5-super-vl:free"
     assert base["writer"]["model"] == "nvidia/nemotron-3.5-super-vl:free"
-    assert base["reader"]["fallbacks"][0] == "nvidia/nemotron-3-ultra-550b-a55b:free"
-    assert base["writer"]["fallbacks"][0] == "nvidia/nemotron-3-ultra-550b-a55b:free"
+    assert base["reader"]["fallbacks"][0] == "nvidia/nemotron-3-ultra-550b-a55b"
+    assert base["writer"]["fallbacks"][0] == "nvidia/nemotron-3-ultra-550b-a55b"
+    assert "gemma" not in base["judge"]["model"].lower()
+    assert ":free" not in base["reader"]["fallbacks"][0]
     with pytest.raises(ConfigError):
         merge_config(base, {"arch": "A02", "prediction": "x", "methods": {}, "nope": 1})
     same = dict(arch)
