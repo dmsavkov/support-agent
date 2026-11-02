@@ -1,0 +1,4 @@
+{"qid": "privacy_qa:0167", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "legalbench-rag-e86077fc-907d-4f4c-99b6-78dc65293fe9", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "maud:1159", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "legalbench-rag-e99c4ee4-4408-4f6e-b69c-bf982071121f", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}

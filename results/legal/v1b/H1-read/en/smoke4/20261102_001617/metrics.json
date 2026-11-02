@@ -1,0 +1,34 @@
+{
+  "method": "H1-read",
+  "stack": "D6-short",
+  "split": "smoke4",
+  "language": "en",
+  "llm_calls": 1,
+  "summary": {
+    "n": 4,
+    "judge_yes_rate": 100.0,
+    "real_calls": 1,
+    "guard_errors": [],
+    "ok": true,
+    "invariants": {
+      "ids_in": [
+        "privacy_qa_0167",
+        "legalbench-rag-e86077fc-907d-4f4c-99b6-7",
+        "maud_1159",
+        "legalbench-rag-e99c4ee4-4408-4f6e-b69c-b"
+      ],
+      "ids_out": [
+        "privacy_qa_0167",
+        "legalbench-rag-e86077fc-907d-4f4c-99b6-7",
+        "maud_1159",
+        "legalbench-rag-e99c4ee4-4408-4f6e-b69c-b"
+      ],
+      "exclusions": [],
+      "ledger_hits": 0,
+      "ledger_hits_expected": 0,
+      "ok": true,
+      "errors": []
+    }
+  },
+  "judge_batch": 8
+}

@@ -1,0 +1,16 @@
+{"qid": "privacy_qa:0002", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "privacy_qa:0042", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "privacy_qa:0153", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "privacy_qa:0168", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "legalbench-rag-27e81751-6994-4464-abd3-64646a7226aa", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "legalbench-rag-3e986f3b-22e6-4fa8-b841-dd6b39124617", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "legalbench-rag-fb4134b6-f236-476e-989e-e5c2cf9efe25", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "legalbench-rag-1f8c859c-a118-43f6-8496-8f1311b44324", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "maud:0012", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "maud:0304", "label": false, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "maud:1038", "label": false, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "maud:1161", "label": false, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "legalbench-rag-564e7e0b-ca96-4b4b-ae37-2d02a358a0ba", "label": false, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "legalbench-rag-d2a07704-9bc8-4d22-a6a0-ddc258105386", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "legalbench-rag-caeffe19-4243-4828-87f7-1b985c422738", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
+{"qid": "legalbench-rag-78622c28-b2eb-47e9-ad23-a14bf7221e69", "label": true, "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "mode": "batched", "batch_size": 8, "cached": false, "real": true}
