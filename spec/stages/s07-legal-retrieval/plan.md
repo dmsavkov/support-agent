@@ -83,7 +83,7 @@ One field differs from the parent. `legal.arms.validate_arms` rejects anything e
 | D4-rrf | RRF (k=60) of reference BM25 and D3 | ready, not in the gate | both |
 | D5-minilm, E2-template, F1-xref, G3-mmr, B4-sent, B5-parent, B6-semantic, G2-budget, G4-trim | wave 2 | ready | both (D5 EN-only); justified by reference EN shared-index FC counts |
 
-Held arms are not imported into a run. Late chunking, Qdrant stay out of this prep. v1b methods live in `legal/v1b.py` (FakeLLM → EVREC/proxy → VL canary; judge Ultra single-mode; no batched-judge sweeps until s06 validates).
+Held arms are not imported into a run. Late chunking, Qdrant stay out of this prep. v1b methods live in `legal/v1b.py` (FakeLLM → EVREC/proxy → VL canary). Mid-v1b hold lifted after s06 Ultra@8 (AP5); gated scoring is `legal/v1b_score.py` on the D6-short stack (D11).
 
 ## Gate
 `python -m legal.prep` then `python -m legal.run --gate`.

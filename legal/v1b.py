@@ -1,9 +1,9 @@
 """v1b LLM methods: FakeLLM → EVREC/proxy → one canary per method.
 
-No debug16/val80 scoring sweeps that need the batched judge until s06
-validates that mode. Executor canaries use Nemotron VL (Ultra fallback).
-Judge role (when used) is Nemotron Ultra single-mode — Gemma free is dead
-(upstream 429 shared pool). Cap: 300 stage calls.
+Canary ladder cap: 300 stage calls (`v1b_calls.json`). Gated scoring after
+s06 Ultra@8 validation lives in `legal.v1b_score` (stage cap 500,
+`v1b_gated_calls.json`; D11). Executor = Nemotron VL (Ultra fallback);
+judge = Nemotron Ultra. Gemma free abandoned (upstream 429).
 """
 
 from __future__ import annotations

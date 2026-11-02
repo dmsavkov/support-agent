@@ -1,0 +1,161 @@
+{
+  "method": "E4-hyde",
+  "stack": "D6-short",
+  "split": "val80",
+  "language": "ru",
+  "llm_calls": 40,
+  "recall_at_64": 90.0311801348686,
+  "baseline_recall_at_64": 91.2474,
+  "delta_vs_d6_short": -1.216219865131393,
+  "summary_rows_n": 40,
+  "summary": {
+    "contractnli": {
+      "n": 20,
+      "recall_at_64": 100.0,
+      "precision_at_64": 4.5053,
+      "fully_covered": 100.0,
+      "tokens_mean": 5960.1,
+      "classes": {
+        "ok": 20
+      },
+      "flags": {
+        "fc8_short_doc": 0,
+        "fc9_buried": 11,
+        "excluded_short": 0
+      },
+      "examples": {
+        "ok": [
+          "legalbench-rag-e238fb8e-16a9-4b08-ab6f-b1686ebb6b2f",
+          "legalbench-rag-b5bb83c7-b922-4d00-b9ed-bb452046aff5",
+          "legalbench-rag-7806ec9e-fe01-4969-bd14-80f5b94c4b02"
+        ]
+      },
+      "by_k": {
+        "1": {
+          "recall": 4.7989,
+          "precision": 1.67
+        },
+        "4": {
+          "recall": 24.2861,
+          "precision": 6.1284
+        },
+        "16": {
+          "recall": 83.5814,
+          "precision": 6.1164
+        },
+        "64": {
+          "recall": 100.0,
+          "precision": 4.5053
+        }
+      }
+    },
+    "cuad": {
+      "n": 20,
+      "recall_at_64": 80.0624,
+      "precision_at_64": 1.5497,
+      "fully_covered": 75.0,
+      "tokens_mean": 12216.0,
+      "classes": {
+        "ok": 15,
+        "FC2": 1,
+        "FC4": 3,
+        "FC5": 1
+      },
+      "flags": {
+        "fc8_short_doc": 1,
+        "fc9_buried": 15,
+        "excluded_short": 1
+      },
+      "examples": {
+        "ok": [
+          "legalbench-rag-5de18034-0f02-4002-a31d-8d114a4baeeb",
+          "legalbench-rag-d234f017-030a-42b0-94b9-785e79dc949c",
+          "legalbench-rag-8fae7d75-c219-47de-a075-8892dcedff40"
+        ],
+        "FC2": [
+          "legalbench-rag-b2ee4484-53f6-4994-95b3-1fc9c237a14c"
+        ],
+        "FC4": [
+          "legalbench-rag-89fc1347-673a-4b7e-b935-c262b40bcde7",
+          "legalbench-rag-493ff049-c8bb-4d10-87e4-052da7da4aac",
+          "legalbench-rag-bb8b71a2-d1e0-48b6-b8d4-870724523184"
+        ],
+        "FC5": [
+          "legalbench-rag-5d916ebb-3e71-455b-9428-a0c53daea6fa"
+        ]
+      },
+      "by_k": {
+        "1": {
+          "recall": 10.54,
+          "precision": 5.79
+        },
+        "4": {
+          "recall": 18.1418,
+          "precision": 3.82
+        },
+        "16": {
+          "recall": 43.4765,
+          "precision": 2.383
+        },
+        "64": {
+          "recall": 80.0624,
+          "precision": 1.5497
+        }
+      }
+    },
+    "all": {
+      "n": 40,
+      "recall_at_64": 90.0312,
+      "precision_at_64": 3.0275,
+      "fully_covered": 87.5,
+      "tokens_mean": 9088.1,
+      "classes": {
+        "ok": 35,
+        "FC2": 1,
+        "FC4": 3,
+        "FC5": 1
+      },
+      "flags": {
+        "fc8_short_doc": 1,
+        "fc9_buried": 26,
+        "excluded_short": 1
+      },
+      "examples": {
+        "ok": [
+          "legalbench-rag-e238fb8e-16a9-4b08-ab6f-b1686ebb6b2f",
+          "legalbench-rag-b5bb83c7-b922-4d00-b9ed-bb452046aff5",
+          "legalbench-rag-7806ec9e-fe01-4969-bd14-80f5b94c4b02"
+        ],
+        "FC2": [
+          "legalbench-rag-b2ee4484-53f6-4994-95b3-1fc9c237a14c"
+        ],
+        "FC4": [
+          "legalbench-rag-89fc1347-673a-4b7e-b935-c262b40bcde7",
+          "legalbench-rag-493ff049-c8bb-4d10-87e4-052da7da4aac",
+          "legalbench-rag-bb8b71a2-d1e0-48b6-b8d4-870724523184"
+        ],
+        "FC5": [
+          "legalbench-rag-5d916ebb-3e71-455b-9428-a0c53daea6fa"
+        ]
+      },
+      "by_k": {
+        "1": {
+          "recall": 7.6694,
+          "precision": 3.73
+        },
+        "4": {
+          "recall": 21.214,
+          "precision": 4.9742
+        },
+        "16": {
+          "recall": 63.5289,
+          "precision": 4.2497
+        },
+        "64": {
+          "recall": 90.0312,
+          "precision": 3.0275
+        }
+      }
+    }
+  }
+}

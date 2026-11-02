@@ -11,7 +11,8 @@ Where this file and `plan.md` disagree, this file wins.
 - [done] Wave 2 (0 LLM) justified by reference EN shared-index classes FC4=25 FC2=24 FC5=8 FC6=6 FC9=15 FC3=0: B5/B6 (FC4), D5/E2 (FC2), F1 (FC5/FC6), B4/G2/G3/G4 (FC9). val80 in `checks/wave2.md`; confirm200 winners B5-parent + B4-sent in `checks/confirm200.md`.
 - [done] v1b code + FakeLLM/EVREC/proxy + 1 VL canary/method (6/300 calls after C2 re-canary). Judge = Ultra single-mode (D9); no batched-judge sweeps. Ladder pin `checks/v1b-ladder.json` (assembled from 210755+212411).
 - [done] Audits: wave2 results r1; v1b mechanics r1; v1b results r1; trajectory r1 → **ADJUST** (mid-v1b hold, not done-test close).
-- [open] **Escalate to human (trajectory ADJUST):** (1) name final ≤3 stack arms from confirm200 set (default recommendation: D6-short, D6-route, B1-2000; B4/B5 documented non-stack); (2) confirm mid-v1b hold until s06 batched judge validates before any debug16/val80 LLM scoring; (3) optional A17 waiver for two confirm rounds / five arms.
+- [done] Human escalation closed (AP5): stack = D6-short / D6-route / B1-2000; mid-v1b hold lifted after s06 Ultra@8; **no A17 waiver**.
+- [open] AP6 **(b) confirm200 done** (819/870): E4 EN **+4.50**; F2 EN **+0.12** (flat). Leftover 51. H1 val80 still deferred. Post-confirm audit / trajectory re-check; human accept E4 winner vs F2 non-confirm on EN.
 
 ## Deviations
 | ID | Date | What | Why / evidence | Status |
@@ -26,6 +27,8 @@ Where this file and `plan.md` disagree, this file wins.
 | D8 | 2026-11-01 | Wave 2 + v1b build after human confirm200 stop. | User message 2026-11-01 23:25 Europe/Moscow: wave2 fully, confirm200 winners, v1b code/FakeLLM/EVREC/proxy/1 canary/method, no batched-judge sweeps until s06 validates. | done |
 | D9 | 2026-11-02 | v1b canary models: executor = `nvidia/nemotron-3.5-super-vl:free` (fallback Ultra free); judge = `nvidia/nemotron-3-ultra-550b-a55b:free`. Gemma free abandoned for this stage. | User 2026-11-02 ~00:06 Europe/Moscow: Gemma doesn't work; Ultra primary judge; VL primary executor. Probe: both Gemma-4 free ids upstream-429 Google AI Studio shared pool; gemma-3 unpaid 404. `configs/base.yaml` judge still lists Gemma — s07 canaries do not use it. | done |
 | D10 | 2026-11-02 | F1 splice into top-k; D5 rerank full pool keep=k; C2 role=query; v1b advances `budget_day.json`. | Wave2 results audit #1/#2 and v1b mechanics #1/#2. Rescored D5/F1 val80; re-canaried C2 (call 6). | done |
+| D11 | 2026-11-02 | Gated v1b scoring on D6-short stack after s06 Ultra batch-8 validation. Ladder: smoke4 (stop on any infra/parse) → debug16 EN (promote if beat D6-short or named FC fix ≤5 pp recall loss) → val80 EN+RU promoted only (H1 Ultra@8) → confirm200 once for top 1–2. Caps: stage 500 (`v1b_gated_calls.json`) + day soft 750 / hard 950. Stop if >10% parse/infra (post-smoke) or reference guards fail. No A17 waiver. Driver: `legal/v1b_score.py`. | User 2026-11-02 ~00:45 Europe/Moscow (AP5). Real ladder 2026-11-02: 419/500; E4/F2 val80 done; confirm200 not started (headroom). | open |
+| D12 | 2026-11-02 | After gated results audit r1: RU headline uses `drop_short` (match D6); promote needs ≥0.5 pp beat or paired target-FC drop vs baseline; merge phase check JSON across per-method runs; label preds `arm=method`; split `llm_calls_method` vs stage. | Audits #1/#2/#5/#6/#7. Fair RU deltas E4 −1.47 / F2 +4.95. Corrected promote would HOLD C2/E3. | done |
 
 ## Audit verdicts
 
@@ -116,6 +119,8 @@ Trajectory audit r1, [s07 trajectory](bc-312224c9-4b42-5389-b660-9ba9d5681b52), 
 | AP2 | 2026-11-01 | Start commit `db323e6db1851dc8ddc45a5a9766fbfc8ee1d6c4` | Commit that adds `plan.md`. | done |
 | AP3 | 2026-11-01 | Accept reference as harness baseline; split D6; debug16 → audit → confirm200; rewrite jsonl; stop before v1b. | User message 2026-11-01 19:11 Europe/Moscow. Done through confirm200; v1b waits. | done |
 | AP4 | 2026-11-02 | Ultra primary judge; VL primary executor for v1b canaries (Gemma free abandoned). | User message 2026-11-02 ~00:06 Europe/Moscow. | done |
+| AP5 | 2026-11-02 | Lift mid-v1b hold. Stack arms: D6-short, D6-route, B1-2000. No A17 waiver. Run gated v1b (D11) on next UTC-day budget after 00:00 UTC. | User message 2026-11-02 ~00:45 Europe/Moscow. s06 Ultra@8 validated. | done |
+| AP6 | 2026-11-02 | Trajectory ADJUST option **(b):** raise gated stage to **870** and run confirm200 EN for **E4-hyde + F2-iter**. Approve day soft→hard **950** for UTC 2026-11-02 (`results/lme/_budget/approvals.json`). No A17 waiver; do not spend leftover on C2/E3/H1 pilots. | User 2026-11-02 ~12:48 Europe/Moscow: “try (b)… left 50 calls”. | done |
 
 ## SPEC-CHANGE
 | ID | Date | What | Why / evidence | Status |
