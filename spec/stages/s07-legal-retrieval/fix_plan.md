@@ -12,7 +12,7 @@ Where this file and `plan.md` disagree, this file wins.
 - [done] v1b code + FakeLLM/EVREC/proxy + 1 VL canary/method (6/300 calls after C2 re-canary). Judge = Ultra single-mode (D9); no batched-judge sweeps. Ladder pin `checks/v1b-ladder.json` (assembled from 210755+212411).
 - [done] Audits: wave2 results r1; v1b mechanics r1; v1b results r1; trajectory r1 → **ADJUST** (mid-v1b hold, not done-test close).
 - [done] Human escalation closed (AP5): stack = D6-short / D6-route / B1-2000; mid-v1b hold lifted after s06 Ultra@8; **no A17 waiver**.
-- [open] Gated v1b scoring (D11): smoke4 → debug16 EN promote → val80 EN+RU → confirm200 top 1–2. Stage cap 500 + day soft750/hard950. Starts next UTC day after 00:00. Driver `legal/v1b_score.py`; plan `checks/v1b-gated-plan.md`.
+- [open] Gated v1b scoring (D11): smoke4+debug16 done (all five); val80 EN+RU done for **E4-hyde + F2-iter** (419/500). **confirm200 blocked** (81 left < 200). C2/E3/H1 val80 skipped under cap. Status `checks/v1b-gated-status.md`. Audits after val80 + trajectory at this partial close.
 
 ## Deviations
 | ID | Date | What | Why / evidence | Status |
@@ -27,7 +27,7 @@ Where this file and `plan.md` disagree, this file wins.
 | D8 | 2026-11-01 | Wave 2 + v1b build after human confirm200 stop. | User message 2026-11-01 23:25 Europe/Moscow: wave2 fully, confirm200 winners, v1b code/FakeLLM/EVREC/proxy/1 canary/method, no batched-judge sweeps until s06 validates. | done |
 | D9 | 2026-11-02 | v1b canary models: executor = `nvidia/nemotron-3.5-super-vl:free` (fallback Ultra free); judge = `nvidia/nemotron-3-ultra-550b-a55b:free`. Gemma free abandoned for this stage. | User 2026-11-02 ~00:06 Europe/Moscow: Gemma doesn't work; Ultra primary judge; VL primary executor. Probe: both Gemma-4 free ids upstream-429 Google AI Studio shared pool; gemma-3 unpaid 404. `configs/base.yaml` judge still lists Gemma — s07 canaries do not use it. | done |
 | D10 | 2026-11-02 | F1 splice into top-k; D5 rerank full pool keep=k; C2 role=query; v1b advances `budget_day.json`. | Wave2 results audit #1/#2 and v1b mechanics #1/#2. Rescored D5/F1 val80; re-canaried C2 (call 6). | done |
-| D11 | 2026-11-02 | Gated v1b scoring on D6-short stack after s06 Ultra batch-8 validation. Ladder: smoke4 (stop on any infra/parse) → debug16 EN (promote if beat D6-short or named FC fix ≤5 pp recall loss) → val80 EN+RU promoted only (H1 Ultra@8) → confirm200 once for top 1–2. Caps: stage 500 (`v1b_gated_calls.json`) + day soft 750 / hard 950. Stop if >10% parse/infra (post-smoke) or reference guards fail. No A17 waiver. Driver: `legal/v1b_score.py`. | User 2026-11-02 ~00:45 Europe/Moscow (AP5). FakeLLM smoke4 green before UTC day flip. | open |
+| D11 | 2026-11-02 | Gated v1b scoring on D6-short stack after s06 Ultra batch-8 validation. Ladder: smoke4 (stop on any infra/parse) → debug16 EN (promote if beat D6-short or named FC fix ≤5 pp recall loss) → val80 EN+RU promoted only (H1 Ultra@8) → confirm200 once for top 1–2. Caps: stage 500 (`v1b_gated_calls.json`) + day soft 750 / hard 950. Stop if >10% parse/infra (post-smoke) or reference guards fail. No A17 waiver. Driver: `legal/v1b_score.py`. | User 2026-11-02 ~00:45 Europe/Moscow (AP5). Real ladder 2026-11-02: 419/500; E4/F2 val80 done; confirm200 not started (headroom). | open |
 
 ## Audit verdicts
 
