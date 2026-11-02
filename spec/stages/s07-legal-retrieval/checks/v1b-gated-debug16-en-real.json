@@ -1040,5 +1040,11 @@
     ],
     "rows": []
   },
-  "stage_calls": 179
+  "stage_calls": 179,
+  "note": "Historical promotions list (all five) is pre-D12. Corrected gate (BEAT_EPS=0.5 or paired target-FC drop) would HOLD C2/E3 and keep E4/F2/H1. Val80 only ran E4+F2.",
+  "promotions_corrected_d12": [
+    "E4-hyde",
+    "F2-iter",
+    "H1-read"
+  ]
 }

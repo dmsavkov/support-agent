@@ -1,6 +1,6 @@
 # v1b gated scoring — status table
 
-Stack: **D6-short** (also named: D6-route, B1-2000). Judge Ultra batched **size 8**. Stage **419 / 500**. Day **419 / soft 750**. No A17 waiver. Results audit: [TRUSTWORTHY WITH CAVEATS](../audits/2026-11-02-audit-experiment-results-v1b-gated-r1.md) ([v1b gated results audit](bc-b3f5754f-7c43-5dd5-ad20-e8cba3f53f7d)).
+Stack: **D6-short** (also named: D6-route, B1-2000). Judge Ultra batched **size 8**. Stage **419 / 500**. Day **419 / soft 750**. No A17 waiver. Results: [TRUSTWORTHY WITH CAVEATS](../audits/2026-11-02-audit-experiment-results-v1b-gated-r1.md) ([v1b gated results audit](bc-b3f5754f-7c43-5dd5-ad20-e8cba3f53f7d)). Trajectory: **ADJUST** ([gated partial](../audits/2026-11-02-audit-trajectory-gated-partial-r1.md); [v1b gated trajectory audit](bc-824a97ef-827a-5ad1-a11c-fa76aa6cb51a)) — **no further real calls** under cap 500.
 
 | Method | Settings | Status | Δ vs D6-short | Calls (real) | Notes |
 |---|---|---|---|---|---|

@@ -12,7 +12,7 @@ Where this file and `plan.md` disagree, this file wins.
 - [done] v1b code + FakeLLM/EVREC/proxy + 1 VL canary/method (6/300 calls after C2 re-canary). Judge = Ultra single-mode (D9); no batched-judge sweeps. Ladder pin `checks/v1b-ladder.json` (assembled from 210755+212411).
 - [done] Audits: wave2 results r1; v1b mechanics r1; v1b results r1; trajectory r1 → **ADJUST** (mid-v1b hold, not done-test close).
 - [done] Human escalation closed (AP5): stack = D6-short / D6-route / B1-2000; mid-v1b hold lifted after s06 Ultra@8; **no A17 waiver**.
-- [open] Gated v1b scoring (D11): smoke4+debug16 done; val80 EN+RU for **E4-hyde + F2-iter** (419/500). **confirm200 blocked** (81 left < 200). Results audit r1 **TRUSTWORTHY WITH CAVEATS** (`audits/2026-11-02-audit-experiment-results-v1b-gated-r1.md`): E4 confirm#1 yes; F2 #2 yes with caveats; cap-stop yes. Scorer fixes D12. Trajectory audit at this partial close.
+- [open] **Escalate to human (trajectory ADJUST):** gated v1b at 419/500; confirm200 blocked. Results audit TRUSTWORTHY WITH CAVEATS; trajectory `audits/2026-11-02-audit-trajectory-gated-partial-r1.md`. Choose **(a)** raise stage ≥~620 confirm **E4 only** (recommended), **(b)** E4+F2 (±H1 val80), or **(c)** stop without confirm. No real calls until then.
 
 ## Deviations
 | ID | Date | What | Why / evidence | Status |
