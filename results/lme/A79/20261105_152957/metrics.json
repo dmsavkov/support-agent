@@ -1,0 +1,37 @@
+{
+  "n": 1,
+  "n_scored": 1,
+  "n_correct": 0,
+  "accuracy": 0.0,
+  "accuracy_all": 0.0,
+  "accuracy_scored": 0.0,
+  "n_abstained": 1,
+  "n_abstained_but_correct": 0,
+  "n_parse_fallback": 0,
+  "n_errors": 0,
+  "recall_mean_non_abs": 1.0,
+  "retrieval_fail": 0,
+  "reading_fail": 1,
+  "by_ability": {
+    "MS": {
+      "n": 1,
+      "accuracy": 0.0
+    }
+  },
+  "by_question_type": {
+    "multi-session": {
+      "n": 1,
+      "accuracy": 0.0
+    }
+  },
+  "failure_class_counts": {
+    "abstention_error": 1
+  },
+  "real_calls": 4,
+  "estimated_calls": 4,
+  "writer_calls": 0,
+  "writer_parse_ok": 0,
+  "writer_parse_fail": 0,
+  "writer_items": 52,
+  "writer_truncated": 0
+}
