@@ -88,7 +88,7 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str, canary: bool =
     metrics = run["metrics"]
     rows = run["rows"]
     n_q = max(1, len(rows))
-    cfg = load_run_config(root, arch)
+    cfg = load_run_config(root, arch, require_dense_backend=False)
     if cfg.get("placeholder"):
         return []
     parent = cfg.get("parent")
@@ -100,7 +100,7 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str, canary: bool =
         if not (arch == "A02" and m.get("setting") in {None, "oracle"}):
             issues.append(f"{arch}: setting={m.get('setting')} expected {setting_expected}")
 
-    base = load_run_config(root, arch)
+    base = load_run_config(root, arch, require_dense_backend=False)
     reader = base["reader"]["model"]
     judge = base["judge"]["model"]
     if mode == "real":
@@ -156,7 +156,9 @@ def check_run(root: Path, arch: str, run_dir: Path, *, mode: str, canary: bool =
             attributable_null = (is_prompt_format_ablation and prompts_differ) or score_conf_live
             # Only when D-TIME is the switch under test. A44 inherits D-TIME from A43
             # and changes abstention, so identical retrieval there is expected.
-            parent_query = (load_run_config(root, parent).get("methods") or {}).get("query") or "D-RAW"
+            parent_query = (
+                load_run_config(root, parent, require_dense_backend=False).get("methods") or {}
+            ).get("query") or "D-RAW"
             if query == "D-TIME" and parent_query != "D-TIME" and same_ret:
                 issues.append(f"{arch}: D-TIME retrieval identical to parent {parent}")
             elif same_ans and same_ret and not attributable_null:
@@ -276,7 +278,7 @@ def evaluate_current(
     issues: list[str] = []
     checked: dict[str, str] = {}
     for arch in arches:
-        cfg = load_run_config(root, arch)
+        cfg = load_run_config(root, arch, require_dense_backend=False)
         if cfg.get("placeholder"):
             continue
         setting = "oracle" if arch == "A02" else "s"
@@ -295,7 +297,7 @@ def evaluate_fake(root: Path, *, arches: list[str] | None = None) -> tuple[int, 
     arches = arches or [f"A{i:02d}" for i in range(1, 47)]
     issues: list[str] = []
     for arch in arches:
-        cfg = load_run_config(root, arch)
+        cfg = load_run_config(root, arch, require_dense_backend=False)
         if cfg.get("placeholder"):
             continue
         path = latest_fake(root, arch)

@@ -1,0 +1,114 @@
+{
+  "note": "Recomputed with s08 failure_class; originals untouched.",
+  "runs": {
+    "A72": {
+      "folder": "results/lme/A72/20261101_163235",
+      "n": 40,
+      "accuracy": 0.775,
+      "n_correct": 31,
+      "n_abstained_but_correct": 9,
+      "failure_class_counts": {
+        "correct": 31,
+        "evidence_present_wrong": 7,
+        "abstention_error": 1,
+        "assembly_drop": 1
+      },
+      "classes_sum_to_n": true,
+      "retrieval_fail": 2,
+      "reading_fail": 8
+    },
+    "A47": {
+      "folder": "results/lme/A47/20261101_163701",
+      "n": 40,
+      "accuracy": 0.75,
+      "n_correct": 30,
+      "n_abstained_but_correct": 8,
+      "failure_class_counts": {
+        "correct": 30,
+        "evidence_present_wrong": 6,
+        "abstention_error": 4
+      },
+      "classes_sum_to_n": true,
+      "retrieval_fail": 4,
+      "reading_fail": 6
+    },
+    "A62": {
+      "folder": "results/lme/A62/20261101_164100",
+      "n": 40,
+      "accuracy": 0.725,
+      "n_correct": 29,
+      "n_abstained_but_correct": 8,
+      "failure_class_counts": {
+        "correct": 29,
+        "evidence_present_wrong": 9,
+        "abstention_error": 2
+      },
+      "classes_sum_to_n": true,
+      "retrieval_fail": 2,
+      "reading_fail": 9
+    },
+    "A64": {
+      "folder": "results/lme/A64/20261101_164715",
+      "n": 40,
+      "accuracy": 0.75,
+      "n_correct": 30,
+      "n_abstained_but_correct": 8,
+      "failure_class_counts": {
+        "correct": 30,
+        "evidence_present_wrong": 8,
+        "abstention_error": 1,
+        "assembly_drop": 1
+      },
+      "classes_sum_to_n": true,
+      "retrieval_fail": 2,
+      "reading_fail": 8
+    },
+    "A63": {
+      "folder": "results/lme/A63/20261101_165218",
+      "n": 40,
+      "accuracy": 0.625,
+      "n_correct": 25,
+      "n_abstained_but_correct": 7,
+      "failure_class_counts": {
+        "correct": 25,
+        "abstention_error": 10,
+        "evidence_present_wrong": 5
+      },
+      "classes_sum_to_n": true,
+      "retrieval_fail": 0,
+      "reading_fail": 15
+    },
+    "A30_PROXY": {
+      "folder": "results/lme/A30/20261101_165832",
+      "n": 40,
+      "accuracy": 0.725,
+      "n_correct": 29,
+      "n_abstained_but_correct": 8,
+      "failure_class_counts": {
+        "correct": 29,
+        "evidence_present_wrong": 5,
+        "assembly_drop": 3,
+        "abstention_error": 3
+      },
+      "classes_sum_to_n": true,
+      "retrieval_fail": 5,
+      "reading_fail": 6
+    },
+    "A30_fastembed": {
+      "folder": "results/lme/A30/20261101_203129",
+      "n": 40,
+      "accuracy": 0.775,
+      "n_correct": 31,
+      "n_abstained_but_correct": 9,
+      "failure_class_counts": {
+        "correct": 31,
+        "evidence_present_wrong": 7,
+        "assembly_drop": 1,
+        "abstention_error": 1
+      },
+      "classes_sum_to_n": true,
+      "retrieval_fail": 2,
+      "reading_fail": 8
+    }
+  }
+}

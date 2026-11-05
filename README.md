@@ -1,5 +1,7 @@
 # support-agent
 
+
+Current stage: **s08** (minor issues + trusted A72 baseline). Use `uv sync --extra dev` / `uv run` (not pip/venv).
 LongMemEval harness.
 
 - **Domain contract:** `context/v2/` (`spec-v3.html`, `METHODS-v0.2.md`); v1 kept in `context/v1/`

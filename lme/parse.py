@@ -21,8 +21,13 @@ def parse_reader(text: str) -> tuple[str, str, bool]:
     cited = evidence.group(1).strip() if evidence else ""
     if match is None:
         lines = [line.strip() for line in cleaned.splitlines() if line.strip()]
-        return (lines[-1] if lines else ""), cited, True
-    return match.group(1).strip(), cited, False
+        answer = lines[-1] if lines else ""
+        # Canonical abstention sentence alone is a valid reply, not a parse miss.
+        if ABSTAIN_TEXT.lower() in (cleaned or "").lower():
+            return ABSTAIN_TEXT, cited, False
+        return answer, cited, True
+    answer = match.group(1).strip()
+    return answer, cited, False
 
 
 def judge_label(raw: str) -> bool:

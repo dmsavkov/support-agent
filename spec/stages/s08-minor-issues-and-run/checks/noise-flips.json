@@ -1,0 +1,54 @@
+{
+  "sha_warnings": [
+    "val40 noise: compared runs span multiple git_sha values: 220058c60206df5db815567c8686c569b5b30f8c, 370ad145fc492e0707e6ec000b59f349665623ec, d232f73141137a9f1a6e004cbbc2dcfb143dbfc6. Do not treat accuracy deltas as same-commit noise."
+  ],
+  "git_sha": {
+    "old": "d232f73141137a9f1a6e004cbbc2dcfb143dbfc6",
+    "n1": "370ad145fc492e0707e6ec000b59f349665623ec",
+    "n2": "220058c60206df5db815567c8686c569b5b30f8c",
+    "pool": "bb08ac9783042f73efe9120535a33060765b0fba"
+  },
+  "accuracy": {
+    "old": [
+      0.775,
+      31
+    ],
+    "n1": [
+      0.75,
+      30
+    ],
+    "n2": [
+      0.75,
+      30
+    ]
+  },
+  "flips_n1_n2_same_commit": {
+    "n": 0,
+    "ids": []
+  },
+  "flips_old_vs_n1_diff_commit": {
+    "n": 1,
+    "ids": [
+      "gpt4_1e4a8aeb"
+    ]
+  },
+  "flips_old_vs_n2_diff_commit": {
+    "n": 1,
+    "ids": [
+      "gpt4_1e4a8aeb"
+    ]
+  },
+  "any_disagreement_across_three": {
+    "n": 1,
+    "ids": [
+      "gpt4_1e4a8aeb"
+    ]
+  },
+  "note": "old run 20261101_163235 is a different git_sha; do not treat old\u2194new flips as same-commit noise.",
+  "calls": {
+    "pool120": 135,
+    "noise1": 45,
+    "noise2": 45,
+    "day_total": 225
+  }
+}

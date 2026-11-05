@@ -60,15 +60,15 @@ def failure_class(row: dict) -> str | None:
     remapped context vs original evidence), prefers ``recall_at_k`` or
     ``unknown`` over a false ``retrieval_miss``.
     """
-    ok = (
-        row.get("error") is None
-        and row.get("judge_label") is True
-        and not _abstention_mismatch(row)
-    )
+    # One definition of correct: the judge accepted the answer (incl. judged-correct abstention).
+    ok = row.get("error") is None and row.get("judge_label") is True
     if ok:
         return None
 
-    if row.get("error") is not None or row.get("parse_fallback"):
+    if row.get("error") is not None:
+        return "infra_error"
+    # Canonical abstention sentence is abstained=true; do not call it infra via parse_fallback.
+    if row.get("parse_fallback") and not row.get("abstained"):
         return "infra_error"
     if _abstention_mismatch(row):
         return "abstention_error"
@@ -170,6 +170,7 @@ def summarize(rows: list[dict], *, context_mode: str | None = None) -> dict:
     retrieval_fail = 0
     reading_fail = 0
     failure_counts: dict[str, int] = {}
+    n_abstained_but_correct = 0
     skip_recall = context_mode in {"F-FULL", "F-ORACLE", "F-NONE"}
     for row in rows:
         if row.get("error") is None and row.get("judge_label") is not None:
@@ -177,7 +178,12 @@ def summarize(rows: list[dict], *, context_mode: str | None = None) -> dict:
             qtype = row.get("question_type") or "unknown"
             by_question_type.setdefault(qtype, []).append(bool(row["judge_label"]))
         fc = failure_class(row)
-        if fc:
+        if fc is None:
+            # One definition of correct: judged true and no abstention mismatch.
+            failure_counts["correct"] = failure_counts.get("correct", 0) + 1
+            if row.get("abstained") and row.get("judge_label") is True:
+                n_abstained_but_correct += 1
+        else:
             failure_counts[fc] = failure_counts.get(fc, 0) + 1
         if skip_recall:
             continue
@@ -217,6 +223,7 @@ def summarize(rows: list[dict], *, context_mode: str | None = None) -> dict:
         "accuracy_all": accuracy_all,
         "accuracy_scored": accuracy_scored,
         "n_abstained": sum(1 for row in rows if row.get("abstained")),
+        "n_abstained_but_correct": n_abstained_but_correct,
         "n_parse_fallback": sum(1 for row in rows if row.get("parse_fallback")),
         "n_errors": n_errors,
         "recall_mean_non_abs": None if skip_recall else ((sum(recalls) / len(recalls)) if recalls else None),

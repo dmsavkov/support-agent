@@ -306,6 +306,68 @@ def _tree_retrieve(
     return rescored[:pool]
 
 
+
+def _token_windows(text: str, *, max_tokens: int = 400) -> list[str]:
+    """Rough whitespace token windows for dense scoring (bge-small ~512)."""
+    toks = (text or "").split()
+    if not toks:
+        return [""]
+    if len(toks) <= max_tokens:
+        return [" ".join(toks)]
+    out: list[str] = []
+    step = max(1, max_tokens // 2)
+    for start in range(0, len(toks), step):
+        chunk = toks[start : start + max_tokens]
+        if not chunk:
+            break
+        out.append(" ".join(chunk))
+        if start + max_tokens >= len(toks):
+            break
+    return out or [" ".join(toks[:max_tokens])]
+
+
+def _session_piece_items(items: list[MemoryItem], *, piece_tokens: int = 400) -> list[MemoryItem]:
+    """Expand session-level items into ~piece_tokens windows for dense/BM25 scoring."""
+    pieces: list[MemoryItem] = []
+    for item in items:
+        windows = _token_windows(item.value or item.key or "", max_tokens=piece_tokens)
+        for index, window in enumerate(windows):
+            pieces.append(
+                MemoryItem(
+                    item_id=f"{item.item_id}#p{index}",
+                    session_id=item.session_id,
+                    round_idx=item.round_idx,
+                    date=item.date,
+                    date_label=item.date_label,
+                    key=window,
+                    value=window,
+                    source_turn_ids=item.source_turn_ids,
+                    kind="session_piece",
+                    original_session_id=item.original_session_id,
+                    meta={**(item.meta or {}), "parent_item_id": item.item_id, "piece_index": index},
+                )
+            )
+    return pieces
+
+
+def _collapse_piece_ranks(
+    ranked: list[tuple[str, float]],
+    pieces: list[MemoryItem],
+) -> list[tuple[str, float]]:
+    """Session score = best piece score; return parent item ids."""
+    parent_of = {
+        piece.item_id: str((piece.meta or {}).get("parent_item_id") or piece.item_id)
+        for piece in pieces
+    }
+    best: dict[str, float] = {}
+    for item_id, score in ranked:
+        parent = parent_of.get(item_id, item_id)
+        prev = best.get(parent)
+        if prev is None or float(score) > prev:
+            best[parent] = float(score)
+    return sorted(best.items(), key=lambda pair: (-pair[1], pair[0]))
+
+
 def _facts_first_retrieve(
     index: ItemIndex,
     plan,
@@ -322,7 +384,12 @@ def _facts_first_retrieve(
     rerank_backend: str,
     root: Path,
 ) -> list[tuple[str, float]]:
-    """B-FACTSFIRST: retrieve facts; if empty or top score < θ, add raw turns."""
+    """B-FACTSFIRST: retrieve facts and fuse raw-session hits by score into the pool.
+
+    Raw candidates always compete inside top-``pool`` (they are not appended after a
+    hard cut of ``pool`` facts). ``theta`` only controls whether a weak fact list
+    also pulls a larger raw_k; strong fact hits still keep raw in the merge.
+    """
     facts = [it for it in items if it.kind in {"fact", "kv"}]
     raw = [it for it in items if it.kind not in {"fact", "kv", "period", "summary"}]
     fact_ranked: list[tuple[str, float]] = []
@@ -341,28 +408,29 @@ def _facts_first_retrieve(
             root=root,
         )
     top = fact_ranked[0][1] if fact_ranked else 0.0
-    need_raw = (not fact_ranked) or float(top) < float(theta)
-    if not need_raw or not raw:
-        return fact_ranked[:pool]
-    raw_index = ItemIndex(raw, embedder=index.embedder)
-    raw_ranked = retrieve(
-        raw_index,
-        plan,
-        store=store,
-        rank=rank,
-        k=raw_k,
-        pool=max(pool, raw_k),
-        mmr_lambda=mmr_lambda,
-        rrf_k=rrf_k,
-        rerank_backend=rerank_backend,
-        root=root,
-    )
-    merged = list(fact_ranked)
-    seen = {item_id for item_id, _ in merged}
-    for item_id, score in raw_ranked:
-        if item_id not in seen:
-            merged.append((item_id, score))
-            seen.add(item_id)
+    weak_facts = (not fact_ranked) or float(top) < float(theta)
+    take_raw = int(raw_k) if weak_facts else min(int(raw_k), max(1, pool // 2))
+    raw_ranked: list[tuple[str, float]] = []
+    if raw and take_raw > 0:
+        raw_index = ItemIndex(raw, embedder=index.embedder)
+        raw_ranked = retrieve(
+            raw_index,
+            plan,
+            store=store,
+            rank=rank,
+            k=take_raw,
+            pool=max(pool, take_raw),
+            mmr_lambda=mmr_lambda,
+            rrf_k=rrf_k,
+            rerank_backend=rerank_backend,
+            root=root,
+        )
+    by_id: dict[str, float] = {}
+    for item_id, score in fact_ranked + raw_ranked:
+        prev = by_id.get(item_id)
+        if prev is None or float(score) > prev:
+            by_id[item_id] = float(score)
+    merged = sorted(by_id.items(), key=lambda pair: (-pair[1], pair[0]))
     return merged[:pool]
 
 
@@ -471,7 +539,14 @@ def run_pipeline(
         extra_calls += 1
 
     root = Path(methods.get("_root") or ".")
-    dense_backend = methods.get("dense_backend") or "hash256"
+    store_needs_dense = (methods.get("store") or "") in {"C-DENSE", "C-HYBRID", "C-TIERS", "C-TREE"}
+    dense_backend = methods.get("dense_backend")
+    if store_needs_dense and (dense_backend is None or str(dense_backend).strip() == ""):
+        raise ValueError(
+            f"dense_backend required for store={methods.get('store')!r} "
+            "(set fastembed or hash256 explicitly)"
+        )
+    dense_backend = dense_backend or "hash256"
     embedder = make_embedder(dense_backend, root=root)
     index = ItemIndex(archival if archival else items, embedder=embedder)
     # Request the pool (not only top-k) so ranked_session_ids can support assembly_drop.
@@ -517,6 +592,25 @@ def run_pipeline(
             rerank_backend=str(methods.get("rerank_backend") or "overlap"),
             root=root,
         )
+    elif methods.get("session_pieces"):
+        base_items = list(archival if archival else items)
+        pieces = _session_piece_items(
+            base_items, piece_tokens=int(methods.get("piece_tokens") or 400)
+        )
+        piece_index = ItemIndex(pieces, embedder=index.embedder)
+        piece_ranked = retrieve(
+            piece_index,
+            plan,
+            store=store,
+            rank=rank,
+            k=pool if rank in {"E-TOPK", "E-RRF", ""} or rank is None else k,
+            pool=pool,
+            mmr_lambda=float(methods.get("mmr_lambda") or 0.7),
+            rrf_k=int(methods.get("rrf_k") or 60),
+            rerank_backend=str(methods.get("rerank_backend") or "overlap"),
+            root=root,
+        )
+        ranked_pool = _collapse_piece_ranks(piece_ranked, pieces)
     else:
         ranked_pool = retrieve(
             index,

@@ -129,6 +129,7 @@ def test_deletion_abstention_not_abstention_error():
     assert _abstention_mismatch(row) is False
     assert failure_class(row) is None
     summary = summarize([row])
-    assert summary["failure_class_counts"] == {}
+    assert summary["failure_class_counts"] == {"correct": 1}
+    assert summary["n_abstained_but_correct"] == 1
     assert summary["retrieval_fail"] == 0
     assert summary["n_abstained"] == 1

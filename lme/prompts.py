@@ -16,18 +16,24 @@ ABSTAIN_TEXT = "I don't have enough information in our past conversations to ans
 
 INSTR_TEMPORAL_V1 = (
     "The memory is chronological with ISO date headers. The current question date is restated at the end. "
-    "List the relevant dated events, compute any time differences step by step, then write ANSWER. "
+    "List the relevant dated events and compute any time differences in REASONING, then write ANSWER. "
     "If the records do not contain the answer, reply exactly: "
     + '"{abstain}".\n'
-    "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
+    "Reply in this format:\n"
+    "REASONING: <dated events and arithmetic>\n"
+    "ANSWER: <short answer>\n"
+    "EVIDENCE: <comma-separated record ids or none>"
 ).replace("{abstain}", "I don't have enough information in our past conversations to answer this.")
 
 INSTR_AGG_V1 = (
-    "List every matching item as '- <item> (session <id>, <date>)', remove duplicates, "
+    "In REASONING list every matching item as '- <item> (session <id>, <date>)' and remove duplicates, "
     "then give the count or sum as ANSWER. "
     "If the records do not contain the answer, reply exactly: "
     + '"{abstain}".\n'
-    "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
+    "Reply in this format:\n"
+    "REASONING: <item list>\n"
+    "ANSWER: <short answer>\n"
+    "EVIDENCE: <comma-separated record ids or none>"
 ).replace("{abstain}", "I don't have enough information in our past conversations to answer this.")
 
 INSTR_KU_V1 = (
@@ -228,10 +234,48 @@ def assemble_memory(
     scores: dict[str, float],
     methods: dict,
 ) -> AssembledContext:
+    dates = methods.get("dates")
+    if dates not in (None, False, "", "F-DATES", True, "true"):
+        raise ValueError(f"unknown dates setting: {dates!r}")
+    working = list(items)
+    if methods.get("dedupe_session"):
+        best: dict[str, MemoryItem] = {}
+        for item in sorted(working, key=lambda it: (-scores.get(it.item_id, 0.0), it.item_id)):
+            sid = item.session_id
+            if sid not in best:
+                best[sid] = item
+        working = list(best.values())
+    if methods.get("user_turns_only"):
+        filtered: list[MemoryItem] = []
+        for item in working:
+            lines = []
+            for line in (item.value or "").splitlines():
+                if line.startswith("Assistant:"):
+                    continue
+                lines.append(line)
+            text_v = "\n".join(lines).strip()
+            if not text_v:
+                continue
+            filtered.append(
+                MemoryItem(
+                    item_id=item.item_id,
+                    session_id=item.session_id,
+                    round_idx=item.round_idx,
+                    date=item.date,
+                    date_label=item.date_label,
+                    key=item.key,
+                    value=text_v,
+                    source_turn_ids=item.source_turn_ids,
+                    kind=item.kind,
+                    original_session_id=item.original_session_id,
+                    meta=dict(item.meta or {}),
+                )
+            )
+        working = filtered
     order = methods.get("order") or "chrono"
     as_json = bool(methods.get("json") or methods.get("format") == "F-JSON")
     use_position = bool(methods.get("position") or methods.get("order") == "F-POSITION")
-    ordered = position_edges(items, scores) if use_position else order_items(items, scores, order)
+    ordered = position_edges(working, scores) if use_position else order_items(working, scores, order)
     if as_json:
         body = "[\n" + ",\n".join(render_item(item, as_json=True) for item in ordered) + "\n]"
     else:
@@ -245,14 +289,16 @@ def assemble_memory(
     )
 
 
-def instructions_for(methods: dict) -> str:
+def instructions_for(methods: dict, *, question_type: str | None = None) -> str:
     answer = methods.get("answer") or "G-DIRECT"
+    qtype = (question_type or methods.get("_question_type") or "").lower()
     if methods.get("con") or methods.get("read") == "F-CON" or answer == "F-CON":
         text = INSTR_CON_V1
     elif answer == "G-COT":
         text = INSTR_COT_V1
     elif answer == "G-TEMPORAL":
-        text = INSTR_TEMPORAL_V1
+        temporal_ok = bool(methods.get("temporal_always")) or qtype.startswith("temporal")
+        text = INSTR_TEMPORAL_V1 if temporal_ok else INSTR_DIRECT_V1
     elif answer == "G-AGG":
         text = INSTR_AGG_V1
     elif answer == "G-KU":
@@ -274,18 +320,19 @@ def build_reader_messages(
 ) -> list[dict[str, str]]:
     methods = methods or {}
     memory_text = memory if memory is not None else render_memory(instance)
+    qtype = getattr(instance, "question_type", None) or methods.get("_question_type")
     if methods.get("context") == "F-NONE":
         memory_text = "(no records)"
     if methods.get("recite") is False:
         # A36 ablation: question once at the top, not after memory.
         user = (
-            f"{instructions_for(methods)}\n\n"
+            f"{instructions_for(methods, question_type=qtype)}\n\n"
             f"Current date: {instance.question_date_label}\nQuestion: {instance.question}\n\n"
             f"<memory>\n{memory_text}\n</memory>"
         )
     else:
         user = READER_USER_TEMPLATE_V1.format(
-            instructions=instructions_for(methods),
+            instructions=instructions_for(methods, question_type=qtype),
             memory=memory_text,
             current_date=instance.question_date_label,
             question=instance.question,

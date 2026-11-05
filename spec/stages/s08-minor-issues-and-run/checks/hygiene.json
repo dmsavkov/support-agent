@@ -1,0 +1,10 @@
+{
+  "budget_day_file": {
+    "day": "2026-11-02",
+    "count": 819
+  },
+  "note": "Counter is UTC-day scoped; 2026-11-02 count 819 does not apply to a new UTC day.",
+  "leaderboard": "regenerated analysis/leaderboard.csv including s06 runs",
+  "a02_pin_20261029_160450": "present",
+  "display_ids": "prefix LME: / legal: in stage report tables"
+}

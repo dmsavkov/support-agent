@@ -1,0 +1,17 @@
+{
+  "folder": "results/lme/A72/20261105_131455",
+  "n": 120,
+  "accuracy": 0.5916666666666667,
+  "n_correct": 71,
+  "failure_class_counts": {
+    "evidence_present_wrong": 16,
+    "correct": 71,
+    "abstention_error": 17,
+    "assembly_drop": 16
+  },
+  "n_abstained": 21,
+  "any_gold_hit_rate": 0.9833333333333333,
+  "all_gold_hit_rate": 0.8333333333333334,
+  "real_calls": 135,
+  "cold_equivalent_calls": 135
+}

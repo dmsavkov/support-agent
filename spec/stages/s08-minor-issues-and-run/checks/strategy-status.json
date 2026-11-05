@@ -1,0 +1,29 @@
+{
+  "A62": {
+    "old_results": "strategy inactive (temporal prompt lacked REASONING slot; applied to all types)",
+    "fixed": true
+  },
+  "A63": {
+    "old_results": "strategy inactive (agg prompt lacked REASONING slot)",
+    "fixed": true
+  },
+  "A38": {
+    "old_results": "already live (CoT prompt non-empty)",
+    "fixed": false,
+    "change": "none"
+  },
+  "A41": {
+    "old_results": "strategy inactive (threshold 0.05 unreachable on normalised RRF)",
+    "fixed": true,
+    "new_threshold": 0.55
+  },
+  "A59": {
+    "old_results": "strategy inactive (raw appended after fact cut)",
+    "fixed": true
+  },
+  "A64": {
+    "old_results": "testable with limited confidence range (4 values)",
+    "fixed": false,
+    "status": "testable"
+  }
+}

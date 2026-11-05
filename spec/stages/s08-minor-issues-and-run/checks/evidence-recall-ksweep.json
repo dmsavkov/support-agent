@@ -1,0 +1,130 @@
+{
+  "val40": {
+    "A72": {
+      "arch": "A72",
+      "set": "sets/val40.json",
+      "session_pieces": false,
+      "k": {
+        "1": {
+          "n": 40,
+          "any_gold": 0.825,
+          "all_gold": 0.225,
+          "tokens_mean": 2077.225
+        },
+        "3": {
+          "n": 40,
+          "any_gold": 0.95,
+          "all_gold": 0.825,
+          "tokens_mean": 6148.25
+        },
+        "5": {
+          "n": 40,
+          "any_gold": 0.975,
+          "all_gold": 0.925,
+          "tokens_mean": 10011.225
+        },
+        "10": {
+          "n": 40,
+          "any_gold": 1.0,
+          "all_gold": 0.975,
+          "tokens_mean": 20335.825
+        }
+      }
+    },
+    "A74": {
+      "arch": "A74",
+      "set": "sets/val40.json",
+      "session_pieces": true,
+      "k": {
+        "1": {
+          "n": 40,
+          "any_gold": 0.875,
+          "all_gold": 0.225,
+          "tokens_mean": 2072.225
+        },
+        "3": {
+          "n": 40,
+          "any_gold": 0.925,
+          "all_gold": 0.775,
+          "tokens_mean": 6152.675
+        },
+        "5": {
+          "n": 40,
+          "any_gold": 0.975,
+          "all_gold": 0.9,
+          "tokens_mean": 10343.975
+        },
+        "10": {
+          "n": 40,
+          "any_gold": 1.0,
+          "all_gold": 0.95,
+          "tokens_mean": 19677.275
+        }
+      }
+    }
+  },
+  "pool120": {
+    "A72": {
+      "arch": "A72",
+      "set": "sets/s08_pool120.json",
+      "session_pieces": false,
+      "k": {
+        "1": {
+          "n": 120,
+          "any_gold": 0.8916666666666667,
+          "all_gold": 0.25833333333333336,
+          "tokens_mean": 2072.9583333333335
+        },
+        "3": {
+          "n": 120,
+          "any_gold": 0.9583333333333334,
+          "all_gold": 0.775,
+          "tokens_mean": 6442.808333333333
+        },
+        "5": {
+          "n": 120,
+          "any_gold": 0.9833333333333333,
+          "all_gold": 0.8333333333333334,
+          "tokens_mean": 10527.341666666667
+        },
+        "10": {
+          "n": 120,
+          "any_gold": 0.9916666666666667,
+          "all_gold": 0.95,
+          "tokens_mean": 20495.283333333333
+        }
+      }
+    },
+    "A74": {
+      "arch": "A74",
+      "set": "sets/s08_pool120.json",
+      "session_pieces": true,
+      "k": {
+        "1": {
+          "n": 120,
+          "any_gold": 0.925,
+          "all_gold": 0.26666666666666666,
+          "tokens_mean": 2084.15
+        },
+        "3": {
+          "n": 120,
+          "any_gold": 0.9666666666666667,
+          "all_gold": 0.7833333333333333,
+          "tokens_mean": 6387.125
+        },
+        "5": {
+          "n": 120,
+          "any_gold": 0.975,
+          "all_gold": 0.8416666666666667,
+          "tokens_mean": 10511.408333333333
+        },
+        "10": {
+          "n": 120,
+          "any_gold": 0.9916666666666667,
+          "all_gold": 0.9416666666666667,
+          "tokens_mean": 20414.475
+        }
+      }
+    }
+  }
+}
