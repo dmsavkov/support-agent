@@ -1,0 +1,151 @@
+{
+  "arm": "B1-2000",
+  "split": "legal-route-miss9",
+  "language": "en",
+  "llm_calls": 0,
+  "corpus": "val80",
+  "leaky": false,
+  "summary": {
+    "privacy_qa": {
+      "n": 1,
+      "recall_at_64": 100.0,
+      "precision_at_64": 0.9274,
+      "fully_covered": 100.0,
+      "tokens_mean": 23395.0,
+      "classes": {
+        "ok": 1
+      },
+      "flags": {
+        "fc8_short_doc": 0,
+        "fc9_buried": 1,
+        "excluded_short": 0
+      },
+      "examples": {
+        "ok": [
+          "privacy_qa:0101"
+        ]
+      },
+      "by_k": {
+        "1": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "4": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "16": {
+          "recall": 35.413,
+          "precision": 1.3066
+        },
+        "64": {
+          "recall": 100.0,
+          "precision": 0.9274
+        }
+      },
+      "unfiltered_n": 1,
+      "unfiltered_recall_at_64": 100.0
+    },
+    "contractnli": {
+      "n": 8,
+      "recall_at_64": 97.7885,
+      "precision_at_64": 0.5,
+      "fully_covered": 87.5,
+      "tokens_mean": 24102.5,
+      "classes": {
+        "ok": 7,
+        "FC4": 1
+      },
+      "flags": {
+        "fc8_short_doc": 0,
+        "fc9_buried": 7,
+        "excluded_short": 0
+      },
+      "examples": {
+        "ok": [
+          "legalbench-rag-3b66cee2-8e96-4c8e-9e7f-2a71d3b8d017",
+          "legalbench-rag-7713efa3-5f29-42a9-adc5-b1ce56052c3f",
+          "legalbench-rag-7945de68-2a08-43b5-b98b-e862e26a77bf"
+        ],
+        "FC4": [
+          "legalbench-rag-1889de1b-1b93-42ea-9e3d-74cae4351ca5"
+        ]
+      },
+      "by_k": {
+        "1": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "4": {
+          "recall": 6.9783,
+          "precision": 0.5016
+        },
+        "16": {
+          "recall": 43.1609,
+          "precision": 0.8027
+        },
+        "64": {
+          "recall": 97.7885,
+          "precision": 0.5
+        }
+      },
+      "unfiltered_n": 8,
+      "unfiltered_recall_at_64": 97.7885
+    },
+    "all": {
+      "n": 9,
+      "recall_at_64": 64.2214,
+      "precision_at_64": 0.3509,
+      "fully_covered": 55.5556,
+      "tokens_mean": 24555.0,
+      "classes": {
+        "FC4": 2,
+        "ok": 5,
+        "FC1": 1,
+        "partial": 1
+      },
+      "flags": {
+        "fc8_short_doc": 0,
+        "fc9_buried": 5,
+        "excluded_short": 0
+      },
+      "examples": {
+        "FC4": [
+          "privacy_qa:0101",
+          "legalbench-rag-8f1e5d32-201e-4d19-bf91-2cb40efc8d49"
+        ],
+        "ok": [
+          "legalbench-rag-3b66cee2-8e96-4c8e-9e7f-2a71d3b8d017",
+          "legalbench-rag-7713efa3-5f29-42a9-adc5-b1ce56052c3f",
+          "legalbench-rag-7945de68-2a08-43b5-b98b-e862e26a77bf"
+        ],
+        "FC1": [
+          "legalbench-rag-1889de1b-1b93-42ea-9e3d-74cae4351ca5"
+        ],
+        "partial": [
+          "legalbench-rag-df70c001-3e5f-4e39-b297-49d33816f483"
+        ]
+      },
+      "by_k": {
+        "1": {
+          "recall": 3.0947,
+          "precision": 1.5056
+        },
+        "4": {
+          "recall": 3.0947,
+          "precision": 0.3764
+        },
+        "16": {
+          "recall": 30.048,
+          "precision": 0.526
+        },
+        "64": {
+          "recall": 64.2214,
+          "precision": 0.3509
+        }
+      },
+      "unfiltered_n": 9,
+      "unfiltered_recall_at_64": 64.2214
+    }
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "val80:reference": {
+    "r1": 3.1925171174520557,
+    "r4": 9.789592853374469,
+    "r16": 21.431497964301315,
+    "r64": 33.5324,
+    "folder": "/workspace/results/legal/reference/en/val80/20261105_161956"
+  },
+  "val80:B1-1000": {
+    "r1": 5.773832026667149,
+    "r4": 14.72359381096689,
+    "r16": 31.868586320116357,
+    "r64": 52.5031,
+    "folder": "/workspace/results/legal/B1-1000/en/val80/20261105_162027"
+  },
+  "val80:B1-2000": {
+    "r1": 11.048824030561882,
+    "r4": 22.211605919598544,
+    "r16": 45.80527769436831,
+    "r64": 67.5572,
+    "folder": "/workspace/results/legal/B1-2000/en/val80/20261105_162058"
+  },
+  "val80:B3-2000": {
+    "r1": 8.060873018599356,
+    "r4": 21.3027469620508,
+    "r16": 38.43979881270398,
+    "r64": 60.715,
+    "folder": "/workspace/results/legal/B3-2000/en/val80/20261105_162128"
+  },
+  "val80:B2-500": {
+    "r1": 2.3889975456358337,
+    "r4": 6.167563028103525,
+    "r16": 16.474518145122538,
+    "r64": 29.3769,
+    "folder": "/workspace/results/legal/B2-500/en/val80/20261105_162159"
+  },
+  "val80:C1-path-twinB": {
+    "r1": 2.928366174055829,
+    "r4": 8.621543060843349,
+    "r16": 19.783155259216226,
+    "r64": 36.1082,
+    "folder": "/workspace/results/legal/C1-path-twinB/en/val80/20261105_162234"
+  },
+  "val80:D6-route-twinB": {
+    "r1": 4.512228302708102,
+    "r4": 15.389469169035362,
+    "r16": 43.05206371496502,
+    "r64": 72.8233,
+    "folder": "/workspace/results/legal/D6-route-twinB/en/val80/20261105_162334"
+  },
+  "val80:D6-short-twinB": {
+    "r1": 16.90966968395712,
+    "r4": 32.11697513005426,
+    "r16": 56.931728530183214,
+    "r64": 76.5124,
+    "folder": "/workspace/results/legal/D6-short-twinB/en/val80/20261105_162434"
+  },
+  "val80:D6-route-twinB-fb": {
+    "r1": 4.512228302708102,
+    "r4": 15.389469169035362,
+    "r16": 44.015479865631384,
+    "r64": 74.8676,
+    "folder": "/workspace/results/legal/D6-route-twinB-fb/en/val80/20261105_162535"
+  },
+  "val80:D6-short-twinB-fb": {
+    "r1": 16.90966968395712,
+    "r4": 32.11697513005426,
+    "r16": 57.58083832246808,
+    "r64": 78.5194,
+    "folder": "/workspace/results/legal/D6-short-twinB-fb/en/val80/20261105_162635"
+  },
+  "val80:C1-path": {
+    "r1": 5.448177114549665,
+    "r4": 16.998588718441905,
+    "r16": 34.81126109283383,
+    "r64": 62.0227,
+    "folder": "/workspace/results/legal/C1-path/en/val80/20261105_162714"
+  },
+  "val80:D6-route": {
+    "r1": 5.47564445337447,
+    "r4": 19.578204544162766,
+    "r16": 51.81976358882472,
+    "r64": 82.8233,
+    "folder": "/workspace/results/legal/D6-route/en/val80/20261105_162815"
+  },
+  "val80:D6-short": {
+    "r1": 20.121829385110082,
+    "r4": 38.391076136715995,
+    "r16": 65.97056311456842,
+    "r64": 86.5124,
+    "folder": "/workspace/results/legal/D6-short/en/val80/20261105_162914"
+  },
+  "legal-hard40:reference": {
+    "r1": 0.0,
+    "r4": 2.8242492989699435,
+    "r16": 8.410980231376445,
+    "r64": 23.5395,
+    "folder": "/workspace/results/legal/reference/en/legal-hard40/20261105_162936"
+  },
+  "legal-hard40:B1-1000": {
+    "r1": 0.0,
+    "r4": 6.097526586677345,
+    "r16": 20.84866549137364,
+    "r64": 42.332,
+    "folder": "/workspace/results/legal/B1-1000/en/legal-hard40/20261105_162957"
+  },
+  "legal-hard40:B1-2000": {
+    "r1": 7.53622593007398,
+    "r4": 15.255520418735397,
+    "r16": 45.38830380204651,
+    "r64": 64.5236,
+    "folder": "/workspace/results/legal/B1-2000/en/legal-hard40/20261105_163019"
+  },
+  "legal-hard40:B3-2000": {
+    "r1": 3.843750945927046,
+    "r4": 13.829377417125105,
+    "r16": 33.25849394091185,
+    "r64": 57.7276,
+    "folder": "/workspace/results/legal/B3-2000/en/legal-hard40/20261105_163041"
+  },
+  "legal-hard40:B2-500": {
+    "r1": 0.0,
+    "r4": 2.594699205525364,
+    "r16": 4.610261624485632,
+    "r64": 16.5259,
+    "folder": "/workspace/results/legal/B2-500/en/legal-hard40/20261105_163103"
+  },
+  "legal-hard40:C1-path-twinB": {
+    "r1": 64.94920174165458,
+    "r4": 2.988149713907703,
+    "r16": 8.294457283885684,
+    "r64": 27.8372,
+    "folder": "/workspace/results/legal/C1-path-twinB/en/legal-hard40/20261105_163128"
+  },
+  "legal-hard40:D6-route-twinB": {
+    "r1": 74.71232594139849,
+    "r4": 5.626196538564441,
+    "r16": 28.685800629922852,
+    "r64": 68.9152,
+    "folder": "/workspace/results/legal/D6-route-twinB/en/legal-hard40/20261105_163211"
+  },
+  "legal-hard40:D6-short-twinB": {
+    "r1": 5.283687858782395,
+    "r4": 15.485903289144238,
+    "r16": 41.51614714612451,
+    "r64": 76.2933,
+    "folder": "/workspace/results/legal/D6-short-twinB/en/legal-hard40/20261105_163255"
+  },
+  "legal-hard40:D6-route-twinB-fb": {
+    "r1": 74.71232594139849,
+    "r4": 5.626196538564441,
+    "r16": 26.851725211451605,
+    "r64": 59.3416,
+    "folder": "/workspace/results/legal/D6-route-twinB-fb/en/legal-hard40/20261105_163338"
+  },
+  "legal-hard40:D6-short-twinB-fb": {
+    "r1": 5.283687858782395,
+    "r4": 13.36196214000943,
+    "r16": 38.23028399067505,
+    "r64": 67.5305,
+    "folder": "/workspace/results/legal/D6-short-twinB-fb/en/legal-hard40/20261105_163421"
+  },
+  "legal-hard40:C1-path": {
+    "r1": 3.118212907648805,
+    "r4": 7.092059098068174,
+    "r16": 22.352408992335572,
+    "r64": 46.8128,
+    "folder": "/workspace/results/legal/C1-path/en/legal-hard40/20261105_163451"
+  },
+  "legal-hard40:D6-route": {
+    "r1": 74.71232594139849,
+    "r4": 5.626196538564441,
+    "r16": 28.685800629922852,
+    "r64": 68.9152,
+    "folder": "/workspace/results/legal/D6-route/en/legal-hard40/20261105_163534"
+  },
+  "legal-hard40:D6-short": {
+    "r1": 5.283687858782395,
+    "r4": 15.485903289144238,
+    "r16": 41.51614714612451,
+    "r64": 76.2933,
+    "folder": "/workspace/results/legal/D6-short/en/legal-hard40/20261105_163618"
+  },
+  "legal-route-miss9:reference": {
+    "r1": 0.0,
+    "r4": 2.7938342967244703,
+    "r16": 25.34722015946285,
+    "r64": 32.4792,
+    "folder": "/workspace/results/legal/reference/en/legal-route-miss9/20261105_163629"
+  },
+  "legal-route-miss9:B1-1000": {
+    "r1": 0.0,
+    "r4": 13.874614594039054,
+    "r16": 27.448697657520512,
+    "r64": 64.2214,
+    "folder": "/workspace/results/legal/B1-1000/en/legal-route-miss9/20261105_163640"
+  },
+  "legal-route-miss9:B1-2000": {
+    "r1": 3.094667123444102,
+    "r4": 3.094667123444102,
+    "r16": 30.04798148516045,
+    "r64": 64.2214,
+    "folder": "/workspace/results/legal/B1-2000/en/legal-route-miss9/20261105_163651"
+  },
+  "legal-route-miss9:B3-2000": {
+    "r1": 0.0,
+    "r4": 5.888501420168572,
+    "r16": 28.110723642390795,
+    "r64": 58.3494,
+    "folder": "/workspace/results/legal/B3-2000/en/legal-route-miss9/20261105_163702"
+  },
+  "legal-route-miss9:B2-500": {
+    "r1": 11.11111111111111,
+    "r4": 11.11111111111111,
+    "r16": 21.16229997368565,
+    "r64": 28.4762,
+    "folder": "/workspace/results/legal/B2-500/en/legal-route-miss9/20261105_163713"
+  },
+  "legal-route-miss9:C1-path-twinB": {
+    "r1": 0.0,
+    "r4": 0.0,
+    "r16": 19.674810228145507,
+    "r64": 32.4792,
+    "folder": "/workspace/results/legal/C1-path-twinB/en/legal-route-miss9/20261105_163726"
+  },
+  "legal-route-miss9:D6-route-twinB": {
+    "r1": 0.0,
+    "r4": 0.0,
+    "r16": 0.0,
+    "r64": 0.0,
+    "folder": "/workspace/results/legal/D6-route-twinB/en/legal-route-miss9/20261105_163749"
+  },
+  "legal-route-miss9:D6-short-twinB": {
+    "r1": 0.0,
+    "r4": 0.0,
+    "r16": 0.0,
+    "r64": 0.0,
+    "folder": "/workspace/results/legal/D6-short-twinB/en/legal-route-miss9/20261105_163812"
+  },
+  "legal-route-miss9:D6-route-twinB-fb": {
+    "r1": 0.0,
+    "r4": 2.7938342967244703,
+    "r16": 14.236109048351741,
+    "r64": 21.3681,
+    "folder": "/workspace/results/legal/D6-route-twinB-fb/en/legal-route-miss9/20261105_163834"
+  },
+  "legal-route-miss9:D6-short-twinB-fb": {
+    "r1": 0.0,
+    "r4": 0.0,
+    "r16": 11.11111111111111,
+    "r64": 17.8397,
+    "folder": "/workspace/results/legal/D6-short-twinB-fb/en/legal-route-miss9/20261105_163857"
+  },
+  "legal-route-miss9:C1-path": {
+    "r1": 8.563699117034394,
+    "r4": 25.34722015946285,
+    "r16": 62.84488043956804,
+    "r64": 76.6947,
+    "folder": "/workspace/results/legal/C1-path/en/legal-route-miss9/20261105_163911"
+  },
+  "legal-route-miss9:D6-route": {
+    "r1": 8.563699117034394,
+    "r4": 37.23320333446583,
+    "r16": 77.93510998986397,
+    "r64": 88.8889,
+    "folder": "/workspace/results/legal/D6-route/en/legal-route-miss9/20261105_163933"
+  },
+  "legal-route-miss9:D6-short": {
+    "r1": 28.552530676915232,
+    "r4": 55.76978672588212,
+    "r16": 80.34519630564631,
+    "r64": 88.8889,
+    "folder": "/workspace/results/legal/D6-short/en/legal-route-miss9/20261105_163956"
+  }
+}
