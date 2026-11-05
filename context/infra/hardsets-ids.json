@@ -1,0 +1,3069 @@
+{
+ "built": "2026-11-05, repo master b92807b (PR #22), 0 LLM calls",
+ "main": {
+  "name": "lme-hard30",
+  "ids": [
+   "67e0d0f2",
+   "ba61f0b9",
+   "eace081b",
+   "gpt4_7de946e7",
+   "gpt4_65aabe59",
+   "gpt4_1e4a8aeb",
+   "71017276",
+   "gpt4_468eb063",
+   "gpt4_9a159967",
+   "3a704032",
+   "ef9cf60a",
+   "982b5123",
+   "gpt4_88806d6e",
+   "e4e14d04",
+   "59524333",
+   "gpt4_fe651585_abs",
+   "10e09553",
+   "87f22b4a",
+   "gpt4_21adecb5",
+   "32260d93",
+   "5d3d2817",
+   "a3838d2b",
+   "5025383b",
+   "gpt4_a56e767c",
+   "c18a7dc8",
+   "d6233ab6",
+   "0100672e",
+   "gpt4_2d58bcd6",
+   "18bc8abd",
+   "29f2956b"
+  ],
+  "sha256_16": "19457d1e27a623c6",
+  "movers": [
+   "67e0d0f2",
+   "ba61f0b9",
+   "eace081b",
+   "gpt4_7de946e7",
+   "gpt4_65aabe59",
+   "gpt4_1e4a8aeb",
+   "71017276",
+   "gpt4_468eb063",
+   "gpt4_9a159967"
+  ],
+  "pool_errors": [
+   "3a704032",
+   "ef9cf60a",
+   "982b5123",
+   "gpt4_88806d6e",
+   "e4e14d04",
+   "59524333",
+   "gpt4_fe651585_abs",
+   "10e09553",
+   "87f22b4a",
+   "gpt4_21adecb5",
+   "32260d93",
+   "5d3d2817",
+   "a3838d2b",
+   "5025383b",
+   "gpt4_a56e767c",
+   "c18a7dc8",
+   "d6233ab6"
+  ],
+  "guards": [
+   "0100672e",
+   "gpt4_2d58bcd6",
+   "18bc8abd",
+   "29f2956b"
+  ],
+  "a72_baseline": {
+   "correct": 10,
+   "n": 30
+  },
+  "reserve_for_36": [
+   "c9f37c46",
+   "b01defab",
+   "a11281a2",
+   "60159905",
+   "eeda8a6d",
+   "cc6d1ec1",
+   "gpt4_cd90e484",
+   "gpt4_59c863d7",
+   "gpt4_194be4b3",
+   "10d9b85a",
+   "gpt4_7f6b06db"
+  ],
+  "excluded_doubtful_gold": {
+   "3fdac837": "gold has two values (11 or 12 days) and depends on counting rule",
+   "gpt4_f420262d": "gold (American Airlines on 14 Feb) is only implied; no turn says the flight was on 14 Feb",
+   "af8d2e46": "question says \"5-day trip\"; the evidence never says 5 days, so abstaining is defensible",
+   "bf659f65": "gold 3 counts a signed vinyl as a purchase; this is implied, not stated",
+   "00ca467f": "gold 2 needs the reader to merge a PCP visit with the 3 March visit; count is ambiguous",
+   "gpt4_2312f94c": "\"got first\": laptop pre-ordered 28 Jan but arrived 25 Feb; phone bought 20 Feb; wording is ambiguous"
+  },
+  "rows": [
+   {
+    "id": "67e0d0f2",
+    "origin": "mover",
+    "type": "MS",
+    "cls": "correct",
+    "a72": true,
+    "src_run": "val40 noise1 20261105_133045",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "What is the total number of online courses I've completed?",
+    "gold": "20",
+    "why": "mover: only A30 run 1 wrong; counting across sessions"
+   },
+   {
+    "id": "ba61f0b9",
+    "origin": "mover",
+    "type": "KU",
+    "cls": "evidence_present_wrong",
+    "a72": false,
+    "src_run": "val40 noise1 20261105_133045",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "How many women are on the team led by my former manager Rachel?",
+    "gold": "6",
+    "why": "mover: only A30 run 1 right; KU count of team members"
+   },
+   {
+    "id": "eace081b",
+    "origin": "mover",
+    "type": "KU",
+    "cls": "correct",
+    "a72": true,
+    "src_run": "val40 noise1 20261105_133045",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "Where am I planning to stay for my birthday trip to Hawaii?",
+    "gold": "Oahu",
+    "why": "mover: A30 run 1 and A63 wrong; KU latest plan"
+   },
+   {
+    "id": "gpt4_7de946e7",
+    "origin": "mover",
+    "type": "TR",
+    "cls": "correct",
+    "a72": true,
+    "src_run": "val40 noise1 20261105_133045",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "Which health issue did I deal with first, the persistent cough or the skin tag removal?",
+    "gold": "Persistent cough",
+    "why": "mover: A30 run 1 and A62/A63 wrong; event order"
+   },
+   {
+    "id": "gpt4_65aabe59",
+    "origin": "mover",
+    "type": "TR",
+    "cls": "correct",
+    "a72": true,
+    "src_run": "val40 noise1 20261105_133045",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "Which device did I set up first, the smart thermostat or the mesh network system?",
+    "gold": "Smart thermostat",
+    "why": "mover: A30 run 1 and A62/A63 wrong; event order"
+   },
+   {
+    "id": "gpt4_1e4a8aeb",
+    "origin": "mover",
+    "type": "TR",
+    "cls": "evidence_present_wrong",
+    "a72": false,
+    "src_run": "val40 noise1 20261105_133045",
+    "hit": {
+     "3": false,
+     "5": true,
+     "10": true
+    },
+    "question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+    "gold": "6 days. 7 days (including the last day) is also acceptable.",
+    "why": "mover: right on old A72/A30/A62/A63, wrong on new A72/A47/A64; day gap"
+   },
+   {
+    "id": "71017276",
+    "origin": "mover",
+    "type": "TR",
+    "cls": "correct",
+    "a72": true,
+    "src_run": "val40 noise1 20261105_133045",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "How many weeks ago did I meet up with my aunt and receive the crystal chandelier?",
+    "gold": "4",
+    "why": "mover: A30 run 2 and A63 wrong; weeks-ago arithmetic"
+   },
+   {
+    "id": "gpt4_468eb063",
+    "origin": "mover",
+    "type": "TR",
+    "cls": "correct",
+    "a72": true,
+    "src_run": "val40 noise1 20261105_133045",
+    "hit": {
+     "3": false,
+     "5": true,
+     "10": true
+    },
+    "question": "How many days ago did I meet Emma?",
+    "gold": "9 days ago. 10 days (including the last day) is also acceptable.",
+    "why": "mover: A47 and A63 wrong; days-ago arithmetic"
+   },
+   {
+    "id": "gpt4_9a159967",
+    "origin": "mover",
+    "type": "TR",
+    "cls": "assembly_drop",
+    "a72": false,
+    "src_run": "val40 noise1 20261105_133045",
+    "hit": {
+     "3": false,
+     "5": false,
+     "10": true
+    },
+    "question": "Which airline did I fly with the most in March and April?",
+    "gold": "United Airlines",
+    "why": "mover: right on A30/A47/A63, wrong on A72/A64/A62; count across many sessions, gold ranked 6-10"
+   },
+   {
+    "id": "3a704032",
+    "origin": "pool-error",
+    "type": "MS",
+    "cls": "evidence_present_wrong",
+    "sub": "EPW",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "How many plants did I acquire in the last month?",
+    "gold": "3",
+    "why": "MS count over 3 sessions; reader undercounts (2 vs 3)"
+   },
+   {
+    "id": "ef9cf60a",
+    "origin": "pool-error",
+    "type": "MS",
+    "cls": "evidence_present_wrong",
+    "sub": "EPW",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "How much did I spend on gifts for my sister?",
+    "gold": "$300",
+    "why": "MS sum over 2 sessions; reader takes one ($200 vs $300)"
+   },
+   {
+    "id": "982b5123",
+    "origin": "pool-error",
+    "type": "TR",
+    "cls": "evidence_present_wrong",
+    "sub": "EPW",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "How many months ago did I book the Airbnb in San Francisco?",
+    "gold": "Five months ago",
+    "why": "TR two-hop date (2 months ago + booked 3 months ahead)"
+   },
+   {
+    "id": "gpt4_88806d6e",
+    "origin": "pool-error",
+    "type": "TR",
+    "cls": "evidence_present_wrong",
+    "sub": "EPW",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "Who did I meet first, Mark and Sarah or Tom?",
+    "gold": "Tom",
+    "why": "TR order of two events; reader picks wrong one"
+   },
+   {
+    "id": "e4e14d04",
+    "origin": "pool-error",
+    "type": "TR",
+    "cls": "evidence_present_wrong",
+    "sub": "EPW",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "How long had I been a member of 'Book Lovers Unite' when I attended the meetup?",
+    "gold": "Two weeks",
+    "why": "TR duration between two events (3 weeks - 1 week)"
+   },
+   {
+    "id": "59524333",
+    "origin": "pool-error",
+    "type": "KU",
+    "cls": "evidence_present_wrong",
+    "sub": "EPW",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "What time do I usually go to the gym?",
+    "gold": "6:00 pm",
+    "why": "KU: reader uses old value (7 pm) not new (6 pm)"
+   },
+   {
+    "id": "gpt4_fe651585_abs",
+    "origin": "pool-error",
+    "type": "TR",
+    "cls": "abstention_error",
+    "sub": "ABS-missed",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": false,
+     "5": true,
+     "10": true
+    },
+    "question": "Who became a parent first, Tom or Alex?",
+    "gold": "The information provided is not enough. You mentioned Alex becoming a parent in January, but you didn't mention anything about Tom.",
+    "why": "_abs question: reader answers instead of abstaining"
+   },
+   {
+    "id": "10e09553",
+    "origin": "pool-error",
+    "type": "KU",
+    "cls": "abstention_error",
+    "sub": "ABS-false",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "How many largemouth bass did I catch with Alex on the earlier fishing trip to Lake Michigan before the 7/22 trip?",
+    "gold": "7",
+    "why": "KU: evidence in context, reader abstains"
+   },
+   {
+    "id": "87f22b4a",
+    "origin": "pool-error",
+    "type": "MS",
+    "cls": "abstention_error",
+    "sub": "ABS-false",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "How much have I made from selling eggs this month?",
+    "gold": "$120",
+    "why": "MS: needs 40 dozen x $3; reader abstains"
+   },
+   {
+    "id": "gpt4_21adecb5",
+    "origin": "pool-error",
+    "type": "TR",
+    "cls": "abstention_error",
+    "sub": "ABS-false",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "How many months passed between the completion of my undergraduate degree and the submission of my master's thesis?",
+    "gold": "6 months",
+    "why": "TR: months between two dated events; reader abstains"
+   },
+   {
+    "id": "32260d93",
+    "origin": "pool-error",
+    "type": "SSP",
+    "cls": "abstention_error",
+    "sub": "ABS-false",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "Can you recommend a show or movie for me to watch tonight?",
+    "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+    "why": "SSP: preference question; reader abstains instead of using taste"
+   },
+   {
+    "id": "5d3d2817",
+    "origin": "pool-error",
+    "type": "SSU",
+    "cls": "abstention_error",
+    "sub": "ABS-false (k10)",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": false,
+     "5": false,
+     "10": true
+    },
+    "question": "What was my previous occupation?",
+    "gold": "Marketing specialist at a small startup",
+    "why": "SSU: gold session at rank 6-10; abstains; k=10 would include it"
+   },
+   {
+    "id": "a3838d2b",
+    "origin": "pool-error",
+    "type": "TR",
+    "cls": "assembly_drop",
+    "sub": "ASM (k10)",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": false,
+     "5": false,
+     "10": true
+    },
+    "question": "How many charity events did I participate in before the 'Run for the Cure' event?",
+    "gold": "4",
+    "why": "TR count over 6 sessions; some ranked 6-10"
+   },
+   {
+    "id": "5025383b",
+    "origin": "pool-error",
+    "type": "MS",
+    "cls": "assembly_drop",
+    "sub": "ASM (k10)",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": false,
+     "5": false,
+     "10": true
+    },
+    "question": "What are the two hobbies that led me to join online communities?",
+    "gold": "photography and cooking",
+    "why": "MS 2 hobbies over 2 sessions; one ranked 6-10"
+   },
+   {
+    "id": "gpt4_a56e767c",
+    "origin": "pool-error",
+    "type": "MS",
+    "cls": "assembly_drop",
+    "sub": "ASM (k10)",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": false,
+     "5": false,
+     "10": true
+    },
+    "question": "How many movie festivals that I attended?",
+    "gold": "I attended four movie festivals.",
+    "why": "MS count of 4 festivals; part ranked 6-10"
+   },
+   {
+    "id": "c18a7dc8",
+    "origin": "pool-error",
+    "type": "MS",
+    "cls": "assembly_drop",
+    "sub": "ASM",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": false,
+     "5": false,
+     "10": false
+    },
+    "question": "How many years older am I than when I graduated from college?",
+    "gold": "7",
+    "why": "MS age arithmetic; gold session below rank 10"
+   },
+   {
+    "id": "d6233ab6",
+    "origin": "pool-error",
+    "type": "SSP",
+    "cls": "assembly_drop",
+    "sub": "ASM",
+    "a72": false,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": false,
+     "5": false,
+     "10": false
+    },
+    "question": "I've been feeling nostalgic lately. Do you think it would be a good idea to attend my high school reunion?",
+    "gold": "The user would prefer responses that draw upon their personal experiences and memories, specifically their positive high school experiences such as being part of the debate team and taking advanced placement courses. They would prefer suggestions that highlight the potential benefits of attending the reunion, such as reconnecting with old friends and revisiting favorite subjects like history and economics. The user might not prefer generic or vague responses that do not take into account their individual experiences and interests.",
+    "why": "SSP preference; gold session below rank 10"
+   },
+   {
+    "id": "0100672e",
+    "origin": "guard",
+    "type": "MS",
+    "cls": "correct",
+    "a72": true,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "How much did I spend on each coffee mug for my coworkers?",
+    "gold": "$12",
+    "why": "guard MS: A72 right, all gold at k=3"
+   },
+   {
+    "id": "gpt4_2d58bcd6",
+    "origin": "guard",
+    "type": "TR",
+    "cls": "correct",
+    "a72": true,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "Which book did I finish reading first, 'The Hate U Give' or 'The Nightingale'?",
+    "gold": "'The Hate U Give'",
+    "why": "guard TR: A72 right, all gold at k=3"
+   },
+   {
+    "id": "18bc8abd",
+    "origin": "guard",
+    "type": "KU",
+    "cls": "correct",
+    "a72": true,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "What brand of BBQ sauce am I currently obsessed with?",
+    "gold": "Kansas City Masterpiece",
+    "why": "guard KU: A72 right, all gold at k=3"
+   },
+   {
+    "id": "29f2956b",
+    "origin": "guard",
+    "type": "SSU",
+    "cls": "correct",
+    "a72": true,
+    "src_run": "pool120 20261105_131455",
+    "hit": {
+     "3": true,
+     "5": true,
+     "10": true
+    },
+    "question": "How much time do I dedicate to practicing guitar every day?",
+    "gold": "30 minutes",
+    "why": "guard SSU: A72 right, all gold at k=3"
+   }
+  ]
+ },
+ "legal": {
+  "name": "legal-hard40",
+  "ids": [
+   "privacy_qa:0003",
+   "privacy_qa:0044",
+   "privacy_qa:0069",
+   "privacy_qa:0079",
+   "privacy_qa:0078",
+   "privacy_qa:0064",
+   "privacy_qa:0013",
+   "privacy_qa:0015",
+   "privacy_qa:0005",
+   "privacy_qa:0169",
+   "privacy_qa:0162",
+   "privacy_qa:0156",
+   "maud:0307",
+   "maud:0675",
+   "maud:1113",
+   "maud:1208",
+   "maud:0026",
+   "maud:0300",
+   "maud:1035",
+   "maud:0118",
+   "maud:1164",
+   "maud:0445",
+   "maud:1114",
+   "maud:1446",
+   "maud:0967",
+   "maud:1160",
+   "legalbench-rag-493ff049-c8bb-4d10-87e4-052da7da4aac",
+   "legalbench-rag-95917689-0110-4bb7-9ee6-e2acca84a080",
+   "legalbench-rag-f2307526-652f-4c5d-8c96-03105692c573",
+   "legalbench-rag-bb8b71a2-d1e0-48b6-b8d4-870724523184",
+   "legalbench-rag-1b425056-b30d-4c3e-bbd4-9ec89895e161",
+   "legalbench-rag-5d916ebb-3e71-455b-9428-a0c53daea6fa",
+   "legalbench-rag-b2ee4484-53f6-4994-95b3-1fc9c237a14c",
+   "legalbench-rag-960c31e1-5345-45f1-a8ea-6b281451afec",
+   "legalbench-rag-b5bb83c7-b922-4d00-b9ed-bb452046aff5",
+   "legalbench-rag-130b8a71-4d80-4f78-a803-8f5fb1cf3571",
+   "privacy_qa:0131",
+   "maud:1166",
+   "legalbench-rag-89fc1347-673a-4b7e-b935-c262b40bcde7",
+   "legalbench-rag-7806ec9e-fe01-4969-bd14-80f5b94c4b02"
+  ],
+  "sha256_16": "f68974c2a829d3bb",
+  "hard": [
+   "privacy_qa:0003",
+   "privacy_qa:0044",
+   "privacy_qa:0069",
+   "privacy_qa:0079",
+   "privacy_qa:0078",
+   "privacy_qa:0064",
+   "privacy_qa:0013",
+   "privacy_qa:0015",
+   "privacy_qa:0005",
+   "privacy_qa:0169",
+   "privacy_qa:0162",
+   "privacy_qa:0156",
+   "maud:0307",
+   "maud:0675",
+   "maud:1113",
+   "maud:1208",
+   "maud:0026",
+   "maud:0300",
+   "maud:1035",
+   "maud:0118",
+   "maud:1164",
+   "maud:0445",
+   "maud:1114",
+   "maud:1446",
+   "maud:0967",
+   "maud:1160",
+   "legalbench-rag-493ff049-c8bb-4d10-87e4-052da7da4aac",
+   "legalbench-rag-95917689-0110-4bb7-9ee6-e2acca84a080",
+   "legalbench-rag-f2307526-652f-4c5d-8c96-03105692c573",
+   "legalbench-rag-bb8b71a2-d1e0-48b6-b8d4-870724523184",
+   "legalbench-rag-1b425056-b30d-4c3e-bbd4-9ec89895e161",
+   "legalbench-rag-5d916ebb-3e71-455b-9428-a0c53daea6fa",
+   "legalbench-rag-b2ee4484-53f6-4994-95b3-1fc9c237a14c",
+   "legalbench-rag-960c31e1-5345-45f1-a8ea-6b281451afec",
+   "legalbench-rag-b5bb83c7-b922-4d00-b9ed-bb452046aff5",
+   "legalbench-rag-130b8a71-4d80-4f78-a803-8f5fb1cf3571"
+  ],
+  "guards": [
+   "privacy_qa:0131",
+   "maud:1166",
+   "legalbench-rag-89fc1347-673a-4b7e-b935-c262b40bcde7",
+   "legalbench-rag-7806ec9e-fe01-4969-bd14-80f5b94c4b02"
+  ],
+  "reserve": [
+   "privacy_qa:0030",
+   "privacy_qa:0012",
+   "privacy_qa:0120",
+   "privacy_qa:0182",
+   "maud:0241",
+   "maud:1037",
+   "maud:1177",
+   "maud:0442",
+   "maud:0238"
+  ],
+  "route_miss_0call_list": [
+   "privacy_qa:0101",
+   "legalbench-rag-3b66cee2-8e96-4c8e-9e7f-2a71d3b8d017",
+   "legalbench-rag-7713efa3-5f29-42a9-adc5-b1ce56052c3f",
+   "legalbench-rag-7945de68-2a08-43b5-b98b-e862e26a77bf",
+   "legalbench-rag-7a3ed5d1-d20c-4d7c-8539-dd95f31d44cb",
+   "legalbench-rag-8f1e5d32-201e-4d19-bf91-2cb40efc8d49",
+   "legalbench-rag-1889de1b-1b93-42ea-9e3d-74cae4351ca5",
+   "legalbench-rag-df70c001-3e5f-4e39-b297-49d33816f483",
+   "legalbench-rag-35e261d7-334e-44ba-bf3e-ef59fb6c1e6a"
+  ],
+  "stats_recall_pct": {
+   "hard36": {
+    "reference": {
+     "1": 0.0,
+     "4": 3.1,
+     "16": 8.0,
+     "64": 24.7
+    },
+    "B1-1000": {
+     "1": 0.0,
+     "4": 6.8,
+     "16": 21.7,
+     "64": 43.4
+    },
+    "B1-2000": {
+     "1": 7.0,
+     "4": 12.8,
+     "16": 44.9,
+     "64": 62.5
+    },
+    "B3-2000": {
+     "1": 4.0,
+     "4": 12.3,
+     "16": 33.9,
+     "64": 57.0
+    },
+    "B2-500": {
+     "1": 0.0,
+     "4": 2.9,
+     "16": 5.1,
+     "64": 17.0
+    },
+    "C1-path-twinB": {
+     "1": 0.7,
+     "4": 3.3,
+     "16": 6.4,
+     "64": 26.7
+    },
+    "D6-route-twinB": {
+     "1": 0.8,
+     "4": 4.9,
+     "16": 24.4,
+     "64": 65.5
+    },
+    "D6-short-twinB": {
+     "1": 2.8,
+     "4": 6.2,
+     "16": 35.0,
+     "64": 73.7
+    }
+   },
+   "hard36+guards": {
+    "reference": {
+     "1": 0.0,
+     "4": 2.8,
+     "16": 8.4,
+     "64": 23.5
+    },
+    "B1-1000": {
+     "1": 0.0,
+     "4": 6.1,
+     "16": 20.8,
+     "64": 42.3
+    },
+    "B1-2000": {
+     "1": 7.5,
+     "4": 15.3,
+     "16": 45.4,
+     "64": 64.5
+    },
+    "B3-2000": {
+     "1": 3.8,
+     "4": 13.8,
+     "16": 33.3,
+     "64": 57.7
+    },
+    "B2-500": {
+     "1": 0.0,
+     "4": 2.6,
+     "16": 4.6,
+     "64": 16.5
+    },
+    "C1-path-twinB": {
+     "1": 0.6,
+     "4": 3.0,
+     "16": 8.3,
+     "64": 27.8
+    },
+    "D6-route-twinB": {
+     "1": 0.7,
+     "4": 5.6,
+     "16": 28.7,
+     "64": 68.9
+    },
+    "D6-short-twinB": {
+     "1": 5.3,
+     "4": 15.5,
+     "16": 41.5,
+     "64": 76.3
+    }
+   },
+   "val80": {
+    "reference": {
+     "1": 3.2,
+     "4": 10.1,
+     "16": 22.7,
+     "64": 35.5
+    },
+    "B1-1000": {
+     "1": 5.2,
+     "4": 17.5,
+     "16": 33.2,
+     "64": 52.9
+    },
+    "B1-2000": {
+     "1": 11.4,
+     "4": 24.7,
+     "16": 50.5,
+     "64": 69.7
+    },
+    "B3-2000": {
+     "1": 8.1,
+     "4": 21.5,
+     "16": 40.5,
+     "64": 62.9
+    },
+    "B2-500": {
+     "1": 2.4,
+     "4": 7.4,
+     "16": 18.8,
+     "64": 30.8
+    },
+    "C1-path-twinB": {
+     "1": 3.3,
+     "4": 8.6,
+     "16": 22.0,
+     "64": 37.6
+    },
+    "D6-route-twinB": {
+     "1": 4.5,
+     "4": 15.4,
+     "16": 43.1,
+     "64": 72.8
+    },
+    "D6-short-twinB": {
+     "1": 16.9,
+     "4": 32.1,
+     "16": 56.9,
+     "64": 76.5
+    }
+   }
+  },
+  "rows": [
+   {
+    "id": "privacy_qa:0003",
+    "role": "hard",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "how is my info protected from hackers?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.11,
+     "B1-2000": 0.11,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.11,
+     "D6-short-twinB": 0.5
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.11,
+     "B1-2000": 0.11,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0044",
+    "role": "hard",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "will my location be monitored and shared?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.32,
+     "D6-short-twinB": 0.32
+    },
+    "R64": {
+     "reference": 0.32,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0069",
+    "role": "hard",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "does groupon sell my personal information?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.07,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.01,
+     "B1-1000": 0.26,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.07,
+     "C1-path-twinB": 0.01,
+     "D6-route-twinB": 0.19,
+     "D6-short-twinB": 0.18
+    },
+    "R64": {
+     "reference": 0.36,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.27,
+     "C1-path-twinB": 0.4,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0079",
+    "role": "hard",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "does it share my personal information with others?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.12,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.07,
+     "D6-short-twinB": 0.07
+    },
+    "R16": {
+     "reference": 0.13,
+     "B1-1000": 0.45,
+     "B1-2000": 0.97,
+     "B3-2000": 0.46,
+     "B2-500": 0.11,
+     "C1-path-twinB": 0.13,
+     "D6-route-twinB": 0.32,
+     "D6-short-twinB": 0.19
+    },
+    "R64": {
+     "reference": 0.13,
+     "B1-1000": 0.48,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.19,
+     "C1-path-twinB": 0.13,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0078",
+    "role": "hard",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "does it keep track of where i am?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.25,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.04,
+     "D6-short-twinB": 0.04
+    },
+    "R16": {
+     "reference": 0.04,
+     "B1-1000": 0.13,
+     "B1-2000": 0.73,
+     "B3-2000": 0.48,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.36,
+     "D6-short-twinB": 0.29
+    },
+    "R64": {
+     "reference": 0.18,
+     "B1-1000": 0.75,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.4,
+     "C1-path-twinB": 0.04,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0064",
+    "role": "hard",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "what does groupon do with collected data? (eg, does it sell it to third parties?)",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.03,
+     "B1-2000": 0.03,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.03,
+     "D6-short-twinB": 0.03
+    },
+    "R16": {
+     "reference": 0.05,
+     "B1-1000": 0.32,
+     "B1-2000": 0.67,
+     "B3-2000": 0.36,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.05,
+     "D6-route-twinB": 0.1,
+     "D6-short-twinB": 0.18
+    },
+    "R64": {
+     "reference": 0.16,
+     "B1-1000": 0.83,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.18,
+     "C1-path-twinB": 0.16,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0013",
+    "role": "hard",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "can other parties see my information",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.03,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.19
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.19,
+     "B1-2000": 0.03,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.19,
+     "D6-short-twinB": 0.5
+    },
+    "R64": {
+     "reference": 0.19,
+     "B1-1000": 0.22,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.19,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0015",
+    "role": "hard",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "what information do you collect?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.26,
+     "B3-2000": 0.21,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.23
+    },
+    "R16": {
+     "reference": 0.06,
+     "B1-1000": 0.38,
+     "B1-2000": 0.38,
+     "B3-2000": 0.33,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.06,
+     "D6-route-twinB": 0.06,
+     "D6-short-twinB": 0.43
+    },
+    "R64": {
+     "reference": 0.48,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.19,
+     "C1-path-twinB": 0.48,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0005",
+    "role": "hard",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "what information does the company store about me?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.29,
+     "B3-2000": 0.24,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.29,
+     "B3-2000": 0.24,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.11
+    },
+    "R64": {
+     "reference": 0.06,
+     "B1-1000": 0.0,
+     "B1-2000": 1.0,
+     "B3-2000": 0.24,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.06,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0169",
+    "role": "hard",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "do you sell any of our data?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.45,
+     "B3-2000": 0.07,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.07,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.07
+    },
+    "R16": {
+     "reference": 0.07,
+     "B1-1000": 0.07,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.48,
+     "D6-route-twinB": 0.1,
+     "D6-short-twinB": 0.52
+    },
+    "R64": {
+     "reference": 0.52,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.35,
+     "C1-path-twinB": 1.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0162",
+    "role": "hard",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "does viber sell my information to advertisers and marketers?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.45,
+     "B3-2000": 0.93,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.41,
+     "D6-short-twinB": 0.48
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.07,
+     "D6-route-twinB": 0.52,
+     "D6-short-twinB": 0.48
+    },
+    "R64": {
+     "reference": 0.04,
+     "B1-1000": 0.52,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.59,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0156",
+    "role": "hard",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "how is my data used?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.24,
+     "B3-2000": 0.12,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.27,
+     "D6-short-twinB": 0.19
+    },
+    "R64": {
+     "reference": 0.14,
+     "B1-1000": 0.42,
+     "B1-2000": 1.0,
+     "B3-2000": 0.95,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.26,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "maud:0307",
+    "role": "hard",
+    "source": "maud",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "Information about the Fiduciary Termination Right Triggers for termination",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.46
+    },
+    "R64": {
+     "reference": 0.68,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.78,
+     "B2-500": 0.33,
+     "C1-path-twinB": 0.68,
+     "D6-route-twinB": 0.68,
+     "D6-short-twinB": 0.68
+    }
+   },
+   {
+    "id": "maud:0675",
+    "role": "hard",
+    "source": "maud",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "Information about the Closing Condition: Compliance with Covenants",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.43
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.43,
+     "D6-short-twinB": 0.43
+    }
+   },
+   {
+    "id": "maud:1113",
+    "role": "hard",
+    "source": "maud",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "What are the Ordinary course of business covenants",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.43,
+     "D6-short-twinB": 0.43
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.57,
+     "D6-short-twinB": 0.99
+    }
+   },
+   {
+    "id": "maud:1208",
+    "role": "hard",
+    "source": "maud",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "What is the Definition of \"Superior Proposal\"",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.18
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.38,
+     "B1-2000": 0.0,
+     "B3-2000": 0.41,
+     "B2-500": 0.19,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.18,
+     "D6-short-twinB": 0.21
+    },
+    "R64": {
+     "reference": 0.18,
+     "B1-1000": 0.38,
+     "B1-2000": 0.41,
+     "B3-2000": 0.41,
+     "B2-500": 0.19,
+     "C1-path-twinB": 0.18,
+     "D6-route-twinB": 0.56,
+     "D6-short-twinB": 0.61
+    }
+   },
+   {
+    "id": "maud:0026",
+    "role": "hard",
+    "source": "maud",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "What are the Ordinary course of business covenants",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.34
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.34,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "maud:0300",
+    "role": "hard",
+    "source": "maud",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "Information about the Closing Condition: Compliance with Covenants",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.31
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.31,
+     "D6-short-twinB": 0.38
+    }
+   },
+   {
+    "id": "maud:1035",
+    "role": "hard",
+    "source": "maud",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "Information about the Closing Condition: Compliance with Covenants",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.13,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.49,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.13,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    }
+   },
+   {
+    "id": "maud:0118",
+    "role": "hard",
+    "source": "maud",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "What is the Type of Consideration",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.42
+    }
+   },
+   {
+    "id": "maud:1164",
+    "role": "hard",
+    "source": "maud",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "What are the Ordinary course of business covenants",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.11,
+     "D6-short-twinB": 0.42
+    }
+   },
+   {
+    "id": "maud:0445",
+    "role": "hard",
+    "source": "maud",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "What is the Definition of \"Knowledge\"",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.88
+    }
+   },
+   {
+    "id": "maud:1114",
+    "role": "hard",
+    "source": "maud",
+    "bucket": "hopeless",
+    "route_ok": true,
+    "gist": "Where is the Closing Conditions: Regulatory Approvals clause",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    }
+   },
+   {
+    "id": "maud:1446",
+    "role": "hard",
+    "source": "maud",
+    "bucket": "hopeless",
+    "route_ok": true,
+    "gist": "What is the Definition of \"Knowledge\"",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    }
+   },
+   {
+    "id": "maud:0967",
+    "role": "hard",
+    "source": "maud",
+    "bucket": "hopeless",
+    "route_ok": true,
+    "gist": "What is the Target's Representation & Warranty of No Material Adverse Effect, with regards to some specified d",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.07,
+     "D6-short-twinB": 0.07
+    }
+   },
+   {
+    "id": "maud:1160",
+    "role": "hard",
+    "source": "maud",
+    "bucket": "hopeless",
+    "route_ok": true,
+    "gist": "Where is the No-Shop Clause",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    }
+   },
+   {
+    "id": "legalbench-rag-493ff049-c8bb-4d10-87e4-052da7da4aac",
+    "role": "hard",
+    "source": "cuad",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "Is there a covenant not to sue included in this contract?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.18,
+     "B1-1000": 0.55,
+     "B1-2000": 1.0,
+     "B3-2000": 0.69,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.18,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.56,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.81,
+     "C1-path-twinB": 0.56,
+     "D6-route-twinB": 0.49,
+     "D6-short-twinB": 0.18
+    }
+   },
+   {
+    "id": "legalbench-rag-95917689-0110-4bb7-9ee6-e2acca84a080",
+    "role": "hard",
+    "source": "cuad",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "What is the expiration date of this contract?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.08,
+     "B1-2000": 1.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.08,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.08,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.08,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 0.92
+    },
+    "R64": {
+     "reference": 0.08,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.08,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "legalbench-rag-f2307526-652f-4c5d-8c96-03105692c573",
+    "role": "hard",
+    "source": "cuad",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "What is the expiration date of this contract?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 1.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    },
+    "R64": {
+     "reference": 1.0,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 1.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "legalbench-rag-bb8b71a2-d1e0-48b6-b8d4-870724523184",
+    "role": "hard",
+    "source": "cuad",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "Is there a most favored nation clause in this contract?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 1.0,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    },
+    "R64": {
+     "reference": 1.0,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 1.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "legalbench-rag-1b425056-b30d-4c3e-bbd4-9ec89895e161",
+    "role": "hard",
+    "source": "cuad",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "What happens in the event of a change of control of one of the parties in this contract?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.7,
+     "B1-2000": 0.7,
+     "B3-2000": 0.73,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.27
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.97,
+     "B1-2000": 0.97,
+     "B3-2000": 0.73,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 1.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.97,
+     "B1-2000": 0.97,
+     "B3-2000": 0.73,
+     "B2-500": 1.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "legalbench-rag-5d916ebb-3e71-455b-9428-a0c53daea6fa",
+    "role": "hard",
+    "source": "cuad",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "Are there any exceptions to competitive restrictions in this contract?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.4,
+     "B1-2000": 0.76,
+     "B3-2000": 0.4,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.21,
+     "D6-short-twinB": 0.17
+    },
+    "R64": {
+     "reference": 0.35,
+     "B1-1000": 0.44,
+     "B1-2000": 1.0,
+     "B3-2000": 0.4,
+     "B2-500": 0.39,
+     "C1-path-twinB": 0.35,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 0.46
+    }
+   },
+   {
+    "id": "legalbench-rag-b2ee4484-53f6-4994-95b3-1fc9c237a14c",
+    "role": "hard",
+    "source": "cuad",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "What is the expiration date of this contract?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 1.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "legalbench-rag-960c31e1-5345-45f1-a8ea-6b281451afec",
+    "role": "hard",
+    "source": "contractnli",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "Does the document restrict the use of Confidential Information to the purposes stated in the Agreement?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.43
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 1.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.43,
+     "D6-short-twinB": 0.43
+    },
+    "R64": {
+     "reference": 0.43,
+     "B1-1000": 0.0,
+     "B1-2000": 1.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.43,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "legalbench-rag-b5bb83c7-b922-4d00-b9ed-bb452046aff5",
+    "role": "hard",
+    "source": "contractnli",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "Does the document allow verbally conveyed information to be considered as Confidential Information?",
+    "R4": {
+     "reference": 0.26,
+     "B1-1000": 0.63,
+     "B1-2000": 0.0,
+     "B3-2000": 0.26,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.26,
+     "D6-route-twinB": 0.26,
+     "D6-short-twinB": 0.26
+    },
+    "R16": {
+     "reference": 0.26,
+     "B1-1000": 0.63,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.37,
+     "C1-path-twinB": 0.26,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    },
+    "R64": {
+     "reference": 1.0,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.74,
+     "C1-path-twinB": 1.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "legalbench-rag-130b8a71-4d80-4f78-a803-8f5fb1cf3571",
+    "role": "hard",
+    "source": "contractnli",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "Does the document require that all Confidential Information be expressly identified by the Disclosing Party?",
+    "R4": {
+     "reference": 0.87,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.96,
+     "C1-path-twinB": 0.87,
+     "D6-route-twinB": 0.87,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 1.0,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.96,
+     "C1-path-twinB": 1.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    },
+    "R64": {
+     "reference": 1.0,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.96,
+     "C1-path-twinB": 1.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0131",
+    "role": "guard",
+    "source": "privacy_qa",
+    "bucket": "ceiling@4",
+    "route_ok": true,
+    "gist": "do third parties have access to my data?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 1.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "maud:1166",
+    "role": "guard",
+    "source": "maud",
+    "bucket": "ceiling@4",
+    "route_ok": true,
+    "gist": "Where is the Specific Performance clause",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 1.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 1.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 1.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 1.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 1.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "legalbench-rag-89fc1347-673a-4b7e-b935-c262b40bcde7",
+    "role": "guard",
+    "source": "cuad",
+    "bucket": "ceiling@4",
+    "route_ok": true,
+    "gist": "What are the audit rights under this contract?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.95
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.68,
+     "D6-short-twinB": 1.0
+    },
+    "R64": {
+     "reference": 0.05,
+     "B1-1000": 0.33,
+     "B1-2000": 0.33,
+     "B3-2000": 0.58,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.05,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "legalbench-rag-7806ec9e-fe01-4969-bd14-80f5b94c4b02",
+    "role": "guard",
+    "source": "contractnli",
+    "bucket": "ceiling@4",
+    "route_ok": true,
+    "gist": "Does the document require that all Confidential Information be expressly identified by the Disclosing Party?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.51,
+     "B3-2000": 0.1,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.49,
+     "D6-short-twinB": 1.0
+    },
+    "R16": {
+     "reference": 0.49,
+     "B1-1000": 0.51,
+     "B1-2000": 1.0,
+     "B3-2000": 0.1,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    },
+    "R64": {
+     "reference": 0.49,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.48,
+     "C1-path-twinB": 0.49,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0030",
+    "role": "reserve",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "is my data safe?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.94,
+     "D6-short-twinB": 0.94
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.06,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0012",
+    "role": "reserve",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "can i control the information that is presented to potential employers?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.81
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0120",
+    "role": "reserve",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "can it view my real name?",
+    "R4": {
+     "reference": 0.7,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.7,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 0.3
+    },
+    "R16": {
+     "reference": 0.7,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.7,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    },
+    "R64": {
+     "reference": 0.7,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 1.0,
+     "C1-path-twinB": 0.7,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0182",
+    "role": "reserve",
+    "source": "privacy_qa",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "does the app offer a password service where i am required to input a password when i want to access it?",
+    "R4": {
+     "reference": 0.21,
+     "B1-1000": 0.81,
+     "B1-2000": 0.81,
+     "B3-2000": 0.52,
+     "B2-500": 0.81,
+     "C1-path-twinB": 0.21,
+     "D6-route-twinB": 0.21,
+     "D6-short-twinB": 0.21
+    },
+    "R16": {
+     "reference": 0.58,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.81,
+     "C1-path-twinB": 0.58,
+     "D6-route-twinB": 0.81,
+     "D6-short-twinB": 0.58
+    },
+    "R64": {
+     "reference": 0.81,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 1.0,
+     "C1-path-twinB": 1.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "maud:0241",
+    "role": "reserve",
+    "source": "maud",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "What is the Definition of \"Knowledge\"",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 1.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "maud:1037",
+    "role": "reserve",
+    "source": "maud",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "What is the Definition of \"Knowledge\"",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 1.0,
+     "B1-1000": 1.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 1.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 1.0
+    },
+    "R64": {
+     "reference": 1.0,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 1.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "maud:1177",
+    "role": "reserve",
+    "source": "maud",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "What is the Target's Representation & Warranty of No Material Adverse Effect, with regards to some specified d",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 1.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "maud:0442",
+    "role": "reserve",
+    "source": "maud",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "Information about the Closing Condition: Accuracy of Target's Representations and Warranties",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.69
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.69,
+     "D6-short-twinB": 0.69
+    }
+   },
+   {
+    "id": "maud:0238",
+    "role": "reserve",
+    "source": "maud",
+    "bucket": "headroom",
+    "route_ok": true,
+    "gist": "What is the Type of Consideration",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.59
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 1.0,
+     "D6-short-twinB": 1.0
+    }
+   },
+   {
+    "id": "privacy_qa:0101",
+    "role": "route-miss",
+    "source": "privacy_qa",
+    "bucket": "route-miss",
+    "route_ok": false,
+    "gist": "is my privacy secured?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.35,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.35,
+     "B1-1000": 0.35,
+     "B1-2000": 0.35,
+     "B3-2000": 0.0,
+     "B2-500": 0.11,
+     "C1-path-twinB": 0.35,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    }
+   },
+   {
+    "id": "legalbench-rag-3b66cee2-8e96-4c8e-9e7f-2a71d3b8d017",
+    "role": "route-miss",
+    "source": "contractnli",
+    "bucket": "route-miss",
+    "route_ok": false,
+    "gist": "Does the document state that Confidential Information shall only include technical information?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.25,
+     "B1-2000": 0.28,
+     "B3-2000": 0.28,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.03,
+     "B1-1000": 0.25,
+     "B1-2000": 0.28,
+     "B3-2000": 0.28,
+     "B2-500": 0.28,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.03,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.28,
+     "C1-path-twinB": 0.03,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    }
+   },
+   {
+    "id": "legalbench-rag-7713efa3-5f29-42a9-adc5-b1ce56052c3f",
+    "role": "route-miss",
+    "source": "contractnli",
+    "bucket": "route-miss",
+    "route_ok": false,
+    "gist": "Does the document require that all Confidential Information be expressly identified by the Disclosing Party?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.29,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.29,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    }
+   },
+   {
+    "id": "legalbench-rag-7945de68-2a08-43b5-b98b-e862e26a77bf",
+    "role": "route-miss",
+    "source": "contractnli",
+    "bucket": "route-miss",
+    "route_ok": false,
+    "gist": "Does the document allow verbally conveyed information to be considered as Confidential Information?",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.29,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    }
+   },
+   {
+    "id": "legalbench-rag-7a3ed5d1-d20c-4d7c-8539-dd95f31d44cb",
+    "role": "route-miss",
+    "source": "contractnli",
+    "bucket": "route-miss",
+    "route_ok": false,
+    "gist": "Does the document indicate that the Agreement does not grant the Receiving Party any rights to the Confidentia",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 1.0,
+     "B1-1000": 0.44,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.63,
+     "C1-path-twinB": 1.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 1.0,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 0.63,
+     "C1-path-twinB": 1.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    }
+   },
+   {
+    "id": "legalbench-rag-8f1e5d32-201e-4d19-bf91-2cb40efc8d49",
+    "role": "route-miss",
+    "source": "contractnli",
+    "bucket": "route-miss",
+    "route_ok": false,
+    "gist": "Does the document allow the Receiving Party to share some Confidential Information with third parties, includi",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.17,
+     "B1-2000": 0.17,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.17,
+     "B1-2000": 0.17,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    }
+   },
+   {
+    "id": "legalbench-rag-1889de1b-1b93-42ea-9e3d-74cae4351ca5",
+    "role": "route-miss",
+    "source": "contractnli",
+    "bucket": "route-miss",
+    "route_ok": false,
+    "gist": "Does the document indicate that the Agreement does not grant the Receiving Party any rights to the Confidentia",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.0,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    }
+   },
+   {
+    "id": "legalbench-rag-df70c001-3e5f-4e39-b297-49d33816f483",
+    "role": "route-miss",
+    "source": "contractnli",
+    "bucket": "route-miss",
+    "route_ok": false,
+    "gist": "Does the document mention that some obligations of the Agreement may survive the termination of the Agreement?",
+    "R4": {
+     "reference": 0.25,
+     "B1-1000": 0.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.25,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 0.25,
+     "B1-1000": 0.25,
+     "B1-2000": 0.25,
+     "B3-2000": 0.25,
+     "B2-500": 0.0,
+     "C1-path-twinB": 0.25,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 0.25,
+     "B1-1000": 0.25,
+     "B1-2000": 0.25,
+     "B3-2000": 0.25,
+     "B2-500": 0.25,
+     "C1-path-twinB": 0.25,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    }
+   },
+   {
+    "id": "legalbench-rag-35e261d7-334e-44ba-bf3e-ef59fb6c1e6a",
+    "role": "route-miss",
+    "source": "contractnli",
+    "bucket": "route-miss",
+    "route_ok": false,
+    "gist": "Does the document require the Receiving Party to notify the Disclosing Party if they are required by law, regu",
+    "R4": {
+     "reference": 0.0,
+     "B1-1000": 1.0,
+     "B1-2000": 0.0,
+     "B3-2000": 0.0,
+     "B2-500": 1.0,
+     "C1-path-twinB": 0.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R16": {
+     "reference": 1.0,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 1.0,
+     "C1-path-twinB": 0.52,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    },
+    "R64": {
+     "reference": 1.0,
+     "B1-1000": 1.0,
+     "B1-2000": 1.0,
+     "B3-2000": 1.0,
+     "B2-500": 1.0,
+     "C1-path-twinB": 1.0,
+     "D6-route-twinB": 0.0,
+     "D6-short-twinB": 0.0
+    }
+   }
+  ]
+ }
+}
