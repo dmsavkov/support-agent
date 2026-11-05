@@ -2,6 +2,7 @@
 
 | Arm | acc | wins | losses | net | guard_losses | A5 note |
 |---|---:|---:|---:|---:|---:|---|
+| A72 | 0.533 (16/30) | — | — | — | — | E1 OUTSIDE 8–12; baseline |
 | A62 | 0.5666666666666667 | 4 | 3 | +1 | 0 | temporal REASONING 13/13; no |
 | A63 | 0.36666666666666664 | 3 | 8 | -5 | 1 | REASONING 30/30; no |
 | A38 | 0.36666666666666664 | 1 | 6 | -5 | 0 | G-COT; no |
