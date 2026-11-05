@@ -49,7 +49,7 @@ def _query_text(query: Query, arm: dict, definitions) -> str:
     mode = arm["query"]
     if mode == "raw":
         return query.text
-    if mode == "short":
+    if mode in {"short", "no-hint"}:
         _hint, short = _question_parts(query.text)
         return short
     if mode == "template":
@@ -70,7 +70,7 @@ def retrieve(
     retriever = arm["retriever"]
     if retriever not in {"bm25", "dense-e5", "hybrid-e5"}:
         raise ValueError(f"retriever {retriever!r} is not built")
-    if arm["query"] not in {"raw", "short", "template"}:
+    if arm["query"] not in {"raw", "short", "template", "no-hint"}:
         raise ValueError(f"query mode {arm['query']!r} is not built")
     if arm["query"] == "short" and arm["route"] == "none":
         raise ValueError("query=short is only built for a routed arm")
@@ -94,7 +94,18 @@ def retrieve(
 
     if arm["route"] != "none" and retriever == "bm25":
         # Routed arms keep their own query-mode handling.
-        base = _routed(chunks, queries, stem, arm["route"], arm["query"], pool, documents)
+        base = _routed(
+            chunks,
+            queries,
+            stem,
+            arm["route"],
+            arm["query"],
+            pool,
+            documents,
+            route_index=str(arm.get("route_index") or "title+body"),
+            route_fallback_threshold=float(arm.get("route_fallback_threshold") or 0.0),
+            route_diag=arm.setdefault("_route_diag", {}),
+        )
     elif arm["route"] == "none" and retriever == "bm25":
         index = BM25Index(chunks, stem)
         base = {}
@@ -155,14 +166,27 @@ def _routed(
     query_mode: str,
     k: int,
     documents: dict[str, str],
+    *,
+    route_index: str = "title+body",
+    route_fallback_threshold: float = 0.0,
+    route_diag: dict | None = None,
 ) -> dict[str, list[tuple[Chunk, float]]]:
-    n_docs = 1 if route == "doc1" else 3
+    n_docs = 1 if str(route).startswith("doc1") else 3
+    if route_index == "title+body" and str(route).endswith("-body"):
+        route_index = "body"
     by_file: dict[str, list[Chunk]] = defaultdict(list)
     for chunk in chunks:
         by_file[chunk.file_path].append(chunk)
     doc_chunks = []
     for file_path in by_file:
         body = (documents.get(file_path) or "")[:2000]
+        title = doc_title(file_path)
+        if route_index == "body":
+            index_text = body
+        elif route_index == "title":
+            index_text = title
+        else:
+            index_text = title + "\n" + body
         doc_chunks.append(
             Chunk(
                 chunk_id=file_path,
@@ -170,22 +194,48 @@ def _routed(
                 start=0,
                 end=0,
                 text=body,
-                index_text=doc_title(file_path) + "\n" + body,
+                index_text=index_text,
             )
         )
     doc_index = BM25Index(doc_chunks, stem)
+    unrouted_index = BM25Index(chunks, stem)
     file_index = {file_path: BM25Index(group, stem) for file_path, group in by_file.items()}
     out = {}
     for query in queries:
-        # Router always uses the text before ";". The chunk query is either the
-        # full string (D6-route) or only the text after ";" (D6-short).
+        # Router uses text before ";" unless twin A strips the document hint.
         hint, short = _question_parts(query.text)
-        question = short if query_mode == "short" else query.text
-        picked = [chunk.file_path for chunk, _score in doc_index.query(hint, n_docs)]
-        ranked: list[tuple[Chunk, float]] = []
-        for file_path in picked:
-            ranked.extend(file_index[file_path].query(question, k))
-        ranked.sort(key=lambda pair: (-pair[1], pair[0].chunk_id))
+        if query_mode == "no-hint":
+            router_q = short
+            question = short
+        elif query_mode == "short":
+            router_q = hint
+            question = short
+        else:
+            router_q = hint
+            question = query.text
+        scored = doc_index.query(router_q, max(n_docs, 3))
+        top1_score = float(scored[0][1]) if scored else 0.0
+        fallback = bool(route_fallback_threshold and top1_score < float(route_fallback_threshold))
+        if fallback:
+            ranked = unrouted_index.query(question, k)
+            picked = []
+        else:
+            picked = [chunk.file_path for chunk, _score in scored[:n_docs]]
+            ranked = []
+            for file_path in picked:
+                ranked.extend(file_index[file_path].query(question, k))
+            ranked.sort(key=lambda pair: (-pair[1], pair[0].chunk_id))
+            ranked = ranked[:k]
+        if route_diag is not None:
+            route_diag[query.qid] = {
+                "picked": picked,
+                "top1_score": top1_score,
+                "fallback": fallback,
+                "router_q": router_q,
+                "gold_file": query.file_path,
+                "route_hit_top1": bool(picked and picked[0] == query.file_path),
+                "route_hit_top3": bool(query.file_path in picked[:3]),
+            }
         out[query.qid] = ranked[:k]
     return out
 

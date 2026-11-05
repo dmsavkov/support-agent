@@ -64,3 +64,7 @@ Conclusion: G1–G6 audited **TRUSTWORTHY WITH CAVEATS** on debug8/S (attributio
 | s07-v1b-gated-confirm200 | 2026-11-02 | AP6 (b) confirm200 EN E4+F2 | confirm200 | stage 819/870; day 819/950 | E4 **+4.50** (89.55); F2 **+0.12** (85.17) | vs D6 85.05 | Keep E4; F2 flat | E4/…/104538 F2/…/122653 | `checks/v1b-gated-status.md` | E4 confirms val80; F2 EN non-lift; leftover 51 |
 
 Conclusion (s07): Stack **D6-short / D6-route / B1-2000**. Gated v1b: **E4-hyde** confirmed on EN (+4.50); **F2-iter** flat on EN confirm (+0.12). H1 val80 still open.
+
+## s08 correction
+
+The s02 G7 Ultra reader line appears twice in earlier tables; treat the later row as the canonical pin and the earlier duplicate as a bookkeeping error (do not delete history).

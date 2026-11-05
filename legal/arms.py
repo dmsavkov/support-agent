@@ -83,7 +83,55 @@ ARMS: dict[str, dict] = {
     "B6-semantic": _arm("reference", "chunk", "ready", ["FC4"], "both", chunk={"kind": "semantic", "size": 500, "overlap": 0}),
     "G2-budget": _arm("reference", "assemble", "ready", ["FC9"], "both", assemble="budget"),
     "G4-trim": _arm("reference", "assemble", "ready", ["FC9"], "both", assemble="trim"),
+    "D6-route-twinA": _arm(
+        "D6-route",
+        "query",
+        "ready",
+        ["FC1"],
+        "both",
+        route="doc1",
+        query="no-hint",
+        route_fallback_threshold=0.5,
+    ),
+    "D6-route-twinB": _arm(
+        "D6-route",
+        "route",
+        "ready",
+        ["FC1"],
+        "both",
+        route="doc1-body",
+        route_fallback_threshold=0.5,
+    ),
+    "D6-short-twinA": _arm(
+        "D6-short",
+        "query",
+        "ready",
+        ["FC1", "FC2"],
+        "both",
+        route="doc1",
+        query="no-hint",
+        route_fallback_threshold=0.5,
+    ),
+    "D6-short-twinB": _arm(
+        "D6-short",
+        "route",
+        "ready",
+        ["FC1", "FC2"],
+        "both",
+        route="doc1-body",
+        query="short",
+        route_fallback_threshold=0.5,
+    ),
+    "C1-path-twinB": _arm(
+        "C1-path",
+        "prefix",
+        "ready",
+        ["FC1", "FC2"],
+        "both",
+        prefix="path",
+    ),
 }
+
 
 
 def changed_factors(arm: dict, parent: dict) -> list[str]:

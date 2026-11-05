@@ -1,0 +1,22 @@
+arch: A74
+parent: A72
+prediction: Session score = best ~400-token piece; reader still sees whole sessions.
+status: registered
+data:
+  setting: s
+budget:
+  max_calls: 20
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed
+  session_pieces: true
+  piece_tokens: 400

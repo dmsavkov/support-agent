@@ -88,6 +88,7 @@ class _AccountingLLM:
                 "tokens_in": result.tokens_in,
                 "tokens_out": result.tokens_out,
                 "cached": bool(result.cached),
+                "finish_reason": getattr(result, "finish_reason", None) or "stop",
                 "latency_ms": result.latency_ms,
                 "fallback_used": fallback_used,
             }
@@ -197,6 +198,11 @@ def execute(
 ) -> Path:
     if mode not in {"fake", "real", "replay", "proxy"}:
         raise ConfigError("mode must be fake, real, replay, or proxy")
+    if mode == "real" and _git_dirty(root):
+        raise ConfigError(
+            "real run refused: working tree is dirty "
+            "(commit or stash before mode=real; I-4 clean-tree gate)"
+        )
     cfg = load_run_config(root, arch)
     methods = dict(cfg.get("methods") or {})
     methods["_root"] = str(root)
@@ -366,6 +372,9 @@ def execute(
                         temperature=float(cfg["budget"]["temperature"]),
                     )
                 q_methods = apply_route(methods, route_label)
+            # Harness-only: temporal/agg prompt gating for G-TEMPORAL (I-11). Not a method input.
+            q_methods = dict(q_methods)
+            q_methods["_question_type"] = gold.question_type
             pipe = run_pipeline(
                 llm,
                 public,
@@ -821,6 +830,11 @@ def execute(
         "writer_max_tokens": int(cfg["writer"]["max_tokens"]),
         "judge_model": judge_used,
         "real_calls": real_calls,
+        "cold_equivalent_calls": (
+            int(real_calls)
+            + sum(1 for call in accounted.calls if call.get("cached") and call.get("stage") in {"read", "judge", "query", "write"})
+        ),
+        "cached_calls": sum(1 for call in accounted.calls if call.get("cached")),
         "real_calls_by_role": (
             dict(getattr(inner, "real_calls_by_role", None) or {})
             if mode == "real"
@@ -839,7 +853,7 @@ def execute(
             k: v
             for k, v in {
                 "dense_backend": (
-                    (methods.get("dense_backend") or "hash256")
+                    methods.get("dense_backend")
                     if (methods.get("store") or "") in {"C-DENSE", "C-HYBRID", "C-TIERS", "C-TREE"}
                     else None
                 ),

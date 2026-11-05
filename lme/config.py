@@ -53,7 +53,14 @@ def _load_yaml(path: Path) -> dict:
     return data
 
 
-def merge_config(base: dict, arch: dict, *, base_name: str = "base", arch_name: str = "arch") -> dict:
+def merge_config(
+    base: dict,
+    arch: dict,
+    *,
+    base_name: str = "base",
+    arch_name: str = "arch",
+    require_dense_backend: bool = True,
+) -> dict:
     unknown_base = set(base) - BASE_KEYS
     if unknown_base:
         raise ConfigError(f"unknown keys in {base_name}: {sorted(unknown_base)}")
@@ -66,11 +73,11 @@ def merge_config(base: dict, arch: dict, *, base_name: str = "base", arch_name: 
             merged[key] = {**merged[key], **value}
         else:
             merged[key] = value
-    _validate(merged)
+    _validate(merged, require_dense_backend=require_dense_backend)
     return merged
 
 
-def _validate(cfg: dict) -> None:
+def _validate(cfg: dict, *, require_dense_backend: bool = True) -> None:
     for key in ("reader", "writer", "query", "judge", "budget", "data", "prompts"):
         if key not in cfg or not isinstance(cfg[key], dict):
             raise ConfigError(f"missing {key} block")
@@ -98,6 +105,27 @@ def _validate(cfg: dict) -> None:
         cfg["prediction"] = ""
     if "methods" not in cfg or not isinstance(cfg["methods"], dict):
         cfg["methods"] = {}
+    methods = cfg["methods"]
+    store = methods.get("store") or ""
+    context = methods.get("context") or "F-RETRIEVE"
+    # Oracle/full/none never instantiate the dense index; only refuse silent hash on retrieve.
+    # Gate/report loaders may set require_dense_backend=False to inspect legacy arch yamls.
+    if (
+        require_dense_backend
+        and context not in {"F-ORACLE", "F-FULL", "F-NONE"}
+        and store in {
+            "C-DENSE",
+            "C-HYBRID",
+            "C-TIERS",
+            "C-TREE",
+        }
+    ):
+        dense = methods.get("dense_backend")
+        if dense is None or str(dense).strip() == "":
+            raise ConfigError(
+                f"dense_backend required for store={store} "
+                "(set fastembed or hash256 explicitly; silent hash256 default removed)"
+            )
     if cfg.get("status") == "placeholder":
         cfg["placeholder"] = True
     cfg["placeholder"] = bool(cfg.get("placeholder"))
@@ -144,7 +172,7 @@ def history_path(root: Path, cfg: dict) -> Path:
     return root / rel
 
 
-def load_run_config(root: Path, arch: str) -> dict:
+def load_run_config(root: Path, arch: str, *, require_dense_backend: bool = True) -> dict:
     base_path = root / "configs" / "base.yaml"
     arch_path = root / "configs" / "archs" / f"{arch}.yaml"
     if not arch_path.exists():
@@ -154,6 +182,7 @@ def load_run_config(root: Path, arch: str) -> dict:
         _load_yaml(arch_path),
         base_name=str(base_path),
         arch_name=str(arch_path),
+        require_dense_backend=require_dense_backend,
     )
 
 

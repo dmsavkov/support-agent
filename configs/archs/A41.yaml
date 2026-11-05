@@ -17,4 +17,5 @@ methods:
   answer: G-SCORE
   score_abstain: true
   abstain: true
-  abstain_threshold: 0.05
+  abstain_threshold: 0.55
+  dense_backend: fastembed
