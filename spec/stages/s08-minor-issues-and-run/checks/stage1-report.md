@@ -4,36 +4,50 @@
 
 | Item | Change | Check | Calls | Moved? |
 |---|---|---|---:|---|
-| I-7 embedder | Retrieve stores require explicit `dense_backend`; silent hash256 removed | `tests/test_s08_stage1.py::test_dense_backend_required_for_hybrid` | 0 | n/a (gate) |
-| I-3 classes | `failure_class_counts` includes `correct`; abstain sentence ≠ infra; `n_abstained_but_correct` | `test_failure_classes_sum_to_n_and_abstain_not_infra`; `checks/s06-reclass.json` | 0 | reclass only |
-| I-4 dirty tree | `mode=real` refuses dirty porcelain; `lme/compare_shas.py` warns on sha mismatch | `test_real_mode_refuses_dirty_tree` | 0 | n/a |
-| I-11 temporal/agg | `REASONING:` before `ANSWER:`; A62 temporal prompt only on temporal types | `test_a38_cot_prompt_not_empty` | 0 | old A62/A63 marked inactive |
-| I-11 A38 | CoT already live | same test | 0 | no |
-| I-11 A41 | `abstain_threshold: 0.55` on normalised RRF scale | `test_a41_threshold_on_normalised_scale`; FakeLLM smoke abstains | 0 | yes (arm can fire) |
-| I-11 A59 | Raw sessions fuse by score into top-pool | `test_facts_first_raw_competes_inside_pool` | 0 | yes (retrieve) |
-| I-11 A64 | 4 confidence values → **testable** (limited range) | `checks/a64-confidence.json` | 0 | no re-run |
-| I-11 route | `dates` / `dedupe_session` / `user_turns_only` applied in `assemble_memory` | `test_route_overlays_change_assembled_text` | 0 | yes |
-| Chrono twin | **A73** = A72 + `order: chrono` (registered, not run) | config load | 0 | n/a |
-| Session-piece twin | **A74** + k-sweep vs A72 | `checks/evidence-recall-ksweep.*` | 0 | see table |
-| Logging | `finish_reason` on `calls.jsonl`; manifest `cold_equivalent_calls` / `cached_calls` | `test_finish_reason_logged_on_fake_run` | 0 | n/a |
-| Legal twins | D6/C1 twinA (no hint) / twinB (body route); k=1,4,16,64 + token budget | `checks/legal-k-token-twins.*` | 0 | twinA collapses (~7.5% R@64) |
-| Hygiene | README uv/stage; EXPERIMENTS s02 G7 duplicate note; leaderboard regen; A02 pin present | `checks/hygiene.json` | 0 | n/a |
+| I-7 embedder | Retrieve stores require explicit `dense_backend` | `test_dense_backend_required_for_hybrid` | 0 | gate |
+| I-3 classes | counts include `correct` + `n_abstained_but_correct`; abstain ≠ infra | `test_failure_classes_*`; `s06-reclass.json` | 0 | reclass |
+| I-4 dirty tree | `mode=real` refuses dirty porcelain; `compare_shas.warn_sha_mismatch` | `test_real_mode_refuses_dirty_tree` | 0 | gate |
+| I-11 temporal/agg | `REASONING:` before `ANSWER:`; temporal only on temporal types | `test_a38_cot_prompt_not_empty` | 0 | prompts |
+| I-11 A38 | CoT already live | same | 0 | no |
+| I-11 A41 | threshold **0.55** | unit + FakeLLM abstains | 0 | yes |
+| I-11 A59 | raw fused into top-pool by score | `test_facts_first_*` | 0 | yes |
+| I-11 A64 | 4 confidence values → testable | `a64-confidence.json` | 0 | no re-run |
+| I-11 route | dates / dedupe_session / user_turns_only applied | `test_route_overlays_*` | 0 | yes |
+| Chrono twin | **A73** registered | config | 0 | n/a |
+| Session-piece twin | **A74** + k-sweep | `evidence-recall-ksweep.*` | 0 | see below |
+| Logging | `finish_reason`; cold/cached on manifest | unit test | 0 | n/a |
+| Legal twins | twinA no-hint / twinB body; k=1,4,16,64 + token budget | `legal-k-token-twins.*` | 0 | twinA collapse |
+| Hygiene | README uv/stage; EXPERIMENTS note; leaderboard; A02 pin present | `hygiene.json` | 0 | n/a |
+
+### Evidence recall (recomputed)
+
+| Arch | set | k | any-gold | all-gold |
+|---|---|---:|---:|---:|
+| A72 | val40 | 5 | **97.5%** | **92.5%** |
+| A74 | val40 | 5 | 97.5% | 90.0% |
 
 ### Legal title leak (val80 EN)
 
-D6-route with hint: R@64 ≈ 82.8, route@1 ≈ 98.8%. TwinA (strip hint): R@64 ≈ 7.5, route@1 ≈ 7.5%. TwinB (body index): R@64 ≈ 72.8, route@1 ≈ 88.8%. E4/F2/C2/H1 inherit D6-short; scored from saved preds only.
+D6-route with hint R@64 ≈ 82.8 / route@1 ≈ 98.8%. TwinA (strip hint) ≈ 7.5 / 7.5%. TwinB (body) ≈ 72.8 / 88.8%.
 
 ## Part B
 
-Full `pytest`: 137 passed. FakeLLM smoke3 for A38/A41/A59/A62/A64/A72/A73/A74: all success (`checks/part-b.md`). A41 now abstains on smoke (threshold reachable).
+`pytest`: **137 passed**. FakeLLM smoke3 for A38/A41/A59/A62/A64/A72/A73/A74: all OK (`part-b.md`).
 
-## Part C
+## Part C (225 LLM calls)
 
-(filled after real runs)
+| Run | Folder | Acc | Calls |
+|---|---|---:|---:|
+| A72 pool120 | `results/lme/A72/20261105_131455` | **0.592** (71/120) | 135 |
+| A72 val40 noise1 | `…/20261105_133045` | 0.750 (30/40) | 45 |
+| A72 val40 noise2 | `…/20261105_134602` | 0.750 (30/40) | 45 |
 
-- Pool: `sets/s08_pool120.json` (seed 42, n=120, eligible 350).
-- A72 pool120 + two val40 noise runs.
+Pool any-gold **98.3%**, all-gold **83.3%**. Failure classes sum to n (`correct` 71, `evidence_present_wrong` 16, `abstention_error` 17, `assembly_drop` 16).
+
+Noise: **0 flips** between the two new val40 runs; 1 flip vs old `20261101_163235` (`gpt4_1e4a8aeb`) on a **different git_sha** — not same-commit noise (`noise-flips.json`).
+
+Day total **225 / 750** soft.
 
 ## Closing audit
 
-See `audits/` after Part C.
+`audits/2026-11-05-stage1-closing.md` — CONTINUE.
