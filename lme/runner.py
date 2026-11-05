@@ -262,7 +262,8 @@ def execute(
         raise ConfigError(f"history file missing for setting={cfg['data']['setting']}: {hist_path}")
     ids = question_ids if question_ids is not None else load_id_list(set_file)
     set_rel = str(cfg["set"]).replace("\\", "/")
-    _check_frozen_set(set_rel, ids)
+    # Frozen hash is over the set file membership, not a canary subset.
+    _check_frozen_set(set_rel, load_id_list(set_file))
     pairs = load_split(hist_path, ids)
 
     n_sessions = len(pairs[0][0].sessions) if pairs else 0
