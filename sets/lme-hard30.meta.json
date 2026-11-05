@@ -1,0 +1,71 @@
+{
+  "name": "lme-hard30",
+  "n": 30,
+  "sha256_16": "19457d1e27a623c6",
+  "hash_fn": "sha256(json.dumps(sorted(ids)).encode()).hexdigest()[:16]",
+  "screen_only": true,
+  "source": "context/infra/hardsets-ids.json",
+  "built_from_commit": "b92807b",
+  "movers": [
+    "67e0d0f2",
+    "ba61f0b9",
+    "eace081b",
+    "gpt4_7de946e7",
+    "gpt4_65aabe59",
+    "gpt4_1e4a8aeb",
+    "71017276",
+    "gpt4_468eb063",
+    "gpt4_9a159967"
+  ],
+  "pool_errors": [
+    "3a704032",
+    "ef9cf60a",
+    "982b5123",
+    "gpt4_88806d6e",
+    "e4e14d04",
+    "59524333",
+    "gpt4_fe651585_abs",
+    "10e09553",
+    "87f22b4a",
+    "gpt4_21adecb5",
+    "32260d93",
+    "5d3d2817",
+    "a3838d2b",
+    "5025383b",
+    "gpt4_a56e767c",
+    "c18a7dc8",
+    "d6233ab6"
+  ],
+  "guards": [
+    "0100672e",
+    "gpt4_2d58bcd6",
+    "18bc8abd",
+    "29f2956b"
+  ],
+  "reserve_for_36": [
+    "c9f37c46",
+    "b01defab",
+    "a11281a2",
+    "60159905",
+    "eeda8a6d",
+    "cc6d1ec1",
+    "gpt4_cd90e484",
+    "gpt4_59c863d7",
+    "gpt4_194be4b3",
+    "10d9b85a",
+    "gpt4_7f6b06db"
+  ],
+  "excluded_doubtful_gold": {
+    "3fdac837": "gold has two values (11 or 12 days) and depends on counting rule",
+    "gpt4_f420262d": "gold (American Airlines on 14 Feb) is only implied; no turn says the flight was on 14 Feb",
+    "af8d2e46": "question says \"5-day trip\"; the evidence never says 5 days, so abstaining is defensible",
+    "bf659f65": "gold 3 counts a signed vinyl as a purchase; this is implied, not stated",
+    "00ca467f": "gold 2 needs the reader to merge a PCP visit with the 3 March visit; count is ambiguous",
+    "gpt4_2312f94c": "\"got first\": laptop pre-ordered 28 Jan but arrived 25 Feb; phone bought 20 Feb; wording is ambiguous"
+  },
+  "a72_baseline": {
+    "correct": 10,
+    "n": 30
+  },
+  "caveat": "Hard-set numbers are a screen. Confirm on held-out 110 only."
+}

@@ -29,6 +29,7 @@ class PipelineResult:
     # Full writer store (not just assembled top-k) for items/<qid> audits.
     store_items: list[MemoryItem] = field(default_factory=list)
     ranked_session_ids: list[str] = field(default_factory=list)
+    rrf_confidence: float | None = None
 
 
 def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
@@ -89,6 +90,8 @@ def estimate_calls(methods: dict, n_sessions: int, n_questions: int = 1) -> int:
         calls += 1
     if answer == "G-SC":
         calls += 2
+    if answer == "G-VERIFY" or methods.get("verify"):
+        calls += 1  # second read may abstain
     return (calls + write_calls) * n_questions
 
 
@@ -671,10 +674,13 @@ def run_pipeline(
         extra_calls += 1
 
     messages = build_reader_messages(instance, memory=assembled.memory_text, methods=methods)
+    rrf_confidence = None
+    if scores and (rank == "E-RRF" or store in {"C-HYBRID", "C-TIERS"}):
+        rrf_confidence = _normalize_rrf_confidence(scores)
     confidence = None
     if methods.get("score_abstain") or methods.get("answer") == "G-SCORE":
-        if rank == "E-RRF" or store in {"C-HYBRID", "C-TIERS"}:
-            confidence = _normalize_rrf_confidence(scores)
+        if rrf_confidence is not None:
+            confidence = rrf_confidence
         else:
             confidence = max(scores.values()) if scores else 0.0
             if confidence > 1.0:
@@ -689,6 +695,7 @@ def run_pipeline(
         query_plan=query_plan,
         store_items=list(items),
         ranked_session_ids=ranked_session_ids,
+        rrf_confidence=rrf_confidence,
     )
 
 

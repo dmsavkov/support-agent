@@ -1,0 +1,20 @@
+arch: A77
+parent: A29
+prediction: HyDE with real dense backend helps paraphrase gaps on hard30.
+data:
+  setting: s
+budget:
+  max_calls: 120
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  query: D-HYDE
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed

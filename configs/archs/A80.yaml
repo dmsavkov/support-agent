@@ -1,0 +1,20 @@
+arch: A80
+parent: A72
+prediction: Second-pass verification abstains on unsupported answers (ABS errors).
+data:
+  setting: s
+budget:
+  max_calls: 100
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-VERIFY
+  verify: true
+  dense_backend: fastembed

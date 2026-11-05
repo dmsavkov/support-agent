@@ -19,6 +19,17 @@ from legal.splits import read_ids, read_mini, ru_ids
 from legal.tokenize import Stemmer
 
 
+
+# Splits that must share the val80 document index (P4 / hardsets proposal).
+VAL80_CORPUS_SPLITS = {"legal-hard40", "legal-route-miss9", "hard40", "route-miss9"}
+
+
+def _corpus_ids_for(split: str) -> list[str] | None:
+    if split in VAL80_CORPUS_SPLITS:
+        return read_ids("val80")
+    return None
+
+
 def _stamp() -> str:
     return datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
 
@@ -77,16 +88,34 @@ def _write_run(folder: Path, payload: dict, rows: list[dict]) -> None:
             handle.write(json.dumps(slim) + "\n")
 
 
-def score_sources(arm: str, queries, documents, lang: str, sources, split_ids: list[str] | None) -> tuple[dict, list[dict]]:
-    """Index every mini document of a source. Score only the split's queries."""
+def score_sources(
+    arm: str,
+    queries,
+    documents,
+    lang: str,
+    sources,
+    split_ids: list[str] | None,
+    *,
+    corpus_ids: list[str] | None = None,
+) -> tuple[dict, list[dict]]:
+    """Index corpus docs per source. Score only the split's queries.
+
+    When corpus_ids is set (e.g. val80 for legal-hard40), the index uses those
+    documents rather than the full mini or the scored subset alone.
+    """
     grouped = _by_source(queries, sources)
+    corpus_set = set(corpus_ids) if corpus_ids is not None else None
     rows = []
     summary = {}
     chunk_count = 0
     for source in sources:
-        corpus_queries = grouped[source]
+        source_queries = grouped[source]
+        if corpus_set is not None:
+            corpus_queries = [query for query in source_queries if query.qid in corpus_set]
+        else:
+            corpus_queries = source_queries
         docs = _docs_for(corpus_queries, documents)
-        scored = _select(corpus_queries, split_ids)
+        scored = _select(source_queries, split_ids)
         if not scored:
             continue
         print(f"scoring {arm} {lang} {source} n={len(scored)} docs={len(docs)}", flush=True)
@@ -102,10 +131,27 @@ def score_sources(arm: str, queries, documents, lang: str, sources, split_ids: l
     return {"n_chunks": chunk_count, "by_source": summary, "llm_calls": 0}, rows
 
 
-def score_all(arm: str, queries, documents, lang: str, split_ids: list[str] | None) -> tuple[dict, list[dict]]:
-    docs = _docs_for(queries, documents)
+def score_all(
+    arm: str,
+    queries,
+    documents,
+    lang: str,
+    split_ids: list[str] | None,
+    *,
+    corpus_ids: list[str] | None = None,
+) -> tuple[dict, list[dict]]:
+    # P4: hard40 / route-miss9 index the val80 document set, not the scored subset.
+    if corpus_ids is not None:
+        corpus_queries = _select(queries, corpus_ids)
+    else:
+        corpus_queries = list(queries)
+    docs = _docs_for(corpus_queries, documents)
     scored = _select(queries, split_ids)
-    print(f"scoring {arm} {lang} all n={len(scored)} docs={len(docs)}", flush=True)
+    print(
+        f"scoring {arm} {lang} all n={len(scored)} docs={len(docs)}"
+        + (f" corpus={len(corpus_ids)}" if corpus_ids is not None else ""),
+        flush=True,
+    )
     result = run_arm(arm, scored, docs, lang)
     full = summarize(result["rows"])
     headline = summarize(result["rows"], drop_short=True) if lang == "ru" else full
@@ -279,8 +325,9 @@ def arm_main(arm: str, split: str, lang: str) -> int:
     queries = loaded.queries[lang]
     documents = loaded.documents[lang]
     sources = RU_SOURCES if lang == "ru" else SOURCES
-    per, rows = score_sources(arm, queries, documents, lang, sources, ids)
-    shared, shared_rows = score_all(arm, queries, documents, lang, ids)
+    corpus_ids = _corpus_ids_for(split)
+    per, rows = score_sources(arm, queries, documents, lang, sources, ids, corpus_ids=corpus_ids)
+    shared, shared_rows = score_all(arm, queries, documents, lang, ids, corpus_ids=corpus_ids)
     summary = dict(per["by_source"])
     summary["all"] = shared["summary"]["all"]
     stamp = _stamp()
@@ -310,8 +357,9 @@ def _one(arm: str, split: str, lang: str, loaded) -> dict:
     queries = loaded.queries[lang]
     documents = loaded.documents[lang]
     sources = RU_SOURCES if lang == "ru" else SOURCES
-    per, rows = score_sources(arm, queries, documents, lang, sources, ids)
-    shared, shared_rows = score_all(arm, queries, documents, lang, ids)
+    corpus_ids = _corpus_ids_for(split)
+    per, rows = score_sources(arm, queries, documents, lang, sources, ids, corpus_ids=corpus_ids)
+    shared, shared_rows = score_all(arm, queries, documents, lang, ids, corpus_ids=corpus_ids)
     summary = dict(per["by_source"])
     summary["all"] = shared["summary"]["all"]
     folder = RESULTS / arm / lang / split / _stamp()

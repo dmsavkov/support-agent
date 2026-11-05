@@ -21,7 +21,7 @@ from lme.llm import Budget, BudgetExhausted, FakeLLM, OpenRouterLLM
 from lme.metrics import failure_class, recall, summarize
 from lme.parse import abstained, judge_label, parse_reader
 from lme.pipeline import estimate_calls, parse_confidence, proxies_for, run_pipeline
-from lme.prompts import ABSTAIN_TEXT, PROMPT_VERSIONS, SYSTEM_READER_V1
+from lme.prompts import ABSTAIN_TEXT, INSTR_VERIFY_V1, PROMPT_VERSIONS, SYSTEM_READER_V1, VERIFY_USER_TEMPLATE_V1
 from lme.route import apply_route, gold_to_route_label
 from lme.write import WriteStats
 
@@ -34,6 +34,33 @@ def _git_sha(root: Path) -> str:
         return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
         return "unknown"
+
+
+FROZEN_SET_HASHES = {
+    "sets/lme-hard30.json": "19457d1e27a623c6",
+}
+
+
+def _set_id_hash(ids: list[str]) -> str:
+    blob = json.dumps(sorted(ids))
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
+
+
+def _check_frozen_set(set_rel: str, ids: list[str]) -> None:
+    expected = FROZEN_SET_HASHES.get(set_rel.replace("\\", "/"))
+    if expected is None:
+        # also accept absolute-looking keys by basename path under sets/
+        for key, value in FROZEN_SET_HASHES.items():
+            if set_rel.endswith(key) or set_rel.endswith(key.split("/", 1)[-1]):
+                expected = value
+                break
+    if expected is None:
+        return
+    got = _set_id_hash(ids)
+    if got != expected:
+        raise ConfigError(
+            f"frozen set hash mismatch for {set_rel}: got {got}, expected {expected}"
+        )
 
 
 def _git_dirty(root: Path) -> bool:
@@ -198,7 +225,9 @@ def execute(
 ) -> Path:
     if mode not in {"fake", "real", "replay", "proxy"}:
         raise ConfigError("mode must be fake, real, replay, or proxy")
-    if mode == "real" and _git_dirty(root):
+    # Snapshot once at start (P2). Manifest must not re-check after results exist.
+    git_dirty_at_start = _git_dirty(root)
+    if mode == "real" and git_dirty_at_start:
         raise ConfigError(
             "real run refused: working tree is dirty "
             "(commit or stash before mode=real; I-4 clean-tree gate)"
@@ -232,6 +261,8 @@ def execute(
     if not hist_path.exists():
         raise ConfigError(f"history file missing for setting={cfg['data']['setting']}: {hist_path}")
     ids = question_ids if question_ids is not None else load_id_list(set_file)
+    set_rel = str(cfg["set"]).replace("\\", "/")
+    _check_frozen_set(set_rel, ids)
     pairs = load_split(hist_path, ids)
 
     n_sessions = len(pairs[0][0].sessions) if pairs else 0
@@ -514,6 +545,46 @@ def execute(
                     answer = ABSTAIN_TEXT
                     cited = "none"
 
+                if (methods.get("verify") or methods.get("answer") == "G-VERIFY") and mode != "proxy":
+                    # Second read: may replace the draft with the canonical abstention.
+                    memory_block = ""
+                    for msg in messages:
+                        if msg.get("role") == "user":
+                            content = msg.get("content") or ""
+                            if "<memory>" in content:
+                                memory_block = content.split("<memory>", 1)[1].split("</memory>", 1)[0].strip()
+                                break
+                    verify_user = VERIFY_USER_TEMPLATE_V1.format(
+                        instructions=INSTR_VERIFY_V1,
+                        memory=memory_block or "(no records)",
+                        current_date=public.question_date_label,
+                        question=public.question,
+                        draft=answer,
+                    )
+                    verified = llm.chat(
+                        [
+                            {"role": "system", "content": SYSTEM_READER_V1},
+                            {"role": "user", "content": verify_user},
+                        ],
+                        model=cfg["reader"]["model"],
+                        max_tokens=int(cfg["reader"]["max_tokens"]),
+                        role="read",
+                        temperature=float(cfg["budget"]["temperature"]),
+                        fallbacks=list(cfg["reader"].get("fallbacks") or []),
+                        seed=base_seed + 17,
+                        prompt_version=prompt_version,
+                        setting=cfg["data"]["setting"],
+                    )
+                    answer, cited, parse_fallback = parse_reader(verified.text)
+                    reader_raw = reader_raw + "\n---VERIFY---\n" + verified.text
+                    reader_model = verified.model
+                    if samples_out is not None:
+                        samples_out.append(
+                            {"answer": answer, "raw": verified.text, "model": verified.model, "stage": "verify"}
+                        )
+                    if verified.model != cfg["reader"]["model"]:
+                        any_fallback = True
+
                 if defer_judge:
                     judged_text = "pending"
                     judged_model = cfg["judge"]["model"]
@@ -578,6 +649,7 @@ def execute(
                 "reader_model": reader_model,
                 "abstained": abstained(answer),
                 "confidence": conf,
+                "rrf_confidence": getattr(pipe, "rrf_confidence", None),
                 "evidence_ids": list(gold.answer_session_ids),
                 "history_session_ids": list(gold.context_session_ids),
                 "reader_context_ids": retrieved_original,
@@ -814,7 +886,7 @@ def execute(
         "n_questions": len(rows),
         "prediction": cfg.get("prediction") or "",
         "git_sha": _git_sha(root),
-        "git_dirty": _git_dirty(root),
+        "git_dirty": git_dirty_at_start,
         "data_version": cfg["data"]["version"],
         "data_sha256": _sha256(hist_path),
         "split_sha256": _sha256(set_file),

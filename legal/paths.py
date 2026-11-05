@@ -14,6 +14,7 @@ BI_EN_GOLDEN = RU_ROOT / "golden_set" / "en" / "contract.legalbench.jsonl"
 BI_RU_GOLDEN = RU_ROOT / "golden_set" / "ru" / "contract.legalbench.translated.jsonl"
 STAGE = REPO / "spec" / "stages" / "s07-legal-retrieval"
 SPLITS = STAGE / "splits"
+S09_SPLITS = REPO / "spec" / "stages" / "s09-new-runs" / "splits"
 CHECKS = STAGE / "checks"
 RESULTS = REPO / "results" / "legal"
 

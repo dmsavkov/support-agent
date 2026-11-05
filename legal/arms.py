@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-FACTORS = ("chunk", "prefix", "retriever", "stem", "route", "rerank", "query", "assemble", "expand")
+FACTORS = ("chunk", "prefix", "retriever", "stem", "route", "rerank", "query", "assemble", "expand", "fallback")
 
 REFERENCE = {
     "chunk": {"kind": "fixed", "size": 500, "overlap": 0},
@@ -14,6 +14,7 @@ REFERENCE = {
     "query": "raw",
     "assemble": "topk",
     "expand": "none",
+    "fallback": "off",
 }
 
 
@@ -121,6 +122,27 @@ ARMS: dict[str, dict] = {
         route="doc1-body",
         query="short",
         route_fallback_threshold=0.5,
+    ),
+    "D6-route-twinB-fb": _arm(
+        "D6-route-twinB",
+        "fallback",
+        "ready",
+        ["FC1"],
+        "both",
+        route="doc1-body",
+        fallback="on",
+        route_fallback_threshold=3.578,
+    ),
+    "D6-short-twinB-fb": _arm(
+        "D6-short-twinB",
+        "fallback",
+        "ready",
+        ["FC1", "FC2"],
+        "both",
+        route="doc1-body",
+        query="short",
+        fallback="on",
+        route_fallback_threshold=3.578,
     ),
     "C1-path-twinB": _arm(
         "C1-path",
