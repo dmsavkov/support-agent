@@ -11,3 +11,5 @@ Proposals only. `brief.md` is not edited.
 
 | S5 | P3 fallback τ = **3.578** on legal-tune (miss catch ≥0.80, hit fallback ≤0.10). Registered `D6-short-twinB-fb` and `D6-route-twinB-fb`. | applied |
 | S6 | G3 Ultra reader skipped (user: free VL + Ultra judge only). | applied |
+
+| S7 | E1 cleared in chat 2026-11-06: rerun A72 hard30 once, then continue G2 + legal anyway. | applied |
