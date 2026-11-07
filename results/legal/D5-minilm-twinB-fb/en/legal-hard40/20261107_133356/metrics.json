@@ -1,0 +1,278 @@
+{
+  "arm": "D5-minilm-twinB-fb",
+  "language": "en",
+  "split": "legal-hard40",
+  "corpus": "val80",
+  "n_chunks": 12545,
+  "summary": {
+    "privacy_qa": {
+      "n": 13,
+      "recall_at_64": 78.9316,
+      "precision_at_64": 6.0607,
+      "fully_covered": 69.2308,
+      "tokens_mean": 4919.0,
+      "classes": {
+        "FC2": 1,
+        "FC4": 3,
+        "ok": 9
+      },
+      "flags": {
+        "fc8_short_doc": 0,
+        "fc9_buried": 4,
+        "excluded_short": 0
+      },
+      "examples": {
+        "FC2": [
+          "privacy_qa:0003"
+        ],
+        "FC4": [
+          "privacy_qa:0005",
+          "privacy_qa:0013",
+          "privacy_qa:0015"
+        ],
+        "ok": [
+          "privacy_qa:0044",
+          "privacy_qa:0064",
+          "privacy_qa:0069"
+        ]
+      },
+      "by_k": {
+        "1": {
+          "recall": 2.1329,
+          "precision": 11.7538
+        },
+        "4": {
+          "recall": 19.9362,
+          "precision": 10.7231
+        },
+        "16": {
+          "recall": 35.8886,
+          "precision": 6.4419
+        },
+        "64": {
+          "recall": 78.9316,
+          "precision": 6.0607
+        }
+      }
+    },
+    "contractnli": {
+      "n": 4,
+      "recall_at_64": 85.83,
+      "precision_at_64": 6.0391,
+      "fully_covered": 75.0,
+      "tokens_mean": 2794.5,
+      "classes": {
+        "ok": 3,
+        "FC4": 1
+      },
+      "flags": {
+        "fc8_short_doc": 0,
+        "fc9_buried": 0,
+        "excluded_short": 0
+      },
+      "examples": {
+        "ok": [
+          "legalbench-rag-b5bb83c7-b922-4d00-b9ed-bb452046aff5",
+          "legalbench-rag-7806ec9e-fe01-4969-bd14-80f5b94c4b02",
+          "legalbench-rag-130b8a71-4d80-4f78-a803-8f5fb1cf3571"
+        ],
+        "FC4": [
+          "legalbench-rag-960c31e1-5345-45f1-a8ea-6b281451afec"
+        ]
+      },
+      "by_k": {
+        "1": {
+          "recall": 6.4949,
+          "precision": 8.95
+        },
+        "4": {
+          "recall": 15.7837,
+          "precision": 5.4375
+        },
+        "16": {
+          "recall": 85.83,
+          "precision": 7.7023
+        },
+        "64": {
+          "recall": 85.83,
+          "precision": 6.0391
+        }
+      }
+    },
+    "maud": {
+      "n": 15,
+      "recall_at_64": 58.4572,
+      "precision_at_64": 1.7452,
+      "fully_covered": 33.3333,
+      "tokens_mean": 6764.7,
+      "classes": {
+        "ok": 5,
+        "FC2": 2,
+        "FC5": 6,
+        "FC6": 1,
+        "FC4": 1
+      },
+      "flags": {
+        "fc8_short_doc": 0,
+        "fc9_buried": 5,
+        "excluded_short": 0
+      },
+      "examples": {
+        "ok": [
+          "maud:1113",
+          "maud:0026",
+          "maud:1446"
+        ],
+        "FC2": [
+          "maud:1114",
+          "maud:1160"
+        ],
+        "FC5": [
+          "maud:0675",
+          "maud:0118",
+          "maud:0300"
+        ],
+        "FC6": [
+          "maud:1208"
+        ],
+        "FC4": [
+          "maud:0445"
+        ]
+      },
+      "by_k": {
+        "1": {
+          "recall": 11.8673,
+          "precision": 11.76
+        },
+        "4": {
+          "recall": 19.9763,
+          "precision": 7.6967
+        },
+        "16": {
+          "recall": 36.4195,
+          "precision": 4.095
+        },
+        "64": {
+          "recall": 58.4572,
+          "precision": 1.7452
+        }
+      }
+    },
+    "cuad": {
+      "n": 8,
+      "recall_at_64": 87.8805,
+      "precision_at_64": 1.9114,
+      "fully_covered": 75.0,
+      "tokens_mean": 6152.1,
+      "classes": {
+        "ok": 6,
+        "FC4": 1,
+        "FC5": 1
+      },
+      "flags": {
+        "fc8_short_doc": 0,
+        "fc9_buried": 5,
+        "excluded_short": 0
+      },
+      "examples": {
+        "ok": [
+          "legalbench-rag-1b425056-b30d-4c3e-bbd4-9ec89895e161",
+          "legalbench-rag-b2ee4484-53f6-4994-95b3-1fc9c237a14c",
+          "legalbench-rag-89fc1347-673a-4b7e-b935-c262b40bcde7"
+        ],
+        "FC4": [
+          "legalbench-rag-493ff049-c8bb-4d10-87e4-052da7da4aac"
+        ],
+        "FC5": [
+          "legalbench-rag-5d916ebb-3e71-455b-9428-a0c53daea6fa"
+        ]
+      },
+      "by_k": {
+        "1": {
+          "recall": 16.281,
+          "precision": 21.375
+        },
+        "4": {
+          "recall": 57.0208,
+          "precision": 16.175
+        },
+        "16": {
+          "recall": 67.1765,
+          "precision": 5.8766
+        },
+        "64": {
+          "recall": 87.8805,
+          "precision": 1.9114
+        }
+      }
+    },
+    "all": {
+      "n": 40,
+      "recall_at_64": 73.7333,
+      "precision_at_64": 3.6104,
+      "fully_covered": 57.5,
+      "tokens_mean": 5645.3,
+      "classes": {
+        "FC2": 3,
+        "FC4": 6,
+        "ok": 23,
+        "FC5": 7,
+        "FC6": 1
+      },
+      "flags": {
+        "fc8_short_doc": 0,
+        "fc9_buried": 14,
+        "excluded_short": 0
+      },
+      "examples": {
+        "FC2": [
+          "privacy_qa:0003",
+          "maud:1114",
+          "maud:1160"
+        ],
+        "FC4": [
+          "privacy_qa:0005",
+          "privacy_qa:0013",
+          "privacy_qa:0015"
+        ],
+        "ok": [
+          "privacy_qa:0044",
+          "privacy_qa:0064",
+          "privacy_qa:0069"
+        ],
+        "FC5": [
+          "maud:0675",
+          "maud:0118",
+          "maud:0300"
+        ],
+        "FC6": [
+          "maud:1208"
+        ]
+      },
+      "by_k": {
+        "1": {
+          "recall": 9.0491,
+          "precision": 13.4
+        },
+        "4": {
+          "recall": 26.9529,
+          "precision": 10.15
+        },
+        "16": {
+          "recall": 47.3394,
+          "precision": 5.5748
+        },
+        "64": {
+          "recall": 73.7333,
+          "precision": 3.6104
+        }
+      },
+      "unfiltered_n": 40,
+      "unfiltered_recall_at_64": 73.7333
+    }
+  },
+  "llm_calls": 0,
+  "explore": "running-more-2",
+  "factor": "rerank",
+  "parent": "D6-short-twinB-fb"
+}

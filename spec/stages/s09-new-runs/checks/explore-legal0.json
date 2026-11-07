@@ -1,0 +1,196 @@
+{
+  "rows": [
+    {
+      "arm": "D6-short-twinB-fb",
+      "split": "val80",
+      "r4": 32.117,
+      "r16": 57.5808,
+      "r64": 78.5194,
+      "folder": "/workspace/results/legal/D6-short-twinB-fb/en/val80/20261107_132606"
+    },
+    {
+      "arm": "B3-2000-twinB-fb",
+      "split": "val80",
+      "r4": 47.0467,
+      "r16": 76.1104,
+      "r64": 89.1501,
+      "folder": "/workspace/results/legal/B3-2000-twinB-fb/en/val80/20261107_132636"
+    },
+    {
+      "arm": "B4-sent-twinB-fb",
+      "split": "val80",
+      "r4": 38.294,
+      "r16": 60.8012,
+      "r64": 85.0017,
+      "folder": "/workspace/results/legal/B4-sent-twinB-fb/en/val80/20261107_132708"
+    },
+    {
+      "arm": "B5-parent-twinB-fb",
+      "split": "val80",
+      "r4": 53.1627,
+      "r16": 72.3996,
+      "r64": 84.4103,
+      "folder": "/workspace/results/legal/B5-parent-twinB-fb/en/val80/20261107_132741"
+    },
+    {
+      "arm": "G3-mmr-twinB-fb",
+      "split": "val80",
+      "r4": 30.4141,
+      "r16": 57.197,
+      "r64": 77.7043,
+      "folder": "/workspace/results/legal/G3-mmr-twinB-fb/en/val80/20261107_132825"
+    },
+    {
+      "arm": "F1-xref-twinB-fb",
+      "split": "val80",
+      "r4": 32.117,
+      "r16": 57.5808,
+      "r64": 78.5194,
+      "folder": "/workspace/results/legal/F1-xref-twinB-fb/en/val80/20261107_132857"
+    },
+    {
+      "arm": "E2-template-twinB-fb",
+      "split": "val80",
+      "r4": 15.3895,
+      "r16": 44.0155,
+      "r64": 74.8676,
+      "folder": "/workspace/results/legal/E2-template-twinB-fb/en/val80/20261107_132926"
+    },
+    {
+      "arm": "D5-minilm-twinB-fb",
+      "split": "val80",
+      "r4": 47.0045,
+      "r16": 63.103,
+      "r64": 81.3715,
+      "folder": "/workspace/results/legal/D5-minilm-twinB-fb/en/val80/20261107_133036"
+    },
+    {
+      "arm": "D6-short-twinB-fb",
+      "split": "legal-hard40",
+      "r4": 13.362,
+      "r16": 38.2303,
+      "r64": 67.5305,
+      "folder": "/workspace/results/legal/D6-short-twinB-fb/en/legal-hard40/20261107_133057"
+    },
+    {
+      "arm": "B3-2000-twinB-fb",
+      "split": "legal-hard40",
+      "r4": 28.3113,
+      "r16": 64.4003,
+      "r64": 88.0739,
+      "folder": "/workspace/results/legal/B3-2000-twinB-fb/en/legal-hard40/20261107_133118"
+    },
+    {
+      "arm": "B4-sent-twinB-fb",
+      "split": "legal-hard40",
+      "r4": 20.8681,
+      "r16": 43.7626,
+      "r64": 80.6283,
+      "folder": "/workspace/results/legal/B4-sent-twinB-fb/en/legal-hard40/20261107_133139"
+    },
+    {
+      "arm": "B5-parent-twinB-fb",
+      "split": "legal-hard40",
+      "r4": 31.9449,
+      "r16": 64.0182,
+      "r64": 86.859,
+      "folder": "/workspace/results/legal/B5-parent-twinB-fb/en/legal-hard40/20261107_133201"
+    },
+    {
+      "arm": "G3-mmr-twinB-fb",
+      "split": "legal-hard40",
+      "r4": 14.5088,
+      "r16": 38.0966,
+      "r64": 65.9004,
+      "folder": "/workspace/results/legal/G3-mmr-twinB-fb/en/legal-hard40/20261107_133231"
+    },
+    {
+      "arm": "F1-xref-twinB-fb",
+      "split": "legal-hard40",
+      "r4": 13.362,
+      "r16": 38.2303,
+      "r64": 67.5305,
+      "folder": "/workspace/results/legal/F1-xref-twinB-fb/en/legal-hard40/20261107_133252"
+    },
+    {
+      "arm": "E2-template-twinB-fb",
+      "split": "legal-hard40",
+      "r4": 5.6262,
+      "r16": 26.8517,
+      "r64": 59.3416,
+      "folder": "/workspace/results/legal/E2-template-twinB-fb/en/legal-hard40/20261107_133314"
+    },
+    {
+      "arm": "D5-minilm-twinB-fb",
+      "split": "legal-hard40",
+      "r4": 26.9529,
+      "r16": 47.3394,
+      "r64": 73.7333,
+      "folder": "/workspace/results/legal/D5-minilm-twinB-fb/en/legal-hard40/20261107_133356"
+    },
+    {
+      "arm": "D6-short-twinB-fb",
+      "split": "legal-route-miss9",
+      "r4": 0.0,
+      "r16": 11.1111,
+      "r64": 17.8397,
+      "folder": "/workspace/results/legal/D6-short-twinB-fb/en/legal-route-miss9/20261107_133417"
+    },
+    {
+      "arm": "B3-2000-twinB-fb",
+      "split": "legal-route-miss9",
+      "r4": 0.0,
+      "r16": 13.9049,
+      "r64": 44.1436,
+      "folder": "/workspace/results/legal/B3-2000-twinB-fb/en/legal-route-miss9/20261107_133438"
+    },
+    {
+      "arm": "B4-sent-twinB-fb",
+      "split": "legal-route-miss9",
+      "r4": 11.1111,
+      "r16": 12.3706,
+      "r64": 42.6093,
+      "folder": "/workspace/results/legal/B4-sent-twinB-fb/en/legal-route-miss9/20261107_133459"
+    },
+    {
+      "arm": "B5-parent-twinB-fb",
+      "split": "legal-route-miss9",
+      "r4": 22.2222,
+      "r16": 22.2222,
+      "r64": 22.2222,
+      "folder": "/workspace/results/legal/B5-parent-twinB-fb/en/legal-route-miss9/20261107_133521"
+    },
+    {
+      "arm": "G3-mmr-twinB-fb",
+      "split": "legal-route-miss9",
+      "r4": 0.0,
+      "r16": 11.1111,
+      "r64": 21.0369,
+      "folder": "/workspace/results/legal/G3-mmr-twinB-fb/en/legal-route-miss9/20261107_133544"
+    },
+    {
+      "arm": "F1-xref-twinB-fb",
+      "split": "legal-route-miss9",
+      "r4": 0.0,
+      "r16": 11.1111,
+      "r64": 17.8397,
+      "folder": "/workspace/results/legal/F1-xref-twinB-fb/en/legal-route-miss9/20261107_133605"
+    },
+    {
+      "arm": "E2-template-twinB-fb",
+      "split": "legal-route-miss9",
+      "r4": 2.7938,
+      "r16": 14.2361,
+      "r64": 21.3681,
+      "folder": "/workspace/results/legal/E2-template-twinB-fb/en/legal-route-miss9/20261107_133626"
+    },
+    {
+      "arm": "D5-minilm-twinB-fb",
+      "split": "legal-route-miss9",
+      "r4": 9.7046,
+      "r16": 15.0459,
+      "r64": 21.3681,
+      "folder": "/workspace/results/legal/D5-minilm-twinB-fb/en/legal-route-miss9/20261107_133652"
+    }
+  ]
+}
