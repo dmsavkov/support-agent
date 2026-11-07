@@ -18,8 +18,9 @@ from legal.pipeline import _routed, build_chunks
 from legal.run import _docs_for, _select
 from legal.splits import read_ids
 from legal.tokenize import Stemmer
-from legal.v1b import JUDGE_BATCH, JUDGE_FALLBACKS, JUDGE_MODEL, METHODS, SETTING
+from legal.v1b import JUDGE_FALLBACKS, JUDGE_MODEL, METHODS, SETTING
 from legal.v1b_score import (
+    JUDGE_BATCH,
     GateState,
     _add_calls,
     _chat,
