@@ -16,29 +16,38 @@ from legal.paths import RESULTS
 from legal.run import _stamp, _tag, _write_run, score_all
 from legal.splits import read_ids
 
-ARMS_0 = [
+# BM25-path compositions first (fast). D3/D4 (e5-large within routed docs) are
+# CPU-heavy; run only when EXPLORE_LEGAL_DENSE=1.
+ARMS_BM25 = [
     "D6-short-twinB-fb",
-    "D3-e5-twinB-fb",
-    "D4-rrf-twinB-fb",
-    "D5-minilm-twinB-fb",
     "B3-2000-twinB-fb",
     "B4-sent-twinB-fb",
     "B5-parent-twinB-fb",
     "G3-mmr-twinB-fb",
     "F1-xref-twinB-fb",
     "E2-template-twinB-fb",
+    "D5-minilm-twinB-fb",
+]
+ARMS_DENSE = [
+    "D3-e5-twinB-fb",
+    "D4-rrf-twinB-fb",
 ]
 
 SPLITS = ["val80", "legal-hard40", "legal-route-miss9"]
 
 
 def main() -> int:
+    import os
+
+    arms = list(ARMS_BM25)
+    if os.environ.get("EXPLORE_LEGAL_DENSE", "").strip() in {"1", "true", "yes"}:
+        arms.extend(ARMS_DENSE)
     loaded = load()
     table: list[dict] = []
     for split in SPLITS:
         qids = read_ids(split)
         corpus_ids = None if split == "val80" else read_ids("val80")
-        for arm_name in ARMS_0:
+        for arm_name in arms:
             arm = ARMS[arm_name]
             print(f"=== {arm_name} {split} ===", flush=True)
             payload_core, rows = score_all(

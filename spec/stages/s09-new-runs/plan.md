@@ -154,7 +154,7 @@ Nine-arm cold estimate ≈ **306** (batched judge), matching the note. Fits in r
 
 | Pri | Work | Ready? | Notes |
 |---|---|---|---|
-| 1 | D3/D4/D5, B3/B4/B5, G3, F1, E2 **on twinB-fb** | **new arms** | Unrouted registry arms do not answer the honest-stack question. Register `*-twinB-fb` one-factor children. **0 LLM.** |
+| 1 | D3/D4/D5, B3/B4/B5, G3, F1, E2 **on twinB-fb** | **new arms** | Unrouted registry arms do not answer the honest-stack question. Register `*-twinB-fb` one-factor children. **0 LLM.** Pipeline fix: `route≠none` + dense/hybrid now routes with BM25 then ranks **within** picked docs (was silently unrouted `_dense`). D3/D4 still CPU-heavy (e5-large); gate with `EXPLORE_LEGAL_DENSE=1`. BM25 comps + D5 run first. |
 | 1b | Same + **cached HyDE** (E4 `call_meta`) | script | 0 new LLM; reuse `results/legal/v1b/E4-hyde/.../call_meta.json`. |
 | 2 | H1 on **B1-2000**; F2 / E3 on twinB-fb | **yes** (v1b methods) | ~45 / ~40 / ~40 calls. After 0-call tables. |
 | 3 | C2 contextual prefixes | **yes** (method) | Build-time; cost ∝ chunks — after simpler comps. |

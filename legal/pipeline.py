@@ -92,8 +92,9 @@ def retrieve(
     pool = 100 if arm["rerank"] != "none" or arm["assemble"] != "topk" or arm["expand"] != "none" else k
     stem = Stemmer(arm["stem"], lang)
 
-    if arm["route"] != "none" and retriever == "bm25":
-        # Routed arms keep their own query-mode handling.
+    if arm["route"] != "none":
+        # Body/title routing first; within-doc retrieval may be bm25, dense, or hybrid.
+        # (Previously dense+route fell through to unrouted _dense and ignored the stack.)
         base = _routed(
             chunks,
             queries,
@@ -105,8 +106,9 @@ def retrieve(
             route_index=str(arm.get("route_index") or "title+body"),
             route_fallback_threshold=float(arm.get("route_fallback_threshold") or 0.0),
             route_diag=arm.setdefault("_route_diag", {}),
+            retriever=retriever,
         )
-    elif arm["route"] == "none" and retriever == "bm25":
+    elif retriever == "bm25":
         index = BM25Index(chunks, stem)
         base = {}
         for query in queries:
@@ -158,6 +160,31 @@ def retrieve(
     return out
 
 
+def _within_doc_rank(
+    group: list,
+    question: str,
+    k: int,
+    *,
+    retriever: str,
+    stem: Stemmer,
+    cache,
+) -> list[tuple]:
+    """Rank chunks inside one (or few) routed documents."""
+    if retriever == "bm25":
+        return BM25Index(group, stem).query(question, k)
+    from legal.dense import DenseIndex
+    from lme.retrieve import rrf
+
+    if retriever == "dense-e5":
+        return DenseIndex(group, "dense-e5", cache).query(question, k)
+    # hybrid-e5
+    bm = [chunk.chunk_id for chunk, _ in BM25Index(group, stem).query(question, k)]
+    de = [chunk.chunk_id for chunk, _ in DenseIndex(group, "dense-e5", cache).query(question, k)]
+    by_id = {chunk.chunk_id: chunk for chunk in group}
+    fused = rrf([bm, de], k=60)
+    return [(by_id[cid], score) for cid, score in fused[:k] if cid in by_id]
+
+
 def _routed(
     chunks,
     queries,
@@ -170,7 +197,10 @@ def _routed(
     route_index: str = "title+body",
     route_fallback_threshold: float = 0.0,
     route_diag: dict | None = None,
+    retriever: str = "bm25",
 ) -> dict[str, list[tuple[Chunk, float]]]:
+    from legal.paths import REPO
+
     n_docs = 1 if str(route).startswith("doc1") else 3
     if route_index == "title+body" and str(route).endswith("-body"):
         route_index = "body"
@@ -198,8 +228,14 @@ def _routed(
             )
         )
     doc_index = BM25Index(doc_chunks, stem)
-    unrouted_index = BM25Index(chunks, stem)
-    file_index = {file_path: BM25Index(group, stem) for file_path, group in by_file.items()}
+    emb_cache = REPO / "cache" / "legal" / "emb"
+    # BM25 fallback index always; dense/hybrid fallback embeds only when a query falls back.
+    unrouted_bm25 = BM25Index(chunks, stem) if retriever == "bm25" else None
+    file_bm25 = (
+        {file_path: BM25Index(group, stem) for file_path, group in by_file.items()}
+        if retriever == "bm25"
+        else None
+    )
     out = {}
     for query in queries:
         # Router uses text before ";" unless twin A strips the document hint.
@@ -217,15 +253,26 @@ def _routed(
         top1_score = float(scored[0][1]) if scored else 0.0
         fallback = bool(route_fallback_threshold and top1_score < float(route_fallback_threshold))
         if fallback:
-            ranked = unrouted_index.query(question, k)
+            if retriever == "bm25":
+                ranked = unrouted_bm25.query(question, k)
+            else:
+                ranked = _within_doc_rank(
+                    list(chunks), question, k, retriever=retriever, stem=stem, cache=emb_cache
+                )
             picked = []
         else:
             picked = [chunk.file_path for chunk, _score in scored[:n_docs]]
-            ranked = []
-            for file_path in picked:
-                ranked.extend(file_index[file_path].query(question, k))
-            ranked.sort(key=lambda pair: (-pair[1], pair[0].chunk_id))
-            ranked = ranked[:k]
+            if retriever == "bm25":
+                ranked = []
+                for file_path in picked:
+                    ranked.extend(file_bm25[file_path].query(question, k))
+                ranked.sort(key=lambda pair: (-pair[1], pair[0].chunk_id))
+                ranked = ranked[:k]
+            else:
+                group = [c for fp in picked for c in by_file[fp]]
+                ranked = _within_doc_rank(
+                    group, question, k, retriever=retriever, stem=stem, cache=emb_cache
+                )
         if route_diag is not None:
             route_diag[query.qid] = {
                 "picked": picked,
@@ -235,6 +282,7 @@ def _routed(
                 "gold_file": query.file_path,
                 "route_hit_top1": bool(picked and picked[0] == query.file_path),
                 "route_hit_top3": bool(query.file_path in picked[:3]),
+                "retriever": retriever,
             }
         out[query.qid] = ranked[:k]
     return out
