@@ -130,4 +130,43 @@ Verdicts are the brief’s rules. Every hard-set number is labelled screen. Tabl
 
 ## Out of this plan
 
-Robustness, transfer, LME-M, A74, E2, E3, F2, C2, RU, answerer batching, judge changes, dev350, paid G3 without approval.
+Robustness, transfer, LME-M, answerer batching, judge changes, dev350, paid G3 without approval.
+(A74 / legal E2–F2 / C2 were deferred here; they are reopened in **Exploration batch** below.)
+
+## Exploration batch (running-more-2) — screen only, hard sets frozen
+
+Source: user note `running-more-2` after stage close (no CANDIDATE / no held-out). Goal: run more *existing* methods on hard30 / hard40. Not confirmation. Free VL reader + Ultra free judge only. Soft 750 / hard 950 UTC day.
+
+### Main — readiness
+
+| Pri | Arms | Ready? | Notes |
+|---|---|---|---|
+| 1 | A01, A02, A03, A04 | **yes** | Full / oracle / CoN / closed-book. ~34 cold calls each w/ `--batch-judge 8`. |
+| 2 | A48, A50 | **yes** | Cross-encoder + MMR already have `dense_backend: fastembed`. |
+| 3 | A11, A12 → **A81, A82**; A74 | **A81/A82 new**; A74 yes | A11/A12 refuse without explicit embedder; yaml copies add `dense_backend: fastembed` (same pattern as A77). |
+| 4 | A61 | **yes** | Tree build adds write calls (~est 150/30); run last in the day. |
+
+Nine-arm cold estimate ≈ **306** (batched judge), matching the note. Fits in remaining soft room when started with day count ≪ 750.
+
+**Defer (not this batch):** A14/A16 (build hundreds–1000+), A22/A23, A18/A19, A55 (missing yaml). A33/A34/A36 also need `dense_backend` copies — cheap reader contrasts; add only if P1–P4 leave room. Ultra reader / paid G3 still skipped.
+
+### Legal — readiness
+
+| Pri | Work | Ready? | Notes |
+|---|---|---|---|
+| 1 | D3/D4/D5, B3/B4/B5, G3, F1, E2 **on twinB-fb** | **new arms** | Unrouted registry arms do not answer the honest-stack question. Register `*-twinB-fb` one-factor children. **0 LLM.** |
+| 1b | Same + **cached HyDE** (E4 `call_meta`) | script | 0 new LLM; reuse `results/legal/v1b/E4-hyde/.../call_meta.json`. |
+| 2 | H1 on **B1-2000**; F2 / E3 on twinB-fb | **yes** (v1b methods) | ~45 / ~40 / ~40 calls. After 0-call tables. |
+| 3 | C2 contextual prefixes | **yes** (method) | Build-time; cost ∝ chunks — after simpler comps. |
+
+### Run order (executor, no subagents)
+
+1. Commit A81/A82 + legal `*-twinB-fb` arms + this note (clean tree).
+2. **Main P1→P2→P3→P4** on `sets/lme-hard30.json`, commit after each arm; stop before soft 750.
+3. **Legal 0-call** twinB-fb compositions on val80 + hard40 (+ route-miss9), then HyDE-cached comps.
+4. **Legal real** H1/B1-2000, F2, E3 as soft room allows; else next UTC day via timer.
+5. Write `checks/explore-main.md` and `checks/explore-legal.md`. No held-out unless a formal CANDIDATE appears (unlikely for exploration).
+
+### Soft-cap / multi-day
+
+If the next arm’s estimate would pass 750: commit, push, subscribe a one-shot timer at next UTC midnight (+5 min) with prompt to resume the queued arm list. Do not split one arm across the cap.
