@@ -17,7 +17,8 @@ from legal.run import _stamp, _tag, _write_run, score_all
 from legal.splits import read_ids
 
 ARMS_DENSE = ["D3-e5-twinB-fb", "D4-rrf-twinB-fb"]
-SPLITS = ["val80", "legal-hard40", "legal-route-miss9"]
+# Skip val80: e5-large on long MAUD docs is CPU-bound; hard sets are the screen.
+SPLITS = ["legal-hard40", "legal-route-miss9"]
 
 
 def main() -> int:

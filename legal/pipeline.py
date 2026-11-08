@@ -265,13 +265,11 @@ def _routed(
         top1_score = float(scored[0][1]) if scored else 0.0
         fallback = bool(route_fallback_threshold and top1_score < float(route_fallback_threshold))
         if fallback:
-            if retriever == "bm25":
-                ranked = unrouted_bm25.query(question, k)
-            else:
-                # Rare: embed full corpus only for fallback queries.
-                ranked = _within_doc_rank(
-                    list(chunks), question, k, retriever=retriever, stem=stem, cache=emb_cache
-                )
+            # Always BM25 for corpus-wide fallback — full e5 over val80 is too
+            # expensive on CPU (12k+ chunks). Route-miss still gets a lexical sweep.
+            if unrouted_bm25 is None:
+                unrouted_bm25 = BM25Index(chunks, stem)
+            ranked = unrouted_bm25.query(question, k)
             picked = []
         else:
             picked = [chunk.file_path for chunk, _score in scored[:n_docs]]
