@@ -33,10 +33,24 @@ def apply_prefix(text: str, prefix: str) -> str:
     return prefix + text
 
 
+_MODEL_CACHE: dict[tuple[str, str], object] = {}
+
+
+def _get_model(model_id: str, cache_dir: Path):
+    """Reuse TextEmbedding across DenseIndex builds (routed dense makes many)."""
+    from fastembed import TextEmbedding
+
+    key = (model_id, str(cache_dir.resolve()))
+    model = _MODEL_CACHE.get(key)
+    if model is None:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        model = TextEmbedding(model_id, cache_dir=str(cache_dir))
+        _MODEL_CACHE[key] = model
+    return model
+
+
 class DenseIndex:
     def __init__(self, chunks: list[Chunk], model_key: str, cache_dir: Path) -> None:
-        from fastembed import TextEmbedding
-
         if model_key not in MODELS:
             raise ValueError(f"unknown dense model {model_key!r}")
         self.chunks = list(chunks)
@@ -44,7 +58,7 @@ class DenseIndex:
         self.model_id = MODELS[model_key]
         self.query_prefix, self.passage_prefix = PREFIXES[model_key]
         cache_dir.mkdir(parents=True, exist_ok=True)
-        self._model = TextEmbedding(self.model_id, cache_dir=str(cache_dir))
+        self._model = _get_model(self.model_id, cache_dir)
         texts = [apply_prefix(chunk.index_text, self.passage_prefix) for chunk in self.chunks]
         vectors = [np.asarray(vec, dtype=np.float64) for vec in self._model.passage_embed(texts)]
         self._matrix = _normalize(np.stack(vectors)) if vectors else np.zeros((0, 1))

@@ -236,6 +236,15 @@ def _routed(
         if retriever == "bm25"
         else None
     )
+    # Pre-build per-file dense indexes once (avoids re-embedding the same doc per query).
+    file_dense = None
+    if retriever in {"dense-e5", "hybrid-e5"}:
+        from legal.dense import DenseIndex
+
+        file_dense = {
+            file_path: DenseIndex(group, "dense-e5", emb_cache)
+            for file_path, group in by_file.items()
+        }
     out = {}
     for query in queries:
         # Router uses text before ";" unless twin A strips the document hint.
@@ -256,6 +265,7 @@ def _routed(
             if retriever == "bm25":
                 ranked = unrouted_bm25.query(question, k)
             else:
+                # Rare: embed full corpus only for fallback queries.
                 ranked = _within_doc_rank(
                     list(chunks), question, k, retriever=retriever, stem=stem, cache=emb_cache
                 )
@@ -268,11 +278,26 @@ def _routed(
                     ranked.extend(file_bm25[file_path].query(question, k))
                 ranked.sort(key=lambda pair: (-pair[1], pair[0].chunk_id))
                 ranked = ranked[:k]
+            elif retriever == "dense-e5":
+                ranked = []
+                for file_path in picked:
+                    ranked.extend(file_dense[file_path].query(question, k))
+                ranked.sort(key=lambda pair: (-pair[1], pair[0].chunk_id))
+                ranked = ranked[:k]
             else:
-                group = [c for fp in picked for c in by_file[fp]]
-                ranked = _within_doc_rank(
-                    group, question, k, retriever=retriever, stem=stem, cache=emb_cache
-                )
+                # hybrid-e5 within picked docs
+                from lme.retrieve import rrf
+
+                ranked = []
+                for file_path in picked:
+                    group = by_file[file_path]
+                    bm = [c.chunk_id for c, _ in BM25Index(group, stem).query(question, k)]
+                    de = [c.chunk_id for c, _ in file_dense[file_path].query(question, k)]
+                    by_id = {c.chunk_id: c for c in group}
+                    fused = rrf([bm, de], k=60)
+                    ranked.extend((by_id[cid], score) for cid, score in fused[:k] if cid in by_id)
+                ranked.sort(key=lambda pair: (-pair[1], pair[0].chunk_id))
+                ranked = ranked[:k]
         if route_diag is not None:
             route_diag[query.qid] = {
                 "picked": picked,
