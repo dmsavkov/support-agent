@@ -191,6 +191,38 @@
       "r16": 15.0459,
       "r64": 21.3681,
       "folder": "/workspace/results/legal/D5-minilm-twinB-fb/en/legal-route-miss9/20261107_133652"
+    },
+    {
+      "arm": "D3-e5-twinB-fb",
+      "split": "legal-hard40",
+      "r4": 27.3862,
+      "r16": 46.014,
+      "r64": 74.2412,
+      "folder": "/workspace/results/legal/D3-e5-twinB-fb/en/legal-hard40/20261108_013946"
+    },
+    {
+      "arm": "D4-rrf-twinB-fb",
+      "split": "legal-hard40",
+      "r4": 21.5965,
+      "r16": 47.6079,
+      "r64": 72.2601,
+      "folder": "/workspace/results/legal/D4-rrf-twinB-fb/en/legal-hard40/20261108_023903"
+    },
+    {
+      "arm": "D3-e5-twinB-fb",
+      "split": "legal-route-miss9",
+      "r4": 0.0,
+      "r16": 11.1111,
+      "r64": 17.8397,
+      "folder": "/workspace/results/legal/D3-e5-twinB-fb/en/legal-route-miss9/20261108_023917"
+    },
+    {
+      "arm": "D4-rrf-twinB-fb",
+      "split": "legal-route-miss9",
+      "r4": 0.0,
+      "r16": 11.1111,
+      "r64": 17.8397,
+      "folder": "/workspace/results/legal/D4-rrf-twinB-fb/en/legal-route-miss9/20261108_023931"
     }
   ]
 }
