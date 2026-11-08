@@ -2,11 +2,31 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 from pathlib import Path
 
-from legal.paths import RU_SOURCES, SOURCES, SPLITS
+from legal.paths import RU_SOURCES, S09_SPLITS, SOURCES, SPLITS
+
+
+FROZEN_SPLIT_HASHES = {
+    "legal-hard40": "f68974c2a829d3bb",
+    "legal-route-miss9": "4ddc17c4aa2f0dba",
+}
+
+
+def set_id_hash(ids: list[str]) -> str:
+    return hashlib.sha256(json.dumps(sorted(ids)).encode("utf-8")).hexdigest()[:16]
+
+
+def check_frozen_split(name: str, ids: list[str]) -> None:
+    expected = FROZEN_SPLIT_HASHES.get(name)
+    if expected is None:
+        return
+    got = set_id_hash(ids)
+    if got != expected:
+        raise ValueError(f"frozen split hash mismatch for {name}: got {got}, expected {expected}")
 
 SEED = 42
 SIZES = (("smoke4", 1), ("debug16", 4), ("val80", 20), ("confirm200", 50))
@@ -70,8 +90,22 @@ def write_splits(mini_ids: dict[str, list[str]], templates: list[str], root: Pat
     return derived
 
 
-def read_ids(name: str, root: Path = SPLITS) -> list[str]:
-    return json.loads((root / f"{name}.json").read_text(encoding="utf-8"))["ids"]
+def read_ids(name: str, root: Path | None = None) -> list[str]:
+    roots = [root] if root is not None else [SPLITS, S09_SPLITS]
+    path = None
+    for candidate_root in roots:
+        candidate = candidate_root / f"{name}.json"
+        if candidate.is_file():
+            path = candidate
+            break
+    if path is None:
+        raise FileNotFoundError(f"split {name!r} not found in {[str(r) for r in roots]}")
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    ids = payload["ids"] if isinstance(payload, dict) else payload
+    if not isinstance(ids, list) or not all(isinstance(item, str) for item in ids):
+        raise ValueError(f"{path} must hold a list of id strings")
+    check_frozen_split(name, ids)
+    return list(ids)
 
 
 def read_mini(root: Path = SPLITS) -> dict[str, list[str]]:

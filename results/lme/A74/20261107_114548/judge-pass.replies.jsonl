@@ -1,0 +1,4 @@
+{"batch_index": 0, "mode": "batched", "raw": "67e0d0f2 yes\nba61f0b9 yes\neace081b no\ngpt4_7de946e7 yes\ngpt4_65aabe59 no\ngpt4_1e4a8aeb yes\n71017276 yes\ngpt4_468eb063 no", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "finish_reason": "stop"}
+{"batch_index": 1, "mode": "batched", "raw": "gpt4_9a159967 yes\n3a704032 no\nef9cf60a no\n982b5123 no\ngpt4_88806d6e yes\ne4e14d04 no\n59524333 yes\ngpt4_fe651585_abs no", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "finish_reason": "stop"}
+{"batch_index": 2, "mode": "batched", "raw": "10e09553 yes\n87f22b4a no\ngpt4_21adecb5 no\n32260d93 no\n5d3d2817 no\na3838d2b no\n5025383b yes\ngpt4_a56e767c no", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "finish_reason": "stop"}
+{"batch_index": 3, "mode": "batched", "raw": "c18a7dc8 no\nd6233ab6 no\n0100672e yes\ngpt4_2d58bcd6 yes\n18bc8abd yes\n29f2956b yes", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "finish_reason": "stop"}

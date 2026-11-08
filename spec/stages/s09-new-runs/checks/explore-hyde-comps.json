@@ -1,0 +1,37 @@
+{
+  "rows": [
+    {
+      "arm": "HyDE+D6-short-twinB-fb",
+      "split": "legal-hard40",
+      "r4": 41.6461,
+      "r16": 67.3348,
+      "r64": 88.6379,
+      "folder": "/workspace/results/legal/HyDE-D6-short-twinB-fb/en/legal-hard40/20261108_000617"
+    },
+    {
+      "arm": "HyDE+G3-mmr-twinB-fb",
+      "split": "legal-hard40",
+      "r4": 43.5813,
+      "r16": 65.5838,
+      "r64": 87.8528,
+      "folder": "/workspace/results/legal/HyDE-G3-mmr-twinB-fb/en/legal-hard40/20261108_000647"
+    },
+    {
+      "arm": "HyDE+F1-xref-twinB-fb",
+      "split": "legal-hard40",
+      "r4": 41.6461,
+      "r16": 67.3348,
+      "r64": 88.9956,
+      "folder": "/workspace/results/legal/HyDE-F1-xref-twinB-fb/en/legal-hard40/20261108_000709"
+    },
+    {
+      "arm": "HyDE+E2-template-twinB-fb",
+      "split": "legal-hard40",
+      "r4": 35.3166,
+      "r16": 63.8482,
+      "r64": 87.7817,
+      "folder": "/workspace/results/legal/HyDE-E2-template-twinB-fb/en/legal-hard40/20261108_000730"
+    }
+  ],
+  "hyde_source": "/workspace/results/legal/v1b/E4-hyde/en/legal-hard40/20261106_154507/call_meta.json"
+}

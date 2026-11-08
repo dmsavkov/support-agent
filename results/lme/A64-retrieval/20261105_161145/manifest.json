@@ -1,0 +1,8 @@
+{
+  "arch": "A64-retrieval",
+  "parent_run": "/workspace/results/lme/A64/20261105_155056",
+  "verbal_tau": 0.4,
+  "rrf_tau": 0.55,
+  "n_changed": 0,
+  "llm_calls": 0
+}

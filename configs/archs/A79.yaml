@@ -1,0 +1,21 @@
+arch: A79
+parent: A40
+prediction: Self-consistency n=3 with real dense reduces thin-evidence errors.
+data:
+  setting: s
+budget:
+  max_calls: 150
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-SC
+  abstain: true
+  abstain_threshold: 0.34
+  dense_backend: fastembed

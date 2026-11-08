@@ -1,0 +1,17 @@
+{
+  "method": "H1-read",
+  "stack": "E4-hyde-on-D6-short-twinB-fb",
+  "split": "legal-hard40",
+  "on": "E4_retrieval",
+  "language": "en",
+  "corpus": "val80",
+  "summary": {
+    "n": 40,
+    "judge_yes_rate": 75.0,
+    "accuracy": 0.75,
+    "n_correct": 30,
+    "read_calls": 40,
+    "judge_calls": 5,
+    "ok": true
+  }
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "qid": "privacy_qa:0003",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Data Security Clause**\n\nFiverr shall implement and maintain commercially reasonable administrative, technical, and physical safeguards designed to protect User Information against unauthorized access, disclosure, alteration, or destruction, including encryption of sensitive data in transit and at rest, access controls, and regular security monitoring. Notwithstanding the foregoing, no method of transmission over the internet or electronic storage is 100% secure, and Fiverr cannot guarantee the absolute security of any information provided by users. Users are responsible for maintaining the confidentiality of their account credentials and promptly notifying Fiverr of any suspected unauthorized access.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "privacy_qa:0005",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 4.2 \u2013 Data Collected and Stored by Fiverr**\n\nFiverr shall store the following categories of information about the User: (a) account and profile information, including name, email address, username, profile picture, and contact details; (b) government-issued identification and verification documents submitted for identity verification; (c) transaction and payment information, including billing address, payment method details, and purchase or earnings history; (d) communications between the User and other Users or Fiverr support, including messages, files, and support tickets; (e) technical and usage data, including IP address, device information, browser type, operating system, cookies, and interaction with the Platform; and (f) any additional information the User voluntarily provides or that is collected in accordance with Fiverr\u2019s Privacy Policy. Fiverr shall retain such information for as long as necessary to provide the Services, comply with legal obligations, resolve disputes, and enforce agreements, subject to applicable data protection laws.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "privacy_qa:0013",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 4.2 \u2013 Disclosure of User Information to Third Parties**\n\nFiverr may disclose your personal information to third parties only as described in its Privacy Policy, including to service providers performing functions on Fiverr\u2019s behalf, to comply with legal obligations, to protect safety or rights, or in connection with a corporate transaction. Except as expressly permitted in the Privacy Policy or with your consent, Fiverr does not make your personal information publicly visible to other users or unrelated third parties. You acknowledge that information you voluntarily post publicly on the platform (such as profile details, gig descriptions, or forum content) may be viewed by other parties.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "privacy_qa:0015",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 2.1 \u2013 Information Collected**\n\nThe Service Provider shall collect the following categories of information from Users in connection with the operation of the platform: (a) account and profile information, including name, email address, username, phone number, and payment details; (b) transaction and service usage data, including order history, messages, gig purchases and sales, and platform activity; (c) device and technical information, including IP address, browser type, operating system, cookies, and location data; and (d) any additional information voluntarily provided by the User through customer support communications, reviews, or public profile disclosures. Collection shall be limited to what is necessary for the provision, improvement, and security of the Services, and shall be subject to the Platform\u2019s Privacy Policy and applicable data protection laws.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "privacy_qa:0044",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 4.2 \u2013 Location Data Monitoring and Sharing**\n\nThe Service may collect precise geolocation data only upon the User\u2019s prior, affirmative consent. Such location data will not be monitored continuously or shared with any third party except (i) as necessary to provide the core functionality of the Service, (ii) to comply with legal obligations, or (iii) with the User\u2019s separate, specific consent for each sharing event. The User may withdraw location consent at any time through the Service\u2019s privacy settings, upon which all location monitoring and sharing will cease immediately.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "privacy_qa:0064",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Data Use and Disclosure Clause**\n\nGroupon may collect personal information, including contact details, purchase history, and browsing activity, to provide, personalize, and improve its services, process transactions, and communicate with users. Groupon does not sell personal data to third parties. It may share data with service providers, affiliates, and business partners solely to perform services on Groupon\u2019s behalf (such as payment processing, delivery, or marketing support), as well as to comply with legal obligations, enforce agreements, or protect rights and safety. Any third-party recipients are contractually restricted from using the data for purposes other than those specified by Groupon.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "privacy_qa:0069",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 4.2 \u2013 Sale of Personal Information**\n\nGroupon does not sell your personal information to third parties for monetary consideration. Groupon may share personal information with service providers, affiliates, and business partners solely to operate the Services, process transactions, prevent fraud, and as otherwise described in the Privacy Policy. Any such sharing is not a \u201csale\u201d under applicable privacy laws, and Groupon does not receive direct or indirect payment in exchange for your personal data.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "privacy_qa:0078",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 4.2 \u2013 Location Data Collection**\n\nThe Service may collect precise or approximate geographic location information from Your device when You access or use the Service, including through GPS, Wi-Fi signals, Bluetooth beacons, or IP address mapping, provided that You have granted the necessary permissions on Your device or browser. Such location data may be used to personalize offers, detect nearby merchants, prevent fraud, and improve Service functionality. You may disable location tracking at any time through Your device settings or by revoking location permissions within the Service.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "privacy_qa:0079",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 4.3 \u2013 Sharing of Personal Information**\n\nGroupon may share your personal information with third parties, including service providers, business partners, and affiliates, for purposes such as processing transactions, delivering services, marketing, and legal compliance. Groupon does not sell your personal information to third parties except as permitted under applicable law and its Privacy Policy.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "privacy_qa:0131",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 4.3 \u2013 Third-Party Data Access**\n\nTickTick may share your personal data with third-party service providers solely for the purpose of operating, maintaining, and improving the TickTick: To Do List with Reminder, Day Planner application (including cloud hosting, analytics, crash reporting, and payment processing). Such third parties are contractually prohibited from using your data for any purpose other than providing services to TickTick and are required to implement appropriate security measures. Except as required by law, with your explicit consent, or in connection with a corporate transaction, TickTick does not sell your personal data to third parties or grant third parties independent access to your to-do lists, reminders, or day planner content for their own marketing or unrelated purposes.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "privacy_qa:0156",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 4.2 \u2013 Data Processing and Use**\n\nThe Service Provider shall collect, store, and process User Data\u2014including contact information, device identifiers, IP addresses, message metadata, and content shared through the Viber Messenger application\u2014solely for the purposes of (i) providing and maintaining the messaging services, (ii) authenticating users and securing accounts, (iii) delivering communications and notifications, (iv) preventing fraud and abuse, (v) complying with applicable legal obligations, and (vi) improving service functionality through aggregated, anonymized analytics. User Data shall not be sold to third parties or used for unrelated advertising without the User\u2019s prior affirmative consent. Where User Data is processed by subprocessors, the Service Provider shall ensure such processing is governed by written agreements imposing equivalent confidentiality and security obligations. Users may access, correct, or request deletion of their User Data in accordance with the Service Provider\u2019s Privacy Policy and applicable data protection laws.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "privacy_qa:0162",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 4.2 \u2013 Sale of Personal Information to Third Parties**\n\nViber Messenger does not sell, rent, or trade User Personal Information to advertisers, marketers, or any other third parties for monetary consideration. Viber may share aggregated, anonymized data with business partners for analytics and service improvement purposes, provided such data does not identify individual Users. Any disclosure of Personal Information to third parties shall be limited to service providers acting on Viber\u2019s behalf under strict confidentiality obligations, or as required by applicable law. Users may opt out of targeted advertising through the application\u2019s privacy settings.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "privacy_qa:0169",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 4.2 \u2013 No Sale of Personal Data**\n\nViber Messenger does not sell, rent, or trade User Personal Data to third parties for monetary consideration. Personal Data may be shared with service providers, affiliates, or legal authorities solely as described in the Privacy Policy and only for the purposes of operating, securing, and improving the Service, or as required by applicable law. Any such sharing is not a \u201csale\u201d under applicable privacy laws, and Viber shall not monetize User Personal Data by selling it to advertisers or data brokers.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "legalbench-rag-b5bb83c7-b922-4d00-b9ed-bb452046aff5",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 1.1 \u2013 Definition of Confidential Information**\n\n\"Confidential Information\" means any information disclosed or made available by the Disclosing Party to the Receiving Party, whether in written, oral, electronic, or other form, that is designated as confidential at the time of disclosure or that reasonably should be understood to be confidential given the nature of the information and the circumstances of disclosure. **Information disclosed verbally shall be considered Confidential Information only if:** (a) the Disclosing Party identifies it as confidential at the time of the verbal disclosure; and (b) the Disclosing Party provides a written summary or confirmation of the verbally disclosed information to the Receiving Party within ten (10) business days following such disclosure. Verbal information not so identified and confirmed in writing shall not constitute Confidential Information under this Agreement.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "legalbench-rag-7806ec9e-fe01-4969-bd14-80f5b94c4b02",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 2.1 \u2013 Identification of Confidential Information.**  \nConfidential Information shall mean any non-public information disclosed by the Disclosing Party to the Receiving Party, whether in written, oral, electronic, or other form, that is designated as \u201cConfidential\u201d or \u201cProprietary\u201d at the time of disclosure, or that should reasonably be understood to be confidential given the nature of the information and the circumstances of disclosure. Information disclosed orally or visually shall be deemed Confidential Information only if the Disclosing Party identifies it as confidential in writing within thirty (30) days of disclosure.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "legalbench-rag-960c31e1-5345-45f1-a8ea-6b281451afec",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 3.1 \u2013 Purpose Limitation.**  \nThe Receiving Party shall use the Confidential Information solely for the purpose of evaluating and performing the potential business relationship between the parties (the \u201cPurpose\u201d), and shall not use such Confidential Information for any other purpose without the prior written consent of the Disclosing Party.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "legalbench-rag-130b8a71-4d80-4f78-a803-8f5fb1cf3571",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 2.1 \u2013 Identification of Confidential Information.**  \nConfidential Information shall mean any information disclosed by the Disclosing Party to the Receiving Party, whether orally, in writing, or by any other means, that is designated as \u201cConfidential\u201d or with a similar legend at the time of disclosure, or that should reasonably be understood to be confidential given the nature of the information and the circumstances of disclosure. Information disclosed orally or visually shall be deemed Confidential Information only if it is identified as confidential at the time of disclosure and is summarized in a written memorandum delivered to the Receiving Party within fifteen (15) business days thereafter.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "maud:1113",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "length",
+    "text": "**Section 5.1 Ordinary Course of Business Covenants.**\n\nBetween the date of this Agreement and the Closing, the Target shall, and shall cause its Subsidiaries to, conduct its business only in the ordinary course consistent with past practice, and shall not take any of the following actions without the prior written consent of Parent: (a) declare, pay or set aside any dividends or other distributions on its capital stock; (b) issue, sell, or grant any options, warrants, or other rights to acquire any capital stock or other equity interests; (c) incur, assume, or guarantee any Indebtedness, except for trade credit incurred in the ordinary course of business; (d) acquire, merge with, or liquidate any entity, or sell, lease, license, or otherwise dispose of any material assets or properties outside the ordinary course of business; (e) enter into, amend, or terminate any material contract or agreement not in the ordinary course of business; (f) settle, compromise, or release any material litigation, claim, or proceeding; (g) make any material change in accounting principles or practices; or (h) take any other action that would reasonably be expected to have a Material Adverse Effect on the",
+    "llm_calls": 1
+  },
+  {
+    "qid": "maud:1114",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Section 6.2 Closing Conditions: Regulatory Approvals.**  \nThe obligation of each party to consummate the Closing is subject to the satisfaction (or written waiver by such party) of the following conditions:  \n\n(a) the expiration or termination of the waiting period under the Hart-Scott-Rodino Antitrust Improvements Act of 1976, as amended, and the absence of any law or order prohibiting the Acquisition;  \n\n(b) the receipt of all required regulatory approvals, consents, and clearances from the U.S. Food and Drug Administration and any other applicable governmental authority necessary to permit the transfer of the Target\u2019s assets and the conduct of the Business following the Closing; and  \n\n(c) no governmental entity of competent jurisdiction having enacted, issued, or enforced any law, order, or injunction that makes the Acquisition illegal or otherwise prohibits consummation of the transactions contemplated by this Agreement.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "maud:0675",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 6.3 \u2013 Compliance with Covenants (Closing Condition)**\n\nThe obligation of Parent to consummate the Acquisition is subject to the satisfaction, at or prior to the Closing, of the following condition: Target shall have performed and complied in all material respects with each covenant and agreement to be performed or complied with by Target under this Agreement on or before the Closing Date, and Parent shall have received a certificate, dated as of the Closing Date and signed by an authorized officer of Target, certifying such compliance.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "maud:0118",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 2.1 \u2013 Form of Consideration**\n\nAt the Closing, Parent shall pay to each holder of Target Common Stock the Merger Consideration, which shall consist solely of cash (the \u201cCash Consideration\u201d), calculated as the product of (a) the number of shares of Target Common Stock held by such holder immediately prior to the Effective Time and (b) the per-share Merger Consideration of $[\u25cf] in cash, without interest. No shares of Parent common stock, other equity securities, or other non-cash property shall be issued or delivered as part of the Merger Consideration. The Merger Consideration shall be paid in immediately available funds by wire transfer or certified check.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "maud:0026",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "length",
+    "text": "**Section 5.1 Ordinary Course of Business Covenants.**\n\nBetween the date of this Agreement and the Closing, the Target shall, and shall cause its Subsidiaries to, conduct its business only in the ordinary course consistent with past practice, and shall not take any of the following actions without the prior written consent of Parent: (a) declare, pay or set aside any dividends or other distributions on its capital stock; (b) issue, sell, pledge or otherwise encumber any shares of its capital stock or equity interests of any Subsidiary; (c) enter into any material contract or commitment not in the ordinary course of business; (d) acquire, dispose of, license or transfer any material assets or properties; (e) incur any indebtedness or guarantee any obligations of third parties; (f) amend its charter or bylaws or take any corporate action affecting the rights of its stockholders; (g) settle, compromise or release any material litigation, claim or proceeding; or (h) enter into any collective bargaining agreement or materially change the compensation or benefits of any officer or employee. The Target shall use its reasonable best efforts to preserve its business organization, maintain its properties and assets, and keep available the services of its",
+    "llm_calls": 1
+  },
+  {
+    "qid": "maud:0300",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Section 6.1(c) \u2013 Compliance with Covenants (Closing Condition)**\n\nThe obligation of Parent to consummate the Acquisition is subject to the condition that, as of the Closing Date, Target and each of its Subsidiaries shall have performed and complied in all material respects with all covenants and agreements required by this Agreement to be performed or complied with by them on or before the Closing Date, and Parent shall have received a certificate signed by an authorized officer of Target confirming such compliance.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "maud:0307",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "length",
+    "text": "**Section 7.3 \u2013 Fiduciary Termination Right**\n\n(a) **Fiduciary Termination Right.** Notwithstanding any other provision of this Agreement, the Board of Directors of Target may terminate this Agreement prior to the Effective Time in order to enter into, or consummate, an Acquisition Proposal that constitutes a Superior Proposal, provided that all of the following conditions are satisfied:\n\n(i) The Board of Directors of Target, after consultation with its outside legal counsel and financial advisor, has determined in good faith that the failure to terminate this Agreement and enter into, or consummate, such Acquisition Proposal would be inconsistent with its fiduciary duties under applicable law (a \u201cFiduciary Determination\u201d);\n\n(ii) Target has complied with the notice, negotiation, and matching rights set forth in Section 5.4 (No-Shop / Matching Rights);\n\n(iii) The Acquisition Proposal has not been withdrawn and remains a Superior Proposal as of the time of termination; and\n\n(iv) Target pays to Parent the Termination Fee specified in Section 7.4 concurrently with such termination.\n\n(b) **Triggering Events.** The Fiduciary Termination Right may be exercised only upon the occurrence of one or more of",
+    "llm_calls": 1
+  },
+  {
+    "qid": "maud:1446",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause:**\n\n**\u201cKnowledge\u201d.** As used in this Agreement, \u201cKnowledge\u201d means, with respect to any Person, the actual knowledge, after reasonable inquiry, of the executive officers of such Person as of the date of this Agreement. For purposes of this Agreement, \u201cKnowledge\u201d of Devon Energy Corporation shall be limited to the actual knowledge of its Chief Executive Officer, Chief Financial Officer, and General Counsel, and \u201cKnowledge\u201d of WPX Energy, Inc. shall be limited to the actual knowledge of its Chief Executive Officer, Chief Financial Officer, and General Counsel, in each case without any duty of investigation or inquiry beyond that which has been performed in good faith prior to the date hereof.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "maud:1035",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Section 6.1(c) \u2013 Compliance with Covenants.**  \nThe obligation of Parent to consummate the Acquisition is subject to the condition that, as of the Closing Date, Target shall have performed and complied in all material respects with all covenants and agreements to be performed or complied with by Target under this Agreement on or prior to the Closing Date, and Parent shall have received a certificate signed by an authorized officer of Target confirming such compliance.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "maud:0967",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Section 4.12 No Material Adverse Effect.**  \nExcept as set forth in Section 4.12 of the Target Disclosure Schedule, since [Specified Date], there has not been any event, change, occurrence, state of facts, development, or effect that, individually or in the aggregate, has had or would reasonably be expected to have a material adverse effect on the business, assets, liabilities, condition (financial or otherwise), results of operations, or prospects of the Target and its subsidiaries, taken as a whole.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "maud:1160",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Section 5.01 \u2013 No-Solicitation (No-Shop) Restriction.**\n\nSubject to the terms and conditions of this Agreement, from the date hereof until the Effective Time or the earlier termination of this Agreement in accordance with Section 8.01, the Company (Bonanza Creek Energy, Inc.) shall not, and shall cause its Subsidiaries and their respective Representatives not to, directly or indirectly, (a) initiate, solicit, encourage, or knowingly facilitate any inquiry, proposal, or offer that constitutes, or could reasonably be expected to lead to, an Alternative Transaction; (b) enter into any discussions or negotiations with any Person regarding any Alternative Transaction; or (c) furnish any non-public information to, or participate in any negotiations with, any Person in connection with any Alternative Transaction, in each case other than as permitted by the Fiduciary Out provisions set forth in Section 5.02.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "maud:1164",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "length",
+    "text": "**Section 5.1 Ordinary Course of Business Covenants.**\n\nBetween the date of this Agreement and the Effective Time, except as otherwise expressly permitted by this Agreement, the Disclosure Schedules, or with the prior written consent of Parent, each of Bonanza Creek Energy, Inc. and HighPoint Resources Corporation shall, and shall cause its Subsidiaries to, conduct its business only in the ordinary course consistent with past practice, and shall not, and shall cause its Subsidiaries not to, take any of the following actions without the prior written consent of Parent: (a) declare, pay or set aside any dividend or other distribution on any capital stock; (b) enter into any material contract or commitment not in the ordinary course of business; (c) acquire, dispose of, license, or encumber any material assets or properties; (d) incur any indebtedness or guarantee any obligations, other than trade payables incurred in the ordinary course; (e) amend its charter or bylaws or take any action affecting the rights of its stockholders; (f) settle, compromise, or release any material litigation, claim, or proceeding; (g) make any material change in accounting policies or practices; or (h) enter into any collective",
+    "llm_calls": 1
+  },
+  {
+    "qid": "maud:1166",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Section 6.04 \u2013 Specific Performance**\n\nThe parties agree that monetary damages would be an inadequate remedy for any breach of this Agreement. Accordingly, in the event of a breach or threatened breach of any provision of this Agreement, the non-breaching party shall be entitled to seek specific performance and injunctive relief to enforce the terms of this Agreement, in addition to any other remedies available at law or in equity, without the necessity of posting a bond or other security.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "maud:1208",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Definition of \u201cSuperior Proposal.\u201d** \u201cSuperior Proposal\u201d means a bona fide written offer or proposal (or series of offers or proposals) made by a third party (other than Parent or any of its Affiliates) after the date of this Agreement to acquire, directly or indirectly, at least fifty percent (50%) of the outstanding capital stock or voting power of Target, or all or substantially all of the assets of Target, taken as a whole, that the Board of Directors of Target, in good faith and after consultation with its outside legal counsel and financial advisor, determines in writing is reasonably likely to result in a completed transaction on terms more favorable to Target\u2019s stockholders from a financial point of view than the transactions contemplated by this Agreement, taking into account all terms and conditions of such offer or proposal, including the consideration to be received, the likelihood of consummation, any financing conditions, regulatory approvals, break-up fees, and any other material terms.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "maud:0445",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause:**\n\n**\u201cKnowledge\u201d.** As used in this Agreement, \u201cKnowledge\u201d means, with respect to any Person, the actual knowledge of the executive officers of such Person (including, without limitation, the Chief Executive Officer, Chief Financial Officer, Chief Operating Officer, General Counsel, and Chief Scientific Officer), after reasonable inquiry, as of the date of this Agreement or as of the date such knowledge is required to be determined, as applicable. \u201cKnowledge\u201d shall not be imputed to any Person based solely on the knowledge of any other Person, and no duty of investigation or inquiry shall be implied beyond the reasonable inquiry described herein.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "legalbench-rag-1b425056-b30d-4c3e-bbd4-9ec89895e161",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "length",
+    "text": "**Change of Control**\n\nNeither Party may assign this Agreement or any of its rights or obligations hereunder, whether by operation of law or otherwise, without the prior written consent of the other Party, which consent shall not be unreasonably withheld or delayed; provided, however, that either Party may assign this Agreement to an Affiliate or to a successor by merger, consolidation, or sale of all or substantially all of its assets without consent. For purposes of this Section, a \u201cChange of Control\u201d shall mean any transaction or series of transactions resulting in the transfer, directly or indirectly, of more than fifty percent (50%) of the voting securities or ownership interests of a Party. In the event of a Change of Control of either Party, the non-assigning Party shall have the right to terminate this Agreement upon thirty (30) days\u2019 prior written notice to the assigning Party, provided that such notice is delivered within ninety (90) days following the non-assigning Party\u2019s receipt of written notice of the Change of Control. Upon termination pursuant to this Section, all outstanding amounts payable under this Agreement shall become immediately due and payable, and neither Party shall have any further liability to the other except for obligations accrued prior to the effective",
+    "llm_calls": 1
+  },
+  {
+    "qid": "legalbench-rag-b2ee4484-53f6-4994-95b3-1fc9c237a14c",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause:**\n\n**Term and Expiration.** This Promotion Agreement shall commence on the Effective Date and shall continue in full force and effect until **December 31, 2010** (the \u201cExpiration Date\u201d), unless earlier terminated in accordance with Section [___] of this Agreement. Upon the Expiration Date, all rights and obligations of the Parties hereunder shall cease, except for those provisions which by their terms are intended to survive termination.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "legalbench-rag-89fc1347-673a-4b7e-b935-c262b40bcde7",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "length",
+    "text": "**Clause 8.2 \u2013 Audit Rights**\n\nDuring the Term and for a period of two (2) years following the termination or expiration of this Agreement, either Party (the \u201cAuditing Party\u201d) shall have the right, upon not less than thirty (30) days\u2019 prior written notice to the other Party (the \u201cAudited Party\u201d), to audit the books, records, and accounts of the Audited Party that are directly related to the sale, promotion, marketing, or distribution of Glumetza under this Agreement (the \u201cAudit Records\u201d). Such audits shall be conducted no more than once per calendar year, during normal business hours, and in a manner that minimizes disruption to the Audited Party\u2019s operations. The Audited Party shall make the Audit Records available for inspection and copying at its principal place of business or at such other mutually agreed location. The Auditing Party shall bear its own costs and expenses in connection with the audit; provided, however, that if the audit reveals an underpayment or underreporting of amounts due under this Agreement in excess of two percent (2%) of the amount properly payable for the period audited, the Audited Party shall reimburse the Auditing Party for the reasonable out-of-pocket",
+    "llm_calls": 1
+  },
+  {
+    "qid": "legalbench-rag-493ff049-c8bb-4d10-87e4-052da7da4aac",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Covenant Not to Sue.** Each party hereby covenants and agrees that, during the Term of this Agreement and for a period of three (3) years following its expiration or termination, it shall not, directly or indirectly, institute, maintain, or threaten any lawsuit, arbitration, or other legal proceeding against the other party, its affiliates, or their respective officers, directors, employees, or agents arising out of or relating to the promotion, sale, distribution, or manufacture of Glumetza, except for actions to enforce the express terms of this Agreement or to seek injunctive relief in the event of a material breach.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "legalbench-rag-95917689-0110-4bb7-9ee6-e2acca84a080",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Expiration Date.** This Agreement shall expire on December 31, 2002 (the \u201cExpiration Date\u201d), unless earlier terminated in accordance with Section 10 or extended by mutual written agreement of the parties.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "legalbench-rag-f2307526-652f-4c5d-8c96-03105692c573",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Expiration Date.** This Agreement shall commence on the Effective Date and shall remain in full force and effect until **December 31, 2025**, unless earlier terminated in accordance with Section [Termination] hereof (the \u201cTerm\u201d). Upon expiration of the Term, this Agreement shall automatically terminate unless the Parties mutually agree in writing to renew or extend the Term.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "legalbench-rag-bb8b71a2-d1e0-48b6-b8d4-870724523184",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Most Favored Nation Clause**\n\nTate & Lyle Fermentation Products Ltd. (\u201cT&L\u201d) and Igene Biotechnology, Inc. (\u201cIgene\u201d) agree that, for so long as this Joint Venture Agreement remains in effect, neither party shall grant to any third party, with respect to the commercialization, manufacture, sale, or distribution of astaxanthin produced under this Agreement, terms that are more favorable than those granted to the other party under this Agreement with respect to pricing, royalty rates, minimum purchase obligations, exclusivity, territory, or other material commercial terms. If either party offers more favorable terms to a third party, it shall promptly offer the same terms to the other party, and the other party may elect to accept such terms by written notice within thirty (30) days. This clause shall not apply to terms offered to affiliates, sublicensees, or contractors engaged solely to perform services for a party under this Agreement.",
+    "llm_calls": 1
+  },
+  {
+    "qid": "legalbench-rag-5d916ebb-3e71-455b-9428-a0c53daea6fa",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "real": true,
+    "cached": false,
+    "finish_reason": "stop",
+    "text": "**Clause 7.2 \u2013 Exceptions to Competitive Restrictions**\n\nNotwithstanding the competitive restrictions set forth in Section 7.1, neither Party shall be prohibited from: (a) engaging in research, development, or commercialization of astaxanthin derived from non-fermentation sources, including but not limited to extraction from *Haematococcus pluvialis* algae or synthetic chemical synthesis; (b) supplying astaxanthin to third parties for use in fields outside the Field of Use, provided such supply does not utilize Confidential Information or Joint Intellectual Property developed under this Agreement; or (c) continuing pre-existing contractual obligations with third parties entered into prior to the Effective Date, so long as such obligations do not involve the manufacture of astaxanthin via fermentation processes within the Territory during the Restricted Period.",
+    "llm_calls": 1
+  }
+]

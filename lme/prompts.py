@@ -71,6 +71,23 @@ INSTR_CON_V1 = (
 
 CONFIDENCE_SUFFIX_V1 = "\nAlso add a last line 'CONFIDENCE: <number between 0 and 1>' for how likely your answer is correct."
 
+INSTR_VERIFY_V1 = (
+    "You previously answered the question below from the records. "
+    "Check whether the records actually support that draft answer. "
+    "If they do, repeat the draft answer unchanged. "
+    "If they do not, or the records are insufficient, replace ANSWER with exactly: "
+    + ABSTAIN_TEXT
+    + "\n"
+    "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
+)
+
+VERIFY_USER_TEMPLATE_V1 = (
+    "{instructions}\n\n<memory>\n{memory}\n</memory>\n\n"
+    "Current date: {current_date}\nQuestion: {question}\n"
+    "Draft answer: {draft}\n"
+)
+
+
 READER_USER_TEMPLATE_V1 = (
     "{instructions}\n\n<memory>\n{memory}\n</memory>\n\n"
     "Current date: {current_date}\nQuestion: {question}"
@@ -178,6 +195,8 @@ PROMPT_VERSIONS = {
         "COMPACT_V1",
         "SUMMARY_V1",
         "REFLECT_V1",
+        "INSTR_VERIFY_V1",
+        "VERIFY_USER_TEMPLATE_V1",
     ]
 }
 
