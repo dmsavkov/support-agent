@@ -236,15 +236,18 @@ def _routed(
         if retriever == "bm25"
         else None
     )
-    # Pre-build per-file dense indexes once (avoids re-embedding the same doc per query).
-    file_dense = None
-    if retriever in {"dense-e5", "hybrid-e5"}:
+    # Lazy per-file dense indexes: only embed docs the router actually picks.
+    file_dense: dict = {}
+
+    def _dense_for(file_path: str):
         from legal.dense import DenseIndex
 
-        file_dense = {
-            file_path: DenseIndex(group, "dense-e5", emb_cache)
-            for file_path, group in by_file.items()
-        }
+        hit = file_dense.get(file_path)
+        if hit is None:
+            hit = DenseIndex(by_file[file_path], "dense-e5", emb_cache)
+            file_dense[file_path] = hit
+        return hit
+
     out = {}
     for query in queries:
         # Router uses text before ";" unless twin A strips the document hint.
@@ -281,7 +284,7 @@ def _routed(
             elif retriever == "dense-e5":
                 ranked = []
                 for file_path in picked:
-                    ranked.extend(file_dense[file_path].query(question, k))
+                    ranked.extend(_dense_for(file_path).query(question, k))
                 ranked.sort(key=lambda pair: (-pair[1], pair[0].chunk_id))
                 ranked = ranked[:k]
             else:
@@ -292,7 +295,7 @@ def _routed(
                 for file_path in picked:
                     group = by_file[file_path]
                     bm = [c.chunk_id for c, _ in BM25Index(group, stem).query(question, k)]
-                    de = [c.chunk_id for c, _ in file_dense[file_path].query(question, k)]
+                    de = [c.chunk_id for c, _ in _dense_for(file_path).query(question, k)]
                     by_id = {c.chunk_id: c for c in group}
                     fused = rrf([bm, de], k=60)
                     ranked.extend((by_id[cid], score) for cid, score in fused[:k] if cid in by_id)
