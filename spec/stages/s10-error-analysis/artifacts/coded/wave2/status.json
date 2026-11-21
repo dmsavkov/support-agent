@@ -1,0 +1,15 @@
+{
+  "wave": 2,
+  "form": "light",
+  "n_cards_saved": 132,
+  "n_batches": 11,
+  "wave2_complete": true,
+  "primary_counts": {
+    "OVER-ABS": 75,
+    "ASM": 30,
+    "Q-MISREAD": 1,
+    "TEMP": 16,
+    "AGG": 4,
+    "STALE": 6
+  }
+}
