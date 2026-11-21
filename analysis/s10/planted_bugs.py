@@ -70,20 +70,49 @@ def plant_mechanics(root: Path, artifacts: Path, dest: Path) -> dict[str, Any]:
             }
         )
 
-    # Plant 3: judge shift — within a batch of 8, rotate judge_label by one (simulate)
-    batch = hard30[:8]
-    labels = []
-    cards_batch = []
-    for c in batch:
+    # Plant 3: judge shift — mixed yes/no batch of 8 (failure cards alone are all False → no-op).
+    # Add stub cards for correct A72 hard30 rows so rotation changes labels vs predictions.
+    from analysis.s10.inventory import load_predictions
+    from analysis.s10.pins import BASELINE_A72_HARD30
+
+    preds = load_predictions(root / BASELINE_A72_HARD30)
+    correct = [r for r in preds if r.get("judge_label") is True]
+    fail_metas = hard30[:4]
+    stub_ids: list[str] = []
+    cards_batch: list[tuple[Path, dict[str, Any]]] = []
+    for c in fail_metas:
         path = dest / "cards" / Path(c["path"]).name
         card = json.loads(path.read_text(encoding="utf-8"))
-        labels.append(card.get("judge_label"))
         cards_batch.append((path, card))
-    if len(cards_batch) >= 2:
+    for row in correct[:4]:
+        cid = f"hard30__A72__{row['question_id']}__correct_stub"
+        stub = {
+            "card_id": cid,
+            "qid": row["question_id"],
+            "arm": "A72",
+            "set": "hard30",
+            "card_kind": "correct_stub_for_plant",
+            "judge_label": True,
+            "judge_raw": row.get("judge_raw"),
+            "answer": row.get("answer"),
+            "gold": row.get("gold"),
+            "question": row.get("question"),
+            "auto_failure_class": None,
+            "run_dir": BASELINE_A72_HARD30,
+        }
+        path = cards_dir / f"{cid}.json"
+        path.write_text(json.dumps(stub, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        stub_ids.append(cid)
+        cards_batch.append((path, stub))
+    labels = [card.get("judge_label") for _, card in cards_batch]
+    if len(cards_batch) == 8 and any(labels) and not all(labels):
         shifted = labels[-1:] + labels[:-1]
         for (path, card), lab in zip(cards_batch, shifted, strict=True):
+            card["judge_label_original"] = card.get("judge_label")
             card["judge_label"] = lab
-            card["plant"] = card.get("plant") or "judge_shift"
+            card["plant"] = "judge_shift" if card.get("card_kind") == "correct_stub_for_plant" else (
+                card.get("plant") or "judge_shift"
+            )
             if card.get("plant") != "judge_shift":
                 card["plant_extra"] = "judge_shift"
             else:
@@ -93,7 +122,10 @@ def plant_mechanics(root: Path, artifacts: Path, dest: Path) -> dict[str, Any]:
             {
                 "id": 3,
                 "plant": "judge_shift",
-                "card_ids": [c["card_id"] for c in batch],
+                "card_ids": [c["card_id"] for _, c in cards_batch],
+                "labels_before": labels,
+                "labels_after": shifted,
+                "note": "mixed yes/no batch; includes correct_stub cards",
             }
         )
 
