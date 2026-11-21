@@ -1,0 +1,13 @@
+{
+  "n": 25,
+  "n_scored": 25,
+  "n_agree": 19,
+  "n_parse_fail": 0,
+  "agree_rate": 0.76,
+  "cohens_kappa": 0.722735674676525,
+  "stop_if_kappa_lt_0_4": false,
+  "prompt_version": "s10-second-rater@1",
+  "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "real_calls_this_invocation": 25,
+  "wave1_ref": "spec/stages/s10-error-analysis/artifacts/taxonomy/wave1-primary.json"
+}

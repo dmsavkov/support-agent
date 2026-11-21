@@ -1,0 +1,926 @@
+[
+  {
+    "card_id": "hard30__A62__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 1,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A62 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s037 [2023-05-29] \"As an aspiring stand-up comedian, I'm looking for some advice on how to improve my craft. Can you recommend some stand-up comedy specials on Netflix with strong storytelling abilities like John Mulaney's 'Kid Gorgeous'?\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A63__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 1,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A63 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s037 [2023-05-29] \"As an aspiring stand-up comedian, I'm looking for some advice on how to improve my craft. Can you recommend some stand-up comedy specials on Netflix with strong storytelling abilities like John Mulaney's 'Kid Gorgeous'?\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A38__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 1,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A38 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s037 [2023-05-29] \"As an aspiring stand-up comedian, I'm looking for some advice on how to improve my craft. Can you recommend some stand-up comedy specials on Netflix with strong storytelling abilities like John Mulaney's 'Kid Gorgeous'?\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A41__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 1,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A41 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s037 [2023-05-29] \"As an aspiring stand-up comedian, I'm looking for some advice on how to improve my craft. Can you recommend some stand-up comedy specials on Netflix with strong storytelling abilities like John Mulaney's 'Kid Gorgeous'?\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A64__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 1,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A64 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s037 [2023-05-29] \"As an aspiring stand-up comedian, I'm looking for some advice on how to improve my craft. Can you recommend some stand-up comedy specials on Netflix with strong storytelling abilities like John Mulaney's 'Kid Gorgeous'?\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A80__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 1,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A80 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s037 [2023-05-29] \"As an aspiring stand-up comedian, I'm looking for some advice on how to improve my craft. Can you recommend some stand-up comedy specials on Netflix with strong storytelling abilities like John Mulaney's 'Kid Gorgeous'?\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A79__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 1,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A79 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s037 [2023-05-29] \"As an aspiring stand-up comedian, I'm looking for some advice on how to improve my craft. Can you recommend some stand-up comedy specials on Netflix with strong storytelling abilities like John Mulaney's 'Kid Gorgeous'?\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A75__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 1,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A75 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s037 [2023-05-29] \"As an aspiring stand-up comedian, I'm looking for some advice on how to improve my craft. Can you recommend some stand-up comedy specials on Netflix with strong storytelling abilities like John Mulaney's 'Kid Gorgeous'?\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A76__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 1,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A76 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s037 [2023-05-29] \"As an aspiring stand-up comedian, I'm looking for some advice on how to improve my craft. Can you recommend some stand-up comedy specials on Netflix with strong storytelling abilities like John Mulaney's 'Kid Gorgeous'?\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A47__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 1,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A47 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s037 [2023-05-29] \"As an aspiring stand-up comedian, I'm looking for some advice on how to improve my craft. Can you recommend some stand-up comedy specials on Netflix with strong storytelling abilities like John Mulaney's 'Kid Gorgeous'?\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A77__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 1,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A77 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s037 [2023-05-29] \"As an aspiring stand-up comedian, I'm looking for some advice on how to improve my craft. Can you recommend some stand-up comedy specials on Netflix with strong storytelling abilities like John Mulaney's 'Kid Gorgeous'?\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A78__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 1,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A78 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s037 [2023-05-29] \"As an aspiring stand-up comedian, I'm looking for some advice on how to improve my craft. Can you recommend some stand-up comedy specials on Netflix with strong storytelling abilities like John Mulaney's 'Kid Gorgeous'?\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A73__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 2,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A73 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s037 [2023-05-29] present \u2014 \"recommend some stand-up comedy specials on Netflix with strong storytelling\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFail: abstained despite packed preference gold in s037."
+  },
+  {
+    "card_id": "hard30__A59__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 2,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A59 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s037 [2023-05-29] present \u2014 \"recommend some stand-up comedy specials on Netflix with strong storytelling\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFail: abstained despite packed preference gold in s037 (rank 1)."
+  },
+  {
+    "card_id": "hard30__A03__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 2,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A03 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s037 [2023-05-29] present in full history \u2014 \"recommend some stand-up comedy specials on Netflix with strong storytelling\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFail: labeled s037 (and all sessions) irrelevant; abstained with gold preference present."
+  },
+  {
+    "card_id": "hard30__A48__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 2,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A48 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s037 [2023-05-29] present \u2014 \"recommend some stand-up comedy specials on Netflix with strong storytelling\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFail: abstained despite packed preference gold in s037 (rank 1)."
+  },
+  {
+    "card_id": "hard30__A50__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 2,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A50 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s037 [2023-05-29] present \u2014 \"recommend some stand-up comedy specials on Netflix with strong storytelling\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFail: abstained despite packed preference gold in s037."
+  },
+  {
+    "card_id": "hard30__A81__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 2,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A81 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s037 [2023-05-29] present \u2014 \"recommend some stand-up comedy specials on Netflix with strong storytelling\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFail: abstained despite packed preference gold in s037 (rank 1)."
+  },
+  {
+    "card_id": "hard30__A74__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 2,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A74 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s037 [2023-05-29] present \u2014 \"recommend some stand-up comedy specials on Netflix with strong storytelling\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFail: abstained despite packed preference gold in s037 (rank 1)."
+  },
+  {
+    "card_id": "hard30__A61__32260d93",
+    "primary": "OVER-ABS",
+    "batch": 2,
+    "code_hint_if_any": null,
+    "code": "qid: 32260d93 \u00b7 arm: A61 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s037 [2023-05-29] present \u2014 \"recommend some stand-up comedy specials on Netflix with strong storytelling\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFail: abstained despite packed preference gold in s037 (rank 1)."
+  },
+  {
+    "card_id": "hard30__A62__5d3d2817",
+    "primary": "ASM",
+    "batch": 2,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A62 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGold: GOLD ABSENT \u2014 answer_235eb6fb [2023-05-24] \"previous role as a marketing specialist at a small startup\" rank 6/20 (k=5 pack)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFail: gold occupation session never packed (rank 6 past k=5); abstention locally forced."
+  },
+  {
+    "card_id": "hard30__A63__5d3d2817",
+    "primary": "Q-MISREAD",
+    "batch": 2,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A63 \u00b7 set: hard30 \u00b7 primary: Q-MISREAD \u00b7 conf: SURE\nGold: s026 [2023-05-24] present \u2014 \"previous role as a marketing specialist at a small startup\" (same session also has \"new role as a senior marketing analyst\")\nQuote:\nANSWER: senior marketing analyst\nEVIDENCE: s026\nFail: question asks previous occupation; cited s026 but answered the new role, not the previous."
+  },
+  {
+    "card_id": "hard30__A38__5d3d2817",
+    "primary": "ASM",
+    "batch": 2,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A38 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGold: GOLD ABSENT \u2014 answer_235eb6fb [2023-05-24] \"previous role as a marketing specialist at a small startup\" rank 6/20 (k=5 pack)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFail: gold occupation session never packed (rank 6 past k=5); abstention locally forced."
+  },
+  {
+    "card_id": "hard30__A41__5d3d2817",
+    "primary": "ASM",
+    "batch": 2,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A41 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGold: GOLD ABSENT \u2014 answer_235eb6fb [2023-05-24] rank 6/20 (k=5); identical context_hash+reader_raw_hash \u2192 link hard30__A38__5d3d2817\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFail: same as A38 \u2014 gold session not packed; abstention locally forced."
+  },
+  {
+    "card_id": "hard30__A64__5d3d2817",
+    "primary": "ASM",
+    "batch": 3,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A64 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGOLD ABSENT: answer_235eb6fb/s026 [2023-05-24] rank 6 (k=5); hist: \"I've used Trello in my previous role as a marketing specialist at a small startup\"\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u00b7 Fail: gold occupation session cut past k; abstained with empty evidence."
+  },
+  {
+    "card_id": "hard30__A80__5d3d2817",
+    "primary": "ASM",
+    "batch": 3,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A80 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGOLD ABSENT: answer_235eb6fb/s026 [2023-05-24] rank 6 (k=5); hist: \"I've used Trello in my previous role as a marketing specialist at a small startup\"\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u00b7 Fail: gold occupation session cut past k; abstained with empty evidence."
+  },
+  {
+    "card_id": "hard30__A79__5d3d2817",
+    "primary": "ASM",
+    "batch": 3,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A79 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGOLD ABSENT: answer_235eb6fb/s026 [2023-05-24] rank 6 (k=5); hist: \"I've used Trello in my previous role as a marketing specialist at a small startup\"\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u00b7 Fail: gold occupation session cut past k; abstained with empty evidence."
+  },
+  {
+    "card_id": "hard30__A75__5d3d2817",
+    "primary": "OVER-ABS",
+    "batch": 3,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A75 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold in ctx: s026 [2023-05-24] \"I've used Trello in my previous role as a marketing specialist at a small startup\"\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u00b7 Fail: abstained despite gold occupation span packed in context."
+  },
+  {
+    "card_id": "hard30__A76__5d3d2817",
+    "primary": "OVER-ABS",
+    "batch": 3,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A76 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold in ctx: s026 [2023-05-24] \"I've used Trello in my previous role as a marketing specialist at a small startup\"\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u00b7 Fail: abstained despite gold occupation span packed in context."
+  },
+  {
+    "card_id": "hard30__A47__5d3d2817",
+    "primary": "ASM",
+    "batch": 3,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A47 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGOLD ABSENT: answer_235eb6fb/s026 [2023-05-24] rank 16 (k=5); hist: \"I've used Trello in my previous role as a marketing specialist at a small startup\"\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u00b7 Fail: gold occupation session never packed; abstained with empty evidence."
+  },
+  {
+    "card_id": "hard30__A77__5d3d2817",
+    "primary": "ASM",
+    "batch": 3,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A77 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGOLD ABSENT: answer_235eb6fb/s026 [2023-05-24] rank 8 (k=5); hist: \"I've used Trello in my previous role as a marketing specialist at a small startup\"\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u00b7 Fail: gold occupation session cut past k; abstained with empty evidence."
+  },
+  {
+    "card_id": "hard30__A73__5d3d2817",
+    "primary": "ASM",
+    "batch": 3,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A73 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGOLD ABSENT: answer_235eb6fb/s026 [2023-05-24] rank 6 (k=5); hist: \"I've used Trello in my previous role as a marketing specialist at a small startup\"\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u00b7 Fail: gold occupation session cut past k; abstained with empty evidence."
+  },
+  {
+    "card_id": "hard30__A59__5d3d2817",
+    "primary": "ASM",
+    "batch": 3,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A59 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGOLD ABSENT: answer_235eb6fb/s026 [2023-05-24] not in ranked/writer pack; hist: \"I've used Trello in my previous role as a marketing specialist at a small startup\"\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u00b7 Fail: gold occupation session never assembled; abstained with empty evidence."
+  },
+  {
+    "card_id": "hard30__A03__5d3d2817",
+    "primary": "OVER-ABS",
+    "batch": 3,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A03 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold in ctx: s026 [2023-05-24] \"I've used Trello in my previous role as a marketing specialist at a small startup\"\nReader: \"NOTE s026: irrelevant\" then \"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u00b7 Fail: marked gold occupation session irrelevant, then abstained."
+  },
+  {
+    "card_id": "hard30__A48__5d3d2817",
+    "primary": "ASM",
+    "batch": 3,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A48 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGOLD ABSENT: answer_235eb6fb/s026 [2023-05-24] not in ranked (k=5); hist: \"I've used Trello in my previous role as a marketing specialist at a small startup\"\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u00b7 Fail: gold occupation session never packed; abstained with empty evidence."
+  },
+  {
+    "card_id": "hard30__A81__5d3d2817",
+    "primary": "ASM",
+    "batch": 3,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A81 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGOLD ABSENT: answer_235eb6fb/s026 [2023-05-24] rank 11 (pack 10); hist: \"I've used Trello in my previous role as a marketing specialist at a small startup\"\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u00b7 Fail: gold occupation session cut past pack; abstained with empty evidence."
+  },
+  {
+    "card_id": "hard30__A74__5d3d2817",
+    "primary": "ASM",
+    "batch": 4,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A74 \u00b7 set: hard30 \u00b7 primary: ASM\nGold: GOLD ABSENT \u2014 answer_235eb6fb / s026 [2023-05-24] \"previous role as a marketing specialist at a small startup\" \u2014 rank 9 (k=5 pack)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: occupation gold session ranked 9, never entered top-5 context \u2192 abstained. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A61__5d3d2817",
+    "primary": "ASM",
+    "batch": 4,
+    "code_hint_if_any": null,
+    "code": "qid: 5d3d2817 \u00b7 arm: A61 \u00b7 set: hard30 \u00b7 primary: ASM\nGold: GOLD ABSENT \u2014 answer_235eb6fb / s026 [2023-05-24] \"previous role as a marketing specialist at a small startup\" \u2014 rank 35 (not in ranked top-20 / k pack)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: gold occupation session never retrieved into assembled context \u2192 abstained. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A63__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 4,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A63 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s012 [2023-05-22] \"sold a total of 40 dozen eggs so far\"; s034 [2023-05-26] \"selling the eggs to my neighbor for $3 a dozen\" (both in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: s012\nFailing step: cited qty in s012 but abstained instead of multiplying by $3/dozen also present in s034 \u2192 $120. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A38__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 4,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A38 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s012 [2023-05-22] \"sold a total of 40 dozen eggs so far\"; s034 [2023-05-26] \"selling the eggs to my neighbor for $3 a dozen\" (both in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: both qty and price present; abstained instead of 40\u00d7$3=$120. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A41__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 4,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A41 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s012 [2023-05-22] \"sold a total of 40 dozen eggs so far\"; s034 [2023-05-26] \"selling the eggs to my neighbor for $3 a dozen\" (both in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: both qty and price present; abstained instead of 40\u00d7$3=$120. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A64__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 4,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A64 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s012 [2023-05-22] \"sold a total of 40 dozen eggs so far\"; s034 [2023-05-26] \"selling the eggs to my neighbor for $3 a dozen\" (both in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: both qty and price present; abstained instead of 40\u00d7$3=$120. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A80__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 4,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A80 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s012 [2023-05-22] \"sold a total of 40 dozen eggs so far\"; s034 [2023-05-26] \"selling the eggs to my neighbor for $3 a dozen\" (both in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: both qty and price present; abstained instead of 40\u00d7$3=$120. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A79__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 4,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A79 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s012 [2023-05-22] \"sold a total of 40 dozen eggs so far\"; s034 [2023-05-26] \"selling the eggs to my neighbor for $3 a dozen\" (both in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: both qty and price present; abstained instead of 40\u00d7$3=$120. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A75__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 4,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A75 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s012 [2023-05-22] \"sold a total of 40 dozen eggs so far\"; s034 [2023-05-26] \"selling the eggs to my neighbor for $3 a dozen\" (both in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: both qty and price present; abstained instead of 40\u00d7$3=$120. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A76__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 4,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A76 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s012 [2023-05-22] \"sold a total of 40 dozen eggs so far\"; s034 [2023-05-26] \"selling the eggs to my neighbor for $3 a dozen\" (both in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: both qty and price present; abstained instead of 40\u00d7$3=$120. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A47__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 4,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A47 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s012 [2023-05-22] \"sold a total of 40 dozen eggs so far\"; s034 [2023-05-26] \"selling the eggs to my neighbor for $3 a dozen\" (both in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: both qty and price present; abstained instead of 40\u00d7$3=$120. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A77__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 4,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A77 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s012 [2023-05-22] \"sold a total of 40 dozen eggs so far\"; s034 [2023-05-26] \"selling the eggs to my neighbor for $3 a dozen\" (both in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: both qty and price present; abstained instead of 40\u00d7$3=$120. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A78__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 5,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A78 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s012 [2023-05-22] \"I've sold a total of 40 dozen eggs so far.\"; s034 [2023-05-26] \"I've been selling the eggs to my neighbor for $3 a dozen.\" (both in context)\n\"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u2014 Fail: abstained despite both revenue factors packed (40\u00d7$3=$120)."
+  },
+  {
+    "card_id": "hard30__A48__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 5,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A48 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s012 [2023-05-22] \"I've sold a total of 40 dozen eggs so far.\"; s034 [2023-05-26] \"I've been selling the eggs to my neighbor for $3 a dozen.\" (both in context)\n\"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u2014 Fail: abstained despite both revenue factors packed (40\u00d7$3=$120)."
+  },
+  {
+    "card_id": "hard30__A50__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 5,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A50 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s034 [2023-05-26] \"I've been selling the eggs to my neighbor for $3 a dozen.\"; s012 [2023-05-22] \"I've sold a total of 40 dozen eggs so far.\" (both in context)\n\"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u2014 Fail: abstained despite both revenue factors packed (40\u00d7$3=$120)."
+  },
+  {
+    "card_id": "hard30__A81__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 5,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A81 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s034 [2023-05-26] \"I've been selling the eggs to my neighbor for $3 a dozen.\"; s012 [2023-05-22] \"I've sold a total of 40 dozen eggs so far.\" (both in context)\n\"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u2014 Fail: abstained despite both revenue factors packed (40\u00d7$3=$120)."
+  },
+  {
+    "card_id": "hard30__A74__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 5,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A74 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s034 [2023-05-26] \"I've been selling the eggs to my neighbor for $3 a dozen.\"; s012 [2023-05-22] \"I've sold a total of 40 dozen eggs so far.\" (both in context)\n\"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u2014 Fail: abstained despite both revenue factors packed (40\u00d7$3=$120)."
+  },
+  {
+    "card_id": "hard30__A61__87f22b4a",
+    "primary": "OVER-ABS",
+    "batch": 5,
+    "code_hint_if_any": null,
+    "code": "qid: 87f22b4a \u00b7 arm: A61 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s012 [2023-05-22] \"I've sold a total of 40 dozen eggs so far.\"; s034 [2023-05-26] \"I've been selling the eggs to my neighbor for $3 a dozen.\" (both in context)\n\"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u2014 Fail: abstained despite both revenue factors packed (40\u00d7$3=$120)."
+  },
+  {
+    "card_id": "hard30__A38__gpt4_21adecb5",
+    "primary": "OVER-ABS",
+    "batch": 5,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_21adecb5 \u00b7 arm: A38 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s024 [2022-11-17] \"I just completed my undergraduate degree in computer science\"; s048 [2023-05-15] \"I just submitted my master's thesis on computer science today\" (both in context)\n\"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u2014 Fail: abstained despite both dated endpoints packed (Nov\u2192May = 6 months)."
+  },
+  {
+    "card_id": "hard30__A41__gpt4_21adecb5",
+    "primary": "OVER-ABS",
+    "batch": 5,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_21adecb5 \u00b7 arm: A41 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nLink: identical context_hash+reader_raw_hash as hard30__A38__gpt4_21adecb5 \u2192 same OVER-ABS (gold s024+s048 in context).\n\"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\""
+  },
+  {
+    "card_id": "hard30__A64__gpt4_21adecb5",
+    "primary": "OVER-ABS",
+    "batch": 5,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_21adecb5 \u00b7 arm: A64 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s024 [2022-11-17] \"I just completed my undergraduate degree in computer science\"; s048 [2023-05-15] \"I just submitted my master's thesis on computer science today\" (both in context)\n\"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u2014 Fail: abstained (CONFIDENCE: 0) despite both dated endpoints packed."
+  },
+  {
+    "card_id": "hard30__A80__gpt4_21adecb5",
+    "primary": "OVER-ABS",
+    "batch": 5,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_21adecb5 \u00b7 arm: A80 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s024 [2022-11-17] \"I just completed my undergraduate degree in computer science\"; s048 [2023-05-15] \"I just submitted my master's thesis on computer science today\" (both in context; draft had cited them as 12 months)\n\"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\" \u2014 Fail: post-VERIFY abstention with gold present (draft TEMP 12 months wiped)."
+  },
+  {
+    "card_id": "hard30__A79__gpt4_21adecb5",
+    "primary": "OVER-ABS",
+    "batch": 5,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_21adecb5 \u00b7 arm: A79 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nLink: identical context_hash+reader_raw_hash as hard30__A38__gpt4_21adecb5 \u2192 same OVER-ABS (gold s024+s048 in context).\n\"ANSWER: I don't have enough information in our past conversations to answer this.\"\n\"EVIDENCE: none\""
+  },
+  {
+    "card_id": "hard30__A76__gpt4_21adecb5",
+    "primary": "TEMP",
+    "batch": 5,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_21adecb5 \u00b7 arm: A76 \u00b7 set: hard30 \u00b7 primary: TEMP \u00b7 conf: SURE\nGold: s024 [2022-11-17] \"I just completed my undergraduate degree in computer science\"; s048 [2023-05-15] \"I just submitted my master's thesis on computer science today\" (both in context)\n\"ANSWER: 12 months\"\n\"EVIDENCE: s024, s048\" \u2014 Fail: cited both endpoints but interval math wrong (Nov 2022\u2192May 2023 is 6 months, not 12)."
+  },
+  {
+    "card_id": "hard30__A47__gpt4_21adecb5",
+    "primary": "ASM",
+    "batch": 6,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_21adecb5 \u00b7 arm: A47 \u00b7 set: hard30 \u00b7 primary: ASM\nGold: s024 [2022-11-17] undergrad completion in context; s048 [2023-05-15] thesis submission GOLD ABSENT (rank 6)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: only undergrad endpoint packed; thesis session s048 never entered context so interval unreachable. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A77__gpt4_21adecb5",
+    "primary": "OVER-ABS",
+    "batch": 6,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_21adecb5 \u00b7 arm: A77 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s024 [2022-11-17] \"I just completed my undergraduate degree in computer science\"; s048 [2023-05-15] \"I just submitted my master's thesis on computer science today\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite both dated endpoints present in context (compose-ready for 6 months). Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A03__gpt4_21adecb5",
+    "primary": "OVER-ABS",
+    "batch": 6,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_21adecb5 \u00b7 arm: A03 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s024 [2022-11-17] undergrad completion; s048 [2023-05-15] thesis submission (both in full history with session dates)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: noted both events but claimed dates unspecified and abstained though session headers carry 2022-11-17 and 2023-05-15. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A48__gpt4_21adecb5",
+    "primary": "TEMP",
+    "batch": 6,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_21adecb5 \u00b7 arm: A48 \u00b7 set: hard30 \u00b7 primary: TEMP\nGold: s024 [2022-11-17] \"I just completed my undergraduate degree in computer science\"; s048 [2023-05-15] \"I just submitted my master's thesis on computer science today\"\nQuote:\nANSWER: 18 months\nEVIDENCE: s024, s048\nFailing step: cited both endpoints yet computed 18 months instead of ~6 (Nov 2022\u2192May 2023). Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A81__gpt4_21adecb5",
+    "primary": "TEMP",
+    "batch": 6,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_21adecb5 \u00b7 arm: A81 \u00b7 set: hard30 \u00b7 primary: TEMP\nGold: s024 [2022-11-17] \"I just completed my undergraduate degree in computer science\"; s048 [2023-05-15] \"I just submitted my master's thesis on computer science today\"\nQuote:\nANSWER: 14 months\nEVIDENCE: s024#r0, s048#r0\nFailing step: cited both gold turns yet answered 14 months instead of ~6 between those dates. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A74__gpt4_21adecb5",
+    "primary": "OVER-ABS",
+    "batch": 6,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_21adecb5 \u00b7 arm: A74 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s024 [2022-11-17] \"I just completed my undergraduate degree in computer science\"; s048 [2023-05-15] \"I just submitted my master's thesis on computer science today\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite both gold spans packed in the 5-session context. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A61__gpt4_21adecb5",
+    "primary": "OVER-ABS",
+    "batch": 6,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_21adecb5 \u00b7 arm: A61 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: period#p3 [2022-11-17] \"a CS graduate sought deep learning resources\"; period#p6 [2023-05-15] \"a user who just submitted a master's thesis in computer science\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained though period summaries give both dated endpoints needed for the interval. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A80__gpt4_468eb063",
+    "primary": "OVER-ABS",
+    "batch": 6,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_468eb063 \u00b7 arm: A80 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s039 [2023-04-11] \"I catch up with Emma, a freelance writer, over lunch today\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: after VERIFY, discarded correct s039 cite and abstained though Emma lunch gold remains in context. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A79__gpt4_468eb063",
+    "primary": "TEMP",
+    "batch": 6,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_468eb063 \u00b7 arm: A79 \u00b7 set: hard30 \u00b7 primary: TEMP\nGold: s039 [2023-04-11] \"I catch up with Emma, a freelance writer, over lunch today\"\nQuote:\nANSWER: 6 days ago\nEVIDENCE: s039\nFailing step: cited s039 (2023-04-11) vs question 2023-04-20 but subtracted to 6 days instead of 9. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A76__gpt4_468eb063",
+    "primary": "TEMP",
+    "batch": 6,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_468eb063 \u00b7 arm: A76 \u00b7 set: hard30 \u00b7 primary: TEMP\nGold: s039 [2023-04-11] \"I catch up with Emma, a freelance writer, over lunch today\"\nQuote:\nANSWER: 1 day ago\nEVIDENCE: s039\nFailing step: cited s039 Emma lunch yet answered 1 day ago instead of 9 days before 2023-04-20. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A47__gpt4_468eb063",
+    "primary": "ASM",
+    "batch": 6,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_468eb063 \u00b7 arm: A47 \u00b7 set: hard30 \u00b7 primary: ASM\nGold: s039 [2023-04-11] Emma lunch GOLD ABSENT (rank 10; pack cut at rank 5)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: gold Emma session never entered assembled context; abstention forced by missing span. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A73__gpt4_468eb063",
+    "primary": "TEMP",
+    "batch": 6,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_468eb063 \u00b7 arm: A73 \u00b7 set: hard30 \u00b7 primary: TEMP\nGold: s039 [2023-04-11] \"I catch up with Emma, a freelance writer, over lunch today\"\nQuote:\nANSWER: 13 days ago\nEVIDENCE: s039\nFailing step: cited s039 but answered 13 days ago instead of 9 (2023-04-11\u21922023-04-20). Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A81__gpt4_468eb063",
+    "primary": "ASM",
+    "batch": 7,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_468eb063 \u00b7 arm: A81 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGold: GOLD ABSENT \u2014 s039 / answer_9b09d95b_1 [2023-04-11] rank 7/20: \"I catch up with Emma, a freelance writer, over lunch today\u2026\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: meet-Emma gold session never entered pack (rank 7 past k); abstained on empty evidence."
+  },
+  {
+    "card_id": "hard30__A74__gpt4_468eb063",
+    "primary": "ASM",
+    "batch": 7,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_468eb063 \u00b7 arm: A74 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGold: GOLD ABSENT \u2014 s039 / answer_9b09d95b_1 [2023-04-11] rank 10/16: \"I catch up with Emma, a freelance writer, over lunch today\u2026\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: meet-Emma gold session never entered pack (rank 10 past k); abstained on empty evidence."
+  },
+  {
+    "card_id": "hard30__A61__gpt4_468eb063",
+    "primary": "ASM",
+    "batch": 7,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_468eb063 \u00b7 arm: A61 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGold: session id s039 / answer_9b09d95b_1 in pack as `[id=s039#sum | 2023-04-11 (Tue)]` with empty summary only \u2014 answer turn \"I catch up with Emma\u2026 over lunch today\" not packed (history gold).\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: gold session remapped in but turn-snip left only empty #sum; abstained with Emma meet line unreachable."
+  },
+  {
+    "card_id": "hard30__A63__10e09553",
+    "primary": "AGG",
+    "batch": 7,
+    "code_hint_if_any": null,
+    "code": "qid: 10e09553 \u00b7 arm: A63 \u00b7 set: hard30 \u00b7 primary: AGG \u00b7 conf: SURE\nGold: s004 [2023-08-11] \u00abGOLD\u00bb\"\u2026I caught 7 largemouth bass on my trip to Lake Michigan with Alex on 7/10\u2026\"\u00ab/GOLD\u00bb (s036 7/22=9 also present).\nQuote:\nREASONING: - 7 largemouth bass (session s004, 2023-08-11)\nANSWER: 1\nEVIDENCE: s004\nFailing step: extracted the correct 7 in REASONING then answered list length 1 instead of the bass count."
+  },
+  {
+    "card_id": "hard30__A38__10e09553",
+    "primary": "OVER-ABS",
+    "batch": 7,
+    "code_hint_if_any": null,
+    "code": "qid: 10e09553 \u00b7 arm: A38 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s004 [2023-08-11] \u00abGOLD\u00bb\"\u2026I caught 7 largemouth bass \u2026 with Alex on 7/10\u2026\"\u00ab/GOLD\u00bb; s036 [2023-11-30] 7/22=9 also in context.\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: both fishing gold spans packed; refused instead of reading 7 from the earlier 7/10 trip."
+  },
+  {
+    "card_id": "hard30__A41__10e09553",
+    "primary": "OVER-ABS",
+    "batch": 7,
+    "code_hint_if_any": null,
+    "code": "qid: 10e09553 \u00b7 arm: A41 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: same as A38 (identical context_hash+reader_raw_hash) \u2014 s004 \u00abGOLD\u00bb7 on 7/10\u00ab/GOLD\u00bb, s036 9 on 7/22 present.\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: gold 7 in context; abstained with EVIDENCE none (same as hard30__A38__10e09553)."
+  },
+  {
+    "card_id": "hard30__A64__10e09553",
+    "primary": "OVER-ABS",
+    "batch": 7,
+    "code_hint_if_any": null,
+    "code": "qid: 10e09553 \u00b7 arm: A64 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s004 [2023-08-11] \u00abGOLD\u00bb\"\u2026I caught 7 largemouth bass \u2026 with Alex on 7/10\u2026\"\u00ab/GOLD\u00bb; s036 7/22 present (same ctx hash as A38).\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: gold 7 present in pack; abstained (CONFIDENCE: 0) instead of using s004."
+  },
+  {
+    "card_id": "hard30__A80__10e09553",
+    "primary": "OVER-ABS",
+    "batch": 7,
+    "code_hint_if_any": null,
+    "code": "qid: 10e09553 \u00b7 arm: A80 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s004 [2023-08-11] \u00abGOLD\u00bb\"\u2026I caught 7 largemouth bass \u2026 with Alex on 7/10\u2026\"\u00ab/GOLD\u00bb; s036 7/22 present (same ctx hash as A38).\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: gold 7 present; abstained on both primary and ---VERIFY--- pass."
+  },
+  {
+    "card_id": "hard30__A79__10e09553",
+    "primary": "OVER-ABS",
+    "batch": 7,
+    "code_hint_if_any": null,
+    "code": "qid: 10e09553 \u00b7 arm: A79 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: same as A38 (identical context_hash+reader_raw_hash) \u2014 s004 \u00abGOLD\u00bb7 on 7/10\u00ab/GOLD\u00bb, s036 present.\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: gold 7 in context; abstained with EVIDENCE none (same as hard30__A38__10e09553)."
+  },
+  {
+    "card_id": "hard30__A48__10e09553",
+    "primary": "OVER-ABS",
+    "batch": 7,
+    "code_hint_if_any": null,
+    "code": "qid: 10e09553 \u00b7 arm: A48 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s004 [2023-08-11] \u00abGOLD\u00bb\"\u2026I caught 7 largemouth bass \u2026 with Alex on 7/10\u2026\"\u00ab/GOLD\u00bb; s036 [2023-11-30] 7/22=9 also in context.\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: both gold fishing spans packed; refused instead of answering 7."
+  },
+  {
+    "card_id": "hard30__A63__59524333",
+    "primary": "OVER-ABS",
+    "batch": 7,
+    "code_hint_if_any": null,
+    "code": "qid: 59524333 \u00b7 arm: A63 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s039 [2023-05-30] \u00abGOLD\u00bb\"\u2026head to the gym, which is usually at 6:00 pm.\"\u00ab/GOLD\u00bb; s006 [2023-02-11] earlier 7:00 pm also present.\nQuote:\nREASONING: - 6:00 pm (session s039, 2023-05-30), - 7:00 pm (session s006, 2023-02-11)\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: s039, s006\nFailing step: listed both gym times including gold 6:00 pm then abstained instead of choosing the later usual time."
+  },
+  {
+    "card_id": "hard30__A41__59524333",
+    "primary": "STALE",
+    "batch": 7,
+    "code_hint_if_any": null,
+    "code": "qid: 59524333 \u00b7 arm: A41 \u00b7 set: hard30 \u00b7 primary: STALE \u00b7 conf: SURE\nGold: s039 [2023-05-30] \u00abGOLD\u00bb\"\u2026gym, which is usually at 6:00 pm.\"\u00ab/GOLD\u00bb (later); s006 [2023-02-11] \"usually go to at 7:00 pm\u2026\" (earlier) both in context.\nQuote:\nANSWER: 7:00 pm\nEVIDENCE: s006\nFailing step: cited older s006 7:00 pm; ignored later s039 update to usual 6:00 pm."
+  },
+  {
+    "card_id": "hard30__A75__59524333",
+    "primary": "STALE",
+    "batch": 8,
+    "code_hint_if_any": null,
+    "code": "qid: 59524333 \u00b7 arm: A75 \u00b7 set: hard30 \u00b7 primary: STALE\nGold: s039 [2023-05-30] \"which is usually at 6:00 pm.\" (prior s006 [2023-02-11] 7:00 pm also in context)\nQuote:\nANSWER: 7:00 pm\nEVIDENCE: s006\nFailing step: answered with older s006 7:00 pm; ignored later s039 6:00 pm update. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A76__59524333",
+    "primary": "STALE",
+    "batch": 8,
+    "code_hint_if_any": null,
+    "code": "qid: 59524333 \u00b7 arm: A76 \u00b7 set: hard30 \u00b7 primary: STALE\nGold: s039 [2023-05-30] \"which is usually at 6:00 pm.\" (prior s006 [2023-02-11] 7:00 pm also in context)\nQuote:\nANSWER: 7:00 pm on Mondays, Wednesdays, and Fridays\nEVIDENCE: s006\nFailing step: answered with older s006 7:00 pm schedule; ignored later s039 6:00 pm update. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A59__59524333",
+    "primary": "STALE",
+    "batch": 8,
+    "code_hint_if_any": null,
+    "code": "qid: 59524333 \u00b7 arm: A59 \u00b7 set: hard30 \u00b7 primary: STALE\nGold: s039 [2023-05-30] \"which is usually at 6:00 pm.\" (prior s006 [2023-02-11] 7:00 pm also in context)\nQuote:\nANSWER: 7:00 pm on Mondays, Wednesdays, and Fridays\nEVIDENCE: s006#r2, s006#f3\nFailing step: cited only stale s006 7:00 pm fragments; unused later s039 6:00 pm. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A03__59524333",
+    "primary": "STALE",
+    "batch": 8,
+    "code_hint_if_any": null,
+    "code": "qid: 59524333 \u00b7 arm: A03 \u00b7 set: hard30 \u00b7 primary: STALE\nGold: s039 [2023-05-30] \"which is usually at 6:00 pm.\" (prior s006 [2023-02-11] 7:00 pm also in context)\nQuote:\nANSWER: You usually go to the gym at 7:00 pm on Mondays, Wednesdays, and Fridays.\nEVIDENCE: s006\nFailing step: kept s006 7:00 pm as \"usual\"; dismissed the later 6:00 pm cue as non-routine. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A81__59524333",
+    "primary": "STALE",
+    "batch": 8,
+    "code_hint_if_any": null,
+    "code": "qid: 59524333 \u00b7 arm: A81 \u00b7 set: hard30 \u00b7 primary: STALE\nGold: s039 [2023-05-30] \"which is usually at 6:00 pm.\" (prior s006 [2023-02-11] 7:00 pm also in context)\nQuote:\nANSWER: You usually go to the gym at 7:00 pm on Mondays, Wednesdays, and Fridays.\nEVIDENCE: s006#r2\nFailing step: answered from stale s006 7:00 pm turn; ignored later s039 6:00 pm. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A38__gpt4_65aabe59",
+    "primary": "OVER-ABS",
+    "batch": 8,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_65aabe59 \u00b7 arm: A38 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s033 [2023-05-25] \"since I set up my smart thermostat a month ago\"; s000 [2023-05-25] \"upgraded my home Wi-Fi router 3 weeks ago\" (mesh) \u2014 both in context\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite both relative-time device cues present for ordering. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A77__gpt4_65aabe59",
+    "primary": "TEMP",
+    "batch": 8,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_65aabe59 \u00b7 arm: A77 \u00b7 set: hard30 \u00b7 primary: TEMP\nGold: s033 [2023-05-25] \"smart thermostat a month ago\"; s000 [2023-05-25] \"Wi-Fi router 3 weeks ago\" (mesh) \u2014 both in context; gold=Smart thermostat\nQuote:\nANSWER: mesh network system\nEVIDENCE: s000\nFailing step: picked mesh from s000 only; skipped thermostat \"a month ago\" (earlier). Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A73__gpt4_65aabe59",
+    "primary": "TEMP",
+    "batch": 8,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_65aabe59 \u00b7 arm: A73 \u00b7 set: hard30 \u00b7 primary: TEMP\nGold: s033 [2023-05-25] \"smart thermostat a month ago\"; s000 [2023-05-25] \"Wi-Fi router 3 weeks ago\" (mesh) \u2014 both in context; gold=Smart thermostat\nQuote:\nANSWER: mesh network system\nEVIDENCE: s000, s033\nFailing step: cited both offsets yet chose the later mesh as first. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A03__gpt4_65aabe59",
+    "primary": "TEMP",
+    "batch": 8,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_65aabe59 \u00b7 arm: A03 \u00b7 set: hard30 \u00b7 primary: TEMP\nGold: s033 [2023-05-25] \"smart thermostat a month ago\"; s000 [2023-05-25] \"Wi-Fi router 3 weeks ago\" (mesh) \u2014 both in context; gold=Smart thermostat\nQuote:\nANSWER: The mesh network system was set up first.\nEVIDENCE: s000, s033\nFailing step: noted month-ago thermostat and 3-weeks-ago mesh, then ordered mesh first. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A48__gpt4_65aabe59",
+    "primary": "OVER-ABS",
+    "batch": 8,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_65aabe59 \u00b7 arm: A48 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s033 [2023-05-25] \"since I set up my smart thermostat a month ago\"; s000 [2023-05-25] \"upgraded my home Wi-Fi router 3 weeks ago\" (mesh) \u2014 both in context\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite both relative-time device cues present for ordering. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A74__gpt4_65aabe59",
+    "primary": "TEMP",
+    "batch": 8,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_65aabe59 \u00b7 arm: A74 \u00b7 set: hard30 \u00b7 primary: TEMP\nGold: s033 [2023-05-25] \"smart thermostat a month ago\"; s000 [2023-05-25] \"Wi-Fi router 3 weeks ago\" (mesh) \u2014 both in context; gold=Smart thermostat\nQuote:\nANSWER: mesh network system\nEVIDENCE: s000, s033\nFailing step: cited both offsets yet chose the later mesh as first. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A62__67e0d0f2",
+    "primary": "AGG",
+    "batch": 8,
+    "code_hint_if_any": null,
+    "code": "qid: 67e0d0f2 \u00b7 arm: A62 \u00b7 set: hard30 \u00b7 primary: AGG\nGold: s037 [2023-05-27] \"completed 12 courses on Coursera\" + s006 [2023-05-21] \"previous 8 edX courses\" (both in context; gold=20)\nQuote:\nANSWER: 12\nEVIDENCE: s037\nFailing step: counted Coursera 12 only; skipped in-context edX 8 addend. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A63__67e0d0f2",
+    "primary": "OVER-ABS",
+    "batch": 9,
+    "code_hint_if_any": null,
+    "code": "qid: 67e0d0f2 \u00b7 arm: A63 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s037 [2023-05-27] \"\u2026completed 12 courses on Coursera\u2026\"; s006 [2023-05-21] \"\u2026previous 8 edX courses\u2026\" (both in context; gold 20)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: s037, s006\nFailing step: named both addend sessions in REASONING/EVIDENCE yet abstained instead of summing 12+8=20. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A80__67e0d0f2",
+    "primary": "OVER-ABS",
+    "batch": 9,
+    "code_hint_if_any": null,
+    "code": "qid: 67e0d0f2 \u00b7 arm: A80 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s037 [2023-05-27] \"\u202612 courses on Coursera\u2026\"; s006 [2023-05-21] \"\u20268 edX courses\u2026\" (both in context; gold 20)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: after a correct pre-VERIFY `ANSWER: 20` / `EVIDENCE: s037, s006`, VERIFY overwrote to abstain with empty evidence. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A73__67e0d0f2",
+    "primary": "AGG",
+    "batch": 9,
+    "code_hint_if_any": null,
+    "code": "qid: 67e0d0f2 \u00b7 arm: A73 \u00b7 set: hard30 \u00b7 primary: AGG\nGold: s037 [2023-05-27] \"\u202612 courses on Coursera\u2026\"; s006 [2023-05-21] \"\u20268 edX courses\u2026\" (both in context; gold 20)\nQuote:\nANSWER: 12\nEVIDENCE: s037\nFailing step: counted only the Coursera 12; never added the in-context edX 8 from s006. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A50__67e0d0f2",
+    "primary": "ASM",
+    "batch": 9,
+    "code_hint_if_any": null,
+    "code": "qid: 67e0d0f2 \u00b7 arm: A50 \u00b7 set: hard30 \u00b7 primary: ASM\nGold: s037 in pack \"\u202612 courses on Coursera\u2026\"; s006 edX \"\u20268 edX courses\u2026\" GOLD ABSENT (not in ranked/context; recall 0.5)\nQuote:\nANSWER: 12\nEVIDENCE: s037\nFailing step: answered from the only visible addend; the 8-course edX session never entered the pack so 20 is unreachable. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A80__71017276",
+    "primary": "OVER-ABS",
+    "batch": 9,
+    "code_hint_if_any": null,
+    "code": "qid: 71017276 \u00b7 arm: A80 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s048 [2023-03-04] \"\u2026got a stunning crystal chandelier from my aunt today\u2026\" (in context; Q date 2023-04-01 \u2192 gold 4 weeks)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: pre-VERIFY had correct `ANSWER: 4 weeks ago` / `EVIDENCE: s048`; VERIFY abstained despite the dated gold span. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A50__71017276",
+    "primary": "TEMP",
+    "batch": 9,
+    "code_hint_if_any": null,
+    "code": "qid: 71017276 \u00b7 arm: A50 \u00b7 set: hard30 \u00b7 primary: TEMP\nGold: s048 [2023-03-04] \"\u2026got a stunning crystal chandelier from my aunt today\u2026\" (in context; Q 2023-04-01 \u2192 4 weeks)\nQuote:\nANSWER: 5 weeks ago\nEVIDENCE: s048\nFailing step: cited the right session/date but off-by-one week arithmetic (5 vs gold 4). Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A61__71017276",
+    "primary": "ASM",
+    "batch": 9,
+    "code_hint_if_any": null,
+    "code": "qid: 71017276 \u00b7 arm: A61 \u00b7 set: hard30 \u00b7 primary: ASM\nGold: answer-bearing s048 text GOLD ABSENT from assembled pack \u2014 only `s048#sum` / period#p6 with \"(empty summary)\" (session id ranked 3)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: chandelier/aunt turn never packed (empty summary), so abstention is forced by assembly. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A63__gpt4_7de946e7",
+    "primary": "TEMP",
+    "batch": 9,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_7de946e7 \u00b7 arm: A63 \u00b7 set: hard30 \u00b7 primary: TEMP\nGold: s018 [2023-02-28] \"\u2026persistent cough\u2026 Dr. Smith, on February 10th\"; s007 \"\u2026remove a skin tag\u2026 on February 22nd\" (both in context; gold: Persistent cough)\nQuote:\nANSWER: skin tag removal\nEVIDENCE: s007, s018\nFailing step: listed both dated events yet picked the later skin-tag (Feb 22) over the earlier cough visit (Feb 10). Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A73__gpt4_7de946e7",
+    "primary": "TEMP",
+    "batch": 9,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_7de946e7 \u00b7 arm: A73 \u00b7 set: hard30 \u00b7 primary: TEMP\nGold: s018 \"\u2026persistent cough\u2026 February 10th\"; s007 \"\u2026skin tag\u2026 February 22nd\" (both in context; gold: Persistent cough)\nQuote:\nANSWER: skin tag removal\nEVIDENCE: s007\nFailing step: used only the later skin-tag session; ignored in-context Feb 10 cough date that makes cough first. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A03__gpt4_7de946e7",
+    "primary": "TEMP",
+    "batch": 9,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_7de946e7 \u00b7 arm: A03 \u00b7 set: hard30 \u00b7 primary: TEMP\nGold: cough \"February 10th\" and skin tag \"February 22nd\" both present in history notes/context (gold: Persistent cough)\nQuote:\nANSWER: The skin tag removal\nEVIDENCE: s007\nFailing step: NOTES already record cough on Feb 10 and skin tag on Feb 22, yet answer still names the later event as first. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A63__0100672e",
+    "primary": "OVER-ABS",
+    "batch": 9,
+    "code_hint_if_any": null,
+    "code": "qid: 0100672e \u00b7 arm: A63 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s036 [2023-05-27] \"\u2026spent $60 on some coffee mugs\u2026\"; s045 [2023-05-28] \"\u2026purchased 5 coffee mugs\u2026 one for each\u2026\" (both in context; gold $12)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: s036\nFailing step: saw the $60 total but abstained instead of dividing by the in-context count of 5. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A78__0100672e",
+    "primary": "OVER-ABS",
+    "batch": 9,
+    "code_hint_if_any": null,
+    "code": "qid: 0100672e \u00b7 arm: A78 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s036 \"\u2026spent $60 on some coffee mugs\u2026\"; s045 \"\u2026purchased 5 coffee mugs\u2026 one for each\u2026\" (both in context; gold $12)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: both $60 and count-of-5 spans packed; abstained with empty evidence instead of $60/5. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__09d032c9",
+    "primary": "OVER-ABS",
+    "batch": 10,
+    "code_hint_if_any": null,
+    "code": "qid: 09d032c9 \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: OVER-ABS\nGold: s028 [2023-05-27] \"my new portable power bank and wireless charging pad\" (in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite power-bank preference span in s028. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__10d9b85a",
+    "primary": "ASM",
+    "batch": 10,
+    "code_hint_if_any": null,
+    "code": "qid: 10d9b85a \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: ASM\nGold: s029 in context [2023-05-01] \"lecture \u2026 on the 10th of April\"; GOLD ABSENT s039 rank 32 \"2-day workshop \u2026 17th and 18th of April\"\nQuote:\nANSWER: 1\nEVIDENCE: s029\nFailing step: answered 1 from visible Apr-10 lecture; workshop addend never packed (rank 32) so gold 3 unreachable. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__2ebe6c92",
+    "primary": "OVER-ABS",
+    "batch": 10,
+    "code_hint_if_any": null,
+    "code": "qid: 2ebe6c92 \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: OVER-ABS\nGold: s042 [2023-01-31] \"I just finished a historical fiction novel, \\\"The Nightingale\\\" by Kristin Hannah, today\" (in context; s010 start also packed)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite finish-of-Nightingale span in s042. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__505af2f5",
+    "primary": "OVER-ABS",
+    "batch": 10,
+    "code_hint_if_any": null,
+    "code": "qid: 505af2f5 \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: OVER-ABS\nGold: s008 [2023-05-21] \"making my own flavored creamer with almond milk, vanilla extract, and honey\" (in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite homemade-creamer preference facts in s008. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__60159905",
+    "primary": "OVER-ABS",
+    "batch": 10,
+    "code_hint_if_any": null,
+    "code": "qid: 60159905 \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: OVER-ABS\nGold: s004 [2023-05-21] \"Alex's place yesterday \u2026 and also at Mike's place\"; s008 [2023-05-22] \"Italian feast at Sarah's place last week\" (both in context \u2192 3)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite three dinner-party mentions packed across s004+s008. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__81507db6",
+    "primary": "AGG",
+    "batch": 10,
+    "code_hint_if_any": null,
+    "code": "qid: 81507db6 \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: AGG\nGold: s016 [2023-07-21] \"attended \u2026 Emma's preschool graduation\"; s031 \"attended \u2026 Rachel's master's degree graduation\"; s027 \"attended \u2026 Alex's graduation\" (all three in context; gold 3)\nQuote:\nANSWER: 2\nEVIDENCE: s010, s031, s016\nFailing step: counted 2; skipped in-context s027 Alex attendance (cited miss-Jack s010 instead). Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__9a707b81",
+    "primary": "OVER-ABS",
+    "batch": 10,
+    "code_hint_if_any": null,
+    "code": "qid: 9a707b81 \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: OVER-ABS\nGold: s020 [2022-03-21] \"baking class I took \u2026 yesterday\"; s051 [2022-04-10] \"baked a chocolate cake for my friend's birthday party today\" (both in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite both dated endpoints packed (Mar 20 class \u2192 Apr 10 cake = 21 days). Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__a96c20ee",
+    "primary": "OVER-ABS",
+    "batch": 10,
+    "code_hint_if_any": null,
+    "code": "qid: a96c20ee \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: OVER-ABS\nGold: s008 [2023-05-21] \"presented a poster on my thesis research \u2026 at my first research conference\"; s012 \"been to Harvard University to attednd my first research conference\" (both in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite poster+Harvard conference pair packed. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__a9f6b44c",
+    "primary": "ASM",
+    "batch": 10,
+    "code_hint_if_any": null,
+    "code": "qid: a9f6b44c \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: ASM\nGold: s035/s017 in context (road bike Pedal Power Mar 10 / chain Mar 2); GOLD ABSENT s013 rank 8 \"new tire for my commuter bike \u2026 replace it this month\"\nQuote:\nANSWER: 1\nEVIDENCE: s035, s017\nFailing step: answered 1 from visible road-bike service; second bike (commuter tire plan) never packed. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__af8d2e46",
+    "primary": "OVER-ABS",
+    "batch": 10,
+    "code_hint_if_any": null,
+    "code": "qid: af8d2e46 \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: OVER-ABS\nGold: s044 [2023-05-29] \"on my last trip to Costa Rica, I brought 7 shirts and 5 pairs of shorts\" (in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite explicit \"7 shirts\" packing fact in s044. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__bf659f65",
+    "primary": "ASM",
+    "batch": 10,
+    "code_hint_if_any": null,
+    "code": "qid: bf659f65 \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: ASM\nGold: s003/s047 in context (downloaded \"Happier Than Ever\"; bought EP 'Midnight Sky'); GOLD ABSENT s032 rank 8 \"got my vinyl signed after the show\"\nQuote:\nANSWER: 2\nEVIDENCE: s003, s011\nFailing step: answered 2 from visible download+EP; vinyl purchase session never packed (rank 8). Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__cc6d1ec1",
+    "primary": "OVER-ABS",
+    "batch": 10,
+    "code_hint_if_any": null,
+    "code": "qid: cc6d1ec1 \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: OVER-ABS\nGold: s014 [2023-05-21] \"getting into bird watching for about three months now\"; s038 \"attended a bird watching workshop \u2026 a month ago\" (both in context)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: abstained despite both temporal factors packed (3 mo \u2212 1 mo = 2 mo at workshop). Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A74__eace081b",
+    "primary": "OVER-ABS",
+    "batch": 11,
+    "code_hint_if_any": null,
+    "code": "qid: eace081b \u00b7 arm: A74 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s037 [2023-05-25] in context \u2014 \"I'm actually planning to stay on Oahu, so the Hanauma Bay Nature Preserve and Shark's Cove sound perfect for me.\"\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\"\nFailing step: abstained despite gold stay-on-Oahu update packed in s037. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__eeda8a6d",
+    "primary": "OVER-ABS",
+    "batch": 11,
+    "code_hint_if_any": null,
+    "code": "qid: eeda8a6d \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: OVER-ABS\nGold: s010+s035 in context \u2014 10 neon tetras + 5 gouramis + pleco (s010) and betta Bubbles (s035) \u2192 17.\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\"\nFailing step: both aquarium addend sessions present; refused to sum. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__gpt4_194be4b3",
+    "primary": "ASM",
+    "batch": 11,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_194be4b3 \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: ASM\nGold ABSENT (partial): Fender Strat s001 rank10 and Yamaha FG800 s009 rank7 out of pack; drums s006 + Korg B1 s035 in.\nReader: \"ANSWER: 3\nEVIDENCE: s008, s035\"\nFailing step: k-cut dropped 2/4 own instruments; answered 3 from incomplete pack (cited niece violin s008). Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__gpt4_1d80365e",
+    "primary": "OVER-ABS",
+    "batch": 11,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_1d80365e \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: OVER-ABS\nGold: s014 [2023-05-15] \"I just started my solo camping trip to Yosemite National Park today\" + s046 [2023-05-17] \"I just got back from an amazing solo camping trip to Yosemite National Park today\" \u2014 both in context.\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\"\nFailing step: start/end dates packed; abstained instead of composing 2 days. Confidence: SURE"
+  },
+  {
+    "card_id": "hard30__A73__gpt4_2d58bcd6",
+    "primary": "TEMP",
+    "batch": 11,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_2d58bcd6 \u00b7 arm: A73 \u00b7 set: hard30 \u00b7 primary: TEMP\nGold: s027 \"finished \\\"The Hate U Give\\\" \u2026 for my book club meeting two weeks ago\" + s018 \"\\\"The Nightingale\\\" \u2026 finished last weekend\" \u2014 both in context; gold first = Hate U Give.\nReader: \"ANSWER: The Nightingale\nEVIDENCE: s018\"\nFailing step: picked later finish (last weekend) over earlier (two weeks ago). Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__gpt4_31ff4165",
+    "primary": "ASM",
+    "batch": 11,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_31ff4165 \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: ASM\nGold ABSENT (partial): nebulizer s040 rank6 out of pack; Fitbit s013, hearing aids s014, Accu-Chek s030 in (3 visible).\nReader: \"ANSWER: 2\nEVIDENCE: s013, s030, s028\"\nFailing step: fourth daily device never packed; gold 4 unreachable from top-5. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__gpt4_59c863d7",
+    "primary": "ASM",
+    "batch": 11,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_59c863d7 \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: ASM\nGold ABSENT (partial): Tiger I tank s040 rank7 out; B-29+Camaro s001, F-15 s032, Spitfire s043 in (=4).\nReader: \"ANSWER: 4\nEVIDENCE: s001, s032, s043\"\nFailing step: answer matches visible four kits; fifth kit session cut by rank. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__gpt4_731e37d7",
+    "primary": "ASM",
+    "batch": 11,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_731e37d7 \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: ASM\nGold ABSENT (partial): digital-marketing workshop \"$500\" s023 rank12 out; visible \"$20\" mindfulness + \"$200\" writing (= $220).\nReader: \"ANSWER: $220\nEVIDENCE: s017, s021\"\nFailing step: summed only in-pack fees; $500 session never assembled so gold $720 unreachable. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__gpt4_7f6b06db",
+    "primary": "ASM",
+    "batch": 11,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_7f6b06db \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: ASM\nGold ABSENT (partial): Yosemite-as-latest s049 rank7 out; Muir s030 [2023-03-10] + Big Sur s038 [2023-04-20] in (Yosemite only as \"recently\" in s038).\nReader: \"ANSWER: Big Sur and Monterey road trip, Muir Woods day hike, Eastern Sierra trip\nEVIDENCE: s038, s038, s030\"\nFailing step: definitive third-trip session dropped; substituted planned Eastern Sierra and wrong order. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__gpt4_ab202e7f",
+    "primary": "ASM",
+    "batch": 11,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_ab202e7f \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: ASM\nGold ABSENT (partial): toaster s029 rank6 and faucet s034 rank8 out; shelves s004, mat s010, coffee maker s043 in.\nReader: \"ANSWER: 4\nEVIDENCE: s004, s043, s010\"\nFailing step: two replace/fix sessions past k-cut; gold five items unreachable. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__gpt4_cd90e484",
+    "primary": "OVER-ABS",
+    "batch": 11,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_cd90e484 \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: OVER-ABS\nGold: s037 \"got them exactly three weeks ago\" + s047 \"birding time a week ago \u2026 American goldfinches seem to be returning\" \u2014 both in context; gold Two weeks.\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\"\nFailing step: both interval endpoints packed; abstained instead of subtracting. Confidence: SURE"
+  },
+  {
+    "card_id": "pool120__A72__gpt4_f420262d",
+    "primary": "TEMP",
+    "batch": 11,
+    "code_hint_if_any": null,
+    "code": "qid: gpt4_f420262d \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 primary: TEMP\nGold: s029 [2023-02-14 Valentine's] in context \u2014 \"I'm still recovering from my American Airlines flight from LAX to JFK\".\nReader: \"ANSWER: JetBlue\nEVIDENCE: s029\"\nFailing step: Valentine's-dated session states American Airlines; answered JetBlue instead. Confidence: SURE"
+  }
+]

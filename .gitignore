@@ -129,3 +129,9 @@ node_modules/
 *.orig
 *.bak
 *.tmp
+
+# s10 throwaway plant copies
+spec/stages/s10-error-analysis/.planted-*
+spec/stages/s10-error-analysis/.cards-*
+
+spec/stages/s10-error-analysis/artifacts/cards/

@@ -1,0 +1,632 @@
+{
+  "taxonomy_ref": "artifacts/taxonomy/categories.md",
+  "wave1_primary_ref": "artifacts/taxonomy/wave1-primary.json",
+  "seed_map_global": {
+    "RET-MISS": "ASM",
+    "RET-PART": "ASM",
+    "ASM": "ASM",
+    "AGG": "AGG",
+    "TEMP": "TEMP",
+    "STALE": "STALE",
+    "BURIED": "AGG",
+    "OVER-ABS": "OVER-ABS",
+    "FALSE-ANS": "OVER-ANS",
+    "OVER-ANS": "OVER-ANS",
+    "FORMAT": "AGG",
+    "JUDGE": "JUDGE",
+    "GOLD": "GOLD",
+    "PREF": "PREF",
+    "Q-MISREAD": "Q-MISREAD"
+  },
+  "notes": [
+    "BURIED\u2192AGG (no BURIED primary).",
+    "FORMAT\u2192AGG.",
+    "RET-MISS/RET-PART\u2192ASM.",
+    "FALSE-ANS\u2192OVER-ANS.",
+    "JUDGE/GOLD are W/L exclusions when they appear as coded primaries.",
+    "Committed before any verdict file (A7)."
+  ],
+  "arms": {
+    "A01": {
+      "should_fix_seeds": [
+        "RET-MISS",
+        "RET-PART",
+        "ASM"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "RET-MISS",
+          "primary": "ASM"
+        },
+        {
+          "seed": "RET-PART",
+          "primary": "ASM"
+        },
+        {
+          "seed": "ASM",
+          "primary": "ASM"
+        }
+      ],
+      "target_primaries": [
+        "ASM"
+      ],
+      "note": "from section 3 \u00b7 A01 \u2014 full history in context"
+    },
+    "A02": {
+      "should_fix_seeds": [
+        "RET-MISS",
+        "RET-PART",
+        "ASM",
+        "BURIED"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "RET-MISS",
+          "primary": "ASM"
+        },
+        {
+          "seed": "RET-PART",
+          "primary": "ASM"
+        },
+        {
+          "seed": "ASM",
+          "primary": "ASM"
+        },
+        {
+          "seed": "BURIED",
+          "primary": "AGG"
+        }
+      ],
+      "target_primaries": [
+        "AGG",
+        "ASM"
+      ],
+      "note": "from section 2 \u00b7 A02 \u2014 oracle evidence (gold sess"
+    },
+    "A03": {
+      "should_fix_seeds": [
+        "BURIED",
+        "AGG"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "BURIED",
+          "primary": "AGG"
+        },
+        {
+          "seed": "AGG",
+          "primary": "AGG"
+        }
+      ],
+      "target_primaries": [
+        "AGG"
+      ],
+      "note": "from section 4 \u00b7 A03 \u2014 full history + Chain-of-No"
+    },
+    "A04": {
+      "should_fix_seeds": [],
+      "seed_to_primary": [],
+      "target_primaries": [],
+      "note": "from section 5 \u00b7 A04 \u2014 closed book"
+    },
+    "A14": {
+      "should_fix_seeds": [
+        "RET-PART",
+        "TEMP",
+        "STALE"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "RET-PART",
+          "primary": "ASM"
+        },
+        {
+          "seed": "TEMP",
+          "primary": "TEMP"
+        },
+        {
+          "seed": "STALE",
+          "primary": "STALE"
+        }
+      ],
+      "target_primaries": [
+        "ASM",
+        "STALE",
+        "TEMP"
+      ],
+      "note": "from section 22 \u00b7 A14 fact-augmented keys \u00b7 A16 f"
+    },
+    "A16": {
+      "should_fix_seeds": [
+        "RET-PART",
+        "TEMP",
+        "STALE"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "RET-PART",
+          "primary": "ASM"
+        },
+        {
+          "seed": "TEMP",
+          "primary": "TEMP"
+        },
+        {
+          "seed": "STALE",
+          "primary": "STALE"
+        }
+      ],
+      "target_primaries": [
+        "ASM",
+        "STALE",
+        "TEMP"
+      ],
+      "note": "from section 22 \u00b7 A14 fact-augmented keys \u00b7 A16 f"
+    },
+    "A18": {
+      "should_fix_seeds": [
+        "RET-PART",
+        "AGG",
+        "STALE"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "RET-PART",
+          "primary": "ASM"
+        },
+        {
+          "seed": "AGG",
+          "primary": "AGG"
+        },
+        {
+          "seed": "STALE",
+          "primary": "STALE"
+        }
+      ],
+      "target_primaries": [
+        "AGG",
+        "ASM",
+        "STALE"
+      ],
+      "note": "from section 24 \u00b7 A22 graph walk \u00b7 A23 PPR \u00b7 A18 "
+    },
+    "A19": {
+      "should_fix_seeds": [
+        "RET-PART",
+        "AGG",
+        "STALE"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "RET-PART",
+          "primary": "ASM"
+        },
+        {
+          "seed": "AGG",
+          "primary": "AGG"
+        },
+        {
+          "seed": "STALE",
+          "primary": "STALE"
+        }
+      ],
+      "target_primaries": [
+        "AGG",
+        "ASM",
+        "STALE"
+      ],
+      "note": "from section 24 \u00b7 A22 graph walk \u00b7 A23 PPR \u00b7 A18 "
+    },
+    "A22": {
+      "should_fix_seeds": [
+        "RET-PART",
+        "AGG",
+        "STALE"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "RET-PART",
+          "primary": "ASM"
+        },
+        {
+          "seed": "AGG",
+          "primary": "AGG"
+        },
+        {
+          "seed": "STALE",
+          "primary": "STALE"
+        }
+      ],
+      "target_primaries": [
+        "AGG",
+        "ASM",
+        "STALE"
+      ],
+      "note": "from section 24 \u00b7 A22 graph walk \u00b7 A23 PPR \u00b7 A18 "
+    },
+    "A23": {
+      "should_fix_seeds": [
+        "RET-PART",
+        "AGG",
+        "STALE"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "RET-PART",
+          "primary": "ASM"
+        },
+        {
+          "seed": "AGG",
+          "primary": "AGG"
+        },
+        {
+          "seed": "STALE",
+          "primary": "STALE"
+        }
+      ],
+      "target_primaries": [
+        "AGG",
+        "ASM",
+        "STALE"
+      ],
+      "note": "from section 24 \u00b7 A22 graph walk \u00b7 A23 PPR \u00b7 A18 "
+    },
+    "A38": {
+      "should_fix_seeds": [
+        "TEMP",
+        "AGG"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "TEMP",
+          "primary": "TEMP"
+        },
+        {
+          "seed": "AGG",
+          "primary": "AGG"
+        }
+      ],
+      "target_primaries": [
+        "AGG",
+        "TEMP"
+      ],
+      "note": "from section 17 \u00b7 A38 \u2014 chain of thought"
+    },
+    "A41": {
+      "should_fix_seeds": [
+        "FALSE-ANS"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "FALSE-ANS",
+          "primary": "OVER-ANS"
+        }
+      ],
+      "target_primaries": [
+        "OVER-ANS"
+      ],
+      "note": "from section 18 \u00b7 A64 verbal-confidence gate \u00b7 A4"
+    },
+    "A47": {
+      "should_fix_seeds": [],
+      "seed_to_primary": [],
+      "target_primaries": [],
+      "note": "from section 7 \u00b7 A47 \u2014 dense only"
+    },
+    "A48": {
+      "should_fix_seeds": [
+        "RET-PART"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "RET-PART",
+          "primary": "ASM"
+        }
+      ],
+      "target_primaries": [
+        "ASM"
+      ],
+      "note": "from section 8 \u00b7 A48 \u2014 cross-encoder rerank"
+    },
+    "A50": {
+      "should_fix_seeds": [
+        "RET-PART",
+        "ASM"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "RET-PART",
+          "primary": "ASM"
+        },
+        {
+          "seed": "ASM",
+          "primary": "ASM"
+        }
+      ],
+      "target_primaries": [
+        "ASM"
+      ],
+      "note": "from section 9 \u00b7 A50 \u2014 MMR diversity"
+    },
+    "A59": {
+      "should_fix_seeds": [
+        "AGG",
+        "TEMP",
+        "STALE"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "AGG",
+          "primary": "AGG"
+        },
+        {
+          "seed": "TEMP",
+          "primary": "TEMP"
+        },
+        {
+          "seed": "STALE",
+          "primary": "STALE"
+        }
+      ],
+      "target_primaries": [
+        "AGG",
+        "STALE",
+        "TEMP"
+      ],
+      "note": "from section 21 \u00b7 A59 \u2014 dated fact extraction, fa"
+    },
+    "A61": {
+      "should_fix_seeds": [
+        "RET-PART"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "RET-PART",
+          "primary": "ASM"
+        }
+      ],
+      "target_primaries": [
+        "ASM"
+      ],
+      "note": "from section 23 \u00b7 A61 \u2014 two-layer summary tree"
+    },
+    "A62": {
+      "should_fix_seeds": [
+        "TEMP"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "TEMP",
+          "primary": "TEMP"
+        }
+      ],
+      "target_primaries": [
+        "TEMP"
+      ],
+      "note": "from section 15 \u00b7 A62 \u2014 explicit temporal reasoni"
+    },
+    "A63": {
+      "should_fix_seeds": [
+        "AGG"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "AGG",
+          "primary": "AGG"
+        }
+      ],
+      "target_primaries": [
+        "AGG"
+      ],
+      "note": "from section 16 \u00b7 A63 \u2014 enumerate then count"
+    },
+    "A64": {
+      "should_fix_seeds": [
+        "FALSE-ANS"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "FALSE-ANS",
+          "primary": "OVER-ANS"
+        }
+      ],
+      "target_primaries": [
+        "OVER-ANS"
+      ],
+      "note": "from section 18 \u00b7 A64 verbal-confidence gate \u00b7 A4"
+    },
+    "A72": {
+      "should_fix_seeds": [],
+      "seed_to_primary": [],
+      "target_primaries": [],
+      "note": "from section 1 \u00b7 A72 \u2014 hybrid session retrieval ("
+    },
+    "A73": {
+      "should_fix_seeds": [
+        "TEMP",
+        "STALE"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "TEMP",
+          "primary": "TEMP"
+        },
+        {
+          "seed": "STALE",
+          "primary": "STALE"
+        }
+      ],
+      "target_primaries": [
+        "STALE",
+        "TEMP"
+      ],
+      "note": "from section 10 \u00b7 A73 \u2014 chronological order with "
+    },
+    "A74": {
+      "should_fix_seeds": [
+        "ASM"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "ASM",
+          "primary": "ASM"
+        }
+      ],
+      "target_primaries": [
+        "ASM"
+      ],
+      "note": "from section 13 \u00b7 A74 \u2014 session pieces (scoring o"
+    },
+    "A75": {
+      "should_fix_seeds": [
+        "ASM",
+        "RET-PART"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "ASM",
+          "primary": "ASM"
+        },
+        {
+          "seed": "RET-PART",
+          "primary": "ASM"
+        }
+      ],
+      "target_primaries": [
+        "ASM"
+      ],
+      "note": "from section 6 \u00b7 A75 \u2014 k=10 sessions"
+    },
+    "A76": {
+      "should_fix_seeds": [
+        "RET-MISS",
+        "RET-PART"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "RET-MISS",
+          "primary": "ASM"
+        },
+        {
+          "seed": "RET-PART",
+          "primary": "ASM"
+        }
+      ],
+      "target_primaries": [
+        "ASM"
+      ],
+      "note": "from section 14 \u00b7 A77 HyDE \u00b7 A76 decomposition + "
+    },
+    "A77": {
+      "should_fix_seeds": [
+        "RET-MISS",
+        "RET-PART"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "RET-MISS",
+          "primary": "ASM"
+        },
+        {
+          "seed": "RET-PART",
+          "primary": "ASM"
+        }
+      ],
+      "target_primaries": [
+        "ASM"
+      ],
+      "note": "from section 14 \u00b7 A77 HyDE \u00b7 A76 decomposition + "
+    },
+    "A78": {
+      "should_fix_seeds": [
+        "RET-MISS",
+        "RET-PART"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "RET-MISS",
+          "primary": "ASM"
+        },
+        {
+          "seed": "RET-PART",
+          "primary": "ASM"
+        }
+      ],
+      "target_primaries": [
+        "ASM"
+      ],
+      "note": "from section 14 \u00b7 A77 HyDE \u00b7 A76 decomposition + "
+    },
+    "A79": {
+      "should_fix_seeds": [
+        "FALSE-ANS"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "FALSE-ANS",
+          "primary": "OVER-ANS"
+        }
+      ],
+      "target_primaries": [
+        "OVER-ANS"
+      ],
+      "note": "from section 19 \u00b7 A79 \u2014 self-consistency n=3 + ab"
+    },
+    "A80": {
+      "should_fix_seeds": [
+        "FALSE-ANS"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "FALSE-ANS",
+          "primary": "OVER-ANS"
+        }
+      ],
+      "target_primaries": [
+        "OVER-ANS"
+      ],
+      "note": "from section 20 \u00b7 A80 \u2014 verification second read"
+    },
+    "A81": {
+      "should_fix_seeds": [
+        "BURIED",
+        "AGG"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "BURIED",
+          "primary": "AGG"
+        },
+        {
+          "seed": "AGG",
+          "primary": "AGG"
+        }
+      ],
+      "target_primaries": [
+        "AGG"
+      ],
+      "note": "same as A82 plus SSA (copied seed targets)"
+    },
+    "A82": {
+      "should_fix_seeds": [
+        "BURIED",
+        "AGG"
+      ],
+      "seed_to_primary": [
+        {
+          "seed": "BURIED",
+          "primary": "AGG"
+        },
+        {
+          "seed": "AGG",
+          "primary": "AGG"
+        }
+      ],
+      "target_primaries": [
+        "AGG"
+      ],
+      "note": "from section 11 \u00b7 A82 \u2014 user-turn units, k=10"
+    }
+  },
+  "n_arms": 31
+}

@@ -1,6 +1,6 @@
 # support-agent — Architecture Invariants
 
-- **Scope:** LongMemEval harness. Last executed stage: `spec/stages/s02-debug-gate-s/` (G1–G6 debug8; G7–G9 canaries only). Next stage: `spec/stages/s04-advanced/` (planned in `plan.md`; not started). Direction: `spec/PROJECT.md`. Domain (current): `context/v2/spec-v3.html` and `context/v2/METHODS-v0.2.md`. v1 remains `context/v1/spec.html`, `context/v1/METHODS.md`. Decision: `context/v1/DECISION-001-dataset-settings.md`. Issues: `context/v1/HANDOFF-technical-issues-stage2.md`. Process: `.cursor/rules/spec.mdc`.
+- **Scope:** LongMemEval harness. Last closed scoring stage: `spec/stages/s09-new-runs/` (hard30 / hard40 screen; merged). Current stage: `spec/stages/s10-error-analysis/` (saved-run error analysis; no new answer runs). Direction: `spec/PROJECT.md`. Domain (current): `context/v2/spec-v3.html`, `context/v2/METHODS-v0.2.md`; method cards `context/v3/method-cards.md`. v1 remains `context/v1/spec.html`, `context/v1/METHODS.md`. Decision: `context/v1/DECISION-001-dataset-settings.md`. Process: `.cursor/rules/spec.mdc` (submodule `.cursor`).
 - **Entrypoint:** `main.py`
 - **Python:** 3.12 on the cloud VM is accepted. Preferred local pin remains `.python-version` (`3.13.5`).
 - **Secrets:** `OPENROUTER_API_KEY` from the environment. Never commit `.env`.

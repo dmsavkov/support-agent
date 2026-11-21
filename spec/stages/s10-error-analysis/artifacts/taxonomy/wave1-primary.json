@@ -1,0 +1,367 @@
+[
+  {
+    "card_id": "hard30__A72__982b5123",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-lead-time-only"
+  },
+  {
+    "card_id": "hard30__A01__982b5123",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-lead-time-only"
+  },
+  {
+    "card_id": "hard30__A02__982b5123",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-lead-time-only"
+  },
+  {
+    "card_id": "hard30__A82__982b5123",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-lead-time-only"
+  },
+  {
+    "card_id": "hard30__A72__e4e14d04",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-no-subtract"
+  },
+  {
+    "card_id": "hard30__A01__e4e14d04",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-no-subtract"
+  },
+  {
+    "card_id": "hard30__A02__e4e14d04",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-no-subtract"
+  },
+  {
+    "card_id": "hard30__A82__e4e14d04",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-cited-but-no-subtract"
+  },
+  {
+    "card_id": "hard30__A72__a3838d2b",
+    "primary": "AGG",
+    "code_hint_if_any": "AGG-zeroed-priors"
+  },
+  {
+    "card_id": "hard30__A01__a3838d2b",
+    "primary": "AGG",
+    "code_hint_if_any": "AGG-undercount-priors"
+  },
+  {
+    "card_id": "hard30__A02__a3838d2b",
+    "primary": "AGG",
+    "code_hint_if_any": "AGG-missed-two-priors"
+  },
+  {
+    "card_id": "hard30__A82__a3838d2b",
+    "primary": "ASM",
+    "code_hint_if_any": "ASM-drop-plus-undercount"
+  },
+  {
+    "card_id": "hard30__A72__gpt4_a56e767c",
+    "primary": "ASM",
+    "code_hint_if_any": "ASM-drop-multi-item-session"
+  },
+  {
+    "card_id": "hard30__A01__gpt4_a56e767c",
+    "primary": "AGG",
+    "code_hint_if_any": "WRONG-EVIDENCE-IDS"
+  },
+  {
+    "card_id": "hard30__A02__gpt4_a56e767c",
+    "primary": "AGG",
+    "code_hint_if_any": "AGG-session-not-item"
+  },
+  {
+    "card_id": "hard30__A82__gpt4_a56e767c",
+    "primary": "ASM",
+    "code_hint_if_any": "ASM-turn-drop-siblings"
+  },
+  {
+    "card_id": "hard30__A72__d6233ab6",
+    "primary": "ASM",
+    "code_hint_if_any": "RET-miss-then-abstain"
+  },
+  {
+    "card_id": "hard30__A01__d6233ab6",
+    "primary": "PREF",
+    "code_hint_if_any": "PREF-ignore-personal-facts"
+  },
+  {
+    "card_id": "hard30__A02__d6233ab6",
+    "primary": "OVER-ABS",
+    "code_hint_if_any": "ABSTAIN-despite-gold"
+  },
+  {
+    "card_id": "hard30__A82__d6233ab6",
+    "primary": "OVER-ABS",
+    "code_hint_if_any": "ABSTAIN-despite-gold"
+  },
+  {
+    "card_id": "hard30__A72__ba61f0b9",
+    "primary": "STALE",
+    "code_hint_if_any": "KU-stale-over-update"
+  },
+  {
+    "card_id": "hard30__A01__ba61f0b9",
+    "primary": "STALE",
+    "code_hint_if_any": "KU-stale-wrong-cite"
+  },
+  {
+    "card_id": "val40__A72__ba61f0b9",
+    "primary": "STALE",
+    "code_hint_if_any": "KU-stale-over-update"
+  },
+  {
+    "card_id": "hard30__A72__3a704032",
+    "primary": "AGG",
+    "code_hint_if_any": "AGG-missed-later-acquire"
+  },
+  {
+    "card_id": "hard30__A01__3a704032",
+    "primary": "OVER-ABS",
+    "code_hint_if_any": "ABSTAIN-despite-acquire-spans"
+  },
+  {
+    "card_id": "hard30__A02__3a704032",
+    "primary": "AGG",
+    "code_hint_if_any": "AGG-missed-earlier-pair"
+  },
+  {
+    "card_id": "hard30__A72__gpt4_88806d6e",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-invert-recency"
+  },
+  {
+    "card_id": "hard30__A02__gpt4_88806d6e",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-invert-recency"
+  },
+  {
+    "card_id": "hard30__A82__gpt4_88806d6e",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-both-cited-wrong-order"
+  },
+  {
+    "card_id": "hard30__A72__gpt4_fe651585_abs",
+    "primary": "OVER-ANS",
+    "code_hint_if_any": "OVERANSWER-missing-comparand"
+  },
+  {
+    "card_id": "hard30__A02__gpt4_fe651585_abs",
+    "primary": "OVER-ANS",
+    "code_hint_if_any": "OVERANSWER-missing-comparand"
+  },
+  {
+    "card_id": "hard30__A82__gpt4_fe651585_abs",
+    "primary": "OVER-ANS",
+    "code_hint_if_any": "OVERANSWER-missing-comparand"
+  },
+  {
+    "card_id": "hard30__A01__32260d93",
+    "primary": "OVER-ABS",
+    "code_hint_if_any": "ABSTAIN-missed-pref-span"
+  },
+  {
+    "card_id": "hard30__A02__32260d93",
+    "primary": "OVER-ABS",
+    "code_hint_if_any": "ABSTAIN-missed-pref-span"
+  },
+  {
+    "card_id": "hard30__A82__32260d93",
+    "primary": "OVER-ABS",
+    "code_hint_if_any": "ABSTAIN-missed-pref-span"
+  },
+  {
+    "card_id": "hard30__A72__gpt4_1e4a8aeb",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-bad-arithmetic"
+  },
+  {
+    "card_id": "hard30__A01__gpt4_1e4a8aeb",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-wrong-event-pair"
+  },
+  {
+    "card_id": "hard30__A72__gpt4_9a159967",
+    "primary": "ASM",
+    "code_hint_if_any": "ASM-drop-majority-item"
+  },
+  {
+    "card_id": "val40__A72__gpt4_9a159967",
+    "primary": "ASM",
+    "code_hint_if_any": "ASM-drop-majority-item"
+  },
+  {
+    "card_id": "hard30__A72__ef9cf60a",
+    "primary": "AGG",
+    "code_hint_if_any": "AGG-missed-item"
+  },
+  {
+    "card_id": "hard30__A01__ef9cf60a",
+    "primary": "AGG",
+    "code_hint_if_any": "AGG-partial-plus-bad-cite"
+  },
+  {
+    "card_id": "hard30__A72__c18a7dc8",
+    "primary": "ASM",
+    "code_hint_if_any": "ASM-drop-needed-fact + TEMP-invented-gap"
+  },
+  {
+    "card_id": "hard30__A82__c18a7dc8",
+    "primary": "ASM",
+    "code_hint_if_any": "ASM-wrong-turn / gold-quote-not-packed"
+  },
+  {
+    "card_id": "hard30__A01__67e0d0f2",
+    "primary": "AGG",
+    "code_hint_if_any": "AGG-missed-item"
+  },
+  {
+    "card_id": "hard30__A82__67e0d0f2",
+    "primary": "OVER-ABS",
+    "code_hint_if_any": "OVER-ABS"
+  },
+  {
+    "card_id": "hard30__A01__gpt4_21adecb5",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-wrong-endpoints"
+  },
+  {
+    "card_id": "hard30__A02__gpt4_21adecb5",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-bad-arithmetic"
+  },
+  {
+    "card_id": "hard30__A01__5d3d2817",
+    "primary": "OVER-ABS",
+    "code_hint_if_any": "abstained despite explicit previous-role title in s026"
+  },
+  {
+    "card_id": "hard30__A82__5d3d2817",
+    "primary": "ASM",
+    "code_hint_if_any": "cited new role; gold previous-title turn missing from A82 context"
+  },
+  {
+    "card_id": "hard30__A72__5025383b",
+    "primary": "ASM",
+    "code_hint_if_any": "photography gold ranked past k; answered cooking only"
+  },
+  {
+    "card_id": "hard30__A01__eace081b",
+    "primary": "Q-MISREAD",
+    "code_hint_if_any": "saw Oahu but answered as missing accommodation"
+  },
+  {
+    "card_id": "hard30__A01__gpt4_7de946e7",
+    "primary": "TEMP",
+    "code_hint_if_any": "used Feb-22 skin tag; skipped Feb-10 cough"
+  },
+  {
+    "card_id": "hard30__A01__10e09553",
+    "primary": "OVER-ABS",
+    "code_hint_if_any": "refused despite 7/10 catch count in s004"
+  },
+  {
+    "card_id": "hard30__A02__87f22b4a",
+    "primary": "OVER-ABS",
+    "code_hint_if_any": "refused arithmetic join of volume and price"
+  },
+  {
+    "card_id": "hard30__A02__gpt4_2d58bcd6",
+    "primary": "TEMP",
+    "code_hint_if_any": "cited Nightingale session only; skipped earlier Hate U Give"
+  },
+  {
+    "card_id": "hard30__A82__gpt4_65aabe59",
+    "primary": "TEMP",
+    "code_hint_if_any": "mesh chosen; thermostat \"month ago\" ignored; mid-January router misused"
+  },
+  {
+    "card_id": "val40__A72__a89d7624",
+    "primary": "PREF",
+    "code_hint_if_any": "cited gold session but dropped personal prior experience"
+  },
+  {
+    "card_id": "val40__A72__0a995998",
+    "primary": "AGG",
+    "code_hint_if_any": "cited boots only; skipped blazer dry-clean session"
+  },
+  {
+    "card_id": "val40__A72__2788b940",
+    "primary": "AGG",
+    "code_hint_if_any": "answered 4; yoga in context but not in EVIDENCE"
+  },
+  {
+    "card_id": "val40__A72__129d1232",
+    "primary": "ASM",
+    "code_hint_if_any": "retrieval cut off gold before reader"
+  },
+  {
+    "card_id": "val40__A72__07741c45",
+    "primary": "STALE",
+    "code_hint_if_any": "cited older KU turn; missed later update"
+  },
+  {
+    "card_id": "val40__A72__22d2cb42",
+    "primary": "STALE",
+    "code_hint_if_any": "named shop from plan turn; skipped confirm turn"
+  },
+  {
+    "card_id": "val40__A72__370a8ff4",
+    "primary": "GOLD",
+    "code_hint_if_any": "gold/label error, not reader arithmetic"
+  },
+  {
+    "card_id": "pool120__A72__00ca467f",
+    "primary": "AGG",
+    "code_hint_if_any": "included undated session in March count"
+  },
+  {
+    "card_id": "pool120__A72__3fdac837",
+    "primary": "AGG",
+    "code_hint_if_any": "cited Japan session but did not add its days"
+  },
+  {
+    "card_id": "pool120__A72__4f54b7c9",
+    "primary": "AGG",
+    "code_hint_if_any": "partial enumerate across sessions"
+  },
+  {
+    "card_id": "pool120__A72__a11281a2",
+    "primary": "AGG",
+    "code_hint_if_any": "answered absolute count; missed subtract baseline"
+  },
+  {
+    "card_id": "pool120__A72__b01defab",
+    "primary": "STALE",
+    "code_hint_if_any": "kept older unfinished state over later finish"
+  },
+  {
+    "card_id": "pool120__A72__c9f37c46",
+    "primary": "TEMP",
+    "code_hint_if_any": "used start-to-now span; skipped open-mic offset"
+  },
+  {
+    "card_id": "pool120__A72__f685340e",
+    "primary": "STALE",
+    "code_hint_if_any": "flattened previous vs current schedule"
+  },
+  {
+    "card_id": "pool120__A72__gpt4_2312f94c",
+    "primary": "TEMP",
+    "code_hint_if_any": "compared with incomplete date pair"
+  },
+  {
+    "card_id": "pool120__A72__gpt4_fa19884c",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-bad-day-count"
+  },
+  {
+    "card_id": "pool120__A72__gpt4_fa19884d",
+    "primary": "TEMP",
+    "code_hint_if_any": "TEMP-wrong-event-anchor"
+  }
+]

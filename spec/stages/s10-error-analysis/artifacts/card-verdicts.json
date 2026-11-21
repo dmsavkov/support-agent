@@ -1,0 +1,2271 @@
+{
+  "rule": "brief.md Verdict rule for cards",
+  "rule_implementation": "analysis/s10/verdicts.py::decide_verdict",
+  "mapping_ref": "artifacts/card-to-category.json",
+  "baseline": "A72/20261106_100918",
+  "exclude_from_WL": [
+    "GOLD",
+    "JUDGE",
+    "unstable"
+  ],
+  "a80_policy": "MIXED requires win_in_target\u22652; else NO SIGNAL when W<3",
+  "n_arms": 31,
+  "verdicts": [
+    {
+      "arm": "A01",
+      "verdict": "MIXED",
+      "reason": "target wins 3 but non-target losses 3 \u2265 that",
+      "target_primaries": [
+        "ASM"
+      ],
+      "should_fix_seeds": [
+        "RET-MISS",
+        "RET-PART",
+        "ASM"
+      ],
+      "W": 5,
+      "L": 3,
+      "win_in_target": 3,
+      "loss_in_target": 0,
+      "nontarget_losses": 3,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 3,
+      "both_fail": 8,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "c18a7dc8",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "gpt4_88806d6e",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_9a159967",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "gpt4_fe651585_abs",
+          "a72_primary": "OVER-ANS"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "67e0d0f2",
+          "x_primary": "AGG"
+        },
+        {
+          "qid": "eace081b",
+          "x_primary": "Q-MISREAD"
+        },
+        {
+          "qid": "gpt4_7de946e7",
+          "x_primary": "TEMP"
+        }
+      ],
+      "hard30_correct": 14,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__c18a7dc8",
+          "text": "current-age session dropped from k=5; with only age-at-graduation (25) present, invented \"28 years\" instead of 32\u221225=7."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A01__67e0d0f2",
+          "text": "reported only the Coursera 12; missed edX 8; cited s038 (Pinterest privacy) which has no course count."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A01__eace081b",
+          "text": "read \"stay on Oahu\" as island itinerary but treated Q \"where \u2026 stay\" as lodging/hotel; refused island answer despite gold wording."
+        }
+      ],
+      "run": "A01/20261107_105746"
+    },
+    {
+      "arm": "A02",
+      "verdict": "CONFIRMED",
+      "reason": "W=5, win_in_target=4 (\u22652/3), target_losses=0 < target_wins",
+      "target_primaries": [
+        "AGG",
+        "ASM"
+      ],
+      "should_fix_seeds": [
+        "RET-MISS",
+        "RET-PART",
+        "ASM",
+        "BURIED"
+      ],
+      "W": 5,
+      "L": 1,
+      "win_in_target": 4,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 8,
+      "fixed_target": 4,
+      "both_fail": 8,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "c18a7dc8",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "ef9cf60a",
+          "a72_primary": "AGG"
+        },
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_9a159967",
+          "a72_primary": "ASM"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "gpt4_2d58bcd6",
+          "x_primary": "TEMP"
+        }
+      ],
+      "hard30_correct": 18,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__c18a7dc8",
+          "text": "current-age session dropped from k=5; with only age-at-graduation (25) present, invented \"28 years\" instead of 32\u221225=7."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A02__gpt4_2d58bcd6",
+          "text": "chose the more recent finish (\"last weekend\") from s000; ignored Hate U Give finished for a meeting two weeks ago (earlier)."
+        }
+      ],
+      "run": "A02/20261107_110429"
+    },
+    {
+      "arm": "A03",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=3, fixed\u22641 (0)",
+      "target_primaries": [
+        "AGG"
+      ],
+      "should_fix_seeds": [
+        "BURIED",
+        "AGG"
+      ],
+      "W": 6,
+      "L": 2,
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 2,
+      "a72_fail_target_seen": 3,
+      "fixed_target": 0,
+      "both_fail": 7,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "c18a7dc8",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_88806d6e",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_9a159967",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "gpt4_a56e767c",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "gpt4_fe651585_abs",
+          "a72_primary": "OVER-ANS"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "gpt4_65aabe59",
+          "x_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_7de946e7",
+          "x_primary": "TEMP"
+        }
+      ],
+      "hard30_correct": 16,
+      "quotes": [
+        {
+          "kind": "loss",
+          "card_id": "hard30__A03__gpt4_65aabe59",
+          "text": "noted month-ago thermostat and 3-weeks-ago mesh, then ordered mesh first. Confidence: SURE"
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A03__gpt4_7de946e7",
+          "text": "NOTES already record cough on Feb 10 and skin tag on Feb 22, yet answer still names the later event as first. Confidence: SURE"
+        }
+      ],
+      "run": "A03/20261107_110717"
+    },
+    {
+      "arm": "A04",
+      "verdict": "NO SIGNAL",
+      "reason": "closed-book floor; only correct-row check in scope (A04)",
+      "target_primaries": [],
+      "should_fix_seeds": [],
+      "W": 1,
+      "L": 10,
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 10,
+      "a72_fail_target_seen": 0,
+      "fixed_target": 0,
+      "both_fail": 12,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "gpt4_fe651585_abs",
+          "a72_primary": "OVER-ANS"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "0100672e",
+          "x_primary": null
+        },
+        {
+          "qid": "18bc8abd",
+          "x_primary": null
+        },
+        {
+          "qid": "29f2956b",
+          "x_primary": null
+        },
+        {
+          "qid": "67e0d0f2",
+          "x_primary": null
+        },
+        {
+          "qid": "71017276",
+          "x_primary": null
+        },
+        {
+          "qid": "eace081b",
+          "x_primary": null
+        },
+        {
+          "qid": "gpt4_2d58bcd6",
+          "x_primary": null
+        },
+        {
+          "qid": "gpt4_468eb063",
+          "x_primary": null
+        },
+        {
+          "qid": "gpt4_65aabe59",
+          "x_primary": null
+        },
+        {
+          "qid": "gpt4_7de946e7",
+          "x_primary": null
+        }
+      ],
+      "hard30_correct": 1,
+      "quotes": [
+        {
+          "kind": "fallback_a72",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        }
+      ],
+      "run": "A04/20261107_111405"
+    },
+    {
+      "arm": "A14",
+      "verdict": "NOT RUN",
+      "reason": "no hard30 saved run; A72 failures in targets\u224810; A02\u22485 (wave1 coded only)",
+      "target_primaries": [
+        "ASM",
+        "STALE",
+        "TEMP"
+      ],
+      "upper_bound_a72_wave1": 10,
+      "upper_bound_a02_wave1": 5,
+      "quotes": [
+        {
+          "kind": "not_run_bound",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        }
+      ]
+    },
+    {
+      "arm": "A16",
+      "verdict": "NOT RUN",
+      "reason": "no hard30 saved run; A72 failures in targets\u224810; A02\u22485 (wave1 coded only)",
+      "target_primaries": [
+        "ASM",
+        "STALE",
+        "TEMP"
+      ],
+      "upper_bound_a72_wave1": 10,
+      "upper_bound_a02_wave1": 5,
+      "quotes": [
+        {
+          "kind": "not_run_bound",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        }
+      ]
+    },
+    {
+      "arm": "A18",
+      "verdict": "NOT RUN",
+      "reason": "no hard30 saved run; A72 failures in targets\u22489; A02\u22483 (wave1 coded only)",
+      "target_primaries": [
+        "AGG",
+        "ASM",
+        "STALE"
+      ],
+      "upper_bound_a72_wave1": 9,
+      "upper_bound_a02_wave1": 3,
+      "quotes": [
+        {
+          "kind": "not_run_bound",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        }
+      ]
+    },
+    {
+      "arm": "A19",
+      "verdict": "NOT RUN",
+      "reason": "no hard30 saved run; A72 failures in targets\u22489; A02\u22483 (wave1 coded only)",
+      "target_primaries": [
+        "AGG",
+        "ASM",
+        "STALE"
+      ],
+      "upper_bound_a72_wave1": 9,
+      "upper_bound_a02_wave1": 3,
+      "quotes": [
+        {
+          "kind": "not_run_bound",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        }
+      ]
+    },
+    {
+      "arm": "A22",
+      "verdict": "NOT RUN",
+      "reason": "no hard30 saved run; A72 failures in targets\u22489; A02\u22483 (wave1 coded only)",
+      "target_primaries": [
+        "AGG",
+        "ASM",
+        "STALE"
+      ],
+      "upper_bound_a72_wave1": 9,
+      "upper_bound_a02_wave1": 3,
+      "quotes": [
+        {
+          "kind": "not_run_bound",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        }
+      ]
+    },
+    {
+      "arm": "A23",
+      "verdict": "NOT RUN",
+      "reason": "no hard30 saved run; A72 failures in targets\u22489; A02\u22483 (wave1 coded only)",
+      "target_primaries": [
+        "AGG",
+        "ASM",
+        "STALE"
+      ],
+      "upper_bound_a72_wave1": 9,
+      "upper_bound_a02_wave1": 3,
+      "quotes": [
+        {
+          "kind": "not_run_bound",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        }
+      ]
+    },
+    {
+      "arm": "A38",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=7, fixed\u22641 (1)",
+      "target_primaries": [
+        "AGG",
+        "TEMP"
+      ],
+      "should_fix_seeds": [
+        "TEMP",
+        "AGG"
+      ],
+      "W": 1,
+      "L": 1,
+      "win_in_target": 1,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 7,
+      "fixed_target": 1,
+      "both_fail": 12,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "gpt4_65aabe59",
+          "x_primary": "OVER-ABS"
+        }
+      ],
+      "hard30_correct": 11,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_1e4a8aeb",
+          "text": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A38__gpt4_65aabe59",
+          "text": "abstained despite both relative-time device cues present for ordering. Confidence: SURE"
+        }
+      ],
+      "run": "A38/20261105_154246"
+    },
+    {
+      "arm": "A41",
+      "verdict": "NO SIGNAL",
+      "reason": "too few rows (W=0, target_opportunities=1)",
+      "target_primaries": [
+        "OVER-ANS"
+      ],
+      "should_fix_seeds": [
+        "FALSE-ANS"
+      ],
+      "W": 0,
+      "L": 0,
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 0,
+      "a72_fail_target_seen": 1,
+      "fixed_target": 0,
+      "both_fail": 13,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [],
+      "losses": [],
+      "hard30_correct": 10,
+      "quotes": [
+        {
+          "kind": "fallback_a72",
+          "card_id": "hard30__A72__gpt4_fe651585_abs",
+          "text": "answered the comparison with only Alex\u2019s date; did not abstain when Tom has no parent event."
+        }
+      ],
+      "run": "A41/20261105_154631"
+    },
+    {
+      "arm": "A47",
+      "verdict": "NO SIGNAL",
+      "reason": "no Should-fix targets mapped to final primaries",
+      "target_primaries": [],
+      "should_fix_seeds": [],
+      "W": 1,
+      "L": 1,
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 0,
+      "fixed_target": 0,
+      "both_fail": 12,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "gpt4_9a159967",
+          "a72_primary": "ASM"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "gpt4_468eb063",
+          "x_primary": "ASM"
+        }
+      ],
+      "hard30_correct": 12,
+      "quotes": [
+        {
+          "kind": "loss",
+          "card_id": "hard30__A47__gpt4_468eb063",
+          "text": "gold Emma session never entered assembled context; abstention forced by missing span. Confidence: SURE"
+        }
+      ],
+      "run": "A47/20261106_102151"
+    },
+    {
+      "arm": "A48",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=5, fixed\u22641 (1)",
+      "target_primaries": [
+        "ASM"
+      ],
+      "should_fix_seeds": [
+        "RET-PART"
+      ],
+      "W": 2,
+      "L": 1,
+      "win_in_target": 1,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 1,
+      "both_fail": 11,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_9a159967",
+          "a72_primary": "ASM"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "gpt4_65aabe59",
+          "x_primary": "OVER-ABS"
+        }
+      ],
+      "hard30_correct": 12,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_9a159967",
+          "text": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A48__gpt4_65aabe59",
+          "text": "abstained despite both relative-time device cues present for ordering. Confidence: SURE"
+        }
+      ],
+      "run": "A48/20261107_111629"
+    },
+    {
+      "arm": "A50",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=5, fixed\u22641 (0)",
+      "target_primaries": [
+        "ASM"
+      ],
+      "should_fix_seeds": [
+        "RET-PART",
+        "ASM"
+      ],
+      "W": 1,
+      "L": 2,
+      "win_in_target": 0,
+      "loss_in_target": 1,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 0,
+      "both_fail": 12,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "67e0d0f2",
+          "x_primary": "ASM"
+        },
+        {
+          "qid": "71017276",
+          "x_primary": "TEMP"
+        }
+      ],
+      "hard30_correct": 13,
+      "quotes": [
+        {
+          "kind": "loss",
+          "card_id": "hard30__A50__67e0d0f2",
+          "text": "answered from the only visible addend; the 8-course edX session never entered the pack so 20 is unreachable. Confidence: SURE"
+        }
+      ],
+      "run": "A50/20261107_111944"
+    },
+    {
+      "arm": "A59",
+      "verdict": "CONFIRMED",
+      "reason": "W=3, win_in_target=2 (\u22652/3), target_losses=0 < target_wins",
+      "target_primaries": [
+        "AGG",
+        "STALE",
+        "TEMP"
+      ],
+      "should_fix_seeds": [
+        "AGG",
+        "TEMP",
+        "STALE"
+      ],
+      "W": 3,
+      "L": 0,
+      "win_in_target": 2,
+      "loss_in_target": 0,
+      "nontarget_losses": 0,
+      "a72_fail_target_seen": 7,
+      "fixed_target": 2,
+      "both_fail": 10,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "ef9cf60a",
+          "a72_primary": "AGG"
+        },
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP"
+        }
+      ],
+      "losses": [],
+      "hard30_correct": 17,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__ef9cf60a",
+          "text": "used only the necklace ($200); never cited s051 spa card ($100) though it is in context (pos 2/5)."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_1e4a8aeb",
+          "text": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day."
+        }
+      ],
+      "run": "A59/20261106_103913"
+    },
+    {
+      "arm": "A61",
+      "verdict": "REFUTED",
+      "reason": "target losses 2 \u2265 target wins 2",
+      "target_primaries": [
+        "ASM"
+      ],
+      "should_fix_seeds": [
+        "RET-PART"
+      ],
+      "W": 2,
+      "L": 2,
+      "win_in_target": 2,
+      "loss_in_target": 2,
+      "nontarget_losses": 0,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 2,
+      "both_fail": 11,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "gpt4_9a159967",
+          "a72_primary": "ASM"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "71017276",
+          "x_primary": "ASM"
+        },
+        {
+          "qid": "gpt4_468eb063",
+          "x_primary": "ASM"
+        }
+      ],
+      "hard30_correct": 13,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_9a159967",
+          "text": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A61__71017276",
+          "text": "chandelier/aunt turn never packed (empty summary), so abstention is forced by assembly. Confidence: SURE"
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A61__gpt4_468eb063",
+          "text": "gold session remapped in but turn-snip left only empty #sum; abstained with Emma meet line unreachable."
+        }
+      ],
+      "run": "A61/20261107_114847"
+    },
+    {
+      "arm": "A62",
+      "verdict": "CONFIRMED",
+      "reason": "W=4, win_in_target=3 (\u22652/3), target_losses=0 < target_wins",
+      "target_primaries": [
+        "TEMP"
+      ],
+      "should_fix_seeds": [
+        "TEMP"
+      ],
+      "W": 4,
+      "L": 1,
+      "win_in_target": 3,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 4,
+      "fixed_target": 3,
+      "both_fail": 9,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "982b5123",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_88806d6e",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_fe651585_abs",
+          "a72_primary": "OVER-ANS"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "67e0d0f2",
+          "x_primary": "AGG"
+        }
+      ],
+      "hard30_correct": 17,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__982b5123",
+          "text": "used only the \"book three months in advance\" interval; did not add the \"wedding was two months ago\" offset also in context \u2192 gold is 3+2=5 months."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_1e4a8aeb",
+          "text": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A62__67e0d0f2",
+          "text": "counted Coursera 12 only; skipped in-context edX 8 addend. Confidence: SURE"
+        }
+      ],
+      "run": "A62/20261105_153352"
+    },
+    {
+      "arm": "A63",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=3, fixed\u22641 (1)",
+      "target_primaries": [
+        "AGG"
+      ],
+      "should_fix_seeds": [
+        "AGG"
+      ],
+      "W": 3,
+      "L": 3,
+      "win_in_target": 1,
+      "loss_in_target": 0,
+      "nontarget_losses": 3,
+      "a72_fail_target_seen": 3,
+      "fixed_target": 1,
+      "both_fail": 10,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "a3838d2b",
+          "a72_primary": "AGG"
+        },
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_a56e767c",
+          "a72_primary": "ASM"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "0100672e",
+          "x_primary": "OVER-ABS"
+        },
+        {
+          "qid": "67e0d0f2",
+          "x_primary": "OVER-ABS"
+        },
+        {
+          "qid": "gpt4_7de946e7",
+          "x_primary": "TEMP"
+        }
+      ],
+      "hard30_correct": 11,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__a3838d2b",
+          "text": "treated only the Run session as relevant and answered zero priors; ignored three earlier charity events already in the 5-session context (Dance, Food, Walk). Golf (needed for gold 4) is outside top-5."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A63__0100672e",
+          "text": "saw the $60 total but abstained instead of dividing by the in-context count of 5. Confidence: SURE"
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A63__67e0d0f2",
+          "text": "named both addend sessions in REASONING/EVIDENCE yet abstained instead of summing 12+8=20. Confidence: SURE"
+        }
+      ],
+      "run": "A63/20261105_153805"
+    },
+    {
+      "arm": "A64",
+      "verdict": "NO SIGNAL",
+      "reason": "too few rows (W=1, target_opportunities=1)",
+      "target_primaries": [
+        "OVER-ANS"
+      ],
+      "should_fix_seeds": [
+        "FALSE-ANS"
+      ],
+      "W": 1,
+      "L": 0,
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 0,
+      "a72_fail_target_seen": 1,
+      "fixed_target": 0,
+      "both_fail": 12,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "ef9cf60a",
+          "a72_primary": "AGG"
+        }
+      ],
+      "losses": [],
+      "hard30_correct": 12,
+      "quotes": [
+        {
+          "kind": "fallback_a72",
+          "card_id": "hard30__A72__gpt4_fe651585_abs",
+          "text": "answered the comparison with only Alex\u2019s date; did not abstain when Tom has no parent event."
+        }
+      ],
+      "run": "A64/20261105_155056"
+    },
+    {
+      "arm": "A72",
+      "verdict": "NO SIGNAL",
+      "reason": "baseline comparator; no Should-fix targets (labelled baseline in report)",
+      "baseline": true,
+      "target_primaries": [],
+      "W": null,
+      "L": null,
+      "run": "A72/20261106_100918"
+    },
+    {
+      "arm": "A73",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=4, fixed\u22641 (1)",
+      "target_primaries": [
+        "STALE",
+        "TEMP"
+      ],
+      "should_fix_seeds": [
+        "TEMP",
+        "STALE"
+      ],
+      "W": 1,
+      "L": 5,
+      "win_in_target": 1,
+      "loss_in_target": 4,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 4,
+      "fixed_target": 1,
+      "both_fail": 12,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "gpt4_88806d6e",
+          "a72_primary": "TEMP"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "67e0d0f2",
+          "x_primary": "AGG"
+        },
+        {
+          "qid": "gpt4_2d58bcd6",
+          "x_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_468eb063",
+          "x_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_65aabe59",
+          "x_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_7de946e7",
+          "x_primary": "TEMP"
+        }
+      ],
+      "hard30_correct": 10,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_88806d6e",
+          "text": "compared \u201cabout a month ago\u201d vs \u201ca few months ago\u201d backwards; picked the more recent meet; never cited Tom\u2019s s003."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A73__gpt4_2d58bcd6",
+          "text": "picked later finish (last weekend) over earlier (two weeks ago). Confidence: SURE"
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A73__gpt4_468eb063",
+          "text": "cited s039 but answered 13 days ago instead of 9 (2023-04-11\u21922023-04-20). Confidence: SURE"
+        }
+      ],
+      "run": "A73/20261106_103556"
+    },
+    {
+      "arm": "A74",
+      "verdict": "MIXED",
+      "reason": "target wins 2 but non-target losses 2 \u2265 that",
+      "target_primaries": [
+        "ASM"
+      ],
+      "should_fix_seeds": [
+        "ASM"
+      ],
+      "W": 4,
+      "L": 3,
+      "win_in_target": 2,
+      "loss_in_target": 1,
+      "nontarget_losses": 2,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 2,
+      "both_fail": 9,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_88806d6e",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_9a159967",
+          "a72_primary": "ASM"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "eace081b",
+          "x_primary": "OVER-ABS"
+        },
+        {
+          "qid": "gpt4_468eb063",
+          "x_primary": "ASM"
+        },
+        {
+          "qid": "gpt4_65aabe59",
+          "x_primary": "TEMP"
+        }
+      ],
+      "hard30_correct": 14,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_9a159967",
+          "text": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A74__gpt4_468eb063",
+          "text": "meet-Emma gold session never entered pack (rank 10 past k); abstained on empty evidence."
+        }
+      ],
+      "run": "A74/20261107_114548"
+    },
+    {
+      "arm": "A75",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=5, fixed\u22641 (1)",
+      "target_primaries": [
+        "ASM"
+      ],
+      "should_fix_seeds": [
+        "ASM",
+        "RET-PART"
+      ],
+      "W": 2,
+      "L": 0,
+      "win_in_target": 1,
+      "loss_in_target": 0,
+      "nontarget_losses": 0,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 1,
+      "both_fail": 11,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_9a159967",
+          "a72_primary": "ASM"
+        }
+      ],
+      "losses": [],
+      "hard30_correct": 14,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_9a159967",
+          "text": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American."
+        }
+      ],
+      "run": "A75/20261106_101245"
+    },
+    {
+      "arm": "A76",
+      "verdict": "NO SIGNAL",
+      "reason": "W=5 win_tgt=3/5 loss_tgt=0 nontgt_loss=1 opp=5 fixed=3",
+      "target_primaries": [
+        "ASM"
+      ],
+      "should_fix_seeds": [
+        "RET-MISS",
+        "RET-PART"
+      ],
+      "W": 5,
+      "L": 1,
+      "win_in_target": 3,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 3,
+      "both_fail": 8,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "c18a7dc8",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_88806d6e",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_9a159967",
+          "a72_primary": "ASM"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "gpt4_468eb063",
+          "x_primary": "TEMP"
+        }
+      ],
+      "hard30_correct": 15,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__c18a7dc8",
+          "text": "current-age session dropped from k=5; with only age-at-graduation (25) present, invented \"28 years\" instead of 32\u221225=7."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A76__gpt4_468eb063",
+          "text": "cited s039 Emma lunch yet answered 1 day ago instead of 9 days before 2023-04-20. Confidence: SURE"
+        }
+      ],
+      "run": "A76/20261106_101612"
+    },
+    {
+      "arm": "A77",
+      "verdict": "NO SIGNAL",
+      "reason": "W=4 win_tgt=2/4 loss_tgt=0 nontgt_loss=1 opp=5 fixed=2",
+      "target_primaries": [
+        "ASM"
+      ],
+      "should_fix_seeds": [
+        "RET-MISS",
+        "RET-PART"
+      ],
+      "W": 4,
+      "L": 1,
+      "win_in_target": 2,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 2,
+      "both_fail": 9,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_88806d6e",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_9a159967",
+          "a72_primary": "ASM"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "gpt4_65aabe59",
+          "x_primary": "TEMP"
+        }
+      ],
+      "hard30_correct": 15,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_9a159967",
+          "text": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A77__gpt4_65aabe59",
+          "text": "picked mesh from s000 only; skipped thermostat \"a month ago\" (earlier). Confidence: SURE"
+        }
+      ],
+      "run": "A77/20261106_102511"
+    },
+    {
+      "arm": "A78",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=5, fixed\u22641 (0)",
+      "target_primaries": [
+        "ASM"
+      ],
+      "should_fix_seeds": [
+        "RET-MISS",
+        "RET-PART"
+      ],
+      "W": 1,
+      "L": 1,
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 0,
+      "both_fail": 12,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "0100672e",
+          "x_primary": "OVER-ABS"
+        }
+      ],
+      "hard30_correct": 14,
+      "quotes": [
+        {
+          "kind": "loss",
+          "card_id": "hard30__A78__0100672e",
+          "text": "both $60 and count-of-5 spans packed; abstained with empty evidence instead of $60/5. Confidence: SURE"
+        }
+      ],
+      "run": "A78/20261106_103027"
+    },
+    {
+      "arm": "A79",
+      "verdict": "NO SIGNAL",
+      "reason": "too few rows (W=0, target_opportunities=1)",
+      "target_primaries": [
+        "OVER-ANS"
+      ],
+      "should_fix_seeds": [
+        "FALSE-ANS"
+      ],
+      "W": 0,
+      "L": 1,
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 1,
+      "fixed_target": 0,
+      "both_fail": 13,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [],
+      "losses": [
+        {
+          "qid": "gpt4_468eb063",
+          "x_primary": "TEMP"
+        }
+      ],
+      "hard30_correct": 10,
+      "quotes": [
+        {
+          "kind": "loss",
+          "card_id": "hard30__A79__gpt4_468eb063",
+          "text": "cited s039 (2023-04-11) vs question 2023-04-20 but subtracted to 6 days instead of 9. Confidence: SURE"
+        }
+      ],
+      "run": "A79/20261105_160149"
+    },
+    {
+      "arm": "A80",
+      "verdict": "NO SIGNAL",
+      "reason": "too few rows (W=1, target_opportunities=1)",
+      "target_primaries": [
+        "OVER-ANS"
+      ],
+      "should_fix_seeds": [
+        "FALSE-ANS"
+      ],
+      "W": 1,
+      "L": 3,
+      "win_in_target": 1,
+      "loss_in_target": 0,
+      "nontarget_losses": 3,
+      "a72_fail_target_seen": 1,
+      "fixed_target": 1,
+      "both_fail": 12,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "gpt4_fe651585_abs",
+          "a72_primary": "OVER-ANS"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "67e0d0f2",
+          "x_primary": "OVER-ABS"
+        },
+        {
+          "qid": "71017276",
+          "x_primary": "OVER-ABS"
+        },
+        {
+          "qid": "gpt4_468eb063",
+          "x_primary": "OVER-ABS"
+        }
+      ],
+      "hard30_correct": 9,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_fe651585_abs",
+          "text": "answered the comparison with only Alex\u2019s date; did not abstain when Tom has no parent event."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A80__67e0d0f2",
+          "text": "after a correct pre-VERIFY `ANSWER: 20` / `EVIDENCE: s037, s006`, VERIFY overwrote to abstain with empty evidence. Confidence: SURE"
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A80__71017276",
+          "text": "pre-VERIFY had correct `ANSWER: 4 weeks ago` / `EVIDENCE: s048`; VERIFY abstained despite the dated gold span. Confidence: SURE"
+        }
+      ],
+      "run": "A80/20261105_155453"
+    },
+    {
+      "arm": "A81",
+      "verdict": "CONFIRMED",
+      "reason": "W=3, win_in_target=2 (\u22652/3), target_losses=0 < target_wins",
+      "target_primaries": [
+        "AGG"
+      ],
+      "should_fix_seeds": [
+        "BURIED",
+        "AGG"
+      ],
+      "W": 3,
+      "L": 1,
+      "win_in_target": 2,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 3,
+      "fixed_target": 2,
+      "both_fail": 10,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "3a704032",
+          "a72_primary": "AGG"
+        },
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "ef9cf60a",
+          "a72_primary": "AGG"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "gpt4_468eb063",
+          "x_primary": "ASM"
+        }
+      ],
+      "hard30_correct": 14,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__ef9cf60a",
+          "text": "used only the necklace ($200); never cited s051 spa card ($100) though it is in context (pos 2/5)."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A81__gpt4_468eb063",
+          "text": "meet-Emma gold session never entered pack (rank 7 past k); abstained on empty evidence."
+        }
+      ],
+      "run": "A81/20261107_113423"
+    },
+    {
+      "arm": "A82",
+      "verdict": "MIXED",
+      "reason": "target wins 2 but non-target losses 2 \u2265 that",
+      "target_primaries": [
+        "AGG"
+      ],
+      "should_fix_seeds": [
+        "BURIED",
+        "AGG"
+      ],
+      "W": 5,
+      "L": 2,
+      "win_in_target": 2,
+      "loss_in_target": 0,
+      "nontarget_losses": 2,
+      "a72_fail_target_seen": 3,
+      "fixed_target": 2,
+      "both_fail": 8,
+      "excluded": [
+        {
+          "qid": "10e09553",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "32260d93",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "59524333",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "5d3d2817",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "87f22b4a",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "ba61f0b9",
+          "reason": "a72_unstable"
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "reason": "a72_unstable"
+        }
+      ],
+      "wins": [
+        {
+          "qid": "3a704032",
+          "a72_primary": "AGG"
+        },
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM"
+        },
+        {
+          "qid": "ef9cf60a",
+          "a72_primary": "AGG"
+        },
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP"
+        },
+        {
+          "qid": "gpt4_9a159967",
+          "a72_primary": "ASM"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "67e0d0f2",
+          "x_primary": "OVER-ABS"
+        },
+        {
+          "qid": "gpt4_65aabe59",
+          "x_primary": "TEMP"
+        }
+      ],
+      "hard30_correct": 18,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__ef9cf60a",
+          "text": "used only the necklace ($200); never cited s051 spa card ($100) though it is in context (pos 2/5)."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A82__67e0d0f2",
+          "text": "both addends present in context; refused to answer / gave no EVIDENCE instead of summing 8+12=20."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A82__gpt4_65aabe59",
+          "text": "treated mesh as first; used s002#t4 ISP router \"since mid-January\" as mesh timing, and cited s033#t4 which actually dates the thermostat a month ago (earlier than \"recently\" mesh)."
+        }
+      ],
+      "run": "A82/20261107_113702"
+    }
+  ],
+  "counts_by_verdict": {
+    "MIXED": 3,
+    "CONFIRMED": 4,
+    "REFUTED": 9,
+    "NO SIGNAL": 9,
+    "NOT RUN": 6
+  },
+  "category_counts": {
+    "overall_unique_qid": {
+      "AGG": 13,
+      "ASM": 21,
+      "GOLD": 1,
+      "OVER-ABS": 25,
+      "OVER-ANS": 1,
+      "PREF": 2,
+      "Q-MISREAD": 2,
+      "STALE": 6,
+      "TEMP": 15
+    },
+    "by_set_unique_qid": {
+      "hard30": {
+        "AGG": 6,
+        "ASM": 11,
+        "OVER-ABS": 14,
+        "OVER-ANS": 1,
+        "PREF": 1,
+        "Q-MISREAD": 2,
+        "STALE": 2,
+        "TEMP": 10
+      },
+      "pool120": {
+        "AGG": 5,
+        "ASM": 9,
+        "OVER-ABS": 11,
+        "STALE": 2,
+        "TEMP": 5
+      },
+      "val40": {
+        "AGG": 2,
+        "ASM": 2,
+        "GOLD": 1,
+        "PREF": 1,
+        "STALE": 3
+      }
+    },
+    "arm_level_rows": {
+      "TEMP": 38,
+      "AGG": 20,
+      "ASM": 41,
+      "PREF": 2,
+      "OVER-ABS": 85,
+      "STALE": 13,
+      "OVER-ANS": 3,
+      "Q-MISREAD": 2,
+      "GOLD": 1
+    }
+  }
+}

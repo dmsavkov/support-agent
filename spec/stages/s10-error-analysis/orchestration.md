@@ -1,6 +1,6 @@
 # orchestration — s10-error-analysis
 
-**Stage path:** `spec/stages/s10-error-analysis/`. Agent-drafted, human-approved. No plan steps here (see `plan.md#steps`, written by Cursor), no brief content (see `brief.md`), no agent text (see `.cursor/agents/`). Reference: `method-cards.md`.
+**Stage path:** `spec/stages/s10-error-analysis/`. Agent-drafted, human-approved. No plan steps here (see `plan.md#steps`, written by Cursor), no brief content (see `brief.md`), no agent text (see `.cursor/agents/`). Reference: [`context/v3/method-cards.md`](../../../context/v3/method-cards.md) (SSOT; not copied into this folder — keeps coder inventories blind).
 
 ## 1. Conclusion
 - **Executor:** one Cursor coding agent. It builds the failure cards, runs the judge spot-check and second-rater scripts, runs the clustering step, applies the card verdict rule, builds the human packet and writes `errors-report.md`.
@@ -13,6 +13,7 @@
   4. **trajectory audit** once at close (`audit-trajectory`).
 - **Loop:** fresh auditor every round, **cap 3**. An audit blocks the next step until every BLOCKING and MAJOR issue is CONFIRMED-and-fixed or REFUTED.
 - **Hard constraints:** no reader answer runs; OpenRouter requests ≤ 300 for the stage (target ≤ 150); no paid models; held-out 110 never read; subagents read-only (they return text; the executor saves it); no git push without the repo's normal rule.
+- **Operational:** `git submodule update --init .cursor` before any audit Task (agents live in the submodule). Canonical hard30 A72 pin: `results/lme/A72/20261106_100918` (see `plan.md`). Spot-check uses a **separate** rationale prompt; do not mutate `JUDGE_PROMPT_V`.
 
 ## 2. Agent graph
 ```
@@ -86,7 +87,7 @@ round > 3 → stop → human (attach all reports)
 ### taxonomist
 - **Agent:** fresh `generalPurpose` Task.
 - **Trigger:** wave 1 coded and quality-audited.
-- **Inventory:** all wave-1 open-code texts with their quotes; the seed code names from `method-cards.md#shared-facts-all-cards` (names only, no card predictions); the brief rules A6.
+- **Inventory:** all wave-1 open-code texts with their quotes; the seed code names from `context/v3/method-cards.md#shared-facts-all-cards` (names only, no card predictions); the brief rules A6.
 - **Output:** 5–10 categories, each with a plain definition, inclusion/exclusion rule, and 2 example row ids; a mapping of every wave-1 row to one primary category.
 - **Why:** a fresh reader clusters without the coders' local habits.
 
@@ -135,7 +136,7 @@ Snapshot: commit <stage sha>; card build hash <hash>; sets lme-hard30 19457d1e27
 Round: r1 of 3
 Prerequisites done: card build run twice (diff empty); pytest output at <path>; sample list at <path>
 ```
-- Coder handoff: `Agent: generalPurpose (coder) · Inventory: brief.md#inspection-depth-standard + batch <id> card files · Wave: 1|2 · Output: final message only`. Never attach `method-cards.md`.
+- Coder handoff: `Agent: generalPurpose (coder) · Inventory: brief.md#inspection-depth-standard + batch <id> card files · Wave: 1|2 · Output: final message only`. Never attach `context/v3/method-cards.md` or any path that resolves to it.
 - No hypotheses, no expected categories, no list of fixes in any handoff.
 
 ## 7. Mechanics

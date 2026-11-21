@@ -1,14 +1,14 @@
 # support-agent
 
 
-Current stage: **s08** (minor issues + trusted A72 baseline). Use `uv sync --extra dev` / `uv run` (not pip/venv).
+Current stage: **s10** (error analysis of saved main-track runs). Use `uv sync --extra dev` / `uv run` (not pip/venv).
 LongMemEval harness.
 
-- **Domain contract:** `context/v2/` (`spec-v3.html`, `METHODS-v0.2.md`); v1 kept in `context/v1/`
+- **Domain contract:** `context/v2/` (`spec-v3.html`, `METHODS-v0.2.md`); method cards `context/v3/method-cards.md`; v1 kept in `context/v1/`
 - **Process / stages:** `spec/` (`PROJECT.md`, `ARCHITECTURE.md`, `EXPERIMENTS.md`, `.cursor/rules/spec.mdc`)
-- **Next stage:** `spec/stages/s04-advanced/` (`brief.md`, `plan.md`, `orchestration.md`, `fix_plan.md`)
-- **Closed:** `spec/stages/s02-debug-gate-s/` (G1–G6 on debug8; G7–G9 1-qid canaries only), `spec/stages/s01-debug-gate-oracle/`
-- **Audits:** `.cursor/agents/audit-*.md` → `spec/stages/<stage>/audits/`
+- **Current:** `spec/stages/s10-error-analysis/` (`brief.md`, `plan.md`, `orchestration.md`, `fix_plan.md`)
+- **Recent closed:** `s09-new-runs` (hard-set screen), `s08-minor-issues-and-run`, `s02-debug-gate-s`, `s01-debug-gate-oracle`
+- **Audits:** `.cursor/agents/audit-*.md` (init submodule: `git submodule update --init .cursor`) → `spec/stages/<stage>/audits/`
 
 ```bash
 python3 -m venv .venv

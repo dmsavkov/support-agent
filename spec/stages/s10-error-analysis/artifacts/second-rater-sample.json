@@ -1,0 +1,108 @@
+{
+  "seed": 42,
+  "n": 25,
+  "exclude_judge_disputed": true,
+  "n_disputed_excluded": 0,
+  "rows": [
+    {
+      "card_id": "hard30__A01__gpt4_a56e767c",
+      "primary_ref": "AGG"
+    },
+    {
+      "card_id": "hard30__A82__a3838d2b",
+      "primary_ref": "ASM"
+    },
+    {
+      "card_id": "val40__A72__370a8ff4",
+      "primary_ref": "GOLD"
+    },
+    {
+      "card_id": "hard30__A01__32260d93",
+      "primary_ref": "OVER-ABS"
+    },
+    {
+      "card_id": "hard30__A72__gpt4_fe651585_abs",
+      "primary_ref": "OVER-ANS"
+    },
+    {
+      "card_id": "hard30__A01__d6233ab6",
+      "primary_ref": "PREF"
+    },
+    {
+      "card_id": "hard30__A01__eace081b",
+      "primary_ref": "Q-MISREAD"
+    },
+    {
+      "card_id": "pool120__A72__b01defab",
+      "primary_ref": "STALE"
+    },
+    {
+      "card_id": "hard30__A82__gpt4_65aabe59",
+      "primary_ref": "TEMP"
+    },
+    {
+      "card_id": "hard30__A01__a3838d2b",
+      "primary_ref": "AGG"
+    },
+    {
+      "card_id": "val40__A72__129d1232",
+      "primary_ref": "ASM"
+    },
+    {
+      "card_id": "hard30__A01__5d3d2817",
+      "primary_ref": "OVER-ABS"
+    },
+    {
+      "card_id": "hard30__A02__gpt4_fe651585_abs",
+      "primary_ref": "OVER-ANS"
+    },
+    {
+      "card_id": "val40__A72__a89d7624",
+      "primary_ref": "PREF"
+    },
+    {
+      "card_id": "hard30__A72__ba61f0b9",
+      "primary_ref": "STALE"
+    },
+    {
+      "card_id": "hard30__A02__e4e14d04",
+      "primary_ref": "TEMP"
+    },
+    {
+      "card_id": "hard30__A72__3a704032",
+      "primary_ref": "AGG"
+    },
+    {
+      "card_id": "hard30__A72__5025383b",
+      "primary_ref": "ASM"
+    },
+    {
+      "card_id": "hard30__A02__d6233ab6",
+      "primary_ref": "OVER-ABS"
+    },
+    {
+      "card_id": "hard30__A82__gpt4_fe651585_abs",
+      "primary_ref": "OVER-ANS"
+    },
+    {
+      "card_id": "pool120__A72__f685340e",
+      "primary_ref": "STALE"
+    },
+    {
+      "card_id": "hard30__A02__gpt4_21adecb5",
+      "primary_ref": "TEMP"
+    },
+    {
+      "card_id": "hard30__A02__3a704032",
+      "primary_ref": "AGG"
+    },
+    {
+      "card_id": "hard30__A82__5d3d2817",
+      "primary_ref": "ASM"
+    },
+    {
+      "card_id": "hard30__A82__67e0d0f2",
+      "primary_ref": "OVER-ABS"
+    }
+  ]
+}

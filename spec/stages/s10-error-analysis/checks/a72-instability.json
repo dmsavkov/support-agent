@@ -1,0 +1,127 @@
+{
+  "baseline": "results/lme/A72/20261106_100918",
+  "construction_correct": 10,
+  "hard30_correct": 16,
+  "construction_flips": [
+    {
+      "qid": "59524333",
+      "construction_a72": false,
+      "hard30_a72": true,
+      "direction": "False\u2192True"
+    },
+    {
+      "qid": "10e09553",
+      "construction_a72": false,
+      "hard30_a72": true,
+      "direction": "False\u2192True"
+    },
+    {
+      "qid": "87f22b4a",
+      "construction_a72": false,
+      "hard30_a72": true,
+      "direction": "False\u2192True"
+    },
+    {
+      "qid": "gpt4_21adecb5",
+      "construction_a72": false,
+      "hard30_a72": true,
+      "direction": "False\u2192True"
+    },
+    {
+      "qid": "32260d93",
+      "construction_a72": false,
+      "hard30_a72": true,
+      "direction": "False\u2192True"
+    },
+    {
+      "qid": "5d3d2817",
+      "construction_a72": false,
+      "hard30_a72": true,
+      "direction": "False\u2192True"
+    }
+  ],
+  "twin_judge_flips": [],
+  "twin_answer_diffs": [
+    {
+      "qid": "ba61f0b9",
+      "a": "5",
+      "b": "5 women"
+    }
+  ],
+  "pool_overlap_n": 21,
+  "pool_flips": [
+    {
+      "qid": "10e09553",
+      "pool120": false,
+      "hard30": true,
+      "direction": "False\u2192True"
+    },
+    {
+      "qid": "32260d93",
+      "pool120": false,
+      "hard30": true,
+      "direction": "False\u2192True"
+    },
+    {
+      "qid": "59524333",
+      "pool120": false,
+      "hard30": true,
+      "direction": "False\u2192True"
+    },
+    {
+      "qid": "5d3d2817",
+      "pool120": false,
+      "hard30": true,
+      "direction": "False\u2192True"
+    },
+    {
+      "qid": "87f22b4a",
+      "pool120": false,
+      "hard30": true,
+      "direction": "False\u2192True"
+    },
+    {
+      "qid": "gpt4_21adecb5",
+      "pool120": false,
+      "hard30": true,
+      "direction": "False\u2192True"
+    }
+  ],
+  "val40_noise_flips": [],
+  "val40_main_vs_noise": [
+    {
+      "qid": "gpt4_1e4a8aeb",
+      "main31": true,
+      "noise": false
+    }
+  ],
+  "unstable_by_qid": {
+    "59524333": [
+      "construction_vs_hard30",
+      "pool120_vs_hard30"
+    ],
+    "10e09553": [
+      "construction_vs_hard30",
+      "pool120_vs_hard30"
+    ],
+    "87f22b4a": [
+      "construction_vs_hard30",
+      "pool120_vs_hard30"
+    ],
+    "gpt4_21adecb5": [
+      "construction_vs_hard30",
+      "pool120_vs_hard30"
+    ],
+    "32260d93": [
+      "construction_vs_hard30",
+      "pool120_vs_hard30"
+    ],
+    "5d3d2817": [
+      "construction_vs_hard30",
+      "pool120_vs_hard30"
+    ],
+    "ba61f0b9": [
+      "hard30_twin_answer_diff"
+    ]
+  }
+}

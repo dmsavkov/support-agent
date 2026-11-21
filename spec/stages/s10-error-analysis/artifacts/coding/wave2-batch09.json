@@ -1,0 +1,119 @@
+{
+  "batch": 9,
+  "wave": 2,
+  "form": "light",
+  "n": 12,
+  "card_ids": [
+    "hard30__A63__67e0d0f2",
+    "hard30__A80__67e0d0f2",
+    "hard30__A73__67e0d0f2",
+    "hard30__A50__67e0d0f2",
+    "hard30__A80__71017276",
+    "hard30__A50__71017276",
+    "hard30__A61__71017276",
+    "hard30__A63__gpt4_7de946e7",
+    "hard30__A73__gpt4_7de946e7",
+    "hard30__A03__gpt4_7de946e7",
+    "hard30__A63__0100672e",
+    "hard30__A78__0100672e"
+  ],
+  "taxonomy_path": "spec/stages/s10-error-analysis/artifacts/taxonomy/categories.md",
+  "items": [
+    {
+      "card_id": "hard30__A63__67e0d0f2",
+      "qid": "67e0d0f2",
+      "arm": "A63",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A80__67e0d0f2",
+      "qid": "67e0d0f2",
+      "arm": "A80",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A73__67e0d0f2",
+      "qid": "67e0d0f2",
+      "arm": "A73",
+      "set": "hard30",
+      "auto": "evidence_present_wrong",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A50__67e0d0f2",
+      "qid": "67e0d0f2",
+      "arm": "A50",
+      "set": "hard30",
+      "auto": "retrieval_partial",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A80__71017276",
+      "qid": "71017276",
+      "arm": "A80",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A50__71017276",
+      "qid": "71017276",
+      "arm": "A50",
+      "set": "hard30",
+      "auto": "evidence_present_wrong",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A61__71017276",
+      "qid": "71017276",
+      "arm": "A61",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A63__gpt4_7de946e7",
+      "qid": "gpt4_7de946e7",
+      "arm": "A63",
+      "set": "hard30",
+      "auto": "evidence_present_wrong",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A73__gpt4_7de946e7",
+      "qid": "gpt4_7de946e7",
+      "arm": "A73",
+      "set": "hard30",
+      "auto": "evidence_present_wrong",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A03__gpt4_7de946e7",
+      "qid": "gpt4_7de946e7",
+      "arm": "A03",
+      "set": "hard30",
+      "auto": "evidence_present_wrong",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A63__0100672e",
+      "qid": "0100672e",
+      "arm": "A63",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A78__0100672e",
+      "qid": "0100672e",
+      "arm": "A78",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    }
+  ]
+}

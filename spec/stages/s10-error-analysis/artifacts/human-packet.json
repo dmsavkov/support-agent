@@ -1,0 +1,125 @@
+{
+  "seed": 44,
+  "rows": [
+    {
+      "card_id": "pool120__A72__3fdac837",
+      "primary": "AGG",
+      "reason": "category:AGG",
+      "wave": "wave1"
+    },
+    {
+      "card_id": "hard30__A82__5d3d2817",
+      "primary": "ASM",
+      "reason": "category:ASM",
+      "wave": "wave1"
+    },
+    {
+      "card_id": "val40__A72__370a8ff4",
+      "primary": "GOLD",
+      "reason": "category:GOLD",
+      "wave": "wave1"
+    },
+    {
+      "card_id": "hard30__A01__3a704032",
+      "primary": "OVER-ABS",
+      "reason": "category:OVER-ABS",
+      "wave": "wave1"
+    },
+    {
+      "card_id": "hard30__A02__gpt4_fe651585_abs",
+      "primary": "OVER-ANS",
+      "reason": "category:OVER-ANS",
+      "wave": "wave1"
+    },
+    {
+      "card_id": "hard30__A01__d6233ab6",
+      "primary": "PREF",
+      "reason": "category:PREF",
+      "wave": "wave1"
+    },
+    {
+      "card_id": "hard30__A01__eace081b",
+      "primary": "Q-MISREAD",
+      "reason": "category:Q-MISREAD",
+      "wave": "wave1"
+    },
+    {
+      "card_id": "hard30__A72__ba61f0b9",
+      "primary": "STALE",
+      "reason": "category:STALE",
+      "wave": "wave1"
+    },
+    {
+      "card_id": "hard30__A82__e4e14d04",
+      "primary": "TEMP",
+      "reason": "category:TEMP",
+      "wave": "wave1"
+    },
+    {
+      "card_id": "hard30__A02__87f22b4a",
+      "primary": "OVER-ABS",
+      "reason": "a02_failure",
+      "wave": "wave1"
+    },
+    {
+      "card_id": "hard30__A02__32260d93",
+      "primary": "OVER-ABS",
+      "reason": "a02_failure",
+      "wave": "wave1"
+    },
+    {
+      "card_id": "pool120__A72__10e09553",
+      "primary": null,
+      "reason": "judge_dispute",
+      "wave": "wave2"
+    },
+    {
+      "card_id": "pool120__A72__87f22b4a",
+      "primary": null,
+      "reason": "judge_dispute",
+      "wave": "wave2"
+    },
+    {
+      "card_id": "hard30__A72__ef9cf60a",
+      "primary": "AGG",
+      "reason": "fill",
+      "wave": "wave1"
+    },
+    {
+      "card_id": "hard30__A02__gpt4_2d58bcd6",
+      "primary": "TEMP",
+      "reason": "fill",
+      "wave": "wave1"
+    },
+    {
+      "card_id": "hard30__A81__5d3d2817",
+      "primary": "ASM",
+      "reason": "fill",
+      "wave": "wave2"
+    },
+    {
+      "card_id": "hard30__A79__gpt4_468eb063",
+      "primary": "TEMP",
+      "reason": "fill",
+      "wave": "wave2"
+    },
+    {
+      "card_id": "hard30__A72__c18a7dc8",
+      "primary": "ASM",
+      "reason": "fill",
+      "wave": "wave1"
+    },
+    {
+      "card_id": "hard30__A73__5d3d2817",
+      "primary": "ASM",
+      "reason": "fill",
+      "wave": "wave2"
+    },
+    {
+      "card_id": "hard30__A81__gpt4_21adecb5",
+      "primary": "TEMP",
+      "reason": "fill",
+      "wave": "wave2"
+    }
+  ]
+}

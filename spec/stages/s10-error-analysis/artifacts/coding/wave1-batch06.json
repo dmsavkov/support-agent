@@ -1,0 +1,47 @@
+{
+  "wave": 1,
+  "batch": 6,
+  "n": 12,
+  "card_ids": [
+    "val40__A72__129d1232",
+    "val40__A72__07741c45",
+    "val40__A72__22d2cb42",
+    "val40__A72__370a8ff4",
+    "pool120__A72__00ca467f",
+    "pool120__A72__3fdac837",
+    "pool120__A72__4f54b7c9",
+    "pool120__A72__a11281a2",
+    "pool120__A72__b01defab",
+    "pool120__A72__c9f37c46",
+    "pool120__A72__f685340e",
+    "pool120__A72__gpt4_2312f94c"
+  ],
+  "paths": [
+    "spec/stages/s10-error-analysis/artifacts/cards/val40__A72__129d1232.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/val40__A72__07741c45.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/val40__A72__22d2cb42.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/val40__A72__370a8ff4.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/pool120__A72__00ca467f.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/pool120__A72__3fdac837.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/pool120__A72__4f54b7c9.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/pool120__A72__a11281a2.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/pool120__A72__b01defab.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/pool120__A72__c9f37c46.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/pool120__A72__f685340e.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/pool120__A72__gpt4_2312f94c.json"
+  ],
+  "qids": [
+    "00ca467f",
+    "07741c45",
+    "129d1232",
+    "22d2cb42",
+    "370a8ff4",
+    "3fdac837",
+    "4f54b7c9",
+    "a11281a2",
+    "b01defab",
+    "c9f37c46",
+    "f685340e",
+    "gpt4_2312f94c"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "n": 82,
+  "n_agree": 77,
+  "n_disagree": 5,
+  "n_parse_fail": 0,
+  "disagree_rate": 0.06097560975609756,
+  "prompt_version": "s10-spotcheck-rationale@1",
+  "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "real_calls_this_invocation": 82,
+  "stop_if_gt_0_30": false,
+  "day": "2026-11-21",
+  "day_count": 82
+}
