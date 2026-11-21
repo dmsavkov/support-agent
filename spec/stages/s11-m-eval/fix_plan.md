@@ -85,3 +85,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-21 23:45 | S4a: A75 m_smoke3 2/3 (6 calls). Continuing A75 debug8 + A81. Budget 367/1000. |
 | 2026-11-21 23:55 | S4b A72 m_union61 36/61 acc=0.590 (69 calls). Budget updated. Next A82/A75/A81 after fakes. |
 | 2026-11-22 01:45 | A75+A81 union61 fakes done; A82 fake deferred (turn-level too slow). Running A75 then A81 real union61. Budget 474/1000. |
+| 2026-11-22 01:55 | A75 m_union61 33/61 acc=0.541 (69). Starting A81 if time; A82 deferred to next UTC day. |
