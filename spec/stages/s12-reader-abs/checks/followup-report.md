@@ -40,12 +40,21 @@ Vs first Part B R0 (saved A72 on same contexts):
 - Answer-text-only flip (same outcome): 1 (`59524333`)
 - Noise estimate: **~13%** outcome flip rate on this set (3/23); re-run is slightly less abstention-prone, not a large reshuffle of corrects.
 
-## 3. Blind re-judge
+## 3. Blind re-judge (0 OpenRouter)
 
-Packet: `artifacts/followup-blind-judge-packet.json` (107 prior-marked-correct Ernie answers: 54 followup + 27 R2 + 26 R3).  
-Results: `checks/followup-blind-judge.json` (Cursor agent, 0 OpenRouter) — pending/filled by blind agent.
+Packet: 107 prior-marked-correct Ernie answers. Results: `checks/followup-blind-judge.json`.
 
-Heuristic format scan (all Ernie rows followup+R2+R3): see `followup-format-failures.json` — **2 real stubs** (`gpt4_468eb063` followup; `f685340e_abs` R2). Abstention-without-ANSWER-label rows are parse-OK.
+| | Count |
+|---|---:|
+| blind_correct | **106 / 107** |
+| blind_incorrect | **1** |
+| format: stub | 1 |
+| format: reasoning_leak | 1 |
+| format: any | 2 |
+
+Sole disagreement: `partb-r2` `f685340e_abs` — stub `<short answer>` (should abstain). By source: followup 54/54, R2 26/27, R3 26/26.
+
+Heuristic scan (`followup-format-failures.json`) also flags followup `gpt4_468eb063` stub (that row was **not** in the prior-correct packet).
 
 ## 4. R1 wrong conversions (s10 taxonomy)
 
