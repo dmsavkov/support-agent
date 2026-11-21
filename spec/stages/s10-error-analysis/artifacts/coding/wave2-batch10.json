@@ -1,0 +1,119 @@
+{
+  "batch": 10,
+  "wave": 2,
+  "form": "light",
+  "n": 12,
+  "card_ids": [
+    "pool120__A72__09d032c9",
+    "pool120__A72__10d9b85a",
+    "pool120__A72__2ebe6c92",
+    "pool120__A72__505af2f5",
+    "pool120__A72__60159905",
+    "pool120__A72__81507db6",
+    "pool120__A72__9a707b81",
+    "pool120__A72__a96c20ee",
+    "pool120__A72__a9f6b44c",
+    "pool120__A72__af8d2e46",
+    "pool120__A72__bf659f65",
+    "pool120__A72__cc6d1ec1"
+  ],
+  "taxonomy_path": "spec/stages/s10-error-analysis/artifacts/taxonomy/categories.md",
+  "items": [
+    {
+      "card_id": "pool120__A72__09d032c9",
+      "qid": "09d032c9",
+      "arm": "A72",
+      "set": "pool120",
+      "auto": "abstention_error",
+      "reason": "pool120_remainder"
+    },
+    {
+      "card_id": "pool120__A72__10d9b85a",
+      "qid": "10d9b85a",
+      "arm": "A72",
+      "set": "pool120",
+      "auto": "assembly_drop",
+      "reason": "pool120_remainder"
+    },
+    {
+      "card_id": "pool120__A72__2ebe6c92",
+      "qid": "2ebe6c92",
+      "arm": "A72",
+      "set": "pool120",
+      "auto": "abstention_error",
+      "reason": "pool120_remainder"
+    },
+    {
+      "card_id": "pool120__A72__505af2f5",
+      "qid": "505af2f5",
+      "arm": "A72",
+      "set": "pool120",
+      "auto": "abstention_error",
+      "reason": "pool120_remainder"
+    },
+    {
+      "card_id": "pool120__A72__60159905",
+      "qid": "60159905",
+      "arm": "A72",
+      "set": "pool120",
+      "auto": "abstention_error",
+      "reason": "pool120_remainder"
+    },
+    {
+      "card_id": "pool120__A72__81507db6",
+      "qid": "81507db6",
+      "arm": "A72",
+      "set": "pool120",
+      "auto": "assembly_drop",
+      "reason": "pool120_remainder"
+    },
+    {
+      "card_id": "pool120__A72__9a707b81",
+      "qid": "9a707b81",
+      "arm": "A72",
+      "set": "pool120",
+      "auto": "abstention_error",
+      "reason": "pool120_remainder"
+    },
+    {
+      "card_id": "pool120__A72__a96c20ee",
+      "qid": "a96c20ee",
+      "arm": "A72",
+      "set": "pool120",
+      "auto": "abstention_error",
+      "reason": "pool120_remainder"
+    },
+    {
+      "card_id": "pool120__A72__a9f6b44c",
+      "qid": "a9f6b44c",
+      "arm": "A72",
+      "set": "pool120",
+      "auto": "assembly_drop",
+      "reason": "pool120_remainder"
+    },
+    {
+      "card_id": "pool120__A72__af8d2e46",
+      "qid": "af8d2e46",
+      "arm": "A72",
+      "set": "pool120",
+      "auto": "abstention_error",
+      "reason": "pool120_remainder"
+    },
+    {
+      "card_id": "pool120__A72__bf659f65",
+      "qid": "bf659f65",
+      "arm": "A72",
+      "set": "pool120",
+      "auto": "assembly_drop",
+      "reason": "pool120_remainder"
+    },
+    {
+      "card_id": "pool120__A72__cc6d1ec1",
+      "qid": "cc6d1ec1",
+      "arm": "A72",
+      "set": "pool120",
+      "auto": "abstention_error",
+      "reason": "pool120_remainder"
+    }
+  ]
+}

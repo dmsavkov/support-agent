@@ -1,0 +1,119 @@
+{
+  "batch": 2,
+  "wave": 2,
+  "form": "light",
+  "n": 12,
+  "card_ids": [
+    "hard30__A73__32260d93",
+    "hard30__A59__32260d93",
+    "hard30__A03__32260d93",
+    "hard30__A48__32260d93",
+    "hard30__A50__32260d93",
+    "hard30__A81__32260d93",
+    "hard30__A74__32260d93",
+    "hard30__A61__32260d93",
+    "hard30__A62__5d3d2817",
+    "hard30__A63__5d3d2817",
+    "hard30__A38__5d3d2817",
+    "hard30__A41__5d3d2817"
+  ],
+  "taxonomy_path": "spec/stages/s10-error-analysis/artifacts/taxonomy/categories.md",
+  "items": [
+    {
+      "card_id": "hard30__A73__32260d93",
+      "qid": "32260d93",
+      "arm": "A73",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A59__32260d93",
+      "qid": "32260d93",
+      "arm": "A59",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A03__32260d93",
+      "qid": "32260d93",
+      "arm": "A03",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A48__32260d93",
+      "qid": "32260d93",
+      "arm": "A48",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A50__32260d93",
+      "qid": "32260d93",
+      "arm": "A50",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A81__32260d93",
+      "qid": "32260d93",
+      "arm": "A81",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A74__32260d93",
+      "qid": "32260d93",
+      "arm": "A74",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A61__32260d93",
+      "qid": "32260d93",
+      "arm": "A61",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A62__5d3d2817",
+      "qid": "5d3d2817",
+      "arm": "A62",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A63__5d3d2817",
+      "qid": "5d3d2817",
+      "arm": "A63",
+      "set": "hard30",
+      "auto": "evidence_present_wrong",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A38__5d3d2817",
+      "qid": "5d3d2817",
+      "arm": "A38",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    },
+    {
+      "card_id": "hard30__A41__5d3d2817",
+      "qid": "5d3d2817",
+      "arm": "A41",
+      "set": "hard30",
+      "auto": "abstention_error",
+      "reason": "light_arm_loss_a72_ok"
+    }
+  ]
+}
