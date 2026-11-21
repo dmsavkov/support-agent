@@ -16,6 +16,7 @@
 | D1 | 2026-11-21 | Method cards SSOT kept at `context/v3/method-cards.md` (not copied into stage) | Avoids accidental coder exposure; matches where human added the file | done (SPEC-CHANGE-1) |
 | D2 | 2026-11-21 | Canonical A72 hard30 = `20261106_100918` | G2 + explore already compare to it; twin `20261105_153035` is 0-flip | done (SPEC-CHANGE-3) |
 | D3 | 2026-11-21 | Full card JSON bodies (`artifacts/cards/`) gitignored; regenerate via `scripts/s10_build_cards.py` (~12s). Index + checks committed. | 89 MB context text; still local for coders/audits | done |
+| D4 | 2026-11-21 | S2 spot-check targets = 82 (75 discordant + 7 A72 instability). Orchestration S2 cap was 80. | Brief A5 requires the listed arms; 82 ≪ stage 300 / day 750 | open → run |
 
 ## Audit verdicts
 
@@ -35,3 +36,9 @@ _(empty — no audits yet)_
 | SC2 | 2026-11-21 | Redefine A72 “10→16” instability as construction baseline vs hard30 re-run (+ pool overlap flips); two hard30 runs have 0 judge flips | `sets/lme-hard30.meta.json` `a72_baseline.correct=10`; twin runs compared 2026-11-21 | accepted |
 | SC3 | 2026-11-21 | Pin canonical hard30 A72 = `results/lme/A72/20261106_100918` | Matches s09 G2/explore | accepted |
 | SC4 | 2026-11-21 | Dataset gate / prompts.md fallback if `data/` unavailable | Data downloaded; sha matches; prompts.md still primary assembled context | accepted (data present) |
+
+
+## Progress notes
+| ID | date | what | why / evidence | status |
+|---|---|---|---|---|
+| N1 | 2026-11-21 | P0–P1 done; 454 cards built; S2 spotcheck running (82 targets); wave1 coding batches 01–07 launched | executor | open |

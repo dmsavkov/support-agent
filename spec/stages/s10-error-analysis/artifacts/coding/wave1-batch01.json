@@ -1,0 +1,38 @@
+{
+  "wave": 1,
+  "batch": 1,
+  "n": 12,
+  "card_ids": [
+    "hard30__A72__982b5123",
+    "hard30__A01__982b5123",
+    "hard30__A02__982b5123",
+    "hard30__A82__982b5123",
+    "hard30__A72__e4e14d04",
+    "hard30__A01__e4e14d04",
+    "hard30__A02__e4e14d04",
+    "hard30__A82__e4e14d04",
+    "hard30__A72__a3838d2b",
+    "hard30__A01__a3838d2b",
+    "hard30__A02__a3838d2b",
+    "hard30__A82__a3838d2b"
+  ],
+  "paths": [
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A72__982b5123.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A01__982b5123.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__982b5123.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A82__982b5123.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A72__e4e14d04.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A01__e4e14d04.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__e4e14d04.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A82__e4e14d04.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A72__a3838d2b.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A01__a3838d2b.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__a3838d2b.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A82__a3838d2b.json"
+  ],
+  "qids": [
+    "982b5123",
+    "a3838d2b",
+    "e4e14d04"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "wave": 1,
+  "batch": 5,
+  "n": 12,
+  "card_ids": [
+    "hard30__A01__5d3d2817",
+    "hard30__A82__5d3d2817",
+    "hard30__A72__5025383b",
+    "hard30__A01__eace081b",
+    "hard30__A01__gpt4_7de946e7",
+    "hard30__A01__10e09553",
+    "hard30__A02__87f22b4a",
+    "hard30__A02__gpt4_2d58bcd6",
+    "hard30__A82__gpt4_65aabe59",
+    "val40__A72__a89d7624",
+    "val40__A72__0a995998",
+    "val40__A72__2788b940"
+  ],
+  "paths": [
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A01__5d3d2817.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A82__5d3d2817.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A72__5025383b.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A01__eace081b.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A01__gpt4_7de946e7.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A01__10e09553.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__87f22b4a.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__gpt4_2d58bcd6.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/hard30__A82__gpt4_65aabe59.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/val40__A72__a89d7624.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/val40__A72__0a995998.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/val40__A72__2788b940.json"
+  ],
+  "qids": [
+    "0a995998",
+    "10e09553",
+    "2788b940",
+    "5025383b",
+    "5d3d2817",
+    "87f22b4a",
+    "a89d7624",
+    "eace081b",
+    "gpt4_2d58bcd6",
+    "gpt4_65aabe59",
+    "gpt4_7de946e7"
+  ]
+}

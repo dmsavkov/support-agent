@@ -1,0 +1,17 @@
+{
+  "wave": 1,
+  "batch": 7,
+  "n": 2,
+  "card_ids": [
+    "pool120__A72__gpt4_fa19884c",
+    "pool120__A72__gpt4_fa19884d"
+  ],
+  "paths": [
+    "spec/stages/s10-error-analysis/artifacts/cards/pool120__A72__gpt4_fa19884c.json",
+    "spec/stages/s10-error-analysis/artifacts/cards/pool120__A72__gpt4_fa19884d.json"
+  ],
+  "qids": [
+    "gpt4_fa19884c",
+    "gpt4_fa19884d"
+  ]
+}
