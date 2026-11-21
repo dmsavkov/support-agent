@@ -1,0 +1,25 @@
+{
+  "a72_unstable": [
+    "10e09553",
+    "32260d93",
+    "59524333",
+    "5d3d2817",
+    "87f22b4a",
+    "ba61f0b9",
+    "gpt4_21adecb5"
+  ],
+  "extra": [
+    "gpt4_1e4a8aeb"
+  ],
+  "noisy_qids": [
+    "10e09553",
+    "32260d93",
+    "59524333",
+    "5d3d2817",
+    "87f22b4a",
+    "ba61f0b9",
+    "gpt4_1e4a8aeb",
+    "gpt4_21adecb5"
+  ],
+  "source_instability": "spec/stages/s10-error-analysis/checks/a72-instability.json"
+}

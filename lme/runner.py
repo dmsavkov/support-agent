@@ -19,7 +19,7 @@ from lme.judge_batch import run_judge_pass
 from lme.judge_prompts import JUDGE_PROMPT_V, get_anscheck_prompt
 from lme.llm import Budget, BudgetExhausted, FakeLLM, OpenRouterLLM
 from lme.metrics import failure_class, recall, summarize
-from lme.parse import abstained, judge_label, parse_reader
+from lme.parse import abstained, abstention_rule_label, judge_label, parse_reader
 from lme.pipeline import estimate_calls, parse_confidence, proxies_for, run_pipeline
 from lme.prompts import ABSTAIN_TEXT, INSTR_VERIFY_V1, PROMPT_VERSIONS, SYSTEM_READER_V1, VERIFY_USER_TEMPLATE_V1
 from lme.route import apply_route, gold_to_route_label
@@ -264,7 +264,15 @@ def execute(
     set_rel = str(cfg["set"]).replace("\\", "/")
     # Frozen hash is over the set file membership, not a canary subset.
     _check_frozen_set(set_rel, load_id_list(set_file))
-    pairs = load_split(hist_path, ids)
+    cleaned_dates_path = None
+    if methods.get("overlay_s_dates"):
+        s_rel = cfg["data"].get("s_path")
+        if not s_rel:
+            raise ConfigError("methods.overlay_s_dates requires data.s_path")
+        cleaned_dates_path = root / str(s_rel)
+        if not cleaned_dates_path.exists():
+            raise ConfigError(f"cleaned S missing for date overlay: {cleaned_dates_path}")
+    pairs = load_split(hist_path, ids, cleaned_dates_path=cleaned_dates_path)
 
     n_sessions = len(pairs[0][0].sessions) if pairs else 0
     estimated = estimate_calls(methods, n_sessions, n_questions=len(pairs))
@@ -473,6 +481,7 @@ def execute(
 
             samples_out = None
             n_samples = 1
+            rule_label = None
             if mode == "proxy":
                 # Evidence recall at context (METHODS P-PROXY). Metrics side only.
                 gold_ids = set(gold.answer_session_ids)
@@ -586,7 +595,14 @@ def execute(
                     if verified.model != cfg["reader"]["model"]:
                         any_fallback = True
 
-                if defer_judge:
+                rule_label = abstention_rule_label(public.qid, answer)
+                if rule_label is not None:
+                    # s12: skip LLM judge when the deterministic abstention rule fires.
+                    judged_text = (
+                        f"rule:abstention:{'yes' if rule_label else 'no'}"
+                    )
+                    judged_model = "rule:abstention"
+                elif defer_judge:
                     judged_text = "pending"
                     judged_model = cfg["judge"]["model"]
                     pending_judge.append(
@@ -643,7 +659,11 @@ def execute(
                 "judge_label": (
                     None
                     if judged_text in {"skip", "pending"}
-                    else judge_label(judged_text)
+                    else (
+                        rule_label
+                        if rule_label is not None
+                        else judge_label(judged_text)
+                    )
                 ),
                 "judge_raw": judged_text,
                 "judge_model": judged_model,

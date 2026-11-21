@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "plant": "non_abs_abstention_scores_wrong",
+  "results": [
+    {
+      "id": "plant_non_abs_abstention",
+      "qid": "67e0d0f2",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "expect_rule": false,
+      "note": "non-_abs abstention must be wrong",
+      "got": false,
+      "pass": true
+    },
+    {
+      "id": "plant_abs_abstention_ok",
+      "qid": "gpt4_fe651585_abs",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "expect_rule": true,
+      "note": "official _abs abstention is correct",
+      "got": true,
+      "pass": true
+    },
+    {
+      "id": "plant_non_abs_answer_passthrough",
+      "qid": "67e0d0f2",
+      "answer": "20",
+      "expect_rule": null,
+      "note": "non-abstention leaves LLM judge",
+      "got": null,
+      "pass": true
+    }
+  ]
+}

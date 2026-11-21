@@ -37,3 +37,15 @@ def judge_label(raw: str) -> bool:
 
 def abstained(answer: str) -> bool:
     return ABSTAIN_TEXT.lower() in (answer or "").lower()
+
+
+def abstention_rule_label(question_id: str, answer: str) -> bool | None:
+    """Deterministic pre-LLM judge for canonical abstention answers (s12).
+
+    An abstention is correct **only** on official ``*_abs`` question ids.
+    On any other question, abstention is wrong. Returns ``None`` when the
+    answer is not an abstention so the LLM judge (or other rules) applies.
+    """
+    if not abstained(answer):
+        return None
+    return str(question_id or "").endswith("_abs")
