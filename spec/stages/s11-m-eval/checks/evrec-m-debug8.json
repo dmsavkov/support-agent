@@ -1,0 +1,32 @@
+{
+  "history": "data/bench/m_debug8.json",
+  "set": "sets/m_debug8.json",
+  "dense_backend": "fastembed",
+  "results": [
+    {
+      "p": 20,
+      "n": 8,
+      "any_gold": 1.0,
+      "all_gold": 1.0,
+      "any_hits": 8,
+      "all_hits": 8
+    },
+    {
+      "p": 50,
+      "n": 8,
+      "any_gold": 1.0,
+      "all_gold": 1.0,
+      "any_hits": 8,
+      "all_hits": 8
+    },
+    {
+      "p": 100,
+      "n": 8,
+      "any_gold": 1.0,
+      "all_gold": 1.0,
+      "any_hits": 8,
+      "all_hits": 8
+    }
+  ],
+  "stop_rule": "any-gold < 0.90 or all-gold < 0.80 at P=50 \u2192 do not spend more write on that pre family"
+}

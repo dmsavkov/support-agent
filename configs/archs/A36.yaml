@@ -16,3 +16,4 @@ methods:
   recite: false
   order: relevance
   answer: G-DIRECT
+  dense_backend: fastembed

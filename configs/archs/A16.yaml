@@ -19,3 +19,4 @@ methods:
   pool: 50
   order: chrono
   answer: G-DIRECT
+  dense_backend: fastembed

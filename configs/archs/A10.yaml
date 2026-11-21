@@ -16,3 +16,4 @@ methods:
   mmr_lambda: 0.7
   order: relevance
   answer: G-DIRECT
+  dense_backend: fastembed

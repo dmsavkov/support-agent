@@ -52,21 +52,24 @@ def lock_clean_ids(row: dict) -> dict:
 
     Survivors of a later mutation keep these ids. The clean file itself is not
     required to store them; the loader assigns ``sNNN`` when the lock is absent.
+
+    LongMemEval-M haystacks can repeat the same raw session id at more than one
+    index (content-equal duplicates). Assign public/write indexes by sorted
+    *position*, matching ``to_pair``, instead of raising — writers and mutation
+    locks must accept those rows (s11 A6).
     """
     out = copy.deepcopy(row)
     packed = list(
         zip(out["haystack_session_ids"], out["haystack_dates"], out["haystack_sessions"], strict=True)
     )
     ordered = sorted(enumerate(packed), key=lambda item: (parse_lme_date(item[1][1]), item[0]))
-    public_of: dict[str, str] = {}
-    index_of: dict[str, int] = {}
-    for new_index, (_old_index, (session_id, _date_raw, _turns)) in enumerate(ordered):
-        if session_id in public_of:
-            raise ValueError(f"{out.get('question_id')}: duplicate session id {session_id}")
-        public_of[session_id] = f"s{new_index:03d}"
-        index_of[session_id] = new_index
-    out["public_session_ids"] = [public_of[sid] for sid in out["haystack_session_ids"]]
-    out["write_indexes"] = [index_of[sid] for sid in out["haystack_session_ids"]]
+    public_ids: list[str | None] = [None] * len(packed)
+    write_indexes: list[int | None] = [None] * len(packed)
+    for new_index, (old_index, (_session_id, _date_raw, _turns)) in enumerate(ordered):
+        public_ids[old_index] = f"s{new_index:03d}"
+        write_indexes[old_index] = new_index
+    out["public_session_ids"] = public_ids
+    out["write_indexes"] = write_indexes
     return out
 
 

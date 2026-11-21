@@ -1,0 +1,294 @@
+{
+  "n_sessions_default": 470,
+  "note": "Harness estimate_calls; real judge batching may reduce judge calls vs 1/q.",
+  "rows": [
+    {
+      "group": "smoke3",
+      "arch": "A72",
+      "n_q": 3,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 6
+    },
+    {
+      "group": "smoke3",
+      "arch": "A82",
+      "n_q": 3,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 6
+    },
+    {
+      "group": "debug8",
+      "arch": "A72",
+      "n_q": 8,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 16
+    },
+    {
+      "group": "debug8",
+      "arch": "A82",
+      "n_q": 8,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 16
+    },
+    {
+      "group": "debug8",
+      "arch": "A75",
+      "n_q": 8,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 16
+    },
+    {
+      "group": "debug8",
+      "arch": "A81",
+      "n_q": 8,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 16
+    },
+    {
+      "group": "debug8",
+      "arch": "A05",
+      "n_q": 8,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 16
+    },
+    {
+      "group": "debug8",
+      "arch": "A47",
+      "n_q": 8,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 16
+    },
+    {
+      "group": "debug8",
+      "arch": "A48",
+      "n_q": 8,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 16
+    },
+    {
+      "group": "debug8",
+      "arch": "A74",
+      "n_q": 8,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 16
+    },
+    {
+      "group": "debug8",
+      "arch": "A62",
+      "n_q": 8,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 16
+    },
+    {
+      "group": "debug8",
+      "arch": "A63",
+      "n_q": 8,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 16
+    },
+    {
+      "group": "debug8",
+      "arch": "A64",
+      "n_q": 8,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 16
+    },
+    {
+      "group": "debug8",
+      "arch": "A30",
+      "n_q": 8,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 24
+    },
+    {
+      "group": "union61",
+      "arch": "A72",
+      "n_q": 61,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 122
+    },
+    {
+      "group": "union61",
+      "arch": "A82",
+      "n_q": 61,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 122
+    },
+    {
+      "group": "union61",
+      "arch": "A75",
+      "n_q": 61,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 122
+    },
+    {
+      "group": "union61",
+      "arch": "A81",
+      "n_q": 61,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 122
+    },
+    {
+      "group": "union61",
+      "arch": "A05",
+      "n_q": 61,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 122
+    },
+    {
+      "group": "union61",
+      "arch": "A47",
+      "n_q": 61,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 122
+    },
+    {
+      "group": "union61",
+      "arch": "A48",
+      "n_q": 61,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 122
+    },
+    {
+      "group": "union61",
+      "arch": "A74",
+      "n_q": 61,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 122
+    },
+    {
+      "group": "union61",
+      "arch": "A62",
+      "n_q": 61,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 122
+    },
+    {
+      "group": "union61",
+      "arch": "A63",
+      "n_q": 61,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 122
+    },
+    {
+      "group": "union61",
+      "arch": "A64",
+      "n_q": 61,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 122
+    },
+    {
+      "group": "union61",
+      "arch": "A30",
+      "n_q": 61,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 183
+    },
+    {
+      "group": "smoke1",
+      "arch": "A61",
+      "n_q": 1,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 55
+    },
+    {
+      "group": "smoke1",
+      "arch": "A59",
+      "n_q": 1,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 96
+    },
+    {
+      "group": "smoke1",
+      "arch": "A22",
+      "n_q": 1,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 316
+    },
+    {
+      "group": "smoke1",
+      "arch": "A18-pre",
+      "n_q": 1,
+      "n_sessions_used": 50,
+      "pre_top_p": 50,
+      "estimate_calls": 69
+    },
+    {
+      "group": "pre_debug8",
+      "arch": "A61-pre",
+      "n_q": 8,
+      "n_sessions_used": 50,
+      "pre_top_p": 50,
+      "estimate_calls": 64
+    },
+    {
+      "group": "pre_debug8",
+      "arch": "A59-pre",
+      "n_q": 8,
+      "n_sessions_used": 50,
+      "pre_top_p": 50,
+      "estimate_calls": 96
+    },
+    {
+      "group": "pre_debug8",
+      "arch": "A18-pre",
+      "n_q": 8,
+      "n_sessions_used": 50,
+      "pre_top_p": 50,
+      "estimate_calls": 552
+    },
+    {
+      "group": "tier_b",
+      "arch": "A50",
+      "n_q": 61,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 122
+    },
+    {
+      "group": "tier_b",
+      "arch": "A78",
+      "n_q": 61,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 183
+    },
+    {
+      "group": "tier_b",
+      "arch": "A76",
+      "n_q": 61,
+      "n_sessions_used": 470,
+      "pre_top_p": null,
+      "estimate_calls": 183
+    }
+  ]
+}

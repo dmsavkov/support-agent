@@ -24,3 +24,4 @@ methods:
   verbal: true
   abstain: true
   abstain_threshold: 0.35
+  dense_backend: fastembed

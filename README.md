@@ -1,13 +1,13 @@
 # support-agent
 
 
-Current stage: **s10** (error analysis of saved main-track runs). Use `uv sync --extra dev` / `uv run` (not pip/venv).
+Current stage: **s11** (LongMemEval-M eval: A72-M baseline, cheap arms, expensive smoke1, `pre`). Use `uv sync --extra dev` / `uv run` (not pip/venv).
 LongMemEval harness.
 
 - **Domain contract:** `context/v2/` (`spec-v3.html`, `METHODS-v0.2.md`); method cards `context/v3/method-cards.md`; v1 kept in `context/v1/`
 - **Process / stages:** `spec/` (`PROJECT.md`, `ARCHITECTURE.md`, `EXPERIMENTS.md`, `.cursor/rules/spec.mdc`)
-- **Current:** `spec/stages/s10-error-analysis/` (`brief.md`, `plan.md`, `orchestration.md`, `fix_plan.md`)
-- **Recent closed:** `s09-new-runs` (hard-set screen), `s08-minor-issues-and-run`, `s02-debug-gate-s`, `s01-debug-gate-oracle`
+- **Current:** `spec/stages/s11-m-eval/` (`brief.md`, `plan.md`, `orchestration.md`, `method-cards.md`, `fix_plan.md`)
+- **Recent closed:** `s10-error-analysis`, `s09-new-runs` (hard-set screen), `s08-minor-issues-and-run`, `s02-debug-gate-s`, `s01-debug-gate-oracle`
 - **Audits:** `.cursor/agents/audit-*.md` (init submodule: `git submodule update --init .cursor`) → `spec/stages/<stage>/audits/`
 
 ```bash
@@ -28,4 +28,6 @@ python3 -m venv .venv
 
 The oracle/S files belong in `data/` and are not committed. Run folders under `results/lme/` are committed. Audit reports live under `spec/stages/<stage>/audits/`. `OPENROUTER_API_KEY` comes from the environment.
 
-Budget: real calls per UTC day are counted in `results/lme/_budget/budget_day.json`. Above 750/day a run refuses to start unless `results/lme/_budget/approvals.json` holds today's cap (added only after a human approval line in the stage `fix_plan.md`); 950/day is never exceeded. Caps live in the `budget:` block of `configs/base.yaml`.
+Budget: real calls per UTC day are counted in `results/lme/_budget/budget_day.json`. Above 750/day a run refuses to start unless `results/lme/_budget/approvals.json` holds today's cap (added only after a human approval line in the stage `fix_plan.md`); hard cap is 1000/day (s11). Caps live in the `budget:` block of `configs/base.yaml`.
+
+M data: download `longmemeval_m_cleaned.json` into `data/` (sha `9d79e552…`). Build sets/benches with `python3 scripts/s11_build_m_sets_benches.py` (needs `ijson`). M runs: `python3 scripts/run_variant.py --arch A72 --mode real --setting m --history data/bench/m_smoke3.json --set sets/m_smoke3.json --variant m_smoke3`.
