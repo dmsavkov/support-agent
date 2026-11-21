@@ -87,3 +87,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 01:45 | A75+A81 union61 fakes done; A82 fake deferred (turn-level too slow). Running A75 then A81 real union61. Budget 474/1000. |
 | 2026-11-22 01:55 | A75 m_union61 33/61 acc=0.541 (69). Starting A81 if time; A82 deferred to next UTC day. |
 | 2026-11-22 02:00 | A81 m_union61 34/61 acc=0.557 (69). Day-1 scored: A72/A75/A81 done; A82 deferred (fake+real next UTC day). Budget after A81. |
+| 2026-11-22 02:01 | Nudge: Day-1 A72/A75/A81 union61 done; budget 612/1000; ~1h to UTC reset; starting A82 union61 fake (0 calls) then real on 2026-11-22. |
