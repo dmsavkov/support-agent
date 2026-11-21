@@ -68,3 +68,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-21 20:22 | Nudge: S0 done; S1 smoke3 done; budget 119/1000; ~6.6h to UTC reset; waiting planted-bug retest auditor; S2 blocked on gate. |
 | 2026-11-21 20:25 | Planted-bug r2 TRUSTWORTHY (6/6 FOUND BLOCKING). Saving report; launching mechanics audit on real smoke3 before S2. |
 | 2026-11-21 20:30 | Mechanics r2 TRUSTWORTHY on real smoke3. Starting S2 real debug8 A72 then A82. |
+| 2026-11-21 20:32 | A72 real m_debug8 5/8 (16 calls); contexts+raw OK. Committing before A82. |
