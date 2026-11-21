@@ -31,6 +31,7 @@
 | S4 | 2026-11-21 | Wave-1 taxonomy: 9 primaries over 73 rows (TEMP 22…GOLD 1) | `artifacts/taxonomy/categories.md`, `wave1-primary.json` | CONFIRMED — proceed wave-2 light / S5 |
 | S6 | 2026-11-21 | card→category seed map committed before verdicts | `artifacts/card-to-category.json` | CONFIRMED |
 | QW2 | 2026-11-21 | Wave-2 quality A4 0/10 unsupported → codes countable | `audits/2026-11-21-audit-experiment-results-quality-w2.md` | CONFIRMED — proceed S5 |
+| S5 | 2026-11-21 | Second-rater κ=0.723 on 25 rows (19/25 agree); stop rule clear | `checks/second-rater-summary.json` | CONFIRMED |
 
 ## Approvals
 

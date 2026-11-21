@@ -80,3 +80,28 @@
 {"tag": "s10", "step": "S2", "role": "judge", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "qid": "a3838d2b", "arm": "A63", "ts": "2026-11-21T10:39:22.422170+00:00"}
 {"tag": "s10", "step": "S2", "role": "judge", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "qid": "gpt4_a56e767c", "arm": "A63", "ts": "2026-11-21T10:39:26.815835+00:00"}
 {"tag": "s10", "step": "S2", "role": "judge", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "qid": "0100672e", "arm": "A63", "ts": "2026-11-21T10:39:31.476539+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A01__gpt4_a56e767c", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:03:21.436612+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A82__a3838d2b", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:03:27.256740+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "val40__A72__370a8ff4", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:03:31.861860+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A01__32260d93", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:03:36.768391+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A72__gpt4_fe651585_abs", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:03:41.829452+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A01__d6233ab6", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:03:51.268857+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A01__eace081b", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:03:57.234384+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "pool120__A72__b01defab", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:04:01.913082+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A82__gpt4_65aabe59", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:04:06.952078+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A01__a3838d2b", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:04:13.582031+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "val40__A72__129d1232", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:04:18.027480+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A01__5d3d2817", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:04:23.773081+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A02__gpt4_fe651585_abs", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:04:28.108460+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "val40__A72__a89d7624", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:04:33.300641+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A72__ba61f0b9", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:04:38.628275+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A02__e4e14d04", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:04:44.125089+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A72__3a704032", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:04:49.428038+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A72__5025383b", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:04:54.596276+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A02__d6233ab6", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:05:03.926998+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A82__gpt4_fe651585_abs", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:05:08.697228+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "pool120__A72__f685340e", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:05:13.763239+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A02__gpt4_21adecb5", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:05:22.816589+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A02__3a704032", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:05:28.394915+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A82__5d3d2817", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:05:33.627650+00:00"}
+{"tag": "s10", "role": "second_rater", "card_id": "hard30__A82__67e0d0f2", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "ts": "2026-11-21T11:05:38.423875+00:00"}
