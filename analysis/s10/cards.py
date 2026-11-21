@@ -50,6 +50,7 @@ def build_one_card(
             dataset_row,
             reader_context_ids=list(row.get("reader_context_ids") or []),
             ranked_session_ids=list(row.get("ranked_session_ids") or []),
+            reader_context_ids_remapped=list(row.get("reader_context_ids_remapped") or []),
         )
     marked = mark_context(context_text, gold_info.get("spans") or []) if context_text else ""
     body = {

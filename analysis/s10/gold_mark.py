@@ -41,15 +41,39 @@ def _session_maps(row: dict) -> tuple[dict[str, str], dict[str, str], dict[str, 
     return orig_to_pub, pub_to_orig, meta
 
 
+def _reader_remap(
+    reader_context_ids: list[str] | None,
+    reader_context_ids_remapped: list[str] | None,
+) -> dict[str, str]:
+    """Map original session id → id as shown in the assembled reader context.
+
+    Prefer the prediction's paired remapped list (compact s000… for A02, etc.).
+    Full-haystack remaps from the dataset are wrong for arms that re-number only
+    the selected sessions.
+    """
+    orig = list(reader_context_ids or [])
+    remapped = list(reader_context_ids_remapped or [])
+    if not orig or len(orig) != len(remapped):
+        return {}
+    # First occurrence wins when the same orig id appears twice.
+    out: dict[str, str] = {}
+    for o, r in zip(orig, remapped, strict=True):
+        if o not in out:
+            out[o] = r
+    return out
+
+
 def gold_spans_for_row(
     dataset_row: dict,
     *,
     reader_context_ids: list[str] | None,
     ranked_session_ids: list[str] | None,
+    reader_context_ids_remapped: list[str] | None = None,
 ) -> dict[str, Any]:
     """Return gold span records and whether any gold session is in context."""
     evidence = list(dataset_row.get("answer_session_ids") or [])
     orig_to_pub, _pub_to_orig, meta = _session_maps(dataset_row)
+    reader_map = _reader_remap(reader_context_ids, reader_context_ids_remapped)
     context = set(reader_context_ids or [])
     ranked = list(ranked_session_ids or [])
 
@@ -57,7 +81,9 @@ def gold_spans_for_row(
     present_any = False
     for eid in evidence:
         info = meta.get(eid) or {}
-        remapped = orig_to_pub.get(eid) or info.get("remapped_id")
+        # Reader-visible id first; fall back to full-haystack public id only if
+        # the evidence session is not among the assembled context ids.
+        remapped = reader_map.get(eid) or orig_to_pub.get(eid) or info.get("remapped_id")
         in_context = eid in context
         if in_context:
             present_any = True

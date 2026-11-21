@@ -57,10 +57,10 @@ def main() -> int:
 
     # count check vs metrics for hard30 baseline
     from analysis.s10.inventory import load_predictions
-    from analysis.s10.pins import HARD30
+    from analysis.s10.pins import HARD30, POOL120, VAL40
 
     mismatches = []
-    for pin in HARD30:
+    for pin in (*HARD30, *VAL40, *POOL120):
         if pin.role in {"twin", "noise"}:
             continue
         preds = load_predictions(args.root / "results/lme" / pin.arch / pin.ts)
