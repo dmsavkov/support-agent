@@ -1,0 +1,27 @@
+arch: A22
+parent: A19
+prediction: 1-hop entity walk on C-GRAPH improves MS aggregation (v0.2 real walk).
+  on m_smoke1 (cost evidence only; not 61-q)
+data:
+  setting: m
+  history_path: data/bench/m_smoke1.json
+  variant: m_smoke1
+set: sets/m_smoke1.json
+budget:
+  max_calls: 484
+methods:
+  context: F-RETRIEVE
+  unit: A-FACT
+  write: B-EXTRACT
+  batch: true
+  batch_n: 3
+  validity: true
+  store: C-GRAPH
+  rank: E-TOPK
+  k: 10
+  pool: 50
+  order: relevance
+  answer: G-DIRECT
+  graph_walk: true
+  entity_source: facts
+  graph_max_added: 5

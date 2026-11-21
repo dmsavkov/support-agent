@@ -1,0 +1,28 @@
+arch: A61
+parent: A72
+prediction: C-TREE v0.2 2-layer (L1 session + L2 period fanout=8, top-down retrieve).
+  on m_smoke1 (cost evidence only; not 61-q)
+data:
+  setting: m
+  history_path: data/bench/m_smoke1.json
+  variant: m_smoke1
+set: sets/m_smoke1.json
+budget:
+  max_calls: 92
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-TREE
+  tree: true
+  batch_n: 10
+  fanout: 8
+  layers: 2
+  tree_top_p: 2
+  rank: E-RRF
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed

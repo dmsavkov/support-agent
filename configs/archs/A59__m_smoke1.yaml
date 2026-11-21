@@ -1,0 +1,29 @@
+arch: A59
+parent: A72
+prediction: "Dated B-EXTRACT+B-BATCH(N=10)+B-CONSOL+B-FACTSFIRST into hybrid (A7 free-ultra\
+  \ write\u22489/Q accepted as SPEC-CHANGE). on m_smoke1 (cost evidence only; not\
+  \ 61-q)"
+data:
+  setting: m
+  history_path: data/bench/m_smoke1.json
+  variant: m_smoke1
+set: sets/m_smoke1.json
+budget:
+  max_calls: 154
+methods:
+  context: F-RETRIEVE
+  unit: A-FACT
+  write: B-EXTRACT
+  batch: true
+  batch_n: 10
+  consol: true
+  facts_first: true
+  facts_theta: 0.05
+  store: C-HYBRID
+  rank: E-RRF
+  k: 10
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed
