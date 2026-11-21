@@ -1,0 +1,57 @@
+{
+  "arms": {
+    "R0": {
+      "over_abs": {
+        "n": 2,
+        "correct": 1,
+        "wrong_answer": 0,
+        "abstained": 1
+      },
+      "abs_guard": {
+        "n": 1,
+        "correct_abstain": 0,
+        "over_answer": 1,
+        "wrong_abstain": 0
+      }
+    },
+    "R1": {
+      "over_abs": {
+        "n": 2,
+        "correct": 1,
+        "wrong_answer": 0,
+        "abstained": 1
+      },
+      "abs_guard": {
+        "n": 1,
+        "correct_abstain": 0,
+        "over_answer": 1,
+        "wrong_abstain": 0
+      }
+    }
+  },
+  "flips_vs_r0": [
+    {
+      "arm": "R1",
+      "qid": "0100672e",
+      "bucket": "over_abs",
+      "question": "How much did I spend on each coffee mug for my coworkers?",
+      "gold": "$12",
+      "r0_outcome": "correct",
+      "r0_answer": "$12",
+      "r0_correct": true,
+      "new_outcome": "correct",
+      "new_answer": "$12 per coffee mug",
+      "new_correct": true
+    }
+  ],
+  "falsifier": "no R0 OVER-ABS abstentions converted by R1 (or none in set).",
+  "falsifier_counts": {
+    "r0_abstained_in_over": 1,
+    "converted": 0,
+    "converted_correct": 0,
+    "converted_wrong": 0
+  },
+  "stage_spent": 5,
+  "smoke": true,
+  "n_items": 3
+}
