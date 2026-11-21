@@ -5,8 +5,9 @@ Intent: [`brief.md`](brief.md). Constraints: [`orchestration.md`](orchestration.
 Do not start OpenRouter calls or coder waves until P0–P2 are done and this plan is human-approved. This file is the step list. It does not change the brief.
 
 ## Freeze
-- Status: **draft — awaiting human confirmation**
-- Start commit: — (set on first execution commit after approval)
+- Status: **frozen — execution started 2026-11-21**
+- Start commit: set on the first execution commit of this stage
+- Human confirmation: chat 2026-11-21 (“that's good enough. do it.”); SPEC-CHANGE-1..4 accepted as plan defaults
 
 ## Diagnosis (checked on master `d2d0704`, 2026-11-21)
 
