@@ -4,6 +4,9 @@
 
 On the hard30 **screen** set, main-track failures are dominated by **reader** errors once evidence is in context: wave-1 deep codes are **TEMP 22 / AGG 16 / OVER-ABS 10 / STALE 7**, with assembly/retrieval (**ASM 11**) next. Wave-2 light rows (other arms' unique losses + pool120 remainder) are mostly **OVER-ABS (75/132)** and **ASM (30/132)**.
 
+
+**Vision share (wave-1):** treating TEMP/AGG/STALE/OVER-ABS/OVER-ANS/PREF/Q-MISREAD as reading, ASM as retrieval, GOLD/JUDGE as judge-gold — A72 hard30 deep codes: **9/14 reading, 5/14 ASM, 0 judge/gold**; all wave-1 rows: **61/73 reading, 11/73 ASM, 1/73 GOLD** (val40). Wave-2 light is mostly OVER-ABS/ASM on unique losses, not a new share of the A72 screen.
+
 Method-card verdicts (brief rule in `analysis/s10/verdicts.py`; mapping `artifacts/card-to-category.json` committed first):
 
 - **CONFIRMED (4):** A02, A59, A62, A81.
@@ -37,7 +40,7 @@ Wave-1 n=73; wave-2 n=132. Both-fail hard30 light-arm rows listed not coded: 231
 - Cards: **454**; deterministic (`checks/card-build.json`).
 - Mechanics: planted-bug r2 TRUSTWORTHY; clean mechanics r2 TRUSTWORTHY WITH CAVEATS — `audits/2026-11-21-audit-base-mechanics-r2.md`.
 - Quality-w1/w2: 0/10 unsupported each.
-- Results audit r1 NOT TRUSTWORTHY (mislabelled A61/A76/A77) → fixed in this revision; r2 pending.
+- Results audit r1 NOT TRUSTWORTHY (mislabelled A61/A76/A77) → fixed; **results r2 TRUSTWORTHY** (`audits/2026-11-21-audit-experiment-results-results-r2.md`). Trajectory close: ADJUST → hygiene then Dmitry.
 - S5: κ=0.723. S2: disagree_rate=0.0610.
 
 ## Verdicts (hard30 screen vs A72 `A72/20261106_100918`)

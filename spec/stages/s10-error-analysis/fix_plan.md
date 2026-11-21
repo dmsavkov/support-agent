@@ -16,7 +16,7 @@
 | D1 | 2026-11-21 | Method cards SSOT kept at `context/v3/method-cards.md` (not copied into stage) | Avoids accidental coder exposure; matches where human added the file | done (SPEC-CHANGE-1) |
 | D2 | 2026-11-21 | Canonical A72 hard30 = `20261106_100918` | G2 + explore already compare to it; twin `20261105_153035` is 0-flip | done (SPEC-CHANGE-3) |
 | D3 | 2026-11-21 | Full card JSON bodies (`artifacts/cards/`) gitignored; regenerate via `scripts/s10_build_cards.py` (~12s). Index + checks committed. | 89 MB context text; still local for coders/audits | done |
-| D4 | 2026-11-21 | S2 spot-check targets = 82 (75 discordant + 7 A72 instability). Orchestration S2 cap was 80. | Brief A5 requires the listed arms; 82 ≪ stage 300 / day 750 | open → run |
+| D4 | 2026-11-21 | S2 spot-check targets = 82 (75 discordant + 7 A72 instability). Orchestration S2 cap was 80. | Brief A5 requires the listed arms; 82 ≪ stage 300 / day 750 | done — accepted (82 calls; A5 > soft 80) |
 
 ## Audit verdicts
 
@@ -58,3 +58,6 @@
 | N1 | 2026-11-21 | P0–P1 done; 454 cards built; S2 spotcheck running (82 targets); wave1 coding batches 01–07 launched | executor | open |
 | RR1 | 2026-11-21 | Results r1 NOT TRUSTWORTHY — A61/A76/A77 mislabelled; fixed | `audits/2026-11-21-audit-experiment-results-results-r1.md` | done |
 | RR2 | 2026-11-21 | Results r2 TRUSTWORTHY — report may be written | `audits/2026-11-21-audit-experiment-results-results-r2.md` | CONFIRMED — trajectory close |
+| AV3-recode | 2026-11-21 | Card rebuild after wave1; A02 not recoded (codes used s000… headers) | mechanics-r2 NOTE | accepted caveat |
+| mech-writer-gold | 2026-11-21 | Writer/item unmarked «GOLD» MAJOR | mechanics-r2 | accepted caveat for close |
+| TRAJ | 2026-11-21 | Trajectory close ADJUST → hygiene then Dmitry | `audits/2026-11-21-audit-trajectory-close.md` | CONFIRMED hygiene done; Done#9 awaits Dmitry |
