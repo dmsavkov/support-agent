@@ -32,6 +32,9 @@
 | S6 | 2026-11-21 | card→category seed map committed before verdicts | `artifacts/card-to-category.json` | CONFIRMED |
 | QW2 | 2026-11-21 | Wave-2 quality A4 0/10 unsupported → codes countable | `audits/2026-11-21-audit-experiment-results-quality-w2.md` | CONFIRMED — proceed S5 |
 | S5 | 2026-11-21 | Second-rater κ=0.723 on 25 rows (19/25 agree); stop rule clear | `checks/second-rater-summary.json` | CONFIRMED |
+| S7 | 2026-11-21 | Card verdicts computed (CONFIRMED 4 / REFUTED 8 / MIXED 5 / …) | `artifacts/card-verdicts.json` | open — results audit pending |
+| S8 | 2026-11-21 | Human packet 20 stratified cards | `artifacts/human-packet.md` | open — awaiting Dmitry |
+| S9 | 2026-11-21 | errors-report.md drafted | `errors-report.md` | open — results+trajectory audits |
 
 ## Approvals
 
