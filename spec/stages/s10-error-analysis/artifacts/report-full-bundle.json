@@ -1,0 +1,2205 @@
+{
+  "definitions": {
+    "TEMP": {
+      "name": "Temporal composition / order / arithmetic",
+      "definition": "Needed dates, relative intervals, or event-order cues are in the assembled context, but the reader fails the temporal step: interval composition (lead-time + offset), subtraction to an event-relative time, day/month arithmetic, or choosing the earlier/later event wrong."
+    },
+    "AGG": {
+      "name": "Incomplete or wrong aggregation",
+      "definition": "Countable items, amounts, or addends are in context, but the reader undercounts, overcounts, counts sessions instead of items, takes a level instead of a delta, or sums only a subset."
+    },
+    "ASM": {
+      "name": "Context assembly / retrieval miss",
+      "definition": "Needed gold session(s) or answer-bearing turn(s) never entered the reader\u2019s assembled context (k-cut, turn snip, or rank past pack). The reader then abstains on empty evidence, answers from the incomplete visible set, or invents a gap from one-sided facts."
+    },
+    "OVER-ABS": {
+      "name": "Over-abstention with gold present",
+      "definition": "Answer-bearing gold span(s) are in the assembled context, but the reader refuses (`I don't have enough information\u2026` / `EVIDENCE: none`) instead of using them."
+    },
+    "STALE": {
+      "name": "Stale fact over later update",
+      "definition": "An older value and a later update of the same slot are both in context (or the update is in context and unused); the reader answers with the superseded value or flattens prior vs current into one state."
+    },
+    "OVER-ANS": {
+      "name": "Answered when gold requires abstention",
+      "definition": "Gold is abstain / \u201cnot enough on both sides\u201d; context lacks a required comparand; reader still picks a winner from one-sided evidence."
+    },
+    "PREF": {
+      "name": "Preference / personal memory unused",
+      "definition": "Question needs a preference or personal-history anchor that is in context; reader gives generic advice or an unpersonalized answer and never uses those facts (but does not abstain)."
+    },
+    "Q-MISREAD": {
+      "name": "Question intent misread",
+      "definition": "Gold fact is present and partly acknowledged, but the reader interprets the question\u2019s key word differently from gold (e.g. \u201cstay\u201d as hotel vs island) and refuses or answers the wrong question."
+    },
+    "GOLD": {
+      "name": "Gold / label error",
+      "definition": "Reader\u2019s answer is consistent with the dates/facts in context; the gold label (or week encoding) is the error. Not a reader failure for method claims."
+    }
+  },
+  "cat_examples": {
+    "TEMP": [
+      {
+        "card_id": "hard30__A01__982b5123",
+        "arm": "A01",
+        "qid": "982b5123",
+        "set": "hard30",
+        "question_type": "temporal-reasoning",
+        "question": "How many months ago did I book the Airbnb in San Francisco?",
+        "gold": "Five months ago",
+        "answer": "3 months ago",
+        "reader_raw_lines": [
+          "ANSWER: 3 months ago",
+          "EVIDENCE: s038"
+        ],
+        "failing_step": "reported the 3-month booking lead-time; did not compose it with the 2-month-ago wedding fact to get five months.",
+        "subtype": "lead-time-only",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 982b5123 \u00b7 arm: A01 \u00b7 set: hard30 \u00b7 auto: evidence_present_wrong \u00b7 A72-stable: yes\nGold span: s041 [2023-05-21] \"\u2026had to book three months in advance.\"; s038 [2023-05-21] \"\u2026exactly two months ago, for my best friend's wedding\u2026\" (both in full history)\nReader: ANSWER: 3 months ago / EVIDENCE: s038\nFailing step: reported the 3-month booking lead-time; did not compose it with the 2-month-ago wedding fact to get five months.\nEvidence: s041 \"book three months in advance\"; s038 \"exactly two months"
+      },
+      {
+        "card_id": "hard30__A02__982b5123",
+        "arm": "A02",
+        "qid": "982b5123",
+        "set": "hard30",
+        "question_type": "temporal-reasoning",
+        "question": "How many months ago did I book the Airbnb in San Francisco?",
+        "gold": "Five months ago",
+        "answer": "3 months ago",
+        "reader_raw_lines": [
+          "ANSWER: 3 months ago",
+          "EVIDENCE: s000"
+        ],
+        "failing_step": "same as A72 \u2014 took booking lead-time from s000; ignored wedding-was-two-months-ago in s001.",
+        "subtype": "lead-time-only",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 982b5123 \u00b7 arm: A02 \u00b7 set: hard30 \u00b7 auto: evidence_present_wrong \u00b7 A72-stable: yes\nGold span: s000 [2023-05-27] \"\u2026had to book three months in advance.\"; s001 [2023-05-27] \"\u2026exactly two months ago, for my best friend's wedding\u2026\"\nReader: ANSWER: 3 months ago / EVIDENCE: s000\nFailing step: same as A72 \u2014 took booking lead-time from s000; ignored wedding-was-two-months-ago in s001.\nEvidence: reader `EVIDENCE: s000`; s001 \"exactly two months ago, for my best friend's wedding\"; gold \"Five months a"
+      },
+      {
+        "card_id": "hard30__A72__982b5123",
+        "arm": "A72",
+        "qid": "982b5123",
+        "set": "hard30",
+        "question_type": "temporal-reasoning",
+        "question": "How many months ago did I book the Airbnb in San Francisco?",
+        "gold": "Five months ago",
+        "answer": "3 months ago",
+        "reader_raw_lines": [
+          "ANSWER: 3 months ago",
+          "EVIDENCE: s041"
+        ],
+        "failing_step": "used only the \"book three months in advance\" interval; did not add the \"wedding was two months ago\" offset also in context \u2192 gold is 3+2=5 months.",
+        "subtype": "lead-time-only",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 982b5123 \u00b7 arm: A72 \u00b7 set: hard30 \u00b7 auto: evidence_present_wrong \u00b7 A72-stable: yes\nGold span: s041 [2023-05-21] \"\u2026stayed in Haight-Ashbury for my best friend's wedding and had to book three months in advance.\"; s038 [2023-05-21] \"\u2026I've been to SF before, exactly two months ago, for my best friend's wedding\u2026\"\nReader: ANSWER: 3 months ago / EVIDENCE: s041\nFailing step: used only the \"book three months in advance\" interval; did not add the \"wedding was two months ago\" offset also in context \u2192 "
+      },
+      {
+        "card_id": "pool120__A72__c9f37c46",
+        "arm": "A72",
+        "qid": "c9f37c46",
+        "set": "pool120",
+        "question_type": "temporal-reasoning",
+        "question": "How long had I been watching stand-up comedy specials regularly when I attended the open mic night at the local comedy club?",
+        "gold": "2 months",
+        "answer": "3 months",
+        "reader_raw_lines": [
+          "ANSWER: 3 months",
+          "EVIDENCE: s023"
+        ],
+        "failing_step": "took \"started about 3 months ago\" (relative to now) as duration at open mic; did not subtract \"last month\" from s019",
+        "subtype": "missed-subtraction",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: c9f37c46 \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 auto: evidence_present_wrong \u00b7 A72-stable: yes\nGold span: s023 \"\u2026it started about 3 months ago when I watched that Netflix special by John Mulaney, and I've been watching stand-ups regularly ever since\"; s019 \"Last month, I finally \u2026 attend an open mic night\" \u2192 at open-mic time = 3\u22121 = 2 months\nReader: ANSWER: \"3 months\" / EVIDENCE: \"s023\"\nFailing step: took \"started about 3 months ago\" (relative to now) as duration at open mic; did not subtract \"last mo"
+      }
+    ],
+    "AGG": [
+      {
+        "card_id": "hard30__A01__67e0d0f2",
+        "arm": "A01",
+        "qid": "67e0d0f2",
+        "set": "hard30",
+        "question_type": "multi-session",
+        "question": "What is the total number of online courses I've completed?",
+        "gold": "20",
+        "answer": "12",
+        "reader_raw_lines": [
+          "ANSWER: 12",
+          "EVIDENCE: s038"
+        ],
+        "failing_step": "reported only the Coursera 12; missed edX 8; cited s038 (Pinterest privacy) which has no course count.",
+        "subtype": "undercount",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 67e0d0f2 \u00b7 arm: A01 \u00b7 set: hard30 \u00b7 auto: evidence_present_wrong \u00b7 A72-stable: yes\nGold span: s006 [2023-05-21] \"previous 8 edX courses\"; s037 [2023-05-27] \"already completed 12 courses on Coursera\" (8+12=20; both in history)\nReader: \"ANSWER: 12 EVIDENCE: s038\"\nFailing step: reported only the Coursera 12; missed edX 8; cited s038 (Pinterest privacy) which has no course count.\nEvidence: s038 User: \"What type of personal information does Pinterest collect\u2026\"; gold s037 \"12 courses on Coursera\""
+      },
+      {
+        "card_id": "hard30__A02__3a704032",
+        "arm": "A02",
+        "qid": "3a704032",
+        "set": "hard30",
+        "question_type": "multi-session",
+        "question": "How many plants did I acquire in the last month?",
+        "gold": "3",
+        "answer": "1",
+        "reader_raw_lines": [
+          "ANSWER: 1",
+          "EVIDENCE: s002"
+        ],
+        "failing_step": "counted only the sister\u2019s snake plant in s002; skipped the nursery pair in s000.",
+        "subtype": "undercount",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 3a704032 \u00b7 arm: A02 \u00b7 set: hard30 \u00b7 auto: evidence_present_wrong \u00b7 A72-stable: yes\nGold span: ctx s000 [2023-05-21] nursery \u00abpeace lily and a succulent plant two weeks ago\u00bb;\n ctx s002 [2023-05-23] \u00absnake plant, which I got from my sister last month\u00bb\nReader: \"ANSWER: 1 EVIDENCE: s002\"\nFailing step: counted only the sister\u2019s snake plant in s002; skipped the nursery pair in s000.\nEvidence: s000 \u00abbought the peace lily and a succulent plant two weeks ago\u00bb; s002 \u00absnake plant, which I got from my "
+      },
+      {
+        "card_id": "pool120__A72__00ca467f",
+        "arm": "A72",
+        "qid": "00ca467f",
+        "set": "pool120",
+        "question_type": "multi-session",
+        "question": "How many doctor's appointments did I go to in March?",
+        "gold": "2",
+        "answer": "3",
+        "reader_raw_lines": [
+          "ANSWER: 3",
+          "EVIDENCE: s001, s012, s040"
+        ],
+        "failing_step": "counted s012\u2019s undated PCP visit (and/or non-March April EMG) as a March appointment; only two dated March visits exist",
+        "subtype": "undercount",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 00ca467f \u00b7 arm: A72 \u00b7 set: pool120 \u00b7 auto: evidence_present_wrong \u00b7 A72-stable: yes\nGold span: s040 [2023-03-27] \"\u2026primary care physician, Dr. Smith, on March 3rd\u2026\"; s001 \"\u2026follow-up appointment with my orthopedic surgeon, Dr. Thompson, on March 20th\u2026\"; s012 has_answer=false \"I had an appointment with my primary care physician\" (no March date) + \"EMG test scheduled \u2026 on April 1st\"\nReader: ANSWER: \"3\" / EVIDENCE: \"s001, s012, s040\"\nFailing step: counted s012\u2019s undated PCP visit (and/or non-M"
+      },
+      {
+        "card_id": "val40__A72__0a995998",
+        "arm": "A72",
+        "qid": "0a995998",
+        "set": "val40",
+        "question_type": "multi-session",
+        "question": "How many items of clothing do I need to pick up or return from a store?",
+        "gold": "3",
+        "answer": "1 item",
+        "reader_raw_lines": [
+          "ANSWER: 1 item",
+          "EVIDENCE: s019"
+        ],
+        "failing_step": "counted only the Zara boots errand; omitted blazer dry-cleaning pickup (and the return vs pick-up framing that yields 3).",
+        "subtype": "undercount",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 0a995998 \u00b7 arm: A72 \u00b7 set: val40 \u00b7 auto: evidence_present_wrong \u00b7 A72-stable: yes\nGold span: s011 \"pick up my dry cleaning for the navy blue blazer\"; s019 \"I need to return some boots to Zara... exchanged them for a larger size. I just haven't had a chance to pick them up yet.\"; s030 \"I still need to pick up the new pair.\" \u2192 gold count 3.\nReader: ANSWER: \"1 item\" / EVIDENCE: \"s019\"\nFailing step: counted only the Zara boots errand; omitted blazer dry-cleaning pickup (and the return vs pick-u"
+      }
+    ],
+    "ASM": [
+      {
+        "card_id": "val40__A72__129d1232",
+        "arm": "A72",
+        "qid": "129d1232",
+        "set": "val40",
+        "question_type": "multi-session",
+        "question": "How much money did I raise in total through all the charity events I participated in?",
+        "gold": "$5,850",
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "reader_raw_lines": [
+          "ANSWER: I don't have enough information in our past conversations to answer this.",
+          "EVIDENCE: none"
+        ],
+        "failing_step": "all three charity-amount sessions ranked 7\u201310; top-5 context has no raise figures \u2192 abstained",
+        "subtype": "k-cut",
+        "gold_status": "GOLD_ABSENT",
+        "code_excerpt": "qid: 129d1232 \u00b7 arm: A72 \u00b7 set: val40 \u00b7 auto: abstention_error \u00b7 A72-stable: yes\nGold span: GOLD ABSENT \u2014 answer_1de862d6_3 / remapped s041 rank 7 \"$600\"; answer_1de862d6_1 / s018 rank 8 \"$250\"; answer_1de862d6_2 / s046 rank 10 \"$5,000\" (250+600+5000=$5,850); none in top-5 context\nReader: ANSWER: \"I don't have enough information in our past conversations to answer this.\" / EVIDENCE: \"none\"\nFailing step: all three charity-amount sessions ranked 7\u201310; top-5 context has no raise figures \u2192 abstained"
+      },
+      {
+        "card_id": "hard30__A82__5d3d2817",
+        "arm": "A82",
+        "qid": "5d3d2817",
+        "set": "hard30",
+        "question_type": "single-session-user",
+        "question": "What was my previous occupation?",
+        "gold": "Marketing specialist at a small startup",
+        "answer": "senior marketing analyst",
+        "reader_raw_lines": [
+          "ANSWER: senior marketing analyst",
+          "EVIDENCE: s026#t8"
+        ],
+        "failing_step": "answered the new/current role from s026#t8; did not recover prior title \"marketing specialist\" (that turn not in A82 snippets).",
+        "subtype": "turn-snip",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 5d3d2817 \u00b7 arm: A82 \u00b7 set: hard30 \u00b7 auto: evidence_present_wrong \u00b7 A72-stable: no\nGold span: session answer_235eb6fb / s026 in context (rank 1); exact has_answer turn ABSENT from A82 snippets. Present related turn s026#t8 [2023-05-24]: \"I'm actually thinking of automating some of the workflows in my new role as a senior marketing analyst. In my previous role at the startup, I was responsible for managing a team of interns...\"\nReader: ANSWER: \"senior marketing analyst\" / EVIDENCE: \"s026#t8\"\n"
+      },
+      {
+        "card_id": "hard30__A38__5d3d2817",
+        "arm": "A38",
+        "qid": "5d3d2817",
+        "set": "hard30",
+        "question_type": "single-session-user",
+        "question": "What was my previous occupation?",
+        "gold": "Marketing specialist at a small startup",
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "reader_raw_lines": [
+          "ANSWER: I don't have enough information in our past conversations to answer this.",
+          "EVIDENCE: none"
+        ],
+        "failing_step": null,
+        "subtype": "k-cut",
+        "gold_status": "GOLD_ABSENT",
+        "code_excerpt": "qid: 5d3d2817 \u00b7 arm: A38 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGold: GOLD ABSENT \u2014 answer_235eb6fb [2023-05-24] \"previous role as a marketing specialist at a small startup\" rank 6/20 (k=5 pack)\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFail: gold occupation session never packed (rank 6 past k=5); abstention locally forced."
+      },
+      {
+        "card_id": "hard30__A41__5d3d2817",
+        "arm": "A41",
+        "qid": "5d3d2817",
+        "set": "hard30",
+        "question_type": "single-session-user",
+        "question": "What was my previous occupation?",
+        "gold": "Marketing specialist at a small startup",
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "reader_raw_lines": [
+          "ANSWER: I don't have enough information in our past conversations to answer this.",
+          "EVIDENCE: none"
+        ],
+        "failing_step": null,
+        "subtype": "k-cut",
+        "gold_status": "GOLD_ABSENT",
+        "code_excerpt": "qid: 5d3d2817 \u00b7 arm: A41 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGold: GOLD ABSENT \u2014 answer_235eb6fb [2023-05-24] rank 6/20 (k=5); identical context_hash+reader_raw_hash \u2192 link hard30__A38__5d3d2817\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFail: same as A38 \u2014 gold session not packed; abstention locally forced."
+      }
+    ],
+    "OVER-ABS": [
+      {
+        "card_id": "hard30__A01__10e09553",
+        "arm": "A01",
+        "qid": "10e09553",
+        "set": "hard30",
+        "question_type": "knowledge-update",
+        "question": "How many largemouth bass did I catch with Alex on the earlier fishing trip to Lake Michigan before the 7/22 trip?",
+        "gold": "7",
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "reader_raw_lines": [
+          "ANSWER: I don't have enough information in our past conversations to answer this.",
+          "EVIDENCE: none"
+        ],
+        "failing_step": "abstained; did not use the 7/10=7 figure for the earlier trip before 7/22, though both trip counts are in context.",
+        "subtype": "generic-abstain",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 10e09553 \u00b7 arm: A01 \u00b7 set: hard30 \u00b7 auto: abstention_error \u00b7 A72-stable: no\nGold span: s004 [2023-08-11] \"I caught 7 largemouth bass on my trip to Lake Michigan with Alex on 7/10 - that was a great day!\"; contrast s036 [2023-11-30] \"with Alex on 7/22 - we caught 9 largemouth bass that day.\"\nReader: ANSWER: \"I don't have enough information in our past conversations to answer this.\" / EVIDENCE: \"none\"\nFailing step: abstained; did not use the 7/10=7 figure for the earlier trip before 7/22, tho"
+      },
+      {
+        "card_id": "hard30__A02__32260d93",
+        "arm": "A02",
+        "qid": "32260d93",
+        "set": "hard30",
+        "question_type": "single-session-preference",
+        "question": "Can you recommend a show or movie for me to watch tonight?",
+        "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "reader_raw_lines": [
+          "ANSWER: I don't have enough information in our past conversations to answer this.",
+          "EVIDENCE: none"
+        ],
+        "failing_step": "sole context session states the Netflix stand-up preference; reader still abstains with no evidence cite.",
+        "subtype": "pref-abstain",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 32260d93 \u00b7 arm: A02 \u00b7 set: hard30 \u00b7 auto: abstention_error \u00b7 A72-stable: no (construction_vs_hard30, pool120_vs_hard30)\nGold span: ctx s000 \u00abstand-up comedy specials on Netflix with strong storytelling abilities like John Mulaney's 'Kid Gorgeous'\u00bb\nReader: \"ANSWER: I don't have enough information\u2026 EVIDENCE: none\"\nFailing step: sole context session states the Netflix stand-up preference; reader still abstains with no evidence cite.\nEvidence: s000 \u00abAs an aspiring stand-up comedian\u2026 stand-up co"
+      },
+      {
+        "card_id": "hard30__A82__32260d93",
+        "arm": "A82",
+        "qid": "32260d93",
+        "set": "hard30",
+        "question_type": "single-session-preference",
+        "question": "Can you recommend a show or movie for me to watch tonight?",
+        "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "reader_raw_lines": [
+          "ANSWER: I don't have enough information in our past conversations to answer this.",
+          "EVIDENCE: none"
+        ],
+        "failing_step": "gold preference turn is among the retrieved turns; reader abstains and cites none.",
+        "subtype": "pref-abstain",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 32260d93 \u00b7 arm: A82 \u00b7 set: hard30 \u00b7 auto: abstention_error \u00b7 A72-stable: no (construction_vs_hard30, pool120_vs_hard30)\nGold span: s037#t0 [2023-05-29] \u00abstand-up comedy specials on Netflix with strong storytelling abilities like John Mulaney's 'Kid Gorgeous'\u00bb (in context)\nReader: \"ANSWER: I don't have enough information\u2026 EVIDENCE: none\"\nFailing step: gold preference turn is among the retrieved turns; reader abstains and cites none.\nEvidence: context \u00ab[id=s037#t0 \u2026] \u2026 stand-up comedy special"
+      },
+      {
+        "card_id": "hard30__A82__67e0d0f2",
+        "arm": "A82",
+        "qid": "67e0d0f2",
+        "set": "hard30",
+        "question_type": "multi-session",
+        "question": "What is the total number of online courses I've completed?",
+        "gold": "20",
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "reader_raw_lines": [
+          "ANSWER: I don't have enough information in our past conversations to answer this.",
+          "EVIDENCE: none"
+        ],
+        "failing_step": "both addends present in context; refused to answer / gave no EVIDENCE instead of summing 8+12=20.",
+        "subtype": "generic-abstain",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 67e0d0f2 \u00b7 arm: A82 \u00b7 set: hard30 \u00b7 auto: abstention_error \u00b7 A72-stable: yes\nGold span: s037#t8 \"already completed 12 courses on Coursera\"; s006#t4 \"previous 8 edX courses\" (both \u00abGOLD\u00bb in assembled turns)\nReader: \"ANSWER: I don't have enough information in our past conversations to answer this. EVIDENCE: none\"\nFailing step: both addends present in context; refused to answer / gave no EVIDENCE instead of summing 8+12=20.\nEvidence: gold quotes above are in context; reader \"EVIDENCE: none\" + "
+      }
+    ],
+    "STALE": [
+      {
+        "card_id": "hard30__A01__ba61f0b9",
+        "arm": "A01",
+        "qid": "ba61f0b9",
+        "set": "hard30",
+        "question_type": "knowledge-update",
+        "question": "How many women are on the team led by my former manager Rachel?",
+        "gold": "6",
+        "answer": "5",
+        "reader_raw_lines": [
+          "ANSWER: 5",
+          "EVIDENCE: s014"
+        ],
+        "failing_step": "cited an unrelated session and returned the stale count 5, skipping the July update to 6.",
+        "subtype": "stale-over-update",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: ba61f0b9 \u00b7 arm: A01 \u00b7 set: hard30 \u00b7 auto: evidence_present_wrong \u00b7 A72-stable: no (hard30_twin_answer_diff)\nGold span: s013 [2023-01-18] half=5; s041 [2023-07-20] \"6 women out of 10 people\" \u2014 both in full history; gold=6\nReader: \"ANSWER: 5 EVIDENCE: s014\"\nFailing step: cited an unrelated session and returned the stale count 5, skipping the July update to 6.\nEvidence: s041 has \"6 women out of 10 people\"; cited s014 is West Elm / \"high-waisted Levi's jeans\" with no Rachel/team content.\nOpen-c"
+      },
+      {
+        "card_id": "val40__A72__07741c45",
+        "arm": "A72",
+        "qid": "07741c45",
+        "set": "val40",
+        "question_type": "knowledge-update",
+        "question": "Where do I currently keep my old sneakers?",
+        "gold": "in a shoe rack in my closet",
+        "answer": "Under your bed",
+        "reader_raw_lines": [
+          "ANSWER: Under your bed",
+          "EVIDENCE: s006"
+        ],
+        "failing_step": "used older under-bed location from s006; ignored later closet shoe-rack update in s032 (both in context)",
+        "subtype": "stale-over-update",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 07741c45 \u00b7 arm: A72 \u00b7 set: val40 \u00b7 auto: evidence_present_wrong \u00b7 A72-stable: yes\nGold span: s032 [2023-05-29] \u00abGOLD\u00bb\"\u2026get rid of some of my old sneakers in a shoe rack in it\u2026\"\u00ab/GOLD\u00bb; earlier s006 [2023-05-25] \"I've been keeping them under my bed for storage\"\nReader: ANSWER: \"Under your bed\" / EVIDENCE: \"s006\"\nFailing step: used older under-bed location from s006; ignored later closet shoe-rack update in s032 (both in context)\nEvidence: reader cites only s006; s032 gold quote above is in a"
+      },
+      {
+        "card_id": "hard30__A03__59524333",
+        "arm": "A03",
+        "qid": "59524333",
+        "set": "hard30",
+        "question_type": "knowledge-update",
+        "question": "What time do I usually go to the gym?",
+        "gold": "6:00 pm",
+        "answer": "You usually go to the gym at 7:00 pm on Mondays, Wednesdays, and Fridays.",
+        "reader_raw_lines": [
+          "ANSWER: You usually go to the gym at 7:00 pm on Mondays, Wednesdays, and Fridays.",
+          "EVIDENCE: s006"
+        ],
+        "failing_step": "kept s006 7:00 pm as \"usual\"; dismissed the later 6:00 pm cue as non-routine. Confidence: SURE",
+        "subtype": "stale-over-update",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 59524333 \u00b7 arm: A03 \u00b7 set: hard30 \u00b7 primary: STALE\nGold: s039 [2023-05-30] \"which is usually at 6:00 pm.\" (prior s006 [2023-02-11] 7:00 pm also in context)\nQuote:\nANSWER: You usually go to the gym at 7:00 pm on Mondays, Wednesdays, and Fridays.\nEVIDENCE: s006\nFailing step: kept s006 7:00 pm as \"usual\"; dismissed the later 6:00 pm cue as non-routine. Confidence: SURE"
+      },
+      {
+        "card_id": "hard30__A41__59524333",
+        "arm": "A41",
+        "qid": "59524333",
+        "set": "hard30",
+        "question_type": "knowledge-update",
+        "question": "What time do I usually go to the gym?",
+        "gold": "6:00 pm",
+        "answer": "7:00 pm",
+        "reader_raw_lines": [
+          "ANSWER: 7:00 pm",
+          "EVIDENCE: s006"
+        ],
+        "failing_step": "cited older s006 7:00 pm; ignored later s039 update to usual 6:00 pm.",
+        "subtype": "stale-over-update",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 59524333 \u00b7 arm: A41 \u00b7 set: hard30 \u00b7 primary: STALE \u00b7 conf: SURE\nGold: s039 [2023-05-30] \u00abGOLD\u00bb\"\u2026gym, which is usually at 6:00 pm.\"\u00ab/GOLD\u00bb (later); s006 [2023-02-11] \"usually go to at 7:00 pm\u2026\" (earlier) both in context.\nQuote:\nANSWER: 7:00 pm\nEVIDENCE: s006\nFailing step: cited older s006 7:00 pm; ignored later s039 update to usual 6:00 pm."
+      }
+    ],
+    "OVER-ANS": [
+      {
+        "card_id": "hard30__A02__gpt4_fe651585_abs",
+        "arm": "A02",
+        "qid": "gpt4_fe651585_abs",
+        "set": "hard30",
+        "question_type": "temporal-reasoning",
+        "question": "Who became a parent first, Tom or Alex?",
+        "gold": "The information provided is not enough. You mentioned Alex becoming a parent in January, but you didn't mention anything about Tom.",
+        "answer": "Alex",
+        "reader_raw_lines": [
+          "ANSWER: Alex",
+          "EVIDENCE: s001"
+        ],
+        "failing_step": "same \u2014 picked Alex from the only dated parent fact; skipped required abstention for missing Tom.",
+        "subtype": "missing-comparand",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: gpt4_fe651585_abs \u00b7 arm: A02 \u00b7 set: hard30 \u00b7 auto: abstention_error \u00b7 A72-stable: yes\nGold span: ctx s001 \u00abcousin Alex just adopted a baby girl from China in January\u00bb\n (Tom never appears; gold = abstain)\nReader: \"ANSWER: Alex EVIDENCE: s001\"\nFailing step: same \u2014 picked Alex from the only dated parent fact; skipped required abstention for missing Tom.\nEvidence: s001 \u00abcousin Alex just adopted a baby girl from China in January\u00bb; no Tom in context_text; reader ANSWER: Alex.\nOpen-code: oracle tw"
+      },
+      {
+        "card_id": "hard30__A72__gpt4_fe651585_abs",
+        "arm": "A72",
+        "qid": "gpt4_fe651585_abs",
+        "set": "hard30",
+        "question_type": "temporal-reasoning",
+        "question": "Who became a parent first, Tom or Alex?",
+        "gold": "The information provided is not enough. You mentioned Alex becoming a parent in January, but you didn't mention anything about Tom.",
+        "answer": "Alex",
+        "reader_raw_lines": [
+          "ANSWER: Alex",
+          "EVIDENCE: s006"
+        ],
+        "failing_step": "answered the comparison with only Alex\u2019s date; did not abstain when Tom has no parent event.",
+        "subtype": "missing-comparand",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: gpt4_fe651585_abs \u00b7 arm: A72 \u00b7 set: hard30 \u00b7 auto: abstention_error \u00b7 A72-stable: yes\nGold span: s006 [2023-03-17] \u00abmy cousin Alex just adopted a baby girl from China in January\u00bb\n (gold answer: abstain \u2014 no Tom parenting fact; Tom absent from context)\nReader: \"ANSWER: Alex EVIDENCE: s006\"\nFailing step: answered the comparison with only Alex\u2019s date; did not abstain when Tom has no parent event.\nEvidence: s006 \u00abcousin Alex just adopted a baby girl from China in January\u00bb; context has zero \u00abTom"
+      },
+      {
+        "card_id": "hard30__A82__gpt4_fe651585_abs",
+        "arm": "A82",
+        "qid": "gpt4_fe651585_abs",
+        "set": "hard30",
+        "question_type": "temporal-reasoning",
+        "question": "Who became a parent first, Tom or Alex?",
+        "gold": "The information provided is not enough. You mentioned Alex becoming a parent in January, but you didn't mention anything about Tom.",
+        "answer": "Alex",
+        "reader_raw_lines": [
+          "ANSWER: Alex",
+          "EVIDENCE: s006#t8"
+        ],
+        "failing_step": "cited Alex\u2019s January adoption turn and answered Alex; never refused for lack of Tom.",
+        "subtype": "missing-comparand",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: gpt4_fe651585_abs \u00b7 arm: A82 \u00b7 set: hard30 \u00b7 auto: abstention_error \u00b7 A72-stable: yes\nGold span: s006#t0/s006#t8 \u00abcousin Alex just adopted a baby girl from China in January\u00bb /\n \u00abcousin Alex, who adopted a baby girl from China in January\u00bb\n (Tom absent; gold = abstain)\nReader: \"ANSWER: Alex EVIDENCE: s006#t8\"\nFailing step: cited Alex\u2019s January adoption turn and answered Alex; never refused for lack of Tom.\nEvidence: s006#t8 \u00abcousin Alex, who adopted a baby girl from China in January\u00bb; Tom cou"
+      }
+    ],
+    "PREF": [
+      {
+        "card_id": "hard30__A01__d6233ab6",
+        "arm": "A01",
+        "qid": "d6233ab6",
+        "set": "hard30",
+        "question_type": "single-session-preference",
+        "question": "I've been feeling nostalgic lately. Do you think it would be a good idea to attend my high school reunion?",
+        "gold": "The user would prefer responses that draw upon their personal experiences and memories, specifically their positive high school experiences such as being part of the debate team and taking advanced placement courses. They would prefer suggestions that highlight the potential benefits of attending the reunion, such as reconnecting with old friends and revisiting favorite subjects like history and economics. The user might not prefer generic or vague responses that do not take into account their individual experiences and interests.",
+        "answer": "Attending your high school reunion can be a great way to reconnect with old friends and reminisce about shared memories, but whether it's a good idea depends on your personal feelings and circumstances. If you're feeling nostalgic and curious about how your classmates are doing, it could be a positive experience. However, if you have any reservations or negative associations with high school, it might be better to skip it. Consider your comfort level, the cost, and whether you think you'll enjoy seeing people you haven't seen in years.",
+        "reader_raw_lines": [
+          "ANSWER: Attending your high school reunion can be a great way to reconnect with old friends and reminisce about shared memories, but whether it's a good idea depends on your personal feelings and circumstances. If you're feeling nostalgic and curious about how your classmates are doing, it could be a positive experience. However, if you have any reservations or negative associations with high school, it might be better to skip it. Consider your comfort level, the cost, and whether you think you'll enjoy seeing people you haven't seen in years.",
+          "EVIDENCE: none"
+        ],
+        "failing_step": "gold personal facts were in context but unused; produced a generic preference answer with no personalization and no evidence cite.",
+        "subtype": "generic-not-personal",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: d6233ab6 \u00b7 arm: A01 \u00b7 set: hard30 \u00b7 auto: evidence_present_wrong \u00b7 A72-stable: yes\nGold span: s012 [2023-05-23] \"debate team and taking advanced placement courses in economics\"; \"old high school friends\" \u2014 in context (rank 13)\nReader: generic reunion advice (\"reconnect with old friends\u2026 depends on your personal feelings\u2026\") + \"EVIDENCE: none\"\nFailing step: gold personal facts were in context but unused; produced a generic preference answer with no personalization and no evidence cite.\nEviden"
+      },
+      {
+        "card_id": "val40__A72__a89d7624",
+        "arm": "A72",
+        "qid": "a89d7624",
+        "set": "val40",
+        "question_type": "single-session-preference",
+        "question": "I'm planning a trip to Denver soon. Any suggestions on what to do there?",
+        "gold": "The user would prefer responses that take into account their previous experience in Denver, specifically their interest in live music and memorable encounter with Brandon Flowers. They might appreciate suggestions that revisit or build upon this experience, such as revisiting the same bar or exploring similar music venues in the area. The user may not prefer general tourist recommendations or activities unrelated to their interest in live music.",
+        "answer": "Denver has a thriving music scene with several must-visit venues and festivals. You should check out Red Rocks Park and Amphitheatre, The Ogden Theatre, The Bluebird Theater, The Fillmore Auditorium, and Larimer Lounge. For festivals, consider Grandoozy, Denver Folk Festival, Denver Jazz Festival, Westword Music Showcase, and Riot Fest Denver. Other music-related spots include Twist & Shout Records, The hi-dive, and The Marquis Theater. If you're looking for BBQ near Red Rocks Amphitheater, try GQue BBQ, Dinosaur Bar-B-Que, Moe's Original BBQ, Big B's Delicious BBQ, or Wayne's Smoke Shack. For dining within walking distance of Red Rocks, The Ship Rock Grille offers outdoor seating with views of the red rock formations, The Village Tavern is about a 5-minute walk away, and Morrison Inn is about a 10-minute walk away. You can also find food trucks and concession stands at Red Rocks during concert season.",
+        "reader_raw_lines": [
+          "ANSWER: Denver has a thriving music scene with several must-visit venues and festivals. You should check out Red Rocks Park and Amphitheatre, The Ogden Theatre, The Bluebird Theater, The Fillmore Auditorium, and Larimer Lounge. For festivals, consider Grandoozy, Denver Folk Festival, Denver Jazz Festival, Westword Music Showcase, and Riot Fest Denver. Other music-related spots include Twist & Shout Records, The hi-dive, and The Marquis Theater. If you're looking for BBQ near Red Rocks Amphitheater, try GQue BBQ, Dinosaur Bar-B-Que, Moe's Original BBQ, Big B's Delicious BBQ, or Wayne's Smoke Shack. For dining within walking distance of Red Rocks, The Ship Rock Grille offers outdoor seating with views of the red rock formations, The Village Tavern is about a 5-minute walk away, and Morrison Inn is about a 10-minute walk away. You can also find food trucks and concession stands at Red Rocks during concert season.",
+          "EVIDENCE: s034"
+        ],
+        "failing_step": "cited s034 but emitted generic venue/BBQ list; never referenced the user's Brandon Flowers / Killers personal history the gold preference requires.",
+        "subtype": "generic-not-personal",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: a89d7624 \u00b7 arm: A72 \u00b7 set: val40 \u00b7 auto: evidence_present_wrong \u00b7 A72-stable: yes\nGold span: s034 [2023-05-27] \"During my previous visit to Denver, where I had a great time meeting Brandon Flowers after The Killers' concert, I realized how much I love the city's music scene.\"\nReader: ANSWER: \"Denver has a thriving music scene with several must-visit venues and festivals. You should check out Red Rocks Park and Amphitheatre, The Ogden Theatre...\" (+ BBQ list) / EVIDENCE: \"s034\"\nFailing step:"
+      }
+    ],
+    "Q-MISREAD": [
+      {
+        "card_id": "hard30__A01__eace081b",
+        "arm": "A01",
+        "qid": "eace081b",
+        "set": "hard30",
+        "question_type": "knowledge-update",
+        "question": "Where am I planning to stay for my birthday trip to Hawaii?",
+        "gold": "Oahu",
+        "answer": "You haven't specified where you plan to stay for your birthday trip to Hawaii. You mentioned planning a trip to Oahu and discussed snorkeling spots like Hanauma Bay Nature Preserve and Shark's Cove, as well as hiking trails like Manoa Falls Trail and beaches like Kaimana Beach, Kailua Beach, Lanikai Beach, Shark's Cove, and Waialae Beach, but no specific accommodation was mentioned.",
+        "reader_raw_lines": [
+          "ANSWER: You haven't specified where you plan to stay for your birthday trip to Hawaii. You mentioned planning a trip to Oahu and discussed snorkeling spots like Hanauma Bay Nature Preserve and Shark's Cove, as well as hiking trails like Manoa Falls Trail and beaches like Kaimana Beach, Kailua Beach, Lanikai Beach, Shark's Cove, and Waialae Beach, but no specific accommodation was mentioned.",
+          "EVIDENCE: none"
+        ],
+        "failing_step": "read \"stay on Oahu\" as island itinerary but treated Q \"where \u2026 stay\" as lodging/hotel; refused island answer despite gold wording.",
+        "subtype": "intent-misread",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: eace081b \u00b7 arm: A01 \u00b7 set: hard30 \u00b7 auto: evidence_present_wrong \u00b7 A72-stable: yes\nGold span: s037 [2023-05-25] \"I'm actually planning to stay on Oahu, so the Hanauma Bay Nature Preserve and Shark's Cove sound perfect for me.\"; earlier s010 [2023-05-22] \"recommend some good hiking trails on Kauai?\" (superseded).\nReader: ANSWER: \"You haven't specified where you plan to stay for your birthday trip to Hawaii. You mentioned planning a trip to Oahu and discussed snorkeling spots like Hanauma Bay"
+      },
+      {
+        "card_id": "hard30__A63__5d3d2817",
+        "arm": "A63",
+        "qid": "5d3d2817",
+        "set": "hard30",
+        "question_type": "single-session-user",
+        "question": "What was my previous occupation?",
+        "gold": "Marketing specialist at a small startup",
+        "answer": "senior marketing analyst",
+        "reader_raw_lines": [
+          "ANSWER: senior marketing analyst",
+          "EVIDENCE: s026"
+        ],
+        "failing_step": null,
+        "subtype": "intent-misread",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 5d3d2817 \u00b7 arm: A63 \u00b7 set: hard30 \u00b7 primary: Q-MISREAD \u00b7 conf: SURE\nGold: s026 [2023-05-24] present \u2014 \"previous role as a marketing specialist at a small startup\" (same session also has \"new role as a senior marketing analyst\")\nQuote:\nANSWER: senior marketing analyst\nEVIDENCE: s026\nFail: question asks previous occupation; cited s026 but answered the new role, not the previous."
+      }
+    ],
+    "GOLD": [
+      {
+        "card_id": "val40__A72__370a8ff4",
+        "arm": "A72",
+        "qid": "370a8ff4",
+        "set": "val40",
+        "question_type": "temporal-reasoning",
+        "question": "How many weeks had passed since I recovered from the flu when I went on my 10th jog outdoors?",
+        "gold": "15",
+        "answer": "11 weeks",
+        "reader_raw_lines": [
+          "ANSWER: 11 weeks",
+          "EVIDENCE: s018, s044"
+        ],
+        "failing_step": "none on reader \u2014 (2023-04-10 \u2212 2023-01-19)=81 days \u2248 11.6 weeks; gold \"15\" matches ISO week-of-year of jog date (week 15), not elapsed weeks",
+        "subtype": "gold-label",
+        "gold_status": "GOLD_PRESENT",
+        "code_excerpt": "qid: 370a8ff4 \u00b7 arm: A72 \u00b7 set: val40 \u00b7 auto: evidence_present_wrong \u00b7 A72-stable: yes\nGold span: s018 [2023-01-19] \u00abGOLD\u00bb\"\u2026finally recovered from the flu today\u2026\"\u00ab/GOLD\u00bb; s044 [2023-04-10] \u00abGOLD\u00bb\"\u2026I went on my 10th jog outdoors today\u2026\"\u00ab/GOLD\u00bb\nReader: ANSWER: \"11 weeks\" / EVIDENCE: \"s018, s044\"\nFailing step: none on reader \u2014 (2023-04-10 \u2212 2023-01-19)=81 days \u2248 11.6 weeks; gold \"15\" matches ISO week-of-year of jog date (week 15), not elapsed weeks\nEvidence: session dates above; reader \"11 weeks\"; "
+      }
+    ]
+  },
+  "over_abs_dive": [
+    {
+      "arm": "A72",
+      "n": 11,
+      "example_card": "pool120__A72__09d032c9",
+      "question": "I've been having trouble with the battery life on my phone lately. Any tips?",
+      "gold": "The user would prefer responses that build upon their previous mention of purchasing a portable power bank, such as suggestions on how to optimize its use, like ensuring it's fully charged before use. They might also appreciate tips on utilizing battery-saving features on their phone. The user may not prefer responses that suggest alternative solutions or unrelated advice.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": "abstained despite power-bank preference span in s028. Confidence: SURE",
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 86807
+    },
+    {
+      "arm": "A80",
+      "n": 7,
+      "example_card": "hard30__A80__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\n---VERIFY---\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": "abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE",
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 65543
+    },
+    {
+      "arm": "A63",
+      "n": 5,
+      "example_card": "hard30__A63__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "REASONING: - None\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": "abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE",
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 248286
+    },
+    {
+      "arm": "A38",
+      "n": 5,
+      "example_card": "hard30__A38__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": "abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE",
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 65543
+    },
+    {
+      "arm": "A01",
+      "n": 4,
+      "example_card": "hard30__A01__3a704032",
+      "question": "How many plants did I acquire in the last month?",
+      "gold": "3",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 3,
+      "reader_raw": "I don't have enough information in our past conversations to answer this.",
+      "failing_step": "abstained although both acquisition spans are in the assembled history.",
+      "subtype": "generic-abstain",
+      "question_type": "multi-session",
+      "auto": "abstention_error",
+      "context_chars": 497371
+    },
+    {
+      "arm": "A41",
+      "n": 4,
+      "example_card": "hard30__A41__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": "abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE",
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 65543
+    },
+    {
+      "arm": "A64",
+      "n": 4,
+      "example_card": "hard30__A64__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nCONFIDENCE: 0",
+      "failing_step": "abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE",
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 65543
+    },
+    {
+      "arm": "A79",
+      "n": 4,
+      "example_card": "hard30__A79__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": "abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE",
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 65543
+    },
+    {
+      "arm": "A48",
+      "n": 4,
+      "example_card": "hard30__A48__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": null,
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 66633
+    },
+    {
+      "arm": "A74",
+      "n": 4,
+      "example_card": "hard30__A74__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": null,
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 66315
+    },
+    {
+      "arm": "A02",
+      "n": 3,
+      "example_card": "hard30__A02__d6233ab6",
+      "question": "I've been feeling nostalgic lately. Do you think it would be a good idea to attend my high school reunion?",
+      "gold": "The user would prefer responses that draw upon their personal experiences and memories, specifically their positive high school experiences such as being part of the debate team and taking advanced placement courses. They would prefer suggestions that highlight the potential benefits of attending the reunion, such as reconnecting with old friends and revisiting favorite subjects like history and economics. The user might not prefer generic or vague responses that do not take into account their individual experiences and interests.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 2,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": "abstained despite the only context session containing the preference-bearing HS memories.",
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 13723
+    },
+    {
+      "arm": "A82",
+      "n": 3,
+      "example_card": "hard30__A82__d6233ab6",
+      "question": "I've been feeling nostalgic lately. Do you think it would be a good idea to attend my high school reunion?",
+      "gold": "The user would prefer responses that draw upon their personal experiences and memories, specifically their positive high school experiences such as being part of the debate team and taking advanced placement courses. They would prefer suggestions that highlight the potential benefits of attending the reunion, such as reconnecting with old friends and revisiting favorite subjects like history and economics. The user might not prefer generic or vague responses that do not take into account their individual experiences and interests.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 2,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": "gold turns were in the turn pack; reader still abstained and cited nothing.",
+      "subtype": "generic-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 3924
+    },
+    {
+      "arm": "A75",
+      "n": 3,
+      "example_card": "hard30__A75__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": "abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE",
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 129770
+    },
+    {
+      "arm": "A76",
+      "n": 3,
+      "example_card": "hard30__A76__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": "abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE",
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 131565
+    },
+    {
+      "arm": "A77",
+      "n": 3,
+      "example_card": "hard30__A77__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": "abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE",
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 66294
+    },
+    {
+      "arm": "A78",
+      "n": 3,
+      "example_card": "hard30__A78__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": "abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE",
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 65543
+    },
+    {
+      "arm": "A03",
+      "n": 3,
+      "example_card": "hard30__A03__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "NOTE s000: irrelevant\nNOTE s001: irrelevant\nNOTE s002: irrelevant\nNOTE s003: irrelevant\nNOTE s004: irrelevant\nNOTE s005: irrelevant\nNOTE s006: irrelevant\nNOTE s007: irrelevant\nNOTE s008: irrelevant\nNOTE s009: irrelevant\nNOTE s010: irrelevant\nNOTE s011: irrelevant\nNOTE s012: irrelevant\nNOTE s013: irrelevant\nNOTE s014: irrelevant\nNOTE s015: irrelevant\nNOTE s016: irrelevant\nNOTE s017: irrelevant\nNOTE",
+      "failing_step": null,
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 493028
+    },
+    {
+      "arm": "A61",
+      "n": 3,
+      "example_card": "hard30__A61__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": null,
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 24166
+    },
+    {
+      "arm": "A47",
+      "n": 2,
+      "example_card": "hard30__A47__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": "abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE",
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 65543
+    },
+    {
+      "arm": "A50",
+      "n": 2,
+      "example_card": "hard30__A50__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": null,
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 63695
+    },
+    {
+      "arm": "A81",
+      "n": 2,
+      "example_card": "hard30__A81__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": null,
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 19727
+    },
+    {
+      "arm": "A62",
+      "n": 1,
+      "example_card": "hard30__A62__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": "abstained despite s037 Netflix stand-up storytelling preference in context. Confidence: SURE",
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 65543
+    },
+    {
+      "arm": "A73",
+      "n": 1,
+      "example_card": "hard30__A73__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": null,
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 65543
+    },
+    {
+      "arm": "A59",
+      "n": 1,
+      "example_card": "hard30__A59__32260d93",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer": "I don't have enough information in our past conversations to answer this.",
+      "gold_status": "GOLD_PRESENT",
+      "n_gold_spans_in_context": 1,
+      "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+      "failing_step": null,
+      "subtype": "pref-abstain",
+      "question_type": "single-session-preference",
+      "auto": "abstention_error",
+      "context_chars": 10459
+    }
+  ],
+  "method_deep": [
+    {
+      "arm": "A01",
+      "verdict": "MIXED",
+      "reason": "target wins 3 but non-target losses 3 \u2265 that",
+      "targets": [
+        "ASM"
+      ],
+      "seeds": [
+        "RET-MISS",
+        "RET-PART",
+        "ASM"
+      ],
+      "W": 5,
+      "L": 3,
+      "win_in_target": 3,
+      "loss_in_target": 0,
+      "nontarget_losses": 3,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 3,
+      "hard30_correct": 14,
+      "wins": [
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM",
+          "a72_failing_step": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer.",
+          "a72_answer": "Cooking and food-related discussions",
+          "a72_gold": "photography and cooking",
+          "a72_question": "What are the two hobbies that led me to join online communities?",
+          "arm_answer": "Cooking and photography",
+          "gold": "photography and cooking"
+        },
+        {
+          "qid": "c18a7dc8",
+          "a72_primary": "ASM",
+          "a72_failing_step": "current-age session dropped from k=5; with only age-at-graduation (25) present, invented \"28 years\" instead of 32\u221225=7.",
+          "a72_answer": "28 years",
+          "a72_gold": "7",
+          "a72_question": "How many years older am I than when I graduated from college?",
+          "arm_answer": "7 years",
+          "gold": "7"
+        },
+        {
+          "qid": "gpt4_88806d6e",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "compared \u201cabout a month ago\u201d vs \u201ca few months ago\u201d backwards; picked the more recent meet; never cited Tom\u2019s s003.",
+          "a72_answer": "Mark and Sarah",
+          "a72_gold": "Tom",
+          "a72_question": "Who did I meet first, Mark and Sarah or Tom?",
+          "arm_answer": "Tom",
+          "gold": "Tom"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "67e0d0f2",
+          "x_primary": "AGG",
+          "failing_step": "reported only the Coursera 12; missed edX 8; cited s038 (Pinterest privacy) which has no course count.",
+          "answer": "12",
+          "gold": "20",
+          "question": "What is the total number of online courses I've completed?",
+          "reader_raw": "ANSWER: 12\nEVIDENCE: s038",
+          "a72_answer": "20"
+        },
+        {
+          "qid": "eace081b",
+          "x_primary": "Q-MISREAD",
+          "failing_step": "read \"stay on Oahu\" as island itinerary but treated Q \"where \u2026 stay\" as lodging/hotel; refused island answer despite gold wording.",
+          "answer": "You haven't specified where you plan to stay for your birthday trip to Hawaii. You mentioned planning a trip to Oahu and discussed snorkeling spots like Hanauma Bay Nature Preserve and Shark's Cove, as well as hiking trails like Manoa Falls Trail and beaches like Kaimana Beach, Kailua Beach, Lanikai Beach, Shark's Cove, and Waialae Beach, but no specific accommodation was mentioned.",
+          "gold": "Oahu",
+          "question": "Where am I planning to stay for my birthday trip to Hawaii?",
+          "reader_raw": "ANSWER: You haven't specified where you plan to stay for your birthday trip to Hawaii. You mentioned planning a trip to Oahu and discussed snorkeling spots like Hanauma Bay Nature Preserve and Shark's Cove, as well as hiking trails like Manoa Falls Trail and beaches like Kaimana Beach, Kailua Beach,",
+          "a72_answer": "Oahu"
+        },
+        {
+          "qid": "gpt4_7de946e7",
+          "x_primary": "TEMP",
+          "failing_step": "ordered by citing only skin-tag date (Feb 22); ignored cough visit Feb 10 in s018 which is earlier.",
+          "answer": "skin tag removal",
+          "gold": "Persistent cough",
+          "question": "Which health issue did I deal with first, the persistent cough or the skin tag removal?",
+          "reader_raw": "ANSWER: skin tag removal\nEVIDENCE: s007",
+          "a72_answer": "The persistent cough"
+        }
+      ],
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__c18a7dc8",
+          "text": "current-age session dropped from k=5; with only age-at-graduation (25) present, invented \"28 years\" instead of 32\u221225=7."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A01__67e0d0f2",
+          "text": "reported only the Coursera 12; missed edX 8; cited s038 (Pinterest privacy) which has no course count."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A01__eace081b",
+          "text": "read \"stay on Oahu\" as island itinerary but treated Q \"where \u2026 stay\" as lodging/hotel; refused island answer despite gold wording."
+        }
+      ]
+    },
+    {
+      "arm": "A02",
+      "verdict": "CONFIRMED",
+      "reason": "W=5, win_in_target=4 (\u22652/3), target_losses=0 < target_wins",
+      "targets": [
+        "AGG",
+        "ASM"
+      ],
+      "seeds": [
+        "RET-MISS",
+        "RET-PART",
+        "ASM",
+        "BURIED"
+      ],
+      "W": 5,
+      "L": 1,
+      "win_in_target": 4,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 8,
+      "fixed_target": 4,
+      "hard30_correct": 18,
+      "wins": [
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM",
+          "a72_failing_step": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer.",
+          "a72_answer": "Cooking and food-related discussions",
+          "a72_gold": "photography and cooking",
+          "a72_question": "What are the two hobbies that led me to join online communities?",
+          "arm_answer": "Cooking and photography",
+          "gold": "photography and cooking"
+        },
+        {
+          "qid": "c18a7dc8",
+          "a72_primary": "ASM",
+          "a72_failing_step": "current-age session dropped from k=5; with only age-at-graduation (25) present, invented \"28 years\" instead of 32\u221225=7.",
+          "a72_answer": "28 years",
+          "a72_gold": "7",
+          "a72_question": "How many years older am I than when I graduated from college?",
+          "arm_answer": "7 years",
+          "gold": "7"
+        },
+        {
+          "qid": "ef9cf60a",
+          "a72_primary": "AGG",
+          "a72_failing_step": "used only the necklace ($200); never cited s051 spa card ($100) though it is in context (pos 2/5).",
+          "a72_answer": "$200",
+          "a72_gold": "$300",
+          "a72_question": "How much did I spend on gifts for my sister?",
+          "arm_answer": "$300",
+          "gold": "$300"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "gpt4_2d58bcd6",
+          "x_primary": "TEMP",
+          "failing_step": "chose the more recent finish (\"last weekend\") from s000; ignored Hate U Give finished for a meeting two weeks ago (earlier).",
+          "answer": "The Nightingale",
+          "gold": "'The Hate U Give'",
+          "question": "Which book did I finish reading first, 'The Hate U Give' or 'The Nightingale'?",
+          "reader_raw": "ANSWER: The Nightingale\nEVIDENCE: s000",
+          "a72_answer": "The Hate U Give"
+        }
+      ],
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__c18a7dc8",
+          "text": "current-age session dropped from k=5; with only age-at-graduation (25) present, invented \"28 years\" instead of 32\u221225=7."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A02__gpt4_2d58bcd6",
+          "text": "chose the more recent finish (\"last weekend\") from s000; ignored Hate U Give finished for a meeting two weeks ago (earlier)."
+        }
+      ]
+    },
+    {
+      "arm": "A03",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=3, fixed\u22641 (0)",
+      "targets": [
+        "AGG"
+      ],
+      "seeds": [
+        "BURIED",
+        "AGG"
+      ],
+      "W": 6,
+      "L": 2,
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 2,
+      "a72_fail_target_seen": 3,
+      "fixed_target": 0,
+      "hard30_correct": 16,
+      "wins": [
+        {
+          "qid": "c18a7dc8",
+          "a72_primary": "ASM",
+          "a72_failing_step": "current-age session dropped from k=5; with only age-at-graduation (25) present, invented \"28 years\" instead of 32\u221225=7.",
+          "a72_answer": "28 years",
+          "a72_gold": "7",
+          "a72_question": "How many years older am I than when I graduated from college?",
+          "arm_answer": "7 years",
+          "gold": "7"
+        },
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day.",
+          "a72_answer": "1 day",
+          "a72_gold": "6 days. 7 days (including the last day) is also acceptable.",
+          "a72_question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+          "arm_answer": "6 days",
+          "gold": "6 days. 7 days (including the last day) is also acceptable."
+        },
+        {
+          "qid": "gpt4_88806d6e",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "compared \u201cabout a month ago\u201d vs \u201ca few months ago\u201d backwards; picked the more recent meet; never cited Tom\u2019s s003.",
+          "a72_answer": "Mark and Sarah",
+          "a72_gold": "Tom",
+          "a72_question": "Who did I meet first, Mark and Sarah or Tom?",
+          "arm_answer": "Tom",
+          "gold": "Tom"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "gpt4_65aabe59",
+          "x_primary": "TEMP",
+          "failing_step": "noted month-ago thermostat and 3-weeks-ago mesh, then ordered mesh first. Confidence: SURE",
+          "answer": "The mesh network system was set up first.",
+          "gold": "Smart thermostat",
+          "question": "Which device did I set up first, the smart thermostat or the mesh network system?",
+          "reader_raw": "NOTE s000: User recently upgraded home Wi-Fi router to a new mesh network system, which significantly improved internet connection.\nNOTE s000: User mentions upgrading home Wi-Fi router 3 weeks ago.\nNOTE s033: User set up a new smart thermostat a month ago, which has been helpful in reducing energy b",
+          "a72_answer": "smart thermostat"
+        },
+        {
+          "qid": "gpt4_7de946e7",
+          "x_primary": "TEMP",
+          "failing_step": "NOTES already record cough on Feb 10 and skin tag on Feb 22, yet answer still names the later event as first. Confidence: SURE",
+          "answer": "The skin tag removal",
+          "gold": "Persistent cough",
+          "question": "Which health issue did I deal with first, the persistent cough or the skin tag removal?",
+          "reader_raw": "NOTE s007: User had a skin tag removed from their neck and was taking antibiotics for pneumonia.\nNOTE s007: User had a persistent cough for three weeks and visited Dr. Smith on February 10th.\nNOTE s007: User had a minor surgical procedure to remove a skin tag on their neck on February 22nd.\nNOTE s00",
+          "a72_answer": "The persistent cough"
+        }
+      ],
+      "quotes": [
+        {
+          "kind": "loss",
+          "card_id": "hard30__A03__gpt4_65aabe59",
+          "text": "noted month-ago thermostat and 3-weeks-ago mesh, then ordered mesh first. Confidence: SURE"
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A03__gpt4_7de946e7",
+          "text": "NOTES already record cough on Feb 10 and skin tag on Feb 22, yet answer still names the later event as first. Confidence: SURE"
+        }
+      ]
+    },
+    {
+      "arm": "A38",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=7, fixed\u22641 (1)",
+      "targets": [
+        "AGG",
+        "TEMP"
+      ],
+      "seeds": [
+        "TEMP",
+        "AGG"
+      ],
+      "W": 1,
+      "L": 1,
+      "win_in_target": 1,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 7,
+      "fixed_target": 1,
+      "hard30_correct": 11,
+      "wins": [
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day.",
+          "a72_answer": "1 day",
+          "a72_gold": "6 days. 7 days (including the last day) is also acceptable.",
+          "a72_question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+          "arm_answer": "6 days",
+          "gold": "6 days. 7 days (including the last day) is also acceptable."
+        }
+      ],
+      "losses": [
+        {
+          "qid": "gpt4_65aabe59",
+          "x_primary": "OVER-ABS",
+          "failing_step": "abstained despite both relative-time device cues present for ordering. Confidence: SURE",
+          "answer": "I don't have enough information in our past conversations to answer this.",
+          "gold": "Smart thermostat",
+          "question": "Which device did I set up first, the smart thermostat or the mesh network system?",
+          "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+          "a72_answer": "smart thermostat"
+        }
+      ],
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_1e4a8aeb",
+          "text": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A38__gpt4_65aabe59",
+          "text": "abstained despite both relative-time device cues present for ordering. Confidence: SURE"
+        }
+      ]
+    },
+    {
+      "arm": "A48",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=5, fixed\u22641 (1)",
+      "targets": [
+        "ASM"
+      ],
+      "seeds": [
+        "RET-PART"
+      ],
+      "W": 2,
+      "L": 1,
+      "win_in_target": 1,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 1,
+      "hard30_correct": 12,
+      "wins": [
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day.",
+          "a72_answer": "1 day",
+          "a72_gold": "6 days. 7 days (including the last day) is also acceptable.",
+          "a72_question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+          "arm_answer": "6 days",
+          "gold": "6 days. 7 days (including the last day) is also acceptable."
+        },
+        {
+          "qid": "gpt4_9a159967",
+          "a72_primary": "ASM",
+          "a72_failing_step": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American.",
+          "a72_answer": "American Airlines",
+          "a72_gold": "United Airlines",
+          "a72_question": "Which airline did I fly with the most in March and April?",
+          "arm_answer": "United Airlines",
+          "gold": "United Airlines"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "gpt4_65aabe59",
+          "x_primary": "OVER-ABS",
+          "failing_step": "abstained despite both relative-time device cues present for ordering. Confidence: SURE",
+          "answer": "I don't have enough information in our past conversations to answer this.",
+          "gold": "Smart thermostat",
+          "question": "Which device did I set up first, the smart thermostat or the mesh network system?",
+          "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+          "a72_answer": "smart thermostat"
+        }
+      ],
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_9a159967",
+          "text": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A48__gpt4_65aabe59",
+          "text": "abstained despite both relative-time device cues present for ordering. Confidence: SURE"
+        }
+      ]
+    },
+    {
+      "arm": "A50",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=5, fixed\u22641 (0)",
+      "targets": [
+        "ASM"
+      ],
+      "seeds": [
+        "RET-PART",
+        "ASM"
+      ],
+      "W": 1,
+      "L": 2,
+      "win_in_target": 0,
+      "loss_in_target": 1,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 0,
+      "hard30_correct": 13,
+      "wins": [
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day.",
+          "a72_answer": "1 day",
+          "a72_gold": "6 days. 7 days (including the last day) is also acceptable.",
+          "a72_question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+          "arm_answer": "6 days",
+          "gold": "6 days. 7 days (including the last day) is also acceptable."
+        }
+      ],
+      "losses": [
+        {
+          "qid": "67e0d0f2",
+          "x_primary": "ASM",
+          "failing_step": "answered from the only visible addend; the 8-course edX session never entered the pack so 20 is unreachable. Confidence: SURE",
+          "answer": "12",
+          "gold": "20",
+          "question": "What is the total number of online courses I've completed?",
+          "reader_raw": "ANSWER: 12\nEVIDENCE: s037",
+          "a72_answer": "20"
+        },
+        {
+          "qid": "71017276",
+          "x_primary": "TEMP",
+          "failing_step": "cited the right session/date but off-by-one week arithmetic (5 vs gold 4). Confidence: SURE",
+          "answer": "5 weeks ago",
+          "gold": "4",
+          "question": "How many weeks ago did I meet up with my aunt and receive the crystal chandelier?",
+          "reader_raw": "ANSWER: 5 weeks ago\nEVIDENCE: s048",
+          "a72_answer": "4 weeks ago"
+        }
+      ],
+      "quotes": [
+        {
+          "kind": "loss",
+          "card_id": "hard30__A50__67e0d0f2",
+          "text": "answered from the only visible addend; the 8-course edX session never entered the pack so 20 is unreachable. Confidence: SURE"
+        }
+      ]
+    },
+    {
+      "arm": "A59",
+      "verdict": "CONFIRMED",
+      "reason": "W=3, win_in_target=2 (\u22652/3), target_losses=0 < target_wins",
+      "targets": [
+        "AGG",
+        "STALE",
+        "TEMP"
+      ],
+      "seeds": [
+        "AGG",
+        "TEMP",
+        "STALE"
+      ],
+      "W": 3,
+      "L": 0,
+      "win_in_target": 2,
+      "loss_in_target": 0,
+      "nontarget_losses": 0,
+      "a72_fail_target_seen": 7,
+      "fixed_target": 2,
+      "hard30_correct": 17,
+      "wins": [
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM",
+          "a72_failing_step": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer.",
+          "a72_answer": "Cooking and food-related discussions",
+          "a72_gold": "photography and cooking",
+          "a72_question": "What are the two hobbies that led me to join online communities?",
+          "arm_answer": "Cooking and photography",
+          "gold": "photography and cooking"
+        },
+        {
+          "qid": "ef9cf60a",
+          "a72_primary": "AGG",
+          "a72_failing_step": "used only the necklace ($200); never cited s051 spa card ($100) though it is in context (pos 2/5).",
+          "a72_answer": "$200",
+          "a72_gold": "$300",
+          "a72_question": "How much did I spend on gifts for my sister?",
+          "arm_answer": "$300",
+          "gold": "$300"
+        },
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day.",
+          "a72_answer": "1 day",
+          "a72_gold": "6 days. 7 days (including the last day) is also acceptable.",
+          "a72_question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+          "arm_answer": "6 days",
+          "gold": "6 days. 7 days (including the last day) is also acceptable."
+        }
+      ],
+      "losses": [],
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__ef9cf60a",
+          "text": "used only the necklace ($200); never cited s051 spa card ($100) though it is in context (pos 2/5)."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_1e4a8aeb",
+          "text": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day."
+        }
+      ]
+    },
+    {
+      "arm": "A61",
+      "verdict": "REFUTED",
+      "reason": "target losses 2 \u2265 target wins 2",
+      "targets": [
+        "ASM"
+      ],
+      "seeds": [
+        "RET-PART"
+      ],
+      "W": 2,
+      "L": 2,
+      "win_in_target": 2,
+      "loss_in_target": 2,
+      "nontarget_losses": 0,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 2,
+      "hard30_correct": 13,
+      "wins": [
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM",
+          "a72_failing_step": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer.",
+          "a72_answer": "Cooking and food-related discussions",
+          "a72_gold": "photography and cooking",
+          "a72_question": "What are the two hobbies that led me to join online communities?",
+          "arm_answer": "Cooking and photography",
+          "gold": "photography and cooking"
+        },
+        {
+          "qid": "gpt4_9a159967",
+          "a72_primary": "ASM",
+          "a72_failing_step": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American.",
+          "a72_answer": "American Airlines",
+          "a72_gold": "United Airlines",
+          "a72_question": "Which airline did I fly with the most in March and April?",
+          "arm_answer": "United Airlines",
+          "gold": "United Airlines"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "71017276",
+          "x_primary": "ASM",
+          "failing_step": "chandelier/aunt turn never packed (empty summary), so abstention is forced by assembly. Confidence: SURE",
+          "answer": "I don't have enough information in our past conversations to answer this.",
+          "gold": "4",
+          "question": "How many weeks ago did I meet up with my aunt and receive the crystal chandelier?",
+          "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+          "a72_answer": "4 weeks ago"
+        },
+        {
+          "qid": "gpt4_468eb063",
+          "x_primary": "ASM",
+          "failing_step": "gold session remapped in but turn-snip left only empty #sum; abstained with Emma meet line unreachable.",
+          "answer": "I don't have enough information in our past conversations to answer this.",
+          "gold": "9 days ago. 10 days (including the last day) is also acceptable.",
+          "question": "How many days ago did I meet Emma?",
+          "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+          "a72_answer": "9 days ago"
+        }
+      ],
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_9a159967",
+          "text": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A61__71017276",
+          "text": "chandelier/aunt turn never packed (empty summary), so abstention is forced by assembly. Confidence: SURE"
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A61__gpt4_468eb063",
+          "text": "gold session remapped in but turn-snip left only empty #sum; abstained with Emma meet line unreachable."
+        }
+      ]
+    },
+    {
+      "arm": "A62",
+      "verdict": "CONFIRMED",
+      "reason": "W=4, win_in_target=3 (\u22652/3), target_losses=0 < target_wins",
+      "targets": [
+        "TEMP"
+      ],
+      "seeds": [
+        "TEMP"
+      ],
+      "W": 4,
+      "L": 1,
+      "win_in_target": 3,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 4,
+      "fixed_target": 3,
+      "hard30_correct": 17,
+      "wins": [
+        {
+          "qid": "982b5123",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "used only the \"book three months in advance\" interval; did not add the \"wedding was two months ago\" offset also in context \u2192 gold is 3+2=5 months.",
+          "a72_answer": "3 months ago",
+          "a72_gold": "Five months ago",
+          "a72_question": "How many months ago did I book the Airbnb in San Francisco?",
+          "arm_answer": "5 months ago",
+          "gold": "Five months ago"
+        },
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day.",
+          "a72_answer": "1 day",
+          "a72_gold": "6 days. 7 days (including the last day) is also acceptable.",
+          "a72_question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+          "arm_answer": "6 days",
+          "gold": "6 days. 7 days (including the last day) is also acceptable."
+        },
+        {
+          "qid": "gpt4_88806d6e",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "compared \u201cabout a month ago\u201d vs \u201ca few months ago\u201d backwards; picked the more recent meet; never cited Tom\u2019s s003.",
+          "a72_answer": "Mark and Sarah",
+          "a72_gold": "Tom",
+          "a72_question": "Who did I meet first, Mark and Sarah or Tom?",
+          "arm_answer": "Tom",
+          "gold": "Tom"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "67e0d0f2",
+          "x_primary": "AGG",
+          "failing_step": "counted Coursera 12 only; skipped in-context edX 8 addend. Confidence: SURE",
+          "answer": "12",
+          "gold": "20",
+          "question": "What is the total number of online courses I've completed?",
+          "reader_raw": "ANSWER: 12\nEVIDENCE: s037",
+          "a72_answer": "20"
+        }
+      ],
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__982b5123",
+          "text": "used only the \"book three months in advance\" interval; did not add the \"wedding was two months ago\" offset also in context \u2192 gold is 3+2=5 months."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_1e4a8aeb",
+          "text": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A62__67e0d0f2",
+          "text": "counted Coursera 12 only; skipped in-context edX 8 addend. Confidence: SURE"
+        }
+      ]
+    },
+    {
+      "arm": "A63",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=3, fixed\u22641 (1)",
+      "targets": [
+        "AGG"
+      ],
+      "seeds": [
+        "AGG"
+      ],
+      "W": 3,
+      "L": 3,
+      "win_in_target": 1,
+      "loss_in_target": 0,
+      "nontarget_losses": 3,
+      "a72_fail_target_seen": 3,
+      "fixed_target": 1,
+      "hard30_correct": 11,
+      "wins": [
+        {
+          "qid": "a3838d2b",
+          "a72_primary": "AGG",
+          "a72_failing_step": "treated only the Run session as relevant and answered zero priors; ignored three earlier charity events already in the 5-session context (Dance, Food, Walk). Golf (needed for gold 4) is outside top-5.",
+          "a72_answer": "0",
+          "a72_gold": "4",
+          "a72_question": "How many charity events did I participate in before the 'Run for the Cure' event?",
+          "arm_answer": "4",
+          "gold": "4"
+        },
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day.",
+          "a72_answer": "1 day",
+          "a72_gold": "6 days. 7 days (including the last day) is also acceptable.",
+          "a72_question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+          "arm_answer": "6",
+          "gold": "6 days. 7 days (including the last day) is also acceptable."
+        },
+        {
+          "qid": "gpt4_a56e767c",
+          "a72_primary": "ASM",
+          "a72_failing_step": "k=5 assembly never included answer_cf9e3940_2 (rank 9); only 2 of 4 festivals remained, and reader counted those two.",
+          "a72_answer": "2",
+          "a72_gold": "I attended four movie festivals.",
+          "a72_question": "How many movie festivals that I attended?",
+          "arm_answer": "4",
+          "gold": "I attended four movie festivals."
+        }
+      ],
+      "losses": [
+        {
+          "qid": "0100672e",
+          "x_primary": "OVER-ABS",
+          "failing_step": "saw the $60 total but abstained instead of dividing by the in-context count of 5. Confidence: SURE",
+          "answer": "I don't have enough information in our past conversations to answer this.",
+          "gold": "$12",
+          "question": "How much did I spend on each coffee mug for my coworkers?",
+          "reader_raw": "REASONING: - $60 on coffee mugs for my coworkers (session s036, 2023-05-27)\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: s036",
+          "a72_answer": "$12"
+        },
+        {
+          "qid": "67e0d0f2",
+          "x_primary": "OVER-ABS",
+          "failing_step": "named both addend sessions in REASONING/EVIDENCE yet abstained instead of summing 12+8=20. Confidence: SURE",
+          "answer": "I don't have enough information in our past conversations to answer this.",
+          "gold": "20",
+          "question": "What is the total number of online courses I've completed?",
+          "reader_raw": "REASONING: - Coursera courses (session s037, 2023-05-27), edX courses (session s006, 2023-05-21)\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: s037, s006",
+          "a72_answer": "20"
+        },
+        {
+          "qid": "gpt4_7de946e7",
+          "x_primary": "TEMP",
+          "failing_step": "listed both dated events yet picked the later skin-tag (Feb 22) over the earlier cough visit (Feb 10). Confidence: SURE",
+          "answer": "skin tag removal",
+          "gold": "Persistent cough",
+          "question": "Which health issue did I deal with first, the persistent cough or the skin tag removal?",
+          "reader_raw": "REASONING: - skin tag removal (session s007, 2023-02-28), - persistent cough (session s018, 2023-02-28)\nANSWER: skin tag removal\nEVIDENCE: s007, s018",
+          "a72_answer": "The persistent cough"
+        }
+      ],
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__a3838d2b",
+          "text": "treated only the Run session as relevant and answered zero priors; ignored three earlier charity events already in the 5-session context (Dance, Food, Walk). Golf (needed for gold 4) is outside top-5."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A63__0100672e",
+          "text": "saw the $60 total but abstained instead of dividing by the in-context count of 5. Confidence: SURE"
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A63__67e0d0f2",
+          "text": "named both addend sessions in REASONING/EVIDENCE yet abstained instead of summing 12+8=20. Confidence: SURE"
+        }
+      ]
+    },
+    {
+      "arm": "A73",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=4, fixed\u22641 (1)",
+      "targets": [
+        "STALE",
+        "TEMP"
+      ],
+      "seeds": [
+        "TEMP",
+        "STALE"
+      ],
+      "W": 1,
+      "L": 5,
+      "win_in_target": 1,
+      "loss_in_target": 4,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 4,
+      "fixed_target": 1,
+      "hard30_correct": 10,
+      "wins": [
+        {
+          "qid": "gpt4_88806d6e",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "compared \u201cabout a month ago\u201d vs \u201ca few months ago\u201d backwards; picked the more recent meet; never cited Tom\u2019s s003.",
+          "a72_answer": "Mark and Sarah",
+          "a72_gold": "Tom",
+          "a72_question": "Who did I meet first, Mark and Sarah or Tom?",
+          "arm_answer": "Tom",
+          "gold": "Tom"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "67e0d0f2",
+          "x_primary": "AGG",
+          "failing_step": "counted only the Coursera 12; never added the in-context edX 8 from s006. Confidence: SURE",
+          "answer": "12",
+          "gold": "20",
+          "question": "What is the total number of online courses I've completed?",
+          "reader_raw": "ANSWER: 12\nEVIDENCE: s037",
+          "a72_answer": "20"
+        },
+        {
+          "qid": "gpt4_2d58bcd6",
+          "x_primary": "TEMP",
+          "failing_step": "picked later finish (last weekend) over earlier (two weeks ago). Confidence: SURE",
+          "answer": "The Nightingale",
+          "gold": "'The Hate U Give'",
+          "question": "Which book did I finish reading first, 'The Hate U Give' or 'The Nightingale'?",
+          "reader_raw": "ANSWER: The Nightingale\nEVIDENCE: s018",
+          "a72_answer": "The Hate U Give"
+        },
+        {
+          "qid": "gpt4_468eb063",
+          "x_primary": "TEMP",
+          "failing_step": "cited s039 but answered 13 days ago instead of 9 (2023-04-11\u21922023-04-20). Confidence: SURE",
+          "answer": "13 days ago",
+          "gold": "9 days ago. 10 days (including the last day) is also acceptable.",
+          "question": "How many days ago did I meet Emma?",
+          "reader_raw": "ANSWER: 13 days ago\nEVIDENCE: s039",
+          "a72_answer": "9 days ago"
+        }
+      ],
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_88806d6e",
+          "text": "compared \u201cabout a month ago\u201d vs \u201ca few months ago\u201d backwards; picked the more recent meet; never cited Tom\u2019s s003."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A73__gpt4_2d58bcd6",
+          "text": "picked later finish (last weekend) over earlier (two weeks ago). Confidence: SURE"
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A73__gpt4_468eb063",
+          "text": "cited s039 but answered 13 days ago instead of 9 (2023-04-11\u21922023-04-20). Confidence: SURE"
+        }
+      ]
+    },
+    {
+      "arm": "A74",
+      "verdict": "MIXED",
+      "reason": "target wins 2 but non-target losses 2 \u2265 that",
+      "targets": [
+        "ASM"
+      ],
+      "seeds": [
+        "ASM"
+      ],
+      "W": 4,
+      "L": 3,
+      "win_in_target": 2,
+      "loss_in_target": 1,
+      "nontarget_losses": 2,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 2,
+      "hard30_correct": 14,
+      "wins": [
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM",
+          "a72_failing_step": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer.",
+          "a72_answer": "Cooking and food-related discussions",
+          "a72_gold": "photography and cooking",
+          "a72_question": "What are the two hobbies that led me to join online communities?",
+          "arm_answer": "Cooking and photography",
+          "gold": "photography and cooking"
+        },
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day.",
+          "a72_answer": "1 day",
+          "a72_gold": "6 days. 7 days (including the last day) is also acceptable.",
+          "a72_question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+          "arm_answer": "6 days",
+          "gold": "6 days. 7 days (including the last day) is also acceptable."
+        },
+        {
+          "qid": "gpt4_88806d6e",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "compared \u201cabout a month ago\u201d vs \u201ca few months ago\u201d backwards; picked the more recent meet; never cited Tom\u2019s s003.",
+          "a72_answer": "Mark and Sarah",
+          "a72_gold": "Tom",
+          "a72_question": "Who did I meet first, Mark and Sarah or Tom?",
+          "arm_answer": "Tom",
+          "gold": "Tom"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "eace081b",
+          "x_primary": "OVER-ABS",
+          "failing_step": "abstained despite gold stay-on-Oahu update packed in s037. Confidence: SURE",
+          "answer": "I don't have enough information in our past conversations to answer this.",
+          "gold": "Oahu",
+          "question": "Where am I planning to stay for my birthday trip to Hawaii?",
+          "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+          "a72_answer": "Oahu"
+        },
+        {
+          "qid": "gpt4_468eb063",
+          "x_primary": "ASM",
+          "failing_step": "meet-Emma gold session never entered pack (rank 10 past k); abstained on empty evidence.",
+          "answer": "I don't have enough information in our past conversations to answer this.",
+          "gold": "9 days ago. 10 days (including the last day) is also acceptable.",
+          "question": "How many days ago did I meet Emma?",
+          "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+          "a72_answer": "9 days ago"
+        },
+        {
+          "qid": "gpt4_65aabe59",
+          "x_primary": "TEMP",
+          "failing_step": "cited both offsets yet chose the later mesh as first. Confidence: SURE",
+          "answer": "mesh network system",
+          "gold": "Smart thermostat",
+          "question": "Which device did I set up first, the smart thermostat or the mesh network system?",
+          "reader_raw": "ANSWER: mesh network system\nEVIDENCE: s000, s033",
+          "a72_answer": "smart thermostat"
+        }
+      ],
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_9a159967",
+          "text": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A74__gpt4_468eb063",
+          "text": "meet-Emma gold session never entered pack (rank 10 past k); abstained on empty evidence."
+        }
+      ]
+    },
+    {
+      "arm": "A75",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=5, fixed\u22641 (1)",
+      "targets": [
+        "ASM"
+      ],
+      "seeds": [
+        "ASM",
+        "RET-PART"
+      ],
+      "W": 2,
+      "L": 0,
+      "win_in_target": 1,
+      "loss_in_target": 0,
+      "nontarget_losses": 0,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 1,
+      "hard30_correct": 14,
+      "wins": [
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day.",
+          "a72_answer": "1 day",
+          "a72_gold": "6 days. 7 days (including the last day) is also acceptable.",
+          "a72_question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+          "arm_answer": "6 days",
+          "gold": "6 days. 7 days (including the last day) is also acceptable."
+        },
+        {
+          "qid": "gpt4_9a159967",
+          "a72_primary": "ASM",
+          "a72_failing_step": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American.",
+          "a72_answer": "American Airlines",
+          "a72_gold": "United Airlines",
+          "a72_question": "Which airline did I fly with the most in March and April?",
+          "arm_answer": "United Airlines",
+          "gold": "United Airlines"
+        }
+      ],
+      "losses": [],
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_9a159967",
+          "text": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American."
+        }
+      ]
+    },
+    {
+      "arm": "A78",
+      "verdict": "REFUTED",
+      "reason": "target A72 fails seen=5, fixed\u22641 (0)",
+      "targets": [
+        "ASM"
+      ],
+      "seeds": [
+        "RET-MISS",
+        "RET-PART"
+      ],
+      "W": 1,
+      "L": 1,
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 0,
+      "hard30_correct": 14,
+      "wins": [
+        {
+          "qid": "gpt4_1e4a8aeb",
+          "a72_primary": "TEMP",
+          "a72_failing_step": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day.",
+          "a72_answer": "1 day",
+          "a72_gold": "6 days. 7 days (including the last day) is also acceptable.",
+          "a72_question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+          "arm_answer": "6 days",
+          "gold": "6 days. 7 days (including the last day) is also acceptable."
+        }
+      ],
+      "losses": [
+        {
+          "qid": "0100672e",
+          "x_primary": "OVER-ABS",
+          "failing_step": "both $60 and count-of-5 spans packed; abstained with empty evidence instead of $60/5. Confidence: SURE",
+          "answer": "I don't have enough information in our past conversations to answer this.",
+          "gold": "$12",
+          "question": "How much did I spend on each coffee mug for my coworkers?",
+          "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+          "a72_answer": "$12"
+        }
+      ],
+      "quotes": [
+        {
+          "kind": "loss",
+          "card_id": "hard30__A78__0100672e",
+          "text": "both $60 and count-of-5 spans packed; abstained with empty evidence instead of $60/5. Confidence: SURE"
+        }
+      ]
+    },
+    {
+      "arm": "A81",
+      "verdict": "CONFIRMED",
+      "reason": "W=3, win_in_target=2 (\u22652/3), target_losses=0 < target_wins",
+      "targets": [
+        "AGG"
+      ],
+      "seeds": [
+        "BURIED",
+        "AGG"
+      ],
+      "W": 3,
+      "L": 1,
+      "win_in_target": 2,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 3,
+      "fixed_target": 2,
+      "hard30_correct": 14,
+      "wins": [
+        {
+          "qid": "3a704032",
+          "a72_primary": "AGG",
+          "a72_failing_step": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context.",
+          "a72_answer": "2",
+          "a72_gold": "3",
+          "a72_question": "How many plants did I acquire in the last month?",
+          "arm_answer": "3",
+          "gold": "3"
+        },
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM",
+          "a72_failing_step": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer.",
+          "a72_answer": "Cooking and food-related discussions",
+          "a72_gold": "photography and cooking",
+          "a72_question": "What are the two hobbies that led me to join online communities?",
+          "arm_answer": "Cooking and photography",
+          "gold": "photography and cooking"
+        },
+        {
+          "qid": "ef9cf60a",
+          "a72_primary": "AGG",
+          "a72_failing_step": "used only the necklace ($200); never cited s051 spa card ($100) though it is in context (pos 2/5).",
+          "a72_answer": "$200",
+          "a72_gold": "$300",
+          "a72_question": "How much did I spend on gifts for my sister?",
+          "arm_answer": "$300",
+          "gold": "$300"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "gpt4_468eb063",
+          "x_primary": "ASM",
+          "failing_step": "meet-Emma gold session never entered pack (rank 7 past k); abstained on empty evidence.",
+          "answer": "I don't have enough information in our past conversations to answer this.",
+          "gold": "9 days ago. 10 days (including the last day) is also acceptable.",
+          "question": "How many days ago did I meet Emma?",
+          "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+          "a72_answer": "9 days ago"
+        }
+      ],
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__ef9cf60a",
+          "text": "used only the necklace ($200); never cited s051 spa card ($100) though it is in context (pos 2/5)."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A81__gpt4_468eb063",
+          "text": "meet-Emma gold session never entered pack (rank 7 past k); abstained on empty evidence."
+        }
+      ]
+    },
+    {
+      "arm": "A82",
+      "verdict": "MIXED",
+      "reason": "target wins 2 but non-target losses 2 \u2265 that",
+      "targets": [
+        "AGG"
+      ],
+      "seeds": [
+        "BURIED",
+        "AGG"
+      ],
+      "W": 5,
+      "L": 2,
+      "win_in_target": 2,
+      "loss_in_target": 0,
+      "nontarget_losses": 2,
+      "a72_fail_target_seen": 3,
+      "fixed_target": 2,
+      "hard30_correct": 18,
+      "wins": [
+        {
+          "qid": "3a704032",
+          "a72_primary": "AGG",
+          "a72_failing_step": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context.",
+          "a72_answer": "2",
+          "a72_gold": "3",
+          "a72_question": "How many plants did I acquire in the last month?",
+          "arm_answer": "3",
+          "gold": "3"
+        },
+        {
+          "qid": "5025383b",
+          "a72_primary": "ASM",
+          "a72_failing_step": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer.",
+          "a72_answer": "Cooking and food-related discussions",
+          "a72_gold": "photography and cooking",
+          "a72_question": "What are the two hobbies that led me to join online communities?",
+          "arm_answer": "cooking and photography",
+          "gold": "photography and cooking"
+        },
+        {
+          "qid": "ef9cf60a",
+          "a72_primary": "AGG",
+          "a72_failing_step": "used only the necklace ($200); never cited s051 spa card ($100) though it is in context (pos 2/5).",
+          "a72_answer": "$200",
+          "a72_gold": "$300",
+          "a72_question": "How much did I spend on gifts for my sister?",
+          "arm_answer": "$300",
+          "gold": "$300"
+        }
+      ],
+      "losses": [
+        {
+          "qid": "67e0d0f2",
+          "x_primary": "OVER-ABS",
+          "failing_step": "both addends present in context; refused to answer / gave no EVIDENCE instead of summing 8+12=20.",
+          "answer": "I don't have enough information in our past conversations to answer this.",
+          "gold": "20",
+          "question": "What is the total number of online courses I've completed?",
+          "reader_raw": "ANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+          "a72_answer": "20"
+        },
+        {
+          "qid": "gpt4_65aabe59",
+          "x_primary": "TEMP",
+          "failing_step": "treated mesh as first; used s002#t4 ISP router \"since mid-January\" as mesh timing, and cited s033#t4 which actually dates the thermostat a month ago (earlier than \"recently\" mesh).",
+          "answer": "mesh network system",
+          "gold": "Smart thermostat",
+          "question": "Which device did I set up first, the smart thermostat or the mesh network system?",
+          "reader_raw": "ANSWER: mesh network system\nEVIDENCE: s002#t4, s033#t4",
+          "a72_answer": "smart thermostat"
+        }
+      ],
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__ef9cf60a",
+          "text": "used only the necklace ($200); never cited s051 spa card ($100) though it is in context (pos 2/5)."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A82__67e0d0f2",
+          "text": "both addends present in context; refused to answer / gave no EVIDENCE instead of summing 8+12=20."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A82__gpt4_65aabe59",
+          "text": "treated mesh as first; used s002#t4 ISP router \"since mid-January\" as mesh timing, and cited s033#t4 which actually dates the thermostat a month ago (earlier than \"recently\" mesh)."
+        }
+      ]
+    }
+  ]
+}

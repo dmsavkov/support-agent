@@ -1,0 +1,1125 @@
+{
+  "n_coded": 205,
+  "subtype_counts": {
+    "TEMP": {
+      "lead-time-only": 4,
+      "missed-subtraction": 6,
+      "interval-arithmetic": 11,
+      "event-order": 13,
+      "other-temporal": 4
+    },
+    "AGG": {
+      "undercount": 17,
+      "other-agg": 3
+    },
+    "ASM": {
+      "k-cut": 32,
+      "turn-snip": 8,
+      "other-asm": 1
+    },
+    "PREF": {
+      "generic-not-personal": 2
+    },
+    "OVER-ABS": {
+      "pref-abstain": 26,
+      "generic-abstain": 35,
+      "compose-ready-abstain": 18,
+      "temporal-endpoints-abstain": 6
+    },
+    "STALE": {
+      "stale-over-update": 13
+    },
+    "OVER-ANS": {
+      "missing-comparand": 3
+    },
+    "Q-MISREAD": {
+      "intent-misread": 2
+    },
+    "GOLD": {
+      "gold-label": 1
+    }
+  },
+  "cat_x_type": {
+    "TEMP": {
+      "temporal-reasoning": 38
+    },
+    "AGG": {
+      "temporal-reasoning": 3,
+      "multi-session": 16,
+      "knowledge-update": 1
+    },
+    "ASM": {
+      "temporal-reasoning": 10,
+      "multi-session": 15,
+      "single-session-preference": 1,
+      "single-session-user": 15
+    },
+    "PREF": {
+      "single-session-preference": 2
+    },
+    "OVER-ABS": {
+      "single-session-preference": 27,
+      "multi-session": 26,
+      "single-session-user": 5,
+      "knowledge-update": 9,
+      "temporal-reasoning": 18
+    },
+    "STALE": {
+      "knowledge-update": 13
+    },
+    "OVER-ANS": {
+      "temporal-reasoning": 3
+    },
+    "Q-MISREAD": {
+      "knowledge-update": 1,
+      "single-session-user": 1
+    },
+    "GOLD": {
+      "temporal-reasoning": 1
+    }
+  },
+  "cat_x_arm": {
+    "TEMP": {
+      "A72": 9,
+      "A01": 5,
+      "A02": 5,
+      "A82": 4,
+      "A76": 2,
+      "A48": 1,
+      "A81": 1,
+      "A79": 1,
+      "A73": 4,
+      "A77": 1,
+      "A03": 2,
+      "A74": 1,
+      "A50": 1,
+      "A63": 1
+    },
+    "AGG": {
+      "A72": 10,
+      "A01": 4,
+      "A02": 3,
+      "A63": 1,
+      "A62": 1,
+      "A73": 1
+    },
+    "ASM": {
+      "A82": 4,
+      "A72": 16,
+      "A62": 1,
+      "A38": 1,
+      "A41": 1,
+      "A64": 1,
+      "A80": 1,
+      "A79": 1,
+      "A47": 3,
+      "A77": 1,
+      "A73": 1,
+      "A59": 1,
+      "A48": 1,
+      "A81": 2,
+      "A74": 2,
+      "A61": 3,
+      "A50": 1
+    },
+    "PREF": {
+      "A01": 1,
+      "A72": 1
+    },
+    "OVER-ABS": {
+      "A02": 3,
+      "A82": 3,
+      "A01": 4,
+      "A62": 1,
+      "A63": 5,
+      "A38": 5,
+      "A41": 4,
+      "A64": 4,
+      "A80": 7,
+      "A79": 4,
+      "A75": 3,
+      "A76": 3,
+      "A47": 2,
+      "A77": 3,
+      "A78": 3,
+      "A73": 1,
+      "A59": 1,
+      "A03": 3,
+      "A48": 4,
+      "A50": 2,
+      "A81": 2,
+      "A74": 4,
+      "A61": 3,
+      "A72": 11
+    },
+    "STALE": {
+      "A72": 6,
+      "A01": 1,
+      "A41": 1,
+      "A75": 1,
+      "A76": 1,
+      "A59": 1,
+      "A03": 1,
+      "A81": 1
+    },
+    "OVER-ANS": {
+      "A72": 1,
+      "A02": 1,
+      "A82": 1
+    },
+    "Q-MISREAD": {
+      "A01": 1,
+      "A63": 1
+    },
+    "GOLD": {
+      "A72": 1
+    }
+  },
+  "win_loss_by_arm": {
+    "A01": {
+      "verdict": "MIXED",
+      "W": 5,
+      "L": 3,
+      "wins_by_a72_cat": {
+        "ASM": 3,
+        "TEMP": 1,
+        "OVER-ANS": 1
+      },
+      "losses_by_x_cat": {
+        "AGG": 1,
+        "Q-MISREAD": 1,
+        "TEMP": 1
+      },
+      "target_primaries": [
+        "ASM"
+      ],
+      "win_in_target": 3,
+      "loss_in_target": 0,
+      "nontarget_losses": 3,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 3,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__c18a7dc8",
+          "text": "current-age session dropped from k=5; with only age-at-graduation (25) present, invented \"28 years\" instead of 32\u221225=7."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A01__67e0d0f2",
+          "text": "reported only the Coursera 12; missed edX 8; cited s038 (Pinterest privacy) which has no course count."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A01__eace081b",
+          "text": "read \"stay on Oahu\" as island itinerary but treated Q \"where \u2026 stay\" as lodging/hotel; refused island answer despite gold wording."
+        }
+      ],
+      "reason": "target wins 3 but non-target losses 3 \u2265 that"
+    },
+    "A02": {
+      "verdict": "CONFIRMED",
+      "W": 5,
+      "L": 1,
+      "wins_by_a72_cat": {
+        "ASM": 3,
+        "AGG": 1,
+        "TEMP": 1
+      },
+      "losses_by_x_cat": {
+        "TEMP": 1
+      },
+      "target_primaries": [
+        "AGG",
+        "ASM"
+      ],
+      "win_in_target": 4,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 8,
+      "fixed_target": 4,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__c18a7dc8",
+          "text": "current-age session dropped from k=5; with only age-at-graduation (25) present, invented \"28 years\" instead of 32\u221225=7."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A02__gpt4_2d58bcd6",
+          "text": "chose the more recent finish (\"last weekend\") from s000; ignored Hate U Give finished for a meeting two weeks ago (earlier)."
+        }
+      ],
+      "reason": "W=5, win_in_target=4 (\u22652/3), target_losses=0 < target_wins"
+    },
+    "A03": {
+      "verdict": "REFUTED",
+      "W": 6,
+      "L": 2,
+      "wins_by_a72_cat": {
+        "ASM": 3,
+        "TEMP": 2,
+        "OVER-ANS": 1
+      },
+      "losses_by_x_cat": {
+        "TEMP": 2
+      },
+      "target_primaries": [
+        "AGG"
+      ],
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 2,
+      "a72_fail_target_seen": 3,
+      "fixed_target": 0,
+      "quotes": [
+        {
+          "kind": "loss",
+          "card_id": "hard30__A03__gpt4_65aabe59",
+          "text": "noted month-ago thermostat and 3-weeks-ago mesh, then ordered mesh first. Confidence: SURE"
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A03__gpt4_7de946e7",
+          "text": "NOTES already record cough on Feb 10 and skin tag on Feb 22, yet answer still names the later event as first. Confidence: SURE"
+        }
+      ],
+      "reason": "target A72 fails seen=3, fixed\u22641 (0)"
+    },
+    "A04": {
+      "verdict": "NO SIGNAL",
+      "W": 1,
+      "L": 10,
+      "wins_by_a72_cat": {
+        "OVER-ANS": 1
+      },
+      "losses_by_x_cat": {
+        "UNK": 10
+      },
+      "target_primaries": [],
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 10,
+      "a72_fail_target_seen": 0,
+      "fixed_target": 0,
+      "quotes": [
+        {
+          "kind": "fallback_a72",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        }
+      ],
+      "reason": "closed-book floor; only correct-row check in scope (A04)"
+    },
+    "A38": {
+      "verdict": "REFUTED",
+      "W": 1,
+      "L": 1,
+      "wins_by_a72_cat": {
+        "TEMP": 1
+      },
+      "losses_by_x_cat": {
+        "OVER-ABS": 1
+      },
+      "target_primaries": [
+        "AGG",
+        "TEMP"
+      ],
+      "win_in_target": 1,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 7,
+      "fixed_target": 1,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_1e4a8aeb",
+          "text": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A38__gpt4_65aabe59",
+          "text": "abstained despite both relative-time device cues present for ordering. Confidence: SURE"
+        }
+      ],
+      "reason": "target A72 fails seen=7, fixed\u22641 (1)"
+    },
+    "A41": {
+      "verdict": "NO SIGNAL",
+      "W": 0,
+      "L": 0,
+      "wins_by_a72_cat": {},
+      "losses_by_x_cat": {},
+      "target_primaries": [
+        "OVER-ANS"
+      ],
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 0,
+      "a72_fail_target_seen": 1,
+      "fixed_target": 0,
+      "quotes": [
+        {
+          "kind": "fallback_a72",
+          "card_id": "hard30__A72__gpt4_fe651585_abs",
+          "text": "answered the comparison with only Alex\u2019s date; did not abstain when Tom has no parent event."
+        }
+      ],
+      "reason": "too few rows (W=0, target_opportunities=1)"
+    },
+    "A47": {
+      "verdict": "NO SIGNAL",
+      "W": 1,
+      "L": 1,
+      "wins_by_a72_cat": {
+        "ASM": 1
+      },
+      "losses_by_x_cat": {
+        "ASM": 1
+      },
+      "target_primaries": [],
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 0,
+      "fixed_target": 0,
+      "quotes": [
+        {
+          "kind": "loss",
+          "card_id": "hard30__A47__gpt4_468eb063",
+          "text": "gold Emma session never entered assembled context; abstention forced by missing span. Confidence: SURE"
+        }
+      ],
+      "reason": "no Should-fix targets mapped to final primaries"
+    },
+    "A48": {
+      "verdict": "REFUTED",
+      "W": 2,
+      "L": 1,
+      "wins_by_a72_cat": {
+        "TEMP": 1,
+        "ASM": 1
+      },
+      "losses_by_x_cat": {
+        "OVER-ABS": 1
+      },
+      "target_primaries": [
+        "ASM"
+      ],
+      "win_in_target": 1,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 1,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_9a159967",
+          "text": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A48__gpt4_65aabe59",
+          "text": "abstained despite both relative-time device cues present for ordering. Confidence: SURE"
+        }
+      ],
+      "reason": "target A72 fails seen=5, fixed\u22641 (1)"
+    },
+    "A50": {
+      "verdict": "REFUTED",
+      "W": 1,
+      "L": 2,
+      "wins_by_a72_cat": {
+        "TEMP": 1
+      },
+      "losses_by_x_cat": {
+        "ASM": 1,
+        "TEMP": 1
+      },
+      "target_primaries": [
+        "ASM"
+      ],
+      "win_in_target": 0,
+      "loss_in_target": 1,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 0,
+      "quotes": [
+        {
+          "kind": "loss",
+          "card_id": "hard30__A50__67e0d0f2",
+          "text": "answered from the only visible addend; the 8-course edX session never entered the pack so 20 is unreachable. Confidence: SURE"
+        }
+      ],
+      "reason": "target A72 fails seen=5, fixed\u22641 (0)"
+    },
+    "A59": {
+      "verdict": "CONFIRMED",
+      "W": 3,
+      "L": 0,
+      "wins_by_a72_cat": {
+        "ASM": 1,
+        "AGG": 1,
+        "TEMP": 1
+      },
+      "losses_by_x_cat": {},
+      "target_primaries": [
+        "AGG",
+        "STALE",
+        "TEMP"
+      ],
+      "win_in_target": 2,
+      "loss_in_target": 0,
+      "nontarget_losses": 0,
+      "a72_fail_target_seen": 7,
+      "fixed_target": 2,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__ef9cf60a",
+          "text": "used only the necklace ($200); never cited s051 spa card ($100) though it is in context (pos 2/5)."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_1e4a8aeb",
+          "text": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day."
+        }
+      ],
+      "reason": "W=3, win_in_target=2 (\u22652/3), target_losses=0 < target_wins"
+    },
+    "A61": {
+      "verdict": "REFUTED",
+      "W": 2,
+      "L": 2,
+      "wins_by_a72_cat": {
+        "ASM": 2
+      },
+      "losses_by_x_cat": {
+        "ASM": 2
+      },
+      "target_primaries": [
+        "ASM"
+      ],
+      "win_in_target": 2,
+      "loss_in_target": 2,
+      "nontarget_losses": 0,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 2,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_9a159967",
+          "text": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A61__71017276",
+          "text": "chandelier/aunt turn never packed (empty summary), so abstention is forced by assembly. Confidence: SURE"
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A61__gpt4_468eb063",
+          "text": "gold session remapped in but turn-snip left only empty #sum; abstained with Emma meet line unreachable."
+        }
+      ],
+      "reason": "target losses 2 \u2265 target wins 2"
+    },
+    "A62": {
+      "verdict": "CONFIRMED",
+      "W": 4,
+      "L": 1,
+      "wins_by_a72_cat": {
+        "TEMP": 3,
+        "OVER-ANS": 1
+      },
+      "losses_by_x_cat": {
+        "AGG": 1
+      },
+      "target_primaries": [
+        "TEMP"
+      ],
+      "win_in_target": 3,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 4,
+      "fixed_target": 3,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__982b5123",
+          "text": "used only the \"book three months in advance\" interval; did not add the \"wedding was two months ago\" offset also in context \u2192 gold is 3+2=5 months."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_1e4a8aeb",
+          "text": "cited both correct sessions (Apr 15 \u2192 Apr 21 = 6 days) but computed the gap as 1 day."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A62__67e0d0f2",
+          "text": "counted Coursera 12 only; skipped in-context edX 8 addend. Confidence: SURE"
+        }
+      ],
+      "reason": "W=4, win_in_target=3 (\u22652/3), target_losses=0 < target_wins"
+    },
+    "A63": {
+      "verdict": "REFUTED",
+      "W": 3,
+      "L": 3,
+      "wins_by_a72_cat": {
+        "AGG": 1,
+        "TEMP": 1,
+        "ASM": 1
+      },
+      "losses_by_x_cat": {
+        "OVER-ABS": 2,
+        "TEMP": 1
+      },
+      "target_primaries": [
+        "AGG"
+      ],
+      "win_in_target": 1,
+      "loss_in_target": 0,
+      "nontarget_losses": 3,
+      "a72_fail_target_seen": 3,
+      "fixed_target": 1,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__a3838d2b",
+          "text": "treated only the Run session as relevant and answered zero priors; ignored three earlier charity events already in the 5-session context (Dance, Food, Walk). Golf (needed for gold 4) is outside top-5."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A63__0100672e",
+          "text": "saw the $60 total but abstained instead of dividing by the in-context count of 5. Confidence: SURE"
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A63__67e0d0f2",
+          "text": "named both addend sessions in REASONING/EVIDENCE yet abstained instead of summing 12+8=20. Confidence: SURE"
+        }
+      ],
+      "reason": "target A72 fails seen=3, fixed\u22641 (1)"
+    },
+    "A64": {
+      "verdict": "NO SIGNAL",
+      "W": 1,
+      "L": 0,
+      "wins_by_a72_cat": {
+        "AGG": 1
+      },
+      "losses_by_x_cat": {},
+      "target_primaries": [
+        "OVER-ANS"
+      ],
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 0,
+      "a72_fail_target_seen": 1,
+      "fixed_target": 0,
+      "quotes": [
+        {
+          "kind": "fallback_a72",
+          "card_id": "hard30__A72__gpt4_fe651585_abs",
+          "text": "answered the comparison with only Alex\u2019s date; did not abstain when Tom has no parent event."
+        }
+      ],
+      "reason": "too few rows (W=1, target_opportunities=1)"
+    },
+    "A73": {
+      "verdict": "REFUTED",
+      "W": 1,
+      "L": 5,
+      "wins_by_a72_cat": {
+        "TEMP": 1
+      },
+      "losses_by_x_cat": {
+        "AGG": 1,
+        "TEMP": 4
+      },
+      "target_primaries": [
+        "STALE",
+        "TEMP"
+      ],
+      "win_in_target": 1,
+      "loss_in_target": 4,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 4,
+      "fixed_target": 1,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_88806d6e",
+          "text": "compared \u201cabout a month ago\u201d vs \u201ca few months ago\u201d backwards; picked the more recent meet; never cited Tom\u2019s s003."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A73__gpt4_2d58bcd6",
+          "text": "picked later finish (last weekend) over earlier (two weeks ago). Confidence: SURE"
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A73__gpt4_468eb063",
+          "text": "cited s039 but answered 13 days ago instead of 9 (2023-04-11\u21922023-04-20). Confidence: SURE"
+        }
+      ],
+      "reason": "target A72 fails seen=4, fixed\u22641 (1)"
+    },
+    "A74": {
+      "verdict": "MIXED",
+      "W": 4,
+      "L": 3,
+      "wins_by_a72_cat": {
+        "ASM": 2,
+        "TEMP": 2
+      },
+      "losses_by_x_cat": {
+        "OVER-ABS": 1,
+        "ASM": 1,
+        "TEMP": 1
+      },
+      "target_primaries": [
+        "ASM"
+      ],
+      "win_in_target": 2,
+      "loss_in_target": 1,
+      "nontarget_losses": 2,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 2,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_9a159967",
+          "text": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A74__gpt4_468eb063",
+          "text": "meet-Emma gold session never entered pack (rank 10 past k); abstained on empty evidence."
+        }
+      ],
+      "reason": "target wins 2 but non-target losses 2 \u2265 that"
+    },
+    "A75": {
+      "verdict": "REFUTED",
+      "W": 2,
+      "L": 0,
+      "wins_by_a72_cat": {
+        "TEMP": 1,
+        "ASM": 1
+      },
+      "losses_by_x_cat": {},
+      "target_primaries": [
+        "ASM"
+      ],
+      "win_in_target": 1,
+      "loss_in_target": 0,
+      "nontarget_losses": 0,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 1,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_9a159967",
+          "text": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American."
+        }
+      ],
+      "reason": "target A72 fails seen=5, fixed\u22641 (1)"
+    },
+    "A76": {
+      "verdict": "NO SIGNAL",
+      "W": 5,
+      "L": 1,
+      "wins_by_a72_cat": {
+        "ASM": 3,
+        "TEMP": 2
+      },
+      "losses_by_x_cat": {
+        "TEMP": 1
+      },
+      "target_primaries": [
+        "ASM"
+      ],
+      "win_in_target": 3,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 3,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__c18a7dc8",
+          "text": "current-age session dropped from k=5; with only age-at-graduation (25) present, invented \"28 years\" instead of 32\u221225=7."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A76__gpt4_468eb063",
+          "text": "cited s039 Emma lunch yet answered 1 day ago instead of 9 days before 2023-04-20. Confidence: SURE"
+        }
+      ],
+      "reason": "W=5 win_tgt=3/5 loss_tgt=0 nontgt_loss=1 opp=5 fixed=3"
+    },
+    "A77": {
+      "verdict": "NO SIGNAL",
+      "W": 4,
+      "L": 1,
+      "wins_by_a72_cat": {
+        "ASM": 2,
+        "TEMP": 2
+      },
+      "losses_by_x_cat": {
+        "TEMP": 1
+      },
+      "target_primaries": [
+        "ASM"
+      ],
+      "win_in_target": 2,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 2,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__5025383b",
+          "text": "only cooking half available in k=5 context; photography session ranked 8 so never seen \u2192 one-hobby answer."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_9a159967",
+          "text": "United (4 March segments) never entered the 5-session context; reader mode-picked among remaining airlines \u2192 American."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A77__gpt4_65aabe59",
+          "text": "picked mesh from s000 only; skipped thermostat \"a month ago\" (earlier). Confidence: SURE"
+        }
+      ],
+      "reason": "W=4 win_tgt=2/4 loss_tgt=0 nontgt_loss=1 opp=5 fixed=2"
+    },
+    "A78": {
+      "verdict": "REFUTED",
+      "W": 1,
+      "L": 1,
+      "wins_by_a72_cat": {
+        "TEMP": 1
+      },
+      "losses_by_x_cat": {
+        "OVER-ABS": 1
+      },
+      "target_primaries": [
+        "ASM"
+      ],
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 5,
+      "fixed_target": 0,
+      "quotes": [
+        {
+          "kind": "loss",
+          "card_id": "hard30__A78__0100672e",
+          "text": "both $60 and count-of-5 spans packed; abstained with empty evidence instead of $60/5. Confidence: SURE"
+        }
+      ],
+      "reason": "target A72 fails seen=5, fixed\u22641 (0)"
+    },
+    "A79": {
+      "verdict": "NO SIGNAL",
+      "W": 0,
+      "L": 1,
+      "wins_by_a72_cat": {},
+      "losses_by_x_cat": {
+        "TEMP": 1
+      },
+      "target_primaries": [
+        "OVER-ANS"
+      ],
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 1,
+      "fixed_target": 0,
+      "quotes": [
+        {
+          "kind": "loss",
+          "card_id": "hard30__A79__gpt4_468eb063",
+          "text": "cited s039 (2023-04-11) vs question 2023-04-20 but subtracted to 6 days instead of 9. Confidence: SURE"
+        }
+      ],
+      "reason": "too few rows (W=0, target_opportunities=1)"
+    },
+    "A80": {
+      "verdict": "NO SIGNAL",
+      "W": 1,
+      "L": 3,
+      "wins_by_a72_cat": {
+        "OVER-ANS": 1
+      },
+      "losses_by_x_cat": {
+        "OVER-ABS": 3
+      },
+      "target_primaries": [
+        "OVER-ANS"
+      ],
+      "win_in_target": 1,
+      "loss_in_target": 0,
+      "nontarget_losses": 3,
+      "a72_fail_target_seen": 1,
+      "fixed_target": 1,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__gpt4_fe651585_abs",
+          "text": "answered the comparison with only Alex\u2019s date; did not abstain when Tom has no parent event."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A80__67e0d0f2",
+          "text": "after a correct pre-VERIFY `ANSWER: 20` / `EVIDENCE: s037, s006`, VERIFY overwrote to abstain with empty evidence. Confidence: SURE"
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A80__71017276",
+          "text": "pre-VERIFY had correct `ANSWER: 4 weeks ago` / `EVIDENCE: s048`; VERIFY abstained despite the dated gold span. Confidence: SURE"
+        }
+      ],
+      "reason": "too few rows (W=1, target_opportunities=1)"
+    },
+    "A81": {
+      "verdict": "CONFIRMED",
+      "W": 3,
+      "L": 1,
+      "wins_by_a72_cat": {
+        "AGG": 2,
+        "ASM": 1
+      },
+      "losses_by_x_cat": {
+        "ASM": 1
+      },
+      "target_primaries": [
+        "AGG"
+      ],
+      "win_in_target": 2,
+      "loss_in_target": 0,
+      "nontarget_losses": 1,
+      "a72_fail_target_seen": 3,
+      "fixed_target": 2,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__ef9cf60a",
+          "text": "used only the necklace ($200); never cited s051 spa card ($100) though it is in context (pos 2/5)."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A81__gpt4_468eb063",
+          "text": "meet-Emma gold session never entered pack (rank 7 past k); abstained on empty evidence."
+        }
+      ],
+      "reason": "W=3, win_in_target=2 (\u22652/3), target_losses=0 < target_wins"
+    },
+    "A82": {
+      "verdict": "MIXED",
+      "W": 5,
+      "L": 2,
+      "wins_by_a72_cat": {
+        "AGG": 2,
+        "ASM": 2,
+        "TEMP": 1
+      },
+      "losses_by_x_cat": {
+        "OVER-ABS": 1,
+        "TEMP": 1
+      },
+      "target_primaries": [
+        "AGG"
+      ],
+      "win_in_target": 2,
+      "loss_in_target": 0,
+      "nontarget_losses": 2,
+      "a72_fail_target_seen": 3,
+      "fixed_target": 2,
+      "quotes": [
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        },
+        {
+          "kind": "win_a72_fail",
+          "card_id": "hard30__A72__ef9cf60a",
+          "text": "used only the necklace ($200); never cited s051 spa card ($100) though it is in context (pos 2/5)."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A82__67e0d0f2",
+          "text": "both addends present in context; refused to answer / gave no EVIDENCE instead of summing 8+12=20."
+        },
+        {
+          "kind": "loss",
+          "card_id": "hard30__A82__gpt4_65aabe59",
+          "text": "treated mesh as first; used s002#t4 ISP router \"since mid-January\" as mesh timing, and cited s033#t4 which actually dates the thermostat a month ago (earlier than \"recently\" mesh)."
+        }
+      ],
+      "reason": "target wins 2 but non-target losses 2 \u2265 that"
+    }
+  },
+  "over_abs": {
+    "n": 85,
+    "by_arm": {
+      "A02": 3,
+      "A82": 3,
+      "A01": 4,
+      "A62": 1,
+      "A63": 5,
+      "A38": 5,
+      "A41": 4,
+      "A64": 4,
+      "A80": 7,
+      "A79": 4,
+      "A75": 3,
+      "A76": 3,
+      "A47": 2,
+      "A77": 3,
+      "A78": 3,
+      "A73": 1,
+      "A59": 1,
+      "A03": 3,
+      "A48": 4,
+      "A50": 2,
+      "A81": 2,
+      "A74": 4,
+      "A61": 3,
+      "A72": 11
+    },
+    "by_type": {
+      "single-session-preference": 27,
+      "multi-session": 26,
+      "single-session-user": 5,
+      "knowledge-update": 9,
+      "temporal-reasoning": 18
+    },
+    "by_gold_status": {
+      "GOLD_PRESENT": 85
+    },
+    "card_ids": [
+      "hard30__A02__d6233ab6",
+      "hard30__A82__d6233ab6",
+      "hard30__A01__3a704032",
+      "hard30__A01__32260d93",
+      "hard30__A02__32260d93",
+      "hard30__A82__32260d93",
+      "hard30__A82__67e0d0f2",
+      "hard30__A01__5d3d2817",
+      "hard30__A01__10e09553",
+      "hard30__A02__87f22b4a",
+      "hard30__A62__32260d93",
+      "hard30__A63__32260d93",
+      "hard30__A38__32260d93",
+      "hard30__A41__32260d93",
+      "hard30__A64__32260d93",
+      "hard30__A80__32260d93",
+      "hard30__A79__32260d93",
+      "hard30__A75__32260d93",
+      "hard30__A76__32260d93",
+      "hard30__A47__32260d93",
+      "hard30__A77__32260d93",
+      "hard30__A78__32260d93",
+      "hard30__A73__32260d93",
+      "hard30__A59__32260d93",
+      "hard30__A03__32260d93",
+      "hard30__A48__32260d93",
+      "hard30__A50__32260d93",
+      "hard30__A81__32260d93",
+      "hard30__A74__32260d93",
+      "hard30__A61__32260d93",
+      "hard30__A75__5d3d2817",
+      "hard30__A76__5d3d2817",
+      "hard30__A03__5d3d2817",
+      "hard30__A63__87f22b4a",
+      "hard30__A38__87f22b4a",
+      "hard30__A41__87f22b4a",
+      "hard30__A64__87f22b4a",
+      "hard30__A80__87f22b4a",
+      "hard30__A79__87f22b4a",
+      "hard30__A75__87f22b4a",
+      "hard30__A76__87f22b4a",
+      "hard30__A47__87f22b4a",
+      "hard30__A77__87f22b4a",
+      "hard30__A78__87f22b4a",
+      "hard30__A48__87f22b4a",
+      "hard30__A50__87f22b4a",
+      "hard30__A81__87f22b4a",
+      "hard30__A74__87f22b4a",
+      "hard30__A61__87f22b4a",
+      "hard30__A38__gpt4_21adecb5",
+      "hard30__A41__gpt4_21adecb5",
+      "hard30__A64__gpt4_21adecb5",
+      "hard30__A80__gpt4_21adecb5",
+      "hard30__A79__gpt4_21adecb5",
+      "hard30__A77__gpt4_21adecb5",
+      "hard30__A03__gpt4_21adecb5",
+      "hard30__A74__gpt4_21adecb5",
+      "hard30__A61__gpt4_21adecb5",
+      "hard30__A80__gpt4_468eb063",
+      "hard30__A38__10e09553",
+      "hard30__A41__10e09553",
+      "hard30__A64__10e09553",
+      "hard30__A80__10e09553",
+      "hard30__A79__10e09553",
+      "hard30__A48__10e09553",
+      "hard30__A63__59524333",
+      "hard30__A38__gpt4_65aabe59",
+      "hard30__A48__gpt4_65aabe59",
+      "hard30__A63__67e0d0f2",
+      "hard30__A80__67e0d0f2",
+      "hard30__A80__71017276",
+      "hard30__A63__0100672e",
+      "hard30__A78__0100672e",
+      "pool120__A72__09d032c9",
+      "pool120__A72__2ebe6c92",
+      "pool120__A72__505af2f5",
+      "pool120__A72__60159905",
+      "pool120__A72__9a707b81",
+      "pool120__A72__a96c20ee",
+      "pool120__A72__af8d2e46",
+      "pool120__A72__cc6d1ec1",
+      "hard30__A74__eace081b",
+      "pool120__A72__eeda8a6d",
+      "pool120__A72__gpt4_1d80365e",
+      "pool120__A72__gpt4_cd90e484"
+    ]
+  }
+}
