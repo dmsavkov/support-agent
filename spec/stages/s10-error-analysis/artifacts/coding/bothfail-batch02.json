@@ -1,0 +1,82 @@
+{
+  "batch": 2,
+  "wave": "bothfail",
+  "form": "light",
+  "n": 10,
+  "card_ids": [
+    "hard30__A64__a3838d2b",
+    "hard30__A73__ef9cf60a",
+    "hard30__A74__d6233ab6",
+    "hard30__A75__ef9cf60a",
+    "hard30__A76__ba61f0b9",
+    "hard30__A77__gpt4_a56e767c",
+    "hard30__A78__gpt4_88806d6e",
+    "hard30__A79__ba61f0b9",
+    "hard30__A80__gpt4_a56e767c",
+    "hard30__A81__gpt4_9a159967"
+  ],
+  "taxonomy_path": "spec/stages/s10-error-analysis/artifacts/taxonomy/categories.md",
+  "note": "both-fail rows (arm wrong AND A72 wrong on hard30); listed not coded in wave2; light form + final taxonomy",
+  "items": [
+    {
+      "card_id": "hard30__A64__a3838d2b",
+      "qid": "a3838d2b",
+      "arm": "A64",
+      "set": "hard30"
+    },
+    {
+      "card_id": "hard30__A73__ef9cf60a",
+      "qid": "ef9cf60a",
+      "arm": "A73",
+      "set": "hard30"
+    },
+    {
+      "card_id": "hard30__A74__d6233ab6",
+      "qid": "d6233ab6",
+      "arm": "A74",
+      "set": "hard30"
+    },
+    {
+      "card_id": "hard30__A75__ef9cf60a",
+      "qid": "ef9cf60a",
+      "arm": "A75",
+      "set": "hard30"
+    },
+    {
+      "card_id": "hard30__A76__ba61f0b9",
+      "qid": "ba61f0b9",
+      "arm": "A76",
+      "set": "hard30"
+    },
+    {
+      "card_id": "hard30__A77__gpt4_a56e767c",
+      "qid": "gpt4_a56e767c",
+      "arm": "A77",
+      "set": "hard30"
+    },
+    {
+      "card_id": "hard30__A78__gpt4_88806d6e",
+      "qid": "gpt4_88806d6e",
+      "arm": "A78",
+      "set": "hard30"
+    },
+    {
+      "card_id": "hard30__A79__ba61f0b9",
+      "qid": "ba61f0b9",
+      "arm": "A79",
+      "set": "hard30"
+    },
+    {
+      "card_id": "hard30__A80__gpt4_a56e767c",
+      "qid": "gpt4_a56e767c",
+      "arm": "A80",
+      "set": "hard30"
+    },
+    {
+      "card_id": "hard30__A81__gpt4_9a159967",
+      "qid": "gpt4_9a159967",
+      "arm": "A81",
+      "set": "hard30"
+    }
+  ]
+}

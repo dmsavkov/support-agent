@@ -1,0 +1,17 @@
+{
+  "wave": "bothfail",
+  "form": "light",
+  "n_cards_saved": 30,
+  "n_batches": 3,
+  "complete": true,
+  "seed": 47,
+  "primary_counts": {
+    "OVER-ABS": 3,
+    "STALE": 3,
+    "ASM": 10,
+    "AGG": 10,
+    "OVER-ANS": 1,
+    "TEMP": 2,
+    "Q-MISREAD": 1
+  }
+}

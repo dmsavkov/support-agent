@@ -1,0 +1,88 @@
+{
+  "seed": 49,
+  "n": 10,
+  "n_unsupported": 0,
+  "pass_rule_le_2": true,
+  "rows": [
+    {
+      "card_id": "hard30__A01__67e0d0f2",
+      "source": "cat_example",
+      "supported": true,
+      "unsupported": [],
+      "gold_match": true,
+      "question_prefix_ok": true
+    },
+    {
+      "card_id": "hard30__A82__gpt4_fe651585_abs",
+      "source": "cat_example",
+      "supported": true,
+      "unsupported": [],
+      "gold_match": true,
+      "question_prefix_ok": true
+    },
+    {
+      "card_id": "hard30__A63__5d3d2817",
+      "source": "cat_example",
+      "supported": true,
+      "unsupported": [],
+      "gold_match": true,
+      "question_prefix_ok": true
+    },
+    {
+      "card_id": "val40__A72__0a995998",
+      "source": "cat_example",
+      "supported": true,
+      "unsupported": [],
+      "gold_match": true,
+      "question_prefix_ok": true
+    },
+    {
+      "card_id": "hard30__A02__gpt4_fe651585_abs",
+      "source": "cat_example",
+      "supported": true,
+      "unsupported": [],
+      "gold_match": true,
+      "question_prefix_ok": true
+    },
+    {
+      "card_id": "hard30__A03__3a704032",
+      "source": "bothfail",
+      "supported": true,
+      "unsupported": [],
+      "gold_match": true,
+      "question_prefix_ok": true
+    },
+    {
+      "card_id": "hard30__A61__gpt4_fe651585_abs",
+      "source": "bothfail",
+      "supported": true,
+      "unsupported": [],
+      "gold_match": true,
+      "question_prefix_ok": true
+    },
+    {
+      "card_id": "hard30__A48__c18a7dc8",
+      "source": "bothfail",
+      "supported": true,
+      "unsupported": [],
+      "gold_match": true,
+      "question_prefix_ok": true
+    },
+    {
+      "card_id": "pool120__A72__c9f37c46",
+      "source": "cat_example",
+      "supported": true,
+      "unsupported": [],
+      "gold_match": true,
+      "question_prefix_ok": true
+    },
+    {
+      "card_id": "hard30__A77__gpt4_a56e767c",
+      "source": "bothfail",
+      "supported": true,
+      "unsupported": [],
+      "gold_match": true,
+      "question_prefix_ok": true
+    }
+  ]
+}
