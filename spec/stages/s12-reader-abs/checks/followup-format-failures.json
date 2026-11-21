@@ -1,0 +1,68 @@
+{
+  "n": 6,
+  "rows": [
+    {
+      "source": "followup",
+      "qid": "gpt4_468eb063",
+      "set": "hard30",
+      "correct": false,
+      "issues": [
+        "reasoning_leak_in_answer",
+        "stub",
+        "stub_in_raw"
+      ],
+      "answer": "<short answer> EVIDENCE: <comma-separated record ids or none>. Could be \"ANSWER: 9 days ago\" \"EVIDENCE: s039\". Need no e"
+    },
+    {
+      "source": "partb-r2",
+      "qid": "f685340e_abs",
+      "set": "pool120",
+      "correct": true,
+      "issues": [
+        "missing_ANSWER_label",
+        "stub"
+      ],
+      "answer": "<short answer>"
+    },
+    {
+      "source": "partb-r3",
+      "qid": "09d032c9",
+      "set": "pool120",
+      "correct": false,
+      "issues": [
+        "missing_ANSWER_label"
+      ],
+      "answer": "I don't have enough information in our past conversations to answer this."
+    },
+    {
+      "source": "partb-r3",
+      "qid": "60bf93ed_abs",
+      "set": "pool120",
+      "correct": true,
+      "issues": [
+        "missing_ANSWER_label"
+      ],
+      "answer": "I don't have enough information in our past conversations to answer this."
+    },
+    {
+      "source": "partb-r3",
+      "qid": "6aeb4375_abs",
+      "set": "pool120",
+      "correct": true,
+      "issues": [
+        "missing_ANSWER_label"
+      ],
+      "answer": "I don't have enough information in our past conversations to answer this."
+    },
+    {
+      "source": "partb-r3",
+      "qid": "88432d0a_abs",
+      "set": "pool120",
+      "correct": true,
+      "issues": [
+        "missing_ANSWER_label"
+      ],
+      "answer": "I don't have enough information in our past conversations to answer this."
+    }
+  ]
+}

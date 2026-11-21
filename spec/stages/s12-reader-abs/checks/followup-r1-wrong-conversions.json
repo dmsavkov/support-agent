@@ -1,0 +1,47 @@
+{
+  "n": 5,
+  "note": "R1 (Nemotron + abs-soft) conversions of R0 OVER-ABS abstentions that became wrong_answer",
+  "rows": [
+    {
+      "qid": "60159905",
+      "question": "How many dinner parties have I attended in the past month?",
+      "gold": "three",
+      "r1_answer": "2",
+      "primary": "AGG",
+      "rationale": "Evidence for three parties is in context; reader under-counted (2 vs 3)."
+    },
+    {
+      "qid": "9a707b81",
+      "question": "How many days ago did I attend a baking class at a local culinary school when I made my friend's birthday cake?",
+      "gold": "21 days. 22 days (including the last day) is also acceptable.",
+      "r1_answer": "25 days ago",
+      "primary": "TEMP",
+      "rationale": "Dated events present; day-gap arithmetic wrong (25 vs 21/22)."
+    },
+    {
+      "qid": "cc6d1ec1",
+      "question": "How long had I been bird watching when I attended the bird watching workshop?",
+      "gold": "Two months",
+      "r1_answer": "You had been bird watching for about three months when you attended the bird watching workshop.",
+      "primary": "TEMP",
+      "rationale": "Used the 'three months' span to the question date instead of composing workshop-relative duration (two months)."
+    },
+    {
+      "qid": "gpt4_21adecb5",
+      "question": "How many months passed between the completion of my undergraduate degree and the submission of my master's thesis?",
+      "gold": "6 months",
+      "r1_answer": "12 months",
+      "primary": "TEMP",
+      "rationale": "Both endpoints in context; interval computed as 12 instead of 6."
+    },
+    {
+      "qid": "gpt4_cd90e484",
+      "question": "How long did I use my new binoculars before I saw the American goldfinches returning to the area?",
+      "gold": "Two weeks",
+      "r1_answer": "You used your new binoculars for about three weeks before you saw the American goldfinches returning to the area.",
+      "primary": "TEMP",
+      "rationale": "Relative-time composition wrong (three weeks vs two)."
+    }
+  ],
+  "by_primary": {"TEMP": 4, "AGG": 1}
+}
