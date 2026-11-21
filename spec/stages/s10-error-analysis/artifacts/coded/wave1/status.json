@@ -1,14 +1,14 @@
 {
   "saved": [
+    "batch01",
     "batch03",
+    "batch06",
     "batch07"
   ],
   "pending": [
-    "batch01",
     "batch02",
     "batch04",
-    "batch05",
-    "batch06"
+    "batch05"
   ],
-  "n_cards_saved": 14
+  "n_cards_saved": 38
 }
