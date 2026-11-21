@@ -6,7 +6,7 @@ Do not start scored `m_union61` OpenRouter runs until S0–S2 gates are clean. T
 
 ## Freeze
 - Status: **frozen — execution started 2026-11-21**
-- Start commit: set on the first execution commit of this stage
+- Start commit: `e0435946da5bed3a5cd3ae17020980aa7ee9db59`
 - Human confirmation: chat 2026-11-21 (“planned & prepared … proceed to executing”)
 
 ## Diagnosis (checked on master `e19a163`, 2026-11-21 ~19:17 MSK)
