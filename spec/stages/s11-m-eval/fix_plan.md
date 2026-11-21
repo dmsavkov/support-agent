@@ -45,3 +45,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-21 19:40 | M sha ok; lock_clean_ids position-based; 34 dense_backend; daily_cap 1000; approvals written; sets+benches double-build identical; pre hook + YAMLs; EVREC debug8 1.0; union61 EVREC running. |
 | 2026-11-21 20:05 | Fake M smoke3 A72+A82 success; planted/ fixtures; PR #26 opened. Waiting EVREC@union61 then S1 real. |
 | 2026-11-21 20:15 | EVREC@50 PASS (any 0.967, all 0.934). Starting S1 real smoke3 A72+A82. |
+| 2026-11-21 20:20 | A72 real m_smoke3 2/3 (6 calls); contexts+raw saved. Committing before A82. |
