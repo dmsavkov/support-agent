@@ -9,3 +9,5 @@ methods:
   context: F-ORACLE
   answer: G-DIRECT
   order: chrono
+  # s12 A3: pack with cleaned-S haystack_dates / question_date by session id.
+  overlay_s_dates: true

@@ -1,0 +1,983 @@
+{
+  "noisy_qids": [
+    "10e09553",
+    "32260d93",
+    "59524333",
+    "5d3d2817",
+    "87f22b4a",
+    "ba61f0b9",
+    "gpt4_1e4a8aeb",
+    "gpt4_21adecb5"
+  ],
+  "n_arms": 30,
+  "arms_with_flips": 5,
+  "total_flips": 13,
+  "arms": [
+    {
+      "arch": "A72",
+      "ts": "20261106_100918",
+      "set": "hard30",
+      "role": "baseline",
+      "run": "results/lme/A72/20261106_100918",
+      "old": {
+        "n": 30,
+        "correct": 16,
+        "accuracy": 0.5333333333333333
+      },
+      "new": {
+        "n": 30,
+        "correct": 11,
+        "accuracy": 0.36666666666666664
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 10,
+        "accuracy": 0.45454545454545453
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 10,
+        "accuracy": 0.45454545454545453
+      },
+      "n_flips": 5,
+      "flips": [
+        {
+          "qid": "10e09553",
+          "old": true,
+          "new": false,
+          "abstained": true,
+          "answer": "I don't have enough information in our past conversations to answer this."
+        },
+        {
+          "qid": "87f22b4a",
+          "old": true,
+          "new": false,
+          "abstained": true,
+          "answer": "I don't have enough information in our past conversations to answer this."
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "old": true,
+          "new": false,
+          "abstained": true,
+          "answer": "I don't have enough information in our past conversations to answer this."
+        },
+        {
+          "qid": "32260d93",
+          "old": true,
+          "new": false,
+          "abstained": true,
+          "answer": "I don't have enough information in our past conversations to answer this."
+        },
+        {
+          "qid": "5d3d2817",
+          "old": true,
+          "new": false,
+          "abstained": true,
+          "answer": "I don't have enough information in our past conversations to answer this."
+        }
+      ]
+    },
+    {
+      "arch": "A72",
+      "ts": "20261105_153035",
+      "set": "hard30",
+      "role": "twin",
+      "run": "results/lme/A72/20261105_153035",
+      "old": {
+        "n": 30,
+        "correct": 16,
+        "accuracy": 0.5333333333333333
+      },
+      "new": {
+        "n": 30,
+        "correct": 11,
+        "accuracy": 0.36666666666666664
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 10,
+        "accuracy": 0.45454545454545453
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 10,
+        "accuracy": 0.45454545454545453
+      },
+      "n_flips": 5,
+      "flips": [
+        {
+          "qid": "10e09553",
+          "old": true,
+          "new": false,
+          "abstained": true,
+          "answer": "I don't have enough information in our past conversations to answer this."
+        },
+        {
+          "qid": "87f22b4a",
+          "old": true,
+          "new": false,
+          "abstained": true,
+          "answer": "I don't have enough information in our past conversations to answer this."
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "old": true,
+          "new": false,
+          "abstained": true,
+          "answer": "I don't have enough information in our past conversations to answer this."
+        },
+        {
+          "qid": "32260d93",
+          "old": true,
+          "new": false,
+          "abstained": true,
+          "answer": "I don't have enough information in our past conversations to answer this."
+        },
+        {
+          "qid": "5d3d2817",
+          "old": true,
+          "new": false,
+          "abstained": true,
+          "answer": "I don't have enough information in our past conversations to answer this."
+        }
+      ]
+    },
+    {
+      "arch": "A62",
+      "ts": "20261105_153352",
+      "set": "hard30",
+      "role": "deep",
+      "run": "results/lme/A62/20261105_153352",
+      "old": {
+        "n": 30,
+        "correct": 17,
+        "accuracy": 0.5666666666666667
+      },
+      "new": {
+        "n": 30,
+        "correct": 17,
+        "accuracy": 0.5666666666666667
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 12,
+        "accuracy": 0.5454545454545454
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 12,
+        "accuracy": 0.5454545454545454
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A63",
+      "ts": "20261105_153805",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A63/20261105_153805",
+      "old": {
+        "n": 30,
+        "correct": 11,
+        "accuracy": 0.36666666666666664
+      },
+      "new": {
+        "n": 30,
+        "correct": 11,
+        "accuracy": 0.36666666666666664
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 9,
+        "accuracy": 0.4090909090909091
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 9,
+        "accuracy": 0.4090909090909091
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A38",
+      "ts": "20261105_154246",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A38/20261105_154246",
+      "old": {
+        "n": 30,
+        "correct": 11,
+        "accuracy": 0.36666666666666664
+      },
+      "new": {
+        "n": 30,
+        "correct": 11,
+        "accuracy": 0.36666666666666664
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 9,
+        "accuracy": 0.4090909090909091
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 9,
+        "accuracy": 0.4090909090909091
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A41",
+      "ts": "20261105_154631",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A41/20261105_154631",
+      "old": {
+        "n": 30,
+        "correct": 10,
+        "accuracy": 0.3333333333333333
+      },
+      "new": {
+        "n": 30,
+        "correct": 10,
+        "accuracy": 0.3333333333333333
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 10,
+        "accuracy": 0.45454545454545453
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 10,
+        "accuracy": 0.45454545454545453
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A64",
+      "ts": "20261105_155056",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A64/20261105_155056",
+      "old": {
+        "n": 30,
+        "correct": 12,
+        "accuracy": 0.4
+      },
+      "new": {
+        "n": 30,
+        "correct": 12,
+        "accuracy": 0.4
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 11,
+        "accuracy": 0.5
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 11,
+        "accuracy": 0.5
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A80",
+      "ts": "20261105_155453",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A80/20261105_155453",
+      "old": {
+        "n": 30,
+        "correct": 9,
+        "accuracy": 0.3
+      },
+      "new": {
+        "n": 30,
+        "correct": 9,
+        "accuracy": 0.3
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 8,
+        "accuracy": 0.36363636363636365
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 8,
+        "accuracy": 0.36363636363636365
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A79",
+      "ts": "20261105_160149",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A79/20261105_160149",
+      "old": {
+        "n": 30,
+        "correct": 10,
+        "accuracy": 0.3333333333333333
+      },
+      "new": {
+        "n": 30,
+        "correct": 10,
+        "accuracy": 0.3333333333333333
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 9,
+        "accuracy": 0.4090909090909091
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 9,
+        "accuracy": 0.4090909090909091
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A75",
+      "ts": "20261106_101245",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A75/20261106_101245",
+      "old": {
+        "n": 30,
+        "correct": 14,
+        "accuracy": 0.4666666666666667
+      },
+      "new": {
+        "n": 30,
+        "correct": 14,
+        "accuracy": 0.4666666666666667
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 11,
+        "accuracy": 0.5
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 11,
+        "accuracy": 0.5
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A76",
+      "ts": "20261106_101612",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A76/20261106_101612",
+      "old": {
+        "n": 30,
+        "correct": 15,
+        "accuracy": 0.5
+      },
+      "new": {
+        "n": 30,
+        "correct": 15,
+        "accuracy": 0.5
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 13,
+        "accuracy": 0.5909090909090909
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 13,
+        "accuracy": 0.5909090909090909
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A47",
+      "ts": "20261106_102151",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A47/20261106_102151",
+      "old": {
+        "n": 30,
+        "correct": 12,
+        "accuracy": 0.4
+      },
+      "new": {
+        "n": 30,
+        "correct": 12,
+        "accuracy": 0.4
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 10,
+        "accuracy": 0.45454545454545453
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 10,
+        "accuracy": 0.45454545454545453
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A77",
+      "ts": "20261106_102511",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A77/20261106_102511",
+      "old": {
+        "n": 30,
+        "correct": 15,
+        "accuracy": 0.5
+      },
+      "new": {
+        "n": 30,
+        "correct": 15,
+        "accuracy": 0.5
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 12,
+        "accuracy": 0.5454545454545454
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 12,
+        "accuracy": 0.5454545454545454
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A78",
+      "ts": "20261106_103027",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A78/20261106_103027",
+      "old": {
+        "n": 30,
+        "correct": 14,
+        "accuracy": 0.4666666666666667
+      },
+      "new": {
+        "n": 30,
+        "correct": 14,
+        "accuracy": 0.4666666666666667
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 9,
+        "accuracy": 0.4090909090909091
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 9,
+        "accuracy": 0.4090909090909091
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A73",
+      "ts": "20261106_103556",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A73/20261106_103556",
+      "old": {
+        "n": 30,
+        "correct": 10,
+        "accuracy": 0.3333333333333333
+      },
+      "new": {
+        "n": 30,
+        "correct": 10,
+        "accuracy": 0.3333333333333333
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 6,
+        "accuracy": 0.2727272727272727
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 6,
+        "accuracy": 0.2727272727272727
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A59",
+      "ts": "20261106_103913",
+      "set": "hard30",
+      "role": "deep",
+      "run": "results/lme/A59/20261106_103913",
+      "old": {
+        "n": 30,
+        "correct": 17,
+        "accuracy": 0.5666666666666667
+      },
+      "new": {
+        "n": 30,
+        "correct": 17,
+        "accuracy": 0.5666666666666667
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 12,
+        "accuracy": 0.5454545454545454
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 12,
+        "accuracy": 0.5454545454545454
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A01",
+      "ts": "20261107_105746",
+      "set": "hard30",
+      "role": "deep",
+      "run": "results/lme/A01/20261107_105746",
+      "old": {
+        "n": 30,
+        "correct": 14,
+        "accuracy": 0.4666666666666667
+      },
+      "new": {
+        "n": 30,
+        "correct": 14,
+        "accuracy": 0.4666666666666667
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 12,
+        "accuracy": 0.5454545454545454
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 12,
+        "accuracy": 0.5454545454545454
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A02",
+      "ts": "20261107_110429",
+      "set": "hard30",
+      "role": "deep",
+      "run": "results/lme/A02/20261107_110429",
+      "old": {
+        "n": 30,
+        "correct": 18,
+        "accuracy": 0.6
+      },
+      "new": {
+        "n": 30,
+        "correct": 18,
+        "accuracy": 0.6
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 13,
+        "accuracy": 0.5909090909090909
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 13,
+        "accuracy": 0.5909090909090909
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A03",
+      "ts": "20261107_110717",
+      "set": "hard30",
+      "role": "deep",
+      "run": "results/lme/A03/20261107_110717",
+      "old": {
+        "n": 30,
+        "correct": 16,
+        "accuracy": 0.5333333333333333
+      },
+      "new": {
+        "n": 30,
+        "correct": 16,
+        "accuracy": 0.5333333333333333
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 13,
+        "accuracy": 0.5909090909090909
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 13,
+        "accuracy": 0.5909090909090909
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A04",
+      "ts": "20261107_111405",
+      "set": "hard30",
+      "role": "sanity",
+      "run": "results/lme/A04/20261107_111405",
+      "old": {
+        "n": 30,
+        "correct": 1,
+        "accuracy": 0.03333333333333333
+      },
+      "new": {
+        "n": 30,
+        "correct": 1,
+        "accuracy": 0.03333333333333333
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 1,
+        "accuracy": 0.045454545454545456
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 1,
+        "accuracy": 0.045454545454545456
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A48",
+      "ts": "20261107_111629",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A48/20261107_111629",
+      "old": {
+        "n": 30,
+        "correct": 12,
+        "accuracy": 0.4
+      },
+      "new": {
+        "n": 30,
+        "correct": 12,
+        "accuracy": 0.4
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 10,
+        "accuracy": 0.45454545454545453
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 10,
+        "accuracy": 0.45454545454545453
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A50",
+      "ts": "20261107_111944",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A50/20261107_111944",
+      "old": {
+        "n": 30,
+        "correct": 13,
+        "accuracy": 0.43333333333333335
+      },
+      "new": {
+        "n": 30,
+        "correct": 13,
+        "accuracy": 0.43333333333333335
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 8,
+        "accuracy": 0.36363636363636365
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 8,
+        "accuracy": 0.36363636363636365
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A81",
+      "ts": "20261107_113423",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A81/20261107_113423",
+      "old": {
+        "n": 30,
+        "correct": 14,
+        "accuracy": 0.4666666666666667
+      },
+      "new": {
+        "n": 30,
+        "correct": 14,
+        "accuracy": 0.4666666666666667
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 12,
+        "accuracy": 0.5454545454545454
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 12,
+        "accuracy": 0.5454545454545454
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A82",
+      "ts": "20261107_113702",
+      "set": "hard30",
+      "role": "deep",
+      "run": "results/lme/A82/20261107_113702",
+      "old": {
+        "n": 30,
+        "correct": 18,
+        "accuracy": 0.6
+      },
+      "new": {
+        "n": 30,
+        "correct": 18,
+        "accuracy": 0.6
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 12,
+        "accuracy": 0.5454545454545454
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 12,
+        "accuracy": 0.5454545454545454
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A74",
+      "ts": "20261107_114548",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A74/20261107_114548",
+      "old": {
+        "n": 30,
+        "correct": 14,
+        "accuracy": 0.4666666666666667
+      },
+      "new": {
+        "n": 30,
+        "correct": 14,
+        "accuracy": 0.4666666666666667
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 10,
+        "accuracy": 0.45454545454545453
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 10,
+        "accuracy": 0.45454545454545453
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A61",
+      "ts": "20261107_114847",
+      "set": "hard30",
+      "role": "light",
+      "run": "results/lme/A61/20261107_114847",
+      "old": {
+        "n": 30,
+        "correct": 13,
+        "accuracy": 0.43333333333333335
+      },
+      "new": {
+        "n": 30,
+        "correct": 13,
+        "accuracy": 0.43333333333333335
+      },
+      "old_excl_noisy": {
+        "n": 22,
+        "correct": 10,
+        "accuracy": 0.45454545454545453
+      },
+      "new_excl_noisy": {
+        "n": 22,
+        "correct": 10,
+        "accuracy": 0.45454545454545453
+      },
+      "n_flips": 0,
+      "flips": []
+    },
+    {
+      "arch": "A72",
+      "ts": "20261101_163235",
+      "set": "val40",
+      "role": "baseline",
+      "run": "results/lme/A72/20261101_163235",
+      "old": {
+        "n": 40,
+        "correct": 31,
+        "accuracy": 0.775
+      },
+      "new": {
+        "n": 40,
+        "correct": 30,
+        "accuracy": 0.75
+      },
+      "old_excl_noisy": {
+        "n": 38,
+        "correct": 30,
+        "accuracy": 0.7894736842105263
+      },
+      "new_excl_noisy": {
+        "n": 38,
+        "correct": 29,
+        "accuracy": 0.7631578947368421
+      },
+      "n_flips": 1,
+      "flips": [
+        {
+          "qid": "06878be2",
+          "old": true,
+          "new": false,
+          "abstained": true,
+          "answer": "I don't have enough information in our past conversations to answer this."
+        }
+      ]
+    },
+    {
+      "arch": "A72",
+      "ts": "20261105_133045",
+      "set": "val40",
+      "role": "noise",
+      "run": "results/lme/A72/20261105_133045",
+      "old": {
+        "n": 40,
+        "correct": 30,
+        "accuracy": 0.75
+      },
+      "new": {
+        "n": 40,
+        "correct": 29,
+        "accuracy": 0.725
+      },
+      "old_excl_noisy": {
+        "n": 38,
+        "correct": 30,
+        "accuracy": 0.7894736842105263
+      },
+      "new_excl_noisy": {
+        "n": 38,
+        "correct": 29,
+        "accuracy": 0.7631578947368421
+      },
+      "n_flips": 1,
+      "flips": [
+        {
+          "qid": "06878be2",
+          "old": true,
+          "new": false,
+          "abstained": true,
+          "answer": "I don't have enough information in our past conversations to answer this."
+        }
+      ]
+    },
+    {
+      "arch": "A72",
+      "ts": "20261105_134602",
+      "set": "val40",
+      "role": "noise",
+      "run": "results/lme/A72/20261105_134602",
+      "old": {
+        "n": 40,
+        "correct": 30,
+        "accuracy": 0.75
+      },
+      "new": {
+        "n": 40,
+        "correct": 29,
+        "accuracy": 0.725
+      },
+      "old_excl_noisy": {
+        "n": 38,
+        "correct": 30,
+        "accuracy": 0.7894736842105263
+      },
+      "new_excl_noisy": {
+        "n": 38,
+        "correct": 29,
+        "accuracy": 0.7631578947368421
+      },
+      "n_flips": 1,
+      "flips": [
+        {
+          "qid": "06878be2",
+          "old": true,
+          "new": false,
+          "abstained": true,
+          "answer": "I don't have enough information in our past conversations to answer this."
+        }
+      ]
+    },
+    {
+      "arch": "A72",
+      "ts": "20261105_131455",
+      "set": "pool120",
+      "role": "baseline",
+      "run": "results/lme/A72/20261105_131455",
+      "old": {
+        "n": 120,
+        "correct": 71,
+        "accuracy": 0.5916666666666667
+      },
+      "new": {
+        "n": 120,
+        "correct": 71,
+        "accuracy": 0.5916666666666667
+      },
+      "old_excl_noisy": {
+        "n": 114,
+        "correct": 71,
+        "accuracy": 0.6228070175438597
+      },
+      "new_excl_noisy": {
+        "n": 114,
+        "correct": 71,
+        "accuracy": 0.6228070175438597
+      },
+      "n_flips": 0,
+      "flips": []
+    }
+  ]
+}

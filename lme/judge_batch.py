@@ -19,7 +19,7 @@ from lme.batching import (
     parse_batch_reply,
 )
 from lme.judge_prompts import JUDGE_PROMPT_V, get_anscheck_prompt
-from lme.parse import judge_label
+from lme.parse import abstention_rule_label, judge_label
 
 
 @dataclass
@@ -103,6 +103,25 @@ def run_judge_pass(
     # Single mode: one call per study item, no guards.
     if size == 0:
         for it in ordered:
+            rule = abstention_rule_label(it.item_id, it.answer)
+            if rule is not None:
+                row = JudgedRow(
+                    item_id=it.item_id,
+                    label=rule,
+                    model="rule:abstention",
+                    raw=f"rule:abstention:{'yes' if rule else 'no'}",
+                    mode="single",
+                    batch_size=0,
+                    batch_position=None,
+                    batch_index=None,
+                    cached=False,
+                    real=False,
+                    finish_reason="rule",
+                )
+                result.rows.append(row)
+                result.study_labels[it.item_id] = rule
+                ids_out.append(it.item_id)
+                continue
             blob = _blob_for(it, model=model)
             cached_row = ledger.get(blob) if (ledger and read_item_cache) else None
             if cached_row is not None:
@@ -190,9 +209,32 @@ def run_judge_pass(
         result.errors = list(inv.errors)
         return result
 
-    # Batched mode. When reading the ledger, pull hits first so a resume
-    # only pays for the remaining items (A4).
+    # Batched mode. Resolve abstention rule first (0 LLM), then ledger, then LLM.
     pending = list(ordered)
+    still_rule: list[JudgeItem] = []
+    for it in pending:
+        rule = abstention_rule_label(it.item_id, it.answer)
+        if rule is None:
+            still_rule.append(it)
+            continue
+        row = JudgedRow(
+            item_id=it.item_id,
+            label=rule,
+            model="rule:abstention",
+            raw=f"rule:abstention:{'yes' if rule else 'no'}",
+            mode="batched",
+            batch_size=size,
+            batch_position=None,
+            batch_index=None,
+            cached=False,
+            real=False,
+            finish_reason="rule",
+        )
+        result.rows.append(row)
+        result.study_labels[it.item_id] = rule
+        ids_out.append(it.item_id)
+    pending = still_rule
+
     if ledger is not None and read_item_cache:
         still: list[JudgeItem] = []
         for it in pending:

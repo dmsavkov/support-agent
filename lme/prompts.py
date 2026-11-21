@@ -57,6 +57,18 @@ INSTR_DIRECT_V1 = (
     "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
 )
 
+# s12 reader-abs soft gate: answer when any relevant fact/addend is present.
+INSTR_ABS_SOFT_V1 = (
+    "Use the records below to answer the question. "
+    "Abstain only if the memory contains nothing relevant to the question. "
+    "Never abstain on preference questions — use the user's stated preferences from the records. "
+    "If any relevant fact or addend is found, answer with it (do not refuse). "
+    "If the records truly contain nothing relevant, reply exactly: "
+    + ABSTAIN_TEXT
+    + "\nIf facts changed over time, use the most recent fact before the current date.\n"
+    "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
+)
+
 INSTR_COT_V1 = INSTR_DIRECT_V1.replace(
     "Reply in this format:",
     "First think step by step about the relevant records and dates. Then reply in this format:",
@@ -180,6 +192,7 @@ PROMPT_VERSIONS = {
     for name in [
         "SYSTEM_READER_V1",
         "INSTR_DIRECT_V1",
+        "INSTR_ABS_SOFT_V1",
         "INSTR_COT_V1",
         "INSTR_CON_V1",
         "CONFIDENCE_SUFFIX_V1",
@@ -311,7 +324,9 @@ def assemble_memory(
 def instructions_for(methods: dict, *, question_type: str | None = None) -> str:
     answer = methods.get("answer") or "G-DIRECT"
     qtype = (question_type or methods.get("_question_type") or "").lower()
-    if methods.get("con") or methods.get("read") == "F-CON" or answer == "F-CON":
+    if methods.get("abs_soft") or answer == "G-ABS-SOFT":
+        text = INSTR_ABS_SOFT_V1
+    elif methods.get("con") or methods.get("read") == "F-CON" or answer == "F-CON":
         text = INSTR_CON_V1
     elif answer == "G-COT":
         text = INSTR_COT_V1

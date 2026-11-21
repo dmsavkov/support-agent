@@ -133,7 +133,23 @@ def gold_spans_for_row(
     status = "GOLD_PRESENT" if present_any else "GOLD_ABSENT"
     if not evidence:
         status = "NO_EVIDENCE_IDS"
-    return {"status": status, "spans": spans, "evidence_ids": evidence}
+    # s12: pack completeness over answer-bearing spans (beside any-hit GOLD_PRESENT).
+    n_spans = len(spans)
+    n_in = sum(1 for s in spans if s.get("in_context"))
+    if n_spans == 0 or n_in == 0:
+        pack_status = "ABSENT"
+    elif n_in == n_spans:
+        pack_status = "ALL"
+    else:
+        pack_status = "PARTIAL"
+    return {
+        "status": status,
+        "gold_pack_status": pack_status,
+        "spans": spans,
+        "evidence_ids": evidence,
+        "spans_in_context": n_in,
+        "spans_total": n_spans,
+    }
 
 
 def mark_context(context_text: str, spans: list[dict[str, Any]]) -> str:
