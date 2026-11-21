@@ -26,7 +26,8 @@
 | AV1-fix | 2026-11-21 | Re-plant judge shift with 4 failure + 4 correct_stub cards; rotate labels | `analysis/s10/planted_bugs.py`; re-run planted-bug auditor | done |
 | AV2 | 2026-11-21 | Planted-bug r2 TRUSTWORTHY — all 4 plants BLOCKING-findable | `audits/2026-11-21-planted-bug-test-r2.md` | CONFIRMED — proceed to clean mechanics audit |
 | QW1 | 2026-11-21 | Wave-1 quality A4 0/10 unsupported → codes countable | `audits/2026-11-21-audit-experiment-results-quality-w1-r1.md` | CONFIRMED — proceed S4 |
-| AV3 | 2026-11-21 | Mechanics r1 NOT TRUSTWORTHY: A02 remapped_id from full-haystack; fix gold_mark to use reader zip; rebuild; r2 | `gold_mark.py` + rebuild + `audits/2026-11-21-audit-base-mechanics-r1.md` | open — fix landed, r2 pending |
+| AV3 | 2026-11-21 | Mechanics r1 NOT TRUSTWORTHY: A02 remapped_id from full-haystack; fix gold_mark to use reader zip; rebuild; r2 | `gold_mark.py` + rebuild + `audits/2026-11-21-audit-base-mechanics-r1.md` | done |
+| AV4 | 2026-11-21 | Mechanics r2 TRUSTWORTHY WITH CAVEATS (writer unmarked GOLD MAJOR) | `audits/2026-11-21-audit-base-mechanics-r2.md` | CONFIRMED — S1 closed |
 | S4 | 2026-11-21 | Wave-1 taxonomy: 9 primaries over 73 rows (TEMP 22…GOLD 1) | `artifacts/taxonomy/categories.md`, `wave1-primary.json` | CONFIRMED — proceed wave-2 light / S5 |
 | S6 | 2026-11-21 | card→category seed map committed before verdicts | `artifacts/card-to-category.json` | CONFIRMED |
 
