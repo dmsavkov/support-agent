@@ -46,3 +46,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-21 20:05 | Fake M smoke3 A72+A82 success; planted/ fixtures; PR #26 opened. Waiting EVREC@union61 then S1 real. |
 | 2026-11-21 20:15 | EVREC@50 PASS (any 0.967, all 0.934). Starting S1 real smoke3 A72+A82. |
 | 2026-11-21 20:20 | A72 real m_smoke3 2/3 (6 calls); contexts+raw saved. Committing before A82. |
+| 2026-11-21 20:25 | A82 real m_smoke3 2/3 (6 calls). S1 smoke3 complete; launching mechanics planted-bug audit. |

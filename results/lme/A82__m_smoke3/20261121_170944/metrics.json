@@ -1,0 +1,46 @@
+{
+  "n": 3,
+  "n_scored": 3,
+  "n_correct": 2,
+  "accuracy": 0.6666666666666666,
+  "accuracy_all": 0.6666666666666666,
+  "accuracy_scored": 0.6666666666666666,
+  "n_abstained": 1,
+  "n_abstained_but_correct": 0,
+  "n_parse_fallback": 0,
+  "n_errors": 0,
+  "recall_mean_non_abs": 1.0,
+  "retrieval_fail": 0,
+  "reading_fail": 1,
+  "by_ability": {
+    "IE": {
+      "n": 3,
+      "accuracy": 0.6666666666666666
+    }
+  },
+  "by_question_type": {
+    "single-session-user": {
+      "n": 1,
+      "accuracy": 1.0
+    },
+    "single-session-assistant": {
+      "n": 1,
+      "accuracy": 0.0
+    },
+    "single-session-preference": {
+      "n": 1,
+      "accuracy": 1.0
+    }
+  },
+  "failure_class_counts": {
+    "correct": 2,
+    "abstention_error": 1
+  },
+  "real_calls": 6,
+  "estimated_calls": 6,
+  "writer_calls": 0,
+  "writer_parse_ok": 0,
+  "writer_parse_fail": 0,
+  "writer_items": 7259,
+  "writer_truncated": 0
+}
