@@ -69,3 +69,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-21 20:25 | Planted-bug r2 TRUSTWORTHY (6/6 FOUND BLOCKING). Saving report; launching mechanics audit on real smoke3 before S2. |
 | 2026-11-21 20:30 | Mechanics r2 TRUSTWORTHY on real smoke3. Starting S2 real debug8 A72 then A82. |
 | 2026-11-21 20:32 | A72 real m_debug8 5/8 (16 calls); contexts+raw OK. Committing before A82. |
+| 2026-11-21 20:35 | A82 real m_debug8 4/8 (16 calls). S2 complete. Plausibility: A72 M 5/8 vs S ~6/8; A82 M 4/8 (S debug8 TBD if present). Budget 151/1000. |
