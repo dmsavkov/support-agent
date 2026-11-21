@@ -7,8 +7,8 @@ Where this file and `plan.md` disagree, this file wins.
 | ID | date | what | why / evidence | status |
 |---|---|---|---|---|
 | OP-MDATA | 2026-11-21 | M source download + sha verify | sha `9d79e552…` match; recorded in `checks/data-sha.txt` | done |
-| OP-PREP | 2026-11-21 | S0 prep gate (sets, benches, lock, dense, caps, EVREC, pre unit tests, plants) | planted fixtures written; fake M smoke3 A72/A82 ok; EVREC union61 still running | open |
-| OP-EVREC61 | 2026-11-21 | EVREC@P on m_union61 | debug8 already 1.0/1.0 at P=20/50/100; union61 running | open |
+| OP-PREP | 2026-11-21 | S0 prep gate (sets, benches, lock, dense, caps, EVREC, pre unit tests, plants) | complete enough for S1; planted+EVREC+fake smokes done | done |
+| OP-EVREC61 | 2026-11-21 | EVREC@P on m_union61 | P=50 any=0.967 all=0.934 PASS stop rule | done |
 
 ## Deviations
 | ID | date | what | why / evidence | status |
@@ -44,3 +44,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-21 19:20 | Plan drafted; folder renamed; M download started; timer nudge armed (25 min). |
 | 2026-11-21 19:40 | M sha ok; lock_clean_ids position-based; 34 dense_backend; daily_cap 1000; approvals written; sets+benches double-build identical; pre hook + YAMLs; EVREC debug8 1.0; union61 EVREC running. |
 | 2026-11-21 20:05 | Fake M smoke3 A72+A82 success; planted/ fixtures; PR #26 opened. Waiting EVREC@union61 then S1 real. |
+| 2026-11-21 20:15 | EVREC@50 PASS (any 0.967, all 0.934). Starting S1 real smoke3 A72+A82. |
