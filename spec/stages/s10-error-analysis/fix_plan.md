@@ -32,7 +32,7 @@
 | S6 | 2026-11-21 | card→category seed map committed before verdicts | `artifacts/card-to-category.json` | CONFIRMED |
 | QW2 | 2026-11-21 | Wave-2 quality A4 0/10 unsupported → codes countable | `audits/2026-11-21-audit-experiment-results-quality-w2.md` | CONFIRMED — proceed S5 |
 | S5 | 2026-11-21 | Second-rater κ=0.723 on 25 rows (19/25 agree); stop rule clear | `checks/second-rater-summary.json` | CONFIRMED |
-| S7 | 2026-11-21 | Card verdicts computed (CONFIRMED 4 / REFUTED 8 / MIXED 5 / …) | `artifacts/card-verdicts.json` | open — results audit pending |
+| S7 | 2026-11-21 | Verdicts recomputed via verdicts.py (CONFIRMED 4 / REFUTED 9 / MIXED 3 / NO SIGNAL 9) | `artifacts/card-verdicts.json` | fixed after results-r1 |
 | S8 | 2026-11-21 | Human packet 20 stratified cards | `artifacts/human-packet.md` | open — awaiting Dmitry |
 | S9 | 2026-11-21 | errors-report.md drafted | `errors-report.md` | open — results+trajectory audits |
 
@@ -56,3 +56,4 @@
 | ID | date | what | why / evidence | status |
 |---|---|---|---|---|
 | N1 | 2026-11-21 | P0–P1 done; 454 cards built; S2 spotcheck running (82 targets); wave1 coding batches 01–07 launched | executor | open |
+| RR1 | 2026-11-21 | Results r1 NOT TRUSTWORTHY — A61/A76/A77 mislabelled; fixed | `audits/2026-11-21-audit-experiment-results-results-r1.md` | open — r2 |

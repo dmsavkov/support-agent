@@ -1,12 +1,14 @@
 {
   "rule": "brief.md Verdict rule for cards",
-  "mapping_commit_note": "artifacts/card-to-category.json committed before this file",
+  "rule_implementation": "analysis/s10/verdicts.py::decide_verdict",
+  "mapping_ref": "artifacts/card-to-category.json",
   "baseline": "A72/20261106_100918",
   "exclude_from_WL": [
     "GOLD",
     "JUDGE",
     "unstable"
   ],
+  "a80_policy": "MIXED requires win_in_target\u22652; else NO SIGNAL when W<3",
   "n_arms": 31,
   "verdicts": [
     {
@@ -25,6 +27,7 @@
       "L": 3,
       "win_in_target": 3,
       "loss_in_target": 0,
+      "nontarget_losses": 3,
       "a72_fail_target_seen": 5,
       "fixed_target": 3,
       "both_fail": 8,
@@ -137,6 +140,7 @@
       "L": 1,
       "win_in_target": 4,
       "loss_in_target": 0,
+      "nontarget_losses": 1,
       "a72_fail_target_seen": 8,
       "fixed_target": 4,
       "both_fail": 8,
@@ -233,6 +237,7 @@
       "L": 2,
       "win_in_target": 0,
       "loss_in_target": 0,
+      "nontarget_losses": 2,
       "a72_fail_target_seen": 3,
       "fixed_target": 0,
       "both_fail": 7,
@@ -319,16 +324,17 @@
     },
     {
       "arm": "A04",
-      "verdict": "FLOOR",
-      "reason": "closed-book floor; only correct-row check in scope",
+      "verdict": "NO SIGNAL",
+      "reason": "closed-book floor; only correct-row check in scope (A04)",
       "target_primaries": [],
       "should_fix_seeds": [],
-      "W": null,
-      "L": null,
-      "win_in_target": null,
-      "loss_in_target": null,
-      "a72_fail_target_seen": null,
-      "fixed_target": null,
+      "W": 1,
+      "L": 10,
+      "win_in_target": 0,
+      "loss_in_target": 0,
+      "nontarget_losses": 10,
+      "a72_fail_target_seen": 0,
+      "fixed_target": 0,
       "both_fail": 12,
       "excluded": [
         {
@@ -409,7 +415,13 @@
         }
       ],
       "hard30_correct": 1,
-      "quotes": [],
+      "quotes": [
+        {
+          "kind": "fallback_a72",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        }
+      ],
       "run": "A04/20261107_111405"
     },
     {
@@ -422,7 +434,14 @@
         "TEMP"
       ],
       "upper_bound_a72_wave1": 10,
-      "upper_bound_a02_wave1": 5
+      "upper_bound_a02_wave1": 5,
+      "quotes": [
+        {
+          "kind": "not_run_bound",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        }
+      ]
     },
     {
       "arm": "A16",
@@ -434,7 +453,14 @@
         "TEMP"
       ],
       "upper_bound_a72_wave1": 10,
-      "upper_bound_a02_wave1": 5
+      "upper_bound_a02_wave1": 5,
+      "quotes": [
+        {
+          "kind": "not_run_bound",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        }
+      ]
     },
     {
       "arm": "A18",
@@ -446,7 +472,14 @@
         "STALE"
       ],
       "upper_bound_a72_wave1": 9,
-      "upper_bound_a02_wave1": 3
+      "upper_bound_a02_wave1": 3,
+      "quotes": [
+        {
+          "kind": "not_run_bound",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        }
+      ]
     },
     {
       "arm": "A19",
@@ -458,7 +491,14 @@
         "STALE"
       ],
       "upper_bound_a72_wave1": 9,
-      "upper_bound_a02_wave1": 3
+      "upper_bound_a02_wave1": 3,
+      "quotes": [
+        {
+          "kind": "not_run_bound",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        }
+      ]
     },
     {
       "arm": "A22",
@@ -470,7 +510,14 @@
         "STALE"
       ],
       "upper_bound_a72_wave1": 9,
-      "upper_bound_a02_wave1": 3
+      "upper_bound_a02_wave1": 3,
+      "quotes": [
+        {
+          "kind": "not_run_bound",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        }
+      ]
     },
     {
       "arm": "A23",
@@ -482,7 +529,14 @@
         "STALE"
       ],
       "upper_bound_a72_wave1": 9,
-      "upper_bound_a02_wave1": 3
+      "upper_bound_a02_wave1": 3,
+      "quotes": [
+        {
+          "kind": "not_run_bound",
+          "card_id": "hard30__A72__3a704032",
+          "text": "counted only the nursery pair in s001; never added the snake plant in s016 though it is in context."
+        }
+      ]
     },
     {
       "arm": "A38",
@@ -500,6 +554,7 @@
       "L": 1,
       "win_in_target": 1,
       "loss_in_target": 0,
+      "nontarget_losses": 1,
       "a72_fail_target_seen": 7,
       "fixed_target": 1,
       "both_fail": 12,
@@ -574,6 +629,7 @@
       "L": 0,
       "win_in_target": 0,
       "loss_in_target": 0,
+      "nontarget_losses": 0,
       "a72_fail_target_seen": 1,
       "fixed_target": 0,
       "both_fail": 13,
@@ -610,19 +666,26 @@
       "wins": [],
       "losses": [],
       "hard30_correct": 10,
-      "quotes": [],
+      "quotes": [
+        {
+          "kind": "fallback_a72",
+          "card_id": "hard30__A72__gpt4_fe651585_abs",
+          "text": "answered the comparison with only Alex\u2019s date; did not abstain when Tom has no parent event."
+        }
+      ],
       "run": "A41/20261105_154631"
     },
     {
       "arm": "A47",
       "verdict": "NO SIGNAL",
-      "reason": "too few rows (W=1, target_opportunities=0)",
+      "reason": "no Should-fix targets mapped to final primaries",
       "target_primaries": [],
       "should_fix_seeds": [],
       "W": 1,
       "L": 1,
       "win_in_target": 0,
       "loss_in_target": 0,
+      "nontarget_losses": 1,
       "a72_fail_target_seen": 0,
       "fixed_target": 0,
       "both_fail": 12,
@@ -692,6 +755,7 @@
       "L": 1,
       "win_in_target": 1,
       "loss_in_target": 0,
+      "nontarget_losses": 1,
       "a72_fail_target_seen": 5,
       "fixed_target": 1,
       "both_fail": 11,
@@ -771,6 +835,7 @@
       "L": 2,
       "win_in_target": 0,
       "loss_in_target": 1,
+      "nontarget_losses": 1,
       "a72_fail_target_seen": 5,
       "fixed_target": 0,
       "both_fail": 12,
@@ -848,6 +913,7 @@
       "L": 0,
       "win_in_target": 2,
       "loss_in_target": 0,
+      "nontarget_losses": 0,
       "a72_fail_target_seen": 7,
       "fixed_target": 2,
       "both_fail": 10,
@@ -913,8 +979,8 @@
     },
     {
       "arm": "A61",
-      "verdict": "NO SIGNAL",
-      "reason": "W=2 L=2 win_tgt=2 loss_tgt=2 opp=5 fixed=2",
+      "verdict": "REFUTED",
+      "reason": "target losses 2 \u2265 target wins 2",
       "target_primaries": [
         "ASM"
       ],
@@ -925,6 +991,7 @@
       "L": 2,
       "win_in_target": 2,
       "loss_in_target": 2,
+      "nontarget_losses": 0,
       "a72_fail_target_seen": 5,
       "fixed_target": 2,
       "both_fail": 11,
@@ -1017,6 +1084,7 @@
       "L": 1,
       "win_in_target": 3,
       "loss_in_target": 0,
+      "nontarget_losses": 1,
       "a72_fail_target_seen": 4,
       "fixed_target": 3,
       "both_fail": 9,
@@ -1108,6 +1176,7 @@
       "L": 3,
       "win_in_target": 1,
       "loss_in_target": 0,
+      "nontarget_losses": 3,
       "a72_fail_target_seen": 3,
       "fixed_target": 1,
       "both_fail": 10,
@@ -1203,6 +1272,7 @@
       "L": 0,
       "win_in_target": 0,
       "loss_in_target": 0,
+      "nontarget_losses": 0,
       "a72_fail_target_seen": 1,
       "fixed_target": 0,
       "both_fail": 12,
@@ -1244,15 +1314,24 @@
       ],
       "losses": [],
       "hard30_correct": 12,
-      "quotes": [],
+      "quotes": [
+        {
+          "kind": "fallback_a72",
+          "card_id": "hard30__A72__gpt4_fe651585_abs",
+          "text": "answered the comparison with only Alex\u2019s date; did not abstain when Tom has no parent event."
+        }
+      ],
       "run": "A64/20261105_155056"
     },
     {
       "arm": "A72",
-      "verdict": "BASELINE",
-      "note": "comparison baseline; no Should-fix targets",
+      "verdict": "NO SIGNAL",
+      "reason": "baseline comparator; no Should-fix targets (labelled baseline in report)",
+      "baseline": true,
+      "target_primaries": [],
       "W": null,
-      "L": null
+      "L": null,
+      "run": "A72/20261106_100918"
     },
     {
       "arm": "A73",
@@ -1270,6 +1349,7 @@
       "L": 5,
       "win_in_target": 1,
       "loss_in_target": 4,
+      "nontarget_losses": 1,
       "a72_fail_target_seen": 4,
       "fixed_target": 1,
       "both_fail": 12,
@@ -1365,6 +1445,7 @@
       "L": 3,
       "win_in_target": 2,
       "loss_in_target": 1,
+      "nontarget_losses": 2,
       "a72_fail_target_seen": 5,
       "fixed_target": 2,
       "both_fail": 9,
@@ -1465,6 +1546,7 @@
       "L": 0,
       "win_in_target": 1,
       "loss_in_target": 0,
+      "nontarget_losses": 0,
       "a72_fail_target_seen": 5,
       "fixed_target": 1,
       "both_fail": 11,
@@ -1521,8 +1603,8 @@
     },
     {
       "arm": "A76",
-      "verdict": "MIXED",
-      "reason": "W=5 but only 3 in target (<2/3)",
+      "verdict": "NO SIGNAL",
+      "reason": "W=5 win_tgt=3/5 loss_tgt=0 nontgt_loss=1 opp=5 fixed=3",
       "target_primaries": [
         "ASM"
       ],
@@ -1534,6 +1616,7 @@
       "L": 1,
       "win_in_target": 3,
       "loss_in_target": 0,
+      "nontarget_losses": 1,
       "a72_fail_target_seen": 5,
       "fixed_target": 3,
       "both_fail": 8,
@@ -1617,8 +1700,8 @@
     },
     {
       "arm": "A77",
-      "verdict": "MIXED",
-      "reason": "W=4 but only 2 in target (<2/3)",
+      "verdict": "NO SIGNAL",
+      "reason": "W=4 win_tgt=2/4 loss_tgt=0 nontgt_loss=1 opp=5 fixed=2",
       "target_primaries": [
         "ASM"
       ],
@@ -1630,6 +1713,7 @@
       "L": 1,
       "win_in_target": 2,
       "loss_in_target": 0,
+      "nontarget_losses": 1,
       "a72_fail_target_seen": 5,
       "fixed_target": 2,
       "both_fail": 9,
@@ -1722,6 +1806,7 @@
       "L": 1,
       "win_in_target": 0,
       "loss_in_target": 0,
+      "nontarget_losses": 1,
       "a72_fail_target_seen": 5,
       "fixed_target": 0,
       "both_fail": 12,
@@ -1791,6 +1876,7 @@
       "L": 1,
       "win_in_target": 0,
       "loss_in_target": 0,
+      "nontarget_losses": 1,
       "a72_fail_target_seen": 1,
       "fixed_target": 0,
       "both_fail": 13,
@@ -1855,6 +1941,7 @@
       "L": 3,
       "win_in_target": 1,
       "loss_in_target": 0,
+      "nontarget_losses": 3,
       "a72_fail_target_seen": 1,
       "fixed_target": 1,
       "both_fail": 12,
@@ -1943,6 +2030,7 @@
       "L": 1,
       "win_in_target": 2,
       "loss_in_target": 0,
+      "nontarget_losses": 1,
       "a72_fail_target_seen": 3,
       "fixed_target": 2,
       "both_fail": 10,
@@ -2031,6 +2119,7 @@
       "L": 2,
       "win_in_target": 2,
       "loss_in_target": 0,
+      "nontarget_losses": 2,
       "a72_fail_target_seen": 3,
       "fixed_target": 2,
       "both_fail": 8,
@@ -2123,12 +2212,60 @@
     }
   ],
   "counts_by_verdict": {
-    "MIXED": 5,
+    "MIXED": 3,
     "CONFIRMED": 4,
-    "REFUTED": 8,
-    "FLOOR": 1,
-    "NOT RUN": 6,
-    "NO SIGNAL": 6,
-    "BASELINE": 1
+    "REFUTED": 9,
+    "NO SIGNAL": 9,
+    "NOT RUN": 6
+  },
+  "category_counts": {
+    "overall_unique_qid": {
+      "AGG": 13,
+      "ASM": 21,
+      "GOLD": 1,
+      "OVER-ABS": 25,
+      "OVER-ANS": 1,
+      "PREF": 2,
+      "Q-MISREAD": 2,
+      "STALE": 6,
+      "TEMP": 15
+    },
+    "by_set_unique_qid": {
+      "hard30": {
+        "AGG": 6,
+        "ASM": 11,
+        "OVER-ABS": 14,
+        "OVER-ANS": 1,
+        "PREF": 1,
+        "Q-MISREAD": 2,
+        "STALE": 2,
+        "TEMP": 10
+      },
+      "pool120": {
+        "AGG": 5,
+        "ASM": 9,
+        "OVER-ABS": 11,
+        "STALE": 2,
+        "TEMP": 5
+      },
+      "val40": {
+        "AGG": 2,
+        "ASM": 2,
+        "GOLD": 1,
+        "PREF": 1,
+        "STALE": 3
+      }
+    },
+    "arm_level_rows": {
+      "TEMP": 38,
+      "AGG": 20,
+      "ASM": 41,
+      "PREF": 2,
+      "OVER-ABS": 85,
+      "STALE": 13,
+      "OVER-ANS": 3,
+      "Q-MISREAD": 2,
+      "GOLD": 1
+    }
   }
 }
