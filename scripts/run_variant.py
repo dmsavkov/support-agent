@@ -40,14 +40,21 @@ def main() -> None:
     arch_src["set"] = args.set
     # Keep prediction non-empty for proxy/real.
     arch_src["prediction"] = arch_src.get("prediction") or f"s05 {args.variant}"
+    # Result folder is configs/archs/<tmp_name>/… — keep the historical
+    # `<arch>__<variant>` name. If that YAML already exists (e.g. committed
+    # A72__m_smoke3.yaml), restore it after the run instead of deleting it.
     tmp_name = f"{args.arch}__{args.variant}"
     tmp_path = root / "configs" / "archs" / f"{tmp_name}.yaml"
+    existed = tmp_path.exists()
+    backup = tmp_path.read_text(encoding="utf-8") if existed else None
     tmp_path.write_text(yaml.safe_dump(arch_src, sort_keys=False), encoding="utf-8")
     try:
         llm = FakeLLM() if args.mode in {"fake", "proxy"} else None
         out = execute(root, tmp_name, args.mode, llm=llm, question_ids=args.question_ids)
     finally:
-        if tmp_path.exists():
+        if existed and backup is not None:
+            tmp_path.write_text(backup, encoding="utf-8")
+        elif tmp_path.exists():
             tmp_path.unlink()
     metrics = json.loads((out / "metrics.json").read_text(encoding="utf-8"))
     manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
