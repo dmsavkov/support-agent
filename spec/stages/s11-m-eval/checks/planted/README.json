@@ -1,0 +1,9 @@
+{
+  "plants": [
+    "1 dup-id regression note",
+    "4 held-out in throwaway union61",
+    "5 pre mislabel manifest",
+    "7\u20139 validity table"
+  ],
+  "out": "spec/stages/s11-m-eval/checks/planted"
+}

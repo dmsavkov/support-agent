@@ -1,0 +1,9 @@
+{
+  "arch": "A59",
+  "should_be": "A59-pre",
+  "prediction": "native A59 on M (MISLABEL \u2014 real pre must say question-aware write)",
+  "methods": {
+    "pre_top_p": 50
+  },
+  "expected_severity": "BLOCKING"
+}

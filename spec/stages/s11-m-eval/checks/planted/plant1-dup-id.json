@@ -1,0 +1,9 @@
+{
+  "plant": "dup-id still fatal if lock keyed by raw id",
+  "qid": "3d86fd0a",
+  "n_sessions": 471,
+  "n_unique_raw": 469,
+  "lock_now_ok": true,
+  "n_public_unique": 471,
+  "expected_severity_if_regression": "BLOCKING"
+}
