@@ -30,6 +30,7 @@
 | AV4 | 2026-11-21 | Mechanics r2 TRUSTWORTHY WITH CAVEATS (writer unmarked GOLD MAJOR) | `audits/2026-11-21-audit-base-mechanics-r2.md` | CONFIRMED — S1 closed |
 | S4 | 2026-11-21 | Wave-1 taxonomy: 9 primaries over 73 rows (TEMP 22…GOLD 1) | `artifacts/taxonomy/categories.md`, `wave1-primary.json` | CONFIRMED — proceed wave-2 light / S5 |
 | S6 | 2026-11-21 | card→category seed map committed before verdicts | `artifacts/card-to-category.json` | CONFIRMED |
+| QW2 | 2026-11-21 | Wave-2 quality A4 0/10 unsupported → codes countable | `audits/2026-11-21-audit-experiment-results-quality-w2.md` | CONFIRMED — proceed S5 |
 
 ## Approvals
 
