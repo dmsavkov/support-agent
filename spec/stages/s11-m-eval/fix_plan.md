@@ -71,3 +71,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-21 20:32 | A72 real m_debug8 5/8 (16 calls); contexts+raw OK. Committing before A82. |
 | 2026-11-21 20:35 | A82 real m_debug8 4/8 (16 calls). S2 complete. Plausibility: A72 M 5/8 vs S ~6/8; A82 M 4/8 (S debug8 TBD if present). Budget 151/1000. |
 | 2026-11-21 20:40 | S3 prep: m_smoke1 + overlays; fake OK A61/A59/A22/A18-pre. Starting A61 real smoke1. Budget 151/1000. |
+| 2026-11-21 20:55 | A61 real m_smoke1 success 56 calls (est 55); some empty/refused retries. Cost OK. Next A59. |
