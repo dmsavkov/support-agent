@@ -77,3 +77,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-21 22:07 | A59 real smoke1 FAILED validation_failed (empty/refused). Budget 263. Retrying once (write cache should skip ~14+ successful writes). |
 | 2026-11-21 22:30 | A59 retry also failed (18 real / 50 cache). Stopping native A59. Next: A59-pre smoke1 + mechanics audit on A61 writer path. Budget 281/1000. A22 deferred pending free-route stability. |
 | 2026-11-21 22:35 | A59-pre real m_smoke1 success 11 calls (est 12); correct. Native A59 stopped. A22 still deferred. A18-pre next if budget allows. |
+| 2026-11-21 22:48 | A18-pre real m_smoke1 success 69 calls. S3 partial: A61 ok, A59 native fail→A59-pre ok, A22 deferred (316 would leave <150 reserve before S4). Budget 361/1000. Next S4 after mechanics-pre. |
