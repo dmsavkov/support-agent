@@ -83,3 +83,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-21 22:48 | A18-pre real m_smoke1 success 69 calls. S3 partial: A61 ok, A59 native fail→A59-pre ok, A22 deferred (316 would leave <150 reserve before S4). Budget 361/1000. Next S4 after mechanics-pre. |
 | 2026-11-21 22:50 | Mechanics-pre TRUSTWORTHY WITH CAVEATS. Adopt A=continue day, B=no native A61 scale. Starting S4a A75/A81 smoke3+debug8. Budget 361/1000. |
 | 2026-11-21 23:45 | S4a: A75 m_smoke3 2/3 (6 calls). Continuing A75 debug8 + A81. Budget 367/1000. |
+| 2026-11-21 23:55 | S4b A72 m_union61 36/61 acc=0.590 (69 calls). Budget updated. Next A82/A75/A81 after fakes. |
