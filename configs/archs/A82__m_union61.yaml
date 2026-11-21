@@ -1,0 +1,24 @@
+arch: A82
+parent: A12
+prediction: Turn unit with real hybrid (fastembed) on hard30; A12 lacked dense_backend.
+  on m_union61
+data:
+  setting: m
+  history_path: data/bench/m_union61.json
+  variant: m_union61
+set: sets/m_union61.json
+budget:
+  max_calls: 200
+methods:
+  context: F-RETRIEVE
+  unit: A-TURN
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 10
+  pool: 50
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed
+batch:
+  judge: 8

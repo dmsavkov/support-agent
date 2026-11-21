@@ -55,6 +55,9 @@ Where this file and `plan.md` disagree, this file wins.
 | AV-M-r2-#2 | 2026-11-21 | CONFIRMED MINOR different git_sha A72 vs A82 | freeze preferred next gate pair | done |
 | AV-P-r2-next | 2026-11-21 | Fire mechanics audit on real A72/A82 smoke3 (planted gate cleared) | S1 gate cleared; S2 next | done |
 | S3-A59-1 | 2026-11-21 | A59 m_smoke1 validation_failed ×2 (56 then 18 real; cache 14→50) empty/refused on VL free | stop native A59; switch to A59-pre smoke1; defer A22 if refusals persist | done |
+| AV-M-pre-r1 | 2026-11-21 | [audit-base](bc-3e8ebddd-2529-5360-bea2-f55f9bb6d236) mechanics-pre → TRUSTWORTHY WITH CAVEATS | `audits/2026-11-21-audit-base-mechanics-pre-r1.md` | done |
+| AV-M-pre-r1-#1 | 2026-11-21 | CONFIRMED MAJOR A61 writer empty stubs / parse_fail=6 | Reading A: continue day; Reading B: no native A61 scale | done |
+| AV-M-pre-r1-#2 | 2026-11-21 | CONFIRMED NOTE A59 empty/refused ×2 | native A59 stopped; A59-pre used | done |
 
 ## Progress notes
 | time (MSK) | note |
@@ -78,3 +81,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-21 22:30 | A59 retry also failed (18 real / 50 cache). Stopping native A59. Next: A59-pre smoke1 + mechanics audit on A61 writer path. Budget 281/1000. A22 deferred pending free-route stability. |
 | 2026-11-21 22:35 | A59-pre real m_smoke1 success 11 calls (est 12); correct. Native A59 stopped. A22 still deferred. A18-pre next if budget allows. |
 | 2026-11-21 22:48 | A18-pre real m_smoke1 success 69 calls. S3 partial: A61 ok, A59 native fail→A59-pre ok, A22 deferred (316 would leave <150 reserve before S4). Budget 361/1000. Next S4 after mechanics-pre. |
+| 2026-11-21 22:50 | Mechanics-pre TRUSTWORTHY WITH CAVEATS. Adopt A=continue day, B=no native A61 scale. Starting S4a A75/A81 smoke3+debug8. Budget 361/1000. |
