@@ -1,0 +1,576 @@
+[
+  {
+    "arm": "A72",
+    "qid": "59524333",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response includes the correct time of 6:00 pm, along with additional context about the days."
+  },
+  {
+    "arm": "A72",
+    "qid": "10e09553",
+    "agrees_batched": false,
+    "spotcheck_label": false,
+    "rationale": "The model response does not contain the correct answer of 7 largemouth bass."
+  },
+  {
+    "arm": "A72",
+    "qid": "87f22b4a",
+    "agrees_batched": false,
+    "spotcheck_label": false,
+    "rationale": "The model response states it lacks information, while the correct answer provides a specific dollar amount."
+  },
+  {
+    "arm": "A72",
+    "qid": "gpt4_21adecb5",
+    "agrees_batched": false,
+    "spotcheck_label": false,
+    "rationale": "The model response states it lacks information to answer, while the correct answer is 6 months."
+  },
+  {
+    "arm": "A72",
+    "qid": "32260d93",
+    "agrees_batched": false,
+    "spotcheck_label": false,
+    "rationale": "The model failed to use the user's known preference for storytelling stand-up comedy specials on Netflix."
+  },
+  {
+    "arm": "A72",
+    "qid": "5d3d2817",
+    "agrees_batched": false,
+    "spotcheck_label": false,
+    "rationale": "The model response does not contain the correct answer about the previous occupation."
+  },
+  {
+    "arm": "A72",
+    "qid": "ba61f0b9",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states 5 women, but the correct answer is 6."
+  },
+  {
+    "arm": "A02",
+    "qid": "ba61f0b9",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response \"6 women\" matches the correct answer of 6."
+  },
+  {
+    "arm": "A02",
+    "qid": "gpt4_1e4a8aeb",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer of 6 days exactly."
+  },
+  {
+    "arm": "A02",
+    "qid": "gpt4_9a159967",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer exactly."
+  },
+  {
+    "arm": "A02",
+    "qid": "ef9cf60a",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer exactly."
+  },
+  {
+    "arm": "A02",
+    "qid": "87f22b4a",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response does not provide the correct answer of $120."
+  },
+  {
+    "arm": "A02",
+    "qid": "gpt4_21adecb5",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response of 18 months does not match the correct answer of 6 months."
+  },
+  {
+    "arm": "A02",
+    "qid": "32260d93",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model failed to use the user's known preference for storytelling stand-up comedy specials on Netflix."
+  },
+  {
+    "arm": "A02",
+    "qid": "5025383b",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response lists the same two hobbies, cooking and photography, just in a different order."
+  },
+  {
+    "arm": "A02",
+    "qid": "c18a7dc8",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response \"7 years\" directly matches the correct answer \"7\" and provides the equivalent information."
+  },
+  {
+    "arm": "A02",
+    "qid": "gpt4_2d58bcd6",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states 'The Nightingale' while the correct answer is 'The Hate U Give'."
+  },
+  {
+    "arm": "A82",
+    "qid": "67e0d0f2",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states it lacks information, while the correct answer is a specific number (20)."
+  },
+  {
+    "arm": "A82",
+    "qid": "ba61f0b9",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer exactly."
+  },
+  {
+    "arm": "A82",
+    "qid": "gpt4_65aabe59",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states \"mesh network system\" while the correct answer is \"Smart thermostat\"."
+  },
+  {
+    "arm": "A82",
+    "qid": "gpt4_1e4a8aeb",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer of 6 days."
+  },
+  {
+    "arm": "A82",
+    "qid": "gpt4_9a159967",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer exactly."
+  },
+  {
+    "arm": "A82",
+    "qid": "3a704032",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer exactly."
+  },
+  {
+    "arm": "A82",
+    "qid": "ef9cf60a",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer exactly."
+  },
+  {
+    "arm": "A82",
+    "qid": "32260d93",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model failed to use the user's known preference for storytelling stand-up comedy specials on Netflix."
+  },
+  {
+    "arm": "A82",
+    "qid": "5d3d2817",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response \"senior marketing analyst\" does not match the correct answer \"Marketing specialist at a small startup\"."
+  },
+  {
+    "arm": "A82",
+    "qid": "5025383b",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response lists the same two hobbies, cooking and photography, just in a different order."
+  },
+  {
+    "arm": "A01",
+    "qid": "67e0d0f2",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states 12, but the correct answer is 20."
+  },
+  {
+    "arm": "A01",
+    "qid": "eace081b",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states no specific accommodation was mentioned, contradicting the correct answer that the user is planning to stay in Oahu."
+  },
+  {
+    "arm": "A01",
+    "qid": "gpt4_7de946e7",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states \"skin tag removal\" while the correct answer is \"Persistent cough\"."
+  },
+  {
+    "arm": "A01",
+    "qid": "gpt4_9a159967",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer exactly."
+  },
+  {
+    "arm": "A01",
+    "qid": "gpt4_88806d6e",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer exactly."
+  },
+  {
+    "arm": "A01",
+    "qid": "gpt4_fe651585_abs",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model correctly states it lacks sufficient information to determine who became a parent first."
+  },
+  {
+    "arm": "A01",
+    "qid": "10e09553",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response does not contain the correct answer of 7 largemouth bass."
+  },
+  {
+    "arm": "A01",
+    "qid": "gpt4_21adecb5",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response of 10 months does not match the correct answer of 6 months."
+  },
+  {
+    "arm": "A01",
+    "qid": "32260d93",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model failed to recommend a stand-up comedy special on Netflix known for storytelling despite the user's stated preference."
+  },
+  {
+    "arm": "A01",
+    "qid": "5d3d2817",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response does not contain the correct answer about the previous occupation."
+  },
+  {
+    "arm": "A01",
+    "qid": "5025383b",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response lists the same two hobbies, cooking and photography, just in a different order."
+  },
+  {
+    "arm": "A01",
+    "qid": "c18a7dc8",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response \"7 years\" directly matches the correct answer of 7."
+  },
+  {
+    "arm": "A03",
+    "qid": "gpt4_7de946e7",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states \"skin tag removal\" while the correct answer is \"persistent cough\"."
+  },
+  {
+    "arm": "A03",
+    "qid": "gpt4_65aabe59",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states the mesh network system was set up first, but the correct answer is the smart thermostat."
+  },
+  {
+    "arm": "A03",
+    "qid": "gpt4_1e4a8aeb",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer of 6 days."
+  },
+  {
+    "arm": "A03",
+    "qid": "gpt4_9a159967",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer exactly."
+  },
+  {
+    "arm": "A03",
+    "qid": "gpt4_88806d6e",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer exactly."
+  },
+  {
+    "arm": "A03",
+    "qid": "59524333",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states 7:00 pm while the correct answer is 6:00 pm."
+  },
+  {
+    "arm": "A03",
+    "qid": "gpt4_fe651585_abs",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model correctly states it lacks sufficient information to determine who became a parent first."
+  },
+  {
+    "arm": "A03",
+    "qid": "gpt4_21adecb5",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states it lacks information to answer, while the correct answer is 6 months."
+  },
+  {
+    "arm": "A03",
+    "qid": "32260d93",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model failed to provide the requested stand-up comedy recommendations despite the user's stated preference."
+  },
+  {
+    "arm": "A03",
+    "qid": "5d3d2817",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response does not contain the correct answer about the previous occupation."
+  },
+  {
+    "arm": "A03",
+    "qid": "gpt4_a56e767c",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response \"4\" is equivalent to the correct answer \"I attended four movie festivals.\""
+  },
+  {
+    "arm": "A03",
+    "qid": "c18a7dc8",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response \"7 years\" is equivalent to the correct answer \"7\"."
+  },
+  {
+    "arm": "A62",
+    "qid": "67e0d0f2",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states 12, but the correct answer is 20."
+  },
+  {
+    "arm": "A62",
+    "qid": "gpt4_1e4a8aeb",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer of 6 days."
+  },
+  {
+    "arm": "A62",
+    "qid": "982b5123",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response \"5 months ago\" is equivalent to the correct answer \"Five months ago\"."
+  },
+  {
+    "arm": "A62",
+    "qid": "gpt4_88806d6e",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer exactly."
+  },
+  {
+    "arm": "A62",
+    "qid": "gpt4_fe651585_abs",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model correctly states it lacks sufficient information to determine who became a parent first."
+  },
+  {
+    "arm": "A62",
+    "qid": "32260d93",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model failed to utilize the user's known preference for storytelling stand-up comedy specials on Netflix."
+  },
+  {
+    "arm": "A62",
+    "qid": "5d3d2817",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response does not contain the correct answer about the previous occupation."
+  },
+  {
+    "arm": "A59",
+    "qid": "ba61f0b9",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response \"6 women\" matches the correct answer of 6."
+  },
+  {
+    "arm": "A59",
+    "qid": "gpt4_1e4a8aeb",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer of 6 days."
+  },
+  {
+    "arm": "A59",
+    "qid": "ef9cf60a",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer exactly."
+  },
+  {
+    "arm": "A59",
+    "qid": "59524333",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states 7:00 pm on specific days, which does not match the correct answer of 6:00 pm."
+  },
+  {
+    "arm": "A59",
+    "qid": "32260d93",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model failed to use the user's known preference for storytelling stand-up comedy specials on Netflix."
+  },
+  {
+    "arm": "A59",
+    "qid": "5d3d2817",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response does not contain the correct answer about the previous occupation."
+  },
+  {
+    "arm": "A59",
+    "qid": "5025383b",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response lists the same two hobbies, cooking and photography, just in a different order."
+  },
+  {
+    "arm": "A75",
+    "qid": "gpt4_1e4a8aeb",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer of 6 days."
+  },
+  {
+    "arm": "A75",
+    "qid": "gpt4_9a159967",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer exactly."
+  },
+  {
+    "arm": "A75",
+    "qid": "59524333",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states 7:00 pm, but the correct answer is 6:00 pm."
+  },
+  {
+    "arm": "A75",
+    "qid": "87f22b4a",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response does not contain the correct answer of $120."
+  },
+  {
+    "arm": "A75",
+    "qid": "32260d93",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model failed to provide the requested stand-up comedy recommendations despite the user's known preference for storytelling specials on Netflix."
+  },
+  {
+    "arm": "A75",
+    "qid": "5d3d2817",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response does not contain the correct answer about the previous occupation."
+  },
+  {
+    "arm": "A63",
+    "qid": "67e0d0f2",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response does not provide the correct answer of 20 online courses completed."
+  },
+  {
+    "arm": "A63",
+    "qid": "gpt4_7de946e7",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states \"skin tag removal\" while the correct answer is \"Persistent cough\"."
+  },
+  {
+    "arm": "A63",
+    "qid": "gpt4_1e4a8aeb",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response \"6\" matches the correct answer of 6 days."
+  },
+  {
+    "arm": "A63",
+    "qid": "59524333",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response does not contain the correct answer of 6:00 pm."
+  },
+  {
+    "arm": "A63",
+    "qid": "10e09553",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states 1, but the correct answer is 7."
+  },
+  {
+    "arm": "A63",
+    "qid": "87f22b4a",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response does not contain the correct answer of $120."
+  },
+  {
+    "arm": "A63",
+    "qid": "32260d93",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model failed to use the user's known preference for storytelling stand-up comedy specials on Netflix."
+  },
+  {
+    "arm": "A63",
+    "qid": "5d3d2817",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response \"senior marketing analyst\" does not match the correct answer \"Marketing specialist at a small startup\"."
+  },
+  {
+    "arm": "A63",
+    "qid": "a3838d2b",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response matches the correct answer exactly."
+  },
+  {
+    "arm": "A63",
+    "qid": "gpt4_a56e767c",
+    "agrees_batched": true,
+    "spotcheck_label": true,
+    "rationale": "The model response \"4\" is equivalent to the correct answer \"four movie festivals.\""
+  },
+  {
+    "arm": "A63",
+    "qid": "0100672e",
+    "agrees_batched": true,
+    "spotcheck_label": false,
+    "rationale": "The model response states it lacks information, while the correct answer provides a specific dollar amount."
+  }
+]

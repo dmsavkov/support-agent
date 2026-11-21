@@ -25,6 +25,7 @@
 | AV1 | 2026-11-21 | Planted-bug mechanics r1 ([s10 planted-bug mechanics audit](bc-6fa9909c-afee-599b-8562-8eef917504e2)): plants 1–2–4 CONFIRMED findable BLOCKING; plant 3 judge-shift no-op on all-False failure batch | `audits/2026-11-21-planted-bug-test.md` #4 | CONFIRMED — re-plant mixed yes/no |
 | AV1-fix | 2026-11-21 | Re-plant judge shift with 4 failure + 4 correct_stub cards; rotate labels | `analysis/s10/planted_bugs.py`; re-run planted-bug auditor | done |
 | AV2 | 2026-11-21 | Planted-bug r2 TRUSTWORTHY — all 4 plants BLOCKING-findable | `audits/2026-11-21-planted-bug-test-r2.md` | CONFIRMED — proceed to clean mechanics audit |
+| QW1 | 2026-11-21 | Wave-1 quality A4 0/10 unsupported → codes countable | `audits/2026-11-21-audit-experiment-results-quality-w1-r1.md` | CONFIRMED — proceed S4 |
 
 ## Approvals
 
