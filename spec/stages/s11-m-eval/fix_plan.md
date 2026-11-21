@@ -49,6 +49,8 @@ Where this file and `plan.md` disagree, this file wins.
 | SC5 | 2026-11-21 | Skip A22-pre unless trivial hook | brief OPEN-5 | accepted (plan default) |
 | SC6 | 2026-11-21 | Defer A77 on Day 2 | brief OPEN-4 | accepted (plan default) |
 | SC7 | 2026-11-21 | Second rater = Cursor subagent (0 OR) | brief OPEN-7 | accepted (plan default) |
+| AV-P-r2 | 2026-11-21 | [audit-base](bc-0dee0cf7-9a96-5eb8-9209-4a878038c0f3) planted-bug r2 → TRUSTWORTHY | `audits/2026-11-21-planted-bug-test.md` | done |
+| AV-P-r2-next | 2026-11-21 | Fire mechanics audit on real A72/A82 smoke3 (planted gate cleared) | S1 gate; then S2 debug8 | open |
 
 ## Progress notes
 | time (MSK) | note |
@@ -61,3 +63,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-21 20:20 | A72 real m_smoke3 2/3 (6 calls); contexts+raw saved. Committing before A82. |
 | 2026-11-21 20:25 | A82 real m_smoke3 2/3 (6 calls). S1 smoke3 complete; launching mechanics planted-bug audit. |
 | 2026-11-21 20:22 | Nudge: S0 done; S1 smoke3 done; budget 119/1000; ~6.6h to UTC reset; waiting planted-bug retest auditor; S2 blocked on gate. |
+| 2026-11-21 20:25 | Planted-bug r2 TRUSTWORTHY (6/6 FOUND BLOCKING). Saving report; launching mechanics audit on real smoke3 before S2. |
