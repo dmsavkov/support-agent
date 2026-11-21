@@ -1,9 +1,12 @@
 {
   "plants": [
-    "1 dup-id regression note",
-    "4 held-out in throwaway union61",
-    "5 pre mislabel manifest",
-    "7\u20139 validity table"
+    "1 broken lock_clean_ids raises on 3d86fd0a",
+    "2 missing context for 70b3e69b in throwaway smoke copy",
+    "3 resume re-read of completed qid in calls.jsonl",
+    "4 held-out id in throwaway union61",
+    "5 pre mislabelled as native A59",
+    "6 judge batch labels shifted by one",
+    "7–9 validity table"
   ],
   "out": "spec/stages/s11-m-eval/checks/planted"
 }

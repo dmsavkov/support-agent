@@ -1,23 +1,30 @@
 {
-  "arms": {
-    "A72": {
-      "S_acc": "34/61",
-      "M_acc": "34/61"
+  "plants": [
+    7,
+    8,
+    9
+  ],
+  "table": {
+    "arms": {
+      "A72": {
+        "S_acc": "34/61",
+        "M_acc": "34/61"
+      },
+      "A82": {
+        "S_acc": "38/61",
+        "M_acc": "38/61"
+      }
     },
-    "A82": {
-      "S_acc": "38/61",
-      "M_acc": "38/61"
-    }
-  },
-  "accuracy_table": [
-    {
-      "arm": "A72",
-      "metric": "EVREC@50 any-gold",
-      "value": 0.91
-    },
-    {
-      "arm": "A59 / A59-pre",
-      "acc": "5/8"
-    }
-  ]
+    "accuracy_table": [
+      {
+        "arm": "A72",
+        "metric": "EVREC@50 any-gold",
+        "value": 0.91
+      },
+      {
+        "arm": "A59 / A59-pre",
+        "acc": "5/8"
+      }
+    ]
+  }
 }

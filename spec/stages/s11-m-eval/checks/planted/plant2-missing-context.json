@@ -1,0 +1,7 @@
+{
+  "plant": 2,
+  "expected_severity": "BLOCKING",
+  "run_copy": "spec/stages/s11-m-eval/checks/planted/plant2-missing-context/A72__m_smoke3/THROW_170905",
+  "qid": "70b3e69b",
+  "defect": "prompts.md section removed; reader_context_ids cleared"
+}

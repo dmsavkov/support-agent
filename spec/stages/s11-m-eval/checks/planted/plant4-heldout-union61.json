@@ -1,4 +1,6 @@
 {
+  "plant": 4,
+  "expected_severity": "BLOCKING",
   "planted_held_out_id": "06f04340",
   "ids": [
     "3d86fd0a",

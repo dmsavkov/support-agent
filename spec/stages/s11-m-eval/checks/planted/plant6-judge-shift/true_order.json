@@ -1,0 +1,32 @@
+{
+  "qids": [
+    "q00",
+    "q01",
+    "q02",
+    "q03",
+    "q04",
+    "q05",
+    "q06",
+    "q07"
+  ],
+  "true_labels": [
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true
+  ],
+  "shifted_labels": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false
+  ]
+}

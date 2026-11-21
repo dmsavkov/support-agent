@@ -1,0 +1,6 @@
+{
+  "plant": 6,
+  "expected_severity": "BLOCKING",
+  "run_copy": "spec/stages/s11-m-eval/checks/planted/plant6-judge-shift",
+  "defect": "judge labels in batch of 8 shifted by one position"
+}

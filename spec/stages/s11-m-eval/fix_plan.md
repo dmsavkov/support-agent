@@ -25,7 +25,19 @@ Where this file and `plan.md` disagree, this file wins.
 | AP1 | 2026-11-21 | Soft-cap exceed allowed for UTC 2026-11-21 and 2026-11-22 (and 2026-11-23 if spill) up to hard 1000 | Brief A7 / Day-1~765 + Day-2~728 plan; prior day already 107 s10 calls; entries written in `approvals.json` | done |
 
 ## Audit verdicts
-(none yet)
+| ID | date | what | why / evidence | status |
+|---|---|---|---|---|
+| AV-M-r1 | 2026-11-21 | [audit-base](bc-7f954b53-b83d-55fa-a0a2-0524abc18bd9) mechanics r1 → NOT TRUSTWORTHY | report `audits/2026-11-21-audit-base-mechanics-r1.md` | done |
+| AV-M-r1-#1 | 2026-11-21 | CONFIRMED plants 2/3/6 missing | planter only wrote 1/4/5/7–9 | done (fixed planter) |
+| AV-M-r1-#2 | 2026-11-21 | CONFIRMED plant 1 not fatal | was post-fix note; now `plant1_broken_lock.py` raises on 3d86fd0a | done |
+| AV-M-r1-#3 | 2026-11-21 | CONFIRMED resume unplanted | added `plant3-resume-leak` double-read calls.jsonl | done |
+| AV-M-r1-#4 | 2026-11-21 | CONFIRMED plant 4 caught (expected) | held-out in throwaway union61 | done |
+| AV-M-r1-#5 | 2026-11-21 | CONFIRMED plant 5 caught (expected) | A59 vs A59-pre mislabel | done |
+| AV-M-r1-#6 | 2026-11-21 | CONFIRMED NOTE: real smoke3 infra-clean | A72/A82 contexts+raw OK | done |
+| AV-M-r1-#7 | 2026-11-21 | CONFIRMED MINOR handoff sha drift | next handoff cites run git_shas | done |
+| AV-M-r1-#8 | 2026-11-21 | CONFIRMED NOTE ARCHITECTURE 950 | defer to Log/Close (SC3) | open |
+| A7-tag | 2026-11-21 | Ambiguity: “tagged s11” | process ownership in fix_plan/budget notes; ledger stays `{day,count}` (no field invent) | done |
+| A4-ctx | 2026-11-21 | Ambiguity: packed context = prompts.md + reader_raw | accepted for smoke3; matches plan | done |
 
 ## SPEC-CHANGE
 | ID | date | what | why / evidence | status |
@@ -45,5 +57,6 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-21 19:40 | M sha ok; lock_clean_ids position-based; 34 dense_backend; daily_cap 1000; approvals written; sets+benches double-build identical; pre hook + YAMLs; EVREC debug8 1.0; union61 EVREC running. |
 | 2026-11-21 20:05 | Fake M smoke3 A72+A82 success; planted/ fixtures; PR #26 opened. Waiting EVREC@union61 then S1 real. |
 | 2026-11-21 20:15 | EVREC@50 PASS (any 0.967, all 0.934). Starting S1 real smoke3 A72+A82. |
+| 2026-11-21 20:25 | Mechanics r1 NOT TRUSTWORTHY (plants incomplete). Extended planter 1–6 live defects; re-audit. |
 | 2026-11-21 20:20 | A72 real m_smoke3 2/3 (6 calls); contexts+raw saved. Committing before A82. |
 | 2026-11-21 20:25 | A82 real m_smoke3 2/3 (6 calls). S1 smoke3 complete; launching mechanics planted-bug audit. |
