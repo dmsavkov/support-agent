@@ -60,3 +60,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-21 20:25 | Mechanics r1 NOT TRUSTWORTHY (plants incomplete). Extended planter 1–6 live defects; re-audit. |
 | 2026-11-21 20:20 | A72 real m_smoke3 2/3 (6 calls); contexts+raw saved. Committing before A82. |
 | 2026-11-21 20:25 | A82 real m_smoke3 2/3 (6 calls). S1 smoke3 complete; launching mechanics planted-bug audit. |
+| 2026-11-21 20:22 | Nudge: S0 done; S1 smoke3 done; budget 119/1000; ~6.6h to UTC reset; waiting planted-bug retest auditor; S2 blocked on gate. |
