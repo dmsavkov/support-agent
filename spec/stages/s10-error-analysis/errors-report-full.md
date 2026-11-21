@@ -906,8 +906,42 @@ Wins tabulated by **A72 failure category**; losses by **arm failure category**.
 - **A82** (MIXED): wins_by_a72_cat={'AGG': 2, 'ASM': 2, 'TEMP': 1}; losses_by_x_cat={'OVER-ABS': 1, 'TEMP': 1}
 
 ## 5. Both-fail sample (30 of 231)
+Universe: 231 hard30 light-arm both-fail rows (arm wrong ∧ A72 wrong), listed not coded in wave 2 (`artifacts/coding/wave2-both-fail-listed.json`). Sample: **30** rows, seed **47**, stratified across arms (`artifacts/coding/bothfail-sample.json`). Coded light-form, blind, final taxonomy. **hard30 is a screen.**
+Primary counts in sample: **ASM** 10, **AGG** 10, **OVER-ABS** 3, **STALE** 3, **TEMP** 2, **OVER-ANS** 1, **Q-MISREAD** 1.
+All sample primaries are in the existing 9-category taxonomy. Share OVER-ABS=10%, ASM=33% (wave-2 light was 75/132≈57% OVER-ABS, 30/132≈23% ASM). Both-fail rows still land in the same buckets; they are not a new failure species.
 
-_Pending: Cursor light-coding of stratified sample (seed 47). Will fill when `artifacts/coded/bothfail/status.json` exists._
+| card_id | primary | subtype/failing step (short) |
+|---|---|---|
+| `hard30__A03__d6233ab6` | OVER-ABS | marked gold HS preference session irrelevant and abstained. Confidence: SURE |
+| `hard30__A38__ba61f0b9` | STALE | answered stale half=5 instead of later update "6 women" in cited s041. Confidence: SURE |
+| `hard30__A41__gpt4_9a159967` | ASM | United multi-flight session never packed; answered from visible American/Southwest only. Confidence: |
+| `hard30__A47__3a704032` | AGG | counted nursery pair only; skipped in-context s016 snake plant → undercount vs gold 3. Confidence: S |
+| `hard30__A48__c18a7dc8` | ASM | age-32 session never assembled; abstention forced for 32−25=7. Confidence: SURE |
+| `hard30__A50__gpt4_a56e767c` | ASM | multi-festival gold sessions dropped from pack; answer matches sole visible AFI. Confidence: SURE |
+| `hard30__A59__gpt4_9a159967` | ASM | United session cut past pack; picked Southwest from remaining March flight. Confidence: SURE |
+| `hard30__A61__gpt4_fe651585_abs` | OVER-ANS | one-sided Alex evidence only; answered instead of abstaining. Confidence: SURE |
+| `hard30__A62__a3838d2b` | ASM | golf prior never packed so gold 4 unreachable; also zeroed three in-pack priors. Confidence: SURE |
+| `hard30__A63__3a704032` | AGG | overcounted to 7 by adding basil/fern/violets/spider not acquired in-window. Confidence: SURE |
+| `hard30__A64__a3838d2b` | AGG | zeroed present priors; answered 0 from anchor s004 only. |
+| `hard30__A73__ef9cf60a` | AGG | took only s013 necklace; never added s051 $100. |
+| `hard30__A74__d6233ab6` | ASM | abstained after preference session never retrieved. |
+| `hard30__A75__ef9cf60a` | AGG | cited only s013; skipped in-context spa $100. |
+| `hard30__A76__ba61f0b9` | STALE | answered stale half=5 instead of July update 6. |
+| `hard30__A77__gpt4_a56e767c` | AGG | session-level count 3; missed second festival inside s006. |
+| `hard30__A78__gpt4_88806d6e` | TEMP | picked later beach meet; ignored earlier Tom offset. |
+| `hard30__A79__ba61f0b9` | STALE | answered stale January half=5 over July update. |
+| `hard30__A80__gpt4_a56e767c` | ASM | answered 2 from visible pair; multi-festival session never packed. |
+| `hard30__A81__gpt4_9a159967` | OVER-ABS | abstained despite United/Southwest spans present for "most." |
+| `hard30__A03__3a704032` | AGG | counted only nursery pair in s001 (2); dismissed s016 acquisition → ANSWER 2 not 3. |
+| `hard30__A38__ef9cf60a` | AGG | summed only s013 necklace; never added s051 $100. |
+| `hard30__A41__ef9cf60a` | AGG | cited only s013; skipped in-context spa addend. |
+| `hard30__A47__ef9cf60a` | AGG | answered necklace alone; missed s051 $100 gift card. |
+| `hard30__A48__gpt4_88806d6e` | TEMP | chose later Mark/Sarah meeting; ignored earlier Tom offset. |
+| `hard30__A50__5025383b` | ASM | only cooking visible → answered one hobby; photography never packed. |
+| `hard30__A59__d6233ab6` | OVER-ABS | abstained despite quotable personal HS memory in pack. |
+| `hard30__A61__c18a7dc8` | ASM | both age/grad sessions outside pack → forced abstain. |
+| `hard30__A62__gpt4_9a159967` | ASM | gold United never packed; abstained after seeing one-each SW/AA. |
+| `hard30__A63__gpt4_9a159967` | Q-MISREAD | listed United/AA then answered numeric "2" instead of naming United as most-flown. |
 
 ## 6. Ranked fix hypotheses per category
 

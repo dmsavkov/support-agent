@@ -1,0 +1,242 @@
+[
+  {
+    "card_id": "hard30__A03__d6233ab6",
+    "primary": "OVER-ABS",
+    "batch": 1,
+    "failing_step": "marked gold HS preference session irrelevant and abstained. Confidence: SURE",
+    "code": "qid: d6233ab6 \u00b7 arm: A03 \u00b7 set: hard30 \u00b7 primary: OVER-ABS\nGold: s012 [2023-05-23] in ctx \u2014 \"happy high school experiences such as being part of the debate team and taking advanced placement courses\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: marked gold HS preference session irrelevant and abstained. Confidence: SURE",
+    "header_card_id": "hard30__A03__d6233ab6"
+  },
+  {
+    "card_id": "hard30__A38__ba61f0b9",
+    "primary": "STALE",
+    "batch": 1,
+    "failing_step": "answered stale half=5 instead of later update \"6 women\" in cited s041. Confidence: SURE",
+    "code": "qid: ba61f0b9 \u00b7 arm: A38 \u00b7 set: hard30 \u00b7 primary: STALE\nGold: s013 [2023-01-18] \"half of them are women\"; s041 [2023-07-20] \"with 6 women out of 10 people\" (both in ctx)\nQuote:\nANSWER: 5 women\nEVIDENCE: s041\nFailing step: answered stale half=5 instead of later update \"6 women\" in cited s041. Confidence: SURE",
+    "header_card_id": "hard30__A38__ba61f0b9"
+  },
+  {
+    "card_id": "hard30__A41__gpt4_9a159967",
+    "primary": "ASM",
+    "batch": 1,
+    "failing_step": "United multi-flight session never packed; answered from visible American/Southwest only. Confidence: SURE",
+    "code": "qid: gpt4_9a159967 \u00b7 arm: A41 \u00b7 set: hard30 \u00b7 primary: ASM\nGold: GOLD ABSENT \u2014 s016/answer_8a42fedf_1 [2023-04-27] \"business trip to Chicago with United Airlines\u2026 two flights each way\" rank 7/20 (k=5)\nQuote:\nANSWER: American Airlines\nEVIDENCE: s029, s003\nFailing step: United multi-flight session never packed; answered from visible American/Southwest only. Confidence: SURE",
+    "header_card_id": "hard30__A41__gpt4_9a159967"
+  },
+  {
+    "card_id": "hard30__A47__3a704032",
+    "primary": "AGG",
+    "batch": 1,
+    "failing_step": "counted nursery pair only; skipped in-context s016 snake plant \u2192 undercount vs gold 3. Confidence: SURE",
+    "code": "qid: 3a704032 \u00b7 arm: A47 \u00b7 set: hard30 \u00b7 primary: AGG\nGold: s001 [2023-05-20] \"bought the peace lily and a succulent\"; s016 [2023-05-25] \"snake plant, which I got from my sister last month\" (all three spans in ctx)\nQuote:\nANSWER: 2\nEVIDENCE: s013, s001\nFailing step: counted nursery pair only; skipped in-context s016 snake plant \u2192 undercount vs gold 3. Confidence: SURE",
+    "header_card_id": "hard30__A47__3a704032"
+  },
+  {
+    "card_id": "hard30__A48__c18a7dc8",
+    "primary": "ASM",
+    "batch": 1,
+    "failing_step": "age-32 session never assembled; abstention forced for 32\u221225=7. Confidence: SURE",
+    "code": "qid: c18a7dc8 \u00b7 arm: A48 \u00b7 set: hard30 \u00b7 primary: ASM\nGold: GOLD ABSENT \u2014 answer_2e2085fa_2/s026 \"As a 32-year-old\u2026\" never in ranked (k=5); s034 in ctx has \"completed at the age of 25\"\nQuote:\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none\nFailing step: age-32 session never assembled; abstention forced for 32\u221225=7. Confidence: SURE",
+    "header_card_id": "hard30__A48__c18a7dc8"
+  },
+  {
+    "card_id": "hard30__A50__gpt4_a56e767c",
+    "primary": "ASM",
+    "batch": 1,
+    "failing_step": "multi-festival gold sessions dropped from pack; answer matches sole visible AFI. Confidence: SURE",
+    "code": "qid: gpt4_a56e767c \u00b7 arm: A50 \u00b7 set: hard30 \u00b7 primary: ASM\nGold: GOLD ABSENT \u2014 Austin/Portland sessions answer_cf9e3940_2 & _1 never ranked; only s032 AFI Fest in pack\nQuote:\nANSWER: 1\nEVIDENCE: s032\nFailing step: multi-festival gold sessions dropped from pack; answer matches sole visible AFI. Confidence: SURE",
+    "header_card_id": "hard30__A50__gpt4_a56e767c"
+  },
+  {
+    "card_id": "hard30__A59__gpt4_9a159967",
+    "primary": "ASM",
+    "batch": 1,
+    "failing_step": "United session cut past pack; picked Southwest from remaining March flight. Confidence: SURE",
+    "code": "qid: gpt4_9a159967 \u00b7 arm: A59 \u00b7 set: hard30 \u00b7 primary: ASM\nGold: GOLD ABSENT \u2014 s016/answer_8a42fedf_1 [2023-04-27] United \"two flights each way\" rank 10/15 (pack 10)\nQuote:\nANSWER: Southwest Airlines\nEVIDENCE: s029#r0, s029#r1\nFailing step: United session cut past pack; picked Southwest from remaining March flight. Confidence: SURE",
+    "header_card_id": "hard30__A59__gpt4_9a159967"
+  },
+  {
+    "card_id": "hard30__A61__gpt4_fe651585_abs",
+    "primary": "OVER-ANS",
+    "batch": 1,
+    "failing_step": "one-sided Alex evidence only; answered instead of abstaining. Confidence: SURE",
+    "code": "qid: gpt4_fe651585_abs \u00b7 arm: A61 \u00b7 set: hard30 \u00b7 primary: OVER-ANS\nGold: abstain \u2014 Alex adoption in s006 [2023-03-17] in ctx (\"cousin Alex just adopted a baby girl\u2026 in January\"); Tom parenthood absent\nQuote:\nANSWER: Alex\nEVIDENCE: s005#sum, s006\nFailing step: one-sided Alex evidence only; answered instead of abstaining. Confidence: SURE",
+    "header_card_id": "hard30__A61__gpt4_fe651585_abs"
+  },
+  {
+    "card_id": "hard30__A62__a3838d2b",
+    "primary": "ASM",
+    "batch": 1,
+    "failing_step": "golf prior never packed so gold 4 unreachable; also zeroed three in-pack priors. Confidence: SURE",
+    "code": "qid: a3838d2b \u00b7 arm: A62 \u00b7 set: hard30 \u00b7 primary: ASM\nGold: GOLD ABSENT \u2014 s033/answer_4ffa04a2_4 golf \"charity golf tournament on July 17th\" rank 10 (k=5); Dance/Walk/Food in ctx\nQuote:\nANSWER: 0\nEVIDENCE: s004\nFailing step: golf prior never packed so gold 4 unreachable; also zeroed three in-pack priors. Confidence: SURE",
+    "header_card_id": "hard30__A62__a3838d2b"
+  },
+  {
+    "card_id": "hard30__A63__3a704032",
+    "primary": "AGG",
+    "batch": 1,
+    "failing_step": "overcounted to 7 by adding basil/fern/violets/spider not acquired in-window. Confidence: SURE",
+    "code": "qid: 3a704032 \u00b7 arm: A63 \u00b7 set: hard30 \u00b7 primary: AGG\nGold: s001 peace lily+succulent; s016 snake plant \"last month\" (all in ctx); gold 3\nQuote:\nANSWER: 7\nEVIDENCE: s001, s016, s013\nFailing step: overcounted to 7 by adding basil/fern/violets/spider not acquired in-window. Confidence: SURE",
+    "header_card_id": "hard30__A63__3a704032"
+  },
+  {
+    "card_id": "hard30__A64__a3838d2b",
+    "primary": "AGG",
+    "batch": 2,
+    "failing_step": "zeroed present priors; answered 0 from anchor s004 only.",
+    "code": "qid: a3838d2b \u00b7 arm: A64 \u00b7 set: hard30 \u00b7 primary: AGG \u00b7 conf: SURE\nGold: priors before Run-for-Cure in context: s019 Dance May1, s042 Walk June, s006 Food Sep25 (s033 Golf Jul ABSENT rank10); gold=4.\nFailing step: zeroed present priors; answered 0 from anchor s004 only.\nANSWER: 0\nEVIDENCE: s004",
+    "header_card_id": "hard30__A64__a3838d2b"
+  },
+  {
+    "card_id": "hard30__A73__ef9cf60a",
+    "primary": "AGG",
+    "batch": 2,
+    "failing_step": "took only s013 necklace; never added s051 $100.",
+    "code": "qid: ef9cf60a \u00b7 arm: A73 \u00b7 set: hard30 \u00b7 primary: AGG \u00b7 conf: SURE\nGold: s013 ($200 Tiffany) + s051 ($100 spa card) both in context \u2192 $300.\nFailing step: took only s013 necklace; never added s051 $100.\nANSWER: $200\nEVIDENCE: s013",
+    "header_card_id": "hard30__A73__ef9cf60a"
+  },
+  {
+    "card_id": "hard30__A74__d6233ab6",
+    "primary": "ASM",
+    "batch": 2,
+    "failing_step": "abstained after preference session never retrieved.",
+    "code": "qid: d6233ab6 \u00b7 arm: A74 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGold: GOLD ABSENT \u2014 answer_b0fac439 (HS debate/AP prefs) not in ranked_session_ids / pack.\nFailing step: abstained after preference session never retrieved.\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+    "header_card_id": "hard30__A74__d6233ab6"
+  },
+  {
+    "card_id": "hard30__A75__ef9cf60a",
+    "primary": "AGG",
+    "batch": 2,
+    "failing_step": "cited only s013; skipped in-context spa $100.",
+    "code": "qid: ef9cf60a \u00b7 arm: A75 \u00b7 set: hard30 \u00b7 primary: AGG \u00b7 conf: SURE\nGold: s013 ($200) + s051 ($100) both in context \u2192 $300.\nFailing step: cited only s013; skipped in-context spa $100.\nANSWER: Around $200\nEVIDENCE: s013",
+    "header_card_id": "hard30__A75__ef9cf60a"
+  },
+  {
+    "card_id": "hard30__A76__ba61f0b9",
+    "primary": "STALE",
+    "batch": 2,
+    "failing_step": "answered stale half=5 instead of July update 6.",
+    "code": "qid: ba61f0b9 \u00b7 arm: A76 \u00b7 set: hard30 \u00b7 primary: STALE \u00b7 conf: SURE\nGold: s041 Jul \"6 women out of 10\" (update) + s013 Jan \"half\u2026are women\" (=5) both in context; gold=6.\nFailing step: answered stale half=5 instead of July update 6.\nANSWER: 5 women\nEVIDENCE: s041",
+    "header_card_id": "hard30__A76__ba61f0b9"
+  },
+  {
+    "card_id": "hard30__A77__gpt4_a56e767c",
+    "primary": "AGG",
+    "batch": 2,
+    "failing_step": "session-level count 3; missed second festival inside s006.",
+    "code": "qid: gpt4_a56e767c \u00b7 arm: A77 \u00b7 set: hard30 \u00b7 primary: AGG \u00b7 conf: SURE\nGold: 4 festivals in pack \u2014 Austin+Seattle in s006, Portland s029, AFI s032.\nFailing step: session-level count 3; missed second festival inside s006.\nANSWER: 3\nEVIDENCE: s029, s032, s006",
+    "header_card_id": "hard30__A77__gpt4_a56e767c"
+  },
+  {
+    "card_id": "hard30__A78__gpt4_88806d6e",
+    "primary": "TEMP",
+    "batch": 2,
+    "failing_step": "picked later beach meet; ignored earlier Tom offset.",
+    "code": "qid: gpt4_88806d6e \u00b7 arm: A78 \u00b7 set: hard30 \u00b7 primary: TEMP \u00b7 conf: SURE\nGold: s003 Tom \"a few months ago\" + s035 Mark/Sarah \"about a month ago\" both in context; gold=Tom (earlier).\nFailing step: picked later beach meet; ignored earlier Tom offset.\nANSWER: Mark and Sarah\nEVIDENCE: s035",
+    "header_card_id": "hard30__A78__gpt4_88806d6e"
+  },
+  {
+    "card_id": "hard30__A79__ba61f0b9",
+    "primary": "STALE",
+    "batch": 2,
+    "failing_step": "answered stale January half=5 over July update.",
+    "code": "qid: ba61f0b9 \u00b7 arm: A79 \u00b7 set: hard30 \u00b7 primary: STALE \u00b7 conf: SURE\nGold: s041 Jul \"6 women out of 10\" + s013 Jan half=5 both in context; gold=6.\nFailing step: answered stale January half=5 over July update.\nANSWER: 5 women\nEVIDENCE: s041",
+    "header_card_id": "hard30__A79__ba61f0b9"
+  },
+  {
+    "card_id": "hard30__A80__gpt4_a56e767c",
+    "primary": "ASM",
+    "batch": 2,
+    "failing_step": "answered 2 from visible pair; multi-festival session never packed.",
+    "code": "qid: gpt4_a56e767c \u00b7 arm: A80 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGold: s006 (Austin+Seattle) ABSENT rank9; only s029 Portland + s032 AFI in pack.\nFailing step: answered 2 from visible pair; multi-festival session never packed.\nANSWER: 2\nEVIDENCE: s032, s029",
+    "header_card_id": "hard30__A80__gpt4_a56e767c"
+  },
+  {
+    "card_id": "hard30__A81__gpt4_9a159967",
+    "primary": "OVER-ABS",
+    "batch": 2,
+    "failing_step": "abstained despite United/Southwest spans present for \"most.\"",
+    "code": "qid: gpt4_9a159967 \u00b7 arm: A81 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s016 United Mar (2 each way) + s029 Southwest Las Vegas in context (AA Hawaii turn snipped); gold=United.\nFailing step: abstained despite United/Southwest spans present for \"most.\"\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+    "header_card_id": "hard30__A81__gpt4_9a159967"
+  },
+  {
+    "card_id": "hard30__A03__3a704032",
+    "primary": "AGG",
+    "batch": 3,
+    "failing_step": "counted only nursery pair in s001 (2); dismissed s016 acquisition \u2192 ANSWER 2 not 3.",
+    "code": "qid: 3a704032 \u00b7 arm: A03 \u00b7 set: hard30 \u00b7 primary: AGG \u00b7 conf: SURE\nGold: s001+s013+s016 all in context (peace lily+succulent; snake plant last month).\nQuote: s016 \"snake plant, which I got from my sister last month\"\nFailing step: counted only nursery pair in s001 (2); dismissed s016 acquisition \u2192 ANSWER 2 not 3.\nANSWER: 2\nEVIDENCE: s001",
+    "header_card_id": "hard30__A03__3a704032"
+  },
+  {
+    "card_id": "hard30__A38__ef9cf60a",
+    "primary": "AGG",
+    "batch": 3,
+    "failing_step": "summed only s013 necklace; never added s051 $100.",
+    "code": "qid: ef9cf60a \u00b7 arm: A38 \u00b7 set: hard30 \u00b7 primary: AGG \u00b7 conf: SURE\nGold: s013 ($200 Tiffany) + s051 ($100 spa card) both in context \u2192 $300.\nQuote: s051 \"I got her a gift card to her favorite spa last time, which was $100\"\nFailing step: summed only s013 necklace; never added s051 $100.\nANSWER: $200\nEVIDENCE: s013",
+    "header_card_id": "hard30__A38__ef9cf60a"
+  },
+  {
+    "card_id": "hard30__A41__ef9cf60a",
+    "primary": "AGG",
+    "batch": 3,
+    "failing_step": "cited only s013; skipped in-context spa addend.",
+    "code": "qid: ef9cf60a \u00b7 arm: A41 \u00b7 set: hard30 \u00b7 primary: AGG \u00b7 conf: SURE\nGold: s013 ($200) + s051 ($100) both in context \u2192 $300.\nQuote: s051 \"I got her a gift card to her favorite spa last time, which was $100\"\nFailing step: cited only s013; skipped in-context spa addend.\nANSWER: Around $200\nEVIDENCE: s013",
+    "header_card_id": "hard30__A41__ef9cf60a"
+  },
+  {
+    "card_id": "hard30__A47__ef9cf60a",
+    "primary": "AGG",
+    "batch": 3,
+    "failing_step": "answered necklace alone; missed s051 $100 gift card.",
+    "code": "qid: ef9cf60a \u00b7 arm: A47 \u00b7 set: hard30 \u00b7 primary: AGG \u00b7 conf: SURE\nGold: s013 ($200) + s051 ($100) both in context \u2192 $300.\nQuote: s051 \"I got her a gift card to her favorite spa last time, which was $100\"\nFailing step: answered necklace alone; missed s051 $100 gift card.\nANSWER: $200\nEVIDENCE: s013",
+    "header_card_id": "hard30__A47__ef9cf60a"
+  },
+  {
+    "card_id": "hard30__A48__gpt4_88806d6e",
+    "primary": "TEMP",
+    "batch": 3,
+    "failing_step": "chose later Mark/Sarah meeting; ignored earlier Tom offset.",
+    "code": "qid: gpt4_88806d6e \u00b7 arm: A48 \u00b7 set: hard30 \u00b7 primary: TEMP \u00b7 conf: SURE\nGold: s035 Mark/Sarah \"~a month ago\" + s003 Tom \"a few months ago\" both in context; gold Tom.\nQuote: s003 \"a few months ago, I volunteered \u2026 and met \u2026 Tom\"\nFailing step: chose later Mark/Sarah meeting; ignored earlier Tom offset.\nANSWER: Mark and Sarah\nEVIDENCE: s035",
+    "header_card_id": "hard30__A48__gpt4_88806d6e"
+  },
+  {
+    "card_id": "hard30__A50__5025383b",
+    "primary": "ASM",
+    "batch": 3,
+    "failing_step": "only cooking visible \u2192 answered one hobby; photography never packed.",
+    "code": "qid: 5025383b \u00b7 arm: A50 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGold: photography s041 ABSENT from pack/rank (not in ranked_session_ids); cooking s045 in context.\nQuote: s045 \"I've already joined a few online communities related to cooking\"\nFailing step: only cooking visible \u2192 answered one hobby; photography never packed.\nANSWER: Cooking and food-related discussions\nEVIDENCE: s045",
+    "header_card_id": "hard30__A50__5025383b"
+  },
+  {
+    "card_id": "hard30__A59__d6233ab6",
+    "primary": "OVER-ABS",
+    "batch": 3,
+    "failing_step": "abstained despite quotable personal HS memory in pack.",
+    "code": "qid: d6233ab6 \u00b7 arm: A59 \u00b7 set: hard30 \u00b7 primary: OVER-ABS \u00b7 conf: SURE\nGold: s012 HS debate/AP economics prefs in context (GOLD_PRESENT).\nQuote: s012 \"happy high school experiences such as being part of the debate team and taking advanced placement courses\"\nFailing step: abstained despite quotable personal HS memory in pack.\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+    "header_card_id": "hard30__A59__d6233ab6"
+  },
+  {
+    "card_id": "hard30__A61__c18a7dc8",
+    "primary": "ASM",
+    "batch": 3,
+    "failing_step": "both age/grad sessions outside pack \u2192 forced abstain.",
+    "code": "qid: c18a7dc8 \u00b7 arm: A61 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGold: GOLD ABSENT \u2014 age@32 s026 rank 8 + graduated@25 s034 rank 13; ctx k=5.\nQuote: s034 (history) \"Bachelor's degree \u2026 which I completed at the age of 25\"\nFailing step: both age/grad sessions outside pack \u2192 forced abstain.\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: none",
+    "header_card_id": "hard30__A61__c18a7dc8"
+  },
+  {
+    "card_id": "hard30__A62__gpt4_9a159967",
+    "primary": "ASM",
+    "batch": 3,
+    "failing_step": "gold United never packed; abstained after seeing one-each SW/AA.",
+    "code": "qid: gpt4_9a159967 \u00b7 arm: A62 \u00b7 set: hard30 \u00b7 primary: ASM \u00b7 conf: SURE\nGold: United s016 ABSENT (rank 7; ctx k=5); only SW s029 + AA s003 packed.\nQuote: s016 (history) \"business trip to Chicago with United Airlines \u2026 two flights each way\"\nFailing step: gold United never packed; abstained after seeing one-each SW/AA.\nANSWER: I don't have enough information in our past conversations to answer this.\nEVIDENCE: s003, s029",
+    "header_card_id": "hard30__A62__gpt4_9a159967"
+  },
+  {
+    "card_id": "hard30__A63__gpt4_9a159967",
+    "primary": "Q-MISREAD",
+    "batch": 3,
+    "failing_step": "listed United/AA then answered numeric \"2\" instead of naming United as most-flown.",
+    "code": "qid: gpt4_9a159967 \u00b7 arm: A63 \u00b7 set: hard30 \u00b7 primary: Q-MISREAD \u00b7 conf: LIKELY\nGold: s016 United + s029 SW + s003 AA all in context; gold United Airlines.\nQuote: s016 \"trip to Chicago with United Airlines \u2026 with two flights each way\"\nFailing step: listed United/AA then answered numeric \"2\" instead of naming United as most-flown.\nANSWER: 2\nEVIDENCE: s016, s003",
+    "header_card_id": "hard30__A63__gpt4_9a159967"
+  }
+]
