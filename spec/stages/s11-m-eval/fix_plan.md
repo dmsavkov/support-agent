@@ -54,6 +54,7 @@ Where this file and `plan.md` disagree, this file wins.
 | AV-M-r2-#1 | 2026-11-21 | CONFIRMED NOTE mid-run resume unexercised | Reading A: ok for S2 retrieval arms | done |
 | AV-M-r2-#2 | 2026-11-21 | CONFIRMED MINOR different git_sha A72 vs A82 | freeze preferred next gate pair | done |
 | AV-P-r2-next | 2026-11-21 | Fire mechanics audit on real A72/A82 smoke3 (planted gate cleared) | S1 gate cleared; S2 next | done |
+| S3-A59-1 | 2026-11-21 | A59 m_smoke1 validation_failed: empty/refused ×10 on VL free after 56 real +14 cache writes | retry once with write-cache; if fail again → A59-pre / human | open |
 
 ## Progress notes
 | time (MSK) | note |
@@ -72,3 +73,5 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-21 20:35 | A82 real m_debug8 4/8 (16 calls). S2 complete. Plausibility: A72 M 5/8 vs S ~6/8; A82 M 4/8 (S debug8 TBD if present). Budget 151/1000. |
 | 2026-11-21 20:40 | S3 prep: m_smoke1 + overlays; fake OK A61/A59/A22/A18-pre. Starting A61 real smoke1. Budget 151/1000. |
 | 2026-11-21 20:55 | A61 real m_smoke1 success 56 calls (est 55); some empty/refused retries. Cost OK. Next A59. |
+| 2026-11-21 21:35 | A59 real smoke1 in progress (~11 write caches / ~13min; first attempt hung 25min with 0 calls — killed/restarted). Budget still 207 until run ends. |
+| 2026-11-21 22:07 | A59 real smoke1 FAILED validation_failed (empty/refused). Budget 263. Retrying once (write cache should skip ~14+ successful writes). |
