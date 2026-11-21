@@ -9,7 +9,7 @@ Method-card verdicts (brief rule in `analysis/s10/verdicts.py`; mapping `artifac
 - **CONFIRMED (4):** A02, A59, A62, A81.
 - **REFUTED (9):** A03, A38, A48, A50, A61, A63, A73, A75, A78.
 - **MIXED (3):** A01, A74, A82.
-- **NO SIGNAL (9):** A04, A41, A47, A64, A76, A77, A79, A80 (includes A04 closed-book floor).
+- **NO SIGNAL (8 + A72 baseline row):** A04, A41, A47, A64, A76, A77, A79, A80 (A04 = closed-book floor). A72 is stored as NO SIGNAL with `baseline: true` in the counts bag, not a scored card.
 - **NOT RUN (6):** A14, A16, A18, A19, A22, A23.
 
 Judge spot-check disagreement **5/82 = 6.1%** (stop >30%). Second-rater Cohen's κ **0.72** on 25 rows (stop <0.4). OpenRouter calls this stage: **107** (82 spot + 25 second-rater); **0** reader answer runs. Held-out 110 ids never loaded.
