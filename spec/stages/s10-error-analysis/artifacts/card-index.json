@@ -3040,7 +3040,7 @@
       "set": "hard30",
       "auto_failure_class": "evidence_present_wrong",
       "gold_status": "GOLD_PRESENT",
-      "card_hash": "1a74f11b13d1936a005b36ff174aa7645f817b7fde28872a639ab1a1f65a71c0",
+      "card_hash": "f5cf9d2f1801835a3bc88441961535b8231ae7683b8c492f7a9664f496ccb7b4",
       "context_hash": "f6a350e4e828601ceaac124f790858673200de53d95ba01691b4216d384b900c",
       "path": "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__3a704032.json"
     },
@@ -3051,7 +3051,7 @@
       "set": "hard30",
       "auto_failure_class": "evidence_present_wrong",
       "gold_status": "GOLD_PRESENT",
-      "card_hash": "c0f62e7032c7e07ec142877897cb9b8c2afa7ffd170b5d1ad87e7a0fa16eab3d",
+      "card_hash": "5b52a856bbc53ab4f82032a331741a4752cd50689f941be1ecc7f99fb88cf11b",
       "context_hash": "11af48c8299b159c4a1e49a82507235ef5430794fc78b09df1af95b8a96af90c",
       "path": "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__982b5123.json"
     },
@@ -3062,7 +3062,7 @@
       "set": "hard30",
       "auto_failure_class": "evidence_present_wrong",
       "gold_status": "GOLD_PRESENT",
-      "card_hash": "4581f7f4bfe57e9dbf02a6c80ad0d8d013f2658fda26d3be01923c7cd8972703",
+      "card_hash": "90574943d8b81b65fe475334e8a0b9e18e55f287e8ff31b9fbf1820e65685184",
       "context_hash": "c0e1c9e797b8f2296b5e07582871aadede35fee8ffe3dfef19b2cd58682807d3",
       "path": "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__gpt4_88806d6e.json"
     },
@@ -3073,7 +3073,7 @@
       "set": "hard30",
       "auto_failure_class": "evidence_present_wrong",
       "gold_status": "GOLD_PRESENT",
-      "card_hash": "47c7550fb5ed136c3069fada28263c5a745b903d9df76db575059a4d268705ce",
+      "card_hash": "d6a03d600f386d634712db7291696616e87124b6023fd55afeb50128b7f33140",
       "context_hash": "d5c4af6206ec4e91b831ccd9341549a489f3d778c2a9e72555eb8a403ffb44ec",
       "path": "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__e4e14d04.json"
     },
@@ -3084,7 +3084,7 @@
       "set": "hard30",
       "auto_failure_class": "abstention_error",
       "gold_status": "GOLD_PRESENT",
-      "card_hash": "7cb15253b58dea2616dda7a413c5a9155d9c53ca9057a2bce6580fdfb1421040",
+      "card_hash": "547746c5990b1e72147643896fb06078906f220eaf545f6457f1d6aba7cdf663",
       "context_hash": "06fc04009021db2368742cf25ff7e6250ac3f4f7f8d1ca821a0e0580a78e79ae",
       "path": "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__gpt4_fe651585_abs.json"
     },
@@ -3095,7 +3095,7 @@
       "set": "hard30",
       "auto_failure_class": "abstention_error",
       "gold_status": "GOLD_PRESENT",
-      "card_hash": "faa606dff033eadbef4c2ba14b1478a663e6f7f8da57f50071a309cb1ab55c1f",
+      "card_hash": "c764f243b7f4abd028e5715d03c37520646ab99ef442ace171373d356bc8998e",
       "context_hash": "19cf99c7b3ef026044014227a7e98aaf8657ac3256f13e14d6e00d955dfc5323",
       "path": "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__87f22b4a.json"
     },
@@ -3106,7 +3106,7 @@
       "set": "hard30",
       "auto_failure_class": "evidence_present_wrong",
       "gold_status": "GOLD_PRESENT",
-      "card_hash": "89976af14f0f251ea3b713b093ac726b24a0ee7e28c039264a88a3e54b525bcc",
+      "card_hash": "5681b559af86ef977557bf845135323c7e42108365cc35a780bbabb51276765a",
       "context_hash": "d0dd0cf43d1adec9f5a69981c7c009489c77b5aaeb525977087626aec8e82e99",
       "path": "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__gpt4_21adecb5.json"
     },
@@ -3117,7 +3117,7 @@
       "set": "hard30",
       "auto_failure_class": "abstention_error",
       "gold_status": "GOLD_PRESENT",
-      "card_hash": "10dcc36b0d0843c96f58aa7a1ca1e3c2a279b0818378cabb48f0e36d843c1cf7",
+      "card_hash": "79e665ff22b226dc518ed2712a6120e6874cb1d96d92474eda5d4daca68621d6",
       "context_hash": "d0960db3bc3797e7e20760215c35d97e5f02d4923e9f32736ff31e1a8b1d35ba",
       "path": "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__32260d93.json"
     },
@@ -3128,7 +3128,7 @@
       "set": "hard30",
       "auto_failure_class": "evidence_present_wrong",
       "gold_status": "GOLD_PRESENT",
-      "card_hash": "907aec081650f106655179e78ed3c9c3e0e7cc4de4cf8db7cb3237f81b8fe2eb",
+      "card_hash": "32563e8eec1ab52c91c647acb02ef9667f6eeae84973155ebb450facd4e924b2",
       "context_hash": "ee7f07dc40812c450bf3e1a614b84bebcb5bbe9d62524ae61fb9d16c5b4c2577",
       "path": "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__a3838d2b.json"
     },
@@ -3139,7 +3139,7 @@
       "set": "hard30",
       "auto_failure_class": "evidence_present_wrong",
       "gold_status": "GOLD_PRESENT",
-      "card_hash": "a2d87d05992ae2625a439ec971cef969b24533bd90052509302e6debcd4812e6",
+      "card_hash": "685eccd43f6ef8ac67b7fa0e29e6339cb82eb46c1dfec3c7de3cfc0e5b989825",
       "context_hash": "e4f2a28528b9a031ae73bb5ba1ce20f1e67d62683c47711a67d41dd00b597c2a",
       "path": "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__gpt4_a56e767c.json"
     },
@@ -3150,7 +3150,7 @@
       "set": "hard30",
       "auto_failure_class": "abstention_error",
       "gold_status": "GOLD_PRESENT",
-      "card_hash": "432794b5318e9bc70e73d6d3b5d1e2cbd26fe16a6bb3d54b69c2385da5428c18",
+      "card_hash": "2b2743e210cf24d6c39f1cabbe36c913ff38a5c0a3324eb306af2edd51704c31",
       "context_hash": "70ea47698d25d16d825f29804fceba47c2d35fd17e5492b9d226548a8f1733aa",
       "path": "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__d6233ab6.json"
     },
@@ -3161,7 +3161,7 @@
       "set": "hard30",
       "auto_failure_class": "evidence_present_wrong",
       "gold_status": "GOLD_PRESENT",
-      "card_hash": "2799d6508a320048722e24187901f4644b353c13e6a02da0074eab23c0395730",
+      "card_hash": "7d2ada0a9a00daa48f10a81f71d59aead2f68596636eb1b1359fcc856d02bc4e",
       "context_hash": "f526d98c60dbf9a257d6d39078801b280760f814e6fb662ab65a4551444fb975",
       "path": "spec/stages/s10-error-analysis/artifacts/cards/hard30__A02__gpt4_2d58bcd6.json"
     },
