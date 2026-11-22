@@ -1,0 +1,177 @@
+[
+  {
+    "card_id": "m_union61__A82__3a704032",
+    "primary": "ASM",
+    "confidence": "SURE",
+    "quote": "snake plant, which I got from my sister last month",
+    "rationale": "Only one of three acquisition spans is packed (peace lily/nursery missing), so gold count 3 is unreachable and abstention follows assembly."
+  },
+  {
+    "card_id": "m_union61__A72__c18a7dc8",
+    "primary": "ASM",
+    "confidence": "SURE",
+    "quote": "gold_status=GOLD_ABSENT; EVIDENCE: none",
+    "rationale": "Both age/graduation gold sessions are absent from packed context, so the reader cannot compute the 7-year gap."
+  },
+  {
+    "card_id": "m_union61__A82__8aef76bc",
+    "primary": "ASM",
+    "confidence": "SURE",
+    "quote": "Can you suggest some DIY home decor projects using recycled materials?",
+    "rationale": "Only user turns from s399 are packed; the assistant Mod Podge/sealant answer never enters context, so abstention is forced by turn snip."
+  },
+  {
+    "card_id": "m_union61__A82__2788b940",
+    "primary": "ASM",
+    "confidence": "SURE",
+    "quote": "BodyPump on Mondays at 6:30 PM",
+    "rationale": "Only 1 of 5 weekly-class gold spans is in context (recall 0.25), so the typical-week total of 5 cannot be assembled."
+  },
+  {
+    "card_id": "m_union61__A82__70b3e69b",
+    "primary": "ASM",
+    "confidence": "SURE",
+    "quote": "Do you think there are any Catalan writers or musicians who take a different stance",
+    "rationale": "Catalonia session user turns are packed but Manolo Garc\u00eda never appears in context_text, so the answer-bearing assistant turn was dropped."
+  },
+  {
+    "card_id": "m_union61__A82__67e0d0f2",
+    "primary": "ASM",
+    "confidence": "SURE",
+    "quote": "already completed 12 courses on Coursera",
+    "rationale": "Only the Coursera-12 addend is quotable; the edX-8 count turn is not in the pack, so total 20 is unreachable."
+  },
+  {
+    "card_id": "m_union61__A72__a89d7624",
+    "primary": "ASM",
+    "confidence": "SURE",
+    "quote": "gold_status=GOLD_ABSENT; Brandon Flowers / Denver preference absent",
+    "rationale": "Preference gold session with Brandon Flowers/Killers is not retrieved, so personalized Denver advice cannot be grounded."
+  },
+  {
+    "card_id": "m_union61__A72__gpt4_21adecb5",
+    "primary": "ASM",
+    "confidence": "SURE",
+    "quote": "gold_status=GOLD_ABSENT; EVIDENCE: none",
+    "rationale": "Neither undergraduate-completion nor thesis-submission gold sessions are packed, blocking the 6-month interval."
+  },
+  {
+    "card_id": "m_union61__A82__a3838d2b",
+    "primary": "ASM",
+    "confidence": "SURE",
+    "quote": "ANSWER: 2 | EVIDENCE: s246#t0, s453#t0",
+    "rationale": "Reader\u2019s count 2 matches the visible prior-event subset while Bike/Golf/Wildlife gold spans stay out of pack (recall 0.5)."
+  },
+  {
+    "card_id": "m_union61__A82__d6233ab6",
+    "primary": "ASM",
+    "confidence": "SURE",
+    "quote": "gold_status=GOLD_ABSENT; high school / debate preference absent",
+    "rationale": "HS reunion preference facts never enter context, so abstention is a retrieval miss rather than unused prefs."
+  },
+  {
+    "card_id": "m_union61__A81__gpt4_7de946e7",
+    "primary": "TEMP",
+    "confidence": "SURE",
+    "quote": "persistent cough \u2026 February 10th\" vs \"remove a skin tag \u2026 February 22nd",
+    "rationale": "Both dated health events are in context, but the reader orders skin-tag before cough against the February chronology."
+  },
+  {
+    "card_id": "m_union61__A72__gpt4_88806d6e",
+    "primary": "TEMP",
+    "confidence": "SURE",
+    "quote": "met \u2026 Mark and Sarah \u2026 about a month ago\" vs \"a few months ago \u2026 including Tom",
+    "rationale": "Relative meeting times are both packed; reader picks the more recent Mark/Sarah pair as first instead of earlier Tom."
+  },
+  {
+    "card_id": "m_union61__A82__982b5123",
+    "primary": "TEMP",
+    "confidence": "SURE",
+    "quote": "book three months in advance\" + \"exactly two months ago, for my best friend's wedding",
+    "rationale": "Both lead-time and trip-offset spans are present, but reader answers 3 months using only booking lead-time and skips the +2 month composition to 5."
+  },
+  {
+    "card_id": "m_union61__A64__gpt4_7de946e7",
+    "primary": "TEMP",
+    "confidence": "SURE",
+    "quote": "persistent cough \u2026 February 10th\" vs \"skin tag \u2026 February 22nd",
+    "rationale": "Same dated pair as A81 is fully present; reader again selects the later skin-tag procedure as first."
+  },
+  {
+    "card_id": "m_union61__A72__71017276",
+    "primary": "OVER-ABS",
+    "confidence": "SURE",
+    "quote": "I also got a stunning crystal chandelier from my aunt today",
+    "rationale": "Gold acquisition turn is marked in context (2023-03-04), yet reader abstains instead of converting session-day to ~4 weeks before the question date."
+  },
+  {
+    "card_id": "m_union61__A30__10e09553",
+    "primary": "OVER-ABS",
+    "confidence": "SURE",
+    "quote": "caught 7 largemouth bass \u2026 with Alex on 7/10",
+    "rationale": "Earlier 7/10 catch of 7 and later 7/22 catch of 9 are both quotable, but reader refuses rather than selecting the earlier trip."
+  },
+  {
+    "card_id": "m_union61__A48__4b24c848",
+    "primary": "OVER-ABS",
+    "confidence": "SURE",
+    "quote": "I've already got five tops from H&M so far",
+    "rationale": "Later KU update stating five H&M tops is in context beside the older three, yet reader abstains."
+  },
+  {
+    "card_id": "m_union61__A63__edced276_abs",
+    "primary": "OVER-ANS",
+    "confidence": "SURE",
+    "quote": "REASONING: \u2026 Seattle trip (session s445) | ANSWER: 2",
+    "rationale": "Gold requires abstention for missing Seattle travel days; reader invents a Seattle trip and answers 2 from one-sided Hawaii/planning distractors."
+  },
+  {
+    "card_id": "m_union61__A72__gpt4_fe651585_abs",
+    "primary": "OVER-ANS",
+    "confidence": "SURE",
+    "quote": "cousin Alex just adopted a baby girl \u2026 in January | ANSWER: Alex",
+    "rationale": "ABS gold needs both Tom and Alex; only Alex adoption is present and reader still names a winner instead of abstaining."
+  },
+  {
+    "card_id": "m_union61__A64__edced276_abs",
+    "primary": "OVER-ANS",
+    "confidence": "SURE",
+    "quote": "island-hopping trip to Hawaii | ANSWER: 10 days",
+    "rationale": "Gold is abstain for missing Seattle days; reader forces a numeric total from Hawaii-only evidence."
+  },
+  {
+    "card_id": "m_union61__A82__129d1232",
+    "primary": "AGG",
+    "confidence": "LIKELY",
+    "quote": "charity gala \u2026 raised $50,000\" + \"Bike-a-Thon \u2026 $5,000\" + \"charity walk \u2026 $250 \u2192 ANSWER: $55,750",
+    "rationale": "Reader sums present dollar figures including the non-personal $50k gala into $55,750 rather than enumerating personal raise addends."
+  },
+  {
+    "card_id": "m_union61__A72__a3838d2b",
+    "primary": "AGG",
+    "confidence": "LIKELY",
+    "quote": "Dance for a Cause \u2026 May 1st\" and \"Food for Thought \u2026 September 25th\" before \"Run for the Cure\" Oct 15 | ANSWER: 0",
+    "rationale": "At least two prior charity events are in context before Run for the Cure, but reader reports zero\u2014an undercount of present items."
+  },
+  {
+    "card_id": "m_union61__A82__gpt4_9a159967",
+    "primary": "AGG",
+    "confidence": "SURE",
+    "quote": "United \u2026 two flights each way\" vs Southwest March hop | ANSWER: Southwest Airlines",
+    "rationale": "Both airline flight mentions are packed; reader fails the March/April flight-count comparison and picks the lower-count carrier."
+  },
+  {
+    "card_id": "m_union61__A63__ba61f0b9",
+    "primary": "STALE",
+    "confidence": "LIKELY",
+    "quote": "half of them are women\" (Jan) vs \"6 women out of 10\" (Jul) | ANSWER: 5",
+    "rationale": "Later update states 6 women, but the answer 5 matches the superseded January half-of-ten state."
+  },
+  {
+    "card_id": "m_union61__A82__07741c45",
+    "primary": "STALE",
+    "confidence": "SURE",
+    "quote": "keeping them under my bed\" vs \"shoe rack in [my closet]\" | ANSWER: under my bed",
+    "rationale": "Both storage states are in context; reader cites the older under-bed location instead of the later closet shoe-rack update."
+  }
+]

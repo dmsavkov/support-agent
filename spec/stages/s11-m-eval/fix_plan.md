@@ -66,6 +66,7 @@ Where this file and `plan.md` disagree, this file wins.
 | AV-V-r1-#2 | 2026-11-22 | CONFIRMED MAJOR no full-61 S for A82/A75/A81 | report hard30-screen only for those arms; A72 reconstruct val40∪hard30 | done (process) |
 | AV-V-r1-#3 | 2026-11-22 | CONFIRMED MAJOR Day-1 budget_day overwritten at UTC reset | Day-1 cost from per-run manifests + fix_plan (~612); not live ledger | done (process) |
 | AV-V-r1-#4 | 2026-11-22 | CONFIRMED NOTE small-n SE ~6pt | no winner language from Day-1 alone | done |
+| AV-SR-w1 | 2026-11-22 | [second-rater](bc-59ee6741-982b-5102-8931-4803013b9930) κ=1.000 (25/25) | `checks/second-rater-summary.json` | done |
 | AV-Q-w1-r1 | 2026-11-22 | [quality](bc-19f47f8e-b93c-56fa-8990-4fcc3c9375be) wave1 → TRUSTWORTHY WITH CAVEATS; 0/10 unsupported | `audits/2026-11-22-audit-experiment-results-quality-w1-r1.md` | done |
 | AV-V-r1-#5 | 2026-11-22 | CONFIRMED NOTE some S→M flips are judge noise on S | filter flips to S non-abstained corrects | done (process) |
 
@@ -115,3 +116,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 08:20 | Nudge: budget 789; A74 still blocked. S7 wave1 open-coding complete: 85/85 cards across 8 blind coder batches. Next: quality audit sample. |
 | 2026-11-22 08:25 | Quality w1 TRUSTWORTHY WITH CAVEATS (0/10 unsupported). Mapped wave1 → `artifacts/card-to-category.json` via s10 seed_map. |
 | 2026-11-22 09:15 | Nudge×2: budget still 789; A74 blocked. Drafted `m-eval-report.md` (Vision 1–4; marks A74/S6/trajectory open). |
+| 2026-11-22 09:35 | Nudge: budget 789. Second-rater (Cursor, 0 OR) κ=1.000 on 25 (25/25); pass≥0.4. |

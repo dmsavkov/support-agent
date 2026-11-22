@@ -1,0 +1,27 @@
+{
+  "n": 25,
+  "agree": 25,
+  "agree_rate": 1.0,
+  "cohens_kappa": 1.0,
+  "stop_rule": "kappa < 0.4 \u2192 redefine (s10/s11)",
+  "pass_kappa": true,
+  "wave1_hist": {
+    "ASM": 10,
+    "TEMP": 4,
+    "OVER-ABS": 3,
+    "OVER-ANS": 3,
+    "AGG": 3,
+    "STALE": 2
+  },
+  "rater2_hist": {
+    "ASM": 10,
+    "TEMP": 4,
+    "OVER-ABS": 3,
+    "OVER-ANS": 3,
+    "AGG": 3,
+    "STALE": 2
+  },
+  "flips": [],
+  "second_rater_agent": "bc-59ee6741-982b-5102-8931-4803013b9930",
+  "note": "Cursor subagent second-rater (0 OpenRouter), stratified sample."
+}

@@ -58,7 +58,8 @@ EVREC hybrid on `m_union61` (not an accuracy number): P50 any **0.967** / all **
 ### Error cards (S7 wave1)
 
 - 85 deterministic cards (deep A72+A82 + unique light losses). Blind open-coding 8 batches.  
-- Quality audit: **TRUSTWORTHY WITH CAVEATS**, 0/10 unsupported quotes.  
+- Quality audit: **TRUSTWORTHY WITH CAVEATS**, 0/10 unsupported quotes.
+- Second-rater (Cursor, 0 OR): Cohen's κ **1.000** on 25 (25/25); stop &lt;0.4 clear.  
 - Mapped primaries (s10 seed map): **ASM 39, TEMP 11, OVER-ABS 10, OVER-ANS 9, AGG 8, STALE 6, GOLD 2**.  
 - **A72 arm-level:** ASM 14, AGG 3, OVER-ANS 3, OVER-ABS 2, TEMP 2, GOLD 1 (of 25 fails).  
 - **A82 arm-level:** ASM 17, TEMP 3, AGG 2, … (of 26 fails).
