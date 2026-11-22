@@ -114,3 +114,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 07:55 | Nudge: still 789/1000; A74 blocked. S7: built 85 M cards (deterministic) via `scripts/s11_build_m_cards.py`; `checks/budget-by-manifest.json` (day1 folder-sum 431 + day2 ledger 789). |
 | 2026-11-22 08:20 | Nudge: budget 789; A74 still blocked. S7 wave1 open-coding complete: 85/85 cards across 8 blind coder batches. Next: quality audit sample. |
 | 2026-11-22 08:25 | Quality w1 TRUSTWORTHY WITH CAVEATS (0/10 unsupported). Mapped wave1 → `artifacts/card-to-category.json` via s10 seed_map. |
+| 2026-11-22 09:15 | Nudge×2: budget still 789; A74 blocked. Drafted `m-eval-report.md` (Vision 1–4; marks A74/S6/trajectory open). |
