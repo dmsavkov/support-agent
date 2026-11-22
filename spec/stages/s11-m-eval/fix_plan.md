@@ -106,3 +106,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 03:50 | Day-1 validity TRUSTWORTHY WITH CAVEATS (no BLOCKING). Caveats #1–#3 process for report. Day-2 Tier A continues. |
 | 2026-11-22 04:50 | Day-2 smoke3+debug8 complete for A05/A47/A48/A74/A62/A63/A64/A30. Budget 253. |
 | 2026-11-22 05:40 | Day-2 union61: A05 35/61, A47 35/61, A48 34/61 (69 each). Budget 460. A74 fake deferred (session_pieces slow). Continuing A62/A63/A64/A30. |
+| 2026-11-22 06:30 | Day-2 union61 real (excl A74): A05 35, A47 35, A48 34, A62 37, A63 26, A64 36, A30 30 /61. Budget 789/1000. A74 deferred — next 69 would leave reserve <150. S6/A74 next UTC day. |
