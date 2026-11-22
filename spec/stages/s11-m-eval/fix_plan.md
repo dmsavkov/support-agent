@@ -60,7 +60,13 @@ Where this file and `plan.md` disagree, this file wins.
 | AV-M-pre-r1-#2 | 2026-11-21 | CONFIRMED NOTE A59 empty/refused ×2 | native A59 stopped; A59-pre used | done |
 | S4-A82-429 | 2026-11-22 | A82 m_union61 real aborted on 429; retried after UTC reset → success | `20261122_000607` | done |
 | AV-P-val-r1 | 2026-11-22 | [audit-experiment-results](bc-2c8ea6f6-9fa7-5f0d-9103-eda45daca914) planted validity → TRUSTWORTHY | `audits/2026-11-22-planted-bug-validity.md` | done |
-| AV-P-val-r1-next | 2026-11-22 | Fire full Day-1 validity on real A72/A82/A75/A81 m_union61 | after planted gate | open |
+| AV-P-val-r1-next | 2026-11-22 | Fire full Day-1 validity on real A72/A82/A75/A81 m_union61 | after planted gate | done |
+| AV-V-r1 | 2026-11-22 | [audit-experiment-results](bc-062e09a8-9679-5ea5-b5b7-2fb077f0f056) Day-1 validity → TRUSTWORTHY WITH CAVEATS | `audits/2026-11-22-audit-experiment-results-validity-r1.md` | done |
+| AV-V-r1-#1 | 2026-11-22 | CONFIRMED MAJOR fake sibling union61 61/61 | pin only real folders in accuracy table; never newest-folder | done (process) |
+| AV-V-r1-#2 | 2026-11-22 | CONFIRMED MAJOR no full-61 S for A82/A75/A81 | report hard30-screen only for those arms; A72 reconstruct val40∪hard30 | done (process) |
+| AV-V-r1-#3 | 2026-11-22 | CONFIRMED MAJOR Day-1 budget_day overwritten at UTC reset | Day-1 cost from per-run manifests + fix_plan (~612); not live ledger | done (process) |
+| AV-V-r1-#4 | 2026-11-22 | CONFIRMED NOTE small-n SE ~6pt | no winner language from Day-1 alone | done |
+| AV-V-r1-#5 | 2026-11-22 | CONFIRMED NOTE some S→M flips are judge noise on S | filter flips to S non-abstained corrects | done (process) |
 
 ## Progress notes
 | time (MSK) | note |
@@ -95,3 +101,6 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 03:10 | A82 m_union61 35/61 acc=0.574 (69) on new UTC day. Day-1 scored complete (A72/A82/A75/A81). Next: validity audit. |
 | 2026-11-22 03:11 | Nudge: Day-1 complete; budget 69/1000 on 2026-11-22; waiting validity planted 7–9 auditor; Day-2 Tier A next after validity. |
 | 2026-11-22 03:15 | Validity planted 7–9 TRUSTWORTHY. Launching full Day-1 validity audit. Budget 69/1000. |
+| 2026-11-22 03:45 | A05 real m_smoke3 2/3 (6) + m_debug8 5/8 (16). Budget 91. |
+| 2026-11-22 03:55 | A47 real m_smoke3 2/3 (6) + m_debug8 5/8 (16). Budget 113. Fakes for A48/A74/A62/A63/A64/A30 smoke3+debug8 done. |
+| 2026-11-22 03:50 | Day-1 validity TRUSTWORTHY WITH CAVEATS (no BLOCKING). Caveats #1–#3 process for report. Day-2 Tier A continues. |
