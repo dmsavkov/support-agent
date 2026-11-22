@@ -121,3 +121,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 10:20 | Nudge: still 789/1000. Fakes ready A74+S6+TierB. Wrote next-day-budget-plan.json (A74 69 + pre×2 ~128 ≈197). Removed leftover packets/. |
 | 2026-11-22 10:45 | Nudge: 789/1000. Approvals already include 2026-11-23=1000. A72 m_debug8 baseline 5/8 for S6 gate. Trajectory close handoff drafted. |
 | 2026-11-22 11:10 | Nudge: 789/1000. Logged provisional s11 EXPERIMENTS rows; added scripts/s11_day3_ready.py (exits 1 until UTC 2026-11-23). |
+| 2026-11-22 11:35 | Nudge: 789/1000. Added s11_pin_m_union61.py + s11_compare_debug8.py for Day-3 pin/scale gate. |
