@@ -1,0 +1,2498 @@
+{
+  "note": "0-LLM inventory from pinned REAL m_union61 only (validity #1). Deep-code A72+A82; light unique losses elsewhere.",
+  "summary": [
+    {
+      "arch": "A72",
+      "n_fail": 25,
+      "accuracy": 0.5901639344262295
+    },
+    {
+      "arch": "A82",
+      "n_fail": 26,
+      "accuracy": 0.5737704918032787
+    },
+    {
+      "arch": "A75",
+      "n_fail": 28,
+      "accuracy": 0.5409836065573771
+    },
+    {
+      "arch": "A81",
+      "n_fail": 27,
+      "accuracy": 0.5573770491803278
+    },
+    {
+      "arch": "A05",
+      "n_fail": 26,
+      "accuracy": 0.5737704918032787
+    },
+    {
+      "arch": "A47",
+      "n_fail": 26,
+      "accuracy": 0.5737704918032787
+    },
+    {
+      "arch": "A48",
+      "n_fail": 27,
+      "accuracy": 0.5573770491803278
+    },
+    {
+      "arch": "A62",
+      "n_fail": 24,
+      "accuracy": 0.6065573770491803
+    },
+    {
+      "arch": "A63",
+      "n_fail": 35,
+      "accuracy": 0.4262295081967213
+    },
+    {
+      "arch": "A64",
+      "n_fail": 25,
+      "accuracy": 0.5901639344262295
+    },
+    {
+      "arch": "A30",
+      "n_fail": 31,
+      "accuracy": 0.4918032786885246
+    }
+  ],
+  "a72_fail_qids": [
+    "06878be2",
+    "0a995998",
+    "129d1232",
+    "22d2cb42",
+    "2788b940",
+    "32260d93",
+    "370a8ff4",
+    "5025383b",
+    "5d3d2817",
+    "6456829e_abs",
+    "71017276",
+    "982b5123",
+    "a3838d2b",
+    "a89d7624",
+    "c18a7dc8",
+    "d6233ab6",
+    "e4e14d04",
+    "gpt4_1e4a8aeb",
+    "gpt4_21adecb5",
+    "gpt4_468eb063",
+    "gpt4_88806d6e",
+    "gpt4_98f46fc6",
+    "gpt4_9a159967",
+    "gpt4_a56e767c",
+    "gpt4_fe651585_abs"
+  ],
+  "a82_fail_qids": [
+    "06878be2",
+    "07741c45",
+    "0a995998",
+    "129d1232",
+    "2788b940",
+    "32260d93",
+    "370a8ff4",
+    "3a704032",
+    "4c36ccef",
+    "5d3d2817",
+    "67e0d0f2",
+    "70b3e69b",
+    "8aef76bc",
+    "982b5123",
+    "a3838d2b",
+    "c18a7dc8",
+    "d6233ab6",
+    "e4e14d04",
+    "ef9cf60a",
+    "gpt4_21adecb5",
+    "gpt4_468eb063",
+    "gpt4_88806d6e",
+    "gpt4_98f46fc6",
+    "gpt4_9a159967",
+    "gpt4_a56e767c",
+    "gpt4_fe651585_abs"
+  ],
+  "a72_a82_shared_fail": [
+    "06878be2",
+    "0a995998",
+    "129d1232",
+    "2788b940",
+    "32260d93",
+    "370a8ff4",
+    "5d3d2817",
+    "982b5123",
+    "a3838d2b",
+    "c18a7dc8",
+    "d6233ab6",
+    "e4e14d04",
+    "gpt4_21adecb5",
+    "gpt4_468eb063",
+    "gpt4_88806d6e",
+    "gpt4_98f46fc6",
+    "gpt4_9a159967",
+    "gpt4_a56e767c",
+    "gpt4_fe651585_abs"
+  ],
+  "unique_losses_vs_a72_a82": {
+    "A75": [
+      "10e09553",
+      "59524333",
+      "ba61f0b9",
+      "c8c3f81d"
+    ],
+    "A81": [
+      "ba61f0b9",
+      "gpt4_7de946e7"
+    ],
+    "A05": [
+      "59524333"
+    ],
+    "A47": [
+      "720133ac",
+      "87f22b4a",
+      "ba61f0b9",
+      "bb7c3b45"
+    ],
+    "A48": [
+      "3d86fd0a",
+      "4b24c848",
+      "87f22b4a",
+      "gpt4_65aabe59"
+    ],
+    "A62": [
+      "87f22b4a",
+      "eace081b"
+    ],
+    "A63": [
+      "0100672e",
+      "10e09553",
+      "2311e44b_abs",
+      "26bdc477",
+      "3d86fd0a",
+      "59524333",
+      "71315a70",
+      "ba61f0b9",
+      "c8090214_abs",
+      "edced276_abs"
+    ],
+    "A64": [
+      "edced276_abs",
+      "gpt4_7de946e7"
+    ],
+    "A30": [
+      "10e09553",
+      "87f22b4a",
+      "ba61f0b9",
+      "gpt4_65aabe59",
+      "gpt4_7de946e7"
+    ]
+  },
+  "by_arch": {
+    "A72": {
+      "path": "results/lme/A72__m_union61/20261121_204850",
+      "n_fail": 25,
+      "n_correct": 36,
+      "n": 61,
+      "class_counts": {
+        "abstention_error": 10,
+        "assembly_drop": 8,
+        "evidence_present_wrong": 6,
+        "retrieval_partial": 1
+      },
+      "fails": [
+        {
+          "question_id": "a89d7624",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "06878be2",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "0a995998",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "2788b940",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "129d1232",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "22d2cb42",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "370a8ff4",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_98f46fc6",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_1e4a8aeb",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "71017276",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_468eb063",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_9a159967",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "6456829e_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "982b5123",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_88806d6e",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "e4e14d04",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_fe651585_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "gpt4_21adecb5",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "32260d93",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "5d3d2817",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-user",
+          "ability": "IE"
+        },
+        {
+          "question_id": "a3838d2b",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "5025383b",
+          "abstained": false,
+          "failure_class": "retrieval_partial",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "gpt4_a56e767c",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "c18a7dc8",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "d6233ab6",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        }
+      ]
+    },
+    "A82": {
+      "path": "results/lme/A82__m_union61/20261122_000607",
+      "n_fail": 26,
+      "n_correct": 35,
+      "n": 61,
+      "class_counts": {
+        "abstention_error": 15,
+        "assembly_drop": 3,
+        "retrieval_partial": 1,
+        "evidence_present_wrong": 7
+      },
+      "fails": [
+        {
+          "question_id": "70b3e69b",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-assistant",
+          "ability": "IE"
+        },
+        {
+          "question_id": "4c36ccef",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-assistant",
+          "ability": "IE"
+        },
+        {
+          "question_id": "8aef76bc",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-assistant",
+          "ability": "IE"
+        },
+        {
+          "question_id": "06878be2",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "0a995998",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "67e0d0f2",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "2788b940",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "129d1232",
+          "abstained": false,
+          "failure_class": "retrieval_partial",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "07741c45",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "370a8ff4",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_98f46fc6",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_468eb063",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_9a159967",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "3a704032",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "ef9cf60a",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "982b5123",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_88806d6e",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "e4e14d04",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_fe651585_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "gpt4_21adecb5",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "32260d93",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "5d3d2817",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-user",
+          "ability": "IE"
+        },
+        {
+          "question_id": "a3838d2b",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_a56e767c",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "c18a7dc8",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "d6233ab6",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        }
+      ]
+    },
+    "A75": {
+      "path": "results/lme/A75__m_union61/20261121_224720",
+      "n_fail": 28,
+      "n_correct": 33,
+      "n": 61,
+      "class_counts": {
+        "evidence_present_wrong": 13,
+        "assembly_drop": 5,
+        "abstention_error": 9,
+        "retrieval_partial": 1
+      },
+      "fails": [
+        {
+          "question_id": "c8c3f81d",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "single-session-user",
+          "ability": "IE"
+        },
+        {
+          "question_id": "a89d7624",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "0a995998",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "2788b940",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "129d1232",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "07741c45",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "ba61f0b9",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "22d2cb42",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "370a8ff4",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_98f46fc6",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_1e4a8aeb",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "71017276",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_468eb063",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_9a159967",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "6456829e_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "3a704032",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "982b5123",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "e4e14d04",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "59524333",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "gpt4_fe651585_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "10e09553",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "32260d93",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "5d3d2817",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-user",
+          "ability": "IE"
+        },
+        {
+          "question_id": "a3838d2b",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "5025383b",
+          "abstained": false,
+          "failure_class": "retrieval_partial",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "gpt4_a56e767c",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "c18a7dc8",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "d6233ab6",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        }
+      ]
+    },
+    "A81": {
+      "path": "results/lme/A81__m_union61/20261121_225445",
+      "n_fail": 27,
+      "n_correct": 34,
+      "n": 61,
+      "class_counts": {
+        "evidence_present_wrong": 9,
+        "assembly_drop": 5,
+        "abstention_error": 12,
+        "retrieval_partial": 1
+      },
+      "fails": [
+        {
+          "question_id": "a89d7624",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "06878be2",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "0a995998",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "67e0d0f2",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "2788b940",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "129d1232",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "07741c45",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "ba61f0b9",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "22d2cb42",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "370a8ff4",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_7de946e7",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_98f46fc6",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_468eb063",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_9a159967",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "3a704032",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "982b5123",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_88806d6e",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "e4e14d04",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_fe651585_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "gpt4_21adecb5",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "32260d93",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "5d3d2817",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-user",
+          "ability": "IE"
+        },
+        {
+          "question_id": "a3838d2b",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "5025383b",
+          "abstained": false,
+          "failure_class": "retrieval_partial",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "gpt4_a56e767c",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "c18a7dc8",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "d6233ab6",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        }
+      ]
+    },
+    "A05": {
+      "path": "results/lme/A05__m_union61/20261122_014329",
+      "n_fail": 26,
+      "n_correct": 35,
+      "n": 61,
+      "class_counts": {
+        "evidence_present_wrong": 10,
+        "assembly_drop": 8,
+        "abstention_error": 7,
+        "retrieval_partial": 1
+      },
+      "fails": [
+        {
+          "question_id": "a89d7624",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "06878be2",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "0a995998",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "67e0d0f2",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "2788b940",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "129d1232",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "07741c45",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "22d2cb42",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "370a8ff4",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_468eb063",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_9a159967",
+          "abstained": false,
+          "failure_class": "retrieval_partial",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "6456829e_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "ef9cf60a",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "982b5123",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_88806d6e",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "e4e14d04",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "59524333",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "gpt4_fe651585_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "gpt4_21adecb5",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "32260d93",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "5d3d2817",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "single-session-user",
+          "ability": "IE"
+        },
+        {
+          "question_id": "a3838d2b",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "5025383b",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "gpt4_a56e767c",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "c18a7dc8",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "d6233ab6",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        }
+      ]
+    },
+    "A47": {
+      "path": "results/lme/A47__m_union61/20261122_014924",
+      "n_fail": 26,
+      "n_correct": 35,
+      "n": 61,
+      "class_counts": {
+        "abstention_error": 16,
+        "evidence_present_wrong": 6,
+        "assembly_drop": 4
+      },
+      "fails": [
+        {
+          "question_id": "a89d7624",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "0a995998",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "2788b940",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "720133ac",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "bb7c3b45",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "129d1232",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "ba61f0b9",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "22d2cb42",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "370a8ff4",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_98f46fc6",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_1e4a8aeb",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "71017276",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_468eb063",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "ef9cf60a",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "982b5123",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_88806d6e",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_fe651585_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "87f22b4a",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "gpt4_21adecb5",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "32260d93",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "5d3d2817",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-user",
+          "ability": "IE"
+        },
+        {
+          "question_id": "a3838d2b",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "5025383b",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "gpt4_a56e767c",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "c18a7dc8",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "d6233ab6",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        }
+      ]
+    },
+    "A48": {
+      "path": "results/lme/A48__m_union61/20261122_015530",
+      "n_fail": 27,
+      "n_correct": 34,
+      "n": 61,
+      "class_counts": {
+        "abstention_error": 10,
+        "retrieval_miss": 1,
+        "evidence_present_wrong": 11,
+        "retrieval_partial": 5
+      },
+      "fails": [
+        {
+          "question_id": "3d86fd0a",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-user",
+          "ability": "IE"
+        },
+        {
+          "question_id": "a89d7624",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "06878be2",
+          "abstained": false,
+          "failure_class": "retrieval_miss",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "0a995998",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "67e0d0f2",
+          "abstained": false,
+          "failure_class": "retrieval_partial",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "2788b940",
+          "abstained": false,
+          "failure_class": "retrieval_partial",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "129d1232",
+          "abstained": false,
+          "failure_class": "retrieval_partial",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "07741c45",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "22d2cb42",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "4b24c848",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "370a8ff4",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_65aabe59",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_1e4a8aeb",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "ef9cf60a",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "982b5123",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_88806d6e",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "e4e14d04",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_fe651585_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "87f22b4a",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "gpt4_21adecb5",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "32260d93",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "5d3d2817",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-user",
+          "ability": "IE"
+        },
+        {
+          "question_id": "a3838d2b",
+          "abstained": false,
+          "failure_class": "retrieval_partial",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "5025383b",
+          "abstained": false,
+          "failure_class": "retrieval_partial",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "gpt4_a56e767c",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "c18a7dc8",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "d6233ab6",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        }
+      ]
+    },
+    "A62": {
+      "path": "results/lme/A62__m_union61/20261122_020710",
+      "n_fail": 24,
+      "n_correct": 37,
+      "n": 61,
+      "class_counts": {
+        "abstention_error": 11,
+        "assembly_drop": 6,
+        "evidence_present_wrong": 6,
+        "retrieval_partial": 1
+      },
+      "fails": [
+        {
+          "question_id": "a89d7624",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "06878be2",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "0a995998",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "67e0d0f2",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "2788b940",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "129d1232",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "07741c45",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "22d2cb42",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "eace081b",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "370a8ff4",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_1e4a8aeb",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_468eb063",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_9a159967",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "ef9cf60a",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "gpt4_fe651585_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "87f22b4a",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "gpt4_21adecb5",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "32260d93",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "5d3d2817",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-user",
+          "ability": "IE"
+        },
+        {
+          "question_id": "a3838d2b",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "5025383b",
+          "abstained": false,
+          "failure_class": "retrieval_partial",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "gpt4_a56e767c",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "c18a7dc8",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "d6233ab6",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        }
+      ]
+    },
+    "A63": {
+      "path": "results/lme/A63__m_union61/20261122_021325",
+      "n_fail": 35,
+      "n_correct": 26,
+      "n": 61,
+      "class_counts": {
+        "evidence_present_wrong": 16,
+        "abstention_error": 12,
+        "assembly_drop": 4,
+        "retrieval_partial": 2,
+        "retrieval_miss": 1
+      },
+      "fails": [
+        {
+          "question_id": "3d86fd0a",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "single-session-user",
+          "ability": "IE"
+        },
+        {
+          "question_id": "a89d7624",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "06878be2",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "0a995998",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "2788b940",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "129d1232",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "26bdc477",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "07741c45",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "ba61f0b9",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "22d2cb42",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "71315a70",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "370a8ff4",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_98f46fc6",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_1e4a8aeb",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_9a159967",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "2311e44b_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "6456829e_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "edced276_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "c8090214_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "3a704032",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "ef9cf60a",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "982b5123",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_88806d6e",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "e4e14d04",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "59524333",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "gpt4_fe651585_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "10e09553",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "32260d93",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "5d3d2817",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "single-session-user",
+          "ability": "IE"
+        },
+        {
+          "question_id": "a3838d2b",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "5025383b",
+          "abstained": false,
+          "failure_class": "retrieval_partial",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "gpt4_a56e767c",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "c18a7dc8",
+          "abstained": false,
+          "failure_class": "retrieval_partial",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "d6233ab6",
+          "abstained": false,
+          "failure_class": "retrieval_miss",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "0100672e",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        }
+      ]
+    },
+    "A64": {
+      "path": "results/lme/A64__m_union61/20261122_022126",
+      "n_fail": 25,
+      "n_correct": 36,
+      "n": 61,
+      "class_counts": {
+        "abstention_error": 8,
+        "assembly_drop": 8,
+        "evidence_present_wrong": 8,
+        "retrieval_partial": 1
+      },
+      "fails": [
+        {
+          "question_id": "a89d7624",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "06878be2",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "0a995998",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "2788b940",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "129d1232",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "22d2cb42",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "370a8ff4",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_7de946e7",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_98f46fc6",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_1e4a8aeb",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_468eb063",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_9a159967",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "edced276_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "982b5123",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_88806d6e",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "e4e14d04",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_fe651585_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "gpt4_21adecb5",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "32260d93",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "5d3d2817",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-user",
+          "ability": "IE"
+        },
+        {
+          "question_id": "a3838d2b",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "5025383b",
+          "abstained": false,
+          "failure_class": "retrieval_partial",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "gpt4_a56e767c",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "c18a7dc8",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "d6233ab6",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        }
+      ]
+    },
+    "A30": {
+      "path": "results/lme/A30__m_union61/20261122_022725",
+      "n_fail": 31,
+      "n_correct": 30,
+      "n": 61,
+      "class_counts": {
+        "evidence_present_wrong": 9,
+        "assembly_drop": 8,
+        "abstention_error": 13,
+        "retrieval_partial": 1
+      },
+      "fails": [
+        {
+          "question_id": "a89d7624",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "06878be2",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "0a995998",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "2788b940",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "129d1232",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "ba61f0b9",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "22d2cb42",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "370a8ff4",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_7de946e7",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_98f46fc6",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_65aabe59",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_1e4a8aeb",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "71017276",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_468eb063",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_9a159967",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "6456829e_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "3a704032",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "ef9cf60a",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "982b5123",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "e4e14d04",
+          "abstained": false,
+          "failure_class": "evidence_present_wrong",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "gpt4_fe651585_abs",
+          "abstained": false,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "ABS"
+        },
+        {
+          "question_id": "10e09553",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "knowledge-update",
+          "ability": "KU"
+        },
+        {
+          "question_id": "87f22b4a",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "gpt4_21adecb5",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "32260d93",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        },
+        {
+          "question_id": "5d3d2817",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "single-session-user",
+          "ability": "IE"
+        },
+        {
+          "question_id": "a3838d2b",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "temporal-reasoning",
+          "ability": "TR"
+        },
+        {
+          "question_id": "5025383b",
+          "abstained": false,
+          "failure_class": "retrieval_partial",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "gpt4_a56e767c",
+          "abstained": false,
+          "failure_class": "assembly_drop",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "c18a7dc8",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "multi-session",
+          "ability": "MS"
+        },
+        {
+          "question_id": "d6233ab6",
+          "abstained": true,
+          "failure_class": "abstention_error",
+          "question_type": "single-session-preference",
+          "ability": "IE"
+        }
+      ]
+    }
+  },
+  "qid_fail_arm_count": {
+    "0a995998": 11,
+    "2788b940": 11,
+    "129d1232": 11,
+    "370a8ff4": 11,
+    "gpt4_fe651585_abs": 11,
+    "32260d93": 11,
+    "5d3d2817": 11,
+    "a3838d2b": 11,
+    "gpt4_a56e767c": 11,
+    "c18a7dc8": 11,
+    "d6233ab6": 11,
+    "a89d7624": 10,
+    "22d2cb42": 10,
+    "982b5123": 10,
+    "5025383b": 10,
+    "06878be2": 9,
+    "gpt4_468eb063": 9,
+    "gpt4_9a159967": 9,
+    "e4e14d04": 9,
+    "gpt4_21adecb5": 9,
+    "gpt4_98f46fc6": 8,
+    "gpt4_1e4a8aeb": 8,
+    "gpt4_88806d6e": 8,
+    "07741c45": 7,
+    "ef9cf60a": 7,
+    "6456829e_abs": 5,
+    "67e0d0f2": 5,
+    "3a704032": 5,
+    "ba61f0b9": 5,
+    "71017276": 4,
+    "87f22b4a": 4,
+    "59524333": 3,
+    "10e09553": 3,
+    "gpt4_7de946e7": 3,
+    "3d86fd0a": 2,
+    "gpt4_65aabe59": 2,
+    "edced276_abs": 2,
+    "70b3e69b": 1,
+    "4c36ccef": 1,
+    "8aef76bc": 1,
+    "c8c3f81d": 1,
+    "720133ac": 1,
+    "bb7c3b45": 1,
+    "4b24c848": 1,
+    "eace081b": 1,
+    "26bdc477": 1,
+    "71315a70": 1,
+    "2311e44b_abs": 1,
+    "c8090214_abs": 1,
+    "0100672e": 1
+  }
+}
