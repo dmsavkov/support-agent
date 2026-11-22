@@ -110,3 +110,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 07:40 | A74 fake m_union61 success (0 calls). Real deferred to next UTC day (budget 789; +69 would leave reserve <150). |
 | 2026-11-22 07:45 | S6 prep (0 calls): overlays A61-pre/A59-pre m_debug8 + A50/A78/A76 smoke3/debug8/union61; pinned accuracy table `checks/accuracy-table-m-union61.json` (11 real arms). Waiting UTC reset for A74 real. |
 | 2026-11-22 07:35 | Nudge×N: budget 789/1000; A74 real blocked (reserve). S7 prep: `checks/m-failure-inventory.json` (A72 25 / A82 26 fails, 19 shared). S6 fakes: A61-pre/A59-pre m_debug8 + A50/A78/A76 smoke3+debug8+union61. Waiting UTC reset. |
+| 2026-11-22 07:55 | Nudge: still 789/1000; A74 blocked. S7: built 85 M cards (deterministic) via `scripts/s11_build_m_cards.py`; `checks/budget-by-manifest.json` (day1 folder-sum 431 + day2 ledger 789). |

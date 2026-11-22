@@ -1,0 +1,247 @@
+{
+  "note": "Per-run real_calls summed by run-folder timestamp prefix (validity #3). Ledger budget_day.json is rolling single-day.",
+  "day_2026_11_21": {
+    "sum_real_calls": 431,
+    "n_runs": 14,
+    "runs": [
+      {
+        "arch": "A75__m_debug8",
+        "ts": "20261121_204533",
+        "calls": 16,
+        "path": "results/lme/A75__m_debug8/20261121_204533"
+      },
+      {
+        "arch": "A72__m_debug8",
+        "ts": "20261121_172859",
+        "calls": 16,
+        "path": "results/lme/A72__m_debug8/20261121_172859"
+      },
+      {
+        "arch": "A18-pre__m_smoke1",
+        "ts": "20261121_193556",
+        "calls": 69,
+        "path": "results/lme/A18-pre__m_smoke1/20261121_193556"
+      },
+      {
+        "arch": "A75__m_union61",
+        "ts": "20261121_224720",
+        "calls": 69,
+        "path": "results/lme/A75__m_union61/20261121_224720"
+      },
+      {
+        "arch": "A61__m_smoke1",
+        "ts": "20261121_173551",
+        "calls": 56,
+        "path": "results/lme/A61__m_smoke1/20261121_173551"
+      },
+      {
+        "arch": "A59-pre__m_smoke1",
+        "ts": "20261121_193011",
+        "calls": 11,
+        "path": "results/lme/A59-pre__m_smoke1/20261121_193011"
+      },
+      {
+        "arch": "A82__m_debug8",
+        "ts": "20261121_173024",
+        "calls": 16,
+        "path": "results/lme/A82__m_debug8/20261121_173024"
+      },
+      {
+        "arch": "A81__m_debug8",
+        "ts": "20261121_204720",
+        "calls": 16,
+        "path": "results/lme/A81__m_debug8/20261121_204720"
+      },
+      {
+        "arch": "A72__m_smoke3",
+        "ts": "20261121_170905",
+        "calls": 6,
+        "path": "results/lme/A72__m_smoke3/20261121_170905"
+      },
+      {
+        "arch": "A72__m_union61",
+        "ts": "20261121_204850",
+        "calls": 69,
+        "path": "results/lme/A72__m_union61/20261121_204850"
+      },
+      {
+        "arch": "A82__m_smoke3",
+        "ts": "20261121_170944",
+        "calls": 6,
+        "path": "results/lme/A82__m_smoke3/20261121_170944"
+      },
+      {
+        "arch": "A81__m_smoke3",
+        "ts": "20261121_204653",
+        "calls": 6,
+        "path": "results/lme/A81__m_smoke3/20261121_204653"
+      },
+      {
+        "arch": "A81__m_union61",
+        "ts": "20261121_225445",
+        "calls": 69,
+        "path": "results/lme/A81__m_union61/20261121_225445"
+      },
+      {
+        "arch": "A75__m_smoke3",
+        "ts": "20261121_204453",
+        "calls": 6,
+        "path": "results/lme/A75__m_smoke3/20261121_204453"
+      }
+    ]
+  },
+  "day_2026_11_22": {
+    "sum_real_calls": 789,
+    "n_runs": 24,
+    "ledger": {
+      "day": "2026-11-22",
+      "count": 789
+    },
+    "runs": [
+      {
+        "arch": "A63__m_union61",
+        "ts": "20261122_021325",
+        "calls": 69,
+        "path": "results/lme/A63__m_union61/20261122_021325"
+      },
+      {
+        "arch": "A64__m_smoke3",
+        "ts": "20261122_005805",
+        "calls": 6,
+        "path": "results/lme/A64__m_smoke3/20261122_005805"
+      },
+      {
+        "arch": "A30__m_debug8",
+        "ts": "20261122_010028",
+        "calls": 21,
+        "path": "results/lme/A30__m_debug8/20261122_010028"
+      },
+      {
+        "arch": "A64__m_debug8",
+        "ts": "20261122_005831",
+        "calls": 16,
+        "path": "results/lme/A64__m_debug8/20261122_005831"
+      },
+      {
+        "arch": "A48__m_debug8",
+        "ts": "20261122_005143",
+        "calls": 16,
+        "path": "results/lme/A48__m_debug8/20261122_005143"
+      },
+      {
+        "arch": "A05__m_debug8",
+        "ts": "20261122_001511",
+        "calls": 16,
+        "path": "results/lme/A05__m_debug8/20261122_001511"
+      },
+      {
+        "arch": "A30__m_smoke3",
+        "ts": "20261122_005946",
+        "calls": 9,
+        "path": "results/lme/A30__m_smoke3/20261122_005946"
+      },
+      {
+        "arch": "A48__m_union61",
+        "ts": "20261122_015530",
+        "calls": 69,
+        "path": "results/lme/A48__m_union61/20261122_015530"
+      },
+      {
+        "arch": "A62__m_debug8",
+        "ts": "20261122_005459",
+        "calls": 16,
+        "path": "results/lme/A62__m_debug8/20261122_005459"
+      },
+      {
+        "arch": "A62__m_smoke3",
+        "ts": "20261122_005434",
+        "calls": 6,
+        "path": "results/lme/A62__m_smoke3/20261122_005434"
+      },
+      {
+        "arch": "A63__m_smoke3",
+        "ts": "20261122_005609",
+        "calls": 6,
+        "path": "results/lme/A63__m_smoke3/20261122_005609"
+      },
+      {
+        "arch": "A74__m_debug8",
+        "ts": "20261122_005321",
+        "calls": 16,
+        "path": "results/lme/A74__m_debug8/20261122_005321"
+      },
+      {
+        "arch": "A74__m_smoke3",
+        "ts": "20261122_005255",
+        "calls": 6,
+        "path": "results/lme/A74__m_smoke3/20261122_005255"
+      },
+      {
+        "arch": "A30__m_union61",
+        "ts": "20261122_022725",
+        "calls": 122,
+        "path": "results/lme/A30__m_union61/20261122_022725"
+      },
+      {
+        "arch": "A05__m_smoke3",
+        "ts": "20261122_001429",
+        "calls": 6,
+        "path": "results/lme/A05__m_smoke3/20261122_001429"
+      },
+      {
+        "arch": "A82__m_union61",
+        "ts": "20261122_000607",
+        "calls": 69,
+        "path": "results/lme/A82__m_union61/20261122_000607"
+      },
+      {
+        "arch": "A47__m_union61",
+        "ts": "20261122_014924",
+        "calls": 69,
+        "path": "results/lme/A47__m_union61/20261122_014924"
+      },
+      {
+        "arch": "A64__m_union61",
+        "ts": "20261122_022126",
+        "calls": 69,
+        "path": "results/lme/A64__m_union61/20261122_022126"
+      },
+      {
+        "arch": "A62__m_union61",
+        "ts": "20261122_020710",
+        "calls": 69,
+        "path": "results/lme/A62__m_union61/20261122_020710"
+      },
+      {
+        "arch": "A05__m_union61",
+        "ts": "20261122_014329",
+        "calls": 69,
+        "path": "results/lme/A05__m_union61/20261122_014329"
+      },
+      {
+        "arch": "A63__m_debug8",
+        "ts": "20261122_005643",
+        "calls": 16,
+        "path": "results/lme/A63__m_debug8/20261122_005643"
+      },
+      {
+        "arch": "A48__m_smoke3",
+        "ts": "20261122_005116",
+        "calls": 6,
+        "path": "results/lme/A48__m_smoke3/20261122_005116"
+      },
+      {
+        "arch": "A47__m_debug8",
+        "ts": "20261122_001734",
+        "calls": 16,
+        "path": "results/lme/A47__m_debug8/20261122_001734"
+      },
+      {
+        "arch": "A47__m_smoke3",
+        "ts": "20261122_001659",
+        "calls": 6,
+        "path": "results/lme/A47__m_smoke3/20261122_001659"
+      }
+    ]
+  }
+}
