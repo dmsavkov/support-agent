@@ -1,0 +1,126 @@
+{
+  "n": 70,
+  "by_set": {
+    "hard30": {
+      "ernie": {
+        "n": 30,
+        "correct": 20,
+        "accuracy": 0.6666666666666666
+      },
+      "a72_rescored": {
+        "n": 30,
+        "correct": 11,
+        "accuracy": 0.36666666666666664
+      },
+      "ernie_minus_a72": 0.3
+    },
+    "val40": {
+      "ernie": {
+        "n": 40,
+        "correct": 34,
+        "accuracy": 0.85
+      },
+      "a72_rescored": {
+        "n": 40,
+        "correct": 30,
+        "accuracy": 0.75
+      },
+      "ernie_minus_a72": 0.1
+    }
+  },
+  "by_question_type": {
+    "knowledge-update": {
+      "ernie": {
+        "n": 14,
+        "correct": 13,
+        "accuracy": 0.9285714285714286
+      },
+      "a72_rescored": {
+        "n": 14,
+        "correct": 9,
+        "accuracy": 0.6428571428571429
+      }
+    },
+    "multi-session": {
+      "ernie": {
+        "n": 19,
+        "correct": 14,
+        "accuracy": 0.7368421052631579
+      },
+      "a72_rescored": {
+        "n": 19,
+        "correct": 10,
+        "accuracy": 0.5263157894736842
+      }
+    },
+    "single-session-assistant": {
+      "ernie": {
+        "n": 3,
+        "correct": 3,
+        "accuracy": 1.0
+      },
+      "a72_rescored": {
+        "n": 3,
+        "correct": 3,
+        "accuracy": 1.0
+      }
+    },
+    "single-session-preference": {
+      "ernie": {
+        "n": 4,
+        "correct": 2,
+        "accuracy": 0.5
+      },
+      "a72_rescored": {
+        "n": 4,
+        "correct": 0,
+        "accuracy": 0.0
+      }
+    },
+    "single-session-user": {
+      "ernie": {
+        "n": 8,
+        "correct": 7,
+        "accuracy": 0.875
+      },
+      "a72_rescored": {
+        "n": 8,
+        "correct": 7,
+        "accuracy": 0.875
+      }
+    },
+    "temporal-reasoning": {
+      "ernie": {
+        "n": 22,
+        "correct": 15,
+        "accuracy": 0.6818181818181818
+      },
+      "a72_rescored": {
+        "n": 22,
+        "correct": 12,
+        "accuracy": 0.5454545454545454
+      }
+    }
+  },
+  "abs": {
+    "n": 9,
+    "correct_abstain": 8,
+    "over_answer": 1,
+    "over_answer_qids": [
+      "6456829e_abs"
+    ],
+    "over_answer_correct": 1
+  },
+  "overall": {
+    "ernie": {
+      "n": 70,
+      "correct": 54,
+      "accuracy": 0.7714285714285715
+    },
+    "a72_rescored": {
+      "n": 70,
+      "correct": 41,
+      "accuracy": 0.5857142857142857
+    }
+  }
+}

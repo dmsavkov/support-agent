@@ -1,0 +1,16 @@
+{
+  "reasoning_setting": {
+    "openrouter_extra_body": {"reasoning": {"enabled": false}},
+    "harness": "lme/llm.py OpenRouterLLM._create: when reasoning=True kwarg, sets enabled:false",
+    "effective": "hidden reasoning disabled for Ernie free calls"
+  },
+  "n_rows": 70,
+  "mean_tokens_out": 350.94,
+  "median_tokens_out": 279,
+  "mean_latency_ms": 2481.3,
+  "finish_reason": {"stop": 69, "length": 1},
+  "rate_limit_429_errors": 0,
+  "reasoning_only_length_retries": "several (logged as llm baidu/ernie-5.5-flash-preview:free reasoning-only/length attempt=N/10; retry); all rows eventually completed",
+  "stage_spent": 109,
+  "cap": 120
+}
