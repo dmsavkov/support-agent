@@ -1,0 +1,77 @@
+{
+  "utc_day_target": "2026-11-23",
+  "msk_reset": "2026-11-23 03:00 Europe/Moscow",
+  "daily_cap": 1000,
+  "plan_soft_max": 800,
+  "reserve_floor": 150,
+  "order": [
+    {
+      "arch": "A74__m_union61",
+      "est_calls": 69,
+      "basis": "peer union61 real median (read61+judge8)",
+      "fake_run": "results/lme/A74__m_union61/20261122_023747",
+      "gate": "fake success committed"
+    },
+    {
+      "arch": "A61-pre__m_debug8",
+      "est_calls": 64,
+      "basis": "fake call count (write-heavy)",
+      "fake_run": "results/lme/A61-pre__m_debug8/20261122_043128",
+      "gate": "fake success; compare acc vs A72 on same 8"
+    },
+    {
+      "arch": "A59-pre__m_debug8",
+      "est_calls": 64,
+      "basis": "fake call count",
+      "fake_run": "results/lme/A59-pre__m_debug8/20261122_043133",
+      "gate": "fake success; scale only if > A72 on 8"
+    }
+  ],
+  "tier_b_if_leftover": [
+    {
+      "arch": "A50",
+      "ladder": [
+        "m_smoke3",
+        "m_debug8",
+        "m_union61"
+      ],
+      "est_calls": [
+        6,
+        16,
+        69
+      ]
+    },
+    {
+      "arch": "A78",
+      "ladder": [
+        "m_smoke3",
+        "m_debug8",
+        "m_union61"
+      ],
+      "est_calls": [
+        6,
+        16,
+        69
+      ]
+    },
+    {
+      "arch": "A76",
+      "ladder": [
+        "m_smoke3",
+        "m_debug8",
+        "m_union61"
+      ],
+      "est_calls": [
+        6,
+        16,
+        69
+      ]
+    }
+  ],
+  "cumulative_after_priority": 197,
+  "notes": [
+    "Stop before any union61 that would leave reserve <150",
+    "Do not scale pre to union61 unless debug8 > A72 on those 8 ids AND EVREC@P passed",
+    "After reals: pin accuracy-table, update m-eval-report, launch audit-trajectory"
+  ]
+}
