@@ -126,3 +126,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 12:25 | Nudge: 789/1000. Runbook now has exact runner + pin/compare commands. Overlays committed. |
 | 2026-11-22 12:50 | Nudge: 789/1000. Preflight: fakes OK, approvals OK, benches present; only UTC date blocks READY. |
 | 2026-11-22 13:15 | Nudge: 789/1000. Idle on real spend; Day-3 runbook/helpers ready. ~13h45m to UTC reset. |
+| 2026-11-22 13:40 | Nudge: 789/1000. No change — holding for UTC reset before A74/S6. |
