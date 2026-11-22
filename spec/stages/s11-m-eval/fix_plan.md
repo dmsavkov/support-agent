@@ -91,3 +91,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 02:01 | Nudge: Day-1 A72/A75/A81 union61 done; budget 612/1000; ~1h to UTC reset; starting A82 union61 fake (0 calls) then real on 2026-11-22. |
 | 2026-11-22 02:45 | A82 real hit free-route 429 exhaustion mid-run; killed incomplete folder. Waiting UTC reset then retry. Budget still 612 on 2026-11-21. |
 | 2026-11-22 03:10 | A82 m_union61 35/61 acc=0.574 (69) on new UTC day. Day-1 scored complete (A72/A82/A75/A81). Next: validity audit. |
+| 2026-11-22 03:11 | Nudge: Day-1 complete; budget 69/1000 on 2026-11-22; waiting validity planted 7–9 auditor; Day-2 Tier A next after validity. |

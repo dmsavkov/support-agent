@@ -1,0 +1,22 @@
+arch: A47
+parent: A06
+prediction: Real bge-small dense beats the hash256 stand-in on evidence recall. on
+  m_smoke3
+data:
+  setting: m
+  history_path: data/bench/m_smoke3.json
+  variant: m_smoke3
+set: sets/m_smoke3.json
+budget:
+  max_calls: 20
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-DENSE
+  rank: E-TOPK
+  k: 5
+  pool: 50
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed
