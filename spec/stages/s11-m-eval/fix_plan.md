@@ -119,3 +119,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 09:35 | Nudge: budget 789. Second-rater (Cursor, 0 OR) κ=1.000 on 25 (25/25); pass≥0.4. |
 | 2026-11-22 09:55 | Nudge: budget 789. Added A72 hard30 S→M category compare (ASM 5/14→11/16) + next-day runbook. |
 | 2026-11-22 10:20 | Nudge: still 789/1000. Fakes ready A74+S6+TierB. Wrote next-day-budget-plan.json (A74 69 + pre×2 ~128 ≈197). Removed leftover packets/. |
+| 2026-11-22 10:45 | Nudge: 789/1000. Approvals already include 2026-11-23=1000. A72 m_debug8 baseline 5/8 for S6 gate. Trajectory close handoff drafted. |
