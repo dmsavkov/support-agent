@@ -1,0 +1,86 @@
+[
+  {
+    "card_id": "m_union61__A05__59524333",
+    "code_hint": "TEMP|STALE \u2014 prefer later usually-6pm over earlier 7pm",
+    "primary_guess": "TEMP",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A30__10e09553",
+    "code_hint": "OVER-ABS|TEMP \u2014 before 7/22 \u2192 7/10 catch=7; both dates in ctx",
+    "primary_guess": "OVER-ABS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A30__87f22b4a",
+    "code_hint": "ASM|OVER-ABS \u2014 40 dozen \u00d7 $3 = $120",
+    "primary_guess": "ASM",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A30__ba61f0b9",
+    "code_hint": "TEMP|STALE|FALSE-ANS \u2014 later 6 women beats earlier half\u21925",
+    "primary_guess": "TEMP",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A30__gpt4_65aabe59",
+    "code_hint": "RET-PART|TEMP \u2014 mesh timing missing; thermostat-only in ctx",
+    "primary_guess": "RET-PART",
+    "confidence": "LIKELY",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A30__gpt4_7de946e7",
+    "code_hint": "TEMP|FALSE-ANS \u2014 Feb10 cough before Feb22 skin tag",
+    "primary_guess": "TEMP",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A47__720133ac",
+    "code_hint": "RET-PART|ASM|FALSE-ANS \u2014 need $50+$25; not Boris $100+$25=$125",
+    "primary_guess": "RET-PART",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A47__87f22b4a",
+    "code_hint": "ASM|OVER-ABS \u2014 40\u00d7$3=$120 from two sessions",
+    "primary_guess": "ASM",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A47__ba61f0b9",
+    "code_hint": "RET-MISS \u2014 Rachel team headcount sessions absent",
+    "primary_guess": "RET-MISS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A47__bb7c3b45",
+    "code_hint": "RET-PART|ASM \u2014 need $500 retail and $200 paid for $300 saved",
+    "primary_guess": "RET-PART",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A48__3d86fd0a",
+    "code_hint": "RET-MISS \u2014 Sophia coffee-shop meet span absent",
+    "primary_guess": "RET-MISS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A48__4b24c848",
+    "code_hint": "OVER-ABS|TEMP \u2014 later five tops over earlier three",
+    "primary_guess": "OVER-ABS",
+    "confidence": "SURE",
+    "quote_ok": true
+  }
+]

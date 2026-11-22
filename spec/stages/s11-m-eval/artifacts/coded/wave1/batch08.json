@@ -1,0 +1,72 @@
+[
+  {
+    "card_id": "m_union61__A63__c8090214_abs",
+    "code_hint": "FALSE-ANS (should-abstain→numeric)",
+    "primary_guess": "FALSE-ANS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A63__edced276_abs",
+    "code_hint": "FALSE-ANS (abstain-miss; fake Seattle)",
+    "primary_guess": "FALSE-ANS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A64__edced276_abs",
+    "code_hint": "FALSE-ANS+AGG (10d from non-Seattle)",
+    "primary_guess": "FALSE-ANS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A64__gpt4_7de946e7",
+    "code_hint": "TEMP (2/10 cough < 2/22 tag)",
+    "primary_guess": "TEMP",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A75__10e09553",
+    "code_hint": "OVER-ABS (7 in-ctx unused)",
+    "primary_guess": "OVER-ABS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A75__59524333",
+    "code_hint": "STALE (7pm old > 6pm new)",
+    "primary_guess": "STALE",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A75__ba61f0b9",
+    "code_hint": "STALE (half=5 vs later 6)",
+    "primary_guess": "STALE",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A75__c8c3f81d",
+    "code_hint": "FALSE-ANS (Nike gold→ASICS)",
+    "primary_guess": "FALSE-ANS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A81__ba61f0b9",
+    "code_hint": "STALE (s282 half vs s443 six)",
+    "primary_guess": "STALE",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A81__gpt4_7de946e7",
+    "code_hint": "TEMP (tag>cough; s005-only cites)",
+    "primary_guess": "TEMP",
+    "confidence": "SURE",
+    "quote_ok": true
+  }
+]

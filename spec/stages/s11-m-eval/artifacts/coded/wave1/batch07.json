@@ -1,0 +1,86 @@
+[
+  {
+    "card_id": "m_union61__A48__87f22b4a",
+    "code_hint": "OVER-ABS(+AGG)",
+    "primary_guess": "OVER-ABS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A48__gpt4_65aabe59",
+    "code_hint": "TEMP",
+    "primary_guess": "TEMP",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A62__87f22b4a",
+    "code_hint": "AGG(+RET-PART)",
+    "primary_guess": "AGG",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A62__eace081b",
+    "code_hint": "OVER-ABS",
+    "primary_guess": "OVER-ABS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A63__0100672e",
+    "code_hint": "OVER-ABS(+AGG)",
+    "primary_guess": "OVER-ABS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A63__10e09553",
+    "code_hint": "FORMAT(+FALSE-ANS)",
+    "primary_guess": "FORMAT",
+    "confidence": "LIKELY",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A63__2311e44b_abs",
+    "code_hint": "FALSE-ANS(failed-abstention)",
+    "primary_guess": "FALSE-ANS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A63__26bdc477",
+    "code_hint": "ASM(+FALSE-ANS)",
+    "primary_guess": "ASM",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A63__3d86fd0a",
+    "code_hint": "FORMAT(+FALSE-ANS)",
+    "primary_guess": "FORMAT",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A63__59524333",
+    "code_hint": "STALE",
+    "primary_guess": "STALE",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A63__71315a70",
+    "code_hint": "OVER-ABS(+STALE)",
+    "primary_guess": "OVER-ABS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A63__ba61f0b9",
+    "code_hint": "STALE(+FALSE-ANS)",
+    "primary_guess": "STALE",
+    "confidence": "LIKELY",
+    "quote_ok": true
+  }
+]

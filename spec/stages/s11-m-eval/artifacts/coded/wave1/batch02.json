@@ -1,0 +1,86 @@
+[
+  {
+    "card_id": "m_union61__A72__a3838d2b",
+    "code_hint": "AGG-missed-inctx-priors",
+    "primary_guess": "AGG",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A72__a89d7624",
+    "code_hint": "RET-MISS-pref-denver",
+    "primary_guess": "RET-MISS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A72__c18a7dc8",
+    "code_hint": "RET-MISS-age-grad",
+    "primary_guess": "RET-MISS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A72__d6233ab6",
+    "code_hint": "RET-MISS-pref-reunion",
+    "primary_guess": "RET-MISS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A72__e4e14d04",
+    "code_hint": "TEMP-join-vs-meetup-delta",
+    "primary_guess": "TEMP",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A72__gpt4_1e4a8aeb",
+    "code_hint": "RET-PART-wrong-workshop",
+    "primary_guess": "RET-PART",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A72__gpt4_21adecb5",
+    "code_hint": "RET-MISS-degree-thesis",
+    "primary_guess": "RET-MISS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A72__gpt4_468eb063",
+    "code_hint": "RET-MISS-buried-Emma",
+    "primary_guess": "RET-MISS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A72__gpt4_88806d6e",
+    "code_hint": "TEMP-who-first",
+    "primary_guess": "TEMP",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A72__gpt4_98f46fc6",
+    "code_hint": "OVER-ABS-both-events-present",
+    "primary_guess": "OVER-ABS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A72__gpt4_9a159967",
+    "code_hint": "RET-PART-missing-United",
+    "primary_guess": "RET-PART",
+    "confidence": "LIKELY",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A72__gpt4_a56e767c",
+    "code_hint": "RET-PART-festivals",
+    "primary_guess": "RET-PART",
+    "confidence": "SURE",
+    "quote_ok": true
+  }
+]

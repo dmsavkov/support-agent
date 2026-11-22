@@ -1,0 +1,52 @@
+{
+  "wave": 1,
+  "batch": 6,
+  "group": "light",
+  "n": 12,
+  "card_ids": [
+    "m_union61__A05__59524333",
+    "m_union61__A30__10e09553",
+    "m_union61__A30__87f22b4a",
+    "m_union61__A30__ba61f0b9",
+    "m_union61__A30__gpt4_65aabe59",
+    "m_union61__A30__gpt4_7de946e7",
+    "m_union61__A47__720133ac",
+    "m_union61__A47__87f22b4a",
+    "m_union61__A47__ba61f0b9",
+    "m_union61__A47__bb7c3b45",
+    "m_union61__A48__3d86fd0a",
+    "m_union61__A48__4b24c848"
+  ],
+  "paths": [
+    "spec/stages/s11-m-eval/artifacts/cards/m_union61__A05__59524333.json",
+    "spec/stages/s11-m-eval/artifacts/cards/m_union61__A30__10e09553.json",
+    "spec/stages/s11-m-eval/artifacts/cards/m_union61__A30__87f22b4a.json",
+    "spec/stages/s11-m-eval/artifacts/cards/m_union61__A30__ba61f0b9.json",
+    "spec/stages/s11-m-eval/artifacts/cards/m_union61__A30__gpt4_65aabe59.json",
+    "spec/stages/s11-m-eval/artifacts/cards/m_union61__A30__gpt4_7de946e7.json",
+    "spec/stages/s11-m-eval/artifacts/cards/m_union61__A47__720133ac.json",
+    "spec/stages/s11-m-eval/artifacts/cards/m_union61__A47__87f22b4a.json",
+    "spec/stages/s11-m-eval/artifacts/cards/m_union61__A47__ba61f0b9.json",
+    "spec/stages/s11-m-eval/artifacts/cards/m_union61__A47__bb7c3b45.json",
+    "spec/stages/s11-m-eval/artifacts/cards/m_union61__A48__3d86fd0a.json",
+    "spec/stages/s11-m-eval/artifacts/cards/m_union61__A48__4b24c848.json"
+  ],
+  "qids": [
+    "10e09553",
+    "3d86fd0a",
+    "4b24c848",
+    "59524333",
+    "720133ac",
+    "87f22b4a",
+    "ba61f0b9",
+    "bb7c3b45",
+    "gpt4_65aabe59",
+    "gpt4_7de946e7"
+  ],
+  "arms": [
+    "A05",
+    "A30",
+    "A47",
+    "A48"
+  ]
+}

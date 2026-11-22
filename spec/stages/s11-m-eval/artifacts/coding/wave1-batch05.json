@@ -1,0 +1,24 @@
+{
+  "wave": 1,
+  "batch": 5,
+  "group": "deep",
+  "n": 3,
+  "card_ids": [
+    "m_union61__A82__gpt4_9a159967",
+    "m_union61__A82__gpt4_a56e767c",
+    "m_union61__A82__gpt4_fe651585_abs"
+  ],
+  "paths": [
+    "spec/stages/s11-m-eval/artifacts/cards/m_union61__A82__gpt4_9a159967.json",
+    "spec/stages/s11-m-eval/artifacts/cards/m_union61__A82__gpt4_a56e767c.json",
+    "spec/stages/s11-m-eval/artifacts/cards/m_union61__A82__gpt4_fe651585_abs.json"
+  ],
+  "qids": [
+    "gpt4_9a159967",
+    "gpt4_a56e767c",
+    "gpt4_fe651585_abs"
+  ],
+  "arms": [
+    "A82"
+  ]
+}

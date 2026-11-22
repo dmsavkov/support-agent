@@ -1,0 +1,86 @@
+[
+  {
+    "card_id": "m_union61__A82__70b3e69b",
+    "code_hint": "ASM\u2192OVER-ABS",
+    "primary_guess": "ASM",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__8aef76bc",
+    "code_hint": "ASM\u2192OVER-ABS",
+    "primary_guess": "ASM",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__982b5123",
+    "code_hint": "TEMP (lead-time misread)",
+    "primary_guess": "TEMP",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__a3838d2b",
+    "code_hint": "ASM (partial gold sessions)\u2192undercount",
+    "primary_guess": "ASM",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__c18a7dc8",
+    "code_hint": "RET-MISS",
+    "primary_guess": "RET-MISS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__d6233ab6",
+    "code_hint": "RET-MISS (PREF memory absent)",
+    "primary_guess": "RET-MISS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__e4e14d04",
+    "code_hint": "TEMP",
+    "primary_guess": "TEMP",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__ef9cf60a",
+    "code_hint": "RET-PART\u2192under-AGG ($200 of $300)",
+    "primary_guess": "RET-PART",
+    "confidence": "LIKELY",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__gpt4_21adecb5",
+    "code_hint": "RET-PART\u2192OVER-ABS",
+    "primary_guess": "RET-PART",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__gpt4_468eb063",
+    "code_hint": "ASM\u2192OVER-ABS",
+    "primary_guess": "ASM",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__gpt4_88806d6e",
+    "code_hint": "TEMP (order inversion)",
+    "primary_guess": "TEMP",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__gpt4_98f46fc6",
+    "code_hint": "OVER-ABS (TEMP-compare available)",
+    "primary_guess": "OVER-ABS",
+    "confidence": "LIKELY",
+    "quote_ok": true
+  }
+]
