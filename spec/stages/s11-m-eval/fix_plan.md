@@ -58,7 +58,7 @@ Where this file and `plan.md` disagree, this file wins.
 | AV-M-pre-r1 | 2026-11-21 | [audit-base](bc-3e8ebddd-2529-5360-bea2-f55f9bb6d236) mechanics-pre → TRUSTWORTHY WITH CAVEATS | `audits/2026-11-21-audit-base-mechanics-pre-r1.md` | done |
 | AV-M-pre-r1-#1 | 2026-11-21 | CONFIRMED MAJOR A61 writer empty stubs / parse_fail=6 | Reading A: continue day; Reading B: no native A61 scale | done |
 | AV-M-pre-r1-#2 | 2026-11-21 | CONFIRMED NOTE A59 empty/refused ×2 | native A59 stopped; A59-pre used | done |
-| S4-A82-429 | 2026-11-22 | A82 m_union61 real aborted: free VL HTTP 429 ×10 on mid-set qid | retry after UTC day reset + cooldown; fake gate kept | open |
+| S4-A82-429 | 2026-11-22 | A82 m_union61 real aborted on 429; retried after UTC reset → success | `20261122_000607` | done |
 
 ## Progress notes
 | time (MSK) | note |
@@ -90,3 +90,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 02:00 | A81 m_union61 34/61 acc=0.557 (69). Day-1 scored: A72/A75/A81 done; A82 deferred (fake+real next UTC day). Budget after A81. |
 | 2026-11-22 02:01 | Nudge: Day-1 A72/A75/A81 union61 done; budget 612/1000; ~1h to UTC reset; starting A82 union61 fake (0 calls) then real on 2026-11-22. |
 | 2026-11-22 02:45 | A82 real hit free-route 429 exhaustion mid-run; killed incomplete folder. Waiting UTC reset then retry. Budget still 612 on 2026-11-21. |
+| 2026-11-22 03:10 | A82 m_union61 35/61 acc=0.574 (69) on new UTC day. Day-1 scored complete (A72/A82/A75/A81). Next: validity audit. |
