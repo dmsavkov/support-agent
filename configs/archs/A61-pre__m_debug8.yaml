@@ -1,0 +1,30 @@
+arch: A61-pre
+parent: A61
+prediction: Question-aware retrieve-then-write — two-layer tree over hybrid top-P≈50
+  sessions (not native full-history A61 / RAPTOR-over-M). on m_debug8 (question-aware
+  write; not native A61)
+data:
+  setting: m
+  history_path: data/bench/m_debug8.json
+  variant: m_debug8
+budget:
+  max_calls: 120
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-TREE
+  tree: true
+  batch_n: 10
+  fanout: 8
+  layers: 2
+  tree_top_p: 2
+  rank: E-RRF
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed
+  pre_top_p: 50
+set: sets/m_debug8.json

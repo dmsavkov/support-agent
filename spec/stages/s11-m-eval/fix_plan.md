@@ -108,3 +108,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 05:40 | Day-2 union61: A05 35/61, A47 35/61, A48 34/61 (69 each). Budget 460. A74 fake deferred (session_pieces slow). Continuing A62/A63/A64/A30. |
 | 2026-11-22 06:30 | Day-2 union61 real (excl A74): A05 35, A47 35, A48 34, A62 37, A63 26, A64 36, A30 30 /61. Budget 789/1000. A74 deferred — next 69 would leave reserve <150. S6/A74 next UTC day. |
 | 2026-11-22 07:40 | A74 fake m_union61 success (0 calls). Real deferred to next UTC day (budget 789; +69 would leave reserve <150). |
+| 2026-11-22 07:45 | S6 prep (0 calls): overlays A61-pre/A59-pre m_debug8 + A50/A78/A76 smoke3/debug8/union61; pinned accuracy table `checks/accuracy-table-m-union61.json` (11 real arms). Waiting UTC reset for A74 real. |
