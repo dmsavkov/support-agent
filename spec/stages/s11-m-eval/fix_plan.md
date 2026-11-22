@@ -59,6 +59,8 @@ Where this file and `plan.md` disagree, this file wins.
 | AV-M-pre-r1-#1 | 2026-11-21 | CONFIRMED MAJOR A61 writer empty stubs / parse_fail=6 | Reading A: continue day; Reading B: no native A61 scale | done |
 | AV-M-pre-r1-#2 | 2026-11-21 | CONFIRMED NOTE A59 empty/refused ×2 | native A59 stopped; A59-pre used | done |
 | S4-A82-429 | 2026-11-22 | A82 m_union61 real aborted on 429; retried after UTC reset → success | `20261122_000607` | done |
+| AV-P-val-r1 | 2026-11-22 | [audit-experiment-results](bc-2c8ea6f6-9fa7-5f0d-9103-eda45daca914) planted validity → TRUSTWORTHY | `audits/2026-11-22-planted-bug-validity.md` | done |
+| AV-P-val-r1-next | 2026-11-22 | Fire full Day-1 validity on real A72/A82/A75/A81 m_union61 | after planted gate | open |
 
 ## Progress notes
 | time (MSK) | note |
@@ -92,3 +94,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 02:45 | A82 real hit free-route 429 exhaustion mid-run; killed incomplete folder. Waiting UTC reset then retry. Budget still 612 on 2026-11-21. |
 | 2026-11-22 03:10 | A82 m_union61 35/61 acc=0.574 (69) on new UTC day. Day-1 scored complete (A72/A82/A75/A81). Next: validity audit. |
 | 2026-11-22 03:11 | Nudge: Day-1 complete; budget 69/1000 on 2026-11-22; waiting validity planted 7–9 auditor; Day-2 Tier A next after validity. |
+| 2026-11-22 03:15 | Validity planted 7–9 TRUSTWORTHY. Launching full Day-1 validity audit. Budget 69/1000. |
