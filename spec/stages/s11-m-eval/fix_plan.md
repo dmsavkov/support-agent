@@ -123,3 +123,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 11:10 | Nudge: 789/1000. Logged provisional s11 EXPERIMENTS rows; added scripts/s11_day3_ready.py (exits 1 until UTC 2026-11-23). |
 | 2026-11-22 11:35 | Nudge: 789/1000. Added s11_pin_m_union61.py + s11_compare_debug8.py for Day-3 pin/scale gate. |
 | 2026-11-22 12:00 | Nudge: 789/1000. README documents Day-3 helpers. Still blocked on UTC reset for A74/S6. |
+| 2026-11-22 12:25 | Nudge: 789/1000. Runbook now has exact runner + pin/compare commands. Overlays committed. |
