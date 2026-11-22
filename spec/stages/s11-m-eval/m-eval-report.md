@@ -10,7 +10,7 @@
 
 1. **S→M on the same 61 ids.** Frozen A72-M is **36/61 (0.590)** vs reconstructed S union61 **40/61 (0.656)** (−6.6 pt). Cheap Tier A arms on M sit in a **~43–61%** band (best A62 37/61; weak A63 26/61). On the shared hard30 screen, every compared arm drops vs its S hard30 pin (A72 −6.7 pt, A82 −13.3 pt). **n=61; pairwise M deltas of a few points are within ~6 pt SE — do not crown a winner.**
 
-2. **Did ASM/retrieval rise on M?** On A72 M failures, **ASM is 14/25 cards (question-level = 14 qids)**; A82 **17/26**. Dominant open-codes are RET-MISS / RET-PART (mapped → ASM). Example below. This is **arm-level failure share on M**, not yet a paired S hard30 taxonomy recount in this file — treat as strong M-side evidence that retrieval/assembly is no longer saturated, not as a finished S→M delta table.
+2. **Did ASM/retrieval rise on M?** **Yes on the A72 hard30-id screen.** S wave1: ASM **5/14** fails (36%). M deep codes on the same 30-id slice: ASM **11/16** fails (69%). Full M A72 (all 61): ASM **14/25**. A82 M: **17/26**. Example below. Question-level and arm-level kept apart (`checks/s-vs-m-a72-hard30-categories.json`).
 
 3. **Expensive / `pre` cost.** Native A61 smoke1 **56 calls** (est ~55), parse stubs → **no native scale**. Native A59 smoke1 **failed** twice (empty/refused on free VL). **A59-pre** smoke1 **11 calls**, correct; **A18-pre** smoke1 **69 calls**, correct. EVREC@P=50 on `m_union61`: any-gold **0.967**, all-gold **0.934** (pass). **`pre` debug8 reals not yet run** (S6; waiting day reset after A74).
 
@@ -61,8 +61,9 @@ EVREC hybrid on `m_union61` (not an accuracy number): P50 any **0.967** / all **
 - Quality audit: **TRUSTWORTHY WITH CAVEATS**, 0/10 unsupported quotes.
 - Second-rater (Cursor, 0 OR): Cohen's κ **1.000** on 25 (25/25); stop &lt;0.4 clear.  
 - Mapped primaries (s10 seed map): **ASM 39, TEMP 11, OVER-ABS 10, OVER-ANS 9, AGG 8, STALE 6, GOLD 2**.  
-- **A72 arm-level:** ASM 14, AGG 3, OVER-ANS 3, OVER-ABS 2, TEMP 2, GOLD 1 (of 25 fails).  
-- **A82 arm-level:** ASM 17, TEMP 3, AGG 2, … (of 26 fails).
+- **A72 arm-level (all 61):** ASM 14, AGG 3, OVER-ANS 3, OVER-ABS 2, TEMP 2, GOLD 1 (of 25 fails).  
+- **A82 arm-level (all 61):** ASM 17, TEMP 3, AGG 2, … (of 26 fails).  
+- **A72 hard30-id S→M (paired screen):** S ASM 5/14 → M ASM 11/16; fails-both 11 ids; only-M fails 5; only-S fails 3.
 
 **Example (A72 / `06878be2`, ASM / RET-MISS).** `gold_status: GOLD_ABSENT`; auto `assembly_drop`. Reader invents a photography-accessory answer from non-gold context (`reader_raw` begins “Based on your photography setup…”). Coder: gold evidence not in packed context — retrieval miss, not reader arithmetic.
 
@@ -96,7 +97,7 @@ Expensive native write on M is either **too fragile on free VL** (A59) or **pars
 |---|---|---|
 | A72-M is a trustworthy frozen baseline for later replay | **High** | validity caveats violated (fake pin, missing contexts) |
 | Cheap arms lose ~7–13 pt on hard30 vs S | **Medium-high** | S val40 runs appear for A82/A75/A81 and reverse the story |
-| ASM is a large share of A72/A82 M failures | **High** on M cards; **medium** as S→M “rise” until S recount | paired S taxonomy on same ids |
+| ASM share of A72 hard30-id failures rose S→M (5/14 → 11/16) | **Medium-high** (small n; different coding waves) | re-code S+M with one taxonomy pass |
 | Native A59/A61 not scalable this window | **High** | free-route stability + parse fix |
 | `pre` usable at scale | **Unset** | debug8 reals finish and beat A72 on same 8 ids |
 

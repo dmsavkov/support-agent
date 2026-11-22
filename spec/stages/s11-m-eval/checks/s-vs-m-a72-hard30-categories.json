@@ -1,0 +1,54 @@
+{
+  "note": "A72 hard30-ids only. S primaries from s10 wave1-primary.json; M from s11 card-to-category (deep fails). Shares are of failure rows, not of 30.",
+  "s_hard30_fail_n": 14,
+  "s_primary_counts": {
+    "TEMP": 4,
+    "AGG": 3,
+    "ASM": 5,
+    "STALE": 1,
+    "OVER-ANS": 1
+  },
+  "m_hard30_fail_n": 16,
+  "m_primary_counts": {
+    "ASM": 11,
+    "OVER-ABS": 1,
+    "AGG": 1,
+    "TEMP": 2,
+    "OVER-ANS": 1
+  },
+  "s_asm_share": 0.35714285714285715,
+  "m_asm_share": 0.6875,
+  "fail_both_n": 11,
+  "fail_only_s": [
+    "3a704032",
+    "ba61f0b9",
+    "ef9cf60a"
+  ],
+  "fail_only_m": [
+    "32260d93",
+    "5d3d2817",
+    "71017276",
+    "gpt4_21adecb5",
+    "gpt4_468eb063"
+  ],
+  "s_asm_qids": [
+    "5025383b",
+    "c18a7dc8",
+    "d6233ab6",
+    "gpt4_9a159967",
+    "gpt4_a56e767c"
+  ],
+  "m_asm_qids": [
+    "32260d93",
+    "5025383b",
+    "5d3d2817",
+    "982b5123",
+    "c18a7dc8",
+    "d6233ab6",
+    "gpt4_1e4a8aeb",
+    "gpt4_21adecb5",
+    "gpt4_468eb063",
+    "gpt4_9a159967",
+    "gpt4_a56e767c"
+  ]
+}

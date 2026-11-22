@@ -117,3 +117,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 08:25 | Quality w1 TRUSTWORTHY WITH CAVEATS (0/10 unsupported). Mapped wave1 → `artifacts/card-to-category.json` via s10 seed_map. |
 | 2026-11-22 09:15 | Nudge×2: budget still 789; A74 blocked. Drafted `m-eval-report.md` (Vision 1–4; marks A74/S6/trajectory open). |
 | 2026-11-22 09:35 | Nudge: budget 789. Second-rater (Cursor, 0 OR) κ=1.000 on 25 (25/25); pass≥0.4. |
+| 2026-11-22 09:55 | Nudge: budget 789. Added A72 hard30 S→M category compare (ASM 5/14→11/16) + next-day runbook. |
