@@ -68,3 +68,13 @@ Conclusion (s07): Stack **D6-short / D6-route / B1-2000**. Gated v1b: **E4-hyde*
 ## s08 correction
 
 The s02 G7 Ultra reader line appears twice in earlier tables; treat the later row as the canonical pin and the earlier duplicate as a bookkeeping error (do not delete history).
+
+
+## s11-m-eval (provisional — A74/S6 pending UTC reset)
+
+| ID | Date | Goal / Hypothesis | Set | Key Config | Main Metric | Delta | Verdict | Run ID | Evidence | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| s11-m-union61-tierA | 2026-11-22 | M-scale accuracy for Tier A (+ Day-1 cheap) vs A72 | m_union61 | reader VL:free; judge Ultra:free@8; LME_ALLOW_PAID=0; real-only pins | A62 37/61; A72/A64 36; A82/A05/A47 35; A81/A48 34; A75 33; A30 30; A63 26 | A62 +1 vs A72; A63 −10 | Keep (caveats); A74 deferred | see `checks/accuracy-table-m-union61.json` | validity TRUSTWORTHY WITH CAVEATS; day spend 789/1000; A74 fake ready | fake siblings excluded; reserve rule blocked A74 |
+| s11-m-failure-codes | 2026-11-22 | M failure taxonomy vs s10; ASM rise? | A72/A82 M fails + unique light | 85 cards; 8 blind coders; κ=1.0 on n=25 | ASM 39/85 overall; A72 hard30-id ASM 5/14→11/16 S→M | ASM share up on hard30 screen | Keep (caveats) | cards + `card-to-category.json` | quality audit TRUSTWORTHY WITH CAVEATS | Vision 2 medium-high; A74/S6 not in this row |
+
+Conclusion (s11 provisional): On M, light hybrid still leads (A62 37/61). ASM is the main A72/A82 failure mode and rose on the hard30-id screen. A74 real + `pre` debug8 scale gate + trajectory close wait on 2026-11-23 UTC budget reset.
