@@ -1,0 +1,49 @@
+{
+  "n": 23,
+  "outcome_flips": 3,
+  "answer_flips": 4,
+  "flips": [
+    {
+      "qid": "59524333",
+      "r0_outcome": "correct",
+      "r0_answer": "6:00 pm on Mondays, Wednesdays, and Fridays",
+      "new_outcome": "correct",
+      "new_answer": "6:00 pm",
+      "outcome_changed": false
+    },
+    {
+      "qid": "60159905",
+      "r0_outcome": "abstained",
+      "r0_answer": "I don't have enough information in our past conversations to answer this.",
+      "new_outcome": "wrong_answer",
+      "new_answer": "2",
+      "outcome_changed": true
+    },
+    {
+      "qid": "cc6d1ec1",
+      "r0_outcome": "abstained",
+      "r0_answer": "I don't have enough information in our past conversations to answer this.",
+      "new_outcome": "wrong_answer",
+      "new_answer": "about three months",
+      "outcome_changed": true
+    },
+    {
+      "qid": "gpt4_21adecb5",
+      "r0_outcome": "abstained",
+      "r0_answer": "I don't have enough information in our past conversations to answer this.",
+      "new_outcome": "wrong_answer",
+      "new_answer": "11 months",
+      "outcome_changed": true
+    }
+  ],
+  "outcomes": {
+    "correct": 7,
+    "abstained": 12,
+    "wrong_answer": 4
+  },
+  "r0_outcomes": {
+    "abstained": 15,
+    "correct": 7,
+    "wrong_answer": 1
+  }
+}

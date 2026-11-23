@@ -109,9 +109,50 @@ def to_pair(row: dict) -> tuple[PublicInstance, Gold]:
     return public, gold
 
 
-def load_split(oracle_path: Path, id_list: list[str]) -> list[tuple[PublicInstance, Gold]]:
+def overlay_cleaned_dates(oracle_row: dict, cleaned_row: dict) -> dict:
+    """Overlay cleaned-S ``haystack_dates`` / ``question_date`` onto an oracle row.
+
+    Matches by original ``haystack_session_ids``. Session content stays oracle;
+    only dates are replaced so A02/F-ORACLE packing matches official S dates
+    (s12 A3). Raises if a session id is missing from the cleaned row.
+    """
+    out = copy.deepcopy(oracle_row)
+    cmap = dict(zip(cleaned_row["haystack_session_ids"], cleaned_row["haystack_dates"], strict=True))
+    new_dates: list[str] = []
+    missing: list[str] = []
+    for sid in out["haystack_session_ids"]:
+        if sid not in cmap:
+            missing.append(sid)
+            continue
+        new_dates.append(cmap[sid])
+    if missing:
+        raise KeyError(
+            f"{out.get('question_id')}: cleaned S missing session ids for date overlay: {missing}"
+        )
+    out["haystack_dates"] = new_dates
+    out["question_date"] = cleaned_row["question_date"]
+    return out
+
+
+def load_split(
+    oracle_path: Path,
+    id_list: list[str],
+    *,
+    cleaned_dates_path: Path | None = None,
+) -> list[tuple[PublicInstance, Gold]]:
     rows = {row["question_id"]: row for row in load_rows(oracle_path)}
     missing = [qid for qid in id_list if qid not in rows]
     if missing:
         raise KeyError(f"ids missing from {oracle_path}: {missing}")
-    return [to_pair(rows[qid]) for qid in id_list]
+    cleaned: dict[str, dict] | None = None
+    if cleaned_dates_path is not None:
+        cleaned = {row["question_id"]: row for row in load_rows(cleaned_dates_path)}
+    out: list[tuple[PublicInstance, Gold]] = []
+    for qid in id_list:
+        row = rows[qid]
+        if cleaned is not None:
+            if qid not in cleaned:
+                raise KeyError(f"ids missing from {cleaned_dates_path}: {[qid]}")
+            row = overlay_cleaned_dates(row, cleaned[qid])
+        out.append(to_pair(row))
+    return out

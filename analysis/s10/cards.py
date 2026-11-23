@@ -44,7 +44,14 @@ def build_one_card(
     context_text = memory or ""
     gold_info: dict[str, Any]
     if dataset_row is None:
-        gold_info = {"status": "NO_DATASET", "spans": [], "evidence_ids": row.get("evidence_ids") or []}
+        gold_info = {
+            "status": "NO_DATASET",
+            "gold_pack_status": "ABSENT",
+            "spans": [],
+            "evidence_ids": row.get("evidence_ids") or [],
+            "spans_in_context": 0,
+            "spans_total": 0,
+        }
     else:
         gold_info = gold_spans_for_row(
             dataset_row,
@@ -79,7 +86,10 @@ def build_one_card(
         "evidence_ids": row.get("evidence_ids"),
         "recall_at_k": row.get("recall_at_k"),
         "gold_status": gold_info.get("status"),
+        "gold_pack_status": gold_info.get("gold_pack_status"),
         "gold_spans": gold_info.get("spans"),
+        "spans_in_context": gold_info.get("spans_in_context"),
+        "spans_total": gold_info.get("spans_total"),
         "context_text": context_text,
         "context_text_marked": marked,
         "context_hash": _sha(context_text) if context_text else None,
@@ -133,6 +143,7 @@ def build_cards(
                     "set": pin.set_name,
                     "auto_failure_class": card["auto_failure_class"],
                     "gold_status": card["gold_status"],
+                    "gold_pack_status": card.get("gold_pack_status"),
                     "card_hash": card["card_hash"],
                     "context_hash": card["context_hash"],
                     "path": str(path.relative_to(root)),
