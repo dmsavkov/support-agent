@@ -1,8 +1,8 @@
 # m-eval-report — s11-m-eval
 
-**Status:** Day-3 A74 + S6 `pre` debug8 done; Tier B in progress; trajectory close pending.  
+**Status:** Day-3 complete (A74 + S6 + Tier B). Trajectory close audit next.  
 **Pins:** real folders only (`checks/accuracy-table-m-union61.json`). Fake siblings exist and must not be scored.  
-**UTC spend:** ≈431 (2026-11-21) + 789 (2026-11-22) + Day-3 after A74/S6 **217** (before Tier B); soft ≤800/day, hard 1000; `LME_ALLOW_PAID=0`.
+**UTC spend:** ≈431 (2026-11-21) + 789 (2026-11-22) + Day-3 ledger **710**/1000; soft ≤800/day; `LME_ALLOW_PAID=0`.
 
 ---
 
@@ -14,7 +14,7 @@
 
 3. **Expensive / `pre` cost.** Native A61 smoke1 **56 calls**, parse stubs → **no native scale**. Native A59 smoke1 **failed** twice. **A59-pre** smoke1 **11** / **A18-pre** smoke1 **69** correct. EVREC@P=50: any **0.967** / all **0.934**. S6 debug8: **A61-pre 5/8** (64 calls) and **A59-pre 5/8** (84 calls) — both **tie A72 5/8 → NO_SCALE** (`checks/s6-pre-debug8-scale.json`). No `pre` union61.
 
-4. **Carry forward / dead / later.** Carry: **A72**, **A62**, **A64/A05/A47/A82**. Screen-only S for A82/A75/A81. Dead this window: **native A59**, **native A61 scale**, **`pre` scale** (debug8 did not beat A72). Built for later: native writer fixes, A22/A77. A74 landed **34/61** (mid pack). Tier B A50/A78/A76 filling leftover.
+4. **Carry forward / dead / later.** Carry: **A72**, **A62**, **A64/A05/A47/A82**. Screen-only S for A82/A75/A81. Dead this window: **native A59**, **native A61 scale**, **`pre` scale**, weak Tier B (**A50/A78/A76** all ≤32/61). Built for later: native writer fixes, A22/A77.
 
 ---
 
@@ -34,7 +34,10 @@
 | A81 | `…/20261121_225445` | 34/61 | 0.557 | 69 |
 | A74 | `…/20261123_004209` | 34/61 | 0.557 | 69 |
 | A75 | `…/20261121_224720` | 33/61 | 0.541 | 69 |
+| A78 | `…/20261123_032719` | 32/61 | 0.525 | 175 |
+| A50 | `…/20261123_031538` | 31/61 | 0.508 | 122 |
 | A30 | `…/20261122_022725` | 30/61 | 0.492 | 122 |
+| A76 | `…/20261123_051941` | 30/61 | 0.492 | 122 |
 | A63 | `…/20261122_021325` | 26/61 | 0.426 | 69 |
 
 Reader/judge: free nemotron VL / Ultra; A72-M reader frozen to S A72 prompts. Batch judge 8. Packed `prompts.md` + `reader_raw` present on scored runs (validity audit).
@@ -81,7 +84,7 @@ EVREC hybrid on `m_union61` (not an accuracy number): P50 any **0.967** / all **
 | A59-pre debug8 | 56 fake / 96 est | **84** | 5/8 = A72; NO_SCALE |
 | A74 union61 | 69 | **69** | 34/61 |
 | Day 2026-11-22 ledger | ≤800 soft / 1000 hard | **789** | A74 deferred |
-| Day 2026-11-23 after S6 | — | **217** | before Tier B |
+| Day 2026-11-23 ledger | ≤800 soft / 1000 hard | **710** | A74+S6+Tier B complete |
 
 ---
 
@@ -105,11 +108,10 @@ Expensive native write on M is either **too fragile on free VL** (A59) or **pars
 | Native A59/A61 not scalable this window | **High** | free-route stability + parse fix |
 | `pre` usable at scale | **Low this window** | a later debug8 (or better writer) beats A72 on the same 8 ids |
 
-**Recommendations:** (1) Keep A72 contexts for reader-replay. (2) Prefer A62/A64-style hybrids for M pilots; drop A63. (3) Do **not** scale `pre` without a clear debug8 win. (4) Do not advertise full-61 S for hard30-only arms. (5) Finish Tier B leftover then trajectory close.
+**Recommendations:** (1) Keep A72 contexts for reader-replay. (2) Prefer A62/A64-style hybrids for M pilots; drop A63 and Tier B weak arms. (3) Do **not** scale `pre` without a clear debug8 win. (4) Do not advertise full-61 S for hard30-only arms.
 
 ---
 
 ## Open / next
 
-1. Tier B A50/A78/A76 ladders (in progress).  
-2. Trajectory close audit; freeze this report.
+1. Trajectory close audit (`audits/TRAJECTORY-CLOSE-HANDOFF.md`); freeze this report after verdict.

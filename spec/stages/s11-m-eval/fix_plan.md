@@ -131,3 +131,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-23 03:50 | Day-3: A74 m_union61 real 34/61 acc=0.557 (69 calls). Budget day=2026-11-23 count=69. Next S6 pre debug8. |
 | 2026-11-23 04:25 | S6: A61-pre m_debug8 real 5/8 (=A72); NO_SCALE. writer_parse_fail=5. Budget 133. Next A59-pre. |
 | 2026-11-23 05:40 | S6: A59-pre m_debug8 real 5/8 (=A72); NO_SCALE. 84 calls. Budget 217. Both pre arms no-scale. Next Tier B leftover. |
+| 2026-11-23 08:50 | Day-3 done: A74 34/61; pre NO_SCALE (both 5/8); Tier B A78 32 / A50 31 / A76 30. Budget 710. Pins+report updated; launching trajectory close. |

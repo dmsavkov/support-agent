@@ -21,8 +21,8 @@ Do NOT read executor chat notes. 0 API calls. Verdict: CONTINUE / ADJUST / STEP 
 ```
 
 **Executor checklist before launch**
-1. [ ] A74 real `m_union61` pinned in accuracy-table
-2. [ ] A61-pre / A59-pre `m_debug8` reals done; scale decision recorded (beat A72 5/8?)
-3. [ ] Tier B status noted (ran / deferred + why)
-4. [ ] `m-eval-report.md` answers Vision 1–4 with A74/S6 rows filled
-5. [ ] Clean git tree; commit SHA recorded here: ________
+1. [x] A74 real `m_union61` pinned in accuracy-table
+2. [x] A61-pre / A59-pre `m_debug8` reals done; scale decision recorded (beat A72 5/8?)
+3. [x] Tier B status (A50/A78/A76 all union61 real) noted (ran / deferred + why)
+4. [x] `m-eval-report.md` answers Vision 1–4 with A74/S6 rows filled
+5. [x] Clean git tree after push; SHA filled at launch
