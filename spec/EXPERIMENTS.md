@@ -68,3 +68,16 @@ Conclusion (s07): Stack **D6-short / D6-route / B1-2000**. Gated v1b: **E4-hyde*
 ## s08 correction
 
 The s02 G7 Ultra reader line appears twice in earlier tables; treat the later row as the canonical pin and the earlier duplicate as a bookkeeping error (do not delete history).
+
+
+## s11-m-eval (closed — trajectory ADJUST hygiene applied)
+
+| ID | Date | Goal / Hypothesis | Set | Key Config | Main Metric | Delta | Verdict | Run ID | Evidence | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| s11-m-union61-tierA | 2026-11-22 | M-scale accuracy for Tier A (+ Day-1 cheap) vs A72 | m_union61 | reader VL:free; judge Ultra:free@8; LME_ALLOW_PAID=0; real-only pins | A62 37/61; A72/A64 36; A82/A05/A47 35; A81/A48 34; A75 33; A30 30; A63 26 | A62 +1 vs A72; A63 −10 | Keep (caveats); A74 deferred | see `checks/accuracy-table-m-union61.json` | validity TRUSTWORTHY WITH CAVEATS; day spend 789/1000; A74 fake ready | fake siblings excluded; reserve rule blocked A74 |
+| s11-m-failure-codes | 2026-11-22 | M failure taxonomy vs s10; ASM rise? | A72/A82 M fails + unique light | 85 cards; 8 blind coders; κ=1.0 on n=25 | ASM 39/85 overall; A72 hard30-id ASM 5/14→11/16 S→M | ASM share up on hard30 screen | Keep (caveats) | cards + `card-to-category.json` | quality audit TRUSTWORTHY WITH CAVEATS | Vision 2 medium-high; A74/S6 not in this row |
+
+Conclusion (s11 Day-3): A62 still leads (37/61). A74 34/61 mid-pack. Tier B: A78 32/61, A50 31/61, A76 30/61. Both `pre` debug8 tied A72 5/8 → **NO_SCALE**. Day-3 spend 710/1000 (= manifest sum). Trajectory ADJUST → hygiene pass; stage closeable.
+
+| s11-day3-a74-s6-tierb | 2026-11-23 | Finish A74 + pre scale gate + Tier B leftover | m_union61 / m_debug8 | free VL+Ultra; LME_ALLOW_PAID=0 | A74 34/61; A61-pre=A59-pre=5/8 NO_SCALE; A78 32; A50 31; A76 30 | vs A72 36/61 | Keep (caveats); pre dead this window | A74/004209; A61-pre/005807; A59-pre/013357; A50/031538; A78/032719; A76/051941 | `checks/s6-pre-debug8-scale.json`; accuracy-table | day spend 710; trajectory pending |
+

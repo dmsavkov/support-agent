@@ -1,0 +1,23 @@
+[
+  {
+    "card_id": "m_union61__A82__gpt4_9a159967",
+    "code_hint": "AGG|count-flights|pref-top-southwest",
+    "primary_guess": "AGG",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__gpt4_a56e767c",
+    "code_hint": "RET-PART|1of3-ev-sessions|afi-only",
+    "primary_guess": "RET-PART",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__gpt4_fe651585_abs",
+    "code_hint": "FALSE-ANS|under-abs|alex-only",
+    "primary_guess": "FALSE-ANS",
+    "confidence": "SURE",
+    "quote_ok": true
+  }
+]

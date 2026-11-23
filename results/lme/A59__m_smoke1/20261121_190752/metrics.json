@@ -1,0 +1,27 @@
+{
+  "n": 1,
+  "n_scored": 0,
+  "n_correct": 0,
+  "accuracy": 0.0,
+  "accuracy_all": 0.0,
+  "accuracy_scored": null,
+  "n_abstained": 0,
+  "n_abstained_but_correct": 0,
+  "n_parse_fallback": 0,
+  "n_errors": 1,
+  "recall_mean_non_abs": null,
+  "retrieval_fail": 0,
+  "reading_fail": 0,
+  "by_ability": {},
+  "by_question_type": {},
+  "failure_class_counts": {
+    "infra_error": 1
+  },
+  "real_calls": 18,
+  "estimated_calls": 98,
+  "writer_calls": 0,
+  "writer_parse_ok": 0,
+  "writer_parse_fail": 0,
+  "writer_items": 0,
+  "writer_truncated": 0
+}

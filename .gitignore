@@ -135,3 +135,5 @@ spec/stages/s10-error-analysis/.planted-*
 spec/stages/s10-error-analysis/.cards-*
 
 spec/stages/s10-error-analysis/artifacts/cards/
+spec/stages/s11-m-eval/checks/evrec-*-full.json
+spec/stages/s11-m-eval/checks/planted/__pycache__/

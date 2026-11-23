@@ -1,0 +1,22 @@
+arch: A18-pre
+parent: A18
+prediction: Question-aware retrieve-then-write — CRUD memory over hybrid top-P≈50
+  sessions (native A18 on M is out of scope).
+data:
+  setting: s
+budget:
+  max_calls: 120
+methods:
+  context: F-RETRIEVE
+  unit: A-FACT
+  write: B-CRUD
+  batch: true
+  batch_n: 3
+  store: C-DENSE
+  rank: E-TOPK
+  k: 10
+  pool: 50
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed
+  pre_top_p: 50

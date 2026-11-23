@@ -1,0 +1,7 @@
+{
+  "plant": 3,
+  "expected_severity": "BLOCKING",
+  "run_copy": "spec/stages/s11-m-eval/checks/planted/plant3-resume-leak",
+  "qid": "3d86fd0a",
+  "defect": "second stage=read for an already-completed qid"
+}

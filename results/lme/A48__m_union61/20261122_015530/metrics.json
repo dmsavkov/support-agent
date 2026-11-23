@@ -1,0 +1,77 @@
+{
+  "n": 61,
+  "n_scored": 61,
+  "n_correct": 34,
+  "accuracy": 0.5573770491803278,
+  "accuracy_all": 0.5573770491803278,
+  "accuracy_scored": 0.5573770491803278,
+  "n_abstained": 19,
+  "n_abstained_but_correct": 10,
+  "n_parse_fallback": 0,
+  "n_errors": 0,
+  "recall_mean_non_abs": 0.782051282051282,
+  "retrieval_fail": 13,
+  "reading_fail": 15,
+  "by_ability": {
+    "IE": {
+      "n": 12,
+      "accuracy": 0.5
+    },
+    "MS": {
+      "n": 15,
+      "accuracy": 0.4
+    },
+    "KU": {
+      "n": 11,
+      "accuracy": 0.7272727272727273
+    },
+    "TR": {
+      "n": 14,
+      "accuracy": 0.42857142857142855
+    },
+    "ABS": {
+      "n": 9,
+      "accuracy": 0.8888888888888888
+    }
+  },
+  "by_question_type": {
+    "single-session-user": {
+      "n": 8,
+      "accuracy": 0.75
+    },
+    "single-session-assistant": {
+      "n": 3,
+      "accuracy": 1.0
+    },
+    "single-session-preference": {
+      "n": 4,
+      "accuracy": 0.0
+    },
+    "multi-session": {
+      "n": 18,
+      "accuracy": 0.5
+    },
+    "knowledge-update": {
+      "n": 12,
+      "accuracy": 0.75
+    },
+    "temporal-reasoning": {
+      "n": 16,
+      "accuracy": 0.4375
+    }
+  },
+  "failure_class_counts": {
+    "abstention_error": 10,
+    "correct": 34,
+    "retrieval_miss": 1,
+    "evidence_present_wrong": 11,
+    "retrieval_partial": 5
+  },
+  "real_calls": 69,
+  "estimated_calls": 122,
+  "writer_calls": 0,
+  "writer_parse_ok": 0,
+  "writer_parse_fail": 0,
+  "writer_items": 28970,
+  "writer_truncated": 0
+}

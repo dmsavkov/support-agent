@@ -15,3 +15,4 @@ methods:
   pool: 50
   order: relevance
   answer: G-DIRECT
+  dense_backend: fastembed

@@ -1,0 +1,157 @@
+{
+  "n": 25,
+  "seed": 11,
+  "note": "Stratified sample for Cursor second-rater (0 OpenRouter). Exclude GOLD/JUDGE primaries.",
+  "rows": [
+    {
+      "card_id": "m_union61__A82__3a704032",
+      "wave1_primary": "ASM",
+      "wave1_seed": "RET-PART",
+      "confidence": "LIKELY"
+    },
+    {
+      "card_id": "m_union61__A72__c18a7dc8",
+      "wave1_primary": "ASM",
+      "wave1_seed": "RET-MISS",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A82__8aef76bc",
+      "wave1_primary": "ASM",
+      "wave1_seed": "ASM",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A82__2788b940",
+      "wave1_primary": "ASM",
+      "wave1_seed": "RET-PART",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A82__70b3e69b",
+      "wave1_primary": "ASM",
+      "wave1_seed": "ASM",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A82__67e0d0f2",
+      "wave1_primary": "ASM",
+      "wave1_seed": "RET-PART",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A72__a89d7624",
+      "wave1_primary": "ASM",
+      "wave1_seed": "RET-MISS",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A72__gpt4_21adecb5",
+      "wave1_primary": "ASM",
+      "wave1_seed": "RET-MISS",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A82__a3838d2b",
+      "wave1_primary": "ASM",
+      "wave1_seed": "ASM",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A82__d6233ab6",
+      "wave1_primary": "ASM",
+      "wave1_seed": "RET-MISS",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A81__gpt4_7de946e7",
+      "wave1_primary": "TEMP",
+      "wave1_seed": "TEMP",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A72__gpt4_88806d6e",
+      "wave1_primary": "TEMP",
+      "wave1_seed": "TEMP",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A82__982b5123",
+      "wave1_primary": "TEMP",
+      "wave1_seed": "TEMP",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A64__gpt4_7de946e7",
+      "wave1_primary": "TEMP",
+      "wave1_seed": "TEMP",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A72__71017276",
+      "wave1_primary": "OVER-ABS",
+      "wave1_seed": "OVER-ABS",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A30__10e09553",
+      "wave1_primary": "OVER-ABS",
+      "wave1_seed": "OVER-ABS",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A48__4b24c848",
+      "wave1_primary": "OVER-ABS",
+      "wave1_seed": "OVER-ABS",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A63__edced276_abs",
+      "wave1_primary": "OVER-ANS",
+      "wave1_seed": "FALSE-ANS",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A72__gpt4_fe651585_abs",
+      "wave1_primary": "OVER-ANS",
+      "wave1_seed": "FALSE-ANS",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A64__edced276_abs",
+      "wave1_primary": "OVER-ANS",
+      "wave1_seed": "FALSE-ANS",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A82__129d1232",
+      "wave1_primary": "AGG",
+      "wave1_seed": "AGG",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A72__a3838d2b",
+      "wave1_primary": "AGG",
+      "wave1_seed": "AGG",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A82__gpt4_9a159967",
+      "wave1_primary": "AGG",
+      "wave1_seed": "AGG",
+      "confidence": "SURE"
+    },
+    {
+      "card_id": "m_union61__A63__ba61f0b9",
+      "wave1_primary": "STALE",
+      "wave1_seed": "STALE",
+      "confidence": "LIKELY"
+    },
+    {
+      "card_id": "m_union61__A82__07741c45",
+      "wave1_primary": "STALE",
+      "wave1_seed": "STALE",
+      "confidence": "SURE"
+    }
+  ]
+}

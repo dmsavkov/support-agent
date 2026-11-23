@@ -1,0 +1,66 @@
+schema_version: 1
+data:
+  version: cleaned-2025-09
+  setting: m
+  oracle_path: data/longmemeval_oracle.json
+  s_path: data/longmemeval_s_cleaned.json
+  m_path: data/longmemeval_m_cleaned.json
+  history_path: data/bench/m_union61.json
+  variant: m_union61
+set: sets/m_union61.json
+seed: 42
+budget:
+  max_calls: 200
+  daily_cap: 1000
+  soft_cap: 750
+  day_file: results/lme/_budget/budget_day.json
+  approvals_file: results/lme/_budget/approvals.json
+  temperature: 0
+reader:
+  model: nvidia/nemotron-3.5-super-vl:free
+  max_tokens: 1200
+  fallbacks:
+  - nvidia/nemotron-3-ultra-550b-a55b
+writer:
+  model: nvidia/nemotron-3.5-super-vl:free
+  max_tokens: 8000
+  fallbacks:
+  - nvidia/nemotron-3-ultra-550b-a55b
+query:
+  max_tokens: 400
+judge:
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
+  max_tokens: 200
+  fallbacks:
+  - nvidia/nemotron-3-ultra-550b-a55b
+batch:
+  judge: 8
+  read: 0
+  read_item_cache: false
+  judge_max_tokens: 800
+prompts:
+  reader: INSTR_DIRECT_V1
+  reader_template: READER_USER_TEMPLATE_V1
+  version: v1
+output_root: results/lme
+cache_root: cache
+report:
+  baseline: A72
+methods:
+  context: F-RETRIEVE
+  unit: A-ROUND
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  query: D-RAW
+  order: relevance
+  answer: G-DIRECT
+  k: 10
+  pool: 50
+  batch_n: 3
+  dense_backend: fastembed
+arch: A81
+parent: A11
+prediction: Round unit with real hybrid (fastembed) on hard30; A11 lacked dense_backend.
+  on m_union61
+placeholder: false

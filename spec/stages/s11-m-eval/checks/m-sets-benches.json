@@ -1,0 +1,29 @@
+{
+  "m_source_sha256": "9d79e5524794a2e6900a3aa9cb7d9152c5a3e8319c9a87c25494ba1eacee495f",
+  "overlap9": [
+    "67e0d0f2",
+    "ba61f0b9",
+    "eace081b",
+    "gpt4_7de946e7",
+    "gpt4_65aabe59",
+    "gpt4_1e4a8aeb",
+    "71017276",
+    "gpt4_468eb063",
+    "gpt4_9a159967"
+  ],
+  "n_union61": 61,
+  "n_hard30": 30,
+  "n_held_out": 110,
+  "held_out_leaks": 0,
+  "sets": {
+    "m_hard30.json": "d272de7d371bf4c77a65a6794a692cae00c7c65d1c2db63c3e879b19c2769e2c",
+    "m_union61.json": "483385474cbeef183ea5f7d2a0ca3c1aa4c1b9e4ef2bfc65b9c4a47349440b7d"
+  },
+  "benches": {
+    "m_smoke3.json": "c61dcc4cad5bbd7981d244023c68a28cd0939e2281c15627d05e96670e535d38",
+    "m_debug8.json": "cec98b1acaa846b0c32af1959f412cc6722c72af2241d24cf00cc6516419f652",
+    "m_val40.json": "d56d83438c3db739437af5e69280d1b5266ddf74dae828910cd1f92ff4df1762",
+    "m_hard30.json": "04ac70e7c2b4fd05e3cc46eb16632eb9efdeeebc5a098b688f9d5e12d75ed216",
+    "m_union61.json": "9cd191400ba5ab91cc6aee7c7f3b250d542f4bd55cb88d158cd58880d7a7dbea"
+  }
+}

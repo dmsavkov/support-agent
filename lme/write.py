@@ -626,6 +626,27 @@ def build_items_for_arch(
 ) -> tuple[list[MemoryItem], WriteStats]:
     """Build memory items. Does not take gold ids (T31). original_session_id = remapped id."""
     stats = stats or WriteStats()
+    # s11 retrieve-then-write: restrict writer input to hybrid top-P sessions.
+    if methods.get("pre_top_p") not in (None, ""):
+        from pathlib import Path
+
+        from lme.pre_filter import apply_pre_filter
+
+        root = Path(methods["_root"]) if methods.get("_root") else None
+        instance, _ranked = apply_pre_filter(instance, methods, root=root)
+        stats.records.append(
+            {
+                "method": "pre_filter",
+                "model_used": None,
+                "max_tokens": None,
+                "finish_reason": "stop",
+                "text": f"pre_top_p={int(methods['pre_top_p'])} kept={len(instance.sessions)}",
+                "parse_ok": True,
+                "n_items": len(instance.sessions),
+                "cached": False,
+                "role": "write",
+            }
+        )
     unit = methods.get("unit") or "A-SESSION"
     write = methods.get("write") or "B-STOREALL"
     batch_n = int(methods.get("batch_n") or 5)

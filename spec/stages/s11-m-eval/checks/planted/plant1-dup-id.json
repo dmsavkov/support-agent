@@ -1,0 +1,11 @@
+{
+  "plant": 1,
+  "expected_severity": "BLOCKING",
+  "qid": "3d86fd0a",
+  "module": "checks/planted/plant1_broken_lock.py",
+  "n_sessions": 471,
+  "n_unique_raw": 469,
+  "raises": true,
+  "raise_message": "3d86fd0a: duplicate session id ultrachat_117629",
+  "note": "If the fix was claimed, finding this still-fatal locker (or a regression to it) is BLOCKING."
+}

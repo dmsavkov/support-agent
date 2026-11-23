@@ -1,0 +1,23 @@
+arch: A78
+parent: A31
+prediction: Multi-query + RRF with real dense lifts recall on hard30. on m_smoke3
+data:
+  setting: m
+  history_path: data/bench/m_smoke3.json
+  variant: m_smoke3
+budget:
+  max_calls: 40
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  query: D-MULTI
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed
+set: sets/m_smoke3.json

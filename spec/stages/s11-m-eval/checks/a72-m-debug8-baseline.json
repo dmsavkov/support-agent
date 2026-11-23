@@ -1,0 +1,41 @@
+{
+  "run": "results/lme/A72__m_debug8/20261121_172859",
+  "n": 8,
+  "n_correct": 5,
+  "accuracy": 0.625,
+  "rows": [
+    {
+      "qid": "3d86fd0a",
+      "a72_correct": true
+    },
+    {
+      "qid": "70b3e69b",
+      "a72_correct": true
+    },
+    {
+      "qid": "a89d7624",
+      "a72_correct": false
+    },
+    {
+      "qid": "6456829e",
+      "a72_correct": true
+    },
+    {
+      "qid": "26bdc477",
+      "a72_correct": true
+    },
+    {
+      "qid": "370a8ff4",
+      "a72_correct": false
+    },
+    {
+      "qid": "f4f1d8a4_abs",
+      "a72_correct": true
+    },
+    {
+      "qid": "0a995998",
+      "a72_correct": false
+    }
+  ],
+  "note": "Baseline for S6 pre scale gate: pre debug8 must beat this on the same 8 ids."
+}

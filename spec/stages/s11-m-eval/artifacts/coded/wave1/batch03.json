@@ -1,0 +1,86 @@
+[
+  {
+    "card_id": "m_union61__A72__gpt4_fe651585_abs",
+    "code_hint": "FALSE-ANS",
+    "primary_guess": "FALSE-ANS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__06878be2",
+    "code_hint": "RET-MISS",
+    "primary_guess": "RET-MISS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__07741c45",
+    "code_hint": "STALE",
+    "primary_guess": "STALE",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__0a995998",
+    "code_hint": "ASM",
+    "primary_guess": "ASM",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__129d1232",
+    "code_hint": "AGG",
+    "primary_guess": "AGG",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__2788b940",
+    "code_hint": "RET-PART",
+    "primary_guess": "RET-PART",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__32260d93",
+    "code_hint": "RET-MISS",
+    "primary_guess": "RET-MISS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__370a8ff4",
+    "code_hint": "GOLD",
+    "primary_guess": "GOLD",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__3a704032",
+    "code_hint": "RET-PART",
+    "primary_guess": "RET-PART",
+    "confidence": "LIKELY",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__4c36ccef",
+    "code_hint": "RET-MISS",
+    "primary_guess": "RET-MISS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__5d3d2817",
+    "code_hint": "RET-MISS",
+    "primary_guess": "RET-MISS",
+    "confidence": "SURE",
+    "quote_ok": true
+  },
+  {
+    "card_id": "m_union61__A82__67e0d0f2",
+    "code_hint": "RET-PART",
+    "primary_guess": "RET-PART",
+    "confidence": "SURE",
+    "quote_ok": true
+  }
+]

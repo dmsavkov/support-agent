@@ -1,0 +1,26 @@
+arch: A18-pre
+parent: A18
+prediction: "Question-aware retrieve-then-write \u2014 CRUD memory over hybrid top-P\u2248\
+  50 sessions (native A18 on M is out of scope). on m_smoke1 (cost evidence only;\
+  \ not 61-q)"
+data:
+  setting: m
+  history_path: data/bench/m_smoke1.json
+  variant: m_smoke1
+set: sets/m_smoke1.json
+budget:
+  max_calls: 113
+methods:
+  context: F-RETRIEVE
+  unit: A-FACT
+  write: B-CRUD
+  batch: true
+  batch_n: 3
+  store: C-DENSE
+  rank: E-TOPK
+  k: 10
+  pool: 50
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed
+  pre_top_p: 50

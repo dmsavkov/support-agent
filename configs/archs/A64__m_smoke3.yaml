@@ -1,0 +1,26 @@
+arch: A64
+parent: A72
+prediction: Calibrated verbal abstention reduces wrong answers on thin evidence. on
+  m_smoke3
+data:
+  setting: m
+  history_path: data/bench/m_smoke3.json
+  variant: m_smoke3
+set: sets/m_smoke3.json
+budget:
+  max_calls: 20
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-CALIB
+  verbal: true
+  abstain: true
+  abstain_threshold: 0.4
+  dense_backend: fastembed

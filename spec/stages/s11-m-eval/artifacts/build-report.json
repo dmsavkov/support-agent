@@ -1,0 +1,18 @@
+{
+  "n_cards": 85,
+  "by_run": {
+    "results/lme/A72__m_union61/20261121_204850": 25,
+    "results/lme/A82__m_union61/20261122_000607": 26,
+    "results/lme/A75__m_union61/20261121_224720": 4,
+    "results/lme/A81__m_union61/20261121_225445": 2,
+    "results/lme/A05__m_union61/20261122_014329": 1,
+    "results/lme/A47__m_union61/20261122_014924": 4,
+    "results/lme/A48__m_union61/20261122_015530": 4,
+    "results/lme/A62__m_union61/20261122_020710": 2,
+    "results/lme/A63__m_union61/20261122_021325": 10,
+    "results/lme/A64__m_union61/20261122_022126": 2,
+    "results/lme/A30__m_union61/20261122_022725": 5
+  },
+  "deep_fail_qid_n": 32,
+  "deterministic": true
+}

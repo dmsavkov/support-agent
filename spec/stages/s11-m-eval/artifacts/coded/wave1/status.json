@@ -1,0 +1,69 @@
+{
+  "wave": 1,
+  "n_cards_coded": 85,
+  "n_batches": 8,
+  "batches": [
+    {
+      "batch": 1,
+      "coder": "bc-aa131f57-676a-527a-90d6-b7a787d3d110",
+      "n": 12,
+      "group": "deep"
+    },
+    {
+      "batch": 2,
+      "coder": "bc-ec670e8b-c7e5-55ae-b51f-dfe64d9ceeba",
+      "n": 12,
+      "group": "deep"
+    },
+    {
+      "batch": 3,
+      "coder": "bc-88214e67-9c48-59ff-a707-0ba89099d816",
+      "n": 12,
+      "group": "deep"
+    },
+    {
+      "batch": 4,
+      "coder": "bc-f3d137c1-28e8-5775-b87c-d27c020bebf0",
+      "n": 12,
+      "group": "deep"
+    },
+    {
+      "batch": 5,
+      "coder": "bc-0f01a7e9-1cd7-5dd3-90bf-8ea594bdc80c",
+      "n": 3,
+      "group": "deep"
+    },
+    {
+      "batch": 6,
+      "coder": "bc-367f6165-5efa-5437-aec9-f4a9ad8f4d7a",
+      "n": 12,
+      "group": "light"
+    },
+    {
+      "batch": 7,
+      "coder": "bc-15eacac1-93c9-5172-b2e4-1dd8534dc894",
+      "n": 12,
+      "group": "light"
+    },
+    {
+      "batch": 8,
+      "coder": "bc-5ad38229-70ad-5170-bc97-a31b59ff924f",
+      "n": 10,
+      "group": "light"
+    }
+  ],
+  "pending": [],
+  "blindness": "HANDOFF.md + batch cards only; no method-cards",
+  "primary_counts": {
+    "RET-MISS": 17,
+    "AGG": 6,
+    "FALSE-ANS": 9,
+    "GOLD": 2,
+    "RET-PART": 13,
+    "OVER-ABS": 10,
+    "ASM": 9,
+    "TEMP": 11,
+    "STALE": 6,
+    "FORMAT": 2
+  }
+}

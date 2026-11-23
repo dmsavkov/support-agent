@@ -275,7 +275,11 @@ def execute(
     pairs = load_split(hist_path, ids, cleaned_dates_path=cleaned_dates_path)
 
     n_sessions = len(pairs[0][0].sessions) if pairs else 0
-    estimated = estimate_calls(methods, n_sessions, n_questions=len(pairs))
+    # s11 pre: write cost tracks top-P, not full M haystack length.
+    est_sessions = n_sessions
+    if methods.get("pre_top_p") not in (None, ""):
+        est_sessions = min(n_sessions, int(methods["pre_top_p"]))
+    estimated = estimate_calls(methods, est_sessions, n_questions=len(pairs))
     routing_cfg_est = dict(cfg.get("routing") or {})
     # H-CLS-LLM is +1 call/Q (always, or only on rules-default when llm_fallback).
     if routing_cfg_est.get("llm"):

@@ -21,3 +21,4 @@ methods:
   con: true
   json: true
   answer: G-DIRECT
+  dense_backend: fastembed

@@ -1,0 +1,33 @@
+{
+  "history": "data/bench/m_union61.json",
+  "set": "sets/m_union61.json",
+  "dense_backend": "fastembed",
+  "results": [
+    {
+      "p": 20,
+      "n": 61,
+      "any_gold": 0.9508196721311475,
+      "all_gold": 0.8688524590163934,
+      "any_hits": 58,
+      "all_hits": 53
+    },
+    {
+      "p": 50,
+      "n": 61,
+      "any_gold": 0.9672131147540983,
+      "all_gold": 0.9344262295081968,
+      "any_hits": 59,
+      "all_hits": 57
+    },
+    {
+      "p": 100,
+      "n": 61,
+      "any_gold": 0.9836065573770492,
+      "all_gold": 0.9836065573770492,
+      "any_hits": 60,
+      "all_hits": 60
+    }
+  ],
+  "stop_rule": "any-gold < 0.90 or all-gold < 0.80 at P=50 \u2192 do not spend more write on that pre family",
+  "p50_pass": true
+}

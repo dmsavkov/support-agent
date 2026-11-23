@@ -17,3 +17,4 @@ methods:
   answer: G-SC
   abstain: true
   abstain_threshold: 0.34
+  dense_backend: fastembed

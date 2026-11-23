@@ -1,0 +1,24 @@
+arch: A63
+parent: A72
+prediction: Enumerate-then-count helps multi-session aggregation on real hybrid. on
+  m_debug8
+data:
+  setting: m
+  history_path: data/bench/m_debug8.json
+  variant: m_debug8
+set: sets/m_debug8.json
+budget:
+  max_calls: 40
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 20
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-AGG
+  dedupe_session: true
+  dense_backend: fastembed

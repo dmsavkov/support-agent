@@ -1,0 +1,23 @@
+arch: A76
+parent: A30
+prediction: Decomposition with k=10 helps MS counting on hard30. on m_smoke3
+data:
+  setting: m
+  history_path: data/bench/m_smoke3.json
+  variant: m_smoke3
+budget:
+  max_calls: 40
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  query: D-DECOMP
+  k: 10
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed
+set: sets/m_smoke3.json

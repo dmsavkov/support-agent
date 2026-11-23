@@ -1,0 +1,23 @@
+arch: A48
+parent: A72
+prediction: Cross-encoder rerank on A72 improves evidence recall at context. on m_debug8
+data:
+  setting: m
+  history_path: data/bench/m_debug8.json
+  variant: m_debug8
+set: sets/m_debug8.json
+budget:
+  max_calls: 40
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RERANK
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed
+  rerank_backend: crossencoder
