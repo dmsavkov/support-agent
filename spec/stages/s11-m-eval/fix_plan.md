@@ -128,3 +128,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 13:15 | Nudge: 789/1000. Idle on real spend; Day-3 runbook/helpers ready. ~13h45m to UTC reset. |
 | 2026-11-22 13:40 | Nudge: 789/1000. No change — holding for UTC reset before A74/S6. |
 | 2026-11-23 01:41 | User: wait ~2h then resume when quota resets. One-shot timer s11-day3-quota-resume @ ~7200s (~03:41 MSK / 00:41 UTC). |
+| 2026-11-23 03:50 | Day-3: A74 m_union61 real 34/61 acc=0.557 (69 calls). Budget day=2026-11-23 count=69. Next S6 pre debug8. |

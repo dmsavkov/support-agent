@@ -30,7 +30,7 @@ M_UNION61: list[MPin] = [
     MPin("A63", "20261122_021325", "light"),
     MPin("A64", "20261122_022126", "light"),
     MPin("A30", "20261122_022725", "light"),
-    # A74 deferred until next UTC day real succeeds
+    MPin("A74", "20261123_004209", "light"),
 ]
 
 DEEP_ARMS = ("A72", "A82")
