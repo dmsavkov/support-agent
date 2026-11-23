@@ -129,3 +129,4 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-22 13:40 | Nudge: 789/1000. No change — holding for UTC reset before A74/S6. |
 | 2026-11-23 01:41 | User: wait ~2h then resume when quota resets. One-shot timer s11-day3-quota-resume @ ~7200s (~03:41 MSK / 00:41 UTC). |
 | 2026-11-23 03:50 | Day-3: A74 m_union61 real 34/61 acc=0.557 (69 calls). Budget day=2026-11-23 count=69. Next S6 pre debug8. |
+| 2026-11-23 04:25 | S6: A61-pre m_debug8 real 5/8 (=A72); NO_SCALE. writer_parse_fail=5. Budget 133. Next A59-pre. |
