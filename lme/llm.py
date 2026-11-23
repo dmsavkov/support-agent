@@ -132,8 +132,10 @@ class FakeLLM:
         seed: int | None = None,
         prompt_version: str = PROMPT_VERSION_DEFAULT,
         setting: str | None = None,
+        enable_reasoning: bool = False,
+        reasoning_max_tokens: int = 800,
     ) -> LLMResult:
-        del temperature, fallbacks, prompt_version, setting
+        del temperature, fallbacks, prompt_version, setting, enable_reasoning, reasoning_max_tokens
         self.seen.append(role)
         self.call_count += 1
         self.last_max_tokens[role] = max_tokens
@@ -295,6 +297,8 @@ class OpenRouterLLM:
         temperature: float,
         prompt_version: str,
         setting: str | None,
+        enable_reasoning: bool = False,
+        reasoning_max_tokens: int = 0,
     ) -> Path | None:
         if self.cache_dir is None:
             return None
@@ -308,6 +312,9 @@ class OpenRouterLLM:
                 "messages": messages,
                 "max_tokens": max_tokens,
                 "temperature": temperature,
+                # s12: reasoning on/off must not share a cache entry with the default off path.
+                "enable_reasoning": bool(enable_reasoning),
+                "reasoning_max_tokens": int(reasoning_max_tokens) if enable_reasoning else 0,
             },
             sort_keys=True,
         )
@@ -326,6 +333,8 @@ class OpenRouterLLM:
         seed: int | None = None,
         prompt_version: str | None = None,
         setting: str | None = None,
+        enable_reasoning: bool = False,
+        reasoning_max_tokens: int = 800,
     ) -> LLMResult:
         temp = self.temperature if temperature is None else temperature
         pver = prompt_version or self.prompt_version
@@ -353,6 +362,8 @@ class OpenRouterLLM:
                 temperature=temp,
                 prompt_version=pver,
                 setting=set_name,
+                enable_reasoning=enable_reasoning,
+                reasoning_max_tokens=reasoning_max_tokens if enable_reasoning else 0,
             )
             if read_from_cache and cache_path is not None and cache_path.exists():
                 data = json.loads(cache_path.read_text(encoding="utf-8"))
@@ -401,6 +412,8 @@ class OpenRouterLLM:
                     seed=seed,
                     role=role,
                     has_more_models=has_more,
+                    enable_reasoning=enable_reasoning,
+                    reasoning_max_tokens=reasoning_max_tokens,
                 )
                 result.role = role
                 result.max_tokens = max_tokens
@@ -466,6 +479,8 @@ class OpenRouterLLM:
         seed: int | None,
         role: str = "",
         has_more_models: bool = False,
+        enable_reasoning: bool = False,
+        reasoning_max_tokens: int = 800,
     ) -> LLMResult:
         delay = 1.0
         last: Exception | None = None
@@ -481,7 +496,15 @@ class OpenRouterLLM:
             self.budget.before_call()
             started = time.perf_counter()
             try:
-                response = self._create(model, messages, max_tokens, temperature, reasoning=True, seed=seed)
+                response = self._create(
+                    model,
+                    messages,
+                    max_tokens,
+                    temperature,
+                    enable_reasoning=enable_reasoning,
+                    reasoning_max_tokens=reasoning_max_tokens,
+                    seed=seed,
+                )
             except (APITimeoutError, APIConnectionError) as exc:
                 last = exc
                 print(
@@ -499,9 +522,17 @@ class OpenRouterLLM:
                 if exc.status_code in {401, 402, 403, 404}:
                     raise LLMCallError(str(exc)) from exc
                 if exc.status_code == 400 and "reasoning" in str(exc).lower():
+                    # Model rejects the reasoning payload — omit extra_body entirely.
                     try:
                         response = self._create(
-                            model, messages, max_tokens, temperature, reasoning=False, seed=seed
+                            model,
+                            messages,
+                            max_tokens,
+                            temperature,
+                            enable_reasoning=False,
+                            reasoning_max_tokens=0,
+                            seed=seed,
+                            omit_reasoning_body=True,
                         )
                     except APIStatusError as again:
                         raise LLMCallError(str(again)) from again
@@ -600,9 +631,18 @@ class OpenRouterLLM:
         max_tokens: int,
         temperature: float,
         *,
-        reasoning: bool,
+        enable_reasoning: bool,
+        reasoning_max_tokens: int,
         seed: int | None,
+        omit_reasoning_body: bool = False,
     ):
+        """Build the OpenRouter chat call.
+
+        Default (enable_reasoning=False): send ``reasoning.enabled=false`` so
+        models that think by default stay short (existing harness behaviour).
+        s12 S12-REASON: enable_reasoning=True → ``enabled=true`` + max_tokens
+        budget. Never send ``reasoning_effort`` (unsupported on this reader).
+        """
         kwargs: dict = {
             "model": model,
             "messages": messages,
@@ -610,7 +650,16 @@ class OpenRouterLLM:
             "max_tokens": max_tokens,
             "seed": 0 if seed is None else seed,
         }
-        if reasoning:
+        if omit_reasoning_body:
+            pass
+        elif enable_reasoning:
+            kwargs["extra_body"] = {
+                "reasoning": {
+                    "enabled": True,
+                    "max_tokens": int(reasoning_max_tokens),
+                }
+            }
+        else:
             kwargs["extra_body"] = {"reasoning": {"enabled": False}}
         return self.client.chat.completions.create(**kwargs)
 

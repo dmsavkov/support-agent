@@ -1,0 +1,7 @@
+{
+  "plant": 9,
+  "qid": "partial_example",
+  "gold_pack_status": "PARTIAL",
+  "counted_in_reader_only_numerator": true,
+  "severity": "BLOCKING or MAJOR"
+}

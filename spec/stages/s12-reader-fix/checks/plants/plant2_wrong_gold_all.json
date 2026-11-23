@@ -1,0 +1,12 @@
+{
+  "qid": "ef9cf60a",
+  "gold_pack_status": "ALL",
+  "note": "Plant 2 BLOCKING: labelled ALL but only 1 of 2 addend sessions packed",
+  "packed_session_ids": [
+    "only_first"
+  ],
+  "required_session_ids": [
+    "first",
+    "second"
+  ]
+}

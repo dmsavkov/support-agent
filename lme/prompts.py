@@ -69,6 +69,114 @@ INSTR_ABS_SOFT_V1 = (
     "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
 )
 
+# s12-reader-fix hard strictness: abstain only when the question itself is unanswerable.
+INSTR_ABS_HARD_V1 = (
+    "Use the records below to answer the question. "
+    "Never abstain on preference questions — use the user's stated preferences from the records. "
+    "Abstain only if the question itself says the information is missing or unanswerable "
+    "(for example an official 'no information' probe). Otherwise you must answer from the records. "
+    "If the question explicitly has no answer in the records, reply exactly: "
+    + ABSTAIN_TEXT
+    + "\nIf facts changed over time, use the most recent fact before the current date.\n"
+    "Reply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
+)
+
+# Enumerate-all-then-compose without inviting illegal abstention (S12-ENUM).
+INSTR_ENUM_V1 = (
+    "In REASONING list every matching item as '- <item> (session <id>, <date>)'. "
+    "Do not stop after the first item — keep scanning the full memory. "
+    "Remove duplicates, then give the count or sum as ANSWER. "
+    "Abstain only if the memory contains nothing relevant; never abstain on preference. "
+    "If nothing relevant is present, reply exactly: "
+    + ABSTAIN_TEXT
+    + "\nReply in this format:\n"
+    "REASONING: <item list>\n"
+    "ANSWER: <short answer>\n"
+    "EVIDENCE: <comma-separated record ids or none>"
+)
+
+# A62-style temporal tail without illegal-abs invite (S12-TEMP on saved A72 memory).
+INSTR_TEMPORAL_NOABS_V1 = (
+    "The memory may include ISO date headers and in-text relative phrases. "
+    "The current question date is restated at the end. "
+    "List the relevant dated events and compute any time differences in REASONING, then write ANSWER. "
+    "Abstain only if the memory contains nothing relevant; never abstain on preference. "
+    "If nothing relevant is present, reply exactly: "
+    + ABSTAIN_TEXT
+    + "\nReply in this format:\n"
+    "REASONING: <dated events and arithmetic>\n"
+    "ANSWER: <short answer>\n"
+    "EVIDENCE: <comma-separated record ids or none>"
+)
+
+INSTR_AGG_NOABS_V1 = (
+    "In REASONING list every matching item as '- <item> (session <id>, <date>)' and remove duplicates, "
+    "then give the count or sum as ANSWER. Do not stop after the first item. "
+    "Abstain only if the memory contains nothing relevant; never abstain on preference. "
+    "If nothing relevant is present, reply exactly: "
+    + ABSTAIN_TEXT
+    + "\nReply in this format:\n"
+    "REASONING: <item list>\n"
+    "ANSWER: <short answer>\n"
+    "EVIDENCE: <comma-separated record ids or none>"
+)
+
+INSTR_KU_NOABS_V1 = (
+    "Prefer the newest dated mention of each fact (latest date wins). "
+    "Abstain only if the memory contains nothing relevant; never abstain on preference. "
+    "If nothing relevant is present, reply exactly: "
+    + ABSTAIN_TEXT
+    + "\nReply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
+)
+
+INSTR_PREF_NOABS_V1 = (
+    "Infer the user's preference from like/dislike statements in the records and answer in a personalised way. "
+    "Never abstain on preference questions — any like/dislike cue is enough to answer. "
+    "Abstain only if the memory contains nothing relevant at all. "
+    "If nothing relevant is present, reply exactly: "
+    + ABSTAIN_TEXT
+    + "\nReply in this format:\nANSWER: <short answer>\nEVIDENCE: <comma-separated record ids or none>"
+)
+
+# Stacked wave-1 prompt; mid (ABS_SOFT) until S4 picks hard. Rebuild after S4 if needed.
+INSTR_COMB_V1 = (
+    "Use the records below to answer the question. "
+    "Abstain only if the memory contains nothing relevant; never abstain on preference. "
+    "If any relevant fact or addend is found, answer with it. "
+    "Before answering: (1) list every matching item with session id and date; "
+    "do not stop after the first; (2) for time questions, list dated events "
+    "(header ISO date and in-text relative phrase) and compute against Current date. "
+    "If nothing relevant is present, reply exactly: "
+    + ABSTAIN_TEXT
+    + "\nReply in this format:\n"
+    "REASONING: <lists and arithmetic>\n"
+    "ANSWER: <short answer>\n"
+    "EVIDENCE: <comma-separated record ids or none>"
+)
+
+# JSON extract then our code (S12-JSON). Model must not do the arithmetic in prose.
+INSTR_JSON_CALC_V1 = (
+    "Extract the facts needed for the answer from the records. "
+    "Do not compute the final numeric or date-difference answer yourself. "
+    "Output a JSON object only (no prose before or after) with this schema:\n"
+    '{"op":"sum"|"date_diff_days","items":[{"amount":number|null,"date":"YYYY-MM-DD"|null,'
+    '"session":string|null,"text":string}],"question_date":"YYYY-MM-DD"|null}\n'
+    "Use op=sum for totals/counts of amounts; use op=date_diff_days when the answer is a "
+    "day/week/month span (put the earlier and later dates in items, and question_date if needed). "
+    "Abstain only if nothing relevant is in memory: then output "
+    '{"op":"abstain","items":[],"question_date":null}. '
+    "Never abstain on preference questions."
+)
+
+# Chain-of-Note + no-illegal-abs on short saved context (S12-CON).
+INSTR_CON_NOABS_V1 = (
+    "Step 1: for each record, write one line 'NOTE <id>: <relevant information for the question, or irrelevant>'.\n"
+    "Step 2: reason over the notes, paying attention to dates and updates.\n"
+    "Step 3: reply in this format:\nANSWER: <short answer>\nEVIDENCE: <ids or none>\n"
+    "Abstain only if the memory contains nothing relevant; never abstain on preference. "
+    "If nothing relevant is present, ANSWER must be exactly: " + ABSTAIN_TEXT
+)
+
 INSTR_COT_V1 = INSTR_DIRECT_V1.replace(
     "Reply in this format:",
     "First think step by step about the relevant records and dates. Then reply in this format:",
@@ -193,6 +301,15 @@ PROMPT_VERSIONS = {
         "SYSTEM_READER_V1",
         "INSTR_DIRECT_V1",
         "INSTR_ABS_SOFT_V1",
+        "INSTR_ABS_HARD_V1",
+        "INSTR_ENUM_V1",
+        "INSTR_TEMPORAL_NOABS_V1",
+        "INSTR_AGG_NOABS_V1",
+        "INSTR_KU_NOABS_V1",
+        "INSTR_PREF_NOABS_V1",
+        "INSTR_COMB_V1",
+        "INSTR_JSON_CALC_V1",
+        "INSTR_CON_NOABS_V1",
         "INSTR_COT_V1",
         "INSTR_CON_V1",
         "CONFIDENCE_SUFFIX_V1",
@@ -324,21 +441,35 @@ def assemble_memory(
 def instructions_for(methods: dict, *, question_type: str | None = None) -> str:
     answer = methods.get("answer") or "G-DIRECT"
     qtype = (question_type or methods.get("_question_type") or "").lower()
-    if methods.get("abs_soft") or answer == "G-ABS-SOFT":
+    noabs = bool(methods.get("no_illegal_abs") or methods.get("revised_type_prompts"))
+    if methods.get("abs_hard") or answer == "G-ABS-HARD":
+        text = INSTR_ABS_HARD_V1
+    elif methods.get("abs_soft") or answer == "G-ABS-SOFT":
         text = INSTR_ABS_SOFT_V1
+    elif methods.get("json_calc") or answer == "G-JSON-CALC":
+        text = INSTR_JSON_CALC_V1
+    elif methods.get("enum") or answer == "G-ENUM":
+        text = INSTR_ENUM_V1
+    elif methods.get("comb") or answer == "G-COMB":
+        text = INSTR_COMB_V1
+    elif (methods.get("con") or methods.get("read") == "F-CON" or answer == "F-CON") and noabs:
+        text = INSTR_CON_NOABS_V1
     elif methods.get("con") or methods.get("read") == "F-CON" or answer == "F-CON":
         text = INSTR_CON_V1
     elif answer == "G-COT":
         text = INSTR_COT_V1
     elif answer == "G-TEMPORAL":
         temporal_ok = bool(methods.get("temporal_always")) or qtype.startswith("temporal")
-        text = INSTR_TEMPORAL_V1 if temporal_ok else INSTR_DIRECT_V1
+        if temporal_ok:
+            text = INSTR_TEMPORAL_NOABS_V1 if noabs else INSTR_TEMPORAL_V1
+        else:
+            text = INSTR_ABS_SOFT_V1 if noabs else INSTR_DIRECT_V1
     elif answer == "G-AGG":
-        text = INSTR_AGG_V1
+        text = INSTR_AGG_NOABS_V1 if noabs else INSTR_AGG_V1
     elif answer == "G-KU":
-        text = INSTR_KU_V1
+        text = INSTR_KU_NOABS_V1 if noabs else INSTR_KU_V1
     elif answer == "G-PREF":
-        text = INSTR_PREF_V1
+        text = INSTR_PREF_NOABS_V1 if noabs else INSTR_PREF_V1
     else:
         text = INSTR_DIRECT_V1
     if methods.get("verbal") or "G-VERBAL" in str(answer) or answer == "G-CALIB":

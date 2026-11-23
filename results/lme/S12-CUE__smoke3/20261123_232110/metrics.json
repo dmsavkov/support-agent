@@ -1,0 +1,15 @@
+{
+  "n": 3,
+  "n_correct": 3,
+  "n_abstained": 0,
+  "accuracy": 1.0,
+  "real_calls": 0,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": true,
+  "arm": "S12-CUE",
+  "set": "smoke3",
+  "reasoning_max_tokens": null
+}

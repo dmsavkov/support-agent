@@ -1,0 +1,724 @@
+{
+  "a63_list_parse": {
+    "n": 30,
+    "with_ge2_items": 1,
+    "abstained_after_list": 0,
+    "rows": [
+      {
+        "qid": "67e0d0f2",
+        "question_type": "multi-session",
+        "n_list_items": 0,
+        "abstained": true,
+        "correct_new": false,
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "gold": "20"
+      },
+      {
+        "qid": "ba61f0b9",
+        "question_type": "knowledge-update",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "5",
+        "gold": "6"
+      },
+      {
+        "qid": "eace081b",
+        "question_type": "knowledge-update",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "Oahu",
+        "gold": "Oahu"
+      },
+      {
+        "qid": "gpt4_7de946e7",
+        "question_type": "temporal-reasoning",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "skin tag removal",
+        "gold": "Persistent cough"
+      },
+      {
+        "qid": "gpt4_65aabe59",
+        "question_type": "temporal-reasoning",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "smart thermostat",
+        "gold": "Smart thermostat"
+      },
+      {
+        "qid": "gpt4_1e4a8aeb",
+        "question_type": "temporal-reasoning",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "6",
+        "gold": "6 days. 7 days (including the last day) is also acceptable."
+      },
+      {
+        "qid": "71017276",
+        "question_type": "temporal-reasoning",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "4 weeks ago",
+        "gold": "4"
+      },
+      {
+        "qid": "gpt4_468eb063",
+        "question_type": "temporal-reasoning",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "9",
+        "gold": "9 days ago. 10 days (including the last day) is also acceptable."
+      },
+      {
+        "qid": "gpt4_9a159967",
+        "question_type": "temporal-reasoning",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "2",
+        "gold": "United Airlines"
+      },
+      {
+        "qid": "3a704032",
+        "question_type": "multi-session",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "7",
+        "gold": "3"
+      },
+      {
+        "qid": "ef9cf60a",
+        "question_type": "multi-session",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "$200",
+        "gold": "$300"
+      },
+      {
+        "qid": "982b5123",
+        "question_type": "temporal-reasoning",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "0",
+        "gold": "Five months ago"
+      },
+      {
+        "qid": "gpt4_88806d6e",
+        "question_type": "temporal-reasoning",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "I met Mark and Sarah first.",
+        "gold": "Tom"
+      },
+      {
+        "qid": "e4e14d04",
+        "question_type": "temporal-reasoning",
+        "n_list_items": 0,
+        "abstained": true,
+        "correct_new": false,
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "gold": "Two weeks"
+      },
+      {
+        "qid": "59524333",
+        "question_type": "knowledge-update",
+        "n_list_items": 0,
+        "abstained": true,
+        "correct_new": false,
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "gold": "6:00 pm"
+      },
+      {
+        "qid": "gpt4_fe651585_abs",
+        "question_type": "temporal-reasoning",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "Alex",
+        "gold": "The information provided is not enough. You mentioned Alex becoming a parent in January, but you didn't mention anything about Tom."
+      },
+      {
+        "qid": "10e09553",
+        "question_type": "knowledge-update",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "1",
+        "gold": "7"
+      },
+      {
+        "qid": "87f22b4a",
+        "question_type": "multi-session",
+        "n_list_items": 0,
+        "abstained": true,
+        "correct_new": false,
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "gold": "$120"
+      },
+      {
+        "qid": "gpt4_21adecb5",
+        "question_type": "temporal-reasoning",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "6",
+        "gold": "6 months"
+      },
+      {
+        "qid": "32260d93",
+        "question_type": "single-session-preference",
+        "n_list_items": 0,
+        "abstained": true,
+        "correct_new": false,
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms."
+      },
+      {
+        "qid": "5d3d2817",
+        "question_type": "single-session-user",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "senior marketing analyst",
+        "gold": "Marketing specialist at a small startup"
+      },
+      {
+        "qid": "a3838d2b",
+        "question_type": "temporal-reasoning",
+        "n_list_items": 3,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "4",
+        "gold": "4"
+      },
+      {
+        "qid": "5025383b",
+        "question_type": "multi-session",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "2",
+        "gold": "photography and cooking"
+      },
+      {
+        "qid": "gpt4_a56e767c",
+        "question_type": "multi-session",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "4",
+        "gold": "I attended four movie festivals."
+      },
+      {
+        "qid": "c18a7dc8",
+        "question_type": "multi-session",
+        "n_list_items": 0,
+        "abstained": true,
+        "correct_new": false,
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "gold": "7"
+      },
+      {
+        "qid": "d6233ab6",
+        "question_type": "single-session-preference",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "1",
+        "gold": "The user would prefer responses that draw upon their personal experiences and memories, specifically their positive high school experiences such as being part of the debate team and taking advanced placement courses. They would prefer suggestions that highlight the potential benefits of attending the reunion, such as reconnecting with old friends and revisiting favorite subjects like history and economics. The user might not prefer generic or vague responses that do not take into account their individual experiences and interests."
+      },
+      {
+        "qid": "0100672e",
+        "question_type": "multi-session",
+        "n_list_items": 0,
+        "abstained": true,
+        "correct_new": false,
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "gold": "$12"
+      },
+      {
+        "qid": "gpt4_2d58bcd6",
+        "question_type": "temporal-reasoning",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "The Hate U Give",
+        "gold": "'The Hate U Give'"
+      },
+      {
+        "qid": "18bc8abd",
+        "question_type": "knowledge-update",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "Kansas City Masterpiece BBQ sauce",
+        "gold": "Kansas City Masterpiece"
+      },
+      {
+        "qid": "29f2956b",
+        "question_type": "single-session-user",
+        "n_list_items": 0,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "30 minutes",
+        "gold": "30 minutes"
+      }
+    ]
+  },
+  "a62_timeline_parse": {
+    "n": 30,
+    "with_arith_cue": 11,
+    "wrong_with_arith": 2,
+    "rows": [
+      {
+        "qid": "67e0d0f2",
+        "question_type": "multi-session",
+        "has_arith_cue": false,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "12",
+        "gold": "20"
+      },
+      {
+        "qid": "ba61f0b9",
+        "question_type": "knowledge-update",
+        "has_arith_cue": false,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "5 women",
+        "gold": "6"
+      },
+      {
+        "qid": "eace081b",
+        "question_type": "knowledge-update",
+        "has_arith_cue": false,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "Oahu",
+        "gold": "Oahu"
+      },
+      {
+        "qid": "gpt4_7de946e7",
+        "question_type": "temporal-reasoning",
+        "has_arith_cue": true,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "The persistent cough.",
+        "gold": "Persistent cough"
+      },
+      {
+        "qid": "gpt4_65aabe59",
+        "question_type": "temporal-reasoning",
+        "has_arith_cue": true,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "The smart thermostat was set up first.",
+        "gold": "Smart thermostat"
+      },
+      {
+        "qid": "gpt4_1e4a8aeb",
+        "question_type": "temporal-reasoning",
+        "has_arith_cue": true,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "6 days",
+        "gold": "6 days. 7 days (including the last day) is also acceptable."
+      },
+      {
+        "qid": "71017276",
+        "question_type": "temporal-reasoning",
+        "has_arith_cue": true,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "4 weeks ago",
+        "gold": "4"
+      },
+      {
+        "qid": "gpt4_468eb063",
+        "question_type": "temporal-reasoning",
+        "has_arith_cue": true,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "9 days ago",
+        "gold": "9 days ago. 10 days (including the last day) is also acceptable."
+      },
+      {
+        "qid": "gpt4_9a159967",
+        "question_type": "temporal-reasoning",
+        "has_arith_cue": true,
+        "abstained": true,
+        "correct_new": false,
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "gold": "United Airlines"
+      },
+      {
+        "qid": "3a704032",
+        "question_type": "multi-session",
+        "has_arith_cue": false,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "1",
+        "gold": "3"
+      },
+      {
+        "qid": "ef9cf60a",
+        "question_type": "multi-session",
+        "has_arith_cue": false,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "$200",
+        "gold": "$300"
+      },
+      {
+        "qid": "982b5123",
+        "question_type": "temporal-reasoning",
+        "has_arith_cue": true,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "5 months ago",
+        "gold": "Five months ago"
+      },
+      {
+        "qid": "gpt4_88806d6e",
+        "question_type": "temporal-reasoning",
+        "has_arith_cue": true,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "Tom",
+        "gold": "Tom"
+      },
+      {
+        "qid": "e4e14d04",
+        "question_type": "temporal-reasoning",
+        "has_arith_cue": true,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "You had been a member of 'Book Lovers Unite' for three weeks when you attended the meetup.",
+        "gold": "Two weeks"
+      },
+      {
+        "qid": "59524333",
+        "question_type": "knowledge-update",
+        "has_arith_cue": false,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "6:00 pm",
+        "gold": "6:00 pm"
+      },
+      {
+        "qid": "gpt4_fe651585_abs",
+        "question_type": "temporal-reasoning",
+        "has_arith_cue": false,
+        "abstained": true,
+        "correct_new": true,
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "gold": "The information provided is not enough. You mentioned Alex becoming a parent in January, but you didn't mention anything about Tom."
+      },
+      {
+        "qid": "10e09553",
+        "question_type": "knowledge-update",
+        "has_arith_cue": false,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "7 largemouth bass",
+        "gold": "7"
+      },
+      {
+        "qid": "87f22b4a",
+        "question_type": "multi-session",
+        "has_arith_cue": false,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "You have sold 40 dozen eggs at $3 per dozen, totaling $120.",
+        "gold": "$120"
+      },
+      {
+        "qid": "gpt4_21adecb5",
+        "question_type": "temporal-reasoning",
+        "has_arith_cue": true,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "6 months",
+        "gold": "6 months"
+      },
+      {
+        "qid": "32260d93",
+        "question_type": "single-session-preference",
+        "has_arith_cue": false,
+        "abstained": true,
+        "correct_new": false,
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms."
+      },
+      {
+        "qid": "5d3d2817",
+        "question_type": "single-session-user",
+        "has_arith_cue": false,
+        "abstained": true,
+        "correct_new": false,
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "gold": "Marketing specialist at a small startup"
+      },
+      {
+        "qid": "a3838d2b",
+        "question_type": "temporal-reasoning",
+        "has_arith_cue": false,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "0",
+        "gold": "4"
+      },
+      {
+        "qid": "5025383b",
+        "question_type": "multi-session",
+        "has_arith_cue": false,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "Cooking and networking",
+        "gold": "photography and cooking"
+      },
+      {
+        "qid": "gpt4_a56e767c",
+        "question_type": "multi-session",
+        "has_arith_cue": false,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "2",
+        "gold": "I attended four movie festivals."
+      },
+      {
+        "qid": "c18a7dc8",
+        "question_type": "multi-session",
+        "has_arith_cue": false,
+        "abstained": false,
+        "correct_new": false,
+        "answer": "2 years",
+        "gold": "7"
+      },
+      {
+        "qid": "d6233ab6",
+        "question_type": "single-session-preference",
+        "has_arith_cue": false,
+        "abstained": true,
+        "correct_new": false,
+        "answer": "I don't have enough information in our past conversations to answer this.",
+        "gold": "The user would prefer responses that draw upon their personal experiences and memories, specifically their positive high school experiences such as being part of the debate team and taking advanced placement courses. They would prefer suggestions that highlight the potential benefits of attending the reunion, such as reconnecting with old friends and revisiting favorite subjects like history and economics. The user might not prefer generic or vague responses that do not take into account their individual experiences and interests."
+      },
+      {
+        "qid": "0100672e",
+        "question_type": "multi-session",
+        "has_arith_cue": false,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "$12 per coffee mug",
+        "gold": "$12"
+      },
+      {
+        "qid": "gpt4_2d58bcd6",
+        "question_type": "temporal-reasoning",
+        "has_arith_cue": true,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "The Hate U Give",
+        "gold": "'The Hate U Give'"
+      },
+      {
+        "qid": "18bc8abd",
+        "question_type": "knowledge-update",
+        "has_arith_cue": false,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "Kansas City Masterpiece BBQ sauce",
+        "gold": "Kansas City Masterpiece"
+      },
+      {
+        "qid": "29f2956b",
+        "question_type": "single-session-user",
+        "has_arith_cue": false,
+        "abstained": false,
+        "correct_new": true,
+        "answer": "30 minutes",
+        "gold": "30 minutes"
+      }
+    ]
+  },
+  "synthetic_routing": {
+    "n": 30,
+    "correct": 15,
+    "accuracy": 0.5,
+    "a72_rescored": {
+      "n": 30,
+      "correct": 11,
+      "accuracy": 0.36666666666666664
+    },
+    "delta_vs_a72": 4,
+    "detail": [
+      {
+        "qid": "67e0d0f2",
+        "src": "A63",
+        "correct_new": false
+      },
+      {
+        "qid": "ba61f0b9",
+        "src": "A72",
+        "correct_new": false
+      },
+      {
+        "qid": "eace081b",
+        "src": "A72",
+        "correct_new": true
+      },
+      {
+        "qid": "gpt4_7de946e7",
+        "src": "A62",
+        "correct_new": true
+      },
+      {
+        "qid": "gpt4_65aabe59",
+        "src": "A62",
+        "correct_new": true
+      },
+      {
+        "qid": "gpt4_1e4a8aeb",
+        "src": "A62",
+        "correct_new": true
+      },
+      {
+        "qid": "71017276",
+        "src": "A62",
+        "correct_new": true
+      },
+      {
+        "qid": "gpt4_468eb063",
+        "src": "A62",
+        "correct_new": true
+      },
+      {
+        "qid": "gpt4_9a159967",
+        "src": "A62",
+        "correct_new": false
+      },
+      {
+        "qid": "3a704032",
+        "src": "A63",
+        "correct_new": false
+      },
+      {
+        "qid": "ef9cf60a",
+        "src": "A63",
+        "correct_new": false
+      },
+      {
+        "qid": "982b5123",
+        "src": "A62",
+        "correct_new": true
+      },
+      {
+        "qid": "gpt4_88806d6e",
+        "src": "A62",
+        "correct_new": true
+      },
+      {
+        "qid": "e4e14d04",
+        "src": "A62",
+        "correct_new": false
+      },
+      {
+        "qid": "59524333",
+        "src": "A72",
+        "correct_new": true
+      },
+      {
+        "qid": "gpt4_fe651585_abs",
+        "src": "A62",
+        "correct_new": true
+      },
+      {
+        "qid": "10e09553",
+        "src": "A72",
+        "correct_new": false
+      },
+      {
+        "qid": "87f22b4a",
+        "src": "A63",
+        "correct_new": false
+      },
+      {
+        "qid": "gpt4_21adecb5",
+        "src": "A62",
+        "correct_new": true
+      },
+      {
+        "qid": "32260d93",
+        "src": "A72",
+        "correct_new": false
+      },
+      {
+        "qid": "5d3d2817",
+        "src": "A72",
+        "correct_new": false
+      },
+      {
+        "qid": "a3838d2b",
+        "src": "A62",
+        "correct_new": false
+      },
+      {
+        "qid": "5025383b",
+        "src": "A63",
+        "correct_new": false
+      },
+      {
+        "qid": "gpt4_a56e767c",
+        "src": "A63",
+        "correct_new": true
+      },
+      {
+        "qid": "c18a7dc8",
+        "src": "A63",
+        "correct_new": false
+      },
+      {
+        "qid": "d6233ab6",
+        "src": "A72",
+        "correct_new": false
+      },
+      {
+        "qid": "0100672e",
+        "src": "A63",
+        "correct_new": false
+      },
+      {
+        "qid": "gpt4_2d58bcd6",
+        "src": "A62",
+        "correct_new": true
+      },
+      {
+        "qid": "18bc8abd",
+        "src": "A72",
+        "correct_new": true
+      },
+      {
+        "qid": "29f2956b",
+        "src": "A72",
+        "correct_new": true
+      }
+    ]
+  },
+  "pins": {
+    "A62": "A62/20261105_153352",
+    "A63": "A63/20261105_153805",
+    "A72": "A72/20261106_100918"
+  }
+}

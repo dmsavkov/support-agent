@@ -1,0 +1,9 @@
+{
+  "source": "spec/stages/s12-reader-abs/artifacts/gold-pack-status.jsonl",
+  "counts": {
+    "ALL": 730,
+    "PARTIAL": 109,
+    "ABSENT": 71
+  },
+  "n": 910
+}

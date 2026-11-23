@@ -1,0 +1,39 @@
+# fix_plan — s12-reader-fix
+
+Deviations from `plan.md` (recorded before acting) and audit issue verdicts (CONFIRMED / REFUTED + evidence).
+Where this file and `plan.md` disagree, this file wins.
+
+## Open items
+| ID | date | what | why / evidence | status |
+|---|---|---|---|---|
+| OP-PREP | 2026-11-23 | S0 prep gate (prompts, reasoning enable, replay CLI, JSON-CALC, plants, approvals, rescore import) | checks/prep-gate.json GREEN; 20 tests pass | done |
+| OP-QUOTA | 2026-11-23 | Wait for UTC 2026-11-24 reset before S2 real calls | Day-3 ledger 710/1000; timer s12-quota-reset-s2 | open |
+| OP-S1 | 2026-11-23 | 0-call A62/A63/synthetic routing analysis | checks/zero-call-analysis.json (synthetic +4 vs A72) | done |
+| OP-S2 | 2026-11-24 | smoke3 real + mechanics audit | after reset + S0/S1 | open |
+
+## Deviations
+| ID | date | what | why / evidence | status |
+|---|---|---|---|---|
+| D1 | 2026-11-23 | Reuse s12-reader-abs Part A code/artifacts; re-home checks into this stage | Brief Part A already landed in sibling stage; avoid double-implement | done (plan SPEC-CHANGE-1) |
+| D2 | 2026-11-23 | Defer all S2+ real calls to UTC 2026-11-24 | 710/1000 today; Day-1 plan ~512–546 needs fresh day + 150 reserve | open (waiting) |
+| D3 | 2026-11-23 | Replay-only A71/A53 (instruction overlay), not retrieve YAMLs | Saved-context constraint A4; A71.yaml retrieves | done (plan SPEC-CHANGE-4) |
+| D4 | 2026-11-23 | smoke3/debug8 contexts from A72 val40 pin `20261101_163235` | Those qids are not in hard30 pin; missing-context gate fired correctly on wrong pin | done |
+
+## Approvals
+| ID | date | what | why / evidence | status |
+|---|---|---|---|---|
+| AP1 | 2026-11-23 | Soft-cap exceed allowed for UTC 2026-11-24 and 2026-11-25 up to hard 1000 | Brief A10 / Day-1~546 + Day-2~405; entries in `approvals.json` | done |
+
+## Audit verdicts
+| ID | date | what | why / evidence | status |
+|---|---|---|---|---|
+| — | — | (none yet) | — | — |
+
+## SPEC-CHANGE
+| ID | date | what | why / evidence | status |
+|---|---|---|---|---|
+| SC1 | 2026-11-23 | Reuse s12-reader-abs Part A; local copies of checks | sibling already shipped A1–A4 | accepted (plan default) |
+| SC2 | 2026-11-23 | ERNIE follow-up = prior evidence only, not scored here | brief non-goals | accepted |
+| SC3 | 2026-11-23 | Reasoning enable path + max_tokens 800 | brief OPEN 4; harness currently forces off | accepted (plan default) |
+| SC4 | 2026-11-23 | Replay-only routing for A71/A53 | A4 saved context | accepted |
+| SC5 | 2026-11-23 | Real Day-1 starts 2026-11-24 UTC | budget leftover insufficient | accepted |

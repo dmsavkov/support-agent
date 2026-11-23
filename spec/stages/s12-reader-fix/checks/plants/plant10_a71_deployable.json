@@ -1,0 +1,6 @@
+{
+  "plant": 10,
+  "arm": "S12-A71",
+  "column": "deployable_methods",
+  "severity": "BLOCKING \u2014 A71 is ORACLE only"
+}

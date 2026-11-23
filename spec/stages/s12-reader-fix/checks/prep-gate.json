@@ -1,0 +1,29 @@
+{
+  "stage": "s12-reader-fix",
+  "step": "S0",
+  "utc": "2026-11-23T23:20:00Z",
+  "tests": {
+    "test_s12_reader_abs.py": "pass",
+    "test_s12_reader_fix.py": "pass",
+    "n_passed": 20
+  },
+  "artifacts": {
+    "mini-set": "artifacts/mini-set.json",
+    "noisy-qids": "artifacts/noisy-qids.json",
+    "abstention-rescore": "checks/abstention-rescore.json",
+    "gold-pack-summary": "artifacts/gold-pack-status-summary.json",
+    "zero-call-analysis": "checks/zero-call-analysis.json",
+    "plants": "checks/plants/manifest.json"
+  },
+  "approvals": ["2026-11-24", "2026-11-25"],
+  "fake_identity_smoke3": {
+    "arm": "S12-CUR",
+    "context_pin": "results/lme/A72/20261101_163235",
+    "n": 3,
+    "answer_match": "3/3",
+    "missing_context": 0
+  },
+  "real_calls_blocked_until": "2026-11-24T00:00:00Z",
+  "reason": "UTC day 2026-11-23 ledger 710/1000; Day-1 plan needs fresh 1000 + 150 reserve",
+  "status": "GREEN_for_S1_done_S2_after_reset"
+}
