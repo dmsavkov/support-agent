@@ -21,15 +21,13 @@ def _row(pin) -> dict:
         raise SystemExit(f"{pin.run_rel}: mode={man.get('mode')} (need real)")
     if man.get("status") != "success":
         raise SystemExit(f"{pin.run_rel}: status={man.get('status')}")
-    n_calls = sum(1 for _ in open(run / "calls.jsonl"))
+    # Prefer metrics/manifest real_calls (not calls.jsonl line count — retries inflate it).
+    n_calls = met.get("real_calls")
+    if n_calls is None:
+        n_calls = man.get("real_calls")
+    if n_calls is None:
+        n_calls = sum(1 for _ in open(run / "calls.jsonl"))
     cfg_path = run / "config.yaml"
-    reader = judge = None
-    if cfg_path.exists():
-        text = cfg_path.read_text()
-        for line in text.splitlines():
-            if line.strip().startswith("model:") and reader is None and "reader" in text[: text.index(line) + 1]:
-                pass  # fall through — parse simply below
-    # Prefer metrics / manifest fields when present; else skim config.yaml
     reader = man.get("reader_model")
     judge = man.get("judge_model")
     if cfg_path.exists() and (not reader or not judge):
@@ -48,7 +46,7 @@ def _row(pin) -> dict:
         "n_correct": met["n_correct"],
         "n": met["n"],
         "accuracy": met["accuracy"],
-        "real_calls": n_calls,
+        "real_calls": int(n_calls),
         "reader_model": reader,
         "judge_model": judge,
     }
@@ -67,11 +65,14 @@ def main() -> int:
         )
     dest = ROOT / "spec/stages/s11-m-eval/checks/accuracy-table-m-union61.json"
     prev = json.loads(dest.read_text()) if dest.exists() else {}
+    note = (
+        "Real-only m_union61 pins (validity caveat #1: never fake siblings). "
+        "real_calls from metrics.json (not calls.jsonl line count)."
+    )
+    if deferred:
+        note += " Deferred: " + ", ".join(d["arch"] for d in deferred) + "."
     out = {
-        "note": prev.get(
-            "note",
-            "Real-only m_union61 pins (validity caveat #1: never fake siblings).",
-        ),
+        "note": note,
         "set": "m_union61",
         "rows": rows,
         "deferred": deferred,

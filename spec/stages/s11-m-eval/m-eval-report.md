@@ -1,6 +1,6 @@
 # m-eval-report — s11-m-eval
 
-**Status:** Day-3 complete (A74 + S6 + Tier B). Trajectory close audit next.  
+**Status:** closed for scored work. Trajectory **ADJUST** → hygiene applied (`audits/2026-11-23-audit-trajectory-close.md`). No further OpenRouter spend planned.  
 **Pins:** real folders only (`checks/accuracy-table-m-union61.json`). Fake siblings exist and must not be scored.  
 **UTC spend:** ≈431 (2026-11-21) + 789 (2026-11-22) + Day-3 ledger **710**/1000; soft ≤800/day; `LME_ALLOW_PAID=0`.
 
@@ -114,4 +114,5 @@ Expensive native write on M is either **too fragile on free VL** (A59) or **pars
 
 ## Open / next
 
-1. Trajectory close audit (`audits/TRAJECTORY-CLOSE-HANDOFF.md`); freeze this report after verdict.
+1. Reader-replay stage: freeze A72-M pin `results/lme/A72__m_union61/20261121_204850`.
+2. Optional later: light-code A74/Tier B unique losses (not required for Vision 2).

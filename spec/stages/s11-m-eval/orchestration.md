@@ -135,6 +135,9 @@ round > 3 → stop → human (attach all reports)
 - **Check against:** the four Vision questions are answerable from the report alone; Done test; no overclaim of `pre` as native, or of smoke1 as a 61-question result; spend vs value; recommendations follow from the counts.
 - **Verdict:** CONTINUE / ADJUST / STEP BACK.
 
+**Re-check trigger (from 2026-11-23 close):** after hygiene pass committed (done); or immediately if anyone proposes another `pre` union61 / native expensive 61-q / “newest folder” accuracy claim. No further trajectory audit unless Day-3 call totals cannot be reconciled to ≤1000 or a fake folder is cited as a pin.
+
+
 ## 6. Handoff template (filled)
 ```
 Agent: audit-base

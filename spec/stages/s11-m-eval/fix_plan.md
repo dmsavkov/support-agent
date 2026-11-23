@@ -35,7 +35,7 @@ Where this file and `plan.md` disagree, this file wins.
 | AV-M-r1-#5 | 2026-11-21 | CONFIRMED plant 5 caught (expected) | A59 vs A59-pre mislabel | done |
 | AV-M-r1-#6 | 2026-11-21 | CONFIRMED NOTE: real smoke3 infra-clean | A72/A82 contexts+raw OK | done |
 | AV-M-r1-#7 | 2026-11-21 | CONFIRMED MINOR handoff sha drift | next handoff cites run git_shas | done |
-| AV-M-r1-#8 | 2026-11-21 | CONFIRMED NOTE ARCHITECTURE 950 | defer to Log/Close (SC3) | open |
+| AV-M-r1-#8 | 2026-11-21 | CONFIRMED NOTE ARCHITECTURE 950 | Log/Close: ARCHITECTURE hard cap → 1000 | done |
 | A7-tag | 2026-11-21 | Ambiguity: “tagged s11” | process ownership in fix_plan/budget notes; ledger stays `{day,count}` (no field invent) | done |
 | A4-ctx | 2026-11-21 | Ambiguity: packed context = prompts.md + reader_raw | accepted for smoke3; matches plan | done |
 
@@ -132,3 +132,12 @@ Where this file and `plan.md` disagree, this file wins.
 | 2026-11-23 04:25 | S6: A61-pre m_debug8 real 5/8 (=A72); NO_SCALE. writer_parse_fail=5. Budget 133. Next A59-pre. |
 | 2026-11-23 05:40 | S6: A59-pre m_debug8 real 5/8 (=A72); NO_SCALE. 84 calls. Budget 217. Both pre arms no-scale. Next Tier B leftover. |
 | 2026-11-23 08:50 | Day-3 done: A74 34/61; pre NO_SCALE (both 5/8); Tier B A78 32 / A50 31 / A76 30. Budget 710. Pins+report updated; launching trajectory close. |
+
+| AT-close-#1 | 2026-11-23 | CONFIRMED MAJOR stale pin note / wrong real_calls | regenerated pins from metrics; note cleared; A30=122 A78=175 A76=122 | done |
+| AT-close-#2 | 2026-11-23 | CONFIRMED MAJOR Day-3 missing from budget-by-manifest | appended day_2026_11_23 sum=710 = ledger | done |
+| AT-close-#3 | 2026-11-23 | CONFIRMED MAJOR Day-2/3 validity coverage gap | executor attestation: all non-Day-1 pins mode=real, proxies=[], n=61, prompts.md present, metrics match; optional second validity deferred | done (caveat kept) |
+| AT-close-#4 | 2026-11-23 | CONFIRMED MINOR EXPERIMENTS/ARCHITECTURE | EXPERIMENTS retitled; ARCHITECTURE hard cap 1000; AV-M-r1-#8 done | done |
+| AT-close-#5 | 2026-11-23 | NOTE cards omit Day-3 arms | accept; Vision 2 uses A72/A82 deep + hard30 screen only | accepted |
+| AT-close-#6 | 2026-11-23 | NOTE assumptions under strain | pre NO_SCALE; n=61 noisy; hard30-screen for A82/A75/A81; parse dirt on pre | accepted |
+| 2026-11-23 08:56 | Trajectory close ADJUST (bc-12d398dd). Hygiene pass applied; no more scored runs. |
+

@@ -1,5 +1,5 @@
 {
-  "note": "Pinned REAL m_union61 runs only. Fake siblings must never enter accuracy tables (validity audit #1). A74 pending next UTC day.",
+  "note": "Real-only m_union61 pins (validity caveat #1: never fake siblings). real_calls from metrics.json (not calls.jsonl line count).",
   "set": "m_union61",
   "rows": [
     {
@@ -141,7 +141,7 @@
       "n_correct": 30,
       "n": 61,
       "accuracy": 0.4918032786885246,
-      "real_calls": 130,
+      "real_calls": 122,
       "reader_model": "nvidia/nemotron-3.5-super-vl:free",
       "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
     },
@@ -180,7 +180,7 @@
       "n_correct": 32,
       "n": 61,
       "accuracy": 0.5245901639344263,
-      "real_calls": 183,
+      "real_calls": 175,
       "reader_model": "nvidia/nemotron-3.5-super-vl:free",
       "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
     },
@@ -193,7 +193,7 @@
       "n_correct": 30,
       "n": 61,
       "accuracy": 0.4918032786885246,
-      "real_calls": 183,
+      "real_calls": 122,
       "reader_model": "nvidia/nemotron-3.5-super-vl:free",
       "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free"
     }

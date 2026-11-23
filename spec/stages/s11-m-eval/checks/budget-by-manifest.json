@@ -243,5 +243,85 @@
         "path": "results/lme/A47__m_smoke3/20261122_001659"
       }
     ]
+  },
+  "day_2026_11_23": {
+    "sum_real_calls": 710,
+    "n_runs": 12,
+    "ledger_count": 710,
+    "runs": [
+      {
+        "arch": "A74__m_union61",
+        "ts": "20261123_004209",
+        "calls": 69,
+        "path": "results/lme/A74__m_union61/20261123_004209"
+      },
+      {
+        "arch": "A61-pre__m_debug8",
+        "ts": "20261123_005807",
+        "calls": 64,
+        "path": "results/lme/A61-pre__m_debug8/20261123_005807"
+      },
+      {
+        "arch": "A59-pre__m_debug8",
+        "ts": "20261123_013357",
+        "calls": 84,
+        "path": "results/lme/A59-pre__m_debug8/20261123_013357"
+      },
+      {
+        "arch": "A50__m_smoke3",
+        "ts": "20261123_031310",
+        "calls": 6,
+        "path": "results/lme/A50__m_smoke3/20261123_031310"
+      },
+      {
+        "arch": "A50__m_debug8",
+        "ts": "20261123_031422",
+        "calls": 16,
+        "path": "results/lme/A50__m_debug8/20261123_031422"
+      },
+      {
+        "arch": "A50__m_union61",
+        "ts": "20261123_031538",
+        "calls": 122,
+        "path": "results/lme/A50__m_union61/20261123_031538"
+      },
+      {
+        "arch": "A78__m_smoke3",
+        "ts": "20261123_032457",
+        "calls": 9,
+        "path": "results/lme/A78__m_smoke3/20261123_032457"
+      },
+      {
+        "arch": "A78__m_debug8",
+        "ts": "20261123_032536",
+        "calls": 21,
+        "path": "results/lme/A78__m_debug8/20261123_032536"
+      },
+      {
+        "arch": "A78__m_union61",
+        "ts": "20261123_032719",
+        "calls": 175,
+        "path": "results/lme/A78__m_union61/20261123_032719"
+      },
+      {
+        "arch": "A76__m_smoke3",
+        "ts": "20261123_035910",
+        "calls": 6,
+        "path": "results/lme/A76__m_smoke3/20261123_035910"
+      },
+      {
+        "arch": "A76__m_debug8",
+        "ts": "20261123_035938",
+        "calls": 16,
+        "path": "results/lme/A76__m_debug8/20261123_035938"
+      },
+      {
+        "arch": "A76__m_union61",
+        "ts": "20261123_051941",
+        "calls": 122,
+        "path": "results/lme/A76__m_union61/20261123_051941"
+      }
+    ],
+    "note": "Real runs with folder prefix 20261123_; compare sum to ledger_count"
   }
 }
