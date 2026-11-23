@@ -1,8 +1,8 @@
 # m-eval-report — s11-m-eval
 
-**Status:** draft through Day-2 Tier A + S7 wave1 coding. **Incomplete:** A74 `m_union61` real (budget reserve), S6 `pre` debug8 / Tier B reals, trajectory close audit.  
+**Status:** Day-3 A74 + S6 `pre` debug8 done; Tier B in progress; trajectory close pending.  
 **Pins:** real folders only (`checks/accuracy-table-m-union61.json`). Fake siblings exist and must not be scored.  
-**UTC spend:** day folders sum ≈431 (2026-11-21) + ledger 789 (2026-11-22); soft plan ≤800/day, hard 1000; `LME_ALLOW_PAID=0`.
+**UTC spend:** ≈431 (2026-11-21) + 789 (2026-11-22) + Day-3 after A74/S6 **217** (before Tier B); soft ≤800/day, hard 1000; `LME_ALLOW_PAID=0`.
 
 ---
 
@@ -12,9 +12,9 @@
 
 2. **Did ASM/retrieval rise on M?** **Yes on the A72 hard30-id screen.** S wave1: ASM **5/14** fails (36%). M deep codes on the same 30-id slice: ASM **11/16** fails (69%). Full M A72 (all 61): ASM **14/25**. A82 M: **17/26**. Example below. Question-level and arm-level kept apart (`checks/s-vs-m-a72-hard30-categories.json`).
 
-3. **Expensive / `pre` cost.** Native A61 smoke1 **56 calls** (est ~55), parse stubs → **no native scale**. Native A59 smoke1 **failed** twice (empty/refused on free VL). **A59-pre** smoke1 **11 calls**, correct; **A18-pre** smoke1 **69 calls**, correct. EVREC@P=50 on `m_union61`: any-gold **0.967**, all-gold **0.934** (pass). **`pre` debug8 reals not yet run** (S6; waiting day reset after A74).
+3. **Expensive / `pre` cost.** Native A61 smoke1 **56 calls**, parse stubs → **no native scale**. Native A59 smoke1 **failed** twice. **A59-pre** smoke1 **11** / **A18-pre** smoke1 **69** correct. EVREC@P=50: any **0.967** / all **0.934**. S6 debug8: **A61-pre 5/8** (64 calls) and **A59-pre 5/8** (84 calls) — both **tie A72 5/8 → NO_SCALE** (`checks/s6-pre-debug8-scale.json`). No `pre` union61.
 
-4. **Carry forward / dead / later.** Carry: **A72** (frozen baseline), **A62** (top M pin), **A64/A05/A47/A82** (competitive). Screen-only S for A82/A75/A81 (no S val40). Dead for this window: **native A59** (route failure); **native A61 scale** (parse/empty stubs). Built for later: A61 native path, A22 (deferred), A77 (deferred), full native expensive 61. **`pre` family** still pending debug8 gate before any scale claim.
+4. **Carry forward / dead / later.** Carry: **A72**, **A62**, **A64/A05/A47/A82**. Screen-only S for A82/A75/A81. Dead this window: **native A59**, **native A61 scale**, **`pre` scale** (debug8 did not beat A72). Built for later: native writer fixes, A22/A77. A74 landed **34/61** (mid pack). Tier B A50/A78/A76 filling leftover.
 
 ---
 
@@ -32,10 +32,10 @@
 | A82 | `…/20261122_000607` | 35/61 | 0.574 | 69 |
 | A48 | `…/20261122_015530` | 34/61 | 0.557 | 69 |
 | A81 | `…/20261121_225445` | 34/61 | 0.557 | 69 |
+| A74 | `…/20261123_004209` | 34/61 | 0.557 | 69 |
 | A75 | `…/20261121_224720` | 33/61 | 0.541 | 69 |
 | A30 | `…/20261122_022725` | 30/61 | 0.492 | 122 |
 | A63 | `…/20261122_021325` | 26/61 | 0.426 | 69 |
-| A74 | — | deferred | — | fake ready |
 
 Reader/judge: free nemotron VL / Ultra; A72-M reader frozen to S A72 prompts. Batch judge 8. Packed `prompts.md` + `reader_raw` present on scored runs (validity audit).
 
@@ -77,7 +77,11 @@ EVREC hybrid on `m_union61` (not an accuracy number): P50 any **0.967** / all **
 | A59 native smoke1 | ~96 | 56 then 18 | **validation_failed** ×2 |
 | A59-pre smoke1 | ~12 | **11** | success |
 | A18-pre smoke1 | ~69 | **69** | success |
-| Day 2026-11-22 ledger | ≤800 soft / 1000 hard | **789** | A74 deferred for reserve ≥150 |
+| A61-pre debug8 | 64 | **64** | 5/8 = A72; NO_SCALE |
+| A59-pre debug8 | 56 fake / 96 est | **84** | 5/8 = A72; NO_SCALE |
+| A74 union61 | 69 | **69** | 34/61 |
+| Day 2026-11-22 ledger | ≤800 soft / 1000 hard | **789** | A74 deferred |
+| Day 2026-11-23 after S6 | — | **217** | before Tier B |
 
 ---
 
@@ -87,7 +91,7 @@ On S, s10 found retrieval near-saturated and the reader as the bottleneck. M mul
 
 Accuracy bands are tight. Claiming “A62 beats A72 on M” from 37 vs 36 is noise. The hard30 screen shows a consistent S→M drop for every arm we can pair — enough to say **M hurts these cheap hybrid readers**, not enough to rank methods finely.
 
-Expensive native write on M is either **too fragile on free VL** (A59) or **parse-dirty** (A61). The `pre` path is the affordable experiment: EVREC ceiling is OK; smoke1 costs match inventory; **debug8 reals are the missing gate** before any “`pre` is usable” claim.
+Expensive native write on M is either **too fragile on free VL** (A59) or **parse-dirty** (A61). The `pre` path cleared cost/EVREC gates but **debug8 did not beat A72** (both 5/8) — same miss pattern as A72 on the three fail ids — so there is no evidence to scale `pre` this window.
 
 ---
 
@@ -99,15 +103,13 @@ Expensive native write on M is either **too fragile on free VL** (A59) or **pars
 | Cheap arms lose ~7–13 pt on hard30 vs S | **Medium-high** | S val40 runs appear for A82/A75/A81 and reverse the story |
 | ASM share of A72 hard30-id failures rose S→M (5/14 → 11/16) | **Medium-high** (small n; different coding waves) | re-code S+M with one taxonomy pass |
 | Native A59/A61 not scalable this window | **High** | free-route stability + parse fix |
-| `pre` usable at scale | **Unset** | debug8 reals finish and beat A72 on same 8 ids |
+| `pre` usable at scale | **Low this window** | a later debug8 (or better writer) beats A72 on the same 8 ids |
 
-**Recommendations:** (1) Finish A74 + S6 after UTC reset. (2) Keep A72 contexts for reader-replay stage. (3) Prefer A62/A64-style hybrids for M pilots; drop A63. (4) Invest in `pre` only after debug8 clear. (5) Do not advertise full-61 S for arms that only have hard30.
+**Recommendations:** (1) Keep A72 contexts for reader-replay. (2) Prefer A62/A64-style hybrids for M pilots; drop A63. (3) Do **not** scale `pre` without a clear debug8 win. (4) Do not advertise full-61 S for hard30-only arms. (5) Finish Tier B leftover then trajectory close.
 
 ---
 
 ## Open / next
 
-1. A74 real `m_union61` (fake `20261122_023747` ready).  
-2. S6: A61-pre / A59-pre debug8 → conditional scale; Tier B A50/A78/A76.  
-3. Optional second-rater / Ultra spot-check ≤40 from leftover.  
-4. Trajectory close audit; freeze this report.
+1. Tier B A50/A78/A76 ladders (in progress).  
+2. Trajectory close audit; freeze this report.
