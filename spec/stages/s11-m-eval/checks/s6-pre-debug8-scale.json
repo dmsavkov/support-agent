@@ -1,0 +1,18 @@
+{
+  "A61-pre": {
+    "run": "results/lme/A61-pre__m_debug8/20261123_005807",
+    "n_correct": 5,
+    "n": 8,
+    "beats_a72": false,
+    "real_calls": 64
+  },
+  "A59-pre": {
+    "run": "results/lme/A59-pre__m_debug8/20261123_013357",
+    "n_correct": 5,
+    "n": 8,
+    "beats_a72": false,
+    "real_calls": 84
+  },
+  "a72_baseline": "5/8",
+  "decision": "NO_SCALE for both pre arms \u2014 do not expand pre to union61"
+}
