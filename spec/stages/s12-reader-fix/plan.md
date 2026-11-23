@@ -6,7 +6,7 @@ Do not start scored mini / hard30 / pool120 OpenRouter runs until S0–S2 gates 
 
 ## Freeze
 - Status: **frozen — execution started 2026-11-23**
-- Start commit: 
+- Start commit: `bec0b8755b90ab0c4fb90fbd22dae5860f5f6c0b`
 - Human confirmation: chat 2026-11-23 (“planned & prepared … proceed to executing”)
 
 ## Diagnosis (checked on branch after master merge, 2026-11-23 ~23:15 UTC)
