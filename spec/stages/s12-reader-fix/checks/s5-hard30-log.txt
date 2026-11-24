@@ -98,3 +98,54 @@ S12-ENUM 29f2956b correct=True abs=False real=2
   "day": "2026-11-24",
   "count": 510
 } =====
+===== START TEMP 2026-11-24T01:17:31Z =====
+S12-TEMP 67e0d0f2 correct=True abs=False real=2
+S12-TEMP ba61f0b9 correct=True abs=False real=2
+S12-TEMP eace081b correct=True abs=False real=2
+S12-TEMP gpt4_7de946e7 correct=True abs=False real=2
+S12-TEMP gpt4_65aabe59 correct=True abs=False real=2
+S12-TEMP gpt4_1e4a8aeb correct=True abs=False real=2
+S12-TEMP 71017276 correct=True abs=False real=2
+S12-TEMP gpt4_468eb063 correct=True abs=False real=2
+S12-TEMP gpt4_9a159967 correct=False abs=True real=1
+S12-TEMP 3a704032 correct=True abs=False real=2
+S12-TEMP ef9cf60a correct=True abs=False real=2
+S12-TEMP 982b5123 correct=True abs=False real=2
+S12-TEMP gpt4_88806d6e correct=True abs=False real=2
+S12-TEMP e4e14d04 correct=True abs=False real=2
+S12-TEMP 59524333 correct=False abs=False real=2
+S12-TEMP gpt4_fe651585_abs correct=True abs=True real=1
+S12-TEMP 10e09553 correct=True abs=False real=2
+S12-TEMP 87f22b4a correct=True abs=False real=2
+S12-TEMP gpt4_21adecb5 correct=True abs=False real=2
+S12-TEMP 32260d93 correct=False abs=True real=1
+S12-TEMP 5d3d2817 correct=False abs=True real=1
+S12-TEMP a3838d2b correct=False abs=False real=2
+S12-TEMP 5025383b correct=False abs=False real=2
+S12-TEMP gpt4_a56e767c correct=False abs=False real=2
+S12-TEMP c18a7dc8 correct=False abs=True real=1
+S12-TEMP d6233ab6 correct=False abs=True real=1
+llm nvidia/nemotron-3-ultra-550b-a55b:free APITimeoutError attempt=1/10; sleep 1s
+S12-TEMP 0100672e correct=True abs=False real=2
+S12-TEMP gpt4_2d58bcd6 correct=True abs=False real=2
+S12-TEMP 18bc8abd correct=True abs=False real=2
+S12-TEMP 29f2956b correct=True abs=False real=2
+{
+  "n": 30,
+  "n_correct": 21,
+  "n_abstained": 6,
+  "accuracy": 0.7,
+  "real_calls": 54,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-TEMP",
+  "set": "hard30",
+  "reasoning_max_tokens": null
+}
+===== DONE TEMP budget={
+  "day": "2026-11-24",
+  "count": 564
+} =====
