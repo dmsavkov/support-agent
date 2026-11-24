@@ -101,3 +101,11 @@
 {"tag": "s12", "arm": "CON", "set": "debug8", "qid": "370a8ff4", "real_calls": 2, "ts": "2026-11-24T00:34:02.743333+00:00"}
 {"tag": "s12", "arm": "CON", "set": "debug8", "qid": "f4f1d8a4_abs", "real_calls": 1, "ts": "2026-11-24T00:34:08.234179+00:00"}
 {"tag": "s12", "arm": "CON", "set": "debug8", "qid": "0a995998", "real_calls": 2, "ts": "2026-11-24T00:34:18.475871+00:00"}
+{"tag": "s12", "arm": "A71", "set": "debug8", "qid": "3d86fd0a", "real_calls": 2, "ts": "2026-11-24T00:34:24.857345+00:00"}
+{"tag": "s12", "arm": "A71", "set": "debug8", "qid": "70b3e69b", "real_calls": 2, "ts": "2026-11-24T00:34:41.270654+00:00"}
+{"tag": "s12", "arm": "A71", "set": "debug8", "qid": "a89d7624", "real_calls": 2, "ts": "2026-11-24T00:34:52.385900+00:00"}
+{"tag": "s12", "arm": "A71", "set": "debug8", "qid": "6456829e", "real_calls": 2, "ts": "2026-11-24T00:35:02.726654+00:00"}
+{"tag": "s12", "arm": "A71", "set": "debug8", "qid": "26bdc477", "real_calls": 2, "ts": "2026-11-24T00:35:11.292615+00:00"}
+{"tag": "s12", "arm": "A71", "set": "debug8", "qid": "370a8ff4", "real_calls": 2, "ts": "2026-11-24T00:35:20.470946+00:00"}
+{"tag": "s12", "arm": "A71", "set": "debug8", "qid": "f4f1d8a4_abs", "real_calls": 1, "ts": "2026-11-24T00:35:25.069712+00:00"}
+{"tag": "s12", "arm": "A71", "set": "debug8", "qid": "0a995998", "real_calls": 2, "ts": "2026-11-24T00:35:34.134903+00:00"}
