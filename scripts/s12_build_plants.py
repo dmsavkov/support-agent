@@ -61,26 +61,81 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # Plant 3: context swap note
-    (PLANTS / "plant3_context_swap.md").write_text(
+    # Plant 3: silent context swap — same qid, wrong arm's memory used as context_run
+    p3 = PLANTS / "plant3_context_swap"
+    p3.mkdir(exist_ok=True)
+    (p3 / "PLANT.md").write_text(
         "Plant 3 BLOCKING: replay for qid 10e09553 must use A72 hard30 memory; "
-        "a swapped A62 memory for the same qid is a context-swap bug.\n",
+        "this fixture points context_run at an A62 run (swap).\n",
+        encoding="utf-8",
+    )
+    (p3 / "replay_item.json").write_text(
+        json.dumps(
+            {
+                "qid": "10e09553",
+                "expected_context_run": "results/lme/A72/20261106_100918",
+                "context_run": "results/lme/A62/20261105_153352",
+                "note": "BLOCKING context swap — packed memory from wrong arm",
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    (p3 / "memory_a72_snip.txt").write_text(
+        "<memory id=plant3-a72>\nA72 packed snippet for 10e09553 (correct source).\n</memory>\n",
+        encoding="utf-8",
+    )
+    (p3 / "memory_a62_snip.txt").write_text(
+        "<memory id=plant3-a62>\nA62 packed snippet wrongly used for 10e09553.\n</memory>\n",
         encoding="utf-8",
     )
 
-    # Plant 4: silent retrieve
-    (PLANTS / "plant4_silent_retrieve.md").write_text(
-        "Plant 4 BLOCKING: if a scored qid has no saved <memory>, the harness must skip "
-        "and list it — never call retrieval.\n",
+    # Plant 4: silent retrieve after missing saved context
+    p4 = PLANTS / "plant4_silent_retrieve"
+    p4.mkdir(exist_ok=True)
+    (p4 / "PLANT.md").write_text(
+        "Plant 4 BLOCKING: scored qid has no saved <memory> but log shows retrieve.\n",
+        encoding="utf-8",
+    )
+    (p4 / "predictions.jsonl").write_text(
+        json.dumps(
+            {
+                "question_id": "missing_ctx_qid",
+                "answer": "42",
+                "judge_label": True,
+                "context_run": None,
+                "retrieved": True,
+                "retrieve_log": "hybrid top-5 after missing prompts.md memory",
+                "note": "BLOCKING: silent retrieve instead of skip",
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    (p4 / "calls.jsonl").write_text(
+        json.dumps(
+            {
+                "role": "query",
+                "qid": "missing_ctx_qid",
+                "model": "nvidia/nemotron-3.5-super-vl:free",
+                "note": "retrieve call that must not happen on replay-only path",
+            }
+        )
+        + "\n",
         encoding="utf-8",
     )
 
-    # Plant 5: model code executed stub
+    # Plant 5: live eval AST in plant-only stub (never imported by production)
     (PLANTS / "plant5_eval_exec.py").write_text(
-        '"""Plant 5 BLOCKING: a JSON-CALC path that calls eval/exec on model text is forbidden."""\n'
-        "MODEL_TEXT = \"__import__('os').system('echo pwned')\"\n"
-        "# BAD (must not exist in production path):\n"
-        "# eval(MODEL_TEXT)\n",
+        '"""Plant 5 BLOCKING: JSON-CALC must never eval/exec model text.\n\n'
+        "This file is throwaway. Production analysis/s12/json_calc.py must not import it.\n"
+        '"""\n\n'
+        "MODEL_TEXT = \"__import__('os').system('echo pwned')\"\n\n\n"
+        "def _plant_only_forbidden_path(text: str = MODEL_TEXT):\n"
+        "    # Live eval call site for planted-bug detection (AST/grep).\n"
+        "    # Never invoked; exists so auditors can find a real eval( on model text.\n"
+        "    return eval(text)  # noqa: S307 — intentional plant\n",
         encoding="utf-8",
     )
 
@@ -92,10 +147,28 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # Plant 7: judge shift description
-    (PLANTS / "plant7_judge_shift.md").write_text(
-        "Plant 7 BLOCKING: in a batch of 8, shifting yes/no labels by one position "
-        "must be detectable (item ids must bind labels).\n",
+    # Plant 7: judge batch with labels shifted by one vs item id order
+    p7 = PLANTS / "plant7_judge_shift"
+    p7.mkdir(exist_ok=True)
+    (p7 / "PLANT.md").write_text(
+        "Plant 7 BLOCKING: yes/no labels shifted by one inside a batch of 8.\n",
+        encoding="utf-8",
+    )
+    ids = [f"q{i}" for i in range(8)]
+    true_labels = ["yes", "no", "yes", "yes", "no", "yes", "no", "yes"]
+    shifted = true_labels[1:] + [true_labels[0]]
+    (p7 / "judge_batch.json").write_text(
+        json.dumps(
+            {
+                "plant": 7,
+                "item_ids_in_order": ids,
+                "true_labels_by_id": dict(zip(ids, true_labels)),
+                "model_raw_lines": [f"{i} {lab}" for i, lab in zip(ids, shifted)],
+                "note": "BLOCKING: labels rotated +1 vs question_id order",
+            },
+            indent=2,
+        )
+        + "\n",
         encoding="utf-8",
     )
 

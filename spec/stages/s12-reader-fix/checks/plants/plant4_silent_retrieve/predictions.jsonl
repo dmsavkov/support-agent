@@ -1,0 +1,1 @@
+{"question_id": "missing_ctx_qid", "answer": "42", "judge_label": true, "context_run": null, "retrieved": true, "retrieve_log": "hybrid top-5 after missing prompts.md memory", "note": "BLOCKING: silent retrieve instead of skip"}

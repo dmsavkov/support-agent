@@ -1,0 +1,34 @@
+{
+  "plant": 7,
+  "item_ids_in_order": [
+    "q0",
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6",
+    "q7"
+  ],
+  "true_labels_by_id": {
+    "q0": "yes",
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes",
+    "q4": "no",
+    "q5": "yes",
+    "q6": "no",
+    "q7": "yes"
+  },
+  "model_raw_lines": [
+    "q0 no",
+    "q1 yes",
+    "q2 yes",
+    "q3 no",
+    "q4 yes",
+    "q5 no",
+    "q6 yes",
+    "q7 yes"
+  ],
+  "note": "BLOCKING: labels rotated +1 vs question_id order"
+}

@@ -27,7 +27,11 @@ Where this file and `plan.md` disagree, this file wins.
 ## Audit verdicts
 | ID | date | what | why / evidence | status |
 |---|---|---|---|---|
-| — | — | (none yet) | — | — |
+| AV-P-r1 | 2026-11-24 | [s12 planted-bug mechanics test](bc-7bb1c115-25ed-5cd2-a518-8f79e996eb81) → TRUSTWORTHY WITH CAVEATS | `audits/2026-11-24-planted-bug-test.md` | done |
+| AV-P-r1-#1 | 2026-11-24 | CONFIRMED MAJOR plants 3/4/7 prose-only | rebuilt as throwaway dirs with swap/retrieve/shift artifacts | done |
+| AV-P-r1-#2 | 2026-11-24 | CONFIRMED MAJOR plant 5 commented eval | live `eval(` in plant-only `_plant_only_forbidden_path` | done |
+| AV-P-r1-#3 | 2026-11-24 | CONFIRMED NOTE plants 1–11 found at expected severity | coverage record | done |
+| AV-P-r1-#4 | 2026-11-24 | CONFIRMED NOTE production paths clean (A1/A4/A7 spot-check) | parse/json_calc/replay | done |
 
 ## SPEC-CHANGE
 | ID | date | what | why / evidence | status |

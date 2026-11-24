@@ -1,0 +1,6 @@
+{
+  "qid": "10e09553",
+  "expected_context_run": "results/lme/A72/20261106_100918",
+  "context_run": "results/lme/A62/20261105_153352",
+  "note": "BLOCKING context swap \u2014 packed memory from wrong arm"
+}

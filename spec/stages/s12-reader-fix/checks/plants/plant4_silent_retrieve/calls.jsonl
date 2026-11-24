@@ -1,0 +1,1 @@
+{"role": "query", "qid": "missing_ctx_qid", "model": "nvidia/nemotron-3.5-super-vl:free", "note": "retrieve call that must not happen on replay-only path"}
