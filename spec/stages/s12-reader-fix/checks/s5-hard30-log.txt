@@ -349,3 +349,62 @@ S12-A71 29f2956b correct=True abs=False real=2
   "day": "2026-11-24",
   "count": 778
 } =====
+resc keys dict_keys(['noisy_qids', 'n_arms', 'arms_with_flips', 'total_flips', 'arms'])
+CUE {'n': 30, 'correct': 14, 'acc': 0.4666666666666667, 'n_strict': 22, 'correct_strict': 11, 'acc_strict': 0.5}
+ENUM {'n': 30, 'correct': 10, 'acc': 0.3333333333333333, 'n_strict': 22, 'correct_strict': 8, 'acc_strict': 0.36363636363636365}
+TEMP {'n': 30, 'correct': 21, 'acc': 0.7, 'n_strict': 22, 'correct_strict': 16, 'acc_strict': 0.7272727272727273}
+COMB {'n': 30, 'correct': 16, 'acc': 0.5333333333333333, 'n_strict': 22, 'correct_strict': 13, 'acc_strict': 0.5909090909090909}
+JSON {'n': 30, 'correct': 6, 'acc': 0.2, 'n_strict': 22, 'correct_strict': 5, 'acc_strict': 0.22727272727272727}
+CON {'n': 30, 'correct': 19, 'acc': 0.6333333333333333, 'n_strict': 22, 'correct_strict': 14, 'acc_strict': 0.6363636363636364}
+A71 {'n': 30, 'correct': 15, 'acc': 0.5, 'n_strict': 22, 'correct_strict': 12, 'acc_strict': 0.5454545454545454}
+wrote s5-hard30-summary.json
+ALL HARD30 DONE 2026-11-24T02:06:17Z
+{
+  "day": "2026-11-24",
+  "count": 778
+}
+S12-A53 67e0d0f2 correct=True abs=False real=2
+S12-A53 ba61f0b9 correct=False abs=False real=2
+S12-A53 eace081b correct=True abs=False real=2
+S12-A53 gpt4_7de946e7 correct=True abs=False real=2
+S12-A53 gpt4_65aabe59 correct=True abs=False real=2
+S12-A53 gpt4_1e4a8aeb correct=True abs=False real=2
+S12-A53 71017276 correct=True abs=False real=2
+S12-A53 gpt4_468eb063 correct=True abs=False real=2
+S12-A53 gpt4_9a159967 correct=False abs=False real=2
+S12-A53 3a704032 correct=False abs=False real=2
+S12-A53 ef9cf60a correct=False abs=False real=2
+S12-A53 982b5123 correct=False abs=True real=1
+S12-A53 gpt4_88806d6e correct=True abs=False real=2
+S12-A53 e4e14d04 correct=True abs=False real=2
+S12-A53 59524333 correct=False abs=False real=2
+S12-A53 gpt4_fe651585_abs correct=False abs=False real=2
+S12-A53 10e09553 correct=True abs=False real=2
+S12-A53 87f22b4a correct=False abs=True real=1
+S12-A53 gpt4_21adecb5 correct=True abs=False real=2
+S12-A53 32260d93 correct=False abs=False real=2
+S12-A53 5d3d2817 correct=False abs=True real=1
+S12-A53 a3838d2b correct=False abs=False real=2
+S12-A53 5025383b correct=False abs=False real=2
+S12-A53 gpt4_a56e767c correct=False abs=False real=2
+S12-A53 c18a7dc8 correct=False abs=True real=1
+S12-A53 d6233ab6 correct=False abs=True real=1
+S12-A53 0100672e correct=True abs=False real=2
+S12-A53 gpt4_2d58bcd6 correct=True abs=False real=2
+S12-A53 18bc8abd correct=True abs=False real=2
+S12-A53 29f2956b correct=True abs=False real=2
+{
+  "n": 30,
+  "n_correct": 15,
+  "n_abstained": 5,
+  "accuracy": 0.5,
+  "real_calls": 55,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-A53",
+  "set": "hard30",
+  "reasoning_max_tokens": null
+}

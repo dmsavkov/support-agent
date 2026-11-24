@@ -1,0 +1,15 @@
+{
+  "n": 30,
+  "n_correct": 15,
+  "n_abstained": 5,
+  "accuracy": 0.5,
+  "real_calls": 55,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-A53",
+  "set": "hard30",
+  "reasoning_max_tokens": null
+}

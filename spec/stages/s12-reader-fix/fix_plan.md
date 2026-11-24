@@ -12,7 +12,8 @@ Where this file and `plan.md` disagree, this file wins.
 | OP-S2 | 2026-11-24 | smoke3 real + mechanics audit | mechanics TRUSTWORTHY WITH CAVEATS; no BLOCKING | done |
 | OP-S3 | 2026-11-24 | debug8 real for S4/S5 configs | done 198 calls; JSON parse 0%; _abs rule:yes | done |
 | OP-S4 | 2026-11-24 | mini abstention test | CUE wins OPEN5 (12/23 OVER-ABS); HARD falsifier fired; REASON-CUE 19/23 | done |
-| OP-S5 | 2026-11-24 | hard30 wave 1 | CUE,ENUM,TEMP,COMB,JSON,CON,A71 | open |
+| OP-S5 | 2026-11-24 | hard30 wave 1 | done; TEMP/CON/COMB survivors; A53 run (+2 strict); budget 833 | done |
+| OP-S6 | 2026-11-25 | pool120 TEMP,CON,COMB | Day-1 leftover 167 < 405+150 | open |
 
 ## Deviations
 | ID | date | what | why / evidence | status |
@@ -57,3 +58,4 @@ Where this file and `plan.md` disagree, this file wins.
 |---|---|---|---|---|
 | PN-S2-START | 2026-11-24 | Start S2 real smoke3 (8 arms) | budget day reset; approvals 1000; prep-gate green | open |
 | PN-S4 | 2026-11-24 | Mini done; wave1 no-illegal=CUE | s4-mini-summary.json; HARD falsifier; REASON arms strong but leftover for wave1 prompt pick | done |
+| PN-S5 | 2026-11-24 | hard30 boards vs A72 11/30 (strict 10/22): TEMP +10/+6, CON +8/+4, COMB +5/+3, CUE +3/+1, A71 ORACLE +4/+2, A53 +4/+2; ENUM/JSON dead | s5-hard30-summary.json; stop S6 for Day-2 | done |
