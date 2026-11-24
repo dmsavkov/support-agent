@@ -1,0 +1,97 @@
+{
+  "budget_after": {
+    "day": "2026-11-24",
+    "count": 43
+  },
+  "identity_cur": "3/3",
+  "arms": [
+    {
+      "arm": "CUR",
+      "run": "results/lme/S12-CUR__smoke3/20261124_000233",
+      "n": 3,
+      "correct": 2,
+      "real_calls": 3,
+      "parse_fail": 0,
+      "parse_fail_rate": 0.0,
+      "illegal_abs_scored_correct": 0,
+      "missing": []
+    },
+    {
+      "arm": "CUE",
+      "run": "results/lme/S12-CUE__smoke3/20261124_000244",
+      "n": 3,
+      "correct": 2,
+      "real_calls": 6,
+      "parse_fail": 0,
+      "parse_fail_rate": 0.0,
+      "illegal_abs_scored_correct": 0,
+      "missing": []
+    },
+    {
+      "arm": "HARD",
+      "run": "results/lme/S12-HARD__smoke3/20261124_000319",
+      "n": 3,
+      "correct": 2,
+      "real_calls": 6,
+      "parse_fail": 0,
+      "parse_fail_rate": 0.0,
+      "illegal_abs_scored_correct": 0,
+      "missing": []
+    },
+    {
+      "arm": "REASON-CUR",
+      "run": "results/lme/S12-REASON-CUR__smoke3/20261124_000346",
+      "n": 3,
+      "correct": 2,
+      "real_calls": 6,
+      "parse_fail": 0,
+      "parse_fail_rate": 0.0,
+      "illegal_abs_scored_correct": 0,
+      "missing": []
+    },
+    {
+      "arm": "ENUM",
+      "run": "results/lme/S12-ENUM__smoke3/20261124_000417",
+      "n": 3,
+      "correct": 1,
+      "real_calls": 6,
+      "parse_fail": 0,
+      "parse_fail_rate": 0.0,
+      "illegal_abs_scored_correct": 0,
+      "missing": []
+    },
+    {
+      "arm": "COMB",
+      "run": "results/lme/S12-COMB__smoke3/20261124_000447",
+      "n": 3,
+      "correct": 2,
+      "real_calls": 6,
+      "parse_fail": 0,
+      "parse_fail_rate": 0.0,
+      "illegal_abs_scored_correct": 0,
+      "missing": []
+    },
+    {
+      "arm": "JSON",
+      "run": "results/lme/S12-JSON__smoke3/20261124_000517",
+      "n": 3,
+      "correct": 0,
+      "real_calls": 4,
+      "parse_fail": 1,
+      "parse_fail_rate": 0.3333333333333333,
+      "illegal_abs_scored_correct": 0,
+      "missing": []
+    },
+    {
+      "arm": "CON",
+      "run": "results/lme/S12-CON__smoke3/20261124_000533",
+      "n": 3,
+      "correct": 3,
+      "real_calls": 6,
+      "parse_fail": 0,
+      "parse_fail_rate": 0.0,
+      "illegal_abs_scored_correct": 0,
+      "missing": []
+    }
+  ]
+}
