@@ -1,0 +1,23 @@
+===== START CUR 2026-11-24T00:02:32Z =====
+S12-CUR 3d86fd0a correct=True abs=False real=1
+S12-CUR 70b3e69b correct=True abs=False real=1
+S12-CUR a89d7624 correct=False abs=False real=1
+{
+  "n": 3,
+  "n_correct": 2,
+  "n_abstained": 0,
+  "accuracy": 0.6666666666666666,
+  "real_calls": 3,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-CUR",
+  "set": "smoke3",
+  "reasoning_max_tokens": null
+}
+===== DONE CUR budget={
+  "day": "2026-11-24",
+  "count": 3
+} =====
