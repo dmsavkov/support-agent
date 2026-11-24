@@ -185,6 +185,7 @@ def run_arm(
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     out = _out_dir(arm, set_name, ts)
     pred_path = out / "predictions.jsonl"
+    calls_path = out / "calls.jsonl"
     missing: list[str] = []
     skipped_heldout = 0
 
@@ -243,7 +244,9 @@ def run_arm(
     preds_cache: dict[str, dict[str, dict]] = {}
     mem_cache: dict[str, dict[str, str]] = {}
 
-    with pred_path.open("w", encoding="utf-8") as fh:
+    with pred_path.open("w", encoding="utf-8") as fh, calls_path.open(
+        "w", encoding="utf-8"
+    ) as calls_fh:
         for item in items:
             qid = item["qid"]
             if qid in held:
@@ -319,6 +322,20 @@ def run_arm(
                     raise
                 reader_raw = read.text
                 reader_model = read.model
+                calls_fh.write(
+                    json.dumps(
+                        {
+                            "role": "read",
+                            "qid": qid,
+                            "model": reader_model,
+                            "real": bool(getattr(read, "real", True)),
+                            "retrieve": False,
+                            "ts": _utc(),
+                        },
+                        ensure_ascii=False,
+                    )
+                    + "\n"
+                )
                 if spec["mode"] == "json_calc":
                     try:
                         answer, _obj = compute_answer(reader_raw)
@@ -373,6 +390,22 @@ def run_arm(
             }
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
             fh.flush()
+            # Positive call log: read|judge only — never query/retrieve on replay path.
+            if judge_model and judge_model != "saved":
+                calls_fh.write(
+                    json.dumps(
+                        {
+                            "role": "judge",
+                            "qid": qid,
+                            "model": judge_model,
+                            "retrieve": False,
+                            "ts": _utc(),
+                        },
+                        ensure_ascii=False,
+                    )
+                    + "\n"
+                )
+            calls_fh.flush()
             rows.append(rec)
             print(
                 f"S12-{arm} {qid} correct={correct} abs={rec['abstained']} real={q_real}",

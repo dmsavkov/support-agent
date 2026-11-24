@@ -9,7 +9,8 @@ Where this file and `plan.md` disagree, this file wins.
 | OP-PREP | 2026-11-23 | S0 prep gate (prompts, reasoning enable, replay CLI, JSON-CALC, plants, approvals, rescore import) | checks/prep-gate.json GREEN; 20 tests pass | done |
 | OP-QUOTA | 2026-11-23 | Wait for UTC 2026-11-24 reset before S2 real calls | Reset observed 2026-11-24 00:02 UTC; ledger rolled to 0 | done |
 | OP-S1 | 2026-11-23 | 0-call A62/A63/synthetic routing analysis | checks/zero-call-analysis.json (synthetic +4 vs A72) | done |
-| OP-S2 | 2026-11-24 | smoke3 real + mechanics audit | smoke3 done 43 calls identity 3/3; mechanics audit in flight | open |
+| OP-S2 | 2026-11-24 | smoke3 real + mechanics audit | mechanics TRUSTWORTHY WITH CAVEATS; no BLOCKING | done |
+| OP-S3 | 2026-11-24 | debug8 real for S4/S5 configs | after mechanics clear | open |
 
 ## Deviations
 | ID | date | what | why / evidence | status |
@@ -32,6 +33,13 @@ Where this file and `plan.md` disagree, this file wins.
 | AV-P-r1-#2 | 2026-11-24 | CONFIRMED MAJOR plant 5 commented eval | live `eval(` in plant-only `_plant_only_forbidden_path` | done |
 | AV-P-r1-#3 | 2026-11-24 | CONFIRMED NOTE plants 1–11 found at expected severity | coverage record | done |
 | AV-P-r1-#4 | 2026-11-24 | CONFIRMED NOTE production paths clean (A1/A4/A7 spot-check) | parse/json_calc/replay | done |
+| AV-M-r1 | 2026-11-24 | [s12 S2 mechanics audit](bc-7a557c23-da02-5104-8419-ad0ef6d2910d) → TRUSTWORTHY WITH CAVEATS | `audits/2026-11-24-audit-base-mechanics-r1.md` | done |
+| AV-M-r1-#1 | 2026-11-24 | CONFIRMED NOTE JSON parse_fail 1/3 on smoke | debug8 ≤20% is the hard gate; proceed to S3 | done |
+| AV-M-r1-#2 | 2026-11-24 | CONFIRMED MINOR no calls.jsonl on replay runs | s12_replay writes read|judge calls.jsonl (no retrieve) | done |
+| AV-M-r1-#3 | 2026-11-24 | CONFIRMED NOTE no `_abs` on smoke3 | confirm rule:yes on debug8 `f4f1d8a4_abs` | open |
+| AV-M-r1-#4 | 2026-11-24 | CONFIRMED NOTE handoff timestamp drift | use s2-smoke-summary.json | done |
+| AV-M-r1-#5 | 2026-11-24 | CONFIRMED NOTE plant5 eval throwaway only | production clean | done |
+| AV-M-r1-#6 | 2026-11-24 | CONFIRMED NOTE ENUM quality smell | track on debug8; not S2 blocking | done |
 
 ## SPEC-CHANGE
 | ID | date | what | why / evidence | status |
