@@ -249,3 +249,53 @@ S12-JSON 29f2956b correct=False abs=True real=1
   "day": "2026-11-24",
   "count": 665
 } =====
+===== START CON 2026-11-24T01:55:50Z =====
+S12-CON 67e0d0f2 correct=True abs=False real=2
+S12-CON ba61f0b9 correct=False abs=False real=2
+S12-CON eace081b correct=True abs=False real=2
+S12-CON gpt4_7de946e7 correct=True abs=False real=2
+S12-CON gpt4_65aabe59 correct=True abs=False real=2
+S12-CON gpt4_1e4a8aeb correct=True abs=False real=2
+S12-CON 71017276 correct=True abs=False real=2
+S12-CON gpt4_468eb063 correct=True abs=False real=2
+S12-CON gpt4_9a159967 correct=False abs=False real=2
+S12-CON 3a704032 correct=True abs=False real=2
+S12-CON ef9cf60a correct=True abs=False real=2
+S12-CON 982b5123 correct=False abs=True real=1
+S12-CON gpt4_88806d6e correct=True abs=False real=2
+S12-CON e4e14d04 correct=True abs=False real=2
+S12-CON 59524333 correct=True abs=False real=2
+S12-CON gpt4_fe651585_abs correct=False abs=False real=2
+S12-CON 10e09553 correct=True abs=False real=2
+S12-CON 87f22b4a correct=True abs=False real=2
+S12-CON gpt4_21adecb5 correct=True abs=False real=2
+S12-CON 32260d93 correct=False abs=True real=1
+S12-CON 5d3d2817 correct=False abs=True real=1
+S12-CON a3838d2b correct=False abs=False real=2
+S12-CON 5025383b correct=False abs=False real=2
+S12-CON gpt4_a56e767c correct=False abs=False real=2
+S12-CON c18a7dc8 correct=False abs=True real=1
+S12-CON d6233ab6 correct=False abs=True real=1
+S12-CON 0100672e correct=True abs=False real=2
+S12-CON gpt4_2d58bcd6 correct=True abs=False real=2
+S12-CON 18bc8abd correct=True abs=False real=2
+S12-CON 29f2956b correct=True abs=False real=2
+{
+  "n": 30,
+  "n_correct": 19,
+  "n_abstained": 5,
+  "accuracy": 0.6333333333333333,
+  "real_calls": 55,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-CON",
+  "set": "hard30",
+  "reasoning_max_tokens": null
+}
+===== DONE CON budget={
+  "day": "2026-11-24",
+  "count": 720
+} =====
