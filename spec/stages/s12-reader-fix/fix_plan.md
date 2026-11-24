@@ -9,7 +9,7 @@ Where this file and `plan.md` disagree, this file wins.
 | OP-PREP | 2026-11-23 | S0 prep gate (prompts, reasoning enable, replay CLI, JSON-CALC, plants, approvals, rescore import) | checks/prep-gate.json GREEN; 20 tests pass | done |
 | OP-QUOTA | 2026-11-23 | Wait for UTC 2026-11-24 reset before S2 real calls | Reset observed 2026-11-24 00:02 UTC; ledger rolled to 0 | done |
 | OP-S1 | 2026-11-23 | 0-call A62/A63/synthetic routing analysis | checks/zero-call-analysis.json (synthetic +4 vs A72) | done |
-| OP-S2 | 2026-11-24 | smoke3 real + mechanics audit | after reset + S0/S1 | open |
+| OP-S2 | 2026-11-24 | smoke3 real + mechanics audit | smoke3 done 43 calls identity 3/3; mechanics audit in flight | open |
 
 ## Deviations
 | ID | date | what | why / evidence | status |
