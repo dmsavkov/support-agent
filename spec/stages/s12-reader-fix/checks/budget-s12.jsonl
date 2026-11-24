@@ -10,3 +10,6 @@
 {"tag": "s12", "arm": "REASON-CUR", "set": "smoke3", "qid": "3d86fd0a", "real_calls": 2, "ts": "2026-11-24T00:03:53.301494+00:00"}
 {"tag": "s12", "arm": "REASON-CUR", "set": "smoke3", "qid": "70b3e69b", "real_calls": 2, "ts": "2026-11-24T00:04:02.854845+00:00"}
 {"tag": "s12", "arm": "REASON-CUR", "set": "smoke3", "qid": "a89d7624", "real_calls": 2, "ts": "2026-11-24T00:04:16.979256+00:00"}
+{"tag": "s12", "arm": "ENUM", "set": "smoke3", "qid": "3d86fd0a", "real_calls": 2, "ts": "2026-11-24T00:04:23.736544+00:00"}
+{"tag": "s12", "arm": "ENUM", "set": "smoke3", "qid": "70b3e69b", "real_calls": 2, "ts": "2026-11-24T00:04:33.681979+00:00"}
+{"tag": "s12", "arm": "ENUM", "set": "smoke3", "qid": "a89d7624", "real_calls": 2, "ts": "2026-11-24T00:04:46.456809+00:00"}
