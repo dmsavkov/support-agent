@@ -44,3 +44,26 @@ S12-CUE a89d7624 correct=False abs=False real=2
   "day": "2026-11-24",
   "count": 9
 } =====
+===== START HARD 2026-11-24T00:03:19Z =====
+S12-HARD 3d86fd0a correct=True abs=False real=2
+S12-HARD 70b3e69b correct=True abs=False real=2
+S12-HARD a89d7624 correct=False abs=False real=2
+{
+  "n": 3,
+  "n_correct": 2,
+  "n_abstained": 0,
+  "accuracy": 0.6666666666666666,
+  "real_calls": 6,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-HARD",
+  "set": "smoke3",
+  "reasoning_max_tokens": null
+}
+===== DONE HARD budget={
+  "day": "2026-11-24",
+  "count": 15
+} =====

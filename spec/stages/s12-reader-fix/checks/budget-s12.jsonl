@@ -4,3 +4,6 @@
 {"tag": "s12", "arm": "CUE", "set": "smoke3", "qid": "3d86fd0a", "real_calls": 2, "ts": "2026-11-24T00:02:58.621114+00:00"}
 {"tag": "s12", "arm": "CUE", "set": "smoke3", "qid": "70b3e69b", "real_calls": 2, "ts": "2026-11-24T00:03:07.293370+00:00"}
 {"tag": "s12", "arm": "CUE", "set": "smoke3", "qid": "a89d7624", "real_calls": 2, "ts": "2026-11-24T00:03:18.847998+00:00"}
+{"tag": "s12", "arm": "HARD", "set": "smoke3", "qid": "3d86fd0a", "real_calls": 2, "ts": "2026-11-24T00:03:25.262186+00:00"}
+{"tag": "s12", "arm": "HARD", "set": "smoke3", "qid": "70b3e69b", "real_calls": 2, "ts": "2026-11-24T00:03:33.550142+00:00"}
+{"tag": "s12", "arm": "HARD", "set": "smoke3", "qid": "a89d7624", "real_calls": 2, "ts": "2026-11-24T00:03:46.159288+00:00"}
