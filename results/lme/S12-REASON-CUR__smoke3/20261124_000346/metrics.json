@@ -1,0 +1,15 @@
+{
+  "n": 3,
+  "n_correct": 2,
+  "n_abstained": 0,
+  "accuracy": 0.6666666666666666,
+  "real_calls": 6,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-REASON-CUR",
+  "set": "smoke3",
+  "reasoning_max_tokens": 800
+}
