@@ -96,3 +96,52 @@ S12-CUE f685340e_abs correct=True abs=True real=1
   "day": "2026-11-24",
   "count": 255
 } =====
+===== START HARD 2026-11-24T00:40:38Z =====
+S12-HARD 0100672e correct=True abs=False real=2
+S12-HARD 09d032c9 correct=False abs=True real=1
+S12-HARD 10e09553 correct=False abs=True real=1
+S12-HARD 2ebe6c92 correct=False abs=True real=1
+S12-HARD 32260d93 correct=False abs=True real=1
+S12-HARD 3a704032 correct=False abs=False real=2
+S12-HARD 505af2f5 correct=False abs=True real=1
+S12-HARD 59524333 correct=False abs=False real=2
+S12-HARD 60159905 correct=False abs=False real=2
+S12-HARD 67e0d0f2 correct=True abs=False real=2
+S12-HARD 71017276 correct=True abs=False real=2
+S12-HARD 87f22b4a correct=False abs=True real=1
+S12-HARD 9a707b81 correct=False abs=False real=2
+S12-HARD a96c20ee correct=False abs=True real=1
+S12-HARD af8d2e46 correct=False abs=True real=1
+S12-HARD cc6d1ec1 correct=False abs=False real=2
+S12-HARD eace081b correct=True abs=False real=2
+S12-HARD eeda8a6d correct=False abs=True real=1
+S12-HARD gpt4_1d80365e correct=False abs=True real=1
+S12-HARD gpt4_21adecb5 correct=True abs=False real=2
+S12-HARD gpt4_468eb063 correct=True abs=False real=2
+S12-HARD gpt4_65aabe59 correct=True abs=False real=2
+S12-HARD gpt4_cd90e484 correct=False abs=True real=1
+S12-HARD gpt4_fe651585_abs correct=False abs=False real=2
+S12-HARD 60bf93ed_abs correct=True abs=True real=1
+S12-HARD 6aeb4375_abs correct=True abs=True real=1
+S12-HARD 88432d0a_abs correct=True abs=True real=1
+S12-HARD 982b5123_abs correct=True abs=True real=1
+S12-HARD f685340e_abs correct=True abs=True real=1
+{
+  "n": 29,
+  "n_correct": 12,
+  "n_abstained": 16,
+  "accuracy": 0.41379310344827586,
+  "real_calls": 42,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-HARD",
+  "set": "mini",
+  "reasoning_max_tokens": null
+}
+===== DONE HARD budget={
+  "day": "2026-11-24",
+  "count": 297
+} =====
