@@ -1,0 +1,352 @@
+{
+  "arms": {
+    "CUR": {
+      "over_abs": {
+        "n": 23,
+        "correct": 7,
+        "wrong_answer": 1,
+        "abstained": 15
+      },
+      "abs_guard": {
+        "n": 6,
+        "correct_abstain": 5,
+        "over_answer": 1,
+        "wrong_abstain": 0
+      },
+      "run": "results/lme/S12-CUR__mini/20261124_003621"
+    },
+    "CUE": {
+      "over_abs": {
+        "n": 23,
+        "correct": 12,
+        "wrong_answer": 6,
+        "abstained": 5
+      },
+      "abs_guard": {
+        "n": 6,
+        "correct_abstain": 5,
+        "over_answer": 1,
+        "wrong_abstain": 0
+      },
+      "run": "results/lme/S12-CUE__mini/20261124_003656"
+    },
+    "HARD": {
+      "over_abs": {
+        "n": 23,
+        "correct": 7,
+        "wrong_answer": 5,
+        "abstained": 11
+      },
+      "abs_guard": {
+        "n": 6,
+        "correct_abstain": 5,
+        "over_answer": 1,
+        "wrong_abstain": 0
+      },
+      "run": "results/lme/S12-HARD__mini/20261124_004038"
+    },
+    "REASON-CUR": {
+      "over_abs": {
+        "n": 23,
+        "correct": 15,
+        "wrong_answer": 2,
+        "abstained": 6
+      },
+      "abs_guard": {
+        "n": 6,
+        "correct_abstain": 6,
+        "over_answer": 0,
+        "wrong_abstain": 0
+      },
+      "run": "results/lme/S12-REASON-CUR__mini/20261124_004358"
+    },
+    "REASON-CUE": {
+      "over_abs": {
+        "n": 23,
+        "correct": 19,
+        "wrong_answer": 2,
+        "abstained": 2
+      },
+      "abs_guard": {
+        "n": 6,
+        "correct_abstain": 6,
+        "over_answer": 0,
+        "wrong_abstain": 0
+      },
+      "run": "results/lme/S12-REASON-CUE__mini/20261124_004943"
+    }
+  },
+  "flips_vs_cur": {
+    "CUR": {
+      "n_converted": 0,
+      "converted_correct": 0,
+      "converted_wrong": 0,
+      "flips": []
+    },
+    "CUE": {
+      "n_converted": 10,
+      "converted_correct": 5,
+      "converted_wrong": 5,
+      "flips": [
+        {
+          "qid": "10e09553",
+          "gold": "7",
+          "answer": "7 largemouth bass",
+          "correct": true
+        },
+        {
+          "qid": "505af2f5",
+          "gold": "The user would prefer responses that suggest variations on their existing almond milk, vanilla extract, and honey creamer recipe or new ideas that align with their goals of reducing sugar intake and saving money. They might not prefer responses that recommend commercial creamer products or recipes that are high in sugar or expensive.",
+          "answer": "Based on your past conversations, you've been making your own flavored creamer with almond milk, vanilla extract, and honey. Here are some recommendations to make it even healthier and more flavorful:\n\n**Healthier Sweetener Options:** Consider using stevia, monk fruit sweetener, or yacon syrup instead of honey to reduce sugar content.\n\n**Milk Alternatives:** Try unsweetened, unflavored, organic almond milk, or experiment with cashew milk or oat milk for a creamier texture.\n\n**Flavor Enhancers:** Add spices like cinnamon, nutmeg, or cardamom, or try flavor extracts like almond, coconut, or hazelnut. A pinch of high-quality salt (like Himalayan pink salt) can also balance flavors and reduce the need for sweetener.\n\n**Nutritional Boosters:** Consider adding collagen peptides, protein powder, MCT oil, or probiotic powder for extra nutrition.\n\n**Spring-Themed Flavors:** Since you enjoy seasonal coffee flavors, you might try a Lemon Ginger creamer (which you mentioned wanting to try), or experiment with strawberry cream, caramel blossom, or orange blossom flavors.\n\n**Storage:** Use a reusable glass or stainless steel container to keep your creamer fresh and reduce waste.",
+          "correct": true
+        },
+        {
+          "qid": "60159905",
+          "gold": "three",
+          "answer": "2",
+          "correct": false
+        },
+        {
+          "qid": "87f22b4a",
+          "gold": "$120",
+          "answer": "$120",
+          "correct": true
+        },
+        {
+          "qid": "9a707b81",
+          "gold": "21 days. 22 days (including the last day) is also acceptable.",
+          "answer": "25 days ago",
+          "correct": false
+        },
+        {
+          "qid": "a96c20ee",
+          "gold": "Harvard University",
+          "answer": "Harvard University",
+          "correct": true
+        },
+        {
+          "qid": "af8d2e46",
+          "gold": "7",
+          "answer": "7 shirts",
+          "correct": true
+        },
+        {
+          "qid": "cc6d1ec1",
+          "gold": "Two months",
+          "answer": "You had been bird watching for about three months when you attended the bird watching workshop.",
+          "correct": false
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "gold": "6 months",
+          "answer": "12 months",
+          "correct": false
+        },
+        {
+          "qid": "gpt4_cd90e484",
+          "gold": "Two weeks",
+          "answer": "You used your new binoculars for about three weeks before seeing the American goldfinches returning to the area.",
+          "correct": false
+        }
+      ]
+    },
+    "HARD": {
+      "n_converted": 4,
+      "converted_correct": 1,
+      "converted_wrong": 3,
+      "flips": [
+        {
+          "qid": "60159905",
+          "gold": "three",
+          "answer": "2",
+          "correct": false
+        },
+        {
+          "qid": "9a707b81",
+          "gold": "21 days. 22 days (including the last day) is also acceptable.",
+          "answer": "25 days ago",
+          "correct": false
+        },
+        {
+          "qid": "cc6d1ec1",
+          "gold": "Two months",
+          "answer": "You had been bird watching for about three months when you attended the bird watching workshop.",
+          "correct": false
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "gold": "6 months",
+          "answer": "7 months",
+          "correct": true
+        }
+      ]
+    },
+    "REASON-CUR": {
+      "n_converted": 9,
+      "converted_correct": 8,
+      "converted_wrong": 1,
+      "flips": [
+        {
+          "qid": "10e09553",
+          "gold": "7",
+          "answer": "7 largemouth bass",
+          "correct": true
+        },
+        {
+          "qid": "2ebe6c92",
+          "gold": "'The Nightingale' by Kristin Hannah",
+          "answer": "\"The Nightingale\" by Kristin Hannah",
+          "correct": true
+        },
+        {
+          "qid": "60159905",
+          "gold": "three",
+          "answer": "3",
+          "correct": true
+        },
+        {
+          "qid": "87f22b4a",
+          "gold": "$120",
+          "answer": "$120",
+          "correct": true
+        },
+        {
+          "qid": "9a707b81",
+          "gold": "21 days. 22 days (including the last day) is also acceptable.",
+          "answer": "26 days ago",
+          "correct": false
+        },
+        {
+          "qid": "a96c20ee",
+          "gold": "Harvard University",
+          "answer": "Harvard University",
+          "correct": true
+        },
+        {
+          "qid": "cc6d1ec1",
+          "gold": "Two months",
+          "answer": "About two months",
+          "correct": true
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "gold": "6 months",
+          "answer": "Approximately 6 months (specifically, about 5 months and 28 days).",
+          "correct": true
+        },
+        {
+          "qid": "gpt4_cd90e484",
+          "gold": "Two weeks",
+          "answer": "About two weeks.",
+          "correct": true
+        }
+      ]
+    },
+    "REASON-CUE": {
+      "n_converted": 13,
+      "converted_correct": 12,
+      "converted_wrong": 1,
+      "flips": [
+        {
+          "qid": "10e09553",
+          "gold": "7",
+          "answer": "7 largemouth bass",
+          "correct": true
+        },
+        {
+          "qid": "2ebe6c92",
+          "gold": "'The Nightingale' by Kristin Hannah",
+          "answer": "\"The Nightingale\" by Kristin Hannah",
+          "correct": true
+        },
+        {
+          "qid": "505af2f5",
+          "gold": "The user would prefer responses that suggest variations on their existing almond milk, vanilla extract, and honey creamer recipe or new ideas that align with their goals of reducing sugar intake and saving money. They might not prefer responses that recommend commercial creamer products or recipes that are high in sugar or expensive.",
+          "answer": "Based on your previous interest in homemade creamer, here are recommendations for a healthier coffee creamer recipe: use unsweetened almond milk (or cashew/oat milk for creaminess), swap honey for a lower-sugar sweetener like stevia or monk fruit, add vanilla extract plus spices like cinnamon or nutmeg for flavor, include a pinch of salt to balance sweetness, and consider add-ins like collagen peptides or MCT oil for extra nutrition. You can also experiment with flavor extracts (almond, coconut, hazelnut) or make it probiotic by adding yogurt or probiotic powder.",
+          "correct": true
+        },
+        {
+          "qid": "60159905",
+          "gold": "three",
+          "answer": "3",
+          "correct": true
+        },
+        {
+          "qid": "87f22b4a",
+          "gold": "$120",
+          "answer": "$120",
+          "correct": true
+        },
+        {
+          "qid": "9a707b81",
+          "gold": "21 days. 22 days (including the last day) is also acceptable.",
+          "answer": "26 days ago",
+          "correct": false
+        },
+        {
+          "qid": "a96c20ee",
+          "gold": "Harvard University",
+          "answer": "Harvard University",
+          "correct": true
+        },
+        {
+          "qid": "af8d2e46",
+          "gold": "7",
+          "answer": "You packed 7 shirts for your trip to Costa Rica.",
+          "correct": true
+        },
+        {
+          "qid": "cc6d1ec1",
+          "gold": "Two months",
+          "answer": "About two months",
+          "correct": true
+        },
+        {
+          "qid": "eeda8a6d",
+          "gold": "17",
+          "answer": "17 fish total",
+          "correct": true
+        },
+        {
+          "qid": "gpt4_1d80365e",
+          "gold": "2 days. 3 days (including the last day) is also acceptable.",
+          "answer": "Based on our past conversations, you started your solo camping trip to Yosemite National Park on May 15, 2023, and returned on May 17, 2023, which suggests the trip lasted approximately 2\u20133 days.",
+          "correct": true
+        },
+        {
+          "qid": "gpt4_21adecb5",
+          "gold": "6 months",
+          "answer": "6 months",
+          "correct": true
+        },
+        {
+          "qid": "gpt4_cd90e484",
+          "gold": "Two weeks",
+          "answer": "Approximately 2 weeks.",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "pick": {
+    "winner_no_illegal": "CUE",
+    "cands": [
+      [
+        "CUE",
+        12,
+        1,
+        true,
+        5
+      ],
+      [
+        "HARD",
+        7,
+        1,
+        true,
+        0
+      ]
+    ],
+    "falsifier": "HARD: falsifier fired (3 wrong vs 1 correct of 4 conversions)",
+    "reason": "OPEN5 more OVER-ABS correct; OVER-ANS delta<=1 vs CUR"
+  }
+}

@@ -11,7 +11,8 @@ Where this file and `plan.md` disagree, this file wins.
 | OP-S1 | 2026-11-23 | 0-call A62/A63/synthetic routing analysis | checks/zero-call-analysis.json (synthetic +4 vs A72) | done |
 | OP-S2 | 2026-11-24 | smoke3 real + mechanics audit | mechanics TRUSTWORTHY WITH CAVEATS; no BLOCKING | done |
 | OP-S3 | 2026-11-24 | debug8 real for S4/S5 configs | done 198 calls; JSON parse 0%; _abs rule:yes | done |
-| OP-S4 | 2026-11-24 | mini abstention test | after S3 | open |
+| OP-S4 | 2026-11-24 | mini abstention test | CUE wins OPEN5 (12/23 OVER-ABS); HARD falsifier fired; REASON-CUE 19/23 | done |
+| OP-S5 | 2026-11-24 | hard30 wave 1 | CUE,ENUM,TEMP,COMB,JSON,CON,A71 | open |
 
 ## Deviations
 | ID | date | what | why / evidence | status |
@@ -55,3 +56,4 @@ Where this file and `plan.md` disagree, this file wins.
 | ID | date | what | why / evidence | status |
 |---|---|---|---|---|
 | PN-S2-START | 2026-11-24 | Start S2 real smoke3 (8 arms) | budget day reset; approvals 1000; prep-gate green | open |
+| PN-S4 | 2026-11-24 | Mini done; wave1 no-illegal=CUE | s4-mini-summary.json; HARD falsifier; REASON arms strong but leftover for wave1 prompt pick | done |
