@@ -82,3 +82,31 @@ S12-HARD 0a995998 correct=False abs=False real=2
   "day": "2026-11-24",
   "count": 80
 } =====
+===== START REASON-CUR 2026-11-24T00:13:28Z =====
+S12-REASON-CUR 3d86fd0a correct=True abs=False real=2
+S12-REASON-CUR 70b3e69b correct=True abs=False real=2
+S12-REASON-CUR a89d7624 correct=False abs=False real=2
+S12-REASON-CUR 6456829e correct=True abs=False real=2
+S12-REASON-CUR 26bdc477 correct=True abs=False real=2
+S12-REASON-CUR 370a8ff4 correct=False abs=False real=2
+S12-REASON-CUR f4f1d8a4_abs correct=True abs=True real=1
+S12-REASON-CUR 0a995998 correct=False abs=False real=2
+{
+  "n": 8,
+  "n_correct": 5,
+  "n_abstained": 1,
+  "accuracy": 0.625,
+  "real_calls": 15,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-REASON-CUR",
+  "set": "debug8",
+  "reasoning_max_tokens": 800
+}
+===== DONE REASON-CUR budget={
+  "day": "2026-11-24",
+  "count": 95
+} =====
