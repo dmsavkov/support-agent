@@ -309,3 +309,11 @@ S12-A71 0a995998 correct=False abs=False real=2
   "day": "2026-11-24",
   "count": 198
 } =====
+JSON_DEBUG8_PARSE_FAIL_RATE 0.0
+JSON_SCALE OK
+ABS_ROWS [('f4f1d8a4_abs', True, True, 'rule:abstention')]
+ALL DEBUG8 DONE 2026-11-24T00:35:34Z
+{
+  "day": "2026-11-24",
+  "count": 198
+}

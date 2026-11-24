@@ -1,0 +1,152 @@
+{
+  "budget": {
+    "day": "2026-11-24",
+    "count": 198
+  },
+  "json_scale": "OK",
+  "arms": [
+    {
+      "arm": "CUR",
+      "acc": 0.625,
+      "n_correct": 5,
+      "real_calls": 7,
+      "parse_fail_rate": 0.0,
+      "abs": [
+        true,
+        true,
+        "rule:abstention"
+      ],
+      "run": "results/lme/S12-CUR__debug8/20261124_001042"
+    },
+    {
+      "arm": "CUE",
+      "acc": 0.625,
+      "n_correct": 5,
+      "real_calls": 15,
+      "parse_fail_rate": 0.0,
+      "abs": [
+        true,
+        true,
+        "rule:abstention"
+      ],
+      "run": "results/lme/S12-CUE__debug8/20261124_001112"
+    },
+    {
+      "arm": "HARD",
+      "acc": 0.625,
+      "n_correct": 5,
+      "real_calls": 15,
+      "parse_fail_rate": 0.0,
+      "abs": [
+        true,
+        true,
+        "rule:abstention"
+      ],
+      "run": "results/lme/S12-HARD__debug8/20261124_001223"
+    },
+    {
+      "arm": "REASON-CUR",
+      "acc": 0.625,
+      "n_correct": 5,
+      "real_calls": 15,
+      "parse_fail_rate": 0.0,
+      "abs": [
+        true,
+        true,
+        "rule:abstention"
+      ],
+      "run": "results/lme/S12-REASON-CUR__debug8/20261124_001328"
+    },
+    {
+      "arm": "REASON-CUE",
+      "acc": 0.625,
+      "n_correct": 5,
+      "real_calls": 15,
+      "parse_fail_rate": 0.0,
+      "abs": [
+        true,
+        true,
+        "rule:abstention"
+      ],
+      "run": "results/lme/S12-REASON-CUE__debug8/20261124_001504"
+    },
+    {
+      "arm": "ENUM",
+      "acc": 0.25,
+      "n_correct": 2,
+      "real_calls": 16,
+      "parse_fail_rate": 0.0,
+      "abs": [
+        false,
+        false,
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "run": "results/lme/S12-ENUM__debug8/20261124_001636"
+    },
+    {
+      "arm": "TEMP",
+      "acc": 0.625,
+      "n_correct": 5,
+      "real_calls": 15,
+      "parse_fail_rate": 0.0,
+      "abs": [
+        true,
+        true,
+        "rule:abstention"
+      ],
+      "run": "results/lme/S12-TEMP__debug8/20261124_001801"
+    },
+    {
+      "arm": "COMB",
+      "acc": 0.625,
+      "n_correct": 5,
+      "real_calls": 15,
+      "parse_fail_rate": 0.0,
+      "abs": [
+        true,
+        true,
+        "rule:abstention"
+      ],
+      "run": "results/lme/S12-COMB__debug8/20261124_001926"
+    },
+    {
+      "arm": "JSON",
+      "acc": 0.25,
+      "n_correct": 2,
+      "real_calls": 12,
+      "parse_fail_rate": 0.0,
+      "abs": [
+        true,
+        true,
+        "rule:abstention"
+      ],
+      "run": "results/lme/S12-JSON__debug8/20261124_002050"
+    },
+    {
+      "arm": "CON",
+      "acc": 0.625,
+      "n_correct": 5,
+      "real_calls": 15,
+      "parse_fail_rate": 0.0,
+      "abs": [
+        true,
+        true,
+        "rule:abstention"
+      ],
+      "run": "results/lme/S12-CON__debug8/20261124_002147"
+    },
+    {
+      "arm": "A71",
+      "acc": 0.625,
+      "n_correct": 5,
+      "real_calls": 15,
+      "parse_fail_rate": 0.0,
+      "abs": [
+        true,
+        true,
+        "rule:abstention"
+      ],
+      "run": "results/lme/S12-A71__debug8/20261124_003419"
+    }
+  ]
+}

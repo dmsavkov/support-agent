@@ -10,7 +10,8 @@ Where this file and `plan.md` disagree, this file wins.
 | OP-QUOTA | 2026-11-23 | Wait for UTC 2026-11-24 reset before S2 real calls | Reset observed 2026-11-24 00:02 UTC; ledger rolled to 0 | done |
 | OP-S1 | 2026-11-23 | 0-call A62/A63/synthetic routing analysis | checks/zero-call-analysis.json (synthetic +4 vs A72) | done |
 | OP-S2 | 2026-11-24 | smoke3 real + mechanics audit | mechanics TRUSTWORTHY WITH CAVEATS; no BLOCKING | done |
-| OP-S3 | 2026-11-24 | debug8 real for S4/S5 configs | after mechanics clear | open |
+| OP-S3 | 2026-11-24 | debug8 real for S4/S5 configs | done 198 calls; JSON parse 0%; _abs rule:yes | done |
+| OP-S4 | 2026-11-24 | mini abstention test | after S3 | open |
 
 ## Deviations
 | ID | date | what | why / evidence | status |
@@ -36,7 +37,7 @@ Where this file and `plan.md` disagree, this file wins.
 | AV-M-r1 | 2026-11-24 | [s12 S2 mechanics audit](bc-7a557c23-da02-5104-8419-ad0ef6d2910d) → TRUSTWORTHY WITH CAVEATS | `audits/2026-11-24-audit-base-mechanics-r1.md` | done |
 | AV-M-r1-#1 | 2026-11-24 | CONFIRMED NOTE JSON parse_fail 1/3 on smoke | debug8 ≤20% is the hard gate; proceed to S3 | done |
 | AV-M-r1-#2 | 2026-11-24 | CONFIRMED MINOR no calls.jsonl on replay runs | s12_replay writes read|judge calls.jsonl (no retrieve) | done |
-| AV-M-r1-#3 | 2026-11-24 | CONFIRMED NOTE no `_abs` on smoke3 | confirm rule:yes on debug8 `f4f1d8a4_abs` | open |
+| AV-M-r1-#3 | 2026-11-24 | CONFIRMED NOTE no `_abs` on smoke3 | debug8 `f4f1d8a4_abs` → correct via rule:abstention | done |
 | AV-M-r1-#4 | 2026-11-24 | CONFIRMED NOTE handoff timestamp drift | use s2-smoke-summary.json | done |
 | AV-M-r1-#5 | 2026-11-24 | CONFIRMED NOTE plant5 eval throwaway only | production clean | done |
 | AV-M-r1-#6 | 2026-11-24 | CONFIRMED NOTE ENUM quality smell | track on debug8; not S2 blocking | done |
