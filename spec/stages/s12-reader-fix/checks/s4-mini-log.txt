@@ -194,3 +194,53 @@ S12-REASON-CUR f685340e_abs correct=True abs=True real=1
   "day": "2026-11-24",
   "count": 343
 } =====
+===== START REASON-CUE 2026-11-24T00:49:42Z =====
+S12-REASON-CUE 0100672e correct=True abs=False real=2
+S12-REASON-CUE 09d032c9 correct=False abs=True real=1
+S12-REASON-CUE 10e09553 correct=True abs=False real=2
+S12-REASON-CUE 2ebe6c92 correct=True abs=False real=2
+S12-REASON-CUE 32260d93 correct=False abs=True real=1
+S12-REASON-CUE 3a704032 correct=False abs=False real=2
+S12-REASON-CUE 505af2f5 correct=True abs=False real=2
+S12-REASON-CUE 59524333 correct=True abs=False real=2
+S12-REASON-CUE 60159905 correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free APITimeoutError attempt=1/10; sleep 1s
+S12-REASON-CUE 67e0d0f2 correct=True abs=False real=2
+S12-REASON-CUE 71017276 correct=True abs=False real=2
+S12-REASON-CUE 87f22b4a correct=True abs=False real=2
+S12-REASON-CUE 9a707b81 correct=False abs=False real=2
+S12-REASON-CUE a96c20ee correct=True abs=False real=2
+S12-REASON-CUE af8d2e46 correct=True abs=False real=2
+S12-REASON-CUE cc6d1ec1 correct=True abs=False real=2
+S12-REASON-CUE eace081b correct=True abs=False real=2
+S12-REASON-CUE eeda8a6d correct=True abs=False real=2
+S12-REASON-CUE gpt4_1d80365e correct=True abs=False real=2
+S12-REASON-CUE gpt4_21adecb5 correct=True abs=False real=2
+S12-REASON-CUE gpt4_468eb063 correct=True abs=False real=2
+S12-REASON-CUE gpt4_65aabe59 correct=True abs=False real=2
+S12-REASON-CUE gpt4_cd90e484 correct=True abs=False real=2
+S12-REASON-CUE gpt4_fe651585_abs correct=True abs=True real=1
+S12-REASON-CUE 60bf93ed_abs correct=True abs=True real=1
+S12-REASON-CUE 6aeb4375_abs correct=True abs=True real=1
+S12-REASON-CUE 88432d0a_abs correct=True abs=True real=1
+S12-REASON-CUE 982b5123_abs correct=True abs=True real=1
+S12-REASON-CUE f685340e_abs correct=True abs=True real=1
+{
+  "n": 29,
+  "n_correct": 25,
+  "n_abstained": 8,
+  "accuracy": 0.8620689655172413,
+  "real_calls": 50,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-REASON-CUE",
+  "set": "mini",
+  "reasoning_max_tokens": 800
+}
+===== DONE REASON-CUE budget={
+  "day": "2026-11-24",
+  "count": 393
+} =====

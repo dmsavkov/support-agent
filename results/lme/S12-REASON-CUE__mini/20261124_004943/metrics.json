@@ -1,0 +1,15 @@
+{
+  "n": 29,
+  "n_correct": 25,
+  "n_abstained": 8,
+  "accuracy": 0.8620689655172413,
+  "real_calls": 50,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-REASON-CUE",
+  "set": "mini",
+  "reasoning_max_tokens": 800
+}
