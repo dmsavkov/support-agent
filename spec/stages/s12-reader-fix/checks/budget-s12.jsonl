@@ -19,3 +19,6 @@
 {"tag": "s12", "arm": "JSON", "set": "smoke3", "qid": "3d86fd0a", "real_calls": 2, "ts": "2026-11-24T00:05:23.401159+00:00"}
 {"tag": "s12", "arm": "JSON", "set": "smoke3", "qid": "70b3e69b", "real_calls": 1, "ts": "2026-11-24T00:05:27.859464+00:00"}
 {"tag": "s12", "arm": "JSON", "set": "smoke3", "qid": "a89d7624", "real_calls": 1, "ts": "2026-11-24T00:05:32.755146+00:00"}
+{"tag": "s12", "arm": "CON", "set": "smoke3", "qid": "3d86fd0a", "real_calls": 2, "ts": "2026-11-24T00:05:39.252694+00:00"}
+{"tag": "s12", "arm": "CON", "set": "smoke3", "qid": "70b3e69b", "real_calls": 2, "ts": "2026-11-24T00:05:47.991528+00:00"}
+{"tag": "s12", "arm": "CON", "set": "smoke3", "qid": "a89d7624", "real_calls": 2, "ts": "2026-11-24T00:06:01.250718+00:00"}
