@@ -1,0 +1,15 @@
+{
+  "n": 30,
+  "n_correct": 10,
+  "n_abstained": 1,
+  "accuracy": 0.3333333333333333,
+  "real_calls": 59,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-ENUM",
+  "set": "hard30",
+  "reasoning_max_tokens": null
+}

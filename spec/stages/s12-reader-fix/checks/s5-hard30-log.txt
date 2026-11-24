@@ -48,3 +48,53 @@ S12-CUE 29f2956b correct=True abs=False real=2
   "day": "2026-11-24",
   "count": 451
 } =====
+===== START ENUM 2026-11-24T01:12:43Z =====
+S12-ENUM 67e0d0f2 correct=True abs=False real=2
+S12-ENUM ba61f0b9 correct=False abs=False real=2
+S12-ENUM eace081b correct=False abs=False real=2
+S12-ENUM gpt4_7de946e7 correct=False abs=False real=2
+S12-ENUM gpt4_65aabe59 correct=True abs=False real=2
+S12-ENUM gpt4_1e4a8aeb correct=True abs=False real=2
+S12-ENUM 71017276 correct=True abs=False real=2
+S12-ENUM gpt4_468eb063 correct=True abs=False real=2
+S12-ENUM gpt4_9a159967 correct=False abs=False real=2
+S12-ENUM 3a704032 correct=False abs=False real=2
+S12-ENUM ef9cf60a correct=True abs=False real=2
+S12-ENUM 982b5123 correct=False abs=False real=2
+S12-ENUM gpt4_88806d6e correct=False abs=False real=2
+S12-ENUM e4e14d04 correct=False abs=False real=2
+S12-ENUM 59524333 correct=False abs=False real=2
+S12-ENUM gpt4_fe651585_abs correct=False abs=False real=2
+S12-ENUM 10e09553 correct=False abs=False real=2
+S12-ENUM 87f22b4a correct=False abs=False real=2
+S12-ENUM gpt4_21adecb5 correct=True abs=False real=2
+S12-ENUM 32260d93 correct=False abs=True real=1
+S12-ENUM 5d3d2817 correct=False abs=False real=2
+S12-ENUM a3838d2b correct=True abs=False real=2
+S12-ENUM 5025383b correct=False abs=False real=2
+S12-ENUM gpt4_a56e767c correct=False abs=False real=2
+S12-ENUM c18a7dc8 correct=False abs=False real=2
+S12-ENUM d6233ab6 correct=False abs=False real=2
+S12-ENUM 0100672e correct=False abs=False real=2
+S12-ENUM gpt4_2d58bcd6 correct=True abs=False real=2
+S12-ENUM 18bc8abd correct=False abs=False real=2
+S12-ENUM 29f2956b correct=True abs=False real=2
+{
+  "n": 30,
+  "n_correct": 10,
+  "n_abstained": 1,
+  "accuracy": 0.3333333333333333,
+  "real_calls": 59,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-ENUM",
+  "set": "hard30",
+  "reasoning_max_tokens": null
+}
+===== DONE ENUM budget={
+  "day": "2026-11-24",
+  "count": 510
+} =====
