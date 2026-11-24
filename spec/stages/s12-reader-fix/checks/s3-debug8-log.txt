@@ -138,3 +138,31 @@ S12-REASON-CUE 0a995998 correct=False abs=False real=2
   "day": "2026-11-24",
   "count": 110
 } =====
+===== START ENUM 2026-11-24T00:16:36Z =====
+S12-ENUM 3d86fd0a correct=False abs=False real=2
+S12-ENUM 70b3e69b correct=False abs=False real=2
+S12-ENUM a89d7624 correct=False abs=False real=2
+S12-ENUM 6456829e correct=True abs=False real=2
+S12-ENUM 26bdc477 correct=True abs=False real=2
+S12-ENUM 370a8ff4 correct=False abs=False real=2
+S12-ENUM f4f1d8a4_abs correct=False abs=False real=2
+S12-ENUM 0a995998 correct=False abs=False real=2
+{
+  "n": 8,
+  "n_correct": 2,
+  "n_abstained": 0,
+  "accuracy": 0.25,
+  "real_calls": 16,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-ENUM",
+  "set": "debug8",
+  "reasoning_max_tokens": null
+}
+===== DONE ENUM budget={
+  "day": "2026-11-24",
+  "count": 126
+} =====
