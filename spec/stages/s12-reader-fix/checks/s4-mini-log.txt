@@ -145,3 +145,52 @@ S12-HARD f685340e_abs correct=True abs=True real=1
   "day": "2026-11-24",
   "count": 297
 } =====
+===== START REASON-CUR 2026-11-24T00:43:58Z =====
+S12-REASON-CUR 0100672e correct=True abs=False real=2
+S12-REASON-CUR 09d032c9 correct=False abs=True real=1
+S12-REASON-CUR 10e09553 correct=True abs=False real=2
+S12-REASON-CUR 2ebe6c92 correct=True abs=False real=2
+S12-REASON-CUR 32260d93 correct=False abs=True real=1
+S12-REASON-CUR 3a704032 correct=False abs=False real=2
+S12-REASON-CUR 505af2f5 correct=False abs=True real=1
+S12-REASON-CUR 59524333 correct=True abs=False real=2
+S12-REASON-CUR 60159905 correct=True abs=False real=2
+S12-REASON-CUR 67e0d0f2 correct=True abs=False real=2
+S12-REASON-CUR 71017276 correct=True abs=False real=2
+S12-REASON-CUR 87f22b4a correct=True abs=False real=2
+S12-REASON-CUR 9a707b81 correct=False abs=False real=2
+S12-REASON-CUR a96c20ee correct=True abs=False real=2
+S12-REASON-CUR af8d2e46 correct=False abs=True real=1
+S12-REASON-CUR cc6d1ec1 correct=True abs=False real=2
+S12-REASON-CUR eace081b correct=True abs=False real=2
+S12-REASON-CUR eeda8a6d correct=False abs=True real=1
+S12-REASON-CUR gpt4_1d80365e correct=False abs=True real=1
+S12-REASON-CUR gpt4_21adecb5 correct=True abs=False real=2
+S12-REASON-CUR gpt4_468eb063 correct=True abs=False real=2
+S12-REASON-CUR gpt4_65aabe59 correct=True abs=False real=2
+S12-REASON-CUR gpt4_cd90e484 correct=True abs=False real=2
+S12-REASON-CUR gpt4_fe651585_abs correct=True abs=True real=1
+S12-REASON-CUR 60bf93ed_abs correct=True abs=True real=1
+S12-REASON-CUR 6aeb4375_abs correct=True abs=True real=1
+S12-REASON-CUR 88432d0a_abs correct=True abs=True real=1
+S12-REASON-CUR 982b5123_abs correct=True abs=True real=1
+S12-REASON-CUR f685340e_abs correct=True abs=True real=1
+{
+  "n": 29,
+  "n_correct": 21,
+  "n_abstained": 12,
+  "accuracy": 0.7241379310344828,
+  "real_calls": 46,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-REASON-CUR",
+  "set": "mini",
+  "reasoning_max_tokens": 800
+}
+===== DONE REASON-CUR budget={
+  "day": "2026-11-24",
+  "count": 343
+} =====
