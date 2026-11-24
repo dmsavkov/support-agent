@@ -7,7 +7,7 @@ Where this file and `plan.md` disagree, this file wins.
 | ID | date | what | why / evidence | status |
 |---|---|---|---|---|
 | OP-PREP | 2026-11-23 | S0 prep gate (prompts, reasoning enable, replay CLI, JSON-CALC, plants, approvals, rescore import) | checks/prep-gate.json GREEN; 20 tests pass | done |
-| OP-QUOTA | 2026-11-23 | Wait for UTC 2026-11-24 reset before S2 real calls | Day-3 ledger 710/1000; timer s12-quota-reset-s2 | open |
+| OP-QUOTA | 2026-11-23 | Wait for UTC 2026-11-24 reset before S2 real calls | Reset observed 2026-11-24 00:02 UTC; ledger rolled to 0 | done |
 | OP-S1 | 2026-11-23 | 0-call A62/A63/synthetic routing analysis | checks/zero-call-analysis.json (synthetic +4 vs A72) | done |
 | OP-S2 | 2026-11-24 | smoke3 real + mechanics audit | after reset + S0/S1 | open |
 
@@ -37,3 +37,8 @@ Where this file and `plan.md` disagree, this file wins.
 | SC3 | 2026-11-23 | Reasoning enable path + max_tokens 800 | brief OPEN 4; harness currently forces off | accepted (plan default) |
 | SC4 | 2026-11-23 | Replay-only routing for A71/A53 | A4 saved context | accepted |
 | SC5 | 2026-11-23 | Real Day-1 starts 2026-11-24 UTC | budget leftover insufficient | accepted |
+
+## Progress notes
+| ID | date | what | why / evidence | status |
+|---|---|---|---|---|
+| PN-S2-START | 2026-11-24 | Start S2 real smoke3 (8 arms) | budget day reset; approvals 1000; prep-gate green | open |
