@@ -222,3 +222,31 @@ S12-COMB 0a995998 correct=False abs=False real=2
   "day": "2026-11-24",
   "count": 156
 } =====
+===== START JSON 2026-11-24T00:20:49Z =====
+S12-JSON 3d86fd0a correct=False abs=True real=1
+S12-JSON 70b3e69b correct=False abs=True real=1
+S12-JSON a89d7624 correct=False abs=True real=1
+S12-JSON 6456829e correct=True abs=False real=2
+S12-JSON 26bdc477 correct=False abs=False real=2
+S12-JSON 370a8ff4 correct=False abs=False real=2
+S12-JSON f4f1d8a4_abs correct=True abs=True real=1
+S12-JSON 0a995998 correct=False abs=False real=2
+{
+  "n": 8,
+  "n_correct": 2,
+  "n_abstained": 4,
+  "accuracy": 0.25,
+  "real_calls": 12,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-JSON",
+  "set": "debug8",
+  "reasoning_max_tokens": null
+}
+===== DONE JSON budget={
+  "day": "2026-11-24",
+  "count": 168
+} =====

@@ -85,3 +85,11 @@
 {"tag": "s12", "arm": "COMB", "set": "debug8", "qid": "370a8ff4", "real_calls": 2, "ts": "2026-11-24T00:20:33.622963+00:00"}
 {"tag": "s12", "arm": "COMB", "set": "debug8", "qid": "f4f1d8a4_abs", "real_calls": 1, "ts": "2026-11-24T00:20:39.860153+00:00"}
 {"tag": "s12", "arm": "COMB", "set": "debug8", "qid": "0a995998", "real_calls": 2, "ts": "2026-11-24T00:20:49.515020+00:00"}
+{"tag": "s12", "arm": "JSON", "set": "debug8", "qid": "3d86fd0a", "real_calls": 1, "ts": "2026-11-24T00:20:51.189070+00:00"}
+{"tag": "s12", "arm": "JSON", "set": "debug8", "qid": "70b3e69b", "real_calls": 1, "ts": "2026-11-24T00:20:57.981993+00:00"}
+{"tag": "s12", "arm": "JSON", "set": "debug8", "qid": "a89d7624", "real_calls": 1, "ts": "2026-11-24T00:21:03.456748+00:00"}
+{"tag": "s12", "arm": "JSON", "set": "debug8", "qid": "6456829e", "real_calls": 2, "ts": "2026-11-24T00:21:13.197481+00:00"}
+{"tag": "s12", "arm": "JSON", "set": "debug8", "qid": "26bdc477", "real_calls": 2, "ts": "2026-11-24T00:21:22.449075+00:00"}
+{"tag": "s12", "arm": "JSON", "set": "debug8", "qid": "370a8ff4", "real_calls": 2, "ts": "2026-11-24T00:21:32.424824+00:00"}
+{"tag": "s12", "arm": "JSON", "set": "debug8", "qid": "f4f1d8a4_abs", "real_calls": 1, "ts": "2026-11-24T00:21:36.951626+00:00"}
+{"tag": "s12", "arm": "JSON", "set": "debug8", "qid": "0a995998", "real_calls": 2, "ts": "2026-11-24T00:21:47.118719+00:00"}
