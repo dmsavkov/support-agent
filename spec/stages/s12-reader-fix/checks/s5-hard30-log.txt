@@ -199,3 +199,53 @@ S12-COMB 29f2956b correct=True abs=False real=2
   "day": "2026-11-24",
   "count": 615
 } =====
+===== START JSON 2026-11-24T01:51:28Z =====
+S12-JSON 67e0d0f2 correct=True abs=False real=2
+S12-JSON ba61f0b9 correct=False abs=False real=2
+S12-JSON eace081b correct=False abs=True real=1
+S12-JSON gpt4_7de946e7 correct=False abs=False real=2
+S12-JSON gpt4_65aabe59 correct=False abs=False real=2
+S12-JSON gpt4_1e4a8aeb correct=True abs=False real=2
+S12-JSON 71017276 correct=False abs=False real=2
+S12-JSON gpt4_468eb063 correct=True abs=False real=2
+S12-JSON gpt4_9a159967 correct=False abs=False real=2
+S12-JSON 3a704032 correct=False abs=False real=2
+S12-JSON ef9cf60a correct=True abs=False real=2
+S12-JSON 982b5123 correct=False abs=False real=2
+S12-JSON gpt4_88806d6e correct=False abs=True real=1
+S12-JSON e4e14d04 correct=False abs=False real=2
+S12-JSON 59524333 correct=False abs=True real=1
+S12-JSON gpt4_fe651585_abs correct=True abs=True real=1
+S12-JSON 10e09553 correct=False abs=False real=2
+S12-JSON 87f22b4a correct=False abs=False real=2
+S12-JSON gpt4_21adecb5 correct=False abs=False real=2
+S12-JSON 32260d93 correct=False abs=True real=1
+S12-JSON 5d3d2817 correct=False abs=True real=1
+S12-JSON a3838d2b correct=True abs=False real=2
+S12-JSON 5025383b correct=False abs=True real=1
+S12-JSON gpt4_a56e767c correct=False abs=False real=2
+S12-JSON c18a7dc8 correct=False abs=False real=2
+S12-JSON d6233ab6 correct=False abs=True real=1
+S12-JSON 0100672e correct=False abs=False real=2
+S12-JSON gpt4_2d58bcd6 correct=False abs=False real=2
+S12-JSON 18bc8abd correct=False abs=True real=1
+S12-JSON 29f2956b correct=False abs=True real=1
+{
+  "n": 30,
+  "n_correct": 6,
+  "n_abstained": 10,
+  "accuracy": 0.2,
+  "real_calls": 50,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-JSON",
+  "set": "hard30",
+  "reasoning_max_tokens": null
+}
+===== DONE JSON budget={
+  "day": "2026-11-24",
+  "count": 665
+} =====

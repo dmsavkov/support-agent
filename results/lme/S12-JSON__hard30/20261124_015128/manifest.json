@@ -1,0 +1,14 @@
+{
+  "arch": "S12-JSON",
+  "set": "hard30",
+  "setting": "s",
+  "replay_only": true,
+  "real_calls": 50,
+  "fake": false,
+  "enable_reasoning": false,
+  "reasoning_max_tokens": null,
+  "reader": "nvidia/nemotron-3.5-super-vl:free",
+  "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "ts": "20261124_015128",
+  "tag": "s12"
+}
