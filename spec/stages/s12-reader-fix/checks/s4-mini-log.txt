@@ -47,3 +47,52 @@ S12-CUR f685340e_abs correct=True abs=True real=0
   "day": "2026-11-24",
   "count": 207
 } =====
+===== START CUE 2026-11-24T00:36:56Z =====
+S12-CUE 0100672e correct=True abs=False real=2
+S12-CUE 09d032c9 correct=False abs=True real=1
+S12-CUE 10e09553 correct=True abs=False real=2
+S12-CUE 2ebe6c92 correct=False abs=True real=1
+S12-CUE 32260d93 correct=False abs=True real=1
+S12-CUE 3a704032 correct=False abs=False real=2
+S12-CUE 505af2f5 correct=True abs=False real=2
+S12-CUE 59524333 correct=True abs=False real=2
+S12-CUE 60159905 correct=False abs=False real=2
+S12-CUE 67e0d0f2 correct=True abs=False real=2
+S12-CUE 71017276 correct=True abs=False real=2
+S12-CUE 87f22b4a correct=True abs=False real=2
+S12-CUE 9a707b81 correct=False abs=False real=2
+S12-CUE a96c20ee correct=True abs=False real=2
+S12-CUE af8d2e46 correct=True abs=False real=2
+S12-CUE cc6d1ec1 correct=False abs=False real=2
+S12-CUE eace081b correct=True abs=False real=2
+S12-CUE eeda8a6d correct=False abs=True real=1
+S12-CUE gpt4_1d80365e correct=False abs=True real=1
+S12-CUE gpt4_21adecb5 correct=False abs=False real=2
+S12-CUE gpt4_468eb063 correct=True abs=False real=2
+S12-CUE gpt4_65aabe59 correct=True abs=False real=2
+S12-CUE gpt4_cd90e484 correct=False abs=False real=2
+S12-CUE gpt4_fe651585_abs correct=False abs=False real=2
+S12-CUE 60bf93ed_abs correct=True abs=True real=1
+S12-CUE 6aeb4375_abs correct=True abs=True real=1
+S12-CUE 88432d0a_abs correct=True abs=True real=1
+S12-CUE 982b5123_abs correct=True abs=True real=1
+S12-CUE f685340e_abs correct=True abs=True real=1
+{
+  "n": 29,
+  "n_correct": 17,
+  "n_abstained": 10,
+  "accuracy": 0.5862068965517241,
+  "real_calls": 48,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-CUE",
+  "set": "mini",
+  "reasoning_max_tokens": null
+}
+===== DONE CUE budget={
+  "day": "2026-11-24",
+  "count": 255
+} =====
