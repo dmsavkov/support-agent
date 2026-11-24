@@ -250,3 +250,34 @@ S12-JSON 0a995998 correct=False abs=False real=2
   "day": "2026-11-24",
   "count": 168
 } =====
+===== START CON 2026-11-24T00:21:47Z =====
+S12-CON 3d86fd0a correct=True abs=False real=2
+S12-CON 70b3e69b correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 502; wait 20s (attempt 1/10)
+llm nvidia/nemotron-3.5-super-vl:free APITimeoutError attempt=2/10; sleep 2s
+llm nvidia/nemotron-3.5-super-vl:free reasoning-only/length attempt=3/10; retry
+S12-CON a89d7624 correct=False abs=False real=2
+S12-CON 6456829e correct=True abs=False real=2
+S12-CON 26bdc477 correct=True abs=False real=2
+S12-CON 370a8ff4 correct=False abs=False real=2
+S12-CON f4f1d8a4_abs correct=True abs=True real=1
+S12-CON 0a995998 correct=False abs=False real=2
+{
+  "n": 8,
+  "n_correct": 5,
+  "n_abstained": 1,
+  "accuracy": 0.625,
+  "real_calls": 15,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-CON",
+  "set": "debug8",
+  "reasoning_max_tokens": null
+}
+===== DONE CON budget={
+  "day": "2026-11-24",
+  "count": 183
+} =====
