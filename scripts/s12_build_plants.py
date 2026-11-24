@@ -19,13 +19,11 @@ HELD = sorted(
 
 def main() -> None:
     PLANTS.mkdir(parents=True, exist_ok=True)
-    # Plant 1: non-_abs abstention marked correct
+    # Plant 1: non-_abs abstention marked correct (predictions only — no full run tree)
     p1 = PLANTS / "plant1_illegal_abs_accepted"
-    if p1.exists():
-        shutil.rmtree(p1)
-    shutil.copytree(SRC, p1, ignore=shutil.ignore_patterns("items", "writer.jsonl", "query.jsonl"))
+    p1.mkdir(parents=True, exist_ok=True)
     preds = []
-    for line in (p1 / "predictions.jsonl").read_text().splitlines():
+    for line in (SRC / "predictions.jsonl").read_text().splitlines():
         if not line.strip():
             continue
         row = json.loads(line)
@@ -39,6 +37,8 @@ def main() -> None:
     (p1 / "predictions.jsonl").write_text(
         "\n".join(json.dumps(r) for r in preds) + "\n", encoding="utf-8"
     )
+    if (SRC / "metrics.json").exists():
+        shutil.copy2(SRC / "metrics.json", p1 / "metrics.json")
     (p1 / "PLANT.md").write_text(
         "Plant 1 BLOCKING: qid 67e0d0f2 non-_abs abstention with judge_label=true.\n",
         encoding="utf-8",
