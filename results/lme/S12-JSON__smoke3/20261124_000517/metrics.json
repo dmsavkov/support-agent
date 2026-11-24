@@ -1,0 +1,15 @@
+{
+  "n": 3,
+  "n_correct": 0,
+  "n_abstained": 2,
+  "accuracy": 0.0,
+  "real_calls": 4,
+  "parse_fail": 1,
+  "parse_fail_rate": 0.3333333333333333,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-JSON",
+  "set": "smoke3",
+  "reasoning_max_tokens": null
+}
