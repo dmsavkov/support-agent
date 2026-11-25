@@ -81,3 +81,24 @@ Conclusion (s11 Day-3): A62 still leads (37/61). A74 34/61 mid-pack. Tier B: A78
 
 | s11-day3-a74-s6-tierb | 2026-11-23 | Finish A74 + pre scale gate + Tier B leftover | m_union61 / m_debug8 | free VL+Ultra; LME_ALLOW_PAID=0 | A74 34/61; A61-pre=A59-pre=5/8 NO_SCALE; A78 32; A50 31; A76 30 | vs A72 36/61 | Keep (caveats); pre dead this window | A74/004209; A61-pre/005807; A59-pre/013357; A50/031538; A78/032719; A76/051941 | `checks/s6-pre-debug8-scale.json`; accuracy-table | day spend 710; trajectory pending |
 
+
+
+## s12-reader-fix (closed — trajectory ADJUST hygiene applied)
+
+Reader-only replay on saved A72 contexts; `_abs`-only abstention rule; free Nemotron VL reader + Ultra judge. Validity TRUSTWORTHY WITH CAVEATS; trajectory ADJUST→hygiene. Day-1 833 / Day-2 771 of 1000.
+
+| ID | Date | Goal / Hypothesis | Set | Key Config | Main Metric | Delta | Verdict | Run ID | Evidence | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| s12-abs-rescore-A72 | 2026-11-24 | Non-`_abs` abstention → wrong | hard30/val40/pool120 | rule:abstention | hard30 16→11/30 | −5 | Keep | A72 pins | `checks/abstention-rescore.json` | Five named hard30 flips |
+| s12-mini-CUE | 2026-11-24 | Mid no-illegal vs HARD | mini OVER-ABS+guard | CUE abs_soft | OVER-ABS 12/23; conv 5/5 | +5 correct vs CUR | Keep (caveats) | S12-CUE__mini/20261124_003656 | `checks/s4-mini-summary.json` | OPEN5 winner; HARD falsifier fired |
+| s12-hard30-TEMP | 2026-11-24 | Temporal/no-illegal screen | hard30 | temp_noabs | 21/30 strict 16/22 | +6 strict vs A72 10/22 | Promising | S12-TEMP__hard30/20261124_011731 | `checks/s5-hard30-summary.json` | Screen only |
+| s12-hard30-CON | 2026-11-24 | CoN-style screen | hard30 | con_noabs | 19/30 strict 14/22 | +4 strict | Promising | S12-CON__hard30/… | same | → pool120 |
+| s12-hard30-COMB | 2026-11-24 | Combined stack screen | hard30 | comb | 16/30 strict 13/22 | +3 strict | Promising (dominated) | S12-COMB__hard30/… | same | Worse than TEMP by 3 strict |
+| s12-hard30-ENUM | 2026-11-24 | Enumerate list-then-compose | hard30 | enum | 10/30 strict 8/22 | −2 | Dead | S12-ENUM__hard30/… | same | |
+| s12-hard30-JSON | 2026-11-24 | JSON-CALC no eval | hard30 | json_calc | 6/30 strict 5/22 | −5 | Dead | S12-JSON__hard30/… | same | parse_fail 0; accuracy dead |
+| s12-hard30-A71 | 2026-11-24 | Oracle routing bound | hard30 | route oracle | 15/30 strict 12/22 | +2 | ORACLE only | S12-A71__hard30/… | same | Not deployable |
+| s12-hard30-A53 | 2026-11-24 | Rules routing after A71 go | hard30 | route rules | 15/30 strict 12/22 | +2 | Optional later | S12-A53__hard30/20261124_020711 | same | Not in ≤3 survivors |
+| s12-pool120-TEMP | 2026-11-25 | TEMP vs CUR re-score | pool120 ALL-gold n=100 | temp_noabs | 87/100 | **+21 [13,29]** | **Winner** | S12-TEMP__pool120/20261125_002144 | `reader-fix-report.md`; validity-r1 | Primary carry to val40 |
+| s12-pool120-CON | 2026-11-25 | CON vs CUR | pool120 ALL-gold | con_noabs | 82/100 | +16 [7,25] | Promising | S12-CON__pool120/20261125_014517 | same | Second carry |
+| s12-pool120-COMB | 2026-11-25 | COMB vs CUR | pool120 ALL-gold | comb | 80/100 | +14 [6,23] | Keep (dominated) | S12-COMB__pool120/20261125_033318 | same | Skip as 3rd independent |
+| s12-pool120-CUR | 2026-11-25 | Re-judge A72 answers | pool120 | reuse+Ultra | 69/120 (ALL-gold 66/100) | vs old 71 | Baseline | S12-CUR__pool120/20261125_001427 | same | Arm comparison baseline |

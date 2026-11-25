@@ -1,0 +1,32 @@
+{
+  "TEMP": {
+    "n_allgold": 100,
+    "delta_allgold": 21,
+    "ci95": [
+      13,
+      29
+    ],
+    "acc_arm": 0.87,
+    "acc_cur": 0.66
+  },
+  "CON": {
+    "n_allgold": 100,
+    "delta_allgold": 16,
+    "ci95": [
+      7,
+      25
+    ],
+    "acc_arm": 0.82,
+    "acc_cur": 0.66
+  },
+  "COMB": {
+    "n_allgold": 100,
+    "delta_allgold": 14,
+    "ci95": [
+      6,
+      23
+    ],
+    "acc_arm": 0.8,
+    "acc_cur": 0.66
+  }
+}

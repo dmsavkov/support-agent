@@ -1,0 +1,99 @@
+{
+  "n": 9,
+  "agree": 8,
+  "disagree": 1,
+  "disagreement_rate": 0.11111111111111116,
+  "note": "All 9 CUR\u2192arm regressions. Rater bc-f3f3394d-8834-5af1-8e29-2769cafc93f8. L05: rater=correct LLM=wrong (judge stricter).",
+  "rows": [
+    {
+      "id": "L01",
+      "qid": "8cf4d046",
+      "arm": "CON",
+      "gold": "3.83",
+      "answer": "Your undergraduate GPA is 3.86 out of 4.0 and your graduate ",
+      "llm_judge": "wrong",
+      "rater": "wrong",
+      "agree": true
+    },
+    {
+      "id": "L02",
+      "qid": "c14c00dd",
+      "arm": "CON",
+      "gold": "Trader Joe's",
+      "answer": "I don't have enough information in our past conversations to",
+      "llm_judge": "wrong",
+      "rater": "wrong",
+      "agree": true
+    },
+    {
+      "id": "L03",
+      "qid": "c6853660",
+      "arm": "CON",
+      "gold": "You increased the limit (from one cup to two cups)",
+      "answer": "Decrease",
+      "llm_judge": "wrong",
+      "rater": "wrong",
+      "agree": true
+    },
+    {
+      "id": "L04",
+      "qid": "e493bb7c",
+      "arm": "CON",
+      "gold": "in my bedroom",
+      "answer": "According to your past conversations, you mentioned moving t",
+      "llm_judge": "wrong",
+      "rater": "wrong",
+      "agree": true
+    },
+    {
+      "id": "L05",
+      "qid": "gpt4_f49edff3",
+      "arm": "CON",
+      "gold": "First, I helped my friend prepare the nursery, then I helped my cousin pick out stuff for her baby shower, and lastly, I ordered a customized phone case for my friend's birthday.",
+      "answer": "The day I helped my friend prepare the nursery, the day I he",
+      "llm_judge": "wrong",
+      "rater": "correct",
+      "agree": false
+    },
+    {
+      "id": "L06",
+      "qid": "1192316e",
+      "arm": "COMB",
+      "gold": "an hour and a half",
+      "answer": "I don't have enough information in our past conversations to",
+      "llm_judge": "wrong",
+      "rater": "wrong",
+      "agree": true
+    },
+    {
+      "id": "L07",
+      "qid": "cc5ded98",
+      "arm": "COMB",
+      "gold": "about two hours",
+      "answer": "You have mentioned dedicating about an hour each day to codi",
+      "llm_judge": "wrong",
+      "rater": "wrong",
+      "agree": true
+    },
+    {
+      "id": "L08",
+      "qid": "e25c3b8d",
+      "arm": "COMB",
+      "gold": "$300",
+      "answer": "I don't have enough information in our past conversations to",
+      "llm_judge": "wrong",
+      "rater": "wrong",
+      "agree": true
+    },
+    {
+      "id": "L09",
+      "qid": "ec81a493",
+      "arm": "COMB",
+      "gold": "500",
+      "answer": "I don't have enough information in our past conversations to",
+      "llm_judge": "wrong",
+      "rater": "wrong",
+      "agree": true
+    }
+  ]
+}

@@ -165,8 +165,8 @@ Both boards; ALL-gold reader-only n; dual tables.
 
 ## Success criteria (plan-level)
 
-- [ ] Prep gate green; Part A checks local to this stage
-- [ ] Mechanics audit TRUSTWORTHY after first real smoke3
-- [ ] Mini + hard30 tables under new judge; A71 ORACLE-tagged
-- [ ] Report answers four Vision questions; trajectory closed
-- [ ] No paid models; 0 held-out hits; day spend ≤ 1000
+- [x] Prep gate green; Part A checks local to this stage
+- [x] Mechanics audit TRUSTWORTHY after first real smoke3
+- [x] Mini + hard30 tables under new judge; A71 ORACLE-tagged
+- [x] Report answers four Vision questions; trajectory closed
+- [x] No paid models; 0 held-out hits; day spend ≤ 1000
