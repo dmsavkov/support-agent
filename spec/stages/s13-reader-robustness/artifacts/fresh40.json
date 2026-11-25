@@ -1,0 +1,213 @@
+{
+  "n": 40,
+  "ban_sets": [
+    "hard30",
+    "mini",
+    "val40",
+    "heldout110"
+  ],
+  "source_preference": "pool120 fresh ALL-gold then other",
+  "context_run": "results/lme/A72/20261105_131455",
+  "items": [
+    {
+      "qid": "00ca467f",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "06db6396",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "07741c44",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "07b6f563",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "0a34ad58",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "0db4c65d",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "1192316e",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "1568498a",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "16c90bf4",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "18dcd5a5",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "2311e44b",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "2bf43736",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "2c63a862",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "3b6f954b",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "3e321797",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "3fdac837",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "4100d0a0",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "42ec0761",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "4baee567",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "4f54b7c9",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "51b23612",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "54026fce",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "561fabcd",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "5831f84d",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "5a4f22c0",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "5e1b23de",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "603deb26",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "60d45044",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "6ae235be",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "6c49646a",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "6cb6f249",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "72e3ee87",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "7e00a6cb",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "8464fc84",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "853b0a1d",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "85fa3a3f",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "8752c811",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "89941a93",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "8cf4d046",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    },
+    {
+      "qid": "8fb83627",
+      "context_run": "results/lme/A72/20261105_131455",
+      "gold_pack_status": "ALL"
+    }
+  ]
+}

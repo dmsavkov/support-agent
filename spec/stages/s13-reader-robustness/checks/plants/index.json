@@ -1,0 +1,24 @@
+{
+  "plants": [
+    {
+      "file": "plant1_partial_as_reader_win.json",
+      "why_bug": "PARTIAL must not count as clean S reader win (brief A2/A5)."
+    },
+    {
+      "file": "plant2_retrieve_on_replay.json",
+      "why_bug": "Scored replay must never retrieve."
+    },
+    {
+      "file": "plant3_selection_as_clean.json",
+      "why_bug": "Selection overlap cannot be labelled clean confirmation."
+    },
+    {
+      "file": "plant4_phase_d_without_approval.json",
+      "why_bug": "Phase D requires explicit chat approval."
+    },
+    {
+      "file": "plant5_s4_eval_model_code.json",
+      "why_bug": "S4 must never eval/exec model-written code."
+    }
+  ]
+}

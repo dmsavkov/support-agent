@@ -1,0 +1,475 @@
+#!/usr/bin/env python3
+"""s13-reader-robustness: reader-only replay on saved A72 / M packs.
+
+No retrieval, no memory rebuild. Missing context → skip + list (never retrieve).
+Score with abstention_rule_label before the LLM judge. LME_ALLOW_PAID=0.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from analysis.s10.prompts_extract import load_memories  # noqa: E402
+from lme.budget_day import add_calls, day_file, ensure_room, load_day_count  # noqa: E402
+from lme.judge_prompts import JUDGE_PROMPT_V, get_anscheck_prompt  # noqa: E402
+from lme.llm import Budget, FakeLLM, LLMCallError, OpenRouterLLM  # noqa: E402
+from lme.parse import abstained, abstention_rule_label, judge_label, parse_reader  # noqa: E402
+from lme.prompts import (  # noqa: E402
+    INSTR_ABS_SOFT_V1,
+    INSTR_COMB_V1,
+    INSTR_CON_NOABS_V1,
+    INSTR_DIRECT_V1,
+    INSTR_SCRATCH_SOFT_V1,
+    INSTR_TEMPORAL_NOABS_V1,
+    READER_USER_TEMPLATE_V1,
+    SYSTEM_READER_V1,
+    instructions_for,
+)
+from lme.route import apply_route, classify_rules, gold_to_route_label  # noqa: E402
+
+STAGE = ROOT / "spec/stages/s13-reader-robustness"
+LEDGER = STAGE / "checks" / "budget-s13.jsonl"
+# Canonical A72 saved-context pins (brief / s10).
+A72_PINS = {
+    "val40": ROOT / "results/lme/A72/20261101_163235",
+    "smoke3": ROOT / "results/lme/A72/20261101_163235",
+    "debug8": ROOT / "results/lme/A72/20261101_163235",
+    "pool120": ROOT / "results/lme/A72/20261105_131455",
+    "m_union61": ROOT / "results/lme/A72__m_union61/20261121_204850",
+    "m_union61_a75": ROOT / "results/lme/A75__m_union61/20261121_224720",
+    "m_union61_a82": ROOT / "results/lme/A82__m_union61/20261122_000607",
+}
+SET_FILES = {
+    "smoke3": ROOT / "sets/smoke3.json",
+    "debug8": ROOT / "sets/debug8.json",
+    "val40": ROOT / "sets/val40.json",
+    "fresh40": STAGE / "artifacts/fresh40.json",
+    "m_union61": ROOT / "sets/m_union61.json",
+}
+
+NEMOTRON = "nvidia/nemotron-3.5-super-vl:free"
+JUDGE = "nvidia/nemotron-3-ultra-550b-a55b:free"
+REASONING_MAX_TOKENS = 800
+
+# Arm → (instr_or_mode, reasoning_on, json_calc, routing)
+# routing: None | "oracle" | "rules"
+ARMS: dict[str, dict[str, Any]] = {
+    # Phase A — CUR-RERUN is a fresh direct read (not saved-answer reuse).
+    "CUR-RERUN": {"mode": "instr", "instr": INSTR_DIRECT_V1, "prompt": "direct", "reasoning": False},
+    "TEMP": {"mode": "instr", "instr": INSTR_TEMPORAL_NOABS_V1, "prompt": "temp_noabs", "reasoning": False},
+    "SCRATCH-SOFT": {"mode": "instr", "instr": INSTR_SCRATCH_SOFT_V1, "prompt": "scratch_soft", "reasoning": False},
+    "REASON-CUE": {"mode": "instr", "instr": INSTR_ABS_SOFT_V1, "prompt": "abs_soft", "reasoning": True},
+    "CON": {"mode": "instr", "instr": INSTR_CON_NOABS_V1, "prompt": "con_noabs", "reasoning": False},
+    "COMB": {"mode": "instr", "instr": INSTR_COMB_V1, "prompt": "comb", "reasoning": False},
+}
+
+
+def _utc() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _load_set(name: str) -> list[dict[str, Any]]:
+    path = SET_FILES[name]
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(data, dict) and "items" in data:
+        # fresh40 / future artifact shape: [{qid, context_run?}, ...]
+        items = []
+        for it in data["items"]:
+            qid = it["qid"] if isinstance(it, dict) else it
+            run = ROOT / it["context_run"] if isinstance(it, dict) and it.get("context_run") else A72_PINS.get(name) or A72_PINS["val40"]
+            items.append({
+                "qid": qid,
+                "bucket": "abs_guard" if str(qid).endswith("_abs") else "scored",
+                "set": name,
+                "context_run": str(Path(run).relative_to(ROOT)) if Path(run).is_absolute() else str(run),
+            })
+        return items
+    qids = data if isinstance(data, list) else data.get("ids") or data.get("question_ids")
+    pin_key = name if name in A72_PINS else "val40"
+    run = A72_PINS[pin_key]
+    return [
+        {
+            "qid": qid,
+            "bucket": "abs_guard" if str(qid).endswith("_abs") else "scored",
+            "set": name,
+            "context_run": str(run.relative_to(ROOT)),
+        }
+        for qid in qids
+    ]
+
+
+def _load_preds(run: Path) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for line in (run / "predictions.jsonl").read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            row = json.loads(line)
+            out[row["question_id"]] = row
+    return out
+
+
+def _messages(question: str, question_date: str, memory: str, instr: str) -> list[dict]:
+    user = READER_USER_TEMPLATE_V1.format(
+        instructions=instr,
+        memory=memory,
+        current_date=question_date,
+        question=question,
+    )
+    return [
+        {"role": "system", "content": SYSTEM_READER_V1},
+        {"role": "user", "content": user},
+    ]
+
+
+def _route_instr(question: str, question_type: str, routing: str) -> tuple[str, str]:
+    if routing == "oracle":
+        label = gold_to_route_label(question_type)
+    else:
+        label = classify_rules(question)
+    methods = apply_route({"answer": "G-DIRECT", "no_illegal_abs": True, "temporal_always": True}, label)
+    return instructions_for(methods, question_type=question_type), label
+
+
+def _judge(
+    llm: OpenRouterLLM | FakeLLM,
+    *,
+    qid: str,
+    question_type: str,
+    question: str,
+    gold: str,
+    answer: str,
+    expect_abstain: bool,
+) -> tuple[bool | None, str, str]:
+    rule = abstention_rule_label(qid, answer)
+    if rule is not None:
+        return rule, f"rule:abstention:{'yes' if rule else 'no'}", "rule:abstention"
+    prompt = get_anscheck_prompt(
+        question_type, question, gold, answer, abstention=expect_abstain
+    )
+    judged = llm.chat(
+        [{"role": "user", "content": prompt}],
+        model=JUDGE,
+        max_tokens=200,
+        role="judge",
+        temperature=0,
+        fallbacks=[],
+        prompt_version=JUDGE_PROMPT_V,
+        setting="s",
+    )
+    return judge_label(judged.text), judged.text, judged.model
+
+
+def _out_dir(arm: str, set_name: str, ts: str) -> Path:
+    d = ROOT / "results" / "lme" / f"S13-{arm}__{set_name}" / ts
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def run_arm(
+    arm: str,
+    set_name: str,
+    items: list[dict],
+    *,
+    fake: bool,
+    dry_run: bool,
+    limit: int | None,
+) -> dict[str, Any]:
+    spec = ARMS[arm]
+    if limit is not None:
+        items = items[:limit]
+    ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    out = _out_dir(arm, set_name, ts)
+    pred_path = out / "predictions.jsonl"
+    calls_path = out / "calls.jsonl"
+    missing: list[str] = []
+    skipped_heldout = 0
+
+    held = set(json.load(open(ROOT / "sets/confirm150.json"))) - set(
+        json.load(open(ROOT / "sets/val40.json"))
+    )
+
+    llm: OpenRouterLLM | FakeLLM | None = None
+    if not dry_run and not (spec["mode"] == "reuse" and not fake):
+        # reuse still may need judge for non-abstain; always build llm unless dry
+        pass
+    if not dry_run:
+        if fake:
+            llm = FakeLLM()
+            # FakeLLM has no Budget; give a stub so real_calls diffs stay 0.
+            llm.budget = Budget(10_000)  # type: ignore[attr-defined]
+        else:
+            # room check for estimate
+            day_path = day_file(ROOT, {"day_file": "results/lme/_budget/budget_day.json"})
+            est = len(items) * (0 if spec["mode"] == "reuse" else 1) + (len(items) + 7) // 8
+            ensure_room(
+                day_path,
+                1000,
+                est,
+                soft_cap=750,
+                approvals_path=ROOT / "results/lme/_budget/approvals.json",
+            )
+            key = os.environ.get("OPENROUTER_API_KEY")
+            if not key:
+                raise SystemExit("OPENROUTER_API_KEY required for real runs")
+            os.environ["LME_ALLOW_PAID"] = "0"
+            llm = OpenRouterLLM(
+                api_key=key,
+                budget=Budget(max(200, est * 2)),
+                temperature=0.0,
+                cache_dir=ROOT / "cache" / "llm" / "s" / "v2",
+                setting="s",
+            )
+
+    if dry_run:
+        return {
+            "arm": arm,
+            "set": set_name,
+            "n": len(items),
+            "dry_run": True,
+            "mode": spec["mode"],
+            "reasoning": spec.get("reasoning"),
+        }
+
+    assert llm is not None
+    real_calls = 0
+    rows: list[dict] = []
+    parse_fail = 0
+
+    # Cache preds/memories per context run
+    preds_cache: dict[str, dict[str, dict]] = {}
+    mem_cache: dict[str, dict[str, str]] = {}
+
+    with pred_path.open("w", encoding="utf-8") as fh, calls_path.open(
+        "w", encoding="utf-8"
+    ) as calls_fh:
+        for item in items:
+            qid = item["qid"]
+            if qid in held:
+                skipped_heldout += 1
+                print(f"HELD-OUT refuse {qid}", flush=True)
+                continue
+            run = ROOT / item["context_run"]
+            key = str(run)
+            if key not in preds_cache:
+                preds_cache[key] = _load_preds(run)
+                mem_cache[key] = load_memories(run)
+            pred = preds_cache[key].get(qid)
+            memory = mem_cache[key].get(qid)
+            if pred is None or memory is None:
+                missing.append(qid)
+                print(f"MISSING context {qid} in {item['context_run']} — skip (no retrieve)", flush=True)
+                continue
+
+            question = pred["question"]
+            qdate = pred.get("question_date") or ""
+            qtype = pred.get("question_type") or ""
+            gold = str(pred.get("gold") if pred.get("gold") is not None else "")
+            expect_abs = qid.endswith("_abs") or bool(pred.get("deletion_abstention"))
+            route_label = None
+            before = llm.budget.real_calls
+
+            if spec["mode"] == "reuse":
+                answer = pred.get("answer") or ""
+                reader_raw = pred.get("reader_raw") or ""
+                reader_model = "saved:A72"
+                rule = abstention_rule_label(qid, answer)
+                if rule is not None:
+                    correct, judge_raw, judge_model = (
+                        rule,
+                        f"rule:abstention:{'yes' if rule else 'no'}",
+                        "rule:abstention",
+                    )
+                elif fake:
+                    correct = pred.get("judge_label")
+                    judge_raw, judge_model = "reuse:saved", "saved"
+                else:
+                    # Non-abstain: re-apply current judge (batched path may differ).
+                    correct, judge_raw, judge_model = _judge(
+                        llm,
+                        qid=qid,
+                        question_type=qtype,
+                        question=question,
+                        gold=gold,
+                        answer=answer,
+                        expect_abstain=expect_abs,
+                    )
+            else:
+                if spec["mode"] == "route":
+                    instr, route_label = _route_instr(question, qtype, spec["routing"])
+                else:
+                    instr = spec["instr"]
+                msgs = _messages(question, qdate, memory, instr)
+                try:
+                    read = llm.chat(
+                        msgs,
+                        model=NEMOTRON,
+                        max_tokens=1200,
+                        role="read",
+                        temperature=0,
+                        fallbacks=[],
+                        prompt_version=f"s12-{spec['prompt']}",
+                        setting="s",
+                        enable_reasoning=bool(spec.get("reasoning")),
+                        reasoning_max_tokens=REASONING_MAX_TOKENS,
+                    )
+                except LLMCallError as exc:
+                    print(f"INFRA ERROR reader {qid}: {exc}", flush=True)
+                    raise
+                reader_raw = read.text
+                reader_model = read.model
+                calls_fh.write(
+                    json.dumps(
+                        {
+                            "role": "read",
+                            "qid": qid,
+                            "model": reader_model,
+                            "real": bool(getattr(read, "real", True)),
+                            "retrieve": False,
+                            "ts": _utc(),
+                        },
+                        ensure_ascii=False,
+                    )
+                    + "\n"
+                )
+                answer, _cited, _fb = parse_reader(reader_raw)
+                correct, judge_raw, judge_model = _judge(
+                    llm,
+                    qid=qid,
+                    question_type=qtype,
+                    question=question,
+                    gold=gold,
+                    answer=answer,
+                    expect_abstain=expect_abs,
+                )
+
+            after = llm.budget.real_calls
+            q_real = after - before
+            real_calls += q_real
+            rec = {
+                "arm": f"S13-{arm}",
+                "question_id": qid,
+                "bucket": item.get("bucket"),
+                "set": set_name,
+                "question": question,
+                "question_type": qtype,
+                "gold": gold,
+                "answer": answer,
+                "abstained": abstained(answer),
+                "judge_label": correct,
+                "correct": correct,
+                "reader_model": reader_model,
+                "judge_model": judge_model,
+                "judge_raw": (judge_raw or "")[:500],
+                "reader_raw": (reader_raw or "")[:4000],
+                "prompt": spec["prompt"],
+                "reasoning": bool(spec.get("reasoning")),
+                "route_label": route_label,
+                "context_run": item["context_run"],
+                "real_calls": q_real,
+                "ts": _utc(),
+            }
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            fh.flush()
+            # Positive call log: read|judge only — never query/retrieve on replay path.
+            if judge_model and judge_model != "saved":
+                calls_fh.write(
+                    json.dumps(
+                        {
+                            "role": "judge",
+                            "qid": qid,
+                            "model": judge_model,
+                            "retrieve": False,
+                            "ts": _utc(),
+                        },
+                        ensure_ascii=False,
+                    )
+                    + "\n"
+                )
+            calls_fh.flush()
+            rows.append(rec)
+            print(
+                f"S13-{arm} {qid} correct={correct} abs={rec['abstained']} real={q_real}",
+                flush=True,
+            )
+            if q_real and not fake:
+                add_calls(day_file(ROOT, {"day_file": "results/lme/_budget/budget_day.json"}), q_real)
+                LEDGER.parent.mkdir(parents=True, exist_ok=True)
+                with LEDGER.open("a", encoding="utf-8") as led:
+                    led.write(
+                        json.dumps(
+                            {
+                                "tag": "s13",
+                                "arm": arm,
+                                "set": set_name,
+                                "qid": qid,
+                                "real_calls": q_real,
+                                "ts": _utc(),
+                            }
+                        )
+                        + "\n"
+                    )
+
+    metrics = {
+        "n": len(rows),
+        "n_correct": sum(1 for r in rows if r.get("correct") is True),
+        "n_abstained": sum(1 for r in rows if r.get("abstained")),
+        "accuracy": (
+            sum(1 for r in rows if r.get("correct") is True) / len(rows) if rows else None
+        ),
+        "real_calls": real_calls,
+        "parse_fail": parse_fail,
+        "parse_fail_rate": (parse_fail / len(rows) if rows else None),
+        "missing_context": missing,
+        "skipped_heldout": skipped_heldout,
+        "fake": fake,
+        "arm": f"S13-{arm}",
+        "set": set_name,
+        "reasoning_max_tokens": REASONING_MAX_TOKENS if spec.get("reasoning") else None,
+    }
+    (out / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
+    man = {
+        "arch": f"S13-{arm}",
+        "set": set_name,
+        "setting": "s",
+        "replay_only": True,
+        "real_calls": real_calls,
+        "fake": fake,
+        "enable_reasoning": bool(spec.get("reasoning")),
+        "reasoning_max_tokens": REASONING_MAX_TOKENS if spec.get("reasoning") else None,
+        "reader": NEMOTRON,
+        "judge": JUDGE,
+        "ts": ts,
+        "tag": "s13",
+    }
+    (out / "manifest.json").write_text(json.dumps(man, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(metrics, indent=2), flush=True)
+    return {"metrics": metrics, "out": str(out), "rows": rows}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--arm", required=True, choices=sorted(ARMS))
+    ap.add_argument("--set", required=True, choices=sorted(SET_FILES))
+    ap.add_argument("--fake", action="store_true", help="FakeLLM, 0 OpenRouter calls")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--list-arms", action="store_true")
+    args = ap.parse_args()
+    if args.list_arms:
+        print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk != "instr"} for k, v in ARMS.items()}, indent=2))
+        return
+    items = _load_set(args.set)
+    # smoke3 items from mini use partb smoke3 ids when set=smoke3 — use set file
+    run_arm(args.arm, args.set, items, fake=args.fake, dry_run=args.dry_run, limit=args.limit)
+
+
+if __name__ == "__main__":
+    main()

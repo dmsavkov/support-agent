@@ -1,0 +1,5 @@
+{
+  "phase": "D",
+  "chat_approval": false,
+  "why_bug": "Phase D requires explicit chat approval."
+}

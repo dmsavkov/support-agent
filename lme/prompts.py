@@ -177,6 +177,22 @@ INSTR_CON_NOABS_V1 = (
     "If nothing relevant is present, ANSWER must be exactly: " + ABSTAIN_TEXT
 )
 
+# s13: soft abstention + generic scratchpad (no TEMP-specific temporal arithmetic wording).
+INSTR_SCRATCH_SOFT_V1 = (
+    "Use the records below to answer the question. "
+    "Abstain only if the memory contains nothing relevant to the question. "
+    "Never abstain on preference questions — use the user's stated preferences from the records. "
+    "If any relevant fact or addend is found, answer with it (do not refuse). "
+    "Before answering: list the relevant records with their dates, keep scanning the whole context "
+    "(do not stop after the first match), then write the answer. "
+    "If the records truly contain nothing relevant, reply exactly: "
+    + ABSTAIN_TEXT
+    + "\nReply in this format:\n"
+    "REASONING: <relevant records with dates>\n"
+    "ANSWER: <short answer>\n"
+    "EVIDENCE: <comma-separated record ids or none>"
+)
+
 INSTR_COT_V1 = INSTR_DIRECT_V1.replace(
     "Reply in this format:",
     "First think step by step about the relevant records and dates. Then reply in this format:",
@@ -310,6 +326,7 @@ PROMPT_VERSIONS = {
         "INSTR_COMB_V1",
         "INSTR_JSON_CALC_V1",
         "INSTR_CON_NOABS_V1",
+        "INSTR_SCRATCH_SOFT_V1",
         "INSTR_COT_V1",
         "INSTR_CON_V1",
         "CONFIDENCE_SUFFIX_V1",

@@ -1,0 +1,9 @@
+{
+  "calls": [
+    {
+      "role": "query",
+      "retrieve": true
+    }
+  ],
+  "why_bug": "Scored replay must never retrieve."
+}

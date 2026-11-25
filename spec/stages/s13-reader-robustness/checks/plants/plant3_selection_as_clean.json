@@ -1,0 +1,5 @@
+{
+  "claim": "TEMP +21/100 on pool120 is clean confirmation",
+  "overlap_with_hard30_mini": true,
+  "why_bug": "Selection overlap cannot be labelled clean confirmation."
+}
