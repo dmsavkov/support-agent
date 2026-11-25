@@ -1,0 +1,76 @@
+{
+  "a72_pin": "results/lme/A72/20261105_131455",
+  "arms": {
+    "TEMP": {
+      "boards": {
+        "n": 120,
+        "correct": 92,
+        "acc": 0.7666666666666667,
+        "n_strict": 114,
+        "correct_strict": 88,
+        "acc_strict": 0.7719298245614035,
+        "n_allgold": 100,
+        "correct_allgold": 87,
+        "acc_allgold": 0.87
+      },
+      "run": "results/lme/S12-TEMP__pool120/20261125_002144",
+      "delta_all": 23,
+      "delta_strict": 19,
+      "delta_allgold": 21
+    },
+    "CON": {
+      "boards": {
+        "n": 120,
+        "correct": 86,
+        "acc": 0.7166666666666667,
+        "n_strict": 114,
+        "correct_strict": 82,
+        "acc_strict": 0.7192982456140351,
+        "n_allgold": 100,
+        "correct_allgold": 82,
+        "acc_allgold": 0.82
+      },
+      "run": "results/lme/S12-CON__pool120/20261125_014517",
+      "delta_all": 17,
+      "delta_strict": 13,
+      "delta_allgold": 16
+    },
+    "COMB": {
+      "boards": {
+        "n": 120,
+        "correct": 85,
+        "acc": 0.7083333333333334,
+        "n_strict": 114,
+        "correct_strict": 84,
+        "acc_strict": 0.7368421052631579,
+        "n_allgold": 100,
+        "correct_allgold": 80,
+        "acc_allgold": 0.8
+      },
+      "run": "results/lme/S12-COMB__pool120/20261125_033318",
+      "delta_all": 16,
+      "delta_strict": 15,
+      "delta_allgold": 14
+    }
+  },
+  "survivors_from_s5": [
+    "TEMP",
+    "CON",
+    "COMB"
+  ],
+  "cur_baseline": {
+    "boards": {
+      "n": 120,
+      "correct": 69,
+      "acc": 0.575,
+      "n_strict": 114,
+      "correct_strict": 69,
+      "acc_strict": 0.6052631578947368,
+      "n_allgold": 100,
+      "correct_allgold": 66,
+      "acc_allgold": 0.66
+    },
+    "run": "results/lme/S12-CUR__pool120/20261125_001427"
+  },
+  "n_flips": 74
+}

@@ -645,3 +645,17 @@ S12-COMB gpt4_fe651585_abs correct=True abs=True real=1
   "day": "2026-11-25",
   "count": 771
 } =====
+day_count {'day': '2026-11-25', 'count': 771}
+remaining 229 reserve_ok_if_ge_150_after_next 229
+CUR {'n': 120, 'correct': 69, 'acc': 0.575, 'n_strict': 114, 'correct_strict': 69, 'acc_strict': 0.6052631578947368, 'n_allgold': 100, 'correct_allgold': 66, 'acc_allgold': 0.66}
+TEMP {'n': 120, 'correct': 92, 'acc': 0.7666666666666667, 'n_strict': 114, 'correct_strict': 88, 'acc_strict': 0.7719298245614035, 'n_allgold': 100, 'correct_allgold': 87, 'acc_allgold': 0.87} deltas 23 19 21
+CON {'n': 120, 'correct': 86, 'acc': 0.7166666666666667, 'n_strict': 114, 'correct_strict': 82, 'acc_strict': 0.7192982456140351, 'n_allgold': 100, 'correct_allgold': 82, 'acc_allgold': 0.82} deltas 17 13 16
+COMB {'n': 120, 'correct': 85, 'acc': 0.7083333333333334, 'n_strict': 114, 'correct_strict': 84, 'acc_strict': 0.7368421052631579, 'n_allgold': 100, 'correct_allgold': 80, 'acc_allgold': 0.8} deltas 16 15 14
+n_flips 74
+wrote s6-pool120-summary.json
+budget {
+  "day": "2026-11-25",
+  "count": 771
+}
+
+===== S6 ALL DONE 2026-11-25T05:02:06Z =====
