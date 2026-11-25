@@ -1,0 +1,148 @@
+===== S6 START 2026-11-25T00:14:27Z =====
+budget_before={
+  "day": "2026-11-24",
+  "count": 833
+}
+effective ('2026-11-25', 0)
+heldout_in_pool120 []
+heldout_ok
+===== START CUR 2026-11-25T00:14:27Z =====
+S12-CUR 00ca467f correct=False abs=False real=1
+S12-CUR 0100672e correct=True abs=False real=1
+S12-CUR 06db6396 correct=True abs=False real=1
+S12-CUR 07741c44 correct=True abs=False real=1
+S12-CUR 07b6f563 correct=True abs=False real=1
+S12-CUR 09d032c9 correct=False abs=True real=0
+S12-CUR 0a34ad58 correct=False abs=False real=1
+S12-CUR 0db4c65d correct=True abs=False real=1
+S12-CUR 10d9b85a correct=False abs=False real=1
+S12-CUR 10e09553 correct=False abs=True real=0
+S12-CUR 1192316e correct=True abs=False real=1
+S12-CUR 1568498a correct=True abs=False real=1
+S12-CUR 16c90bf4 correct=True abs=False real=1
+S12-CUR 18bc8abd correct=True abs=False real=1
+S12-CUR 18dcd5a5 correct=True abs=False real=1
+S12-CUR 2311e44b correct=True abs=False real=1
+S12-CUR 29f2956b correct=True abs=False real=1
+S12-CUR 2bf43736 correct=True abs=False real=1
+S12-CUR 2c63a862 correct=True abs=False real=1
+S12-CUR 2ebe6c92 correct=False abs=True real=0
+S12-CUR 32260d93 correct=False abs=True real=0
+S12-CUR 3a704032 correct=False abs=False real=1
+S12-CUR 3b6f954b correct=True abs=False real=1
+S12-CUR 3e321797 correct=True abs=False real=1
+S12-CUR 3fdac837 correct=False abs=False real=1
+S12-CUR 4100d0a0 correct=True abs=False real=1
+S12-CUR 42ec0761 correct=True abs=False real=1
+S12-CUR 4baee567 correct=True abs=False real=1
+S12-CUR 4f54b7c9 correct=False abs=False real=1
+S12-CUR 5025383b correct=False abs=False real=1
+S12-CUR 505af2f5 correct=False abs=True real=0
+S12-CUR 51b23612 correct=True abs=False real=1
+S12-CUR 54026fce correct=False abs=False real=1
+S12-CUR 561fabcd correct=True abs=False real=1
+S12-CUR 5831f84d correct=True abs=False real=1
+S12-CUR 59524333 correct=False abs=False real=1
+S12-CUR 5a4f22c0 correct=True abs=False real=1
+S12-CUR 5d3d2817 correct=False abs=True real=0
+S12-CUR 5e1b23de correct=True abs=False real=1
+S12-CUR 60159905 correct=False abs=True real=0
+S12-CUR 603deb26 correct=True abs=False real=1
+S12-CUR 60bf93ed_abs correct=True abs=True real=0
+S12-CUR 60d45044 correct=True abs=False real=1
+S12-CUR 6ae235be correct=True abs=False real=1
+S12-CUR 6aeb4375_abs correct=True abs=True real=0
+S12-CUR 6c49646a correct=True abs=False real=1
+S12-CUR 6cb6f249 correct=True abs=False real=1
+S12-CUR 72e3ee87 correct=True abs=False real=1
+S12-CUR 7e00a6cb correct=True abs=False real=1
+S12-CUR 81507db6 correct=False abs=False real=1
+S12-CUR 8464fc84 correct=True abs=False real=1
+S12-CUR 853b0a1d correct=True abs=False real=1
+S12-CUR 85fa3a3f correct=True abs=False real=1
+S12-CUR 8752c811 correct=True abs=False real=1
+S12-CUR 87f22b4a correct=False abs=True real=0
+S12-CUR 88432d0a_abs correct=True abs=True real=0
+S12-CUR 89941a93 correct=True abs=False real=1
+S12-CUR 8cf4d046 correct=True abs=False real=1
+S12-CUR 8fb83627 correct=True abs=False real=1
+S12-CUR 94f70d80 correct=True abs=False real=1
+S12-CUR 982b5123 correct=False abs=False real=1
+S12-CUR 982b5123_abs correct=True abs=True real=0
+S12-CUR 9a707b81 correct=False abs=True real=0
+S12-CUR a11281a2 correct=False abs=False real=1
+S12-CUR a3838d2b correct=False abs=False real=1
+S12-CUR a96c20ee correct=False abs=True real=0
+S12-CUR a9f6b44c correct=False abs=False real=1
+S12-CUR af8d2e46 correct=False abs=True real=0
+S12-CUR b01defab correct=False abs=False real=1
+S12-CUR b3c15d39 correct=True abs=False real=1
+S12-CUR b46e15ee correct=True abs=False real=1
+S12-CUR bf659f65 correct=False abs=False real=1
+S12-CUR c14c00dd correct=True abs=False real=1
+S12-CUR c18a7dc8 correct=False abs=False real=1
+S12-CUR c4f10528 correct=True abs=False real=1
+S12-CUR c6853660 correct=True abs=False real=1
+S12-CUR c9f37c46 correct=False abs=False real=1
+S12-CUR caf9ead2 correct=True abs=False real=1
+S12-CUR cc539528 correct=True abs=False real=1
+S12-CUR cc5ded98 correct=True abs=False real=1
+S12-CUR cc6d1ec1 correct=False abs=True real=0
+S12-CUR d6233ab6 correct=False abs=False real=1
+S12-CUR dfde3500 correct=True abs=False real=1
+S12-CUR e25c3b8d correct=True abs=False real=1
+S12-CUR e493bb7c correct=True abs=False real=1
+S12-CUR e4e14d04 correct=False abs=False real=1
+S12-CUR ec81a493 correct=True abs=False real=1
+S12-CUR eeda8a6d correct=False abs=True real=0
+S12-CUR ef9cf60a correct=False abs=False real=1
+S12-CUR efc3f7c2 correct=True abs=False real=1
+S12-CUR f685340e correct=False abs=False real=1
+S12-CUR f685340e_abs correct=True abs=True real=0
+S12-CUR gpt4_194be4b3 correct=False abs=False real=1
+S12-CUR gpt4_1d80365e correct=False abs=True real=0
+S12-CUR gpt4_21adecb5 correct=False abs=True real=0
+S12-CUR gpt4_2312f94c correct=False abs=False real=1
+S12-CUR gpt4_2655b836 correct=True abs=False real=1
+S12-CUR gpt4_2d58bcd6 correct=True abs=False real=1
+S12-CUR gpt4_31ff4165 correct=False abs=False real=1
+S12-CUR gpt4_4929293a correct=True abs=False real=1
+S12-CUR gpt4_59c863d7 correct=False abs=False real=1
+S12-CUR gpt4_61e13b3c correct=True abs=False real=1
+S12-CUR gpt4_6ed717ea correct=True abs=False real=1
+S12-CUR gpt4_731e37d7 correct=False abs=False real=1
+S12-CUR gpt4_7f6b06db correct=False abs=False real=1
+S12-CUR gpt4_8279ba02 correct=True abs=False real=1
+S12-CUR gpt4_85da3956 correct=True abs=False real=1
+S12-CUR gpt4_88806d6e correct=False abs=False real=1
+S12-CUR gpt4_a2d1d1f6 correct=True abs=False real=1
+S12-CUR gpt4_a56e767c correct=False abs=False real=1
+S12-CUR gpt4_ab202e7f correct=False abs=False real=1
+S12-CUR gpt4_b5700ca0 correct=True abs=False real=1
+S12-CUR gpt4_b5700ca9 correct=True abs=False real=1
+S12-CUR gpt4_cd90e484 correct=False abs=True real=0
+S12-CUR gpt4_ec93e27f correct=True abs=False real=1
+S12-CUR gpt4_f420262d correct=False abs=False real=1
+S12-CUR gpt4_f49edff3 correct=True abs=False real=1
+S12-CUR gpt4_fa19884c correct=False abs=False real=1
+S12-CUR gpt4_fa19884d correct=False abs=False real=1
+S12-CUR gpt4_fe651585_abs correct=False abs=False real=1
+{
+  "n": 120,
+  "n_correct": 69,
+  "n_abstained": 21,
+  "accuracy": 0.575,
+  "real_calls": 99,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-CUR",
+  "set": "pool120",
+  "reasoning_max_tokens": null
+}
+===== DONE CUR budget={
+  "day": "2026-11-25",
+  "count": 99
+} =====

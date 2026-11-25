@@ -1,0 +1,15 @@
+{
+  "n": 120,
+  "n_correct": 69,
+  "n_abstained": 21,
+  "accuracy": 0.575,
+  "real_calls": 99,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-CUR",
+  "set": "pool120",
+  "reasoning_max_tokens": null
+}
