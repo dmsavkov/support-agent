@@ -13,7 +13,9 @@ Where this file and `plan.md` disagree, this file wins.
 | OP-S3 | 2026-11-24 | debug8 real for S4/S5 configs | done 198 calls; JSON parse 0%; _abs rule:yes | done |
 | OP-S4 | 2026-11-24 | mini abstention test | CUE wins OPEN5 (12/23 OVER-ABS); HARD falsifier fired; REASON-CUE 19/23 | done |
 | OP-S5 | 2026-11-24 | hard30 wave 1 | done; TEMP/CON/COMB survivors; A53 run (+2 strict); budget 833 | done |
-| OP-S6 | 2026-11-25 | pool120 TEMP,CON,COMB | Day-1 leftover 167 < 405+150 | open |
+| OP-S6 | 2026-11-25 | pool120 TEMP,CON,COMB + CUR baseline | Day-2 start; UTC confirmed | open |
+| OP-S6-EST | 2026-11-25 | Plan ~405 assumed batched judge (ceil n/8); harness is 1 reader+1 judge/non-abs ≈1.8/qid → ~640 for 3 arms + CUR ~100 ≈740; still ≤850 with 150 reserve | proceed all 3; note vs brief OPEN18 | done |
+
 
 ## Deviations
 | ID | date | what | why / evidence | status |
