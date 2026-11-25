@@ -146,3 +146,177 @@ S12-CUR gpt4_fe651585_abs correct=False abs=False real=1
   "day": "2026-11-25",
   "count": 99
 } =====
+day_count {'day': '2026-11-25', 'count': 99}
+remaining 901 reserve_ok_if_ge_150_after_next 901
+===== START TEMP 2026-11-25T00:21:44Z =====
+S12-TEMP 00ca467f correct=True abs=False real=2
+S12-TEMP 0100672e correct=True abs=False real=2
+S12-TEMP 06db6396 correct=True abs=False real=2
+S12-TEMP 07741c44 correct=True abs=False real=2
+S12-TEMP 07b6f563 correct=True abs=False real=2
+S12-TEMP 09d032c9 correct=False abs=True real=1
+S12-TEMP 0a34ad58 correct=True abs=False real=2
+S12-TEMP 0db4c65d correct=True abs=False real=2
+S12-TEMP 10d9b85a correct=False abs=False real=2
+S12-TEMP 10e09553 correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+S12-TEMP 1192316e correct=True abs=False real=2
+S12-TEMP 1568498a correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 2/10)
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 3/10)
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 4/10)
+S12-TEMP 16c90bf4 correct=True abs=False real=2
+S12-TEMP 18bc8abd correct=True abs=False real=2
+S12-TEMP 18dcd5a5 correct=True abs=False real=2
+S12-TEMP 2311e44b correct=True abs=False real=2
+S12-TEMP 29f2956b correct=True abs=False real=2
+S12-TEMP 2bf43736 correct=True abs=False real=2
+S12-TEMP 2c63a862 correct=True abs=False real=2
+S12-TEMP 2ebe6c92 correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+S12-TEMP 32260d93 correct=False abs=True real=1
+S12-TEMP 3a704032 correct=True abs=False real=2
+S12-TEMP 3b6f954b correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+S12-TEMP 3e321797 correct=True abs=False real=2
+S12-TEMP 3fdac837 correct=True abs=False real=2
+S12-TEMP 4100d0a0 correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+S12-TEMP 42ec0761 correct=True abs=False real=2
+S12-TEMP 4baee567 correct=True abs=False real=2
+S12-TEMP 4f54b7c9 correct=True abs=False real=2
+S12-TEMP 5025383b correct=False abs=False real=2
+S12-TEMP 505af2f5 correct=True abs=False real=2
+S12-TEMP 51b23612 correct=True abs=False real=2
+S12-TEMP 54026fce correct=False abs=False real=2
+S12-TEMP 561fabcd correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+S12-TEMP 5831f84d correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+S12-TEMP 59524333 correct=True abs=False real=2
+S12-TEMP 5a4f22c0 correct=True abs=False real=2
+S12-TEMP 5d3d2817 correct=False abs=True real=1
+S12-TEMP 5e1b23de correct=True abs=False real=2
+S12-TEMP 60159905 correct=False abs=False real=2
+S12-TEMP 603deb26 correct=True abs=False real=2
+S12-TEMP 60bf93ed_abs correct=True abs=True real=1
+S12-TEMP 60d45044 correct=True abs=False real=2
+S12-TEMP 6ae235be correct=True abs=False real=2
+S12-TEMP 6aeb4375_abs correct=True abs=True real=1
+S12-TEMP 6c49646a correct=True abs=False real=2
+S12-TEMP 6cb6f249 correct=True abs=False real=2
+S12-TEMP 72e3ee87 correct=True abs=False real=2
+S12-TEMP 7e00a6cb correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+S12-TEMP 81507db6 correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+S12-TEMP 8464fc84 correct=True abs=False real=2
+S12-TEMP 853b0a1d correct=True abs=False real=2
+S12-TEMP 85fa3a3f correct=True abs=False real=2
+S12-TEMP 8752c811 correct=True abs=False real=2
+S12-TEMP 87f22b4a correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+S12-TEMP 88432d0a_abs correct=True abs=True real=1
+S12-TEMP 89941a93 correct=True abs=False real=2
+S12-TEMP 8cf4d046 correct=True abs=False real=2
+S12-TEMP 8fb83627 correct=True abs=False real=2
+S12-TEMP 94f70d80 correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+S12-TEMP 982b5123 correct=False abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 2/10)
+S12-TEMP 982b5123_abs correct=True abs=True real=1
+llm nvidia/nemotron-3.5-super-vl:free APITimeoutError attempt=1/10; sleep 1s
+S12-TEMP 9a707b81 correct=False abs=False real=2
+S12-TEMP a11281a2 correct=False abs=False real=2
+S12-TEMP a3838d2b correct=False abs=False real=2
+S12-TEMP a96c20ee correct=False abs=True real=1
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 2/10)
+S12-TEMP a9f6b44c correct=False abs=False real=2
+S12-TEMP af8d2e46 correct=False abs=True real=1
+S12-TEMP b01defab correct=True abs=False real=2
+S12-TEMP b3c15d39 correct=True abs=False real=2
+S12-TEMP b46e15ee correct=True abs=False real=2
+S12-TEMP bf659f65 correct=False abs=False real=2
+S12-TEMP c14c00dd correct=True abs=False real=2
+S12-TEMP c18a7dc8 correct=False abs=False real=2
+S12-TEMP c4f10528 correct=True abs=False real=2
+S12-TEMP c6853660 correct=True abs=False real=2
+S12-TEMP c9f37c46 correct=False abs=False real=2
+S12-TEMP caf9ead2 correct=True abs=False real=2
+S12-TEMP cc539528 correct=True abs=False real=2
+S12-TEMP cc5ded98 correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+S12-TEMP cc6d1ec1 correct=True abs=False real=2
+S12-TEMP d6233ab6 correct=False abs=True real=1
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 2/10)
+S12-TEMP dfde3500 correct=True abs=False real=2
+S12-TEMP e25c3b8d correct=True abs=False real=2
+S12-TEMP e493bb7c correct=True abs=False real=2
+llm nvidia/nemotron-3-ultra-550b-a55b:free APITimeoutError attempt=1/10; sleep 1s
+S12-TEMP e4e14d04 correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+S12-TEMP ec81a493 correct=True abs=False real=2
+S12-TEMP eeda8a6d correct=True abs=False real=2
+S12-TEMP ef9cf60a correct=True abs=False real=2
+S12-TEMP efc3f7c2 correct=True abs=False real=2
+S12-TEMP f685340e correct=False abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+S12-TEMP f685340e_abs correct=True abs=True real=1
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+S12-TEMP gpt4_194be4b3 correct=False abs=False real=2
+S12-TEMP gpt4_1d80365e correct=True abs=False real=2
+S12-TEMP gpt4_21adecb5 correct=True abs=False real=2
+S12-TEMP gpt4_2312f94c correct=True abs=False real=2
+S12-TEMP gpt4_2655b836 correct=True abs=False real=2
+S12-TEMP gpt4_2d58bcd6 correct=True abs=False real=2
+S12-TEMP gpt4_31ff4165 correct=False abs=False real=2
+S12-TEMP gpt4_4929293a correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+S12-TEMP gpt4_59c863d7 correct=False abs=False real=2
+S12-TEMP gpt4_61e13b3c correct=True abs=False real=2
+S12-TEMP gpt4_6ed717ea correct=True abs=False real=2
+S12-TEMP gpt4_731e37d7 correct=False abs=False real=2
+S12-TEMP gpt4_7f6b06db correct=False abs=False real=2
+S12-TEMP gpt4_8279ba02 correct=True abs=False real=2
+S12-TEMP gpt4_85da3956 correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free APITimeoutError attempt=1/10; sleep 1s
+S12-TEMP gpt4_88806d6e correct=True abs=False real=2
+S12-TEMP gpt4_a2d1d1f6 correct=True abs=False real=2
+S12-TEMP gpt4_a56e767c correct=False abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 2/10)
+S12-TEMP gpt4_ab202e7f correct=False abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 1/10)
+llm nvidia/nemotron-3.5-super-vl:free HTTP 503; wait 20s (attempt 2/10)
+S12-TEMP gpt4_b5700ca0 correct=True abs=False real=2
+S12-TEMP gpt4_b5700ca9 correct=True abs=False real=2
+S12-TEMP gpt4_cd90e484 correct=True abs=False real=2
+S12-TEMP gpt4_ec93e27f correct=True abs=False real=2
+S12-TEMP gpt4_f420262d correct=True abs=False real=2
+S12-TEMP gpt4_f49edff3 correct=True abs=False real=2
+S12-TEMP gpt4_fa19884c correct=True abs=False real=2
+S12-TEMP gpt4_fa19884d correct=False abs=True real=1
+S12-TEMP gpt4_fe651585_abs correct=False abs=False real=2
+{
+  "n": 120,
+  "n_correct": 92,
+  "n_abstained": 12,
+  "accuracy": 0.7666666666666667,
+  "real_calls": 228,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S12-TEMP",
+  "set": "pool120",
+  "reasoning_max_tokens": null
+}
+===== DONE TEMP budget={
+  "day": "2026-11-25",
+  "count": 327
+} =====
