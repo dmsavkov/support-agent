@@ -1,0 +1,252 @@
+[
+  {
+    "id": "B01",
+    "qid": "cc6d1ec1",
+    "arm": "COMB",
+    "cur_answer": "I don't have enough information in our past conversations to answer this.",
+    "arm_answer": "You had been bird watching for about two months when you attended the bird watching workshop.",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B02",
+    "qid": "00ca467f",
+    "arm": "COMB",
+    "cur_answer": "3",
+    "arm_answer": "You went to 2 doctor's appointments in March.",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B03",
+    "qid": "4f54b7c9",
+    "arm": "CON",
+    "cur_answer": "3",
+    "arm_answer": "5",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B04",
+    "qid": "81507db6",
+    "arm": "COMB",
+    "cur_answer": "2",
+    "arm_answer": "3",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B05",
+    "qid": "gpt4_fa19884c",
+    "arm": "TEMP",
+    "cur_answer": "10 days",
+    "arm_answer": "6 days",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B06",
+    "qid": "2ebe6c92",
+    "arm": "CON",
+    "cur_answer": "I don't have enough information in our past conversations to answer this.",
+    "arm_answer": "The Nightingale by Kristin Hannah",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B07",
+    "qid": "00ca467f",
+    "arm": "CON",
+    "cur_answer": "3",
+    "arm_answer": "2",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B08",
+    "qid": "2ebe6c92",
+    "arm": "COMB",
+    "cur_answer": "I don't have enough information in our past conversations to answer this.",
+    "arm_answer": "The Nightingale by Kristin Hannah",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B09",
+    "qid": "ef9cf60a",
+    "arm": "COMB",
+    "cur_answer": "Around $200",
+    "arm_answer": "You spent around $300 on gifts for your sister ($200 for a Tiffany's necklace and $100 for a spa gift card).",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B10",
+    "qid": "c9f37c46",
+    "arm": "COMB",
+    "cur_answer": "3 months",
+    "arm_answer": "You had been watching stand-up comedy specials regularly for about 2 months when you attended the open mic night at the local comedy club.",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B11",
+    "qid": "b01defab",
+    "arm": "TEMP",
+    "cur_answer": "No, you did not finish reading \"The Nightingale\" by Kristin Hannah. You put it down temporarily because it was getting too emotional, and you planned to pick it up later after reading \"The Poppy War\".",
+    "arm_answer": "Yes, you finished reading \"The Nightingale\" by Kristin Hannah. You mentioned finishing it in our conversation on March 30, 2023, and discussed how much you loved it, including the emotional ending and the sisterly bond between Vianne and Isabelle.",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B12",
+    "qid": "gpt4_ab202e7f",
+    "arm": "CON",
+    "cur_answer": "4",
+    "arm_answer": "5",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B13",
+    "qid": "4f54b7c9",
+    "arm": "TEMP",
+    "cur_answer": "3",
+    "arm_answer": "5",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B14",
+    "qid": "gpt4_21adecb5",
+    "arm": "CON",
+    "cur_answer": "I don't have enough information in our past conversations to answer this.",
+    "arm_answer": "6 months",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B15",
+    "qid": "gpt4_cd90e484",
+    "arm": "TEMP",
+    "cur_answer": "I don't have enough information in our past conversations to answer this.",
+    "arm_answer": "You used your new binoculars for two weeks before you saw the American goldfinches returning to the area.",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B16",
+    "qid": "af8d2e46",
+    "arm": "CON",
+    "cur_answer": "I don't have enough information in our past conversations to answer this.",
+    "arm_answer": "You packed 7 shirts for your trip to Costa Rica.",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B17",
+    "qid": "c9f37c46",
+    "arm": "CON",
+    "cur_answer": "3 months",
+    "arm_answer": "You had been watching stand-up comedy specials regularly for about 2 months when you attended the open mic night at the local comedy club.",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B18",
+    "qid": "ef9cf60a",
+    "arm": "TEMP",
+    "cur_answer": "Around $200",
+    "arm_answer": "You spent around $300 on gifts for your sister ($200 for a Tiffany's necklace and $100 for a spa gift card).",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B19",
+    "qid": "59524333",
+    "arm": "TEMP",
+    "cur_answer": "7:00 pm on Mondays, Wednesdays, and Fridays",
+    "arm_answer": "According to your most recent conversation on 2023-05-30, you go to the gym at 6:00 pm on Tuesdays and Thursdays. Earlier, on 2023-02-11, you mentioned going to the gym at 7:00 pm on Mondays, Wednesdays, and Fridays.",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B20",
+    "qid": "gpt4_1d80365e",
+    "arm": "CON",
+    "cur_answer": "I don't have enough information in our past conversations to answer this.",
+    "arm_answer": "2 days",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B21",
+    "qid": "2ebe6c92",
+    "arm": "TEMP",
+    "cur_answer": "I don't have enough information in our past conversations to answer this.",
+    "arm_answer": "The Nightingale by Kristin Hannah",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B22",
+    "qid": "e4e14d04",
+    "arm": "TEMP",
+    "cur_answer": "3 weeks",
+    "arm_answer": "You had been a member of 'Book Lovers Unite' for about two weeks when you attended the meetup.",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B23",
+    "qid": "3fdac837",
+    "arm": "COMB",
+    "cur_answer": "4 days",
+    "arm_answer": "12 days",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B24",
+    "qid": "eeda8a6d",
+    "arm": "COMB",
+    "cur_answer": "I don't have enough information in our past conversations to answer this.",
+    "arm_answer": "17 fish",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  },
+  {
+    "id": "B25",
+    "qid": "3fdac837",
+    "arm": "TEMP",
+    "cur_answer": "4 days",
+    "arm_answer": "12 days",
+    "cur_correct": false,
+    "arm_correct": true,
+    "llm_judge_arm": true
+  }
+]

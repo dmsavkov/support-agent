@@ -1,0 +1,227 @@
+[
+  {
+    "id": "B01",
+    "qid": "cc6d1ec1",
+    "question": "How long had I been bird watching when I attended the bird watching workshop?",
+    "question_type": "temporal-reasoning",
+    "gold": "Two months",
+    "answer": "You had been bird watching for about two months when you attended the bird watching workshop.",
+    "pack": "ALL"
+  },
+  {
+    "id": "B02",
+    "qid": "00ca467f",
+    "question": "How many doctor's appointments did I go to in March?",
+    "question_type": "multi-session",
+    "gold": "2",
+    "answer": "You went to 2 doctor's appointments in March.",
+    "pack": "ALL"
+  },
+  {
+    "id": "B03",
+    "qid": "4f54b7c9",
+    "question": "How many antique items did I inherit or acquire from my family members?",
+    "question_type": "multi-session",
+    "gold": "5",
+    "answer": "5",
+    "pack": "ALL"
+  },
+  {
+    "id": "B04",
+    "qid": "81507db6",
+    "question": "How many graduation ceremonies have I attended in the past three months?",
+    "question_type": "multi-session",
+    "gold": "3",
+    "answer": "3",
+    "pack": "PARTIAL"
+  },
+  {
+    "id": "B05",
+    "qid": "gpt4_fa19884c",
+    "question": "How many days passed between the day I started playing along to my favorite songs on my old keyboard and the day I discovered a bluegrass band?",
+    "question_type": "temporal-reasoning",
+    "gold": "6 days. 7 days (including the last day) is also acceptable.",
+    "answer": "6 days",
+    "pack": "ALL"
+  },
+  {
+    "id": "B06",
+    "qid": "2ebe6c92",
+    "question": "Which book did I finish a week ago?",
+    "question_type": "temporal-reasoning",
+    "gold": "'The Nightingale' by Kristin Hannah",
+    "answer": "The Nightingale by Kristin Hannah",
+    "pack": "ALL"
+  },
+  {
+    "id": "B07",
+    "qid": "00ca467f",
+    "question": "How many doctor's appointments did I go to in March?",
+    "question_type": "multi-session",
+    "gold": "2",
+    "answer": "2",
+    "pack": "ALL"
+  },
+  {
+    "id": "B08",
+    "qid": "2ebe6c92",
+    "question": "Which book did I finish a week ago?",
+    "question_type": "temporal-reasoning",
+    "gold": "'The Nightingale' by Kristin Hannah",
+    "answer": "The Nightingale by Kristin Hannah",
+    "pack": "ALL"
+  },
+  {
+    "id": "B09",
+    "qid": "ef9cf60a",
+    "question": "How much did I spend on gifts for my sister?",
+    "question_type": "multi-session",
+    "gold": "$300",
+    "answer": "You spent around $300 on gifts for your sister ($200 for a Tiffany's necklace and $100 for a spa gift card).",
+    "pack": "ALL"
+  },
+  {
+    "id": "B10",
+    "qid": "c9f37c46",
+    "question": "How long had I been watching stand-up comedy specials regularly when I attended the open mic night at the local comedy club?",
+    "question_type": "temporal-reasoning",
+    "gold": "2 months",
+    "answer": "You had been watching stand-up comedy specials regularly for about 2 months when you attended the open mic night at the local comedy club.",
+    "pack": "ALL"
+  },
+  {
+    "id": "B11",
+    "qid": "b01defab",
+    "question": "Did I finish reading 'The Nightingale' by Kristin Hannah?",
+    "question_type": "knowledge-update",
+    "gold": "Yes",
+    "answer": "Yes, you finished reading \"The Nightingale\" by Kristin Hannah. You mentioned finishing it in our conversation on March 30, 2023, and discussed how much you loved it, including the emotional ending and the sisterly bond between Vianne and Isabelle.",
+    "pack": "ALL"
+  },
+  {
+    "id": "B12",
+    "qid": "gpt4_ab202e7f",
+    "question": "How many kitchen items did I replace or fix?",
+    "question_type": "multi-session",
+    "gold": "I replaced or fixed five items: the kitchen faucet, the kitchen mat, the toaster, the coffee maker, and the kitchen shelves.",
+    "answer": "5",
+    "pack": "PARTIAL"
+  },
+  {
+    "id": "B13",
+    "qid": "4f54b7c9",
+    "question": "How many antique items did I inherit or acquire from my family members?",
+    "question_type": "multi-session",
+    "gold": "5",
+    "answer": "5",
+    "pack": "ALL"
+  },
+  {
+    "id": "B14",
+    "qid": "gpt4_21adecb5",
+    "question": "How many months passed between the completion of my undergraduate degree and the submission of my master's thesis?",
+    "question_type": "temporal-reasoning",
+    "gold": "6 months",
+    "answer": "6 months",
+    "pack": "ALL"
+  },
+  {
+    "id": "B15",
+    "qid": "gpt4_cd90e484",
+    "question": "How long did I use my new binoculars before I saw the American goldfinches returning to the area?",
+    "question_type": "temporal-reasoning",
+    "gold": "Two weeks",
+    "answer": "You used your new binoculars for two weeks before you saw the American goldfinches returning to the area.",
+    "pack": "ALL"
+  },
+  {
+    "id": "B16",
+    "qid": "af8d2e46",
+    "question": "How many shirts did I pack for my 5-day trip to Costa Rica?",
+    "question_type": "single-session-user",
+    "gold": "7",
+    "answer": "You packed 7 shirts for your trip to Costa Rica.",
+    "pack": "ALL"
+  },
+  {
+    "id": "B17",
+    "qid": "c9f37c46",
+    "question": "How long had I been watching stand-up comedy specials regularly when I attended the open mic night at the local comedy club?",
+    "question_type": "temporal-reasoning",
+    "gold": "2 months",
+    "answer": "You had been watching stand-up comedy specials regularly for about 2 months when you attended the open mic night at the local comedy club.",
+    "pack": "ALL"
+  },
+  {
+    "id": "B18",
+    "qid": "ef9cf60a",
+    "question": "How much did I spend on gifts for my sister?",
+    "question_type": "multi-session",
+    "gold": "$300",
+    "answer": "You spent around $300 on gifts for your sister ($200 for a Tiffany's necklace and $100 for a spa gift card).",
+    "pack": "ALL"
+  },
+  {
+    "id": "B19",
+    "qid": "59524333",
+    "question": "What time do I usually go to the gym?",
+    "question_type": "knowledge-update",
+    "gold": "6:00 pm",
+    "answer": "According to your most recent conversation on 2023-05-30, you go to the gym at 6:00 pm on Tuesdays and Thursdays. Earlier, on 2023-02-11, you mentioned going to the gym at 7:00 pm on Mondays, Wednesdays, and Fridays.",
+    "pack": "ALL"
+  },
+  {
+    "id": "B20",
+    "qid": "gpt4_1d80365e",
+    "question": "How many days did I spend on my solo camping trip to Yosemite National Park?",
+    "question_type": "temporal-reasoning",
+    "gold": "2 days. 3 days (including the last day) is also acceptable.",
+    "answer": "2 days",
+    "pack": "ALL"
+  },
+  {
+    "id": "B21",
+    "qid": "2ebe6c92",
+    "question": "Which book did I finish a week ago?",
+    "question_type": "temporal-reasoning",
+    "gold": "'The Nightingale' by Kristin Hannah",
+    "answer": "The Nightingale by Kristin Hannah",
+    "pack": "ALL"
+  },
+  {
+    "id": "B22",
+    "qid": "e4e14d04",
+    "question": "How long had I been a member of 'Book Lovers Unite' when I attended the meetup?",
+    "question_type": "temporal-reasoning",
+    "gold": "Two weeks",
+    "answer": "You had been a member of 'Book Lovers Unite' for about two weeks when you attended the meetup.",
+    "pack": "ALL"
+  },
+  {
+    "id": "B23",
+    "qid": "3fdac837",
+    "question": "What is the total number of days I spent in Japan and Chicago?",
+    "question_type": "multi-session",
+    "gold": "11 days (or 12 days, if April 15th to 22nd is considered as 8 days)",
+    "answer": "12 days",
+    "pack": "ALL"
+  },
+  {
+    "id": "B24",
+    "qid": "eeda8a6d",
+    "question": "How many fish are there in total in both of my aquariums?",
+    "question_type": "multi-session",
+    "gold": "17",
+    "answer": "17 fish",
+    "pack": "ALL"
+  },
+  {
+    "id": "B25",
+    "qid": "3fdac837",
+    "question": "What is the total number of days I spent in Japan and Chicago?",
+    "question_type": "multi-session",
+    "gold": "11 days (or 12 days, if April 15th to 22nd is considered as 8 days)",
+    "answer": "12 days",
+    "pack": "ALL"
+  }
+]
