@@ -6,7 +6,7 @@ LongMemEval harness.
 
 - **Domain contract:** `context/v2/` (`spec-v3.html`, `METHODS-v0.2.md`); method cards `context/v3/method-cards.md`; v1 kept in `context/v1/`
 - **Process / stages:** `spec/` (`PROJECT.md`, `ARCHITECTURE.md`, `EXPERIMENTS.md`, `.cursor/rules/spec.mdc`)
-- **Current:** `spec/stages/s11-m-eval/` (`brief.md`, `plan.md`, `orchestration.md`, `method-cards.md`, `fix_plan.md`)
+- **Current:** `spec/stages/s13-reader-robustness/` (`brief.md`, `plan.md`, `orchestration.md`, `method-cards.md`, `fix_plan.md`); prior closed: `s12-reader-fix`, `s11-m-eval`
 - **Recent closed:** `s10-error-analysis`, `s09-new-runs` (hard-set screen), `s08-minor-issues-and-run`, `s02-debug-gate-s`, `s01-debug-gate-oracle`
 - **Audits:** `.cursor/agents/audit-*.md` (init submodule: `git submodule update --init .cursor`) → `spec/stages/<stage>/audits/`
 
