@@ -16,16 +16,22 @@ _SESSION_HEADER = re.compile(r"^\[id=(?P<sid>[^\s|\]]+) \| (?P<date>[^\]]*)\]\n"
 
 COMPOSE_INSTR = INSTR_TEMPORAL_NOABS_V1
 
+_RECALL_RULE = (
+    " Prefer recall over precision: when unsure, include the line. Keep older and newer values of the same "
+    "thing with their dates (the user may have updated it), and for counting or total questions list every "
+    "item and amount you find."
+)
 EXTRACT_ALL_INSTR = (
     "You will read several past conversation sessions. Do NOT answer the question. For every session that "
     "contains information relevant to the question, write one line `[id | date] facts`, quoting concrete "
     "values (names, numbers, dates, places) exactly as stated. Skip sessions with nothing relevant. If no "
-    "session is relevant, write `NONE`. Output the notes only."
+    "session is relevant, write `NONE`." + _RECALL_RULE + " Output the notes only."
 )
 EXTRACT_ONE_INSTR = (
     "You will read ONE past conversation session. Do NOT answer the question. If the session contains "
     "information relevant to the question, write the facts as one short line, quoting concrete values "
-    "(names, numbers, dates, places) exactly as stated. Otherwise write `NONE`. Output the notes only."
+    "(names, numbers, dates, places) exactly as stated. Otherwise write `NONE`." + _RECALL_RULE
+    + " Output the notes only."
 )
 
 
