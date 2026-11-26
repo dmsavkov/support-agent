@@ -26,7 +26,11 @@ PACK_FILE = ROOT / "spec/stages/s12-reader-abs/artifacts/gold-pack-status.jsonl"
 # (set name in gold-pack file, arch) per replay set.
 PACK_KEY = {"val40": ("val40", "A72"), "smoke3": ("val40", "A72"), "debug8": ("val40", "A72"),
             "fresh40": ("pool120", "A72")}
-SET_FILES = {"val40": ROOT / "sets/val40.json", "smoke3": ROOT / "sets/smoke3.json",
+M_PACK_FILE = STAGE / "artifacts/m-gold-pack-status.jsonl"
+# set -> (pack-status file, set key in that file, arch). M sets read the s13 zero-call M status file.
+M_SETS = {"m_union61": "A72", "m_union61_a75": "A75", "m_union61_a82": "A82"}
+SET_FILES = {"m_union61": ROOT / "sets/m_union61.json", "m_union61_a75": ROOT / "sets/m_union61.json",
+             "m_union61_a82": ROOT / "sets/m_union61.json", "val40": ROOT / "sets/val40.json", "smoke3": ROOT / "sets/smoke3.json",
              "debug8": ROOT / "sets/debug8.json", "fresh40": STAGE / "artifacts/fresh40.json"}
 HARD30 = ROOT / "sets/lme-hard30.json"
 MINI = ROOT / "spec/stages/s12-reader-fix/artifacts/mini-set.json"
@@ -144,15 +148,24 @@ def set_qids(set_name: str) -> list[str]:
     return sorted(data if isinstance(data, list) else data.get("ids") or data.get("question_ids"))
 
 
-def selection_overlap(qids: list[str]) -> list[str]:
+def selection_overlap(qids: list[str], set_name: str = "val40") -> list[str]:
     """qids that fed s12 candidate selection (hard30 ∪ mini): not clean for a confirmation claim."""
     hard = set(json.loads(HARD30.read_text(encoding="utf-8")))
     mini = json.loads(MINI.read_text(encoding="utf-8"))
     mini_ids = {x["qid"] if isinstance(x, dict) else x for x in (mini.get("items") or mini)}
-    return sorted(set(qids) & (hard | mini_ids))
+    banned = hard | mini_ids
+    if set_name in M_SETS:
+        # SC2: the Phase A winner was picked on val40, so on M (same questions) val40 qids are selection data too.
+        banned |= set(json.loads((ROOT / "sets/val40.json").read_text(encoding="utf-8")))
+    return sorted(set(qids) & banned)
 
 
 def load_pack(set_name: str) -> dict[str, str]:
+    if set_name in M_SETS:
+        arch = M_SETS[set_name]
+        return {r["qid"]: r["gold_pack_status"]
+                for r in map(json.loads, M_PACK_FILE.read_text(encoding="utf-8").splitlines())
+                if r["arch"] == arch}
     key = PACK_KEY[set_name]
     pack: dict[str, str] = {}
     for line in PACK_FILE.read_text(encoding="utf-8").splitlines():
@@ -189,7 +202,7 @@ def summarize(arms: list[str], set_name: str) -> dict[str, Any]:
     # SPEC-CHANGE SC1 (before scored runs): primary board = ALL-gold ANSWERABLE rows; `_abs` rows are
     # covered by the OVER-ANS guard and reported separately, so abstaining more cannot win the net.
     allgold = [q for q in qids if pack[q] == "ALL" and not q.endswith("_abs")]
-    overlap = set(selection_overlap(qids))
+    overlap = set(selection_overlap(qids, set_name))
     clean = [q for q in allgold if q not in overlap]
     summary: dict[str, dict] = {}
     for arm, rows in data.items():

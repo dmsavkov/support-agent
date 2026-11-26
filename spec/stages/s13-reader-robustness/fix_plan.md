@@ -62,3 +62,20 @@ Report: `audits/2026-11-26-audit-base-r2.md`. Debug8: 6 arms x 8 qids, 90 calls,
 | ID | Date | Change | Reason |
 |---|---|---|---|
 | SC1 | 2026-11-26 | (a) Primary paired-net board = ALL-gold **answerable** (non-`_abs`) val40 rows, n=30; `_abs` rows enter only via the OVER-ANS guard and are reported separately. (b) Add selection-clean sub-board (ALL-gold answerable minus hard30 ∪ mini, n=22). Winner ranking unchanged (full primary board); a winner is a *confirmation* claim only if clean net > 0. (c) `NO-GAIN` when best eligible net <= 0. | audit r2 #1, #5; an arm abstaining more must not win on `_abs` rows; val40 contains selection movers. |
+
+### audit-experiment-results r1 (Phase A val40) - TRUSTWORTHY WITH CAVEATS
+Report: `audits/2026-11-26-audit-experiment-results-r1.md`. Blind grader (no arm names, 12 items: 4 TEMP wins + 8 long correct): 12/12 CORRECT, agrees with judge on all; one verbose-risk (06878be2 preference list).
+
+| ID | Sev | Verdict | Disposition |
+|---|---|---|---|
+| AE1-1 | MAJOR | CONFIRMED | TEMP logged **Promising**, not Winner: 4/0, sign p=0.125 (clean 3/0, p=0.25); 2 of 4 wins shared by all five arms (06878be2 OVER-ABS conversion, 2788b940), so cause (temporal wording vs scratchpad vs soft abstention) not isolated; max-of-5 selection on the same 30 rows |
+| AE1-2 | NOTE | CONFIRMED | CUR-RERUN equals saved A72 text on 38/40 (case-only and one reworded); only label change 06878be2 (rule vs batched judge) - baseline noise ~0 |
+| AE1-3 | MINOR | CONFIRMED | verbosity not shown as artifact (SCRATCH-SOFT longest, +1; REASON-CUE shortest, +1); judge returns bare yes/no (no rationale); `>3x gold` flag mostly short golds |
+| AE1-4 | MINOR | CONFIRMED | blind set lacked negative controls; extended in a follow-up check (see PN-A3) |
+| AE1-5 | MINOR | CONFIRMED | OVER-ANS 1 = `6456829e_abs` partial abstention ("I don't have information about chili..." not caught by paraphrase list), judge said correct; guard at the +1 limit; paraphrase list not changed mid-stage |
+| AE1-6 | MINOR | CONFIRMED | 9 overlap qids are exactly hard30 members |
+| AE1-7 | NOTE | CONFIRMED | REASON-CUE a89d7624 truncated at 1200 (answer wrong in all arms anyway); rankings unchanged |
+| AE1-8 | NOTE | CONFIRMED | ledger 24+90+428=542 = budget_day; uncounted retries possible (long gaps in ledger) |
+
+## SPEC-CHANGE SC2 (before any Phase B scored call)
+Summariser/replay extended for M (no rule change): sets `m_union61`, `m_union61_a75`, `m_union61_a82`; gold-pack status from `artifacts/m-gold-pack-status.jsonl` (zero-call, A72 ALL 37 / PARTIAL 13 / ABSENT 11; A75 47/8/6; A82 44/10/7). **Finding PN-B0:** all 61 m_union61 qids are in hard30 ∪ val40, and val40 became selection data when TEMP was picked on it. There is no selection-clean M board (n_clean = 0). Phase B on M therefore measures robustness to harder packs on the *same* questions, never independent confirmation; confirmation lives in Phase C (fresh40) and the unrun held-out 110.

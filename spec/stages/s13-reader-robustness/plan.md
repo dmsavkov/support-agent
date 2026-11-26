@@ -145,3 +145,13 @@ aae5537161738be8f79675f308e7ae8f2a43e005b0f6844a3c08eed67c59b364  scripts/s13_su
 069eaf4df78b38596d44605d437dc1260f2915bfbe57c47954494306ccfff118  lme/parse.py
 440282bfbcdee2bf198e6624f8e1934c2e62b2640614e93e4fc793300ff67093  lme/prompts.py
 ```
+
+## Re-frozen code hashes (SC2, before Phase B scored runs)
+
+```
+c26c2e14450bda6ebf8ce41559fdc1bffa32aea88f5f14dfe761707214e91abb  scripts/s13_summarize.py
+28ff03cfe24d678e5544eb1a9e74b121e701dbb9f9b340243ce2203754a932fb  scripts/s13_replay.py
+58f91e906173d053a65bf5f11112b292b7500bbc87bdd4406d72d81f8daa0619  scripts/s13_m_gold_status.py
+069eaf4df78b38596d44605d437dc1260f2915bfbe57c47954494306ccfff118  lme/parse.py
+440282bfbcdee2bf198e6624f8e1934c2e62b2640614e93e4fc793300ff67093  lme/prompts.py
+```

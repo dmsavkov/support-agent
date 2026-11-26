@@ -56,6 +56,8 @@ SET_FILES = {
     "val40": ROOT / "sets/val40.json",
     "fresh40": STAGE / "artifacts/fresh40.json",
     "m_union61": ROOT / "sets/m_union61.json",
+    "m_union61_a75": ROOT / "sets/m_union61.json",
+    "m_union61_a82": ROOT / "sets/m_union61.json",
 }
 
 # Brief A11: ~1000 req/UTC day with a 100-call reserve → never plan past 900.
