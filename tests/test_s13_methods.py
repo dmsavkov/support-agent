@@ -55,6 +55,16 @@ def test_notes_block_drops_none():
     assert "no relevant notes" in notes_block([(s1, "NONE"), (s2, "")])
 
 
+@pytest.fixture(autouse=True)
+def _tmp_out(monkeypatch, tmp_path):
+    def out_dir(arm, set_name, ts):
+        d = tmp_path / f"S13-{arm}__{set_name}" / ts
+        d.mkdir(parents=True, exist_ok=True)
+        return d
+
+    monkeypatch.setattr(replay, "_out_dir", out_dir)
+
+
 class _RecordingFake(replay.FakeLLM):
     """FakeLLM that counts each call in budget.real_calls so per-qid caps are testable."""
 
@@ -73,8 +83,9 @@ def test_call_counts_and_saved_data_only(monkeypatch, arm, expected_reads):
     items = replay._load_set("deep_gold_a75")[:1]
     res = replay.run_arm(arm, "deep_gold_a75", items, fake=True, dry_run=False, limit=None)
     try:
-        reads = [m for r, m in _RecordingFake.log if r == "read"]
+        reads = [m for r, m in _RecordingFake.log if r in ("read", "extract")]
         assert len(reads) == expected_reads
+        assert [r for r, _ in _RecordingFake.log].count("extract") == expected_reads - 1  # extraction never uses role=read
         row = res["rows"][0]
         assert row["n_extract_calls"] == expected_reads - 1
         assert "notes" in row
@@ -83,9 +94,9 @@ def test_call_counts_and_saved_data_only(monkeypatch, arm, expected_reads):
         assert compose_memory == row["notes"]
         calls = [json.loads(x) for x in (Path(res["out"]) / "calls.jsonl").read_text().splitlines()]
         assert all(c["retrieve"] is False for c in calls)
-        assert {c["role"] for c in calls} <= {"read", "judge"}
+        assert {c["role"] for c in calls} <= {"read", "extract", "judge"}
     finally:
-        shutil.rmtree(res["out"], ignore_errors=True)
+        shutil.rmtree(res["out"], ignore_errors=True)  # already under tmp_path
 
 
 def test_d2_per_qid_cap_trips(monkeypatch):
@@ -98,8 +109,6 @@ def test_d2_per_qid_cap_trips(monkeypatch):
     items = replay._load_set("deep_gold_a75")[:1]
     with pytest.raises(SystemExit):
         replay.run_arm("D2", "deep_gold_a75", items, fake=True, dry_run=False, limit=None)
-    for d in (ROOT / "results/lme/S13-D2__deep_gold_a75").glob("*"):
-        shutil.rmtree(d, ignore_errors=True)
 
 
 def test_deep_gold_set_is_subset_of_a75_non_abs():
@@ -107,3 +116,27 @@ def test_deep_gold_set_is_subset_of_a75_non_abs():
     assert ids and not any(q.endswith("_abs") for q in ids)
     held = set(json.load(open(ROOT / "sets/confirm150.json"))) - set(json.load(open(ROOT / "sets/val40.json")))
     assert not set(ids) & held
+
+
+def test_truncated_extraction_is_kept_not_retried(monkeypatch, tmp_path):
+    """role=extract must return a length-truncated body after ONE request (audit r3 #2)."""
+    from types import SimpleNamespace
+
+    from lme.llm import Budget, OpenRouterLLM
+
+    llm = OpenRouterLLM(api_key="x", budget=Budget(5), temperature=0.0, cache_dir=tmp_path, setting="s")
+    calls = []
+
+    def fake_create(self, model, messages, max_tokens, temperature, **kw):
+        calls.append(1)
+        msg = SimpleNamespace(content="[id=s1 | d] long note cut off", reasoning=None)
+        return SimpleNamespace(
+            choices=[SimpleNamespace(message=msg, finish_reason="length")],
+            model=model,
+            usage=SimpleNamespace(prompt_tokens=10, completion_tokens=600),
+        )
+
+    monkeypatch.setattr(OpenRouterLLM, "_create", fake_create)
+    res = replay._chat(llm, [{"role": "user", "content": "x"}], "t", 600, role="extract")
+    assert len(calls) == 1 and res.finish_reason == "length"
+    assert llm.budget.real_calls == 1

@@ -37,6 +37,10 @@ SET_FILES = {"m_union61": ROOT / "sets/m_union61.json", "m_union61_a75": ROOT / 
 HARD30 = ROOT / "sets/lme-hard30.json"
 MINI = ROOT / "spec/stages/s12-reader-fix/artifacts/mini-set.json"
 BASELINE = "CUR-RERUN"
+# 5d3d2817 is cut out of the A75 prompts file by analysis.s10.prompts_extract (a `## Origins` line inside
+# its pack looks like a qid header; audit r3 #6); its memory is intact in the pack. Any other skip is a bug.
+KNOWN_MISSING_CONTEXT = {"5d3d2817"}
+SEEN_IN_SMOKE = {"deep_gold_a75": ["720133ac", "07741c45", "06878be2"]}  # SC5: E2/D2 prompt was inspected on these
 OVER_ANS_SLACK = 1  # frozen guard: arm's _abs OVER-ANS may exceed CUR-RERUN's by at most this
 TIE_BAND = 1  # |net| <= 1 → length tie-break
 
@@ -222,6 +226,9 @@ def latest_rows(arm: str, set_name: str, expected: list[str]) -> tuple[dict[str,
         # qids whose saved pack has no memory are skipped by the replay and listed in metrics.json.
         mpath = path.parent / "metrics.json"
         metrics = json.loads(mpath.read_text(encoding="utf-8")) if mpath.exists() else {}
+        unexpected = set(metrics.get("missing_context") or []) - KNOWN_MISSING_CONTEXT
+        if unexpected:
+            raise SystemExit(f"{arm} {set_name}: unexpected missing-context qids {sorted(unexpected)}")
         want = sorted(set(expected) - set(metrics.get("missing_context") or []))
         if from_parent:
             rows = [r for r in rows if r["question_id"] in set(want)]
@@ -266,7 +273,9 @@ def summarize(arms: list[str], set_name: str, baseline_saved: bool = False) -> d
             s["per_type_delta_allgold"] = per_type_delta(rows, base, allgold)
         summary[arm] = s
     res = {"set": set_name, "n": len(qids), "n_allgold": len(allgold), "n_clean": len(clean),
-           "selection_overlap": sorted(overlap), "arms": summary, "winner": pick_winner(summary)}
+           "selection_overlap": sorted(overlap), "arms": summary, "winner": pick_winner(summary),
+           "seen_in_smoke": sorted(set(SEEN_IN_SMOKE.get(set_name, [])) & set(qids)),
+           "descriptive_only": len(allgold) < 20}
     w = res["winner"].get("winner")
     # A winner is a confirmation claim only if the selection-clean rows also gain (SC1).
     res["winner"]["clean_claim_ok"] = bool(w and summary[w]["clean_paired"]["net"] > 0)
@@ -293,6 +302,10 @@ def to_markdown(res: dict) -> str:
         lines.append(f"| {arm} | {a['wins']}/{a['losses']} ({a['net']:+d}) | {a['sign_p']:.3f} | "
                      f"{c['wins']}/{c['losses']} ({c['net']:+d}) | {b['wins']}/{b['losses']} ({b['net']:+d}) | "
                      f"{'ok' if s.get('guard_ok') else 'FAIL'} | {'COMPROMISED' if s['inputs_compromised'] else 'ok'} |")
+    if res.get("descriptive_only"):
+        lines += ["", f"**Descriptive only: ALL-gold n={res['n_allgold']} < 20, no sign-test or winner claim.**"]
+    if res.get("seen_in_smoke"):
+        lines += ["", f"Seen in smoke (prompt inspected on these): {res['seen_in_smoke']}"]
     lines += ["", f"Winner: `{res['winner']}`", "", "Per-type net delta (ALL-gold):"]
     for arm, s in res["arms"].items():
         if arm != BASELINE:

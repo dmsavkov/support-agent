@@ -179,3 +179,16 @@ c4c312d32477125de55125bfa64f4e2eb30a9f67a465a048f08cfb8a30505f31  lme/s13_method
 069eaf4df78b38596d44605d437dc1260f2915bfbe57c47954494306ccfff118  lme/parse.py
 440282bfbcdee2bf198e6624f8e1934c2e62b2640614e93e4fc793300ff67093  lme/prompts.py
 ```
+
+## Re-frozen code hashes (audit r3 fixes + SC6, before B2-B4 scored runs)
+
+```
+eb61b5cd819576269ed8c15ef66afd5f08080007ce1ef1aa73ac72c4865af6fe  scripts/s13_summarize.py
+c0779035664aa90efd515f92e3564575e9cb5ce41b25c8f2403007eb8800eb5d  scripts/s13_replay.py
+58f91e906173d053a65bf5f11112b292b7500bbc87bdd4406d72d81f8daa0619  scripts/s13_m_gold_status.py
+563da2d23bac8c6bfb00e3dcc687a96191c8a753ba72d84f4cc162bdabc92146  scripts/s13_deep_gold.py
+2d652fdd1b40dc805e25df7dbcb79e40d90c3d02e08772e6e50caf3befe57368  lme/s13_methods.py
+069eaf4df78b38596d44605d437dc1260f2915bfbe57c47954494306ccfff118  lme/parse.py
+440282bfbcdee2bf198e6624f8e1934c2e62b2640614e93e4fc793300ff67093  lme/prompts.py
+3c9a7f5fd32e0bcca2ed10bab9baf6293947b26eb0f350d3bed821d0d8f6543e  tests/test_s13_methods.py
+```

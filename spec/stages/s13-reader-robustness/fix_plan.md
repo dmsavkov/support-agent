@@ -88,3 +88,20 @@ Summariser/replay extended for M (no rule change): sets `m_union61`, `m_union61_
 
 ## SPEC-CHANGE SC5 (E2/D2 extraction prompt, before any scored E2/D2 call)
 Smoke on deep-gold qids 720133ac / 07741c45 / 06878be2 (real: E2 8 calls, D2 23 calls; counts 752 -> 783) showed mechanics are correct but the first extraction prompt let the model answer `NONE` on a multi-fact question. A **recall-biased rule** was added to both extraction prompts (include when unsure; keep older and newer values with dates; list every item/amount for totals). The edit follows the method's design (extraction must not filter on a guess) and not any gold answer; no further prompt edits are allowed. The three smoke qids stay in the D2 subset and are flagged `seen_in_smoke` in the report; the smoke dirs under `S13-E2__deep_gold_a75/` and `S13-D2__deep_gold_a75/` are smoke only and are not scored (qid sets differ from the set file).
+
+## audit-base r3 (E2/D2/saved baseline) - verdict TRUSTWORTHY WITH CAVEATS; report `audits/2026-11-26-audit-base-r3.md`
+| ID | Sev | Status | Disposition | State |
+|---|---|---|---|---|
+| AB3-1 | BLOCKING(B4) | CONFIRMED (the pre-commit pytest run deleted the real D2 smoke dir) | Test output now redirected to `tmp_path` (autouse fixture); the glob/rmtree is gone. Smoke re-run (E2 and D2, 3 qids each). | fixed |
+| AB3-2 | MAJOR | CONFIRMED by reading llm.py | Extraction calls use `role="extract"` (no length-without-ANSWER retry; truncated notes are kept). Test `test_truncated_extraction_is_kept_not_retried` (1 request, 1 counted). `D2_EXTRACT_MAX_TOKENS` 300 -> 600 (call parameter, not a prompt edit). Per-extraction `extract_finish`, `extract_tokens_out`, `extract_prompt_sha256` recorded; `extract_truncated` now live. | fixed |
+| AB3-3 | MAJOR | CONFIRMED | Real smoke with the SC5 prompt + fixed code: E2 and D2 on 720133ac/07741c45/06878be2 (6 qid-runs, counts 783 -> 827). Notes, finish reasons and answers inspected; mechanics correct. debug8 for E2/D2 runs first thing on 2026-11-27 (budgeted below). `seen_in_smoke` implemented in the summariser. | fixed (debug8 open) |
+| AB3-4 | MAJOR | CONFIRMED by 0-call diff on A72-M: fresh CUR-RERUN vs saved rescored: text identical 50/61, 5 label flips, 31 vs 34 correct. Reader/judge drift on M is real and is as large as TEMP's B1 net (+3). | SC3 point 1 reversed (SC6 below): fresh CUR-RERUN on A75-M and A82-M; saved baseline kept only as a secondary descriptive comparison. | fixed |
+| AB3-5 | MINOR | CONFIRMED | D2 cap trip now persists the partial calls before raising; cap kept as a sanity check, not a bound (uncounted retries remain; dashboard check after each phase). | fixed |
+| AB3-6 | MINOR | CONFIRMED (parser artifact) | SC3 wording corrected; summariser asserts missing-context qids are a subset of {5d3d2817}. Parser not changed (post-freeze, ALL-gold board unaffected). | fixed |
+| AB3-7 | MINOR | CONFIRMED | `descriptive_only` flag (ALL-gold n < 20) and `seen_in_smoke` in summary json/md; run dir already printed per arm. | partly fixed |
+| AB3-9 | MINOR | CONFIRMED | See AB3-2. | fixed |
+
+## SPEC-CHANGE SC6 (before B2; supersedes SC3 point 1 and the SC3 missing-context wording)
+- **Baselines on M:** fresh CUR-RERUN on A72-M (done), A75-M and A82-M. Reason: 0-call diff of fresh vs saved CUR on A72-M shows 11/61 answers differ and 5 label flips (saved 34 vs fresh 31 correct), so a saved-answer baseline would mix reader/judge drift into the paired net. This also bounds B1: a +3 net on A72-M is the same size as the reader noise measured by an identical-prompt rerun. B1 stays "directional, robustness-only".
+- **5d3d2817:** a parser artifact in `analysis/s10/prompts_extract.py` (an `## Origins` line inside its pack), not an absent pack; skipped, safe for the ALL-gold board.
+- **Day-2 (2026-11-27) budget plan (est., counted calls):** debug8 E2 ~22 + D2 (4 qids) ~28 = 50; B2: TEMP A75 ~105, CUR-RERUN A75 ~105, TEMP A82 ~105, CUR-RERUN A82 ~105 = 420; B3: E2 A75 ~170; B4: D2 12 qids ~140. Total ~780 of 900; run in this order and check the dashboard after B2.

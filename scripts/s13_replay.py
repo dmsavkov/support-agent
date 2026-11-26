@@ -38,6 +38,8 @@ from lme.prompts import (  # noqa: E402
 )
 from lme.s13_methods import (  # noqa: E402
     COMPOSE_INSTR,
+    EXTRACT_ALL_INSTR,
+    EXTRACT_ONE_INSTR,
     compose_messages,
     extract_all_messages,
     extract_one_messages,
@@ -95,7 +97,8 @@ ARMS: dict[str, dict[str, Any]] = {
     "E2": {"mode": "e2", "instr": COMPOSE_INSTR, "prompt": "e2", "reasoning": False, "calls_per_qid": 3.0},
     "D2": {"mode": "d2", "instr": COMPOSE_INSTR, "prompt": "d2", "reasoning": False, "calls_per_qid": 13.0},
 }
-D2_EXTRACT_MAX_TOKENS = 300
+# 600 (not 300): a truncated extraction is kept as-is (audit r3 #2) but notes quoting exact values need room.
+D2_EXTRACT_MAX_TOKENS = 600
 
 
 def _utc() -> str:
@@ -212,12 +215,14 @@ def _judge(
     return judge_label(judged.text), judged.text, judged.model
 
 
-def _chat(llm: OpenRouterLLM | FakeLLM, msgs: list[dict], prompt_version: str, max_tokens: int):
+def _chat(llm: OpenRouterLLM | FakeLLM, msgs: list[dict], prompt_version: str, max_tokens: int, role: str = "read"):
+    # Extraction calls use role="extract": the llm layer's reader-only "length without ANSWER:" retry loop
+    # (10 uncounted requests, then abort) must not apply to notes that never contain ANSWER: (audit r3 #2).
     return llm.chat(
         msgs,
         model=NEMOTRON,
         max_tokens=max_tokens,
-        role="read",
+        role=role,
         temperature=0,
         fallbacks=[],
         prompt_version=prompt_version,
@@ -376,23 +381,30 @@ def run_arm(
                         # Extraction calls read only this qid's saved pack; compose sees the notes alone.
                         sessions = split_sessions(memory)
                         if spec["mode"] == "e2":
-                            ext = _chat(llm, extract_all_messages(memory, question, qdate), f"s13-{spec['prompt']}-ext", 1200)
+                            ext = _chat(llm, extract_all_messages(memory, question, qdate), f"s13-{spec['prompt']}-ext", 1200, role="extract")
                             exts = [ext]
                             notes = ext.text.strip() or "(no relevant notes were extracted)"
                         else:
                             exts = [
-                                _chat(llm, extract_one_messages(sess, question, qdate), f"s13-{spec['prompt']}-ext", D2_EXTRACT_MAX_TOKENS)
+                                _chat(llm, extract_one_messages(sess, question, qdate), f"s13-{spec['prompt']}-ext", D2_EXTRACT_MAX_TOKENS, role="extract")
                                 for sess in sessions
                             ]
                             notes = notes_block([(sess, e.text) for sess, e in zip(sessions, exts, strict=True)])
                             if llm.budget.real_calls - before > len(sessions) + 1:
+                                if not fake:
+                                    _persist_calls(arm, set_name, qid, llm.budget.real_calls - before, partial=True)
                                 raise SystemExit(f"D2 per-qid call cap exceeded on {qid}")
                         for e in exts:
-                            calls_fh.write(json.dumps({"role": "read", "qid": qid, "model": e.model,
+                            calls_fh.write(json.dumps({"role": "extract", "qid": qid, "model": e.model,
                                                        "real": bool(getattr(e, "real", True)), "retrieve": False,
                                                        "ts": _utc()}) + "\n")
                         reader_meta["extract_truncated"] = sum(1 for e in exts if e.finish_reason == "length")
                         reader_meta["n_extract_calls"] = len(exts)
+                        reader_meta["extract_finish"] = [e.finish_reason for e in exts]
+                        reader_meta["extract_tokens_out"] = [e.tokens_out for e in exts]
+                        reader_meta["extract_prompt_sha256"] = hashlib.sha256(
+                            (EXTRACT_ALL_INSTR if spec["mode"] == "e2" else EXTRACT_ONE_INSTR).encode("utf-8")
+                        ).hexdigest()
                         reader_meta["notes"] = notes[:4000]
                         msgs = compose_messages(notes, question, qdate)
                         read = _chat(llm, msgs, f"s12-{spec['prompt']}", 1200)
