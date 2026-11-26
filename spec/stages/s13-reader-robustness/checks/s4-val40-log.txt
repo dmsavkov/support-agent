@@ -43,3 +43,48 @@ S13-CUR-RERUN c8090214_abs correct=True abs=True real=1
 {
 }
 rc=0 {"day":"2026-11-26","count":184}
+== TEMP 01:04:11
+llm nvidia/nemotron-3.5-super-vl:free APITimeoutError attempt=1/10; sleep 1s
+S13-TEMP 3d86fd0a correct=True abs=False real=2
+S13-TEMP c8c3f81d correct=True abs=False real=2
+S13-TEMP c5e8278d correct=True abs=False real=2
+S13-TEMP 70b3e69b correct=True abs=False real=2
+S13-TEMP 4c36ccef correct=True abs=False real=2
+S13-TEMP 8aef76bc correct=True abs=False real=2
+S13-TEMP a89d7624 correct=False abs=False real=2
+S13-TEMP 06878be2 correct=True abs=False real=2
+S13-TEMP 6456829e correct=True abs=False real=2
+S13-TEMP 0a995998 correct=False abs=False real=2
+S13-TEMP 67e0d0f2 correct=True abs=False real=2
+S13-TEMP 77eafa52 correct=True abs=False real=2
+S13-TEMP 2788b940 correct=True abs=False real=2
+S13-TEMP 720133ac correct=True abs=False real=2
+S13-TEMP bb7c3b45 correct=True abs=False real=2
+S13-TEMP 129d1232 correct=False abs=True real=1
+S13-TEMP 26bdc477 correct=True abs=False real=2
+S13-TEMP 07741c45 correct=True abs=False real=2
+S13-TEMP ba61f0b9 correct=True abs=False real=2
+S13-TEMP 22d2cb42 correct=False abs=False real=2
+S13-TEMP eace081b correct=True abs=False real=2
+S13-TEMP ce6d2d27 correct=True abs=False real=2
+S13-TEMP 71315a70 correct=True abs=False real=2
+S13-TEMP 4b24c848 correct=True abs=False real=2
+S13-TEMP 370a8ff4 correct=False abs=False real=2
+S13-TEMP gpt4_7de946e7 correct=True abs=False real=2
+S13-TEMP gpt4_98f46fc6 correct=True abs=False real=2
+S13-TEMP gpt4_65aabe59 correct=True abs=False real=2
+S13-TEMP gpt4_1e4a8aeb correct=True abs=False real=2
+S13-TEMP 71017276 correct=True abs=False real=2
+S13-TEMP gpt4_468eb063 correct=True abs=False real=2
+S13-TEMP gpt4_9a159967 correct=False abs=False real=2
+S13-TEMP f4f1d8a4_abs correct=True abs=True real=1
+S13-TEMP 2311e44b_abs correct=True abs=True real=1
+S13-TEMP 29f2956b_abs correct=True abs=True real=1
+S13-TEMP 6456829e_abs correct=True abs=False real=2
+S13-TEMP bc8a6e93_abs correct=True abs=True real=1
+S13-TEMP edced276_abs correct=True abs=True real=1
+S13-TEMP 2133c1b5_abs correct=True abs=True real=1
+S13-TEMP c8090214_abs correct=True abs=True real=1
+{
+}
+rc=0 {"day":"2026-11-26","count":256}
