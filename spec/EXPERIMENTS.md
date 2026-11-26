@@ -102,3 +102,17 @@ Reader-only replay on saved A72 contexts; `_abs`-only abstention rule; free Nemo
 | s12-pool120-CON | 2026-11-25 | CON vs CUR | pool120 ALL-gold | con_noabs | 82/100 | +16 [7,25] | Promising | S12-CON__pool120/20261125_014517 | same | Second carry |
 | s12-pool120-COMB | 2026-11-25 | COMB vs CUR | pool120 ALL-gold | comb | 80/100 | +14 [6,23] | Keep (dominated) | S12-COMB__pool120/20261125_033318 | same | Skip as 3rd independent |
 | s12-pool120-CUR | 2026-11-25 | Re-judge A72 answers | pool120 | reuse+Ultra | 69/120 (ALL-gold 66/100) | vs old 71 | Baseline | S12-CUR__pool120/20261125_001427 | same | Arm comparison baseline |
+
+
+## s13-reader-robustness (in progress)
+
+Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, Ultra judge, `_abs`-only abstention rule, `LME_ALLOW_PAID=0`. Primary board = val40 ALL-gold answerable (n=30); selection-clean n=22 (excl. hard30 ∪ mini). Mechanics audits r1/r2 and validity audit TRUSTWORTHY WITH CAVEATS. Day-1 count so far 542 of 1000 (counted calls only).
+
+| ID | Date | Goal / Hypothesis | Set | Key Config | Main Metric | Delta | Verdict | Run ID | Evidence | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| s13-A-CUR-RERUN | 2026-11-26 | Fresh direct read (noise control) | val40 | direct, no reasoning | ALL-gold 22/30; all40 30/40 | baseline | Baseline | S13-CUR-RERUN__val40/20261126_005159 | `checks/s4-val40-summary.md` | equals saved A72 text on 38/40 |
+| s13-A-TEMP | 2026-11-26 | Temporal prompt, no abstention illegal | val40 | temp_noabs | 26/30; clean 18/22; all40 34/40 | +4/0 (p=0.125); clean +3/0 | **Promising** (frozen-rule top arm) | S13-TEMP__val40/20261126_010412 | same; `audits/2026-11-26-audit-experiment-results-r1.md` | 2 of 4 wins shared by all arms; cause not isolated |
+| s13-A-CON | 2026-11-26 | CoN-style notes | val40 | con_noabs | 24/30; clean 16/22 | +3/1 (net +2) | Promising | S13-CON__val40/20261126_021229 | same | second by net |
+| s13-A-SCRATCH-SOFT | 2026-11-26 | Generic scratchpad + soft abstention | val40 | scratch_soft | 23/30; clean 16/22 | +2/1 (net +1) | Keep (weak) | S13-SCRATCH-SOFT__val40/20261126_012137 | same | longest answers, smallest gain: scratchpad alone does not explain TEMP |
+| s13-A-REASON-CUE | 2026-11-26 | Native reasoning + soft abstention | val40 | abs_soft, reasoning, 800 | 23/30; clean 16/22 | +2/1 (net +1) | Keep (weak) | S13-REASON-CUE__val40/20261126_014134 | same | 1 truncation (a89d7624), wrong in all arms |
+| s13-A-COMB | 2026-11-26 | Combined stack | val40 | comb | 22/30; clean 17/22 | +2/2 (net 0) | Dead (dominated) | S13-COMB__val40/20261126_022152 | same | loses 2 overlap rows by abstaining |

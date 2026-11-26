@@ -1,0 +1,36 @@
+{
+ "rater": {
+  "C1": "CORRECT",
+  "C2": "INCORRECT",
+  "C3": "CORRECT",
+  "C4": "INCORRECT",
+  "C5": "INCORRECT",
+  "C6": "INCORRECT",
+  "C7": "CORRECT",
+  "C8": "INCORRECT",
+  "C9": "CORRECT",
+  "C10": "CORRECT",
+  "C11": "INCORRECT",
+  "C12": "CORRECT"
+ },
+ "disagreements": [
+  [
+   "C1",
+   "22d2cb42",
+   "TEMP",
+   "judge_no",
+   false,
+   "CORRECT"
+  ],
+  [
+   "C9",
+   "a89d7624",
+   "TEMP",
+   "judge_no",
+   false,
+   "CORRECT"
+  ]
+ ],
+ "win_items": 4,
+ "win_disagreements": 0
+}
