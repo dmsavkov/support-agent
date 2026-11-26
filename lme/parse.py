@@ -46,7 +46,8 @@ _ABSTAIN_PARAPHRASE = re.compile(
 
 
 def abstained(answer: str) -> bool:
-    text = answer or ""
+    # Curly apostrophes (U+2019) from model output would dodge the "don't" patterns.
+    text = (answer or "").replace("\u2019", "'")
     if ABSTAIN_TEXT.lower() in text.lower():
         return True
     return bool(_ABSTAIN_PARAPHRASE.search(text))

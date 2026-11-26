@@ -12,6 +12,8 @@ import json
 import os
 import sys
 from datetime import datetime, timezone
+import hashlib
+import math
 from pathlib import Path
 from typing import Any
 
@@ -22,7 +24,7 @@ from analysis.s10.prompts_extract import load_memories  # noqa: E402
 from lme.budget_day import add_calls, day_file, ensure_room, load_day_count  # noqa: E402
 from lme.judge_prompts import JUDGE_PROMPT_V, get_anscheck_prompt  # noqa: E402
 from lme.llm import Budget, FakeLLM, LLMCallError, OpenRouterLLM  # noqa: E402
-from lme.parse import abstained, abstention_rule_label, judge_label, parse_reader  # noqa: E402
+from lme.parse import ABSTAIN_TEXT, abstained, abstention_rule_label, judge_label, parse_reader  # noqa: E402
 from lme.prompts import (  # noqa: E402
     INSTR_ABS_SOFT_V1,
     INSTR_COMB_V1,
@@ -56,6 +58,12 @@ SET_FILES = {
     "m_union61": ROOT / "sets/m_union61.json",
 }
 
+# Brief A11: ~1000 req/UTC day with a 100-call reserve → never plan past 900.
+DAY_RESERVE = 100
+DAY_PLAN_CAP = 1000 - DAY_RESERVE
+# Measured s13/s12 cost: reader + judge per qid (≈1.8 after rule-judged _abs rows); 2.0 is the safe estimate.
+CALLS_PER_QID_EST = 2.0
+
 NEMOTRON = "nvidia/nemotron-3.5-super-vl:free"
 JUDGE = "nvidia/nemotron-3-ultra-550b-a55b:free"
 REASONING_MAX_TOKENS = 800
@@ -77,6 +85,26 @@ def _utc() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def _persist_calls(arm: str, set_name: str, qid: str, n: int, *, partial: bool = False) -> None:
+    """Add n real calls to the UTC-day counter and the s13 ledger.
+
+    ``partial`` rows are written when a question fails after some calls already hit the
+    provider (audit r1 #2d): those calls still burn quota and must not vanish from the count.
+    """
+    if n <= 0:
+        return
+    add_calls(day_file(ROOT, {"day_file": "results/lme/_budget/budget_day.json"}), n)
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    with LEDGER.open("a", encoding="utf-8") as led:
+        led.write(
+            json.dumps(
+                {"tag": "s13", "arm": arm, "set": set_name, "qid": qid, "real_calls": n,
+                 "partial": partial, "ts": _utc()}
+            )
+            + "\n"
+        )
+
+
 def _load_set(name: str) -> list[dict[str, Any]]:
     path = SET_FILES[name]
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -85,7 +113,7 @@ def _load_set(name: str) -> list[dict[str, Any]]:
         items = []
         for it in data["items"]:
             qid = it["qid"] if isinstance(it, dict) else it
-            run = ROOT / it["context_run"] if isinstance(it, dict) and it.get("context_run") else A72_PINS.get(name) or A72_PINS["val40"]
+            run = ROOT / it["context_run"] if isinstance(it, dict) and it.get("context_run") else A72_PINS[name]
             items.append({
                 "qid": qid,
                 "bucket": "abs_guard" if str(qid).endswith("_abs") else "scored",
@@ -94,8 +122,8 @@ def _load_set(name: str) -> list[dict[str, Any]]:
             })
         return items
     qids = data if isinstance(data, list) else data.get("ids") or data.get("question_ids")
-    pin_key = name if name in A72_PINS else "val40"
-    run = A72_PINS[pin_key]
+    # No silent fallback: a set without its own pin must fail loudly (audit r1 #5).
+    run = A72_PINS[name]
     return [
         {
             "qid": qid,
@@ -208,10 +236,10 @@ def run_arm(
         else:
             # room check for estimate
             day_path = day_file(ROOT, {"day_file": "results/lme/_budget/budget_day.json"})
-            est = len(items) * (0 if spec["mode"] == "reuse" else 1) + (len(items) + 7) // 8
+            est = math.ceil(len(items) * CALLS_PER_QID_EST)
             ensure_room(
                 day_path,
-                1000,
+                DAY_PLAN_CAP,
                 est,
                 soft_cap=750,
                 approvals_path=ROOT / "results/lme/_budget/approvals.json",
@@ -222,7 +250,7 @@ def run_arm(
             os.environ["LME_ALLOW_PAID"] = "0"
             llm = OpenRouterLLM(
                 api_key=key,
-                budget=Budget(max(200, est * 2)),
+                budget=Budget(est + 10),
                 temperature=0.0,
                 cache_dir=ROOT / "cache" / "llm" / "s" / "v2",
                 setting="s",
@@ -242,6 +270,7 @@ def run_arm(
     real_calls = 0
     rows: list[dict] = []
     parse_fail = 0
+    truncated = 0
 
     # Cache preds/memories per context run
     preds_cache: dict[str, dict[str, dict]] = {}
@@ -274,6 +303,8 @@ def run_arm(
             gold = str(pred.get("gold") if pred.get("gold") is not None else "")
             expect_abs = qid.endswith("_abs") or bool(pred.get("deletion_abstention"))
             route_label = None
+            reader_meta: dict[str, Any] = {}
+            parse_fallback = False
             before = llm.budget.real_calls
 
             if spec["mode"] == "reuse":
@@ -322,9 +353,17 @@ def run_arm(
                     )
                 except LLMCallError as exc:
                     print(f"INFRA ERROR reader {qid}: {exc}", flush=True)
+                    if not fake:
+                        _persist_calls(arm, set_name, qid, llm.budget.real_calls - before, partial=True)
                     raise
                 reader_raw = read.text
                 reader_model = read.model
+                reader_meta = {
+                    "finish_reason": read.finish_reason,
+                    "tokens_in": read.tokens_in,
+                    "tokens_out": read.tokens_out,
+                    "prompt_sha256": hashlib.sha256(msgs[-1]["content"].encode("utf-8")).hexdigest(),
+                }
                 calls_fh.write(
                     json.dumps(
                         {
@@ -340,19 +379,30 @@ def run_arm(
                     + "\n"
                 )
                 answer, _cited, _fb = parse_reader(reader_raw)
-                correct, judge_raw, judge_model = _judge(
-                    llm,
-                    qid=qid,
-                    question_type=qtype,
-                    question=question,
-                    gold=gold,
-                    answer=answer,
-                    expect_abstain=expect_abs,
-                )
+                parse_fallback = bool(_fb)
+                try:
+                    correct, judge_raw, judge_model = _judge(
+                        llm,
+                        qid=qid,
+                        question_type=qtype,
+                        question=question,
+                        gold=gold,
+                        answer=answer,
+                        expect_abstain=expect_abs,
+                    )
+                except LLMCallError as exc:
+                    print(f"INFRA ERROR judge {qid}: {exc}", flush=True)
+                    if not fake:
+                        _persist_calls(arm, set_name, qid, llm.budget.real_calls - before, partial=True)
+                    raise
 
             after = llm.budget.real_calls
             q_real = after - before
             real_calls += q_real
+            if parse_fallback:
+                parse_fail += 1
+            if reader_meta.get("finish_reason") == "length":
+                truncated += 1
             rec = {
                 "arm": f"S13-{arm}",
                 "question_id": qid,
@@ -363,6 +413,11 @@ def run_arm(
                 "gold": gold,
                 "answer": answer,
                 "abstained": abstained(answer),
+                # Hedged abstention (sentence buried in a long answer) is still scored as abstention;
+                # flagged so the validity audit can review it (audit r1 #4).
+                "abstain_long": bool(abstained(answer)) and len(answer) > 2 * len(ABSTAIN_TEXT),
+                "parse_fallback": parse_fallback,
+                **reader_meta,
                 "judge_label": correct,
                 "correct": correct,
                 "reader_model": reader_model,
@@ -400,22 +455,7 @@ def run_arm(
                 flush=True,
             )
             if q_real and not fake:
-                add_calls(day_file(ROOT, {"day_file": "results/lme/_budget/budget_day.json"}), q_real)
-                LEDGER.parent.mkdir(parents=True, exist_ok=True)
-                with LEDGER.open("a", encoding="utf-8") as led:
-                    led.write(
-                        json.dumps(
-                            {
-                                "tag": "s13",
-                                "arm": arm,
-                                "set": set_name,
-                                "qid": qid,
-                                "real_calls": q_real,
-                                "ts": _utc(),
-                            }
-                        )
-                        + "\n"
-                    )
+                _persist_calls(arm, set_name, qid, q_real)
 
     metrics = {
         "n": len(rows),
@@ -426,6 +466,7 @@ def run_arm(
         ),
         "real_calls": real_calls,
         "parse_fail": parse_fail,
+        "truncated_length": truncated,
         "parse_fail_rate": (parse_fail / len(rows) if rows else None),
         "missing_context": missing,
         "skipped_heldout": skipped_heldout,
@@ -461,11 +502,14 @@ def main() -> None:
     ap.add_argument("--fake", action="store_true", help="FakeLLM, 0 OpenRouter calls")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--allow-fresh40", action="store_true")
     ap.add_argument("--list-arms", action="store_true")
     args = ap.parse_args()
     if args.list_arms:
         print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk != "instr"} for k, v in ARMS.items()}, indent=2))
         return
+    if args.set == "fresh40" and not args.allow_fresh40:
+        raise SystemExit("fresh40 is the frozen Phase C screen set; pass --allow-fresh40 only in Phase C")
     items = _load_set(args.set)
     # smoke3 items from mini use partb smoke3 ids when set=smoke3 — use set file
     run_arm(args.arm, args.set, items, fake=args.fake, dry_run=args.dry_run, limit=args.limit)
