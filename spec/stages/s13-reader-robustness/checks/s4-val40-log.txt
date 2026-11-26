@@ -178,3 +178,47 @@ S13-REASON-CUE c8090214_abs correct=True abs=True real=1
 {
 }
 rc=0 {"day":"2026-11-26","count":400}
+== CON 02:12:28
+S13-CON 3d86fd0a correct=True abs=False real=2
+S13-CON c8c3f81d correct=True abs=False real=2
+S13-CON c5e8278d correct=True abs=False real=2
+S13-CON 70b3e69b correct=True abs=False real=2
+S13-CON 4c36ccef correct=True abs=False real=2
+S13-CON 8aef76bc correct=True abs=False real=2
+S13-CON a89d7624 correct=False abs=False real=2
+S13-CON 06878be2 correct=True abs=False real=2
+S13-CON 6456829e correct=True abs=False real=2
+S13-CON 0a995998 correct=False abs=False real=2
+S13-CON 67e0d0f2 correct=True abs=False real=2
+S13-CON 77eafa52 correct=True abs=False real=2
+S13-CON 2788b940 correct=True abs=False real=2
+S13-CON 720133ac correct=True abs=False real=2
+S13-CON bb7c3b45 correct=True abs=False real=2
+S13-CON 129d1232 correct=False abs=True real=1
+S13-CON 26bdc477 correct=True abs=False real=2
+S13-CON 07741c45 correct=False abs=False real=2
+S13-CON ba61f0b9 correct=True abs=False real=2
+S13-CON 22d2cb42 correct=False abs=False real=2
+S13-CON eace081b correct=True abs=False real=2
+S13-CON ce6d2d27 correct=True abs=False real=2
+S13-CON 71315a70 correct=False abs=False real=2
+S13-CON 4b24c848 correct=True abs=False real=2
+S13-CON 370a8ff4 correct=False abs=False real=2
+S13-CON gpt4_7de946e7 correct=True abs=False real=2
+S13-CON gpt4_98f46fc6 correct=True abs=False real=2
+S13-CON gpt4_65aabe59 correct=True abs=False real=2
+S13-CON gpt4_1e4a8aeb correct=True abs=False real=2
+S13-CON 71017276 correct=True abs=False real=2
+S13-CON gpt4_468eb063 correct=True abs=False real=2
+S13-CON gpt4_9a159967 correct=False abs=False real=2
+S13-CON f4f1d8a4_abs correct=True abs=True real=1
+S13-CON 2311e44b_abs correct=True abs=True real=1
+S13-CON 29f2956b_abs correct=True abs=True real=1
+S13-CON 6456829e_abs correct=True abs=False real=2
+S13-CON bc8a6e93_abs correct=True abs=True real=1
+S13-CON edced276_abs correct=True abs=True real=1
+S13-CON 2133c1b5_abs correct=True abs=True real=1
+S13-CON c8090214_abs correct=True abs=True real=1
+{
+}
+rc=0 {"day":"2026-11-26","count":472}
