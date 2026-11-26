@@ -1,0 +1,16 @@
+{"role": "read", "qid": "3d86fd0a", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-26T00:29:56.136389+00:00"}
+{"role": "judge", "qid": "3d86fd0a", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-26T00:30:33.125774+00:00"}
+{"role": "read", "qid": "70b3e69b", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-26T00:30:52.176117+00:00"}
+{"role": "judge", "qid": "70b3e69b", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-26T00:30:56.386322+00:00"}
+{"role": "read", "qid": "a89d7624", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-26T00:31:18.940401+00:00"}
+{"role": "judge", "qid": "a89d7624", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-26T00:31:23.251257+00:00"}
+{"role": "read", "qid": "6456829e", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-26T00:31:28.881027+00:00"}
+{"role": "judge", "qid": "6456829e", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-26T00:31:32.904187+00:00"}
+{"role": "read", "qid": "26bdc477", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-26T00:31:57.516123+00:00"}
+{"role": "judge", "qid": "26bdc477", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-26T00:32:01.491094+00:00"}
+{"role": "read", "qid": "370a8ff4", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-26T00:32:28.619348+00:00"}
+{"role": "judge", "qid": "370a8ff4", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-26T00:32:32.678233+00:00"}
+{"role": "read", "qid": "f4f1d8a4_abs", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-26T00:32:58.968593+00:00"}
+{"role": "judge", "qid": "f4f1d8a4_abs", "model": "rule:abstention", "retrieve": false, "ts": "2026-11-26T00:32:58.968691+00:00"}
+{"role": "read", "qid": "0a995998", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-26T00:33:28.414177+00:00"}
+{"role": "judge", "qid": "0a995998", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-26T00:33:32.625459+00:00"}

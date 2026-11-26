@@ -1,0 +1,329 @@
+{
+  "set": "debug8",
+  "n": 8,
+  "n_allgold": 8,
+  "arms": {
+    "CUR-RERUN": {
+      "all40": {
+        "n": 8,
+        "correct": 5,
+        "wrong": 3,
+        "over_abs": 0,
+        "asm": 0,
+        "abs_n": 1,
+        "abs_correct": 1,
+        "over_ans": 0,
+        "median_len_ratio": 2.5,
+        "parse_fail": 0,
+        "truncated": 0,
+        "long_answers_gt3x_gold": 3
+      },
+      "allgold": {
+        "n": 8,
+        "correct": 5,
+        "wrong": 3,
+        "over_abs": 0,
+        "asm": 0,
+        "abs_n": 1,
+        "abs_correct": 1,
+        "over_ans": 0,
+        "median_len_ratio": 2.5,
+        "parse_fail": 0,
+        "truncated": 0,
+        "long_answers_gt3x_gold": 3
+      }
+    },
+    "SCRATCH-SOFT": {
+      "all40": {
+        "n": 8,
+        "correct": 5,
+        "wrong": 3,
+        "over_abs": 0,
+        "asm": 0,
+        "abs_n": 1,
+        "abs_correct": 1,
+        "over_ans": 0,
+        "median_len_ratio": 13.75,
+        "parse_fail": 0,
+        "truncated": 0,
+        "long_answers_gt3x_gold": 6
+      },
+      "allgold": {
+        "n": 8,
+        "correct": 5,
+        "wrong": 3,
+        "over_abs": 0,
+        "asm": 0,
+        "abs_n": 1,
+        "abs_correct": 1,
+        "over_ans": 0,
+        "median_len_ratio": 13.75,
+        "parse_fail": 0,
+        "truncated": 0,
+        "long_answers_gt3x_gold": 6
+      },
+      "allgold_paired": {
+        "wins": 0,
+        "losses": 0,
+        "net": 0,
+        "sign_p": 1.0,
+        "win_ids": [],
+        "loss_ids": []
+      },
+      "all40_paired": {
+        "wins": 0,
+        "losses": 0,
+        "net": 0,
+        "sign_p": 1.0,
+        "win_ids": [],
+        "loss_ids": []
+      },
+      "per_type_delta_allgold": {
+        "multi-session": 0,
+        "knowledge-update": 0,
+        "temporal-reasoning": 0,
+        "single-session-user": 0,
+        "single-session-assistant": 0,
+        "single-session-preference": 0
+      },
+      "guard_ok": true
+    },
+    "TEMP": {
+      "all40": {
+        "n": 8,
+        "correct": 5,
+        "wrong": 3,
+        "over_abs": 0,
+        "asm": 0,
+        "abs_n": 1,
+        "abs_correct": 1,
+        "over_ans": 0,
+        "median_len_ratio": 13.75,
+        "parse_fail": 0,
+        "truncated": 0,
+        "long_answers_gt3x_gold": 5
+      },
+      "allgold": {
+        "n": 8,
+        "correct": 5,
+        "wrong": 3,
+        "over_abs": 0,
+        "asm": 0,
+        "abs_n": 1,
+        "abs_correct": 1,
+        "over_ans": 0,
+        "median_len_ratio": 13.75,
+        "parse_fail": 0,
+        "truncated": 0,
+        "long_answers_gt3x_gold": 5
+      },
+      "allgold_paired": {
+        "wins": 0,
+        "losses": 0,
+        "net": 0,
+        "sign_p": 1.0,
+        "win_ids": [],
+        "loss_ids": []
+      },
+      "all40_paired": {
+        "wins": 0,
+        "losses": 0,
+        "net": 0,
+        "sign_p": 1.0,
+        "win_ids": [],
+        "loss_ids": []
+      },
+      "per_type_delta_allgold": {
+        "multi-session": 0,
+        "knowledge-update": 0,
+        "temporal-reasoning": 0,
+        "single-session-user": 0,
+        "single-session-assistant": 0,
+        "single-session-preference": 0
+      },
+      "guard_ok": true
+    },
+    "REASON-CUE": {
+      "all40": {
+        "n": 8,
+        "correct": 5,
+        "wrong": 3,
+        "over_abs": 0,
+        "asm": 0,
+        "abs_n": 1,
+        "abs_correct": 1,
+        "over_ans": 0,
+        "median_len_ratio": 4.472160356347438,
+        "parse_fail": 0,
+        "truncated": 0,
+        "long_answers_gt3x_gold": 4
+      },
+      "allgold": {
+        "n": 8,
+        "correct": 5,
+        "wrong": 3,
+        "over_abs": 0,
+        "asm": 0,
+        "abs_n": 1,
+        "abs_correct": 1,
+        "over_ans": 0,
+        "median_len_ratio": 4.472160356347438,
+        "parse_fail": 0,
+        "truncated": 0,
+        "long_answers_gt3x_gold": 4
+      },
+      "allgold_paired": {
+        "wins": 0,
+        "losses": 0,
+        "net": 0,
+        "sign_p": 1.0,
+        "win_ids": [],
+        "loss_ids": []
+      },
+      "all40_paired": {
+        "wins": 0,
+        "losses": 0,
+        "net": 0,
+        "sign_p": 1.0,
+        "win_ids": [],
+        "loss_ids": []
+      },
+      "per_type_delta_allgold": {
+        "multi-session": 0,
+        "knowledge-update": 0,
+        "temporal-reasoning": 0,
+        "single-session-user": 0,
+        "single-session-assistant": 0,
+        "single-session-preference": 0
+      },
+      "guard_ok": true
+    },
+    "CON": {
+      "all40": {
+        "n": 8,
+        "correct": 7,
+        "wrong": 1,
+        "over_abs": 0,
+        "asm": 0,
+        "abs_n": 1,
+        "abs_correct": 1,
+        "over_ans": 0,
+        "median_len_ratio": 4.0,
+        "parse_fail": 0,
+        "truncated": 0,
+        "long_answers_gt3x_gold": 4
+      },
+      "allgold": {
+        "n": 8,
+        "correct": 7,
+        "wrong": 1,
+        "over_abs": 0,
+        "asm": 0,
+        "abs_n": 1,
+        "abs_correct": 1,
+        "over_ans": 0,
+        "median_len_ratio": 4.0,
+        "parse_fail": 0,
+        "truncated": 0,
+        "long_answers_gt3x_gold": 4
+      },
+      "allgold_paired": {
+        "wins": 2,
+        "losses": 0,
+        "net": 2,
+        "sign_p": 0.5,
+        "win_ids": [
+          "0a995998",
+          "a89d7624"
+        ],
+        "loss_ids": []
+      },
+      "all40_paired": {
+        "wins": 2,
+        "losses": 0,
+        "net": 2,
+        "sign_p": 0.5,
+        "win_ids": [
+          "0a995998",
+          "a89d7624"
+        ],
+        "loss_ids": []
+      },
+      "per_type_delta_allgold": {
+        "multi-session": 1,
+        "knowledge-update": 0,
+        "temporal-reasoning": 0,
+        "single-session-user": 0,
+        "single-session-assistant": 0,
+        "single-session-preference": 1
+      },
+      "guard_ok": true
+    },
+    "COMB": {
+      "all40": {
+        "n": 8,
+        "correct": 5,
+        "wrong": 3,
+        "over_abs": 0,
+        "asm": 0,
+        "abs_n": 1,
+        "abs_correct": 1,
+        "over_ans": 0,
+        "median_len_ratio": 13.75,
+        "parse_fail": 0,
+        "truncated": 0,
+        "long_answers_gt3x_gold": 4
+      },
+      "allgold": {
+        "n": 8,
+        "correct": 5,
+        "wrong": 3,
+        "over_abs": 0,
+        "asm": 0,
+        "abs_n": 1,
+        "abs_correct": 1,
+        "over_ans": 0,
+        "median_len_ratio": 13.75,
+        "parse_fail": 0,
+        "truncated": 0,
+        "long_answers_gt3x_gold": 4
+      },
+      "allgold_paired": {
+        "wins": 0,
+        "losses": 0,
+        "net": 0,
+        "sign_p": 1.0,
+        "win_ids": [],
+        "loss_ids": []
+      },
+      "all40_paired": {
+        "wins": 0,
+        "losses": 0,
+        "net": 0,
+        "sign_p": 1.0,
+        "win_ids": [],
+        "loss_ids": []
+      },
+      "per_type_delta_allgold": {
+        "multi-session": 0,
+        "knowledge-update": 0,
+        "temporal-reasoning": 0,
+        "single-session-user": 0,
+        "single-session-assistant": 0,
+        "single-session-preference": 0
+      },
+      "guard_ok": true
+    }
+  },
+  "winner": {
+    "winner": "CON",
+    "status": "WIN",
+    "ranked": [
+      "CON",
+      "SCRATCH-SOFT",
+      "TEMP",
+      "REASON-CUE",
+      "COMB"
+    ]
+  }
+}

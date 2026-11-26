@@ -1,0 +1,16 @@
+{
+  "n": 8,
+  "n_correct": 5,
+  "n_abstained": 1,
+  "accuracy": 0.625,
+  "real_calls": 15,
+  "parse_fail": 0,
+  "truncated_length": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-REASON-CUE",
+  "set": "debug8",
+  "reasoning_max_tokens": 800
+}

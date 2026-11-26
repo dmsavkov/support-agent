@@ -126,3 +126,13 @@ Estimate cost → ask chat → only then run.
 - [ ] Phase B (or deferred with note)
 - [ ] Report + audits closed; no open BLOCKING/MAJOR
 - [ ] No paid without approval; 0 held-out; day ≤1000
+
+## Frozen code hashes (before val40 scored runs, 2026-11-26)
+Summariser implements the winner rule above; changes after this line need SPEC-CHANGE.
+
+```
+aae5537161738be8f79675f308e7ae8f2a43e005b0f6844a3c08eed67c59b364  scripts/s13_summarize.py
+059b7e514a11e095b5ecc53f9b14548052bfe6c3980c0f752e9ad3c24280f4d4  scripts/s13_replay.py
+069eaf4df78b38596d44605d437dc1260f2915bfbe57c47954494306ccfff118  lme/parse.py
+440282bfbcdee2bf198e6624f8e1934c2e62b2640614e93e4fc793300ff67093  lme/prompts.py
+```
