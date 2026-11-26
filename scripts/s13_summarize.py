@@ -26,6 +26,10 @@ PACK_FILE = ROOT / "spec/stages/s12-reader-abs/artifacts/gold-pack-status.jsonl"
 # (set name in gold-pack file, arch) per replay set.
 PACK_KEY = {"val40": ("val40", "A72"), "smoke3": ("val40", "A72"), "debug8": ("val40", "A72"),
             "fresh40": ("pool120", "A72")}
+SET_FILES = {"val40": ROOT / "sets/val40.json", "smoke3": ROOT / "sets/smoke3.json",
+             "debug8": ROOT / "sets/debug8.json", "fresh40": STAGE / "artifacts/fresh40.json"}
+HARD30 = ROOT / "sets/lme-hard30.json"
+MINI = ROOT / "spec/stages/s12-reader-fix/artifacts/mini-set.json"
 BASELINE = "CUR-RERUN"
 OVER_ANS_SLACK = 1  # frozen guard: arm's _abs OVER-ANS may exceed CUR-RERUN's by at most this
 TIE_BAND = 1  # |net| <= 1 → length tie-break
@@ -64,6 +68,7 @@ def board(rows: list[dict], pack: dict[str, str]) -> dict[str, Any]:
         ),
         "abs_n": len(abs_rows),
         "abs_correct": sum(1 for r in abs_rows if r.get("correct") is True),
+        "abs_wrong": sum(1 for r in abs_rows if r.get("correct") is not True),
         "over_ans": sum(1 for r in abs_rows if not r.get("abstained")),
         "median_len_ratio": (statistics.median(ratios) if ratios else None),
         "parse_fail": sum(1 for r in rows if r.get("parse_fallback")),
@@ -122,12 +127,29 @@ def pick_winner(summary: dict[str, dict]) -> dict[str, Any]:
         return v if v is not None else float("inf")
 
     near.sort(key=length)
+    if top_net <= 0:
+        return {"winner": None, "status": "NO-GAIN", "ranked": ranked}
     if len(near) == 1:
         return {"winner": near[0], "status": "WIN", "ranked": ranked}
     first, second = near[0], near[1]
     if length(first) == length(second) and eligible[first]["allgold_paired"]["net"] == eligible[second]["allgold_paired"]["net"]:
         return {"winner": None, "status": "TIE", "tied": [first, second], "ranked": ranked}
     return {"winner": first, "status": "WIN-BY-LENGTH-TIEBREAK", "ranked": ranked}
+
+
+def set_qids(set_name: str) -> list[str]:
+    data = json.loads(SET_FILES[set_name].read_text(encoding="utf-8"))
+    if isinstance(data, dict) and "items" in data:
+        return sorted(it["qid"] for it in data["items"])
+    return sorted(data if isinstance(data, list) else data.get("ids") or data.get("question_ids"))
+
+
+def selection_overlap(qids: list[str]) -> list[str]:
+    """qids that fed s12 candidate selection (hard30 ∪ mini): not clean for a confirmation claim."""
+    hard = set(json.loads(HARD30.read_text(encoding="utf-8")))
+    mini = json.loads(MINI.read_text(encoding="utf-8"))
+    mini_ids = {x["qid"] if isinstance(x, dict) else x for x in (mini.get("items") or mini)}
+    return sorted(set(qids) & (hard | mini_ids))
 
 
 def load_pack(set_name: str) -> dict[str, str]:
@@ -141,56 +163,77 @@ def load_pack(set_name: str) -> dict[str, str]:
     return pack
 
 
-def latest_rows(arm: str, set_name: str, min_rows: int) -> dict[str, dict]:
+def latest_rows(arm: str, set_name: str, expected: list[str]) -> tuple[dict[str, dict], str]:
+    """Newest non-fake run whose qids equal the set file exactly (audit r2 #2)."""
     runs = sorted((ROOT / "results/lme").glob(f"S13-{arm}__{set_name}/*/predictions.jsonl"))
     for path in reversed(runs):
+        man = json.loads((path.parent / "manifest.json").read_text(encoding="utf-8"))
+        if man.get("fake"):
+            continue
         rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
-        if len(rows) >= min_rows:
+        if sorted(r["question_id"] for r in rows) == expected:
             logger.info("{} {}: using {} ({} rows)", arm, set_name, path.parent.name, len(rows))
-            return {r["question_id"]: r for r in rows}
-    raise SystemExit(f"no complete run for {arm}__{set_name} (>= {min_rows} rows)")
+            return {r["question_id"]: r for r in rows}, str(path.parent.relative_to(ROOT))
+    raise SystemExit(f"no complete real run for {arm}__{set_name} matching the set file qids")
 
 
-def summarize(arms: list[str], set_name: str, min_rows: int) -> dict[str, Any]:
+def summarize(arms: list[str], set_name: str) -> dict[str, Any]:
+    qids = set_qids(set_name)
     pack = load_pack(set_name)
-    data = {a: latest_rows(a, set_name, min_rows) for a in arms}
+    missing_pack = [q for q in qids if q not in pack]
+    if missing_pack:
+        raise SystemExit(f"gold-pack status missing for {missing_pack}")
+    loaded = {a: latest_rows(a, set_name, qids) for a in arms}
+    data = {a: v[0] for a, v in loaded.items()}
     base = data[BASELINE]
-    qids = sorted(base)
-    allgold = [q for q in qids if pack.get(q) == "ALL"]
+    # SPEC-CHANGE SC1 (before scored runs): primary board = ALL-gold ANSWERABLE rows; `_abs` rows are
+    # covered by the OVER-ANS guard and reported separately, so abstaining more cannot win the net.
+    allgold = [q for q in qids if pack[q] == "ALL" and not q.endswith("_abs")]
+    overlap = set(selection_overlap(qids))
+    clean = [q for q in allgold if q not in overlap]
     summary: dict[str, dict] = {}
     for arm, rows in data.items():
         s: dict[str, Any] = {
-            "all40": board([rows[q] for q in qids if q in rows], pack),
-            "allgold": board([rows[q] for q in allgold if q in rows], pack),
+            "run_dir": loaded[arm][1],
+            "all40": board([rows[q] for q in qids], pack),
+            "allgold": board([rows[q] for q in allgold], pack),
+            "allgold_clean": board([rows[q] for q in clean], pack),
         }
+        s["inputs_compromised"] = bool(s["all40"]["parse_fail"] or s["all40"]["truncated"])
         if arm != BASELINE:
             s["allgold_paired"] = paired(rows, base, allgold)
+            s["clean_paired"] = paired(rows, base, clean)
             s["all40_paired"] = paired(rows, base, qids)
             s["per_type_delta_allgold"] = per_type_delta(rows, base, allgold)
         summary[arm] = s
-    return {"set": set_name, "n": len(qids), "n_allgold": len(allgold), "arms": summary,
-            "winner": pick_winner(summary)}
+    res = {"set": set_name, "n": len(qids), "n_allgold": len(allgold), "n_clean": len(clean),
+           "selection_overlap": sorted(overlap), "arms": summary, "winner": pick_winner(summary)}
+    w = res["winner"].get("winner")
+    # A winner is a confirmation claim only if the selection-clean rows also gain (SC1).
+    res["winner"]["clean_claim_ok"] = bool(w and summary[w]["clean_paired"]["net"] > 0)
+    return res
 
 
 def to_markdown(res: dict) -> str:
-    lines = [f"# s13 {res['set']} summary (n={res['n']}, ALL-gold n={res['n_allgold']})", "",
+    lines = [f"# s13 {res['set']} summary (n={res['n']}, ALL-gold answerable n={res['n_allgold']}, selection-clean n={res['n_clean']})", "",
              "| arm | board | correct | wrong | OVER-ABS | ASM | _abs ok | OVER-ANS | med len/gold | parse_fail | trunc | >3x gold |",
              "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for arm, s in res["arms"].items():
-        for name in ("allgold", "all40"):
+        for name in ("allgold", "allgold_clean", "all40"):
             b = s[name]
             ml = "-" if b["median_len_ratio"] is None else f"{b['median_len_ratio']:.2f}"
             lines.append(
                 f"| {arm} | {name} | {b['correct']}/{b['n']} | {b['wrong']} | {b['over_abs']} | {b['asm']} "
                 f"| {b['abs_correct']}/{b['abs_n']} | {b['over_ans']} | {ml} | {b['parse_fail']} | {b['truncated']} | {b['long_answers_gt3x_gold']} |"
             )
-    lines += ["", "| arm | ALL-gold W/L (net) | sign p | all-n W/L (net) | guard |", "|---|---|---:|---|---|"]
+    lines += ["", "| arm | ALL-gold W/L (net) | sign p | clean W/L (net) | all-n W/L (net) | guard | inputs |", "|---|---|---:|---|---|---|---|"]
     for arm, s in res["arms"].items():
         if arm == BASELINE:
             continue
-        a, b = s["allgold_paired"], s["all40_paired"]
+        a, b, c = s["allgold_paired"], s["all40_paired"], s["clean_paired"]
         lines.append(f"| {arm} | {a['wins']}/{a['losses']} ({a['net']:+d}) | {a['sign_p']:.3f} | "
-                     f"{b['wins']}/{b['losses']} ({b['net']:+d}) | {'ok' if s.get('guard_ok') else 'FAIL'} |")
+                     f"{c['wins']}/{c['losses']} ({c['net']:+d}) | {b['wins']}/{b['losses']} ({b['net']:+d}) | "
+                     f"{'ok' if s.get('guard_ok') else 'FAIL'} | {'COMPROMISED' if s['inputs_compromised'] else 'ok'} |")
     lines += ["", f"Winner: `{res['winner']}`", "", "Per-type net delta (ALL-gold):"]
     for arm, s in res["arms"].items():
         if arm != BASELINE:
@@ -202,10 +245,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--set", default="val40")
     ap.add_argument("--arms", nargs="+", required=True)
-    ap.add_argument("--min-rows", type=int, default=40)
     ap.add_argument("--tag", default="s4-val40")
     args = ap.parse_args()
-    res = summarize(args.arms, args.set, args.min_rows)
+    res = summarize(args.arms, args.set)
     out = STAGE / "checks"
     (out / f"{args.tag}-summary.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
     (out / f"{args.tag}-summary.md").write_text(to_markdown(res), encoding="utf-8")

@@ -136,3 +136,12 @@ aae5537161738be8f79675f308e7ae8f2a43e005b0f6844a3c08eed67c59b364  scripts/s13_su
 069eaf4df78b38596d44605d437dc1260f2915bfbe57c47954494306ccfff118  lme/parse.py
 440282bfbcdee2bf198e6624f8e1934c2e62b2640614e93e4fc793300ff67093  lme/prompts.py
 ```
+
+## Re-frozen code hashes (after audit r2, SC1; before val40 scored runs)
+
+```
+702853e6cd845acb2e93e190d44ac1f22625feebaa4438908fb9b53cdf96acdd  scripts/s13_summarize.py
+07d72a6a5aad474e490bfa5797c357dfa1e988190bcf1f0ba87cbbf694b8a943  scripts/s13_replay.py
+069eaf4df78b38596d44605d437dc1260f2915bfbe57c47954494306ccfff118  lme/parse.py
+440282bfbcdee2bf198e6624f8e1934c2e62b2640614e93e4fc793300ff67093  lme/prompts.py
+```

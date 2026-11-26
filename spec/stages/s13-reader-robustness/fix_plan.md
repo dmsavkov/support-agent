@@ -34,10 +34,31 @@ Report: `audits/2026-11-26-audit-base-r1.md`. Smoke3: 4 arms x 3 qids, 24 calls,
 | ID | Sev | Verdict | Fix (commit: this PR) | Status |
 |---|---|---|---|---|
 | AB1-1 | MAJOR | CONFIRMED | `parse_fail` wired to `parse_reader` fallback flag; `parse_fallback` per row; test `test_parse_fail_counted` | fixed, re-audit r2 |
-| AB1-2 | MAJOR | CONFIRMED | est = ceil(2.0n); plan cap 900 (reserve 100); kill switch est+10; partial calls persisted on reader/judge failure (`partial` ledger rows). Failed HTTP attempts (429/5xx) still not counted by `lme/llm.py` - mitigated by 2.0/qid margin and dashboard reconciliation after debug8 | fixed except failed-attempt counting (documented limit) |
+| AB1-2 | MAJOR | CONFIRMED | est = ceil(2.0n); plan cap 900 (reserve 100); kill switch est+10; partial calls persisted on reader/judge failure (`partial` ledger rows). Uncounted by `lme/llm.py` (r2 #3): 429/5xx, timeouts/connection errors, empty bodies, length-without-ANSWER retries, reasoning-fallback second request. Mitigation: 2.0/qid margin vs ~1.8 measured, dashboard check after each scored phase. The est+10 kill switch bounds only counted calls | fixed except attempt counting (documented limit) |
 | AB1-3 | MAJOR | CONFIRMED | rows now carry `finish_reason`, `tokens_in/out`, `prompt_sha256`; metrics `truncated_length` | fixed |
 | AB1-4 | MINOR | PARTLY CONFIRMED | curly apostrophe normalised; `abstain_long` flag on rows (hedged abstentions reviewed in validity audit). Substring rule kept: changing it would break comparability with s12 and CUR-RERUN is scored by the same rule | fixed (flag) |
 | AB1-5 | MINOR | CONFIRMED | no silent pin fallback; `fresh40` needs `--allow-fresh40` | fixed |
 | AB1-6 | MAJOR | CONFIRMED | `scripts/s13_summarize.py` + `tests/test_s13_replay_mechanics.py` (13 tests incl. winner guard/tie-break/tie, ASM, heldout refusal, 0 retrieval) | fixed; summariser frozen before val40 (sha in plan) |
-| AB1-7 | MINOR | ACCEPTED RISK | no `--resume`; a crashed arm is rerun (cache serves finished reader calls at 0 cost) | open (low) |
+| AB1-7 | MINOR | ACCEPTED RISK | no `--resume`; a crashed arm is rerun and re-bills the full arm: reader/judge cache is read only under `LME_REPLAY=1` (r2 #4 corrected the earlier wrong 'cache serves at 0 cost'). Start-up now refuses `LME_REPLAY=1` so CUR-RERUN stays a live read | accepted risk (<=~80 calls per crash) |
 | AB1-8 | NOTE | RECORDED | prompt-wording differences (no "most recent fact" sentence in TEMP/CON/SCRATCH-SOFT) and per-question judge go in the report | open |
+
+### audit-base r2 (after fixes + debug8) - TRUSTWORTHY WITH CAVEATS
+Report: `audits/2026-11-26-audit-base-r2.md`. Debug8: 6 arms x 8 qids, 90 calls, ledger 114 = `budget_day.json`.
+
+| ID | Sev | Verdict | Disposition | Status |
+|---|---|---|---|---|
+| AB2-1 | MAJOR | CONFIRMED (9 val40 qids are hard30/mini; 8 in the ALL-gold answerable board; 22 selection-clean rows) | SC1 below: report a selection-clean board; a winner counts as confirmation only if clean net > 0 | fixed |
+| AB2-2 | MAJOR | CONFIRMED | summariser rejects fake runs, requires qids == set file, missing pack status -> abort, records run dirs, flags `inputs_compromised` (parse_fail/truncation) | fixed |
+| AB2-3 | MINOR | CONFIRMED | disposition text corrected (AB1-2) | fixed |
+| AB2-4 | MINOR | CONFIRMED | AB1-7 text corrected; `LME_REPLAY=1` refused at start | fixed |
+| AB2-5 | MINOR | CONFIRMED | `NO-GAIN` status if best net <= 0. Length ratio and >3x flag are noisy on short golds (debug8: 13.75 for three arms); blind rater will use net-win answers only, flag is context, not a gate | fixed / noted |
+| AB2-6 | MINOR | ACCEPTED | after val40: 0-call check of label disagreements among identical answers | open |
+| AB2-7 | MINOR | RECORDED | knowledge-update deltas for TEMP/CON/SCRATCH/COMB confounded with dropped recency sentence | report |
+| AB2-8 | MINOR | CONFIRMED | actual count: 16 tests pass (`tests/test_s13_*.py`) | fixed |
+| AB2-9 | MINOR | ACCEPTED | after val40: count rows lacking `ANSWER:` per arm vs tokens_out | open |
+
+## SPEC-CHANGE (before any scored s13 call)
+
+| ID | Date | Change | Reason |
+|---|---|---|---|
+| SC1 | 2026-11-26 | (a) Primary paired-net board = ALL-gold **answerable** (non-`_abs`) val40 rows, n=30; `_abs` rows enter only via the OVER-ANS guard and are reported separately. (b) Add selection-clean sub-board (ALL-gold answerable minus hard30 ∪ mini, n=22). Winner ranking unchanged (full primary board); a winner is a *confirmation* claim only if clean net > 0. (c) `NO-GAIN` when best eligible net <= 0. | audit r2 #1, #5; an arm abstaining more must not win on `_abs` rows; val40 contains selection movers. |

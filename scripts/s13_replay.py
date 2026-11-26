@@ -248,6 +248,9 @@ def run_arm(
             if not key:
                 raise SystemExit("OPENROUTER_API_KEY required for real runs")
             os.environ["LME_ALLOW_PAID"] = "0"
+            # CUR-RERUN must be a fresh live read; LME_REPLAY=1 would serve it from the s12 cache.
+            if os.environ.get("LME_REPLAY") == "1":
+                raise SystemExit("LME_REPLAY=1 is set: scored s13 runs must hit the live reader")
             llm = OpenRouterLLM(
                 api_key=key,
                 budget=Budget(est + 10),

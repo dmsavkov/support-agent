@@ -118,6 +118,33 @@ def test_winner_exact_tie_and_clear_win():
     assert win["winner"] == "A" and win["status"] == "WIN"
 
 
+def test_no_gain_is_not_a_win():
+    base = {"all40": {"over_ans": 0}}
+    w = summ.pick_winner({"CUR-RERUN": base, "A": _arm(0, 1.0, 0), "B": _arm(-2, 0.5, 0)})
+    assert w["winner"] is None and w["status"] == "NO-GAIN"
+
+
+def test_selection_overlap_contains_hard30_movers():
+    val = summ.set_qids("val40")
+    ov = summ.selection_overlap(val)
+    assert "67e0d0f2" in ov and len(ov) == 9
+
+
+def test_summarize_rejects_fake_and_mismatched_runs(tmp_path, monkeypatch):
+    monkeypatch.setattr(summ, "ROOT", tmp_path)
+    run = tmp_path / "results/lme/S13-CUR-RERUN__debug8/20260101_000000"
+    run.mkdir(parents=True)
+    (run / "predictions.jsonl").write_text(json.dumps({"question_id": "q1"}) + "\n")
+    (run / "manifest.json").write_text(json.dumps({"fake": True}))
+    with pytest.raises(SystemExit):
+        summ.latest_rows("CUR-RERUN", "debug8", ["q1"])
+    (run / "manifest.json").write_text(json.dumps({"fake": False}))
+    with pytest.raises(SystemExit):  # qids differ from the set file
+        summ.latest_rows("CUR-RERUN", "debug8", ["q1", "q2"])
+    rows, rd = summ.latest_rows("CUR-RERUN", "debug8", ["q1"])
+    assert list(rows) == ["q1"] and rd.startswith("results/lme/S13-CUR-RERUN__debug8")
+
+
 def test_board_asm_uses_pack_status():
     rows = [
         {"question_id": "q1", "correct": False, "answer": "x", "gold": "y"},
