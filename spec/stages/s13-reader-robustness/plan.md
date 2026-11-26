@@ -155,3 +155,15 @@ c26c2e14450bda6ebf8ce41559fdc1bffa32aea88f5f14dfe761707214e91abb  scripts/s13_su
 069eaf4df78b38596d44605d437dc1260f2915bfbe57c47954494306ccfff118  lme/parse.py
 440282bfbcdee2bf198e6624f8e1934c2e62b2640614e93e4fc793300ff67093  lme/prompts.py
 ```
+
+## Re-frozen code hashes (SC3/SC4, before B2-B4 scored runs; TEMP arm in B1 ran on this replay code)
+
+```
+674c4c3d3ffa0c001820aa8566245c7c4f47300135689869416ddb30a71ac0fd  scripts/s13_summarize.py
+233839b16613ba79e1837d50314c0bafcec228816fafc998336b5a763ae0aaf6  scripts/s13_replay.py
+58f91e906173d053a65bf5f11112b292b7500bbc87bdd4406d72d81f8daa0619  scripts/s13_m_gold_status.py
+563da2d23bac8c6bfb00e3dcc687a96191c8a753ba72d84f4cc162bdabc92146  scripts/s13_deep_gold.py
+c4c312d32477125de55125bfa64f4e2eb30a9f67a465a048f08cfb8a30505f31  lme/s13_methods.py
+069eaf4df78b38596d44605d437dc1260f2915bfbe57c47954494306ccfff118  lme/parse.py
+440282bfbcdee2bf198e6624f8e1934c2e62b2640614e93e4fc793300ff67093  lme/prompts.py
+```

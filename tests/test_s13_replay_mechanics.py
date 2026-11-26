@@ -27,7 +27,8 @@ summ = _load("s13_summarize")
 def test_arm_table_reasoning_only_reason_cue():
     on = {a for a, s in replay.ARMS.items() if s["reasoning"]}
     assert on == {"REASON-CUE"}
-    assert all(s["mode"] == "instr" for s in replay.ARMS.values())  # CUR-RERUN is a fresh read
+    assert {a for a, s in replay.ARMS.items() if s["mode"] != "instr"} == {"E2", "D2"}
+    assert replay.ARMS["CUR-RERUN"]["mode"] == "instr"  # CUR-RERUN is a fresh read
 
 
 def test_every_pack_set_has_own_pin():

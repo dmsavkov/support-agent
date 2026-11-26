@@ -36,6 +36,14 @@ from lme.prompts import (  # noqa: E402
     SYSTEM_READER_V1,
     instructions_for,
 )
+from lme.s13_methods import (  # noqa: E402
+    COMPOSE_INSTR,
+    compose_messages,
+    extract_all_messages,
+    extract_one_messages,
+    notes_block,
+    split_sessions,
+)
 from lme.route import apply_route, classify_rules, gold_to_route_label  # noqa: E402
 
 STAGE = ROOT / "spec/stages/s13-reader-robustness"
@@ -49,6 +57,7 @@ A72_PINS = {
     "m_union61": ROOT / "results/lme/A72__m_union61/20261121_204850",
     "m_union61_a75": ROOT / "results/lme/A75__m_union61/20261121_224720",
     "m_union61_a82": ROOT / "results/lme/A82__m_union61/20261122_000607",
+    "deep_gold_a75": ROOT / "results/lme/A75__m_union61/20261121_224720",
 }
 SET_FILES = {
     "smoke3": ROOT / "sets/smoke3.json",
@@ -58,6 +67,7 @@ SET_FILES = {
     "m_union61": ROOT / "sets/m_union61.json",
     "m_union61_a75": ROOT / "sets/m_union61.json",
     "m_union61_a82": ROOT / "sets/m_union61.json",
+    "deep_gold_a75": STAGE / "artifacts/deep_gold_a75.json",
 }
 
 # Brief A11: ~1000 req/UTC day with a 100-call reserve → never plan past 900.
@@ -80,7 +90,12 @@ ARMS: dict[str, dict[str, Any]] = {
     "REASON-CUE": {"mode": "instr", "instr": INSTR_ABS_SOFT_V1, "prompt": "abs_soft", "reasoning": True},
     "CON": {"mode": "instr", "instr": INSTR_CON_NOABS_V1, "prompt": "con_noabs", "reasoning": False},
     "COMB": {"mode": "instr", "instr": INSTR_COMB_V1, "prompt": "comb", "reasoning": False},
+    # Phase B — extract-then-compose on the saved pack (lme/s13_methods.py). calls_per_qid is the
+    # budget estimate: E2 = extract + compose + judge; D2 = one call per packed session (10) + compose + judge.
+    "E2": {"mode": "e2", "instr": COMPOSE_INSTR, "prompt": "e2", "reasoning": False, "calls_per_qid": 3.0},
+    "D2": {"mode": "d2", "instr": COMPOSE_INSTR, "prompt": "d2", "reasoning": False, "calls_per_qid": 13.0},
 }
+D2_EXTRACT_MAX_TOKENS = 300
 
 
 def _utc() -> str:
@@ -197,6 +212,19 @@ def _judge(
     return judge_label(judged.text), judged.text, judged.model
 
 
+def _chat(llm: OpenRouterLLM | FakeLLM, msgs: list[dict], prompt_version: str, max_tokens: int):
+    return llm.chat(
+        msgs,
+        model=NEMOTRON,
+        max_tokens=max_tokens,
+        role="read",
+        temperature=0,
+        fallbacks=[],
+        prompt_version=prompt_version,
+        setting="s",
+    )
+
+
 def _out_dir(arm: str, set_name: str, ts: str) -> Path:
     d = ROOT / "results" / "lme" / f"S13-{arm}__{set_name}" / ts
     d.mkdir(parents=True, exist_ok=True)
@@ -238,7 +266,7 @@ def run_arm(
         else:
             # room check for estimate
             day_path = day_file(ROOT, {"day_file": "results/lme/_budget/budget_day.json"})
-            est = math.ceil(len(items) * CALLS_PER_QID_EST)
+            est = math.ceil(len(items) * spec.get("calls_per_qid", CALLS_PER_QID_EST))
             ensure_room(
                 day_path,
                 DAY_PLAN_CAP,
@@ -344,18 +372,43 @@ def run_arm(
                     instr = spec["instr"]
                 msgs = _messages(question, qdate, memory, instr)
                 try:
-                    read = llm.chat(
-                        msgs,
-                        model=NEMOTRON,
-                        max_tokens=1200,
-                        role="read",
-                        temperature=0,
-                        fallbacks=[],
-                        prompt_version=f"s12-{spec['prompt']}",
-                        setting="s",
-                        enable_reasoning=bool(spec.get("reasoning")),
-                        reasoning_max_tokens=REASONING_MAX_TOKENS,
-                    )
+                    if spec["mode"] in ("e2", "d2"):
+                        # Extraction calls read only this qid's saved pack; compose sees the notes alone.
+                        sessions = split_sessions(memory)
+                        if spec["mode"] == "e2":
+                            ext = _chat(llm, extract_all_messages(memory, question, qdate), f"s13-{spec['prompt']}-ext", 1200)
+                            exts = [ext]
+                            notes = ext.text.strip() or "(no relevant notes were extracted)"
+                        else:
+                            exts = [
+                                _chat(llm, extract_one_messages(sess, question, qdate), f"s13-{spec['prompt']}-ext", D2_EXTRACT_MAX_TOKENS)
+                                for sess in sessions
+                            ]
+                            notes = notes_block([(sess, e.text) for sess, e in zip(sessions, exts, strict=True)])
+                            if llm.budget.real_calls - before > len(sessions) + 1:
+                                raise SystemExit(f"D2 per-qid call cap exceeded on {qid}")
+                        for e in exts:
+                            calls_fh.write(json.dumps({"role": "read", "qid": qid, "model": e.model,
+                                                       "real": bool(getattr(e, "real", True)), "retrieve": False,
+                                                       "ts": _utc()}) + "\n")
+                        reader_meta["extract_truncated"] = sum(1 for e in exts if e.finish_reason == "length")
+                        reader_meta["n_extract_calls"] = len(exts)
+                        reader_meta["notes"] = notes[:4000]
+                        msgs = compose_messages(notes, question, qdate)
+                        read = _chat(llm, msgs, f"s12-{spec['prompt']}", 1200)
+                    else:
+                        read = llm.chat(
+                            msgs,
+                            model=NEMOTRON,
+                            max_tokens=1200,
+                            role="read",
+                            temperature=0,
+                            fallbacks=[],
+                            prompt_version=f"s12-{spec['prompt']}",
+                            setting="s",
+                            enable_reasoning=bool(spec.get("reasoning")),
+                            reasoning_max_tokens=REASONING_MAX_TOKENS,
+                        )
                 except LLMCallError as exc:
                     print(f"INFRA ERROR reader {qid}: {exc}", flush=True)
                     if not fake:
@@ -364,6 +417,7 @@ def run_arm(
                 reader_raw = read.text
                 reader_model = read.model
                 reader_meta = {
+                    **reader_meta,
                     "finish_reason": read.finish_reason,
                     "tokens_in": read.tokens_in,
                     "tokens_out": read.tokens_out,
