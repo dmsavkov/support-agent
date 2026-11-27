@@ -173,3 +173,69 @@ Winner: `{'winner': 'TEMP', 'status': 'WIN', 'ranked': ['TEMP'], 'clean_claim_ok
 Per-type net delta (ALL-gold):
 - TEMP: {'multi-session': 1, 'single-session-preference': 1, 'knowledge-update': 1, 'single-session-user': 0, 'temporal-reasoning': 4, 'single-session-assistant': 0}
 
+== CUR-RERUN m_union61_a82 00:39:14
+S13-CUR-RERUN 3d86fd0a correct=True abs=False real=2
+S13-CUR-RERUN c8c3f81d correct=True abs=False real=2
+S13-CUR-RERUN c5e8278d correct=True abs=False real=2
+S13-CUR-RERUN 70b3e69b correct=False abs=True real=1
+S13-CUR-RERUN 4c36ccef correct=False abs=True real=1
+S13-CUR-RERUN 8aef76bc correct=False abs=True real=1
+S13-CUR-RERUN a89d7624 correct=True abs=False real=2
+S13-CUR-RERUN 06878be2 correct=False abs=True real=1
+S13-CUR-RERUN 6456829e correct=True abs=False real=2
+S13-CUR-RERUN 0a995998 correct=False abs=False real=2
+S13-CUR-RERUN 67e0d0f2 correct=False abs=True real=1
+S13-CUR-RERUN 77eafa52 correct=True abs=False real=2
+S13-CUR-RERUN 2788b940 correct=False abs=True real=1
+S13-CUR-RERUN 720133ac correct=True abs=False real=2
+S13-CUR-RERUN bb7c3b45 correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free APITimeoutError attempt=1/10; sleep 1s
+S13-CUR-RERUN 129d1232 correct=False abs=False real=2
+S13-CUR-RERUN 26bdc477 correct=True abs=False real=2
+S13-CUR-RERUN 07741c45 correct=False abs=False real=2
+S13-CUR-RERUN ba61f0b9 correct=True abs=False real=2
+S13-CUR-RERUN 22d2cb42 correct=False abs=False real=2
+S13-CUR-RERUN eace081b correct=True abs=False real=2
+S13-CUR-RERUN ce6d2d27 correct=True abs=False real=2
+S13-CUR-RERUN 71315a70 correct=True abs=False real=2
+S13-CUR-RERUN 4b24c848 correct=True abs=False real=2
+S13-CUR-RERUN 370a8ff4 correct=False abs=False real=2
+S13-CUR-RERUN gpt4_7de946e7 correct=True abs=False real=2
+S13-CUR-RERUN gpt4_98f46fc6 correct=False abs=True real=1
+S13-CUR-RERUN gpt4_65aabe59 correct=True abs=False real=2
+S13-CUR-RERUN gpt4_1e4a8aeb correct=True abs=False real=2
+S13-CUR-RERUN 71017276 correct=True abs=False real=2
+S13-CUR-RERUN gpt4_468eb063 correct=False abs=True real=1
+S13-CUR-RERUN gpt4_9a159967 correct=False abs=False real=2
+S13-CUR-RERUN f4f1d8a4_abs correct=True abs=True real=1
+S13-CUR-RERUN 2311e44b_abs correct=True abs=True real=1
+S13-CUR-RERUN 29f2956b_abs correct=True abs=True real=1
+S13-CUR-RERUN 6456829e_abs correct=True abs=True real=1
+S13-CUR-RERUN bc8a6e93_abs correct=True abs=True real=1
+S13-CUR-RERUN edced276_abs correct=True abs=True real=1
+S13-CUR-RERUN 2133c1b5_abs correct=True abs=True real=1
+S13-CUR-RERUN c8090214_abs correct=True abs=True real=1
+S13-CUR-RERUN 3a704032 correct=False abs=True real=1
+S13-CUR-RERUN ef9cf60a correct=False abs=False real=2
+S13-CUR-RERUN 982b5123 correct=False abs=False real=2
+S13-CUR-RERUN gpt4_88806d6e correct=False abs=False real=2
+S13-CUR-RERUN e4e14d04 correct=False abs=False real=2
+S13-CUR-RERUN 59524333 correct=True abs=False real=2
+S13-CUR-RERUN gpt4_fe651585_abs correct=False abs=False real=2
+S13-CUR-RERUN 10e09553 correct=True abs=False real=2
+S13-CUR-RERUN 87f22b4a correct=True abs=False real=2
+S13-CUR-RERUN gpt4_21adecb5 correct=False abs=True real=1
+S13-CUR-RERUN 32260d93 correct=False abs=True real=1
+S13-CUR-RERUN 5d3d2817 correct=False abs=True real=1
+S13-CUR-RERUN a3838d2b correct=False abs=False real=2
+S13-CUR-RERUN 5025383b correct=True abs=False real=2
+S13-CUR-RERUN gpt4_a56e767c correct=False abs=False real=2
+S13-CUR-RERUN c18a7dc8 correct=False abs=True real=1
+S13-CUR-RERUN d6233ab6 correct=False abs=True real=1
+S13-CUR-RERUN 0100672e correct=True abs=False real=2
+S13-CUR-RERUN gpt4_2d58bcd6 correct=True abs=False real=2
+S13-CUR-RERUN 18bc8abd correct=True abs=False real=2
+S13-CUR-RERUN 29f2956b correct=True abs=False real=2
+{
+}
+rc=0 {"day":"2026-11-27","count":365}
