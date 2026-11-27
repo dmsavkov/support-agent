@@ -1,19 +1,24 @@
-# status-note - s13 (updated 2026-11-26 ~04:30 UTC / 07:30 MSK)
+# s13 status note - 2026-11-27 (UTC), after Phase B
 
 ## Done
-- Phase A (val40, S packs): TEMP top by the frozen rule (+4, 4/0, p=0.125; clean +3/0) -> Promising only. Audits: mechanics r1-r3, validity r1; blind rater 12/12 (+ negative controls, 2 lenient-rater disagreements, none on wins).
-- B1 (A72-M, fresh CUR-RERUN vs TEMP): ALL-gold 22/34 -> 25/34 (+3, 6/3, p=0.51); all-n +2 (7/5); OVER-ABS 4 -> 0; temporal-reasoning +3; selection-clean n=0 (PN-B0). Direction matches Phase A but it is inside reader noise: an identical-prompt rerun differs from the saved A72-M answers on 11/61 rows with 5 label flips.
-- E2/D2 implemented (`lme/s13_methods.py`), smoke done (3 qids each, SC5 prompt), audit r3 findings fixed, hashes re-frozen, SC3-SC6 recorded.
-- Day count 2026-11-26: **827** (cap 900). Nothing more fits today.
+- Phase A (val40, 6 arms) and Phase B (B1-B4) finished. Summaries, READY markers, and EXPERIMENTS rows are committed.
+- Audit r1 (Phase A) and audit r2 (Phase B) saved under `audits/`; audit findings recorded in `fix_plan.md`.
+- Blind rater: 73/74 agreement with the judge (`s5-blind-agreement.json`). The one disagreement is a89d7624 on TEMP A75.
+- Zero-call checks (`scripts/s13_b_extras.py` -> `s5-b-extras.json`): E2 vs TEMP 2/9 (net -7, p=0.065); reader noise on the M packs (A75: 4 flips, net 2; A82: 1 flip, net 1).
 
-## Next (Day B, after the UTC reset 2026-11-27 00:00 = 03:00 MSK)
-1. `git pull`/checkout branch `cursor/s13-reader-robustness-plan-exec-6f28`; confirm `results/lme/_budget/budget_day.json` rolled to 0 and `approvals.json` has `2026-11-27: 1000`.
-2. Prep gate: `python3 -m pytest tests/test_s13_*.py -q` (must pass; tests write to tmp only).
-3. Run `bash spec/stages/s13-reader-robustness/checks/dayB-run.sh` in tmux (debug8 for E2/D2, B2 on A75/A82 with fresh CUR-RERUN, B3 E2 on A75, B4 D2 on 12 deep-gold qids). Est ~780 counted calls; the script aborts if the ledger has not reset. Check the OpenRouter dashboard after B2.
-4. Then: validity audit + blind rater on B2-B4, EXPERIMENTS rows, Day-B status to the user. Phase C (fresh40: H1, S4, R5, R6) is Day C; Phase D needs chat approval.
+## Budget
+- Ledger 2026-11-27: 771 of 900 plan cap (1000 hard, 100 reserve). 129 left today.
+- Phase C1 (CUR-RERUN + TEMP on fresh40, plus smoke3 and debug8 gates) needs about 182 requests, so it cannot run today.
+
+## Next: Phase C1 on 2026-11-28 (after 00:00 UTC reset)
+- `checks/dayC-run.sh`: smoke3 and debug8 for both arms, then fresh40 scored (CUR-RERUN, TEMP), then summary `s6-c1`.
+- Projected spend: about 182. Ledger after C1: about 953 of 1000 (cap 900 applies to plan, not to reconciliation). Check the ledger before the run.
+- Not in C1: H1, S4, R5, R6. These are not implemented; each needs code, planted-bug tests, and a mechanics audit before any scored run. Phase D needs explicit approval.
 
 ## Open risks
-- PN-B0: no selection-clean M board; B-phase is robustness only.
-- Counter undercounts failed requests; dashboard reconciliation still open.
-- Reader noise on M is about the size of the TEMP effect; B2 uses fresh CUR-RERUN baselines for that reason.
-- s12 PR #29 conflicts with master; merge order TBD (human).
+- PN-B0: no selection-clean M board. All M results are robustness only.
+- The counter undercounts failed requests (timeouts, empty bodies, 429/5xx, length retries). Dashboard reconciliation is still open.
+- Reader noise on M is about the size of the TEMP effect on A82. B2 uses fresh CUR-RERUN baselines for this reason.
+- D2 as implemented fails on deep-gold (1/12): extractor under-recall (5/12 NONE). The cause is not isolated (per-session extractor inputs were not saved).
+- Judge leniency on preference items (off-by-one rule; one blind disagreement).
+- s12 PR #29 conflicts with master; merge order is for a human.
