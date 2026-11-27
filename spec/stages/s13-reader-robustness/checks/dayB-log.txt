@@ -11,3 +11,11 @@ S13-E2 0a995998 correct=False abs=False real=3
 {
 }
 rc=0 {"day":"2026-11-27","count":23}
+== D2 debug8 00:05:55
+S13-D2 3d86fd0a correct=False abs=True real=6
+S13-D2 70b3e69b correct=True abs=False real=7
+S13-D2 a89d7624 correct=False abs=False real=7
+S13-D2 6456829e correct=False abs=False real=7
+{
+}
+rc=0 {"day":"2026-11-27","count":50}
