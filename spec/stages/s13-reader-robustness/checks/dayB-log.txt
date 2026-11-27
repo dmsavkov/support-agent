@@ -475,3 +475,4 @@ Per-type net delta (ALL-gold):
 - E2: {'single-session-preference': 0, 'knowledge-update': 1, 'multi-session': 0, 'temporal-reasoning': 1}
 - D2: {'single-session-preference': 0, 'knowledge-update': 0, 'multi-session': -1, 'temporal-reasoning': -1}
 
+== DAY-B DONE 2026-11-27T02:11:15Z

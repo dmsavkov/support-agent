@@ -105,3 +105,15 @@ Smoke on deep-gold qids 720133ac / 07741c45 / 06878be2 (real: E2 8 calls, D2 23 
 - **Baselines on M:** fresh CUR-RERUN on A72-M (done), A75-M and A82-M. Reason: 0-call diff of fresh vs saved CUR on A72-M shows 11/61 answers differ and 5 label flips (saved 34 vs fresh 31 correct), so a saved-answer baseline would mix reader/judge drift into the paired net. This also bounds B1: a +3 net on A72-M is the same size as the reader noise measured by an identical-prompt rerun. B1 stays "directional, robustness-only".
 - **5d3d2817:** a parser artifact in `analysis/s10/prompts_extract.py` (an `## Origins` line inside its pack), not an absent pack; skipped, safe for the ALL-gold board.
 - **Day-2 (2026-11-27) budget plan (est., counted calls):** debug8 E2 ~22 + D2 (4 qids) ~28 = 50; B2: TEMP A75 ~105, CUR-RERUN A75 ~105, TEMP A82 ~105, CUR-RERUN A82 ~105 = 420; B3: E2 A75 ~170; B4: D2 12 qids ~140. Total ~780 of 900; run in this order and check the dashboard after B2.
+
+## audit-experiment-results r2 (Phase B: B2-B4) - verdict TRUSTWORTHY WITH CAVEATS; report `audits/2026-11-27-audit-experiment-results-r2.md`
+| ID | Sev | Status | Disposition |
+|---|---|---|---|
+| AE2-1 | MAJOR | CONFIRMED | "WIN" is a ranking under the frozen rule. Logged as Promising (A75, A82) and Failed (D2); no Winner claim on M. Code unchanged (frozen). |
+| AE2-2 | MAJOR | CONFIRMED | M boards are one question set. Pooled distinct wins 10, losses 2. Robustness only, stated in EXPERIMENTS. |
+| AE2-3 | MAJOR (D2) / MINOR (E2) | CONFIRMED (E2 vs TEMP 2/9, -7, p=0.065 by `scripts/s13_b_extras.py`) | E2 Marginal; D2 Failed as implemented (extractor under-recall; NONE sentinel on 5/12). Extraction truncation column not surfaced: 2 E2 rows at the 1200 cap, recorded, not re-run. |
+| AE2-4 | MAJOR | CONFIRMED (0-call, `checks/s5-b-extras.json`) | Noise floor on A75: 4 flips, net 2; A82: 1 flip, net 1. TEMP A75 (+7) above noise; A82 (+4) barely. |
+| AE2-5 | MINOR | CONFIRMED | Judge off-by-one tolerance on gpt4_21adecb5 (A75 9/3 without it); a89d7624 judge vs blind disagreement. Both kept as judge-primary. |
+| AE2-6 | MINOR | CONFIRMED | Summary hygiene (extract_truncated not in trunc column). Not fixed (frozen code); recorded here. |
+| AE2-7 | NOTE | CONFIRMED | seen_in_smoke flagged in summary; denominators unchanged. |
+| AE2-8 | NOTE | REFUTED | Auditor read the working tree as the s11 branch; `git branch --show-current` is cursor/s13-reader-robustness-plan-exec-6f28. |
