@@ -1,0 +1,13 @@
+== DAY-B START 2026-11-27T00:04:02Z ledger day=2026-11-26 count=827
+== E2 debug8 00:04:02
+S13-E2 3d86fd0a correct=True abs=False real=3
+S13-E2 70b3e69b correct=True abs=False real=3
+S13-E2 a89d7624 correct=False abs=False real=3
+S13-E2 6456829e correct=True abs=False real=3
+S13-E2 26bdc477 correct=True abs=False real=3
+S13-E2 370a8ff4 correct=False abs=False real=3
+S13-E2 f4f1d8a4_abs correct=True abs=True real=2
+S13-E2 0a995998 correct=False abs=False real=3
+{
+}
+rc=0 {"day":"2026-11-27","count":23}

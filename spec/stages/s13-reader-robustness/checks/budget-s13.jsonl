@@ -431,3 +431,11 @@
 {"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "720133ac", "real_calls": 11, "partial": false, "ts": "2026-11-26T03:58:33.996169+00:00"}
 {"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "07741c45", "real_calls": 12, "partial": false, "ts": "2026-11-26T04:01:22.823694+00:00"}
 {"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "06878be2", "real_calls": 12, "partial": false, "ts": "2026-11-26T04:04:13.890780+00:00"}
+{"tag": "s13", "arm": "E2", "set": "debug8", "qid": "3d86fd0a", "real_calls": 3, "partial": false, "ts": "2026-11-27T00:04:11.982947+00:00"}
+{"tag": "s13", "arm": "E2", "set": "debug8", "qid": "70b3e69b", "real_calls": 3, "partial": false, "ts": "2026-11-27T00:04:25.051155+00:00"}
+{"tag": "s13", "arm": "E2", "set": "debug8", "qid": "a89d7624", "real_calls": 3, "partial": false, "ts": "2026-11-27T00:04:50.434159+00:00"}
+{"tag": "s13", "arm": "E2", "set": "debug8", "qid": "6456829e", "real_calls": 3, "partial": false, "ts": "2026-11-27T00:05:04.106759+00:00"}
+{"tag": "s13", "arm": "E2", "set": "debug8", "qid": "26bdc477", "real_calls": 3, "partial": false, "ts": "2026-11-27T00:05:17.916815+00:00"}
+{"tag": "s13", "arm": "E2", "set": "debug8", "qid": "370a8ff4", "real_calls": 3, "partial": false, "ts": "2026-11-27T00:05:31.987746+00:00"}
+{"tag": "s13", "arm": "E2", "set": "debug8", "qid": "f4f1d8a4_abs", "real_calls": 2, "partial": false, "ts": "2026-11-27T00:05:41.194535+00:00"}
+{"tag": "s13", "arm": "E2", "set": "debug8", "qid": "0a995998", "real_calls": 3, "partial": false, "ts": "2026-11-27T00:05:54.994589+00:00"}
