@@ -1,0 +1,14 @@
+{
+  "arch": "S13-D2",
+  "set": "deep_gold_a75",
+  "setting": "s",
+  "replay_only": true,
+  "real_calls": 139,
+  "fake": false,
+  "enable_reasoning": false,
+  "reasoning_max_tokens": null,
+  "reader": "nvidia/nemotron-3.5-super-vl:free",
+  "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "ts": "20261127_020146",
+  "tag": "s13"
+}

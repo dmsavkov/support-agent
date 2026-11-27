@@ -393,3 +393,47 @@ S13-E2 29f2956b correct=True abs=False real=3
 {
 }
 rc=0 {"day":"2026-11-27","count":632}
+2026-11-27 02:01:45.972 | INFO     | __main__:latest_rows:236 - CUR-RERUN m_union61_a75: using 20261127_000747 (60 rows)
+2026-11-27 02:01:45.973 | INFO     | __main__:latest_rows:236 - TEMP m_union61_a75: using 20261127_001710 (60 rows)
+2026-11-27 02:01:45.974 | INFO     | __main__:latest_rows:236 - E2 m_union61_a75: using 20261127_014051 (60 rows)
+# s13 m_union61_a75 summary (n=60, ALL-gold answerable n=42, selection-clean n=0)
+
+| arm | board | correct | wrong | OVER-ABS | ASM | _abs ok | OVER-ANS | med len/gold | parse_fail | trunc | >3x gold |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| CUR-RERUN | allgold | 24/42 | 18 | 3 | 0 | 0/0 | 0 | 1.00 | 0 | 0 | 11 |
+| CUR-RERUN | allgold_clean | 0/0 | 0 | 0 | 0 | 0/0 | 0 | - | 0 | 0 | 0 |
+| CUR-RERUN | all40 | 31/60 | 29 | 6 | 10 | 7/9 | 2 | 1.00 | 0 | 0 | 12 |
+| TEMP | allgold | 31/42 | 11 | 1 | 0 | 0/0 | 0 | 2.51 | 0 | 0 | 20 |
+| TEMP | allgold_clean | 0/0 | 0 | 0 | 0 | 0/0 | 0 | - | 0 | 0 | 0 |
+| TEMP | all40 | 39/60 | 21 | 5 | 10 | 8/9 | 2 | 2.39 | 0 | 0 | 23 |
+| E2 | allgold | 24/42 | 18 | 4 | 0 | 0/0 | 0 | 1.37 | 0 | 0 | 17 |
+| E2 | allgold_clean | 0/0 | 0 | 0 | 0 | 0/0 | 0 | - | 0 | 0 | 0 |
+| E2 | all40 | 33/60 | 27 | 10 | 9 | 9/9 | 1 | 1.43 | 0 | 0 | 21 |
+
+| arm | ALL-gold W/L (net) | sign p | clean W/L (net) | all-n W/L (net) | guard | inputs |
+|---|---|---:|---|---|---|---|
+| TEMP | 9/2 (+7) | 0.065 | 0/0 (+0) | 10/2 (+8) | ok | ok |
+| E2 | 5/5 (+0) | 1.000 | 0/0 (+0) | 7/5 (+2) | ok | ok |
+
+Winner: `{'winner': 'TEMP', 'status': 'WIN', 'ranked': ['TEMP', 'E2'], 'clean_claim_ok': False}`
+
+Per-type net delta (ALL-gold):
+- TEMP: {'multi-session': 1, 'single-session-preference': 1, 'knowledge-update': 1, 'single-session-user': 0, 'temporal-reasoning': 4, 'single-session-assistant': 0}
+- E2: {'multi-session': -3, 'single-session-preference': 0, 'knowledge-update': 1, 'single-session-user': 0, 'temporal-reasoning': 2, 'single-session-assistant': 0}
+
+== D2 deep_gold_a75 02:01:45
+S13-D2 720133ac correct=False abs=True real=11
+S13-D2 07741c45 correct=False abs=False real=12
+S13-D2 06878be2 correct=False abs=False real=12
+S13-D2 a89d7624 correct=False abs=False real=12
+S13-D2 gpt4_98f46fc6 correct=False abs=True real=11
+S13-D2 67e0d0f2 correct=True abs=False real=12
+S13-D2 32260d93 correct=False abs=True real=11
+S13-D2 e4e14d04 correct=False abs=True real=11
+S13-D2 ba61f0b9 correct=False abs=False real=12
+S13-D2 2788b940 correct=False abs=False real=12
+S13-D2 3a704032 correct=False abs=False real=12
+S13-D2 gpt4_21adecb5 correct=False abs=True real=11
+{
+}
+rc=0 {"day":"2026-11-27","count":771}

@@ -745,3 +745,15 @@
 {"tag": "s13", "arm": "E2", "set": "m_union61_a75", "qid": "gpt4_2d58bcd6", "real_calls": 3, "partial": false, "ts": "2026-11-27T02:01:17.126647+00:00"}
 {"tag": "s13", "arm": "E2", "set": "m_union61_a75", "qid": "18bc8abd", "real_calls": 3, "partial": false, "ts": "2026-11-27T02:01:31.409024+00:00"}
 {"tag": "s13", "arm": "E2", "set": "m_union61_a75", "qid": "29f2956b", "real_calls": 3, "partial": false, "ts": "2026-11-27T02:01:44.967513+00:00"}
+{"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "720133ac", "real_calls": 11, "partial": false, "ts": "2026-11-27T02:02:28.505652+00:00"}
+{"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "07741c45", "real_calls": 12, "partial": false, "ts": "2026-11-27T02:03:16.980239+00:00"}
+{"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "06878be2", "real_calls": 12, "partial": false, "ts": "2026-11-27T02:04:06.781703+00:00"}
+{"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "a89d7624", "real_calls": 12, "partial": false, "ts": "2026-11-27T02:04:59.221924+00:00"}
+{"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "gpt4_98f46fc6", "real_calls": 11, "partial": false, "ts": "2026-11-27T02:05:43.846322+00:00"}
+{"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "67e0d0f2", "real_calls": 12, "partial": false, "ts": "2026-11-27T02:06:32.166230+00:00"}
+{"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "32260d93", "real_calls": 11, "partial": false, "ts": "2026-11-27T02:07:17.144367+00:00"}
+{"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "e4e14d04", "real_calls": 11, "partial": false, "ts": "2026-11-27T02:08:01.530656+00:00"}
+{"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "ba61f0b9", "real_calls": 12, "partial": false, "ts": "2026-11-27T02:08:50.353711+00:00"}
+{"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "2788b940", "real_calls": 12, "partial": false, "ts": "2026-11-27T02:09:39.463624+00:00"}
+{"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "3a704032", "real_calls": 12, "partial": false, "ts": "2026-11-27T02:10:29.102351+00:00"}
+{"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "gpt4_21adecb5", "real_calls": 11, "partial": false, "ts": "2026-11-27T02:11:15.024044+00:00"}
