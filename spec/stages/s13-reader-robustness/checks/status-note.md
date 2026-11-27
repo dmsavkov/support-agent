@@ -12,7 +12,7 @@
 
 ## Next: Phase C1 on 2026-11-28 (after 00:00 UTC reset)
 - `checks/dayC-run.sh`: smoke3 and debug8 for both arms, then fresh40 scored (CUR-RERUN, TEMP), then summary `s6-c1`.
-- Projected spend: about 182. Ledger after C1: about 953 of 1000 (cap 900 applies to plan, not to reconciliation). Check the ledger before the run.
+- Projected spend: about 182 on 2026-11-28 (the ledger resets to 0 at 00:00 UTC, so 771 does not carry over). Check the ledger day and count before the run.
 - Not in C1: H1, S4, R5, R6. These are not implemented; each needs code, planted-bug tests, and a mechanics audit before any scored run. Phase D needs explicit approval.
 
 ## Open risks
