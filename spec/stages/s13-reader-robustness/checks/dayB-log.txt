@@ -327,3 +327,69 @@ Winner: `{'winner': 'TEMP', 'status': 'WIN', 'ranked': ['TEMP'], 'clean_claim_ok
 Per-type net delta (ALL-gold):
 - TEMP: {'multi-session': 0, 'knowledge-update': 0, 'single-session-user': 0, 'temporal-reasoning': 4, 'single-session-assistant': 0, 'single-session-preference': 0}
 
+== E2 m_union61_a75 01:40:51
+S13-E2 3d86fd0a correct=True abs=False real=3
+S13-E2 c8c3f81d correct=True abs=False real=3
+S13-E2 c5e8278d correct=True abs=False real=3
+S13-E2 70b3e69b correct=True abs=False real=3
+S13-E2 4c36ccef correct=True abs=False real=3
+S13-E2 8aef76bc correct=True abs=False real=3
+S13-E2 a89d7624 correct=False abs=False real=3
+S13-E2 06878be2 correct=False abs=False real=3
+S13-E2 6456829e correct=False abs=False real=3
+S13-E2 0a995998 correct=False abs=False real=3
+S13-E2 67e0d0f2 correct=True abs=False real=3
+S13-E2 77eafa52 correct=True abs=False real=3
+S13-E2 2788b940 correct=False abs=False real=3
+S13-E2 720133ac correct=True abs=False real=3
+S13-E2 bb7c3b45 correct=True abs=False real=3
+S13-E2 129d1232 correct=False abs=False real=3
+S13-E2 26bdc477 correct=True abs=False real=3
+S13-E2 07741c45 correct=False abs=False real=3
+S13-E2 ba61f0b9 correct=True abs=False real=3
+S13-E2 22d2cb42 correct=False abs=False real=3
+S13-E2 eace081b correct=True abs=False real=3
+S13-E2 ce6d2d27 correct=True abs=False real=3
+S13-E2 71315a70 correct=False abs=False real=3
+S13-E2 4b24c848 correct=True abs=False real=3
+S13-E2 370a8ff4 correct=False abs=False real=3
+S13-E2 gpt4_7de946e7 correct=True abs=False real=3
+S13-E2 gpt4_98f46fc6 correct=True abs=False real=3
+S13-E2 gpt4_65aabe59 correct=True abs=False real=3
+S13-E2 gpt4_1e4a8aeb correct=False abs=False real=3
+S13-E2 71017276 correct=True abs=False real=3
+S13-E2 gpt4_468eb063 correct=False abs=True real=2
+S13-E2 gpt4_9a159967 correct=False abs=False real=3
+S13-E2 f4f1d8a4_abs correct=True abs=True real=2
+S13-E2 2311e44b_abs correct=True abs=True real=2
+S13-E2 29f2956b_abs correct=True abs=True real=2
+S13-E2 6456829e_abs correct=True abs=False real=3
+S13-E2 bc8a6e93_abs correct=True abs=True real=2
+S13-E2 edced276_abs correct=True abs=True real=2
+S13-E2 2133c1b5_abs correct=True abs=True real=2
+S13-E2 c8090214_abs correct=True abs=True real=2
+S13-E2 3a704032 correct=False abs=False real=3
+S13-E2 ef9cf60a correct=True abs=False real=3
+S13-E2 982b5123 correct=False abs=False real=3
+S13-E2 gpt4_88806d6e correct=False abs=False real=3
+S13-E2 e4e14d04 correct=False abs=True real=2
+S13-E2 59524333 correct=True abs=False real=3
+S13-E2 gpt4_fe651585_abs correct=True abs=True real=2
+S13-E2 10e09553 correct=False abs=True real=2
+S13-E2 87f22b4a correct=False abs=True real=2
+S13-E2 gpt4_21adecb5 correct=True abs=False real=3
+llm nvidia/nemotron-3.5-super-vl:free APITimeoutError attempt=1/10; sleep 1s
+S13-E2 32260d93 correct=False abs=False real=3
+MISSING context 5d3d2817 in results/lme/A75__m_union61/20261121_224720 — skip (no retrieve)
+S13-E2 a3838d2b correct=False abs=True real=2
+S13-E2 5025383b correct=False abs=True real=2
+S13-E2 gpt4_a56e767c correct=False abs=True real=2
+S13-E2 c18a7dc8 correct=False abs=True real=2
+S13-E2 d6233ab6 correct=False abs=True real=2
+S13-E2 0100672e correct=False abs=True real=2
+S13-E2 gpt4_2d58bcd6 correct=False abs=False real=3
+S13-E2 18bc8abd correct=True abs=False real=3
+S13-E2 29f2956b correct=True abs=False real=3
+{
+}
+rc=0 {"day":"2026-11-27","count":632}
