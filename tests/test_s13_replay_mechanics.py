@@ -33,7 +33,7 @@ def test_arm_table_reasoning_only_reason_cue():
 
 def test_every_pack_set_has_own_pin():
     for name in replay.SET_FILES:
-        if name != "fresh40":  # fresh40 carries context_run per item
+        if name not in {"fresh40", "fresh_v1"}:  # fresh sets carry context_run per item
             assert name in replay.A72_PINS
 
 
