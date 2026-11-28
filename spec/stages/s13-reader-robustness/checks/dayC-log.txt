@@ -13,3 +13,15 @@ S13-TEMP a89d7624 correct=False abs=False real=2
 {
 }
 rc=0 {"day":"2026-11-28","count":12}
+== CUR-RERUN debug8 00:20:15
+S13-CUR-RERUN 3d86fd0a correct=True abs=False real=2
+S13-CUR-RERUN 70b3e69b correct=True abs=False real=2
+S13-CUR-RERUN a89d7624 correct=False abs=False real=2
+S13-CUR-RERUN 6456829e correct=True abs=False real=2
+S13-CUR-RERUN 26bdc477 correct=True abs=False real=2
+S13-CUR-RERUN 370a8ff4 correct=False abs=False real=2
+S13-CUR-RERUN f4f1d8a4_abs correct=True abs=True real=1
+S13-CUR-RERUN 0a995998 correct=False abs=False real=2
+{
+}
+rc=0 {"day":"2026-11-28","count":27}
