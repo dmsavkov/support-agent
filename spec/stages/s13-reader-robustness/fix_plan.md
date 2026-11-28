@@ -145,3 +145,16 @@ Smoke on deep-gold qids 720133ac / 07741c45 / 06878be2 (real: E2 8 calls, D2 23 
 5. *Blind rater* on discordant qids (any run's judge label differs from CUR-RERUN run 1 on the primary board or any of the six runs disagree with each other), all distinct answers shuffled with arm labels hidden; rater sees question, gold, answer only. Judge-primary stays the scored label; blind agreement is reported.
 **Budget (est., counted calls; cap 900 plan / 100 reserve; 202 used on 2026-11-28).** Pack build ~45-60; gates (smoke3 + debug8 on val40 packs) for the two new arms ~42; six scored arms 40 qids x ~2 = ~470. Total ~560-600 of ~698 left. Stop if the ledger passes 800.
 **Not done (brief):** no H1/S4/R5/R6, no E2/D2 fixes, no Phase D, no tuning, no merge.
+
+## audit-experiment-results r1 (fresh-v1, SC8) - verdict TRUSTWORTHY WITH CAVEATS; report `audits/2026-11-28-audit-experiment-results-fresh-v1.md`
+| ID | Sev | Status | Disposition |
+|---|---|---|---|
+| AF1-1 | MAJOR | CONFIRMED (0-call recount: blind nets 1/1; blind-adjusted `_abs` over-answer TEMP 1, TEMP-2 1) | Frozen verdict kept (NO); the note now says the NO is decided by the contested `80ec1f4f_abs` item, that blind labels give YES at rank level (p = 1.0), and that the judge, not the rule, scored "0". Verdict reworded to "not supported", not "worse". |
+| AF1-2 | MAJOR | CONFIRMED | Driver paragraph replaced: no component identifiable (rule 2 n/a); shared wins are wrong CUR answers, not abstentions; abstention clause, recency line and a neutral-rewording control remain untested. |
+| AF1-3 | MINOR | CONFIRMED | "Supports" wording softened to "consistent with ... not distinguishable from zero". |
+| AF1-4 | MINOR | CONFIRMED | Noise floor restated as at least 1-2 rows from one replicate pair, judge variance excluded; the heuristic's laxness stated; same-day drift caveat added. |
+| AF1-5 | MINOR | CONFIRMED for `a2f3aa27` (soft refusal in TEMP and TEMP-2); REFUTED for `1cea1afa` (correct answer with a caveat) | Over-abstention reported as 3/1 strict and 4/2 counting the soft refusal. Accuracy unaffected. |
+| AF1-6 | MINOR | CONFIRMED | Blind rater process recorded: a generalPurpose subagent was given only `checks/fresh-v1-blind-items.json` (id, question, gold, answer; shuffled, no arm, qid or judge label) with written criteria and told not to open any other file; the key was written by the same script but not referenced in its prompt. Isolation cannot be proven from outside. Concordant rows were not rated; answer style leaks the arm family. |
+| AF1-7 | MINOR | CONFIRMED | Median length ratio and answers > 3x gold added to the note (CUR 7, TEMP 22). |
+| AF1-8 | MINOR | CONFIRMED, resolved | SC8 commit 0eb5f5c (10:42) precedes the pack run (10:42:57, git sha 296e809). `git diff bb08ac9 296e809 -- lme/` has no retrieval or embedding file; pipeline/write/data/llm changes are additive or opt-in. |
+| AF1-9 | NOTE | CONFIRMED | `fresh_v1` contains the twin pair `80ec1f4f`/`80ec1f4f_abs` (guard checks bans, not twins inside a set): effective n about 39. Disclosed in the note. |
