@@ -1,0 +1,16 @@
+{
+  "n": 3,
+  "n_correct": 2,
+  "n_abstained": 0,
+  "accuracy": 0.6666666666666666,
+  "real_calls": 6,
+  "parse_fail": 0,
+  "truncated_length": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-TEMP",
+  "set": "smoke3",
+  "reasoning_max_tokens": null
+}

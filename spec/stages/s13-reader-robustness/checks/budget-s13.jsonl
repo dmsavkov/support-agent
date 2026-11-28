@@ -760,3 +760,6 @@
 {"tag": "s13", "arm": "CUR-RERUN", "set": "smoke3", "qid": "3d86fd0a", "real_calls": 2, "partial": false, "ts": "2026-11-28T00:19:25.840609+00:00"}
 {"tag": "s13", "arm": "CUR-RERUN", "set": "smoke3", "qid": "70b3e69b", "real_calls": 2, "partial": false, "ts": "2026-11-28T00:19:34.367722+00:00"}
 {"tag": "s13", "arm": "CUR-RERUN", "set": "smoke3", "qid": "a89d7624", "real_calls": 2, "partial": false, "ts": "2026-11-28T00:19:45.269230+00:00"}
+{"tag": "s13", "arm": "TEMP", "set": "smoke3", "qid": "3d86fd0a", "real_calls": 2, "partial": false, "ts": "2026-11-28T00:19:52.494605+00:00"}
+{"tag": "s13", "arm": "TEMP", "set": "smoke3", "qid": "70b3e69b", "real_calls": 2, "partial": false, "ts": "2026-11-28T00:20:02.070769+00:00"}
+{"tag": "s13", "arm": "TEMP", "set": "smoke3", "qid": "a89d7624", "real_calls": 2, "partial": false, "ts": "2026-11-28T00:20:15.295744+00:00"}

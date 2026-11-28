@@ -6,3 +6,10 @@ S13-CUR-RERUN a89d7624 correct=False abs=False real=2
 {
 }
 rc=0 {"day":"2026-11-28","count":6}
+== TEMP smoke3 00:19:46
+S13-TEMP 3d86fd0a correct=True abs=False real=2
+S13-TEMP 70b3e69b correct=True abs=False real=2
+S13-TEMP a89d7624 correct=False abs=False real=2
+{
+}
+rc=0 {"day":"2026-11-28","count":12}
