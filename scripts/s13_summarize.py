@@ -33,7 +33,7 @@ M_SETS = {"m_union61": "A72", "m_union61_a75": "A75", "m_union61_a82": "A82", "d
 PARENT = {"deep_gold_a75": "m_union61_a75"}
 SET_FILES = {"m_union61": ROOT / "sets/m_union61.json", "m_union61_a75": ROOT / "sets/m_union61.json",
              "m_union61_a82": ROOT / "sets/m_union61.json", "deep_gold_a75": STAGE / "artifacts/deep_gold_a75.json", "val40": ROOT / "sets/val40.json", "smoke3": ROOT / "sets/smoke3.json",
-             "debug8": ROOT / "sets/debug8.json", "fresh40": STAGE / "artifacts/fresh40.json"}
+             "debug8": ROOT / "sets/debug8.json", "fresh40": STAGE / "artifacts/fresh40.json", "fresh_v1": STAGE / "artifacts/fresh_v1.json"}
 HARD30 = ROOT / "sets/lme-hard30.json"
 MINI = ROOT / "spec/stages/s12-reader-fix/artifacts/mini-set.json"
 BASELINE = "CUR-RERUN"
@@ -166,7 +166,13 @@ def selection_overlap(qids: list[str], set_name: str = "val40") -> list[str]:
     return sorted(set(qids) & banned)
 
 
+FRESH_V1_PACK_FILE = STAGE / "artifacts/fresh_v1-gold-pack-status.jsonl"
+
+
 def load_pack(set_name: str) -> dict[str, str]:
+    if set_name == "fresh_v1":
+        return {r["qid"]: r["gold_pack_status"]
+                for r in map(json.loads, FRESH_V1_PACK_FILE.read_text(encoding="utf-8").splitlines())}
     if set_name in M_SETS:
         arch = M_SETS[set_name]
         return {r["qid"]: r["gold_pack_status"]
