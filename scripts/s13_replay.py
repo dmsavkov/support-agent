@@ -582,6 +582,11 @@ def main() -> None:
     if args.set == "fresh40" and not args.allow_fresh40:
         raise SystemExit("fresh40 is the frozen Phase C screen set; pass --allow-fresh40 only in Phase C")
     items = _load_set(args.set)
+    # Any set named fresh* is a confirmation claim: it must be disjoint from every development set (leak guard).
+    if args.set.startswith("fresh"):
+        from lme.leak_guard import assert_disjoint
+
+        assert_disjoint([it["qid"] for it in items], args.set)
     # smoke3 items from mini use partb smoke3 ids when set=smoke3 — use set file
     run_arm(args.arm, args.set, items, fake=args.fake, dry_run=args.dry_run, limit=args.limit)
 

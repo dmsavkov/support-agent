@@ -122,3 +122,8 @@ Smoke on deep-gold qids 720133ac / 07741c45 / 06878be2 (real: E2 8 calls, D2 23 
 - fresh40 is a subset of the s12 pool120 development set (40/40 qids scored by S12-TEMP). The "selection-clean" test used only hard30, mini, val40 and held-out 110, and missed this. C1 is a replication (39/40 vs 36/40, +3, 3/0), not an independent confirmation; s12 on the same qids gave +4 (4/0).
 - Consequence: fresh40 can't confirm TEMP. Screens of new methods (H1, S4, R5, R6) on fresh40 would be unseen only for those new arms; the TEMP and CUR comparison would still be contaminated for TEMP. Needs a replacement fresh set outside pool120 and all M/val/hard/held-out sets, with saved packs available (see audit report). Decision for the user.
 - Audit report: `audits/2026-11-28-audit-experiment-results-c1-validity.md`. Bundle caveat: TEMP differs from CUR in four ways (scratchpad, temporal wording, abstention rule, recency line); cause not isolated.
+
+## SPEC-CHANGE SC7 (2026-11-28, close-out): leak guard
+- `lme/leak_guard.py`, `scripts/s13_leak_guard.py`, `tests/test_s13_leak_guard.py` added. `scripts/s13_replay.py` main() now calls `assert_disjoint` for any `--set fresh*` before scoring. Scoring code paths are unchanged; the only behavioural effect is that `--set fresh40` is refused (C1 ran before this change, results stay valid as a replication).
+- Reason: AC1-1 (fresh40 inside pool120). The earlier selection-clean test omitted pool120 and union61.
+- fresh-N result (0 calls): 0 questions pass the guard and have a saved pack, so no set was built (brief: stop if N < 25). See `checks/fresh-n-report.json`.
