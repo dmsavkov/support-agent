@@ -32,6 +32,8 @@ from lme.prompts import (  # noqa: E402
     INSTR_DIRECT_V1,
     INSTR_SCRATCH_SOFT_V1,
     INSTR_TEMPORAL_NOABS_V1,
+    INSTR_SCRATCH_ONLY_V1,
+    INSTR_TEMP_WORDS_ONLY_V1,
     READER_USER_TEMPLATE_V1,
     SYSTEM_READER_V1,
     instructions_for,
@@ -66,6 +68,7 @@ SET_FILES = {
     "debug8": ROOT / "sets/debug8.json",
     "val40": ROOT / "sets/val40.json",
     "fresh40": STAGE / "artifacts/fresh40.json",
+    "fresh_v1": STAGE / "artifacts/fresh_v1.json",
     "m_union61": ROOT / "sets/m_union61.json",
     "m_union61_a75": ROOT / "sets/m_union61.json",
     "m_union61_a82": ROOT / "sets/m_union61.json",
@@ -88,6 +91,12 @@ ARMS: dict[str, dict[str, Any]] = {
     # Phase A — CUR-RERUN is a fresh direct read (not saved-answer reuse).
     "CUR-RERUN": {"mode": "instr", "instr": INSTR_DIRECT_V1, "prompt": "direct", "reasoning": False},
     "TEMP": {"mode": "instr", "instr": INSTR_TEMPORAL_NOABS_V1, "prompt": "temp_noabs", "reasoning": False},
+    # fresh-v1 ablation (SC8) and replicate runs. "-2" arms repeat the same spec on the same packs to measure reader noise;
+    # they need their own names because the summariser and output dirs key on the arm name.
+    "CUR-RERUN-2": {"mode": "instr", "instr": INSTR_DIRECT_V1, "prompt": "direct", "reasoning": False},
+    "TEMP-2": {"mode": "instr", "instr": INSTR_TEMPORAL_NOABS_V1, "prompt": "temp_noabs", "reasoning": False},
+    "SCRATCH-ONLY": {"mode": "instr", "instr": INSTR_SCRATCH_ONLY_V1, "prompt": "scratch_only", "reasoning": False},
+    "TEMP-WORDS-ONLY": {"mode": "instr", "instr": INSTR_TEMP_WORDS_ONLY_V1, "prompt": "temp_words_only", "reasoning": False},
     "SCRATCH-SOFT": {"mode": "instr", "instr": INSTR_SCRATCH_SOFT_V1, "prompt": "scratch_soft", "reasoning": False},
     "REASON-CUE": {"mode": "instr", "instr": INSTR_ABS_SOFT_V1, "prompt": "abs_soft", "reasoning": True},
     "CON": {"mode": "instr", "instr": INSTR_CON_NOABS_V1, "prompt": "con_noabs", "reasoning": False},

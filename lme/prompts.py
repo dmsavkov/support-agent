@@ -193,6 +193,23 @@ INSTR_SCRATCH_SOFT_V1 = (
     "EVIDENCE: <comma-separated record ids or none>"
 )
 
+# s13 fresh-v1 ablation: both arms are exact derivations of INSTR_TEMPORAL_NOABS_V1 so the abstention clause and the
+# EVIDENCE line stay identical; only the temporal wording (W) or the scratchpad (S) is removed.
+_TEMP_WORDING = (
+    "The memory may include ISO date headers and in-text relative phrases. "
+    "The current question date is restated at the end. "
+)
+_TEMP_SCRATCH = "List the relevant dated events and compute any time differences in REASONING, then write ANSWER. "
+assert INSTR_TEMPORAL_NOABS_V1.startswith(_TEMP_WORDING + _TEMP_SCRATCH)
+# S only: scratchpad kept, every date/time instruction removed.
+INSTR_SCRATCH_ONLY_V1 = INSTR_TEMPORAL_NOABS_V1.replace(
+    _TEMP_WORDING + _TEMP_SCRATCH, "List the relevant facts from the records in REASONING, then write ANSWER. "
+).replace("REASONING: <dated events and arithmetic>", "REASONING: <relevant facts>")
+# W only: temporal wording kept, no REASONING field.
+INSTR_TEMP_WORDS_ONLY_V1 = INSTR_TEMPORAL_NOABS_V1.replace(
+    _TEMP_SCRATCH, "Use the dates and compute any time differences, then write ANSWER. "
+).replace("REASONING: <dated events and arithmetic>\n", "")
+
 INSTR_COT_V1 = INSTR_DIRECT_V1.replace(
     "Reply in this format:",
     "First think step by step about the relevant records and dates. Then reply in this format:",

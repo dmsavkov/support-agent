@@ -1,0 +1,33 @@
+{
+ "n": 40,
+ "seed": 20261128,
+ "pool_pass_guard": 218,
+ "pool_type_mix": {
+  "knowledge-update": 33,
+  "multi-session": 55,
+  "single-session-assistant": 25,
+  "single-session-preference": 14,
+  "single-session-user": 34,
+  "temporal-reasoning": 57
+ },
+ "allocation": {
+  "knowledge-update": 6,
+  "multi-session": 10,
+  "single-session-assistant": 5,
+  "single-session-preference": 3,
+  "single-session-user": 6,
+  "temporal-reasoning": 10
+ },
+ "type_mix": {
+  "knowledge-update": 6,
+  "multi-session": 10,
+  "single-session-assistant": 5,
+  "single-session-preference": 3,
+  "single-session-user": 6,
+  "temporal-reasoning": 10
+ },
+ "n_abs": 4,
+ "qids_sha256": "5000a5ee1c107f799fb8408c634b103bada74425c495cb42e4472a314a446cd3",
+ "pack_calls_estimate": 45,
+ "heldout110_overlap": 0
+}
