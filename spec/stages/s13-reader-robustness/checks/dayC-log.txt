@@ -81,3 +81,47 @@ S13-CUR-RERUN 8fb83627 correct=True abs=False real=2
 {
 }
 rc=0 {"day":"2026-11-28","count":122}
+== TEMP fresh40 00:28:35
+S13-TEMP 00ca467f correct=True abs=False real=2
+S13-TEMP 06db6396 correct=True abs=False real=2
+S13-TEMP 07741c44 correct=True abs=False real=2
+S13-TEMP 07b6f563 correct=True abs=False real=2
+S13-TEMP 0a34ad58 correct=True abs=False real=2
+S13-TEMP 0db4c65d correct=True abs=False real=2
+S13-TEMP 1192316e correct=True abs=False real=2
+S13-TEMP 1568498a correct=True abs=False real=2
+S13-TEMP 16c90bf4 correct=True abs=False real=2
+S13-TEMP 18dcd5a5 correct=True abs=False real=2
+S13-TEMP 2311e44b correct=True abs=False real=2
+S13-TEMP 2bf43736 correct=True abs=False real=2
+S13-TEMP 2c63a862 correct=True abs=False real=2
+S13-TEMP 3b6f954b correct=True abs=False real=2
+S13-TEMP 3e321797 correct=True abs=False real=2
+S13-TEMP 3fdac837 correct=True abs=False real=2
+S13-TEMP 4100d0a0 correct=True abs=False real=2
+S13-TEMP 42ec0761 correct=True abs=False real=2
+S13-TEMP 4baee567 correct=True abs=False real=2
+S13-TEMP 4f54b7c9 correct=True abs=False real=2
+S13-TEMP 51b23612 correct=True abs=False real=2
+S13-TEMP 54026fce correct=False abs=False real=2
+S13-TEMP 561fabcd correct=True abs=False real=2
+S13-TEMP 5831f84d correct=True abs=False real=2
+S13-TEMP 5a4f22c0 correct=True abs=False real=2
+S13-TEMP 5e1b23de correct=True abs=False real=2
+S13-TEMP 603deb26 correct=True abs=False real=2
+S13-TEMP 60d45044 correct=True abs=False real=2
+S13-TEMP 6ae235be correct=True abs=False real=2
+S13-TEMP 6c49646a correct=True abs=False real=2
+S13-TEMP 6cb6f249 correct=True abs=False real=2
+S13-TEMP 72e3ee87 correct=True abs=False real=2
+S13-TEMP 7e00a6cb correct=True abs=False real=2
+S13-TEMP 8464fc84 correct=True abs=False real=2
+S13-TEMP 853b0a1d correct=True abs=False real=2
+S13-TEMP 85fa3a3f correct=True abs=False real=2
+S13-TEMP 8752c811 correct=True abs=False real=2
+S13-TEMP 89941a93 correct=True abs=False real=2
+S13-TEMP 8cf4d046 correct=True abs=False real=2
+S13-TEMP 8fb83627 correct=True abs=False real=2
+{
+}
+rc=0 {"day":"2026-11-28","count":202}
