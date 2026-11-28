@@ -757,3 +757,6 @@
 {"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "2788b940", "real_calls": 12, "partial": false, "ts": "2026-11-27T02:09:39.463624+00:00"}
 {"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "3a704032", "real_calls": 12, "partial": false, "ts": "2026-11-27T02:10:29.102351+00:00"}
 {"tag": "s13", "arm": "D2", "set": "deep_gold_a75", "qid": "gpt4_21adecb5", "real_calls": 11, "partial": false, "ts": "2026-11-27T02:11:15.024044+00:00"}
+{"tag": "s13", "arm": "CUR-RERUN", "set": "smoke3", "qid": "3d86fd0a", "real_calls": 2, "partial": false, "ts": "2026-11-28T00:19:25.840609+00:00"}
+{"tag": "s13", "arm": "CUR-RERUN", "set": "smoke3", "qid": "70b3e69b", "real_calls": 2, "partial": false, "ts": "2026-11-28T00:19:34.367722+00:00"}
+{"tag": "s13", "arm": "CUR-RERUN", "set": "smoke3", "qid": "a89d7624", "real_calls": 2, "partial": false, "ts": "2026-11-28T00:19:45.269230+00:00"}

@@ -1,0 +1,8 @@
+== DAY-C START 2026-11-28T00:19:19Z ledger day=2026-11-27 count=771
+== CUR-RERUN smoke3 00:19:19
+S13-CUR-RERUN 3d86fd0a correct=True abs=False real=2
+S13-CUR-RERUN 70b3e69b correct=True abs=False real=2
+S13-CUR-RERUN a89d7624 correct=False abs=False real=2
+{
+}
+rc=0 {"day":"2026-11-28","count":6}
