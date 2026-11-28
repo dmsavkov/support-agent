@@ -45,7 +45,8 @@ def allocate(counts: dict[str, int], n: int) -> dict[str, int]:
 
 def main() -> None:
     full = lg.load_qids(ROOT / "sets/full500.json")
-    bans = lg.ban_sets()
+    # fresh_v1 is itself on the ban list after retirement; the draw must not exclude its own qids.
+    bans = {k: v for k, v in lg.ban_sets().items() if k != "fresh_v1"}
     passing = sorted(q for q in full if not lg.overlaps([q], bans)["exact"] and not lg.overlaps([q], bans)["twin"])
     data = json.loads((ROOT / "data/longmemeval_s_cleaned.json").read_text(encoding="utf-8"))
     qtype = {r["question_id"]: r["question_type"] for r in data}
@@ -58,7 +59,7 @@ def main() -> None:
     for t in sorted(by_type):
         chosen += rng.sample(by_type[t], alloc[t])
     chosen.sort()
-    lg.assert_disjoint(chosen, "fresh_v1")
+    lg.assert_disjoint(chosen, "fresh_v1", bans)
     assert len(chosen) == N and len(set(chosen)) == N
     QIDS_OUT.write_text(json.dumps(chosen, indent=1) + "\n", encoding="utf-8")
     sha = hashlib.sha256(QIDS_OUT.read_bytes()).hexdigest()

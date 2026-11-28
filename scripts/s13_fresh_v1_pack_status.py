@@ -26,7 +26,8 @@ RUN = "results/lme/A72/20261128_104257"  # full 40-qid pack build (canary 202611
 
 def main() -> None:
     qids = json.loads((ART / "fresh_v1_qids.json").read_text(encoding="utf-8"))
-    lg.assert_disjoint(qids, "fresh_v1")
+    # fresh_v1 is on the ban list after retirement; check against the development sets only.
+    lg.assert_disjoint(qids, "fresh_v1", {k: v for k, v in lg.ban_sets().items() if k != "fresh_v1"})
     data = json.loads((ROOT / "data/longmemeval_s_cleaned.json").read_text(encoding="utf-8"))
     by_qid = {r["question_id"]: r for r in data}
     preds = {}

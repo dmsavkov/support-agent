@@ -1,5 +1,5 @@
 """Leak guard: an eval set claimed as fresh must be disjoint, by question ID, from every set that
-fed development or selection (pool120, hard30, mini, val40, union61) and from the held-out 110.
+fed development or selection (pool120, hard30, mini, val40, union61, fresh_v1 once retired) and from the held-out 110.
 
 Why this exists: s13 C1 used a "fresh40" set that was a subset of s12 pool120, the set on which
 TEMP had been selected. The earlier check excluded only hard30/mini/val40/held-out and missed it.
@@ -24,8 +24,10 @@ ROOT = Path(__file__).resolve().parents[1]
 MINI = ROOT / "spec/stages/s12-reader-fix/artifacts/mini-set.json"
 FRESH40 = ROOT / "spec/stages/s13-reader-robustness/artifacts/fresh40.json"
 DEEP_GOLD = ROOT / "spec/stages/s13-reader-robustness/artifacts/deep_gold_a75.json"
+# fresh_v1 (s13 close-out, SC8) was used once for confirmation and is retired here: it is development data from now on.
+FRESH_V1 = ROOT / "spec/stages/s13-reader-robustness/artifacts/fresh_v1_qids.json"
 
-BAN_NAMES = ("pool120", "hard30", "mini", "val40", "union61", "heldout110")
+BAN_NAMES = ("pool120", "hard30", "mini", "val40", "union61", "heldout110", "fresh_v1")
 
 
 def base_id(qid: str) -> str:
@@ -52,6 +54,7 @@ def ban_sets(root: Path = ROOT) -> dict[str, set[str]]:
         "val40": val40,
         "union61": set(load_qids(sets_dir / "m_union61.json")),
         "heldout110": confirm150 - val40,
+        "fresh_v1": set(load_qids(root / FRESH_V1.relative_to(ROOT))),
     }
 
 
@@ -68,6 +71,7 @@ def known_sets(root: Path = ROOT) -> dict[str, Path]:
         "union61": sets_dir / "m_union61.json",
         "deep_gold_a75": root / DEEP_GOLD.relative_to(ROOT),
         "fresh40": root / FRESH40.relative_to(ROOT),
+        "fresh_v1": root / FRESH_V1.relative_to(ROOT),
     }
 
 

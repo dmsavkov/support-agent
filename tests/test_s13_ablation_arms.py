@@ -58,13 +58,16 @@ def test_arms_registered_and_replicates_share_spec():
     assert arms["SCRATCH-ONLY"]["instr"] != arms["TEMP"]["instr"] != arms["TEMP-WORDS-ONLY"]["instr"]
 
 
-def test_fresh_v1_qids_are_frozen_and_clean():
+def test_fresh_v1_qids_are_frozen_clean_and_retired():
     import hashlib
 
-    from lme.leak_guard import assert_disjoint
+    from lme.leak_guard import assert_disjoint, ban_sets, overlaps
 
     path = ROOT / "spec/stages/s13-reader-robustness/artifacts/fresh_v1_qids.json"
     assert hashlib.sha256(path.read_bytes()).hexdigest() == "5000a5ee1c107f799fb8408c634b103bada74425c495cb42e4472a314a446cd3"
     qids = json.loads(path.read_text())
     assert len(qids) == 40
-    assert_disjoint(qids, "fresh_v1")
+    dev = {k: v for k, v in ban_sets().items() if k != "fresh_v1"}
+    assert_disjoint(qids, "fresh_v1", dev)
+    # Retired: any later set that reuses a fresh_v1 qid must be refused.
+    assert overlaps(qids[:3], ban_sets())["exact"]["fresh_v1"] == qids[:3]

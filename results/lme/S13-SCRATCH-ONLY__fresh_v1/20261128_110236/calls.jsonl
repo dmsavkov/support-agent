@@ -1,0 +1,80 @@
+{"role": "read", "qid": "078150f1", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:02:39.076774+00:00"}
+{"role": "judge", "qid": "078150f1", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:02:43.378133+00:00"}
+{"role": "read", "qid": "08e075c7", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:02:48.808720+00:00"}
+{"role": "judge", "qid": "08e075c7", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:02:52.766695+00:00"}
+{"role": "read", "qid": "09ba9854_abs", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:03:00.245206+00:00"}
+{"role": "judge", "qid": "09ba9854_abs", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:03:04.217828+00:00"}
+{"role": "read", "qid": "19b5f2b3", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:03:08.990026+00:00"}
+{"role": "judge", "qid": "19b5f2b3", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:03:12.922998+00:00"}
+{"role": "read", "qid": "1cea1afa", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:03:18.646362+00:00"}
+{"role": "judge", "qid": "1cea1afa", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:03:22.996697+00:00"}
+{"role": "read", "qid": "1de5cff2", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:03:27.911116+00:00"}
+{"role": "judge", "qid": "1de5cff2", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:03:31.862273+00:00"}
+{"role": "read", "qid": "37d43f65", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:03:36.962095+00:00"}
+{"role": "judge", "qid": "37d43f65", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:03:40.939523+00:00"}
+{"role": "read", "qid": "488d3006", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:03:46.991934+00:00"}
+{"role": "judge", "qid": "488d3006", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:03:51.369878+00:00"}
+{"role": "read", "qid": "4bc144e2", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:03:56.258673+00:00"}
+{"role": "judge", "qid": "4bc144e2", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:04:00.208089+00:00"}
+{"role": "read", "qid": "57f827a0", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:04:05.956610+00:00"}
+{"role": "judge", "qid": "57f827a0", "model": "rule:abstention", "retrieve": false, "ts": "2026-11-28T11:04:05.956696+00:00"}
+{"role": "read", "qid": "58470ed2", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:04:11.645352+00:00"}
+{"role": "judge", "qid": "58470ed2", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:04:20.155713+00:00"}
+{"role": "read", "qid": "58ef2f1c", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:04:25.103986+00:00"}
+{"role": "judge", "qid": "58ef2f1c", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:04:29.106112+00:00"}
+{"role": "read", "qid": "6613b389", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:04:34.014283+00:00"}
+{"role": "judge", "qid": "6613b389", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:04:37.991420+00:00"}
+{"role": "read", "qid": "66f24dbb", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:04:42.854066+00:00"}
+{"role": "judge", "qid": "66f24dbb", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:04:47.170215+00:00"}
+{"role": "read", "qid": "80ec1f4f", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:04:52.116587+00:00"}
+{"role": "judge", "qid": "80ec1f4f", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:04:56.360396+00:00"}
+{"role": "read", "qid": "80ec1f4f_abs", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:05:01.661597+00:00"}
+{"role": "judge", "qid": "80ec1f4f_abs", "model": "rule:abstention", "retrieve": false, "ts": "2026-11-28T11:05:01.661675+00:00"}
+{"role": "read", "qid": "8979f9ec", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:05:06.628790+00:00"}
+{"role": "judge", "qid": "8979f9ec", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:05:14.375333+00:00"}
+{"role": "read", "qid": "8e91e7d9", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:05:19.646925+00:00"}
+{"role": "judge", "qid": "8e91e7d9", "model": "rule:abstention", "retrieve": false, "ts": "2026-11-28T11:05:19.650234+00:00"}
+{"role": "read", "qid": "8e9d538c", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:05:25.671922+00:00"}
+{"role": "judge", "qid": "8e9d538c", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:05:29.652765+00:00"}
+{"role": "read", "qid": "9a707b82", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:05:34.696172+00:00"}
+{"role": "judge", "qid": "9a707b82", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:05:38.909780+00:00"}
+{"role": "read", "qid": "a1eacc2a", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:05:45.494915+00:00"}
+{"role": "judge", "qid": "a1eacc2a", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:05:49.456195+00:00"}
+{"role": "read", "qid": "a2f3aa27", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:05:56.457491+00:00"}
+{"role": "judge", "qid": "a2f3aa27", "model": "rule:abstention", "retrieve": false, "ts": "2026-11-28T11:05:56.457574+00:00"}
+{"role": "read", "qid": "b0479f84", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:06:04.711313+00:00"}
+{"role": "judge", "qid": "b0479f84", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:06:09.083255+00:00"}
+{"role": "read", "qid": "b759caee", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:06:14.580391+00:00"}
+{"role": "judge", "qid": "b759caee", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:06:19.101838+00:00"}
+{"role": "read", "qid": "ba358f49_abs", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:06:24.380235+00:00"}
+{"role": "judge", "qid": "ba358f49_abs", "model": "rule:abstention", "retrieve": false, "ts": "2026-11-28T11:06:24.380312+00:00"}
+{"role": "read", "qid": "c7dc5443", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:06:30.157411+00:00"}
+{"role": "judge", "qid": "c7dc5443", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:06:36.100123+00:00"}
+{"role": "read", "qid": "caf03d32", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:06:47.849192+00:00"}
+{"role": "judge", "qid": "caf03d32", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:06:52.667363+00:00"}
+{"role": "read", "qid": "ccb36322", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:06:57.807195+00:00"}
+{"role": "judge", "qid": "ccb36322", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:07:01.776477+00:00"}
+{"role": "read", "qid": "d7c942c3", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:07:06.522726+00:00"}
+{"role": "judge", "qid": "d7c942c3", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:07:10.487564+00:00"}
+{"role": "read", "qid": "d851d5ba", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:07:16.041795+00:00"}
+{"role": "judge", "qid": "d851d5ba", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:07:21.424427+00:00"}
+{"role": "read", "qid": "e5ba910e_abs", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:07:26.884374+00:00"}
+{"role": "judge", "qid": "e5ba910e_abs", "model": "rule:abstention", "retrieve": false, "ts": "2026-11-28T11:07:26.884766+00:00"}
+{"role": "read", "qid": "e9327a54", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:07:32.157226+00:00"}
+{"role": "judge", "qid": "e9327a54", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:07:37.069891+00:00"}
+{"role": "read", "qid": "gpt4_1916e0ea", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:07:42.572497+00:00"}
+{"role": "judge", "qid": "gpt4_1916e0ea", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:07:48.381046+00:00"}
+{"role": "read", "qid": "gpt4_2f56ae70", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:07:53.183791+00:00"}
+{"role": "judge", "qid": "gpt4_2f56ae70", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:07:58.000898+00:00"}
+{"role": "read", "qid": "gpt4_7abb270c", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:08:03.898512+00:00"}
+{"role": "judge", "qid": "gpt4_7abb270c", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:08:07.940267+00:00"}
+{"role": "read", "qid": "gpt4_7ddcf75f", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:08:13.299008+00:00"}
+{"role": "judge", "qid": "gpt4_7ddcf75f", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:08:18.671615+00:00"}
+{"role": "read", "qid": "gpt4_d31cdae3", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:08:23.915872+00:00"}
+{"role": "judge", "qid": "gpt4_d31cdae3", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:08:27.855194+00:00"}
+{"role": "read", "qid": "gpt4_d9af6064", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:08:32.690650+00:00"}
+{"role": "judge", "qid": "gpt4_d9af6064", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:08:37.394629+00:00"}
+{"role": "read", "qid": "gpt4_e072b769", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:08:42.474322+00:00"}
+{"role": "judge", "qid": "gpt4_e072b769", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:08:46.581192+00:00"}
+{"role": "read", "qid": "gpt4_e414231f", "model": "nvidia/nemotron-3.5-super-vl:free", "real": true, "retrieve": false, "ts": "2026-11-28T11:08:53.534113+00:00"}
+{"role": "judge", "qid": "gpt4_e414231f", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "retrieve": false, "ts": "2026-11-28T11:08:57.747905+00:00"}

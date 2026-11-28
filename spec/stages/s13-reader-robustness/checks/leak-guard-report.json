@@ -5,7 +5,8 @@
   "mini": 29,
   "val40": 40,
   "union61": 61,
-  "heldout110": 110
+  "heldout110": 110,
+  "fresh_v1": 40
  },
  "sets": {
   "smoke3": {
@@ -931,6 +932,57 @@
      "89941a93",
      "8cf4d046",
      "8fb83627"
+    ]
+   }
+  },
+  "fresh_v1": {
+   "n": 40,
+   "exact": {
+    "fresh_v1": 40
+   },
+   "twin": {},
+   "exact_ids": {
+    "fresh_v1": [
+     "078150f1",
+     "08e075c7",
+     "09ba9854_abs",
+     "19b5f2b3",
+     "1cea1afa",
+     "1de5cff2",
+     "37d43f65",
+     "488d3006",
+     "4bc144e2",
+     "57f827a0",
+     "58470ed2",
+     "58ef2f1c",
+     "6613b389",
+     "66f24dbb",
+     "80ec1f4f",
+     "80ec1f4f_abs",
+     "8979f9ec",
+     "8e91e7d9",
+     "8e9d538c",
+     "9a707b82",
+     "a1eacc2a",
+     "a2f3aa27",
+     "b0479f84",
+     "b759caee",
+     "ba358f49_abs",
+     "c7dc5443",
+     "caf03d32",
+     "ccb36322",
+     "d7c942c3",
+     "d851d5ba",
+     "e5ba910e_abs",
+     "e9327a54",
+     "gpt4_1916e0ea",
+     "gpt4_2f56ae70",
+     "gpt4_7abb270c",
+     "gpt4_7ddcf75f",
+     "gpt4_d31cdae3",
+     "gpt4_d9af6064",
+     "gpt4_e072b769",
+     "gpt4_e414231f"
     ]
    }
   }

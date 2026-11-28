@@ -1,0 +1,16 @@
+{
+  "n": 40,
+  "n_correct": 30,
+  "n_abstained": 8,
+  "accuracy": 0.75,
+  "real_calls": 72,
+  "parse_fail": 0,
+  "truncated_length": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-CUR-RERUN",
+  "set": "fresh_v1",
+  "reasoning_max_tokens": null
+}

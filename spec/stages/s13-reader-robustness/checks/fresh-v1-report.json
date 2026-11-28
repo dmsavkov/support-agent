@@ -1,0 +1,339 @@
+{
+ "set": "fresh_v1",
+ "n": 40,
+ "n_primary": 32,
+ "pack_status": {
+  "ALL": 35,
+  "PARTIAL": 5,
+  "ABSENT": 0
+ },
+ "run_dirs": {
+  "CUR-RERUN": "results/lme/S13-CUR-RERUN__fresh_v1/20261128_105053",
+  "CUR-RERUN-2": "results/lme/S13-CUR-RERUN-2__fresh_v1/20261128_111516",
+  "TEMP": "results/lme/S13-TEMP__fresh_v1/20261128_105613",
+  "TEMP-2": "results/lme/S13-TEMP-2__fresh_v1/20261128_112058",
+  "SCRATCH-ONLY": "results/lme/S13-SCRATCH-ONLY__fresh_v1/20261128_110236",
+  "TEMP-WORDS-ONLY": "results/lme/S13-TEMP-WORDS-ONLY__fresh_v1/20261128_110858"
+ },
+ "arms": {
+  "CUR-RERUN": {
+   "acc_all": "30/40",
+   "acc_primary": "24/32",
+   "abs_guard": {
+    "abs_n": 4,
+    "abs_correct": 4,
+    "over_ans": 0
+   },
+   "over_abstention_answerable": 4,
+   "median_answer_chars": 13.0,
+   "median_len_ratio": 1.0,
+   "parse_fail": 0,
+   "truncated": 0
+  },
+  "CUR-RERUN-2": {
+   "acc_all": "30/40",
+   "acc_primary": "24/32",
+   "abs_guard": {
+    "abs_n": 4,
+    "abs_correct": 4,
+    "over_ans": 0
+   },
+   "over_abstention_answerable": 4,
+   "median_answer_chars": 13.0,
+   "median_len_ratio": 1.0,
+   "parse_fail": 0,
+   "truncated": 0
+  },
+  "TEMP": {
+   "acc_all": "31/40",
+   "acc_primary": "26/32",
+   "abs_guard": {
+    "abs_n": 4,
+    "abs_correct": 3,
+    "over_ans": 1
+   },
+   "over_abstention_answerable": 3,
+   "median_answer_chars": 68.0,
+   "median_len_ratio": 4.840909090909091,
+   "parse_fail": 0,
+   "truncated": 0
+  },
+  "TEMP-2": {
+   "acc_all": "29/40",
+   "acc_primary": "25/32",
+   "abs_guard": {
+    "abs_n": 4,
+    "abs_correct": 2,
+    "over_ans": 2
+   },
+   "over_abstention_answerable": 1,
+   "median_answer_chars": 57.5,
+   "median_len_ratio": 4.089953271028037,
+   "parse_fail": 0,
+   "truncated": 0
+  },
+  "SCRATCH-ONLY": {
+   "acc_all": "32/40",
+   "acc_primary": "27/32",
+   "abs_guard": {
+    "abs_n": 4,
+    "abs_correct": 3,
+    "over_ans": 1
+   },
+   "over_abstention_answerable": 3,
+   "median_answer_chars": 56.0,
+   "median_len_ratio": 3.736493374108053,
+   "parse_fail": 0,
+   "truncated": 0
+  },
+  "TEMP-WORDS-ONLY": {
+   "acc_all": "32/40",
+   "acc_primary": "28/32",
+   "abs_guard": {
+    "abs_n": 4,
+    "abs_correct": 2,
+    "over_ans": 2
+   },
+   "over_abstention_answerable": 0,
+   "median_answer_chars": 32.0,
+   "median_len_ratio": 1.0,
+   "parse_fail": 0,
+   "truncated": 0
+  }
+ },
+ "vs_CUR-RERUN": {
+  "CUR-RERUN-2": {
+   "primary": {
+    "wins": 0,
+    "losses": 0,
+    "net": 0,
+    "sign_p": 1.0
+   },
+   "all40": {
+    "wins": 0,
+    "losses": 0,
+    "net": 0,
+    "sign_p": 1.0
+   }
+  },
+  "TEMP": {
+   "primary": {
+    "wins": 3,
+    "losses": 1,
+    "net": 2,
+    "sign_p": 0.625
+   },
+   "all40": {
+    "wins": 3,
+    "losses": 2,
+    "net": 1,
+    "sign_p": 1.0
+   }
+  },
+  "TEMP-2": {
+   "primary": {
+    "wins": 3,
+    "losses": 2,
+    "net": 1,
+    "sign_p": 1.0
+   },
+   "all40": {
+    "wins": 3,
+    "losses": 4,
+    "net": -1,
+    "sign_p": 1.0
+   }
+  },
+  "SCRATCH-ONLY": {
+   "primary": {
+    "wins": 3,
+    "losses": 0,
+    "net": 3,
+    "sign_p": 0.25
+   },
+   "all40": {
+    "wins": 3,
+    "losses": 1,
+    "net": 2,
+    "sign_p": 0.625
+   }
+  },
+  "TEMP-WORDS-ONLY": {
+   "primary": {
+    "wins": 5,
+    "losses": 1,
+    "net": 4,
+    "sign_p": 0.21875
+   },
+   "all40": {
+    "wins": 5,
+    "losses": 3,
+    "net": 2,
+    "sign_p": 0.7265625
+   }
+  }
+ },
+ "vs_CUR-RERUN-2": {
+  "CUR-RERUN": {
+   "primary": {
+    "wins": 0,
+    "losses": 0,
+    "net": 0,
+    "sign_p": 1.0
+   },
+   "all40": {
+    "wins": 0,
+    "losses": 0,
+    "net": 0,
+    "sign_p": 1.0
+   }
+  },
+  "TEMP": {
+   "primary": {
+    "wins": 3,
+    "losses": 1,
+    "net": 2,
+    "sign_p": 0.625
+   },
+   "all40": {
+    "wins": 3,
+    "losses": 2,
+    "net": 1,
+    "sign_p": 1.0
+   }
+  },
+  "TEMP-2": {
+   "primary": {
+    "wins": 3,
+    "losses": 2,
+    "net": 1,
+    "sign_p": 1.0
+   },
+   "all40": {
+    "wins": 3,
+    "losses": 4,
+    "net": -1,
+    "sign_p": 1.0
+   }
+  },
+  "SCRATCH-ONLY": {
+   "primary": {
+    "wins": 3,
+    "losses": 0,
+    "net": 3,
+    "sign_p": 0.25
+   },
+   "all40": {
+    "wins": 3,
+    "losses": 1,
+    "net": 2,
+    "sign_p": 0.625
+   }
+  },
+  "TEMP-WORDS-ONLY": {
+   "primary": {
+    "wins": 5,
+    "losses": 1,
+    "net": 4,
+    "sign_p": 0.21875
+   },
+   "all40": {
+    "wins": 5,
+    "losses": 3,
+    "net": 2,
+    "sign_p": 0.7265625
+   }
+  }
+ },
+ "rule1": {
+  "a_net_ge_1_both": true,
+  "net_pair1": 2,
+  "net_pair2": 1,
+  "b_over_ans_ok_both": false,
+  "c_over_abstention_ok_both": true,
+  "d_no_label_changing_parse_or_trunc": true,
+  "bad_rows": []
+ },
+ "keep_temp": false,
+ "driver": "n/a (rule 1 = NO)",
+ "noise": {
+  "flips": {
+   "CUR_pair": {
+    "primary": 0,
+    "all40": 0
+   },
+   "TEMP_pair": {
+    "primary": 1,
+    "all40": 2
+   }
+  },
+  "threshold_half_max_flips_primary": 0.5,
+  "mean_temp_net": 1.5,
+  "above_noise": true,
+  "net_swing_between_pairings": 1,
+  "acc_all40_cur_pair": [
+   30,
+   30
+  ],
+  "acc_all40_temp_pair": [
+   31,
+   29
+  ]
+ },
+ "per_type_primary": {
+  "multi-session": {
+   "n": 5,
+   "TEMP-CUR": -1,
+   "TEMP2-CUR2": -1,
+   "SCRATCH-CUR": 0,
+   "WORDS-CUR": 0
+  },
+  "knowledge-update": {
+   "n": 6,
+   "TEMP-CUR": 0,
+   "TEMP2-CUR2": 0,
+   "SCRATCH-CUR": 0,
+   "WORDS-CUR": 1
+  },
+  "single-session-user": {
+   "n": 6,
+   "TEMP-CUR": 2,
+   "TEMP2-CUR2": 2,
+   "SCRATCH-CUR": 2,
+   "WORDS-CUR": 2
+  },
+  "single-session-assistant": {
+   "n": 5,
+   "TEMP-CUR": 0,
+   "TEMP2-CUR2": 0,
+   "SCRATCH-CUR": 0,
+   "WORDS-CUR": 0
+  },
+  "single-session-preference": {
+   "n": 3,
+   "TEMP-CUR": 0,
+   "TEMP2-CUR2": -1,
+   "SCRATCH-CUR": 0,
+   "WORDS-CUR": 1
+  },
+  "temporal-reasoning": {
+   "n": 7,
+   "TEMP-CUR": 1,
+   "TEMP2-CUR2": 1,
+   "SCRATCH-CUR": 1,
+   "WORDS-CUR": 0
+  }
+ },
+ "discordant_qids": [
+  "09ba9854_abs",
+  "57f827a0",
+  "58ef2f1c",
+  "66f24dbb",
+  "80ec1f4f_abs",
+  "a2f3aa27",
+  "b0479f84",
+  "d851d5ba",
+  "gpt4_d9af6064",
+  "gpt4_e072b769"
+ ]
+}

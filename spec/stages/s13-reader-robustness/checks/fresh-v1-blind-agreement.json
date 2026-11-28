@@ -1,0 +1,108 @@
+{
+ "n_answers": 34,
+ "agree": 29,
+ "disagreements": [
+  {
+   "id": "F007",
+   "qid": "57f827a0",
+   "arms": [
+    "TEMP-WORDS-ONLY"
+   ],
+   "judge": {
+    "TEMP-WORDS-ONLY": true
+   },
+   "blind": false,
+   "agree": false
+  },
+  {
+   "id": "F012",
+   "qid": "66f24dbb",
+   "arms": [
+    "CUR-RERUN",
+    "CUR-RERUN-2"
+   ],
+   "judge": {
+    "CUR-RERUN": false,
+    "CUR-RERUN-2": false
+   },
+   "blind": true,
+   "agree": false
+  },
+  {
+   "id": "F015",
+   "qid": "80ec1f4f_abs",
+   "arms": [
+    "CUR-RERUN",
+    "CUR-RERUN-2",
+    "TEMP",
+    "SCRATCH-ONLY"
+   ],
+   "judge": {
+    "CUR-RERUN": true,
+    "CUR-RERUN-2": true,
+    "TEMP": true,
+    "SCRATCH-ONLY": true
+   },
+   "blind": false,
+   "agree": false
+  },
+  {
+   "id": "F016",
+   "qid": "80ec1f4f_abs",
+   "arms": [
+    "TEMP-2",
+    "TEMP-WORDS-ONLY"
+   ],
+   "judge": {
+    "TEMP-2": false,
+    "TEMP-WORDS-ONLY": false
+   },
+   "blind": true,
+   "agree": false
+  },
+  {
+   "id": "F023",
+   "qid": "b0479f84",
+   "arms": [
+    "TEMP-2"
+   ],
+   "judge": {
+    "TEMP-2": false
+   },
+   "blind": true,
+   "agree": false
+  }
+ ],
+ "per_arm_on_discordant_qids": {
+  "CUR-RERUN": {
+   "blind_correct": 5,
+   "judge_correct": 5,
+   "n": 10
+  },
+  "CUR-RERUN-2": {
+   "blind_correct": 5,
+   "judge_correct": 5,
+   "n": 10
+  },
+  "TEMP": {
+   "blind_correct": 5,
+   "judge_correct": 6,
+   "n": 10
+  },
+  "TEMP-2": {
+   "blind_correct": 6,
+   "judge_correct": 4,
+   "n": 10
+  },
+  "SCRATCH-ONLY": {
+   "blind_correct": 6,
+   "judge_correct": 7,
+   "n": 10
+  },
+  "TEMP-WORDS-ONLY": {
+   "blind_correct": 7,
+   "judge_correct": 7,
+   "n": 10
+  }
+ }
+}

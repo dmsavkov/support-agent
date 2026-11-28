@@ -75,3 +75,13 @@ Prerequisites done: <paths>
 
 ## 8. Multi-day status note shape
 When stopping for quota: file `checks/status-note.md` with done / next / exact resume command / budget snapshot / timer id.
+
+## 9. fresh-v1 inventory (SC8, close-out task 4/5) {#fresh-v1-inventory}
+- Pre-registration: `fix_plan.md#SPEC-CHANGE SC8` (set, arms, verdict rules 1-5, written before the pack build and before any scored run).
+- Set: `artifacts/fresh_v1_qids.json` (sha256 5000a5ee...), `checks/fresh-v1-selection.json`, `scripts/s13_fresh_v1_select.py`; leak guard `checks/leak-guard-report.{json,md}`.
+- Packs: pack run `results/lme/A72/20261128_104257` (44 calls; canary `20261128_104232`, 1 qid, 2 calls), `artifacts/fresh_v1.json`, `artifacts/fresh_v1-gold-pack-status.jsonl`, `scripts/s13_fresh_v1_pack_status.py`.
+- Arms: `lme/prompts.py` (INSTR_SCRATCH_ONLY_V1, INSTR_TEMP_WORDS_ONLY_V1), `scripts/s13_replay.py` ARMS, `tests/test_s13_ablation_arms.py`; gates `results/lme/S13-{SCRATCH-ONLY,TEMP-WORDS-ONLY}__{smoke3,debug8}`.
+- Scored runs: `results/lme/S13-{CUR-RERUN,CUR-RERUN-2,TEMP,TEMP-2,SCRATCH-ONLY,TEMP-WORDS-ONLY}__fresh_v1/*`, `checks/fresh-v1-run.sh`, `checks/fresh-v1-log.txt`.
+- Results: `scripts/s13_fresh_v1_report.py` -> `checks/fresh-v1-report.{json,md}`; blind rater `checks/fresh-v1-blind-{items,key,verdicts,agreement}.json` (rater saw items only).
+- Decision it feeds: `reader-close-note.md` (keep TEMP as default reader yes/no; driver; noise floor).
+- Ledger: 2026-11-28 count 202 -> 737 (pack 46, gates 42, scored 447).
