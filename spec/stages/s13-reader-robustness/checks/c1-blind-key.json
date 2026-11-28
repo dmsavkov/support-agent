@@ -1,0 +1,152 @@
+{
+ "E01": {
+  "qid": "0db4c65d",
+  "arm": "CUR",
+  "judge_correct": true
+ },
+ "E02": {
+  "qid": "0db4c65d",
+  "arm": "TEMP",
+  "judge_correct": true
+ },
+ "E03": {
+  "qid": "5831f84d",
+  "arm": "CUR",
+  "judge_correct": true
+ },
+ "E04": {
+  "qid": "5831f84d",
+  "arm": "TEMP",
+  "judge_correct": true
+ },
+ "E05": {
+  "qid": "42ec0761",
+  "arm": "CUR",
+  "judge_correct": true
+ },
+ "E06": {
+  "qid": "42ec0761",
+  "arm": "TEMP",
+  "judge_correct": true
+ },
+ "E07": {
+  "qid": "07741c44",
+  "arm": "CUR",
+  "judge_correct": true
+ },
+ "E08": {
+  "qid": "07741c44",
+  "arm": "TEMP",
+  "judge_correct": true
+ },
+ "E09": {
+  "qid": "51b23612",
+  "arm": "CUR",
+  "judge_correct": true
+ },
+ "E10": {
+  "qid": "51b23612",
+  "arm": "TEMP",
+  "judge_correct": true
+ },
+ "E11": {
+  "qid": "8464fc84",
+  "arm": "CUR",
+  "judge_correct": true
+ },
+ "E12": {
+  "qid": "8464fc84",
+  "arm": "TEMP",
+  "judge_correct": true
+ },
+ "E13": {
+  "qid": "853b0a1d",
+  "arm": "CUR",
+  "judge_correct": true
+ },
+ "E14": {
+  "qid": "853b0a1d",
+  "arm": "TEMP",
+  "judge_correct": true
+ },
+ "E15": {
+  "qid": "3b6f954b",
+  "arm": "CUR",
+  "judge_correct": true
+ },
+ "E16": {
+  "qid": "3b6f954b",
+  "arm": "TEMP",
+  "judge_correct": true
+ },
+ "E17": {
+  "qid": "0a34ad58",
+  "arm": "CUR",
+  "judge_correct": true
+ },
+ "E18": {
+  "qid": "0a34ad58",
+  "arm": "TEMP",
+  "judge_correct": true
+ },
+ "E19": {
+  "qid": "4f54b7c9",
+  "arm": "CUR",
+  "judge_correct": false
+ },
+ "E20": {
+  "qid": "4f54b7c9",
+  "arm": "TEMP",
+  "judge_correct": true
+ },
+ "E21": {
+  "qid": "3fdac837",
+  "arm": "CUR",
+  "judge_correct": false
+ },
+ "E22": {
+  "qid": "3fdac837",
+  "arm": "TEMP",
+  "judge_correct": true
+ },
+ "E23": {
+  "qid": "3e321797",
+  "arm": "CUR",
+  "judge_correct": true
+ },
+ "E24": {
+  "qid": "3e321797",
+  "arm": "TEMP",
+  "judge_correct": true
+ },
+ "E25": {
+  "qid": "2311e44b",
+  "arm": "CUR",
+  "judge_correct": true
+ },
+ "E26": {
+  "qid": "2311e44b",
+  "arm": "TEMP",
+  "judge_correct": true
+ },
+ "E27": {
+  "qid": "85fa3a3f",
+  "arm": "CUR",
+  "judge_correct": false
+ },
+ "E28": {
+  "qid": "85fa3a3f",
+  "arm": "TEMP",
+  "judge_correct": true
+ },
+ "E29": {
+  "qid": "2c63a862",
+  "arm": "CUR",
+  "judge_correct": true
+ },
+ "E30": {
+  "qid": "2c63a862",
+  "arm": "TEMP",
+  "judge_correct": true
+ }
+}

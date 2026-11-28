@@ -147,3 +147,4 @@ Winner: `{'winner': 'TEMP', 'status': 'WIN', 'ranked': ['TEMP'], 'clean_claim_ok
 Per-type net delta (ALL-gold):
 - TEMP: {'multi-session': 3, 'knowledge-update': 0, 'single-session-preference': 0, 'temporal-reasoning': 0, 'single-session-assistant': 0, 'single-session-user': 0}
 
+== DAY-C DONE 2026-11-28T00:35:16Z

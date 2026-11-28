@@ -117,3 +117,8 @@ Smoke on deep-gold qids 720133ac / 07741c45 / 06878be2 (real: E2 8 calls, D2 23 
 | AE2-6 | MINOR | CONFIRMED | Summary hygiene (extract_truncated not in trunc column). Not fixed (frozen code); recorded here. |
 | AE2-7 | NOTE | CONFIRMED | seen_in_smoke flagged in summary; denominators unchanged. |
 | AE2-8 | NOTE | REFUTED | Auditor read the working tree as the s11 branch; `git branch --show-current` is cursor/s13-reader-robustness-plan-exec-6f28. |
+
+## Phase C1 (2026-11-28) - validity finding AC1-1 (MAJOR, CONFIRMED)
+- fresh40 is a subset of the s12 pool120 development set (40/40 qids scored by S12-TEMP). The "selection-clean" test used only hard30, mini, val40 and held-out 110, and missed this. C1 is a replication (39/40 vs 36/40, +3, 3/0), not an independent confirmation; s12 on the same qids gave +4 (4/0).
+- Consequence: fresh40 can't confirm TEMP. Screens of new methods (H1, S4, R5, R6) on fresh40 would be unseen only for those new arms; the TEMP and CUR comparison would still be contaminated for TEMP. Needs a replacement fresh set outside pool120 and all M/val/hard/held-out sets, with saved packs available (see audit report). Decision for the user.
+- Audit report: `audits/2026-11-28-audit-experiment-results-c1-validity.md`. Bundle caveat: TEMP differs from CUR in four ways (scratchpad, temporal wording, abstention rule, recency line); cause not isolated.
