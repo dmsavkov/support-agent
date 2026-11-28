@@ -59,6 +59,7 @@ SINGLE_MODE_PRED_KEYS = {
     "reader_model",
     "abstained",
     "confidence",
+    "rrf_confidence",
     "evidence_ids",
     "history_session_ids",
     "reader_context_ids",
