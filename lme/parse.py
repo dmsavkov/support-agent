@@ -35,16 +35,31 @@ def judge_label(raw: str) -> bool:
     return "yes" in (raw or "").lower()
 
 
+# Paraphrases that must still hit the `_abs`-only rule (s13 brief: normalise phrasings).
+_ABSTAIN_PARAPHRASE = re.compile(
+    r"(don'?t|do not)\s+have\s+enough\s+information"
+    r"|not\s+enough\s+information\s+in\s+our\s+past"
+    r"|insufficient\s+information\s+in\s+our\s+past"
+    r"|i\s+cannot\s+answer\s+this\s+from\s+(the\s+)?(records|memory|conversations)",
+    re.IGNORECASE,
+)
+
+
 def abstained(answer: str) -> bool:
-    return ABSTAIN_TEXT.lower() in (answer or "").lower()
+    # Curly apostrophes (U+2019) from model output would dodge the "don't" patterns.
+    text = (answer or "").replace("\u2019", "'")
+    if ABSTAIN_TEXT.lower() in text.lower():
+        return True
+    return bool(_ABSTAIN_PARAPHRASE.search(text))
 
 
 def abstention_rule_label(question_id: str, answer: str) -> bool | None:
-    """Deterministic pre-LLM judge for canonical abstention answers (s12).
+    """Deterministic pre-LLM judge for abstention answers (s12/s13).
 
     An abstention is correct **only** on official ``*_abs`` question ids.
     On any other question, abstention is wrong. Returns ``None`` when the
     answer is not an abstention so the LLM judge (or other rules) applies.
+    Recognises canonical ABSTAIN_TEXT and common paraphrases (s13).
     """
     if not abstained(answer):
         return None

@@ -1,0 +1,37 @@
+{
+ "full500": 500,
+ "ban_sizes": {
+  "pool120": 120,
+  "hard30": 30,
+  "mini": 29,
+  "val40": 40,
+  "union61": 61,
+  "heldout110": 110
+ },
+ "full500_with_saved_pack": 160,
+ "pass_guard_exact": 230,
+ "pass_guard_exact_and_twin": 218,
+ "pass_guard_and_saved_pack": 0,
+ "N": 0,
+ "min_n": 25,
+ "type_mix_pass_guard_no_pack_needed": {
+  "single-session-assistant": 25,
+  "single-session-user": 34,
+  "temporal-reasoning": 57,
+  "knowledge-update": 33,
+  "single-session-preference": 14,
+  "multi-session": 55
+ },
+ "type_mix_fresh_n": {},
+ "saved_pack_coverage": {
+  "pool120": 120,
+  "hard30": 30,
+  "mini": 29,
+  "val40": 40,
+  "union61": 61,
+  "heldout110": 0
+ },
+ "pool120_pass_guard": 0,
+ "heldout110_in_full500": 110,
+ "decision": "STOP: N < 25, no set written (no padding)"
+}

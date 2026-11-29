@@ -1,0 +1,74 @@
+[
+ {
+  "id": "B1",
+  "question": "Where do I currently keep my old sneakers?",
+  "gold": "in a shoe rack in my closet",
+  "answer": "You currently keep your old sneakers in a shoe rack in your closet (as of your statement on 2023-05-29). Previously, on 2023-05-25, you mentioned keeping them under your bed."
+ },
+ {
+  "id": "B2",
+  "question": "I'm going back to our previous conversation about DIY home decor projects using recycled materials. Can you remind me what sealant you recommended for the newspaper flower vase?",
+  "gold": "Mod Podge or another sealant",
+  "answer": "I recommended using Mod Podge or another sealant to seal the newspaper flower vase and make it water-resistant."
+ },
+ {
+  "id": "B3",
+  "question": "How many hours have I spent on my abstract ocean sculpture?",
+  "gold": "10-12 hours",
+  "answer": "You have spent 10-12 hours on your abstract ocean sculpture."
+ },
+ {
+  "id": "B4",
+  "question": "How many plants did I initially plant for tomatoes and cucumbers?",
+  "gold": "8",
+  "answer": "You initially planted 5 tomato plants and 3 cucumber plants, for a total of 8 plants."
+ },
+ {
+  "id": "B5",
+  "question": "How much did I save on the Jimmy Choo heels?",
+  "gold": "$300",
+  "answer": "You saved $300 on the Jimmy Choo heels."
+ },
+ {
+  "id": "B6",
+  "question": "How many fitness classes do I attend in a typical week?",
+  "gold": "5",
+  "answer": "You attend 5 fitness classes in a typical week: BodyPump on Mondays, Zumba on Tuesdays and Thursdays, Hip Hop Abs on Saturdays, and yoga on Sundays."
+ },
+ {
+  "id": "B7",
+  "question": "How many women are on the team led by my former manager Rachel?",
+  "gold": "6",
+  "answer": "There are 6 women on Rachel's team of 10 people."
+ },
+ {
+  "id": "B8",
+  "question": "How many weeks ago did I meet up with my aunt and receive the crystal chandelier?",
+  "gold": "4",
+  "answer": "4 weeks ago"
+ },
+ {
+  "id": "B9",
+  "question": "How many trips have I taken my Canon EOS 80D camera on?",
+  "gold": "five",
+  "answer": "You have taken your Canon EOS 80D camera on five trips."
+ },
+ {
+  "id": "B10",
+  "question": "Can you suggest some accessories that would complement my current photography setup?",
+  "gold": "The user would prefer suggestions of Sony-compatible accessories or high-quality photography gear that can enhance their photography experience. They may not prefer suggestions of other brands' equipment or low-quality gear.",
+  "answer": "Based on your photography setup (Sony A7R IV, Sony 24-70mm f/2.8 lens, Godox V1 flash, and Gitzo GT3543LS tripod consideration), here are some accessories that would complement your gear:\n\n**Essential Accessories:**\n1. **Memory Cards**: High-speed SDXC UHS-II cards (64GB-128GB) for fast write speeds and 4K video recording.\n2. **Extra Batteries**: Sony NP-FZ100 batteries and a dual charger for extended shooting sessions.\n3. **Camera Strap**: A comfortable, durable strap (Peak Design or BlackRapid) for secure carrying.\n4. **Lens Filters**: UV filter for protection, circular polarizer for reducing reflections, and ND filter for long exposures.\n\n**Protection & Maintenance:**\n5. **Camera Bag**: Think Tank Photo, Lowepro, or Peak Design bag designed for Sony gear.\n6. **Cleaning Kit**: Rocket blower, microfiber cloths, lens cleaning solution, and sensor swabs.\n\n**Lighting & Stability:**\n7. **Flash Accessories**: Godox V1-specific modifiers (diffuser, color gels) and a flash bracket.\n8. **Tripod Head**: Gitzo GH3382QD ballhead or Arca-Swiss compatible head for your GT3543LS tripod.\n\n**Power on the Go:**\n9. **External Battery Pack**: Anker PowerCore 20000 PD or similar USB-C PD power bank for charging your A7R IV and other devices."
+ },
+ {
+  "id": "B11",
+  "question": "Where am I planning to stay for my birthday trip to Hawaii?",
+  "gold": "Oahu",
+  "answer": "You are planning to stay on Oahu for your birthday trip to Hawaii."
+ },
+ {
+  "id": "B12",
+  "question": "I was going through our previous conversation about the impact of the political climate in Catalonia on its literature and music. Can you remind me of the example you gave of a Spanish-Catalan singer-songwriter who supports unity between Catalonia and Spain?",
+  "gold": "Manolo Garc\u00eda",
+  "answer": "The example given was Manolo Garc\u00eda, a Spanish-Catalan singer/songwriter who has spoken publicly about his support for unity between Catalonia and Spain."
+ }
+]

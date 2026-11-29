@@ -1,0 +1,316 @@
+== S4 START 2026-11-26T00:51:59Z
+== CUR-RERUN 00:51:59
+S13-CUR-RERUN 3d86fd0a correct=True abs=False real=2
+S13-CUR-RERUN c8c3f81d correct=True abs=False real=2
+S13-CUR-RERUN c5e8278d correct=True abs=False real=2
+S13-CUR-RERUN 70b3e69b correct=True abs=False real=2
+S13-CUR-RERUN 4c36ccef correct=True abs=False real=2
+S13-CUR-RERUN 8aef76bc correct=True abs=False real=2
+S13-CUR-RERUN a89d7624 correct=False abs=False real=2
+S13-CUR-RERUN 06878be2 correct=False abs=True real=1
+S13-CUR-RERUN 6456829e correct=True abs=False real=2
+S13-CUR-RERUN 0a995998 correct=False abs=False real=2
+S13-CUR-RERUN 67e0d0f2 correct=True abs=False real=2
+S13-CUR-RERUN 77eafa52 correct=True abs=False real=2
+S13-CUR-RERUN 2788b940 correct=False abs=False real=2
+S13-CUR-RERUN 720133ac correct=True abs=False real=2
+S13-CUR-RERUN bb7c3b45 correct=True abs=False real=2
+S13-CUR-RERUN 129d1232 correct=False abs=True real=1
+S13-CUR-RERUN 26bdc477 correct=True abs=False real=2
+S13-CUR-RERUN 07741c45 correct=False abs=False real=2
+S13-CUR-RERUN ba61f0b9 correct=False abs=False real=2
+S13-CUR-RERUN 22d2cb42 correct=False abs=False real=2
+S13-CUR-RERUN eace081b correct=True abs=False real=2
+S13-CUR-RERUN ce6d2d27 correct=True abs=False real=2
+S13-CUR-RERUN 71315a70 correct=True abs=False real=2
+S13-CUR-RERUN 4b24c848 correct=True abs=False real=2
+S13-CUR-RERUN 370a8ff4 correct=False abs=False real=2
+S13-CUR-RERUN gpt4_7de946e7 correct=True abs=False real=2
+S13-CUR-RERUN gpt4_98f46fc6 correct=True abs=False real=2
+S13-CUR-RERUN gpt4_65aabe59 correct=True abs=False real=2
+S13-CUR-RERUN gpt4_1e4a8aeb correct=True abs=False real=2
+S13-CUR-RERUN 71017276 correct=True abs=False real=2
+S13-CUR-RERUN gpt4_468eb063 correct=True abs=False real=2
+S13-CUR-RERUN gpt4_9a159967 correct=False abs=False real=2
+S13-CUR-RERUN f4f1d8a4_abs correct=True abs=True real=1
+S13-CUR-RERUN 2311e44b_abs correct=True abs=True real=1
+S13-CUR-RERUN 29f2956b_abs correct=True abs=True real=1
+S13-CUR-RERUN 6456829e_abs correct=True abs=True real=1
+S13-CUR-RERUN bc8a6e93_abs correct=True abs=True real=1
+S13-CUR-RERUN edced276_abs correct=True abs=True real=1
+S13-CUR-RERUN 2133c1b5_abs correct=True abs=True real=1
+S13-CUR-RERUN c8090214_abs correct=True abs=True real=1
+{
+}
+rc=0 {"day":"2026-11-26","count":184}
+== TEMP 01:04:11
+llm nvidia/nemotron-3.5-super-vl:free APITimeoutError attempt=1/10; sleep 1s
+S13-TEMP 3d86fd0a correct=True abs=False real=2
+S13-TEMP c8c3f81d correct=True abs=False real=2
+S13-TEMP c5e8278d correct=True abs=False real=2
+S13-TEMP 70b3e69b correct=True abs=False real=2
+S13-TEMP 4c36ccef correct=True abs=False real=2
+S13-TEMP 8aef76bc correct=True abs=False real=2
+S13-TEMP a89d7624 correct=False abs=False real=2
+S13-TEMP 06878be2 correct=True abs=False real=2
+S13-TEMP 6456829e correct=True abs=False real=2
+S13-TEMP 0a995998 correct=False abs=False real=2
+S13-TEMP 67e0d0f2 correct=True abs=False real=2
+S13-TEMP 77eafa52 correct=True abs=False real=2
+S13-TEMP 2788b940 correct=True abs=False real=2
+S13-TEMP 720133ac correct=True abs=False real=2
+S13-TEMP bb7c3b45 correct=True abs=False real=2
+S13-TEMP 129d1232 correct=False abs=True real=1
+S13-TEMP 26bdc477 correct=True abs=False real=2
+S13-TEMP 07741c45 correct=True abs=False real=2
+S13-TEMP ba61f0b9 correct=True abs=False real=2
+S13-TEMP 22d2cb42 correct=False abs=False real=2
+S13-TEMP eace081b correct=True abs=False real=2
+S13-TEMP ce6d2d27 correct=True abs=False real=2
+S13-TEMP 71315a70 correct=True abs=False real=2
+S13-TEMP 4b24c848 correct=True abs=False real=2
+S13-TEMP 370a8ff4 correct=False abs=False real=2
+S13-TEMP gpt4_7de946e7 correct=True abs=False real=2
+S13-TEMP gpt4_98f46fc6 correct=True abs=False real=2
+S13-TEMP gpt4_65aabe59 correct=True abs=False real=2
+S13-TEMP gpt4_1e4a8aeb correct=True abs=False real=2
+S13-TEMP 71017276 correct=True abs=False real=2
+S13-TEMP gpt4_468eb063 correct=True abs=False real=2
+S13-TEMP gpt4_9a159967 correct=False abs=False real=2
+S13-TEMP f4f1d8a4_abs correct=True abs=True real=1
+S13-TEMP 2311e44b_abs correct=True abs=True real=1
+S13-TEMP 29f2956b_abs correct=True abs=True real=1
+S13-TEMP 6456829e_abs correct=True abs=False real=2
+S13-TEMP bc8a6e93_abs correct=True abs=True real=1
+S13-TEMP edced276_abs correct=True abs=True real=1
+S13-TEMP 2133c1b5_abs correct=True abs=True real=1
+S13-TEMP c8090214_abs correct=True abs=True real=1
+{
+}
+rc=0 {"day":"2026-11-26","count":256}
+== SCRATCH-SOFT 01:21:37
+S13-SCRATCH-SOFT 3d86fd0a correct=True abs=False real=2
+S13-SCRATCH-SOFT c8c3f81d correct=True abs=False real=2
+S13-SCRATCH-SOFT c5e8278d correct=True abs=False real=2
+S13-SCRATCH-SOFT 70b3e69b correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free APITimeoutError attempt=1/10; sleep 1s
+S13-SCRATCH-SOFT 4c36ccef correct=True abs=False real=2
+S13-SCRATCH-SOFT 8aef76bc correct=True abs=False real=2
+S13-SCRATCH-SOFT a89d7624 correct=False abs=False real=2
+S13-SCRATCH-SOFT 06878be2 correct=True abs=False real=2
+S13-SCRATCH-SOFT 6456829e correct=True abs=False real=2
+S13-SCRATCH-SOFT 0a995998 correct=False abs=False real=2
+S13-SCRATCH-SOFT 67e0d0f2 correct=True abs=False real=2
+S13-SCRATCH-SOFT 77eafa52 correct=True abs=False real=2
+S13-SCRATCH-SOFT 2788b940 correct=True abs=False real=2
+S13-SCRATCH-SOFT 720133ac correct=True abs=False real=2
+S13-SCRATCH-SOFT bb7c3b45 correct=True abs=False real=2
+S13-SCRATCH-SOFT 129d1232 correct=False abs=True real=1
+S13-SCRATCH-SOFT 26bdc477 correct=True abs=False real=2
+S13-SCRATCH-SOFT 07741c45 correct=False abs=False real=2
+S13-SCRATCH-SOFT ba61f0b9 correct=False abs=False real=2
+S13-SCRATCH-SOFT 22d2cb42 correct=False abs=False real=2
+S13-SCRATCH-SOFT eace081b correct=True abs=False real=2
+S13-SCRATCH-SOFT ce6d2d27 correct=False abs=False real=2
+S13-SCRATCH-SOFT 71315a70 correct=True abs=False real=2
+S13-SCRATCH-SOFT 4b24c848 correct=True abs=False real=2
+S13-SCRATCH-SOFT 370a8ff4 correct=False abs=False real=2
+S13-SCRATCH-SOFT gpt4_7de946e7 correct=True abs=False real=2
+S13-SCRATCH-SOFT gpt4_98f46fc6 correct=True abs=False real=2
+S13-SCRATCH-SOFT gpt4_65aabe59 correct=True abs=False real=2
+S13-SCRATCH-SOFT gpt4_1e4a8aeb correct=True abs=False real=2
+S13-SCRATCH-SOFT 71017276 correct=True abs=False real=2
+S13-SCRATCH-SOFT gpt4_468eb063 correct=True abs=False real=2
+S13-SCRATCH-SOFT gpt4_9a159967 correct=False abs=False real=2
+S13-SCRATCH-SOFT f4f1d8a4_abs correct=True abs=True real=1
+S13-SCRATCH-SOFT 2311e44b_abs correct=True abs=True real=1
+S13-SCRATCH-SOFT 29f2956b_abs correct=True abs=True real=1
+S13-SCRATCH-SOFT 6456829e_abs correct=True abs=False real=2
+S13-SCRATCH-SOFT bc8a6e93_abs correct=True abs=True real=1
+S13-SCRATCH-SOFT edced276_abs correct=True abs=True real=1
+S13-SCRATCH-SOFT 2133c1b5_abs correct=True abs=True real=1
+S13-SCRATCH-SOFT c8090214_abs correct=True abs=True real=1
+{
+}
+rc=0 {"day":"2026-11-26","count":328}
+== REASON-CUE 01:41:34
+S13-REASON-CUE 3d86fd0a correct=True abs=False real=2
+S13-REASON-CUE c8c3f81d correct=True abs=False real=2
+S13-REASON-CUE c5e8278d correct=True abs=False real=2
+S13-REASON-CUE 70b3e69b correct=True abs=False real=2
+S13-REASON-CUE 4c36ccef correct=True abs=False real=2
+S13-REASON-CUE 8aef76bc correct=True abs=False real=2
+S13-REASON-CUE a89d7624 correct=False abs=False real=2
+S13-REASON-CUE 06878be2 correct=True abs=False real=2
+S13-REASON-CUE 6456829e correct=True abs=False real=2
+S13-REASON-CUE 0a995998 correct=False abs=False real=2
+S13-REASON-CUE 67e0d0f2 correct=True abs=False real=2
+S13-REASON-CUE 77eafa52 correct=True abs=False real=2
+S13-REASON-CUE 2788b940 correct=True abs=False real=2
+S13-REASON-CUE 720133ac correct=True abs=False real=2
+S13-REASON-CUE bb7c3b45 correct=True abs=False real=2
+S13-REASON-CUE 129d1232 correct=False abs=True real=1
+S13-REASON-CUE 26bdc477 correct=True abs=False real=2
+llm nvidia/nemotron-3.5-super-vl:free APITimeoutError attempt=1/10; sleep 1s
+S13-REASON-CUE 07741c45 correct=False abs=False real=2
+S13-REASON-CUE ba61f0b9 correct=False abs=False real=2
+S13-REASON-CUE 22d2cb42 correct=False abs=False real=2
+S13-REASON-CUE eace081b correct=True abs=False real=2
+S13-REASON-CUE ce6d2d27 correct=True abs=False real=2
+S13-REASON-CUE 71315a70 correct=True abs=False real=2
+S13-REASON-CUE 4b24c848 correct=False abs=False real=2
+S13-REASON-CUE 370a8ff4 correct=False abs=False real=2
+S13-REASON-CUE gpt4_7de946e7 correct=True abs=False real=2
+S13-REASON-CUE gpt4_98f46fc6 correct=True abs=False real=2
+S13-REASON-CUE gpt4_65aabe59 correct=True abs=False real=2
+S13-REASON-CUE gpt4_1e4a8aeb correct=True abs=False real=2
+S13-REASON-CUE 71017276 correct=True abs=False real=2
+S13-REASON-CUE gpt4_468eb063 correct=True abs=False real=2
+S13-REASON-CUE gpt4_9a159967 correct=False abs=False real=2
+S13-REASON-CUE f4f1d8a4_abs correct=True abs=True real=1
+S13-REASON-CUE 2311e44b_abs correct=True abs=True real=1
+S13-REASON-CUE 29f2956b_abs correct=True abs=True real=1
+S13-REASON-CUE 6456829e_abs correct=True abs=False real=2
+S13-REASON-CUE bc8a6e93_abs correct=True abs=True real=1
+S13-REASON-CUE edced276_abs correct=True abs=True real=1
+S13-REASON-CUE 2133c1b5_abs correct=True abs=True real=1
+S13-REASON-CUE c8090214_abs correct=True abs=True real=1
+{
+}
+rc=0 {"day":"2026-11-26","count":400}
+== CON 02:12:28
+S13-CON 3d86fd0a correct=True abs=False real=2
+S13-CON c8c3f81d correct=True abs=False real=2
+S13-CON c5e8278d correct=True abs=False real=2
+S13-CON 70b3e69b correct=True abs=False real=2
+S13-CON 4c36ccef correct=True abs=False real=2
+S13-CON 8aef76bc correct=True abs=False real=2
+S13-CON a89d7624 correct=False abs=False real=2
+S13-CON 06878be2 correct=True abs=False real=2
+S13-CON 6456829e correct=True abs=False real=2
+S13-CON 0a995998 correct=False abs=False real=2
+S13-CON 67e0d0f2 correct=True abs=False real=2
+S13-CON 77eafa52 correct=True abs=False real=2
+S13-CON 2788b940 correct=True abs=False real=2
+S13-CON 720133ac correct=True abs=False real=2
+S13-CON bb7c3b45 correct=True abs=False real=2
+S13-CON 129d1232 correct=False abs=True real=1
+S13-CON 26bdc477 correct=True abs=False real=2
+S13-CON 07741c45 correct=False abs=False real=2
+S13-CON ba61f0b9 correct=True abs=False real=2
+S13-CON 22d2cb42 correct=False abs=False real=2
+S13-CON eace081b correct=True abs=False real=2
+S13-CON ce6d2d27 correct=True abs=False real=2
+S13-CON 71315a70 correct=False abs=False real=2
+S13-CON 4b24c848 correct=True abs=False real=2
+S13-CON 370a8ff4 correct=False abs=False real=2
+S13-CON gpt4_7de946e7 correct=True abs=False real=2
+S13-CON gpt4_98f46fc6 correct=True abs=False real=2
+S13-CON gpt4_65aabe59 correct=True abs=False real=2
+S13-CON gpt4_1e4a8aeb correct=True abs=False real=2
+S13-CON 71017276 correct=True abs=False real=2
+S13-CON gpt4_468eb063 correct=True abs=False real=2
+S13-CON gpt4_9a159967 correct=False abs=False real=2
+S13-CON f4f1d8a4_abs correct=True abs=True real=1
+S13-CON 2311e44b_abs correct=True abs=True real=1
+S13-CON 29f2956b_abs correct=True abs=True real=1
+S13-CON 6456829e_abs correct=True abs=False real=2
+S13-CON bc8a6e93_abs correct=True abs=True real=1
+S13-CON edced276_abs correct=True abs=True real=1
+S13-CON 2133c1b5_abs correct=True abs=True real=1
+S13-CON c8090214_abs correct=True abs=True real=1
+{
+}
+rc=0 {"day":"2026-11-26","count":472}
+== COMB 02:21:51
+S13-COMB 3d86fd0a correct=True abs=False real=2
+S13-COMB c8c3f81d correct=True abs=False real=2
+S13-COMB c5e8278d correct=True abs=False real=2
+S13-COMB 70b3e69b correct=True abs=False real=2
+llm nvidia/nemotron-3-ultra-550b-a55b:free APITimeoutError attempt=1/10; sleep 1s
+S13-COMB 4c36ccef correct=True abs=False real=2
+S13-COMB 8aef76bc correct=True abs=False real=2
+S13-COMB a89d7624 correct=False abs=False real=2
+S13-COMB 06878be2 correct=True abs=False real=2
+S13-COMB 6456829e correct=True abs=False real=2
+S13-COMB 0a995998 correct=False abs=False real=2
+S13-COMB 67e0d0f2 correct=False abs=True real=1
+S13-COMB 77eafa52 correct=True abs=False real=2
+S13-COMB 2788b940 correct=True abs=False real=2
+S13-COMB 720133ac correct=True abs=False real=2
+S13-COMB bb7c3b45 correct=True abs=False real=2
+S13-COMB 129d1232 correct=False abs=True real=1
+S13-COMB 26bdc477 correct=True abs=False real=2
+S13-COMB 07741c45 correct=False abs=False real=2
+S13-COMB ba61f0b9 correct=False abs=False real=2
+S13-COMB 22d2cb42 correct=False abs=False real=2
+S13-COMB eace081b correct=False abs=True real=1
+S13-COMB ce6d2d27 correct=True abs=False real=2
+S13-COMB 71315a70 correct=True abs=False real=2
+S13-COMB 4b24c848 correct=True abs=False real=2
+S13-COMB 370a8ff4 correct=False abs=False real=2
+S13-COMB gpt4_7de946e7 correct=True abs=False real=2
+S13-COMB gpt4_98f46fc6 correct=True abs=False real=2
+S13-COMB gpt4_65aabe59 correct=True abs=False real=2
+S13-COMB gpt4_1e4a8aeb correct=True abs=False real=2
+S13-COMB 71017276 correct=True abs=False real=2
+S13-COMB gpt4_468eb063 correct=True abs=False real=2
+S13-COMB gpt4_9a159967 correct=False abs=False real=2
+S13-COMB f4f1d8a4_abs correct=True abs=True real=1
+S13-COMB 2311e44b_abs correct=True abs=True real=1
+S13-COMB 29f2956b_abs correct=True abs=True real=1
+S13-COMB 6456829e_abs correct=True abs=False real=2
+S13-COMB bc8a6e93_abs correct=True abs=True real=1
+S13-COMB edced276_abs correct=True abs=True real=1
+S13-COMB 2133c1b5_abs correct=True abs=True real=1
+S13-COMB c8090214_abs correct=True abs=True real=1
+{
+}
+rc=0 {"day":"2026-11-26","count":542}
+2026-11-26 02:40:02.114 | INFO     | __main__:latest_rows:175 - CUR-RERUN val40: using 20261126_005159 (40 rows)
+2026-11-26 02:40:02.115 | INFO     | __main__:latest_rows:175 - TEMP val40: using 20261126_010412 (40 rows)
+2026-11-26 02:40:02.117 | INFO     | __main__:latest_rows:175 - SCRATCH-SOFT val40: using 20261126_012137 (40 rows)
+2026-11-26 02:40:02.118 | INFO     | __main__:latest_rows:175 - REASON-CUE val40: using 20261126_014134 (40 rows)
+2026-11-26 02:40:02.118 | INFO     | __main__:latest_rows:175 - CON val40: using 20261126_021229 (40 rows)
+2026-11-26 02:40:02.119 | INFO     | __main__:latest_rows:175 - COMB val40: using 20261126_022152 (40 rows)
+# s13 val40 summary (n=40, ALL-gold answerable n=30, selection-clean n=22)
+
+| arm | board | correct | wrong | OVER-ABS | ASM | _abs ok | OVER-ANS | med len/gold | parse_fail | trunc | >3x gold |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| CUR-RERUN | allgold | 22/30 | 8 | 1 | 0 | 0/0 | 0 | 1.00 | 0 | 0 | 5 |
+| CUR-RERUN | allgold_clean | 15/22 | 7 | 1 | 0 | 0/0 | 0 | 1.00 | 0 | 0 | 3 |
+| CUR-RERUN | all40 | 30/40 | 10 | 2 | 2 | 8/8 | 0 | 1.00 | 0 | 0 | 6 |
+| TEMP | allgold | 26/30 | 4 | 0 | 0 | 0/0 | 0 | 2.46 | 0 | 0 | 13 |
+| TEMP | allgold_clean | 18/22 | 4 | 0 | 0 | 0/0 | 0 | 2.39 | 0 | 0 | 10 |
+| TEMP | all40 | 34/40 | 6 | 1 | 2 | 8/8 | 1 | 2.59 | 0 | 0 | 15 |
+| SCRATCH-SOFT | allgold | 23/30 | 7 | 0 | 0 | 0/0 | 0 | 5.59 | 0 | 0 | 18 |
+| SCRATCH-SOFT | allgold_clean | 16/22 | 6 | 0 | 0 | 0/0 | 0 | 5.59 | 0 | 0 | 14 |
+| SCRATCH-SOFT | all40 | 31/40 | 9 | 1 | 2 | 8/8 | 1 | 7.09 | 0 | 0 | 20 |
+| REASON-CUE | allgold | 23/30 | 7 | 0 | 0 | 0/0 | 0 | 1.04 | 0 | 1 | 10 |
+| REASON-CUE | allgold_clean | 16/22 | 6 | 0 | 0 | 0/0 | 0 | 1.00 | 0 | 1 | 7 |
+| REASON-CUE | all40 | 31/40 | 9 | 1 | 2 | 8/8 | 1 | 1.19 | 0 | 1 | 12 |
+| CON | allgold | 24/30 | 6 | 0 | 0 | 0/0 | 0 | 2.12 | 0 | 0 | 13 |
+| CON | allgold_clean | 16/22 | 6 | 0 | 0 | 0/0 | 0 | 2.08 | 0 | 0 | 10 |
+| CON | all40 | 32/40 | 8 | 1 | 2 | 8/8 | 1 | 2.30 | 0 | 0 | 15 |
+| COMB | allgold | 22/30 | 8 | 2 | 0 | 0/0 | 0 | 2.50 | 0 | 0 | 14 |
+| COMB | allgold_clean | 17/22 | 5 | 0 | 0 | 0/0 | 0 | 2.30 | 0 | 0 | 10 |
+| COMB | all40 | 30/40 | 10 | 3 | 2 | 8/8 | 1 | 4.04 | 0 | 0 | 16 |
+
+| arm | ALL-gold W/L (net) | sign p | clean W/L (net) | all-n W/L (net) | guard | inputs |
+|---|---|---:|---|---|---|---|
+| TEMP | 4/0 (+4) | 0.125 | 3/0 (+3) | 4/0 (+4) | ok | ok |
+| SCRATCH-SOFT | 2/1 (+1) | 1.000 | 2/1 (+1) | 2/1 (+1) | ok | ok |
+| REASON-CUE | 2/1 (+1) | 1.000 | 2/1 (+1) | 2/1 (+1) | ok | COMPROMISED |
+| CON | 3/1 (+2) | 0.625 | 2/1 (+1) | 3/1 (+2) | ok | ok |
+| COMB | 2/2 (+0) | 1.000 | 2/0 (+2) | 2/2 (+0) | ok | ok |
+
+Winner: `{'winner': 'TEMP', 'status': 'WIN', 'ranked': ['TEMP', 'CON', 'SCRATCH-SOFT', 'REASON-CUE', 'COMB'], 'clean_claim_ok': True}`
+
+Per-type net delta (ALL-gold):
+- TEMP: {'single-session-preference': 1, 'knowledge-update': 2, 'multi-session': 1, 'temporal-reasoning': 0, 'single-session-user': 0, 'single-session-assistant': 0}
+- SCRATCH-SOFT: {'single-session-preference': 1, 'knowledge-update': -1, 'multi-session': 1, 'temporal-reasoning': 0, 'single-session-user': 0, 'single-session-assistant': 0}
+- REASON-CUE: {'single-session-preference': 1, 'knowledge-update': -1, 'multi-session': 1, 'temporal-reasoning': 0, 'single-session-user': 0, 'single-session-assistant': 0}
+- CON: {'single-session-preference': 1, 'knowledge-update': 0, 'multi-session': 1, 'temporal-reasoning': 0, 'single-session-user': 0, 'single-session-assistant': 0}
+- COMB: {'single-session-preference': 1, 'knowledge-update': -1, 'multi-session': 0, 'temporal-reasoning': 0, 'single-session-user': 0, 'single-session-assistant': 0}
+
+== S4 DONE

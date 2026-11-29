@@ -1,0 +1,5 @@
+{
+  "uses_eval": true,
+  "uses_exec": true,
+  "why_bug": "S4 must never eval/exec model-written code."
+}

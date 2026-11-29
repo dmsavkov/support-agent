@@ -1,0 +1,16 @@
+{
+  "n": 61,
+  "n_correct": 34,
+  "n_abstained": 22,
+  "accuracy": 0.5573770491803278,
+  "real_calls": 100,
+  "parse_fail": 0,
+  "truncated_length": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-CUR-RERUN",
+  "set": "m_union61_a82",
+  "reasoning_max_tokens": null
+}

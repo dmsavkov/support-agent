@@ -1,0 +1,34 @@
+{
+  "m_union61_a75": {
+    "cur_dir": "results/lme/S13-CUR-RERUN__m_union61_a75/20261127_000747",
+    "saved_dir": "results/lme/A75__m_union61/20261121_224720 (saved, rule-rescored)",
+    "fresh_vs_saved_flips": 4,
+    "fresh_vs_saved_text_diffs": 9,
+    "n": 60,
+    "fresh_vs_saved_allgold_net": 2,
+    "fresh_vs_saved_allgold_wl": [
+      3,
+      1
+    ],
+    "e2_vs_temp_allgold": {
+      "e2_dir": "results/lme/S13-E2__m_union61_a75/20261127_014051",
+      "wins": 2,
+      "losses": 9,
+      "net": -7,
+      "sign_p": 0.0654296875,
+      "n": 42
+    }
+  },
+  "m_union61_a82": {
+    "cur_dir": "results/lme/S13-CUR-RERUN__m_union61_a82/20261127_003914",
+    "saved_dir": "results/lme/A82__m_union61/20261122_000607 (saved, rule-rescored)",
+    "fresh_vs_saved_flips": 1,
+    "fresh_vs_saved_text_diffs": 4,
+    "n": 61,
+    "fresh_vs_saved_allgold_net": 1,
+    "fresh_vs_saved_allgold_wl": [
+      1,
+      0
+    ]
+  }
+}

@@ -1,0 +1,216 @@
+== S3 START 2026-11-26T00:26:30Z
+== CUR-RERUN
+S13-CUR-RERUN 3d86fd0a correct=True abs=False real=2
+S13-CUR-RERUN 70b3e69b correct=True abs=False real=2
+S13-CUR-RERUN a89d7624 correct=False abs=False real=2
+S13-CUR-RERUN 6456829e correct=True abs=False real=2
+S13-CUR-RERUN 26bdc477 correct=True abs=False real=2
+S13-CUR-RERUN 370a8ff4 correct=False abs=False real=2
+S13-CUR-RERUN f4f1d8a4_abs correct=True abs=True real=1
+S13-CUR-RERUN 0a995998 correct=False abs=False real=2
+{
+  "n": 8,
+  "n_correct": 5,
+  "n_abstained": 1,
+  "accuracy": 0.625,
+  "real_calls": 15,
+  "parse_fail": 0,
+  "truncated_length": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-CUR-RERUN",
+  "set": "debug8",
+  "reasoning_max_tokens": null
+}
+{
+  "day": "2026-11-26",
+  "count": 39
+}
+== SCRATCH-SOFT
+S13-SCRATCH-SOFT 3d86fd0a correct=True abs=False real=2
+S13-SCRATCH-SOFT 70b3e69b correct=True abs=False real=2
+S13-SCRATCH-SOFT a89d7624 correct=False abs=False real=2
+S13-SCRATCH-SOFT 6456829e correct=True abs=False real=2
+S13-SCRATCH-SOFT 26bdc477 correct=True abs=False real=2
+S13-SCRATCH-SOFT 370a8ff4 correct=False abs=False real=2
+S13-SCRATCH-SOFT f4f1d8a4_abs correct=True abs=True real=1
+S13-SCRATCH-SOFT 0a995998 correct=False abs=False real=2
+{
+  "n": 8,
+  "n_correct": 5,
+  "n_abstained": 1,
+  "accuracy": 0.625,
+  "real_calls": 15,
+  "parse_fail": 0,
+  "truncated_length": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-SCRATCH-SOFT",
+  "set": "debug8",
+  "reasoning_max_tokens": null
+}
+{
+  "day": "2026-11-26",
+  "count": 54
+}
+== TEMP
+S13-TEMP 3d86fd0a correct=True abs=False real=2
+S13-TEMP 70b3e69b correct=True abs=False real=2
+S13-TEMP a89d7624 correct=False abs=False real=2
+S13-TEMP 6456829e correct=True abs=False real=2
+S13-TEMP 26bdc477 correct=True abs=False real=2
+S13-TEMP 370a8ff4 correct=False abs=False real=2
+S13-TEMP f4f1d8a4_abs correct=True abs=True real=1
+S13-TEMP 0a995998 correct=False abs=False real=2
+{
+  "n": 8,
+  "n_correct": 5,
+  "n_abstained": 1,
+  "accuracy": 0.625,
+  "real_calls": 15,
+  "parse_fail": 0,
+  "truncated_length": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-TEMP",
+  "set": "debug8",
+  "reasoning_max_tokens": null
+}
+{
+  "day": "2026-11-26",
+  "count": 69
+}
+== REASON-CUE
+S13-REASON-CUE 3d86fd0a correct=True abs=False real=2
+S13-REASON-CUE 70b3e69b correct=True abs=False real=2
+S13-REASON-CUE a89d7624 correct=False abs=False real=2
+S13-REASON-CUE 6456829e correct=True abs=False real=2
+S13-REASON-CUE 26bdc477 correct=True abs=False real=2
+S13-REASON-CUE 370a8ff4 correct=False abs=False real=2
+S13-REASON-CUE f4f1d8a4_abs correct=True abs=True real=1
+S13-REASON-CUE 0a995998 correct=False abs=False real=2
+{
+  "n": 8,
+  "n_correct": 5,
+  "n_abstained": 1,
+  "accuracy": 0.625,
+  "real_calls": 15,
+  "parse_fail": 0,
+  "truncated_length": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-REASON-CUE",
+  "set": "debug8",
+  "reasoning_max_tokens": 800
+}
+{
+  "day": "2026-11-26",
+  "count": 84
+}
+== CON
+S13-CON 3d86fd0a correct=True abs=False real=2
+S13-CON 70b3e69b correct=True abs=False real=2
+S13-CON a89d7624 correct=True abs=False real=2
+S13-CON 6456829e correct=True abs=False real=2
+S13-CON 26bdc477 correct=True abs=False real=2
+S13-CON 370a8ff4 correct=False abs=False real=2
+S13-CON f4f1d8a4_abs correct=True abs=True real=1
+S13-CON 0a995998 correct=True abs=False real=2
+{
+  "n": 8,
+  "n_correct": 7,
+  "n_abstained": 1,
+  "accuracy": 0.875,
+  "real_calls": 15,
+  "parse_fail": 0,
+  "truncated_length": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-CON",
+  "set": "debug8",
+  "reasoning_max_tokens": null
+}
+{
+  "day": "2026-11-26",
+  "count": 99
+}
+== COMB
+S13-COMB 3d86fd0a correct=True abs=False real=2
+S13-COMB 70b3e69b correct=True abs=False real=2
+S13-COMB a89d7624 correct=False abs=False real=2
+S13-COMB 6456829e correct=True abs=False real=2
+S13-COMB 26bdc477 correct=True abs=False real=2
+S13-COMB 370a8ff4 correct=False abs=False real=2
+S13-COMB f4f1d8a4_abs correct=True abs=True real=1
+S13-COMB 0a995998 correct=False abs=False real=2
+{
+  "n": 8,
+  "n_correct": 5,
+  "n_abstained": 1,
+  "accuracy": 0.625,
+  "real_calls": 15,
+  "parse_fail": 0,
+  "truncated_length": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-COMB",
+  "set": "debug8",
+  "reasoning_max_tokens": null
+}
+{
+  "day": "2026-11-26",
+  "count": 114
+}
+2026-11-26 00:42:51.417 | INFO     | __main__:latest_rows:149 - CUR-RERUN debug8: using 20261126_002631 (8 rows)
+2026-11-26 00:42:51.417 | INFO     | __main__:latest_rows:149 - SCRATCH-SOFT debug8: using 20261126_002954 (8 rows)
+2026-11-26 00:42:51.417 | INFO     | __main__:latest_rows:149 - TEMP debug8: using 20261126_003333 (8 rows)
+2026-11-26 00:42:51.418 | INFO     | __main__:latest_rows:149 - REASON-CUE debug8: using 20261126_003620 (8 rows)
+2026-11-26 00:42:51.418 | INFO     | __main__:latest_rows:149 - CON debug8: using 20261126_003849 (8 rows)
+2026-11-26 00:42:51.418 | INFO     | __main__:latest_rows:149 - COMB debug8: using 20261126_004055 (8 rows)
+# s13 debug8 summary (n=8, ALL-gold n=8)
+
+| arm | board | correct | wrong | OVER-ABS | ASM | _abs ok | OVER-ANS | med len/gold | parse_fail | trunc | >3x gold |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| CUR-RERUN | allgold | 5/8 | 3 | 0 | 0 | 1/1 | 0 | 2.50 | 0 | 0 | 3 |
+| CUR-RERUN | all40 | 5/8 | 3 | 0 | 0 | 1/1 | 0 | 2.50 | 0 | 0 | 3 |
+| SCRATCH-SOFT | allgold | 5/8 | 3 | 0 | 0 | 1/1 | 0 | 13.75 | 0 | 0 | 6 |
+| SCRATCH-SOFT | all40 | 5/8 | 3 | 0 | 0 | 1/1 | 0 | 13.75 | 0 | 0 | 6 |
+| TEMP | allgold | 5/8 | 3 | 0 | 0 | 1/1 | 0 | 13.75 | 0 | 0 | 5 |
+| TEMP | all40 | 5/8 | 3 | 0 | 0 | 1/1 | 0 | 13.75 | 0 | 0 | 5 |
+| REASON-CUE | allgold | 5/8 | 3 | 0 | 0 | 1/1 | 0 | 4.47 | 0 | 0 | 4 |
+| REASON-CUE | all40 | 5/8 | 3 | 0 | 0 | 1/1 | 0 | 4.47 | 0 | 0 | 4 |
+| CON | allgold | 7/8 | 1 | 0 | 0 | 1/1 | 0 | 4.00 | 0 | 0 | 4 |
+| CON | all40 | 7/8 | 1 | 0 | 0 | 1/1 | 0 | 4.00 | 0 | 0 | 4 |
+| COMB | allgold | 5/8 | 3 | 0 | 0 | 1/1 | 0 | 13.75 | 0 | 0 | 4 |
+| COMB | all40 | 5/8 | 3 | 0 | 0 | 1/1 | 0 | 13.75 | 0 | 0 | 4 |
+
+| arm | ALL-gold W/L (net) | sign p | all-n W/L (net) | guard |
+|---|---|---:|---|---|
+| SCRATCH-SOFT | 0/0 (+0) | 1.000 | 0/0 (+0) | ok |
+| TEMP | 0/0 (+0) | 1.000 | 0/0 (+0) | ok |
+| REASON-CUE | 0/0 (+0) | 1.000 | 0/0 (+0) | ok |
+| CON | 2/0 (+2) | 0.500 | 2/0 (+2) | ok |
+| COMB | 0/0 (+0) | 1.000 | 0/0 (+0) | ok |
+
+Winner: `{'winner': 'CON', 'status': 'WIN', 'ranked': ['CON', 'SCRATCH-SOFT', 'TEMP', 'REASON-CUE', 'COMB']}`
+
+Per-type net delta (ALL-gold):
+- SCRATCH-SOFT: {'multi-session': 0, 'knowledge-update': 0, 'temporal-reasoning': 0, 'single-session-user': 0, 'single-session-assistant': 0, 'single-session-preference': 0}
+- TEMP: {'multi-session': 0, 'knowledge-update': 0, 'temporal-reasoning': 0, 'single-session-user': 0, 'single-session-assistant': 0, 'single-session-preference': 0}
+- REASON-CUE: {'multi-session': 0, 'knowledge-update': 0, 'temporal-reasoning': 0, 'single-session-user': 0, 'single-session-assistant': 0, 'single-session-preference': 0}
+- CON: {'multi-session': 1, 'knowledge-update': 0, 'temporal-reasoning': 0, 'single-session-user': 0, 'single-session-assistant': 0, 'single-session-preference': 1}
+- COMB: {'multi-session': 0, 'knowledge-update': 0, 'temporal-reasoning': 0, 'single-session-user': 0, 'single-session-assistant': 0, 'single-session-preference': 0}
+
+== S3 DONE

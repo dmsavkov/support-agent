@@ -1,0 +1,94 @@
+== S2 START 2026-11-26T00:14:57Z
+== CUR-RERUN
+S13-CUR-RERUN 3d86fd0a correct=True abs=False real=2
+S13-CUR-RERUN 70b3e69b correct=True abs=False real=2
+S13-CUR-RERUN a89d7624 correct=False abs=False real=2
+{
+  "n": 3,
+  "n_correct": 2,
+  "n_abstained": 0,
+  "accuracy": 0.6666666666666666,
+  "real_calls": 6,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-CUR-RERUN",
+  "set": "smoke3",
+  "reasoning_max_tokens": null
+}
+{
+  "day": "2026-11-26",
+  "count": 6
+}
+== SCRATCH-SOFT
+S13-SCRATCH-SOFT 3d86fd0a correct=True abs=False real=2
+S13-SCRATCH-SOFT 70b3e69b correct=True abs=False real=2
+S13-SCRATCH-SOFT a89d7624 correct=False abs=False real=2
+{
+  "n": 3,
+  "n_correct": 2,
+  "n_abstained": 0,
+  "accuracy": 0.6666666666666666,
+  "real_calls": 6,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-SCRATCH-SOFT",
+  "set": "smoke3",
+  "reasoning_max_tokens": null
+}
+{
+  "day": "2026-11-26",
+  "count": 12
+}
+== TEMP
+S13-TEMP 3d86fd0a correct=True abs=False real=2
+S13-TEMP 70b3e69b correct=True abs=False real=2
+S13-TEMP a89d7624 correct=False abs=False real=2
+{
+  "n": 3,
+  "n_correct": 2,
+  "n_abstained": 0,
+  "accuracy": 0.6666666666666666,
+  "real_calls": 6,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-TEMP",
+  "set": "smoke3",
+  "reasoning_max_tokens": null
+}
+{
+  "day": "2026-11-26",
+  "count": 18
+}
+== REASON-CUE
+S13-REASON-CUE 3d86fd0a correct=True abs=False real=2
+S13-REASON-CUE 70b3e69b correct=True abs=False real=2
+S13-REASON-CUE a89d7624 correct=False abs=False real=2
+{
+  "n": 3,
+  "n_correct": 2,
+  "n_abstained": 0,
+  "accuracy": 0.6666666666666666,
+  "real_calls": 6,
+  "parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-REASON-CUE",
+  "set": "smoke3",
+  "reasoning_max_tokens": 800
+}
+{
+  "day": "2026-11-26",
+  "count": 24
+}
+== S2 DONE

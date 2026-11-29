@@ -1,0 +1,150 @@
+== DAY-C START 2026-11-28T00:19:19Z ledger day=2026-11-27 count=771
+== CUR-RERUN smoke3 00:19:19
+S13-CUR-RERUN 3d86fd0a correct=True abs=False real=2
+S13-CUR-RERUN 70b3e69b correct=True abs=False real=2
+S13-CUR-RERUN a89d7624 correct=False abs=False real=2
+{
+}
+rc=0 {"day":"2026-11-28","count":6}
+== TEMP smoke3 00:19:46
+S13-TEMP 3d86fd0a correct=True abs=False real=2
+S13-TEMP 70b3e69b correct=True abs=False real=2
+S13-TEMP a89d7624 correct=False abs=False real=2
+{
+}
+rc=0 {"day":"2026-11-28","count":12}
+== CUR-RERUN debug8 00:20:15
+S13-CUR-RERUN 3d86fd0a correct=True abs=False real=2
+S13-CUR-RERUN 70b3e69b correct=True abs=False real=2
+S13-CUR-RERUN a89d7624 correct=False abs=False real=2
+S13-CUR-RERUN 6456829e correct=True abs=False real=2
+S13-CUR-RERUN 26bdc477 correct=True abs=False real=2
+S13-CUR-RERUN 370a8ff4 correct=False abs=False real=2
+S13-CUR-RERUN f4f1d8a4_abs correct=True abs=True real=1
+S13-CUR-RERUN 0a995998 correct=False abs=False real=2
+{
+}
+rc=0 {"day":"2026-11-28","count":27}
+== TEMP debug8 00:21:19
+S13-TEMP 3d86fd0a correct=True abs=False real=2
+S13-TEMP 70b3e69b correct=True abs=False real=2
+S13-TEMP a89d7624 correct=False abs=False real=2
+S13-TEMP 6456829e correct=True abs=False real=2
+S13-TEMP 26bdc477 correct=True abs=False real=2
+S13-TEMP 370a8ff4 correct=False abs=False real=2
+S13-TEMP f4f1d8a4_abs correct=True abs=True real=1
+S13-TEMP 0a995998 correct=False abs=False real=2
+{
+}
+rc=0 {"day":"2026-11-28","count":42}
+== CUR-RERUN fresh40 00:22:31
+S13-CUR-RERUN 00ca467f correct=True abs=False real=2
+S13-CUR-RERUN 06db6396 correct=True abs=False real=2
+S13-CUR-RERUN 07741c44 correct=True abs=False real=2
+S13-CUR-RERUN 07b6f563 correct=True abs=False real=2
+S13-CUR-RERUN 0a34ad58 correct=True abs=False real=2
+S13-CUR-RERUN 0db4c65d correct=True abs=False real=2
+S13-CUR-RERUN 1192316e correct=True abs=False real=2
+S13-CUR-RERUN 1568498a correct=True abs=False real=2
+S13-CUR-RERUN 16c90bf4 correct=True abs=False real=2
+S13-CUR-RERUN 18dcd5a5 correct=True abs=False real=2
+S13-CUR-RERUN 2311e44b correct=True abs=False real=2
+S13-CUR-RERUN 2bf43736 correct=True abs=False real=2
+S13-CUR-RERUN 2c63a862 correct=True abs=False real=2
+S13-CUR-RERUN 3b6f954b correct=True abs=False real=2
+S13-CUR-RERUN 3e321797 correct=True abs=False real=2
+S13-CUR-RERUN 3fdac837 correct=False abs=False real=2
+S13-CUR-RERUN 4100d0a0 correct=True abs=False real=2
+S13-CUR-RERUN 42ec0761 correct=True abs=False real=2
+S13-CUR-RERUN 4baee567 correct=True abs=False real=2
+S13-CUR-RERUN 4f54b7c9 correct=False abs=False real=2
+S13-CUR-RERUN 51b23612 correct=True abs=False real=2
+S13-CUR-RERUN 54026fce correct=False abs=False real=2
+S13-CUR-RERUN 561fabcd correct=True abs=False real=2
+S13-CUR-RERUN 5831f84d correct=True abs=False real=2
+S13-CUR-RERUN 5a4f22c0 correct=True abs=False real=2
+S13-CUR-RERUN 5e1b23de correct=True abs=False real=2
+S13-CUR-RERUN 603deb26 correct=True abs=False real=2
+S13-CUR-RERUN 60d45044 correct=True abs=False real=2
+S13-CUR-RERUN 6ae235be correct=True abs=False real=2
+S13-CUR-RERUN 6c49646a correct=True abs=False real=2
+S13-CUR-RERUN 6cb6f249 correct=True abs=False real=2
+S13-CUR-RERUN 72e3ee87 correct=True abs=False real=2
+S13-CUR-RERUN 7e00a6cb correct=True abs=False real=2
+S13-CUR-RERUN 8464fc84 correct=True abs=False real=2
+S13-CUR-RERUN 853b0a1d correct=True abs=False real=2
+S13-CUR-RERUN 85fa3a3f correct=False abs=False real=2
+S13-CUR-RERUN 8752c811 correct=True abs=False real=2
+S13-CUR-RERUN 89941a93 correct=True abs=False real=2
+S13-CUR-RERUN 8cf4d046 correct=True abs=False real=2
+S13-CUR-RERUN 8fb83627 correct=True abs=False real=2
+{
+}
+rc=0 {"day":"2026-11-28","count":122}
+== TEMP fresh40 00:28:35
+S13-TEMP 00ca467f correct=True abs=False real=2
+S13-TEMP 06db6396 correct=True abs=False real=2
+S13-TEMP 07741c44 correct=True abs=False real=2
+S13-TEMP 07b6f563 correct=True abs=False real=2
+S13-TEMP 0a34ad58 correct=True abs=False real=2
+S13-TEMP 0db4c65d correct=True abs=False real=2
+S13-TEMP 1192316e correct=True abs=False real=2
+S13-TEMP 1568498a correct=True abs=False real=2
+S13-TEMP 16c90bf4 correct=True abs=False real=2
+S13-TEMP 18dcd5a5 correct=True abs=False real=2
+S13-TEMP 2311e44b correct=True abs=False real=2
+S13-TEMP 2bf43736 correct=True abs=False real=2
+S13-TEMP 2c63a862 correct=True abs=False real=2
+S13-TEMP 3b6f954b correct=True abs=False real=2
+S13-TEMP 3e321797 correct=True abs=False real=2
+S13-TEMP 3fdac837 correct=True abs=False real=2
+S13-TEMP 4100d0a0 correct=True abs=False real=2
+S13-TEMP 42ec0761 correct=True abs=False real=2
+S13-TEMP 4baee567 correct=True abs=False real=2
+S13-TEMP 4f54b7c9 correct=True abs=False real=2
+S13-TEMP 51b23612 correct=True abs=False real=2
+S13-TEMP 54026fce correct=False abs=False real=2
+S13-TEMP 561fabcd correct=True abs=False real=2
+S13-TEMP 5831f84d correct=True abs=False real=2
+S13-TEMP 5a4f22c0 correct=True abs=False real=2
+S13-TEMP 5e1b23de correct=True abs=False real=2
+S13-TEMP 603deb26 correct=True abs=False real=2
+S13-TEMP 60d45044 correct=True abs=False real=2
+S13-TEMP 6ae235be correct=True abs=False real=2
+S13-TEMP 6c49646a correct=True abs=False real=2
+S13-TEMP 6cb6f249 correct=True abs=False real=2
+S13-TEMP 72e3ee87 correct=True abs=False real=2
+S13-TEMP 7e00a6cb correct=True abs=False real=2
+S13-TEMP 8464fc84 correct=True abs=False real=2
+S13-TEMP 853b0a1d correct=True abs=False real=2
+S13-TEMP 85fa3a3f correct=True abs=False real=2
+S13-TEMP 8752c811 correct=True abs=False real=2
+S13-TEMP 89941a93 correct=True abs=False real=2
+S13-TEMP 8cf4d046 correct=True abs=False real=2
+S13-TEMP 8fb83627 correct=True abs=False real=2
+{
+}
+rc=0 {"day":"2026-11-28","count":202}
+2026-11-28 00:35:15.999 | INFO     | __main__:latest_rows:236 - CUR-RERUN fresh40: using 20261128_002231 (40 rows)
+2026-11-28 00:35:16.000 | INFO     | __main__:latest_rows:236 - TEMP fresh40: using 20261128_002835 (40 rows)
+# s13 fresh40 summary (n=40, ALL-gold answerable n=40, selection-clean n=40)
+
+| arm | board | correct | wrong | OVER-ABS | ASM | _abs ok | OVER-ANS | med len/gold | parse_fail | trunc | >3x gold |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| CUR-RERUN | allgold | 36/40 | 4 | 0 | 0 | 0/0 | 0 | 1.00 | 0 | 0 | 8 |
+| CUR-RERUN | allgold_clean | 36/40 | 4 | 0 | 0 | 0/0 | 0 | 1.00 | 0 | 0 | 8 |
+| CUR-RERUN | all40 | 36/40 | 4 | 0 | 0 | 0/0 | 0 | 1.00 | 0 | 0 | 8 |
+| TEMP | allgold | 39/40 | 1 | 0 | 0 | 0/0 | 0 | 2.38 | 0 | 0 | 17 |
+| TEMP | allgold_clean | 39/40 | 1 | 0 | 0 | 0/0 | 0 | 2.38 | 0 | 0 | 17 |
+| TEMP | all40 | 39/40 | 1 | 0 | 0 | 0/0 | 0 | 2.38 | 0 | 0 | 17 |
+
+| arm | ALL-gold W/L (net) | sign p | clean W/L (net) | all-n W/L (net) | guard | inputs |
+|---|---|---:|---|---|---|---|
+| TEMP | 3/0 (+3) | 0.250 | 3/0 (+3) | 3/0 (+3) | ok | ok |
+
+Winner: `{'winner': 'TEMP', 'status': 'WIN', 'ranked': ['TEMP'], 'clean_claim_ok': True}`
+
+Per-type net delta (ALL-gold):
+- TEMP: {'multi-session': 3, 'knowledge-update': 0, 'single-session-preference': 0, 'temporal-reasoning': 0, 'single-session-assistant': 0, 'single-session-user': 0}
+
+== DAY-C DONE 2026-11-28T00:35:16Z

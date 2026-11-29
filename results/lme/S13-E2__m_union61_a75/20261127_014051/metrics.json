@@ -1,0 +1,18 @@
+{
+  "n": 60,
+  "n_correct": 33,
+  "n_abstained": 18,
+  "accuracy": 0.55,
+  "real_calls": 162,
+  "parse_fail": 0,
+  "truncated_length": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [
+    "5d3d2817"
+  ],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-E2",
+  "set": "m_union61_a75",
+  "reasoning_max_tokens": null
+}

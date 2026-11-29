@@ -1,0 +1,14 @@
+{
+  "arch": "S13-TEMP",
+  "set": "smoke3",
+  "setting": "s",
+  "replay_only": true,
+  "real_calls": 6,
+  "fake": false,
+  "enable_reasoning": false,
+  "reasoning_max_tokens": null,
+  "reader": "nvidia/nemotron-3.5-super-vl:free",
+  "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "ts": "20261128_001946",
+  "tag": "s13"
+}

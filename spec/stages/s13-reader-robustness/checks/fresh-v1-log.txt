@@ -1,0 +1,19 @@
+=== CUR-RERUN 10:50:52
+2026-11-28 10:50:53.054 | INFO     | lme.leak_guard:assert_disjoint:106 - leak guard: fresh_v1 (40 qids) is disjoint from pool120, hard30, mini, val40, union61, heldout110  "n_correct": 30,  "real_calls": 72,  "parse_fail": 0,  "truncated_length": 0,  "missing_context": [],
+{"day":"2026-11-28","count":362}
+=== TEMP 10:56:13
+2026-11-28 10:56:13.828 | INFO     | lme.leak_guard:assert_disjoint:106 - leak guard: fresh_v1 (40 qids) is disjoint from pool120, hard30, mini, val40, union61, heldout110  "n_correct": 31,  "real_calls": 74,  "parse_fail": 0,  "truncated_length": 0,  "missing_context": [],
+{"day":"2026-11-28","count":436}
+=== SCRATCH-ONLY 11:02:36
+2026-11-28 11:02:36.935 | INFO     | lme.leak_guard:assert_disjoint:106 - leak guard: fresh_v1 (40 qids) is disjoint from pool120, hard30, mini, val40, union61, heldout110  "n_correct": 32,  "real_calls": 74,  "parse_fail": 0,  "truncated_length": 0,  "missing_context": [],
+{"day":"2026-11-28","count":510}
+=== TEMP-WORDS-ONLY 11:08:57
+2026-11-28 11:08:58.192 | INFO     | lme.leak_guard:assert_disjoint:106 - leak guard: fresh_v1 (40 qids) is disjoint from pool120, hard30, mini, val40, union61, heldout110  "n_correct": 32,  "real_calls": 78,  "parse_fail": 0,  "truncated_length": 0,  "missing_context": [],
+{"day":"2026-11-28","count":588}
+=== CUR-RERUN-2 11:15:16
+2026-11-28 11:15:16.612 | INFO     | lme.leak_guard:assert_disjoint:106 - leak guard: fresh_v1 (40 qids) is disjoint from pool120, hard30, mini, val40, union61, heldout110  "n_correct": 30,  "real_calls": 72,  "parse_fail": 0,  "truncated_length": 0,  "missing_context": [],
+{"day":"2026-11-28","count":660}
+=== TEMP-2 11:20:58
+2026-11-28 11:20:58.906 | INFO     | lme.leak_guard:assert_disjoint:106 - leak guard: fresh_v1 (40 qids) is disjoint from pool120, hard30, mini, val40, union61, heldout110  "n_correct": 29,  "real_calls": 77,  "parse_fail": 0,  "truncated_length": 0,  "missing_context": [],
+{"day":"2026-11-28","count":737}
+ALLDONE

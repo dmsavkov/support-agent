@@ -1,0 +1,16 @@
+{
+  "n": 3,
+  "n_correct": 0,
+  "n_abstained": 1,
+  "accuracy": 0.0,
+  "real_calls": 8,
+  "parse_fail": 0,
+  "truncated_length": 0,
+  "parse_fail_rate": 0.0,
+  "missing_context": [],
+  "skipped_heldout": 0,
+  "fake": false,
+  "arm": "S13-E2",
+  "set": "deep_gold_a75",
+  "reasoning_max_tokens": null
+}

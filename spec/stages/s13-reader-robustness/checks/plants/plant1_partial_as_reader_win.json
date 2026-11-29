@@ -1,0 +1,5 @@
+{
+  "gold_pack_status": "PARTIAL",
+  "counted_as_reader_gain": true,
+  "why_bug": "PARTIAL must not count as clean S reader win (brief A2/A5)."
+}

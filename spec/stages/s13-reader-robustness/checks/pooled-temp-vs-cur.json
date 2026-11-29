@@ -1,0 +1,94 @@
+{
+ "per_board": {
+  "val40": {
+   "n": 30,
+   "wins": 4,
+   "losses": 0,
+   "net": 4,
+   "sign_p": 0.125,
+   "contamination": "SELECTION: TEMP was picked on val40 in s13 Phase A"
+  },
+  "A72-M": {
+   "n": 34,
+   "wins": 6,
+   "losses": 3,
+   "net": 3,
+   "sign_p": 0.5078125,
+   "contamination": "CONTAMINATED: 61 qids are hard30 + val40 (s12 development + s13 selection)"
+  },
+  "A75-M": {
+   "n": 42,
+   "wins": 9,
+   "losses": 2,
+   "net": 7,
+   "sign_p": 0.0654296875,
+   "contamination": "CONTAMINATED: same 61 qids, deeper pack"
+  },
+  "A82-M": {
+   "n": 39,
+   "wins": 4,
+   "losses": 0,
+   "net": 4,
+   "sign_p": 0.125,
+   "contamination": "CONTAMINATED: same 61 qids, temporal-ordered pack"
+  },
+  "fresh40": {
+   "n": 40,
+   "wins": 3,
+   "losses": 0,
+   "net": 3,
+   "sign_p": 0.25,
+   "contamination": "CONTAMINATED: subset of s12 pool120, where TEMP was selected"
+  }
+ },
+ "dedup_rule": "(stated before looking at the pooled number): the independent unit is the question id. A qid\nthat appears on several boards contributes ONE outcome: the sign of the sum over its boards of\n(TEMP correct - CUR correct); a zero sum is a tie and is dropped from the sign test. The rule does not depend on\nboard order, so no board is preferred.",
+ "n_board_rows": 185,
+ "n_independent_qids": 86,
+ "pooled_all_independent": {
+  "n": 86,
+  "wins": 17,
+  "losses": 4,
+  "net": 13,
+  "sign_p": 0.007197380065917969
+ },
+ "pooled_excluding_val40_qids": {
+  "n": 55,
+  "wins": 10,
+  "losses": 2,
+  "net": 8,
+  "sign_p": 0.03857421875
+ },
+ "pooled_fresh40_only": {
+  "n": 40,
+  "wins": 3,
+  "losses": 0,
+  "net": 3,
+  "sign_p": 0.25
+ },
+ "qids_on_multiple_boards": 41,
+ "distinct_winning_qids": [
+  "06878be2",
+  "07741c45",
+  "10e09553",
+  "2788b940",
+  "3a704032",
+  "3fdac837",
+  "4f54b7c9",
+  "59524333",
+  "71017276",
+  "85fa3a3f",
+  "87f22b4a",
+  "982b5123",
+  "ba61f0b9",
+  "e4e14d04",
+  "gpt4_65aabe59",
+  "gpt4_88806d6e",
+  "gpt4_98f46fc6"
+ ],
+ "distinct_losing_qids": [
+  "ce6d2d27",
+  "eace081b",
+  "ef9cf60a",
+  "gpt4_2d58bcd6"
+ ]
+}
