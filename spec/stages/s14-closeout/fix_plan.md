@@ -154,6 +154,9 @@ Legend: `pending`, `done: confirmed / directional / refuted`, `PAUSED (ERN)`, `d
   - r3 #7 `probe` records `models` and `git_sha`; test for `--models ERN`. R3 result artifact: `checks/R3-result.md`. **R4 low is pinned at `reasoning.max_tokens=800` for both models** (the probed level; no effort scale).
   - r3 #8 `remote_used()` stays fail-open (warning, local ledger). Other agents may share the key; the preflight records `remote_used` per step.
 
+- **debug8 gate (2026-11-30 14:03-14:16 UTC, dev pack `results/lme/A72/20261101_103141`, `diagnostic`).** NEM CUR: 8 rows, 5 correct, 15 real calls (one `_abs` row is judged by rule, no judge call), 0 x 429, `wall_s` 68.8. ERN CUR: 8 rows, 15 real calls, 7 x 429 (`detail:Error code: 429 - Provider returned error`, an upstream Baidu burst, not a daily limit), `wall_s` 726.5, `served_models` exactly `baidu/ernie-5.5-flash-preview:free`. Both `success`, 1 session, `cache_hits` 0. Expect ERN arms of 35 rows at roughly 50-60 min each, so R1 ERN is about 3 h and the replicate another 3 h.
+- **Idle counter reading (14:03 UTC, 10 min after the last call):** provider `used` 17 = local usable 17 while 8 attempts were 429. Confirms that 429s are not counted by the provider and the counter catches up after the lag. Today's spend after debug8: 47 usable (local), 62 HTTP attempts, 15 x 429.
+
 ## G. Review log
 
 - **Pass 1 (2026-11-30):** read all s14 files, `spec.mdc`, `common-traps.txt`; checked brief claims against code (`lme/llm.py`, `lme/query.py`, `lme/leak_guard.py`, `lme/budget_day.py`, `lme/runner.py`, `lme/data.py`); counted clean fresh pool (175 / 5 `_abs`); verified 0-call pack rebuild on 3 qids; confirmed ERN id live (ctx 1,024,000, supports `reasoning_effort`); baseline `pytest` 207 passed / 1 skipped. Found O1–O18.
