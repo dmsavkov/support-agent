@@ -165,6 +165,10 @@ Legend: `pending`, `done: confirmed / directional / refuted`, `PAUSED (ERN)`, `d
   - A1 (is the weaker-of-two rule binding on S) is answered by the H #12 text itself: yes. No SPEC-CHANGE.
   - Exploratory only (not labels): pooled S + A72-M rep1 ALL-gold 9/1, net +8 on n=52, p about 0.022; this pools two partly overlapping packs.
 - **S2 oracle, ERN side started (Day 1):** `checks/arm-S2.md`; set names `fresh_v2_{s_A72,m_A72,m_A75}_oracle`.
+- **S2 oracle, ERN side done (Day 1, 2026-11-30; `checks/s2/S2-ERN-report.md`, `scripts/s14_s2_report.py`).** 3 arms, 35 rows each, all `success`, 69 / 67 / 68 real calls. Local ledger after S2: 821 usable requests of the 900 limit (1033 attempts, 212 x 429).
+  - ALL-gold oracle - method net: S 0 (3/3, n=29, upper90 3.59 vs floor 2.38); A72-M +2 (2/0, n=23, upper90 2.00 vs floor 1.89); A75-M +2 (3/1, n=24, upper90 3.79 vs floor 1.97). No overall cell meets "upper90 <= floor", and none shows oracle > floor with p < 0.10, so **saturation is not shown and not refuted** at this n. Per type, SSA, SSU, SSP (M) and TR (A72-M) cells are 0/0 but have n of 1-6, so they are uninformative.
+  - All rows: +4 (S), +8 (A72-M), +7 (A75-M); 6 / 12 / 11 rows lack ALL gold in the method pack, so these gains are the retrieval ceiling (M: about a third of rows), not reader headroom.
+  - Reading: on rows where the method pack already holds all gold, giving ERN a cleaner pack changes little (S: 3 gains, 3 losses), which is consistent with F1 (reader near ceiling on retrieved evidence) but the sample cannot confirm it. Retrieval on M is the large lever.
 
 ## G. Review log
 
