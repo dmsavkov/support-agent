@@ -1,0 +1,10 @@
+{
+  "arm": "S14-ERN-CUR",
+  "run_id": "S14-ERN-CUR__dev_debug8_pack__rep1",
+  "status": "success",
+  "n": 3,
+  "n_correct": 2,
+  "real_calls": 6,
+  "text_source_reasoning_fallback": 0,
+  "fake": false
+}

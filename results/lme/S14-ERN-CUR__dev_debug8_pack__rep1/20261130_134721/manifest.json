@@ -1,0 +1,22 @@
+{
+  "arch": "S14-ERN-CUR",
+  "mode": "real",
+  "tag": "s14",
+  "status": "success",
+  "stop_reason": null,
+  "model_label": "ERN",
+  "reader_requested": "baidu/ernie-5.5-flash-preview:free",
+  "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "set": "dev_debug8_pack",
+  "set_status": "diagnostic",
+  "replicate": 1,
+  "replay_only": true,
+  "real_calls": 6,
+  "reasoning": false,
+  "prompt": "direct",
+  "pack_run": "/agent/repos/support-agent/results/lme/A72/20261101_103141",
+  "pack_prompts_sha256": "0187e4b464cbb8388b1def0261f1236c20535e4d41826cf9f5bb17ed84592698",
+  "git_sha": "3a582ecc3b4a67bb0f6fca7c897bd1c9f28034f8",
+  "cache_hits": 0,
+  "ts": "20261130_134721"
+}
