@@ -129,6 +129,14 @@ def assert_disjoint(
 def require_guard(set_name: str, qids: Iterable[str]) -> None:
     """Every ``fresh*`` set name is guarded before scoring (s13 kept this only in scripts/s13_replay.py)."""
     if set_name.startswith("fresh"):
+        retired = [n for n in BAN_NAMES if n.startswith("fresh") and n != "fresh_v2" and set_name.startswith(n)]
+        if retired:
+            raise SystemExit(f"{set_name!r} uses retired name {retired[0]!r}: retired sets are development data, never 'fresh'")
+        if set_name.startswith("fresh_v2"):
+            frozen = set(json.loads(FRESH_V2.read_text(encoding="utf-8")))
+            stray = sorted(set(qids) - frozen)
+            if stray:
+                raise SystemExit(f"{set_name!r} carries {len(stray)} qids outside the frozen fresh_v2 selection: {stray[:3]}")
         # Derived names (fresh_v2_s, fresh_v2_noise40, ...) share their family's ban entry with the frozen parent set.
         family = {n for n in BAN_NAMES if set_name.startswith(n)} | {set_name}
         assert_disjoint(qids, set_name, exclude=family)

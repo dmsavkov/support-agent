@@ -11,10 +11,10 @@ def row(qid, correct, **kw):
     return {**base, **kw}
 
 
-def make_run(tmp_path, name, rows, status="ok", mode="real"):
+def make_run(tmp_path, name, rows, status="ok", mode="real", **extra):
     d = tmp_path / name
     d.mkdir()
-    (d / "manifest.json").write_text(json.dumps({"arch": name, "status": status, "mode": mode, "model_label": "ERN"}))
+    (d / "manifest.json").write_text(json.dumps({"arch": name, "status": status, "mode": mode, "model_label": "ERN", **extra}))
     (d / "predictions.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
     calls = [{"role": "read", "real_call": True, "tokens_in": 100, "tokens_out": 5, "latency_ms": 10.0, "finish_reason": "stop", "reasoning_tokens": None}]
     (d / "calls.jsonl").write_text("\n".join(json.dumps(c) for c in calls))
@@ -67,3 +67,30 @@ def test_method_status_real_files():
     from scripts import s14_method_status as ms
 
     assert ms.main() == 0
+
+
+def test_cost_reports_failed_and_discarded_attempts_separately():
+    calls = [
+        {"role": "read", "real_call": True, "ok": True, "tokens_in": 10, "tokens_out": 5, "finish_reason": "stop"},
+        {"role": "read", "real_call": False, "ok": False, "http_status": 429, "flags": ["http_429"]},
+        {"role": "read", "real_call": False, "ok": False, "http_status": 200, "tokens_out": 40, "finish_reason": "length",
+         "flags": ["discarded:reasoning_only_length"]},
+    ]
+    cost = sm.std_cost([{"tokens_in": 10}], calls)
+    assert cost["failed_attempts"] == 1 and cost["attempts_429"] == 1 and cost["discarded_attempts"] == 1
+    assert cost["discarded_tokens_out"] == 40 and cost["cap_hits"] == 1
+
+
+def test_partial_and_absent_rows_never_count_as_reader_gain(tmp_path):
+    base = sm.load_run(make_run(tmp_path, "b2", [row("a", False), row("b", False, gold_pack_status="PARTIAL"), row("c", False, gold_pack_status="ABSENT")]))
+    arm = sm.load_run(make_run(tmp_path, "a2", [row("a", True), row("b", True, gold_pack_status="PARTIAL"), row("c", True, gold_pack_status="ABSENT")]))
+    out = sm.summarise(arm, base)
+    assert out["paired_vs_baseline"]["wins"] == 3
+    assert out["paired_vs_baseline_all_gold"]["wins"] == 1
+
+
+def test_paired_table_refuses_mixed_set_status(tmp_path):
+    base = sm.load_run(make_run(tmp_path, "b3", [row("a", False)], set_status="clean"))
+    arm = sm.load_run(make_run(tmp_path, "a3", [row("a", True)], set_status="selected"))
+    with pytest.raises(SystemExit):
+        sm.summarise(arm, base)

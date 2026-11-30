@@ -39,7 +39,7 @@ from lme import leak_guard as lg  # noqa: E402
 from lme import s14_budget  # noqa: E402
 from lme.budget_day import add_calls, day_file  # noqa: E402
 from lme.judge_prompts import JUDGE_PROMPT_V, get_anscheck_prompt  # noqa: E402
-from lme.llm import Budget, FakeLLM, LLMCallError, OpenRouterLLM  # noqa: E402
+from lme.llm import Budget, BudgetExhausted, FakeLLM, LLMCallError, OpenRouterLLM  # noqa: E402
 from lme.parse import ABSTAIN_TEXT, abstained, abstention_rule_label, judge_label, parse_reader  # noqa: E402
 from lme.prompts import (  # noqa: E402
     INSTR_DIRECT_V1,
@@ -62,6 +62,9 @@ ARMS: dict[str, dict[str, Any]] = {
 READER_MAX_TOKENS = 1200
 REASONING_MAX_TOKENS = 800
 CALLS_PER_QID = 2.0  # read + judge; _abs rows are rule-judged so the true mean is a little lower
+# An arm stops (status quota_stopped) once its HTTP attempts pass this multiple of its estimate: a 429/5xx storm must
+# not drain the day's quota inside one arm (audit r1 #3).
+ATTEMPTS_CAP_FACTOR = 1.5
 
 
 class InvalidModel(RuntimeError):
@@ -90,6 +93,20 @@ def _load_preds(run: Path) -> dict[str, dict]:
 def _messages(question: str, qdate: str, memory: str, instr: str) -> list[dict]:
     user = READER_USER_TEMPLATE_V1.format(instructions=instr, memory=memory, current_date=qdate, question=question)
     return [{"role": "system", "content": SYSTEM_READER_V1}, {"role": "user", "content": user}]
+
+
+def _sha256(path: Path) -> str | None:
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
+
+
+def _git_sha() -> str:
+    return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
+
+def _count_cached(calls_path: Path) -> int:
+    if not calls_path.exists():
+        return 0
+    return sum(1 for line in calls_path.read_text(encoding="utf-8").splitlines() if line.strip() and json.loads(line).get("cached"))
 
 
 def _dirty_tracked() -> bool:
@@ -201,6 +218,10 @@ def run_arm(
         for qid in todo:
             if qid in done:
                 continue
+            if not fake and llm.budget.attempts > ATTEMPTS_CAP_FACTOR * est:
+                logger.error("{}: {} attempts passed {}x the estimate {}; stopping the arm", arm_label, llm.budget.attempts, ATTEMPTS_CAP_FACTOR, est)
+                status = "quota_stopped"
+                break
             pred = preds[qid]
             memory = mems.get(qid)
             if memory is None:
@@ -234,9 +255,10 @@ def run_arm(
                 correct, judge_raw, judge_model = _judge(
                     llm, qid=qid, qtype=qtype, question=question, gold=gold, answer=answer, expect_abstain=expect_abs, setting=ns
                 )
-            except (LLMCallError, InvalidModel) as exc:
+            except (LLMCallError, InvalidModel, BudgetExhausted) as exc:
                 logger.error("{} {}: {}", arm_label, qid, exc)
-                status = status if status == "INVALID_MODEL" else "infra_error"
+                if status != "INVALID_MODEL":
+                    status = "quota_stopped" if isinstance(exc, BudgetExhausted) else "infra_error"
                 _flush_events(llm, out, run_id)
                 if not fake:
                     n = llm.budget.real_calls - before
@@ -297,6 +319,10 @@ def run_arm(
                     ROOT, arm=arm_label, qid=qid, attempts=llm.budget.attempts - before_att,
                     attempts_429=llm.budget.attempts_429 - before_429, usable=q_real,
                 )
+    cache_hits = _count_cached(out / "calls.jsonl")
+    if not fake and cache_hits and status == "success":
+        logger.error("{}: {} cached rows in a real run; scored runs must be live draws", arm_label, cache_hits)
+        status = "invalid_cache_hits"
     metrics = {
         "arm": arm_label,
         "run_id": run_id,
@@ -322,6 +348,9 @@ def run_arm(
         "real_calls": real_calls,
         "reasoning": reasoning,
         "pack_run": str(pack_run),
+        "pack_prompts_sha256": _sha256(pack_run / "prompts.md"),
+        "git_sha": _git_sha(),
+        "cache_hits": cache_hits,
         "ts": ts,
     }
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
@@ -329,13 +358,21 @@ def run_arm(
     logger.info("done {}", metrics)
     if status == "INVALID_MODEL":
         raise SystemExit(2)
+    if status == "quota_stopped":
+        raise SystemExit(3)
     return {"metrics": metrics, "out": str(out), "rows": rows}
 
 
 def probe(pack_run: Path, qids: list[str], fake: bool) -> dict:
-    """R3: {NEM, ERN} x {reasoning off, on} on `qids` (2 items -> 4 reads). Reads only, no judge."""
+    """R3: {NEM, ERN} x {reasoning off, on} on one qid (4 reads, no judge)."""
     preds, mems = _load_preds(pack_run), load_memories(pack_run)
     enter_s14_mode()
+    qids = qids[:1]
+    held = lg.ban_sets()["heldout110"]
+    if any(q in held for q in qids):
+        raise SystemExit("held-out qids refused (never read)")
+    if not fake and os.environ.get("LME_REPLAY") == "1":
+        raise SystemExit("LME_REPLAY=1: the R3 probe must hit the live model")
     est = len(qids) * 4
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     out = ROOT / "results/lme/S14-R3-probe" / ts
@@ -348,7 +385,7 @@ def probe(pack_run: Path, qids: list[str], fake: bool) -> dict:
     rows = []
     for label in ("NEM", "ERN"):
         for reasoning in (False, True):
-            for qid in qids[:2]:
+            for qid in qids:
                 p = preds[qid]
                 msgs = _messages(p["question"], p.get("question_date") or "", mems[qid], INSTR_DIRECT_V1)
                 llm.tag = {"arm": f"S14-R3-{label}", "qid": qid, "step": int(reasoning)}
@@ -363,7 +400,7 @@ def probe(pack_run: Path, qids: list[str], fake: bool) -> dict:
                         "model": label, "reasoning": reasoning, "qid": qid, "served": r.model,
                         "reasoning_tokens": r.reasoning_tokens, "text_source": r.text_source,
                         "finish_reason": r.finish_reason, "tokens_out": r.tokens_out, "raw_usage": r.raw_usage,
-                        "body_dropped": r.reasoning_body_dropped, "answer_head": (r.text or "")[:160],
+                        "body_dropped": r.reasoning_body_dropped, "answer_chars": len(r.text or ""), "answer_head": (r.text or "")[:160],
                     }
                 except LLMCallError as exc:
                     row = {"model": label, "reasoning": reasoning, "qid": qid, "error": str(exc)[:300]}
@@ -396,7 +433,7 @@ def main() -> None:
     r.add_argument("--arm", required=True, choices=sorted(ARMS))
     r.add_argument("--pack-run", required=True, type=Path)
     r.add_argument("--set-name", required=True)
-    r.add_argument("--set-status", default="clean", choices=["clean", "selected", "diagnostic", "retired"])
+    r.add_argument("--set-status", required=True, choices=["clean", "selected", "diagnostic", "retired"])
     r.add_argument("--replicate", type=int, default=1)
     r.add_argument("--qids", nargs="*")
     r.add_argument("--limit", type=int)
@@ -406,7 +443,7 @@ def main() -> None:
     r.add_argument("--tag", default="")
     p = sub.add_parser("probe")
     p.add_argument("--pack-run", required=True, type=Path)
-    p.add_argument("--qids", nargs=2, required=True)
+    p.add_argument("--qids", nargs=1, required=True)
     p.add_argument("--fake", action="store_true")
     args = ap.parse_args()
     enter_s14_mode()

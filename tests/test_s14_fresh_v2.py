@@ -65,6 +65,15 @@ def test_require_guard_covers_every_fresh_name():
     lg.require_guard("not-a-fresh-set", sorted(lg.ban_sets()["pool120"])[:3])
 
 
+def test_require_guard_refuses_retired_name_and_non_subset_fresh_v2():
+    ids = _ids("fresh_v2_qids.json")
+    with pytest.raises(SystemExit):
+        lg.require_guard("fresh_v1_s", ids)
+    with pytest.raises(SystemExit):
+        lg.require_guard("fresh_v2_s", ids[:3] + sorted(lg.ban_sets()["pool120"])[:1])
+    lg.require_guard("fresh_v2_s", ids[:5])
+
+
 def test_files_match_recorded_sha_and_selection_reproduces():
     rep = json.loads((CHECKS / "fresh-v2-selection.json").read_text())
     for name, sha in rep["sha256"].items():

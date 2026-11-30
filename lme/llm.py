@@ -672,20 +672,35 @@ class OpenRouterLLM:
         )
 
     def _failed_attempt(
-        self, *, role: str, model: str, attempt: int, http_status: int | None, reason: str, enable_reasoning: bool
+        self, *, role: str, model: str, attempt: int, http_status: int | None, reason: str, enable_reasoning: bool,
+        model_served: str | None = None, finish_reason: str | None = None, latency_ms: float | None = None,
+        tokens_in: int | None = None, tokens_out: int | None = None, reasoning_tokens: int | None = None,
+        raw_usage: dict | None = None, text_source: str = "content",
     ) -> None:
+        """Log one HTTP attempt that produced no usable result (transport/status error, or a discarded body).
+
+        s14 audit r1 #2: a discarded body (empty choices, empty/refusal text, reasoning-only/length) still cost a
+        request and tokens, so it is logged with its usage and `finish_reason`, never silently retried.
+        """
         self.attempt_events.append(
             attempt_event(
                 self.tag,
                 role=role,
                 model_requested=model,
-                model_served=None,
+                model_served=model_served,
                 ok=False,
                 http_status=http_status,
                 attempt=attempt,
                 real_call=False,
                 cached=False,
+                finish_reason=finish_reason,
+                latency_ms=latency_ms,
+                tokens_in=tokens_in,
+                tokens_out=tokens_out,
+                reasoning_tokens=reasoning_tokens,
+                raw_usage=raw_usage,
                 reasoning_requested=_reasoning_label(enable_reasoning, False),
+                text_source=text_source,
                 flags=(reason,),
             )
         )
@@ -807,6 +822,8 @@ class OpenRouterLLM:
             latency_ms = (time.perf_counter() - started) * 1000.0
             choices = getattr(response, "choices", None) or []
             if not choices:
+                self._failed_attempt(role=role, model=model, attempt=_attempt + 1, http_status=200, reason="discarded:empty_choices",
+                                     enable_reasoning=enable_reasoning, latency_ms=latency_ms)
                 last = LLMCallError(f"empty choices from {model}")
                 if _attempt + 1 >= transport_attempts:
                     raise last
@@ -823,6 +840,10 @@ class OpenRouterLLM:
             text_source = _text_source(message)
             # Empty / refusal body: short retry, then fall through to ultra when available.
             if not (text or "").strip() or _looks_like_refusal(text):
+                self._failed_attempt(role=role, model=model, attempt=_attempt + 1, http_status=200, reason="discarded:empty_or_refusal",
+                                     enable_reasoning=enable_reasoning, model_served=str(used), finish_reason=str(finish),
+                                     latency_ms=latency_ms, tokens_in=tokens_in, tokens_out=tokens_out,
+                                     reasoning_tokens=reasoning_tokens, raw_usage=raw_usage, text_source=text_source)
                 last = LLMCallError(f"empty/refused response from {model}")
                 print(
                     f"llm {model} empty/refused attempt={_attempt+1}/{attempts}; "
@@ -841,6 +862,10 @@ class OpenRouterLLM:
                 and finish == "length"
                 and "ANSWER:" not in (text or "")
             ):
+                self._failed_attempt(role=role, model=model, attempt=_attempt + 1, http_status=200, reason="discarded:reasoning_only_length",
+                                     enable_reasoning=enable_reasoning, model_served=str(used), finish_reason=str(finish),
+                                     latency_ms=latency_ms, tokens_in=tokens_in, tokens_out=tokens_out,
+                                     reasoning_tokens=reasoning_tokens, raw_usage=raw_usage, text_source=text_source)
                 last = LLMCallError(f"reasoning-only/length from {model}")
                 print(
                     f"llm {model} reasoning-only/length attempt={_attempt+1}/{attempts}; retry",

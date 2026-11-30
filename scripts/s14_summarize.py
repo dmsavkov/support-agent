@@ -69,6 +69,10 @@ def std_acc(rows: list[dict]) -> dict:
         "abs_correct": sum(1 for r in abs_rows if r["correct"] is True),
         "abs_n": len(abs_rows),
         "gold_pack_status": dict(Counter(r.get("gold_pack_status") for r in scored)),
+        "correct_by_gold_pack_status": {
+            st: f"{sum(1 for r in scored if r.get('gold_pack_status') == st and r['correct'] is True)}/{sum(1 for r in scored if r.get('gold_pack_status') == st)}"
+            for st in sorted({str(r.get("gold_pack_status")) for r in scored})
+        },
         "per_type": {t: f"{c}/{n}" for t, (c, n) in sorted(by_type.items())},
         "median_answer_to_gold_len": round(statistics.median(ratios), 2) if ratios else None,
         "answers_over_3x_gold": sum(1 for x in ratios if x > 3),
@@ -82,8 +86,14 @@ def std_cost(rows: list[dict], calls: list[dict], wall_s: float | None = None) -
     lat = [c["latency_ms"] for c in real if c.get("latency_ms") is not None]
     rt = [c["reasoning_tokens"] for c in real if c.get("reasoning_tokens") is not None]
     reads = [r for r in rows if r.get("tokens_in") is not None]
+    failed = [c for c in calls if not c.get("ok") and not c.get("cached")]
+    discarded = [c for c in failed if any(str(f).startswith("discarded:") for f in c.get("flags") or [])]
     return {
         "attempts": len(real),
+        "failed_attempts": len(failed) - len(discarded),
+        "attempts_429": sum(1 for c in failed if c.get("http_status") == 429),
+        "discarded_attempts": len(discarded),
+        "discarded_tokens_out": sum(c.get("tokens_out") or 0 for c in discarded),
         "calls_per_q_by_role": {k: round(v / n, 2) for k, v in sorted(by_role.items())},
         "tokens_in_per_q": round(sum(c.get("tokens_in") or 0 for c in real) / n, 1),
         "tokens_out_per_q": round(sum(c.get("tokens_out") or 0 for c in real) / n, 1),
@@ -94,7 +104,7 @@ def std_cost(rows: list[dict], calls: list[dict], wall_s: float | None = None) -
         "latency_ms_p95": _pct(lat, 0.95),
         "wall_s": wall_s,
         "finish_reason": dict(Counter(c.get("finish_reason") for c in real)),
-        "cap_hits": sum(1 for c in real if c.get("finish_reason") == "length"),
+        "cap_hits": sum(1 for c in real + discarded if c.get("finish_reason") == "length"),
         "parse_failure_rate": round(sum(1 for r in rows if r.get("parse_fallback")) / n, 3),
     }
 
@@ -103,8 +113,16 @@ def summarise(run: dict, baseline: dict | None = None) -> dict:
     out = {"arm": run["manifest"].get("arch"), "model_label": run["manifest"].get("model_label"), "run": str(run["run"]),
            "STD-ACC": std_acc(run["rows"]), "STD-COST": std_cost(run["rows"], run["calls"])}
     if baseline is not None:
+        mismatch = {k: (baseline["manifest"].get(k), run["manifest"].get(k)) for k in ("set", "set_status", "judge")
+                    if baseline["manifest"].get(k) != run["manifest"].get(k)}
+        if mismatch:
+            raise SystemExit(f"refusing paired table across different set/set_status/judge: {mismatch}")
         verdict = lambda rows: {r["question_id"]: r["correct"] is True for r in rows if r.get("text_source") != "reasoning_fallback"}  # noqa: E731
         out["paired_vs_baseline"] = {"baseline": str(baseline["run"]), **s14_stats.paired(verdict(baseline["rows"]), verdict(run["rows"]))}
+        # Reader-gain evidence uses rows whose pack holds ALL gold; PARTIAL/ABSENT rows are retrieval failures (audit r1 #7).
+        usable = {r["question_id"] for r in s14_stats.exclude_non_all_gold(run["rows"])}
+        gain = lambda rows: {q: v for q, v in verdict(rows).items() if q in usable}  # noqa: E731
+        out["paired_vs_baseline_all_gold"] = {"baseline": str(baseline["run"]), **s14_stats.paired(gain(baseline["rows"]), gain(run["rows"]))}
     return out
 
 

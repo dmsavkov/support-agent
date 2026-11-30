@@ -21,10 +21,10 @@ def _llm(tmp_path) -> OpenRouterLLM:
     return OpenRouterLLM(api_key="x", budget=Budget(20), temperature=0.0, cache_dir=tmp_path, setting="s")
 
 
-def _resp(model, content="ANSWER: x", reasoning=None, usage=None, provider="P1"):
+def _resp(model, content="ANSWER: x", reasoning=None, usage=None, provider="P1", finish="stop"):
     msg = SimpleNamespace(content=content, reasoning=reasoning)
     return SimpleNamespace(
-        choices=[SimpleNamespace(message=msg, finish_reason="stop")], model=model, usage=usage, provider=provider
+        choices=[SimpleNamespace(message=msg, finish_reason=finish)], model=model, usage=usage, provider=provider
     )
 
 
@@ -108,6 +108,26 @@ def test_per_call_max_attempts_bounds_retries(monkeypatch, tmp_path):
     with pytest.raises(LLMCallError):
         llm.chat(MSGS, model="a:free", max_tokens=10, role="read", max_attempts=2)
     assert llm.budget.attempts <= 2
+
+
+def test_discarded_bodies_are_logged_with_usage(monkeypatch, tmp_path):
+    """Audit r1 #2: a reasoning-only/length body and an empty body each cost a request and must leave a calls row."""
+    llm = _llm(tmp_path)
+    usage = {"prompt_tokens": 9, "completion_tokens": 40, "completion_tokens_details": {"reasoning_tokens": 40}}
+    replies = iter([
+        _resp("a:free", content="thinking", usage=usage, finish="length"),
+        _resp("a:free", content="", usage=usage),
+        _resp("a:free", content="ANSWER: ok", usage=usage),
+    ])
+    monkeypatch.setattr(OpenRouterLLM, "_create", lambda self, model, *a, **k: next(replies))
+    monkeypatch.setattr("lme.llm.time.sleep", lambda s: None)
+    res = llm.chat(MSGS, model="a:free", max_tokens=10, role="read", max_attempts=5)
+    assert res.text == "ANSWER: ok"
+    discarded = [e for e in llm.attempt_events if not e["ok"]]
+    assert [e["flags"][0] for e in discarded] == ["discarded:reasoning_only_length", "discarded:empty_or_refusal"]
+    assert all(e["tokens_out"] == 40 and e["reasoning_tokens"] == 40 for e in discarded)
+    assert discarded[0]["finish_reason"] == "length"
+    assert len(llm.attempt_events) == 3
 
 
 def test_cache_roundtrip_keeps_s14_fields(monkeypatch, tmp_path):
