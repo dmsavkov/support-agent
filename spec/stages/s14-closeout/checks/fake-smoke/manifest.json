@@ -1,0 +1,17 @@
+{
+  "arch": "S14-NEM-CURfakesmoke",
+  "mode": "fake",
+  "tag": "s14",
+  "status": "success",
+  "model_label": "NEM",
+  "reader_requested": "nvidia/nemotron-3.5-super-vl:free",
+  "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "set": "fresh_v2_s",
+  "set_status": "clean",
+  "replicate": 1,
+  "replay_only": true,
+  "real_calls": 0,
+  "reasoning": false,
+  "pack_run": "/agent/repos/support-agent/results/lme/S14-PACK-A72-S__fresh_v2_s/20261130_130342",
+  "ts": "20261130_131021"
+}
