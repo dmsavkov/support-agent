@@ -1,0 +1,149 @@
+method_id,track,method_kind,base_arch,family,how_it_works,config_path,notes
+A01,lme,A_arch,A01,F-FULL,"Full S history beats closed book; may lag oracle A02. | context=F-FULL, answer=G-DIRECT",configs/archs/A01.yaml,null
+A02,lme,A_arch,A02,F-ORACLE,"Oracle reading ceiling. Most of 8 yes; abstention refused. | context=F-ORACLE, answer=G-DIRECT, order=chrono",configs/archs/A02.yaml,null
+A03,lme,A_arch,A03,F-FULL,"CoN+JSON on full S helps MS/TR vs A01. | context=F-FULL, answer=G-DIRECT, con=true, json=true",configs/archs/A03.yaml,A01
+A04,lme,A_arch,A04,F-NONE,"Closed book near chance; abstention may still fire. | context=F-NONE, answer=G-DIRECT",configs/archs/A04.yaml,null
+A05,lme,A_arch,A05,F-RETRIEVE,"BM25 session retrieval beats closed book. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-BM25, rank=E-TOPK, k=5, pool=50, answer=G-DIRECT, order=relevance",configs/archs/A05.yaml,null
+A06,lme,A_arch,A06,F-RETRIEVE,"Dense session retrieval beats closed book. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-DENSE, rank=E-TOPK, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A06.yaml,A05
+A07,lme,A_arch,A07,F-RETRIEVE,"Hybrid RRF beats BM25 or dense alone. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A07.yaml,A05
+A08,lme,A_arch,A08,F-RETRIEVE,"Rerank improves precision over hybrid. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RERANK, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A08.yaml,A05
+A09,lme,A_arch,A09,F-RETRIEVE,"k=10 widens the hybrid pool versus A07 k=5. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A09.yaml,A07
+A10,lme,A_arch,A10,F-RETRIEVE,"MMR helps MS by diversifying sessions. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-MMR, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A10.yaml,A07
+A11,lme,A_arch,A11,F-RETRIEVE,"Round unit beats session on hybrid. | context=F-RETRIEVE, unit=A-ROUND, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A11.yaml,A07
+A12,lme,A_arch,A12,F-RETRIEVE,"User-turn unit helps SSU, may hurt SSA. | context=F-RETRIEVE, unit=A-TURN, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A12.yaml,A11
+A13,lme,A_arch,A13,F-RETRIEVE,"Summaries lose IE detail; may help MS overview. | context=F-RETRIEVE, unit=A-SUMMARY, write=B-BATCH, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A13.yaml,A11
+A14,lme,A_arch,A14,F-RETRIEVE,"Fact-augmented keys improve recall. | context=F-RETRIEVE, unit=A-FACTKEY, write=B-EXTRACT, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A14.yaml,A11
+A15,lme,A_arch,A15,F-RETRIEVE,"Facts-only hurts wording-sensitive IE. | context=F-RETRIEVE, unit=A-FACT, write=B-EXTRACT, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A15.yaml,A14
+A16,lme,A_arch,A16,F-RETRIEVE,"Date in key helps TR/KU. | context=F-RETRIEVE, unit=A-KVTIME, write=B-EXTRACT, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=chrono",configs/archs/A16.yaml,A14
+A17,lme,A_arch,A17,F-RETRIEVE,"Dates-on store-all rounds aid KU/TR. | context=F-RETRIEVE, unit=A-ROUND, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=chrono",configs/archs/A17.yaml,A11
+A18,lme,A_arch,A18,F-RETRIEVE,"CRUD helps KU; risk of bad deletes. | context=F-RETRIEVE, unit=A-FACT, write=B-CRUD, store=C-DENSE, rank=E-TOPK, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A18.yaml,A15
+A18-pre,lme,A_variant,A18-pre,F-RETRIEVE,"Question-aware retrieve-then-write — CRUD memory over hybrid top-P≈50 sessions (native A18 on M is out of scope). | context=F-RETRIEVE, unit=A-FACT, write=B-CRUD, store=C-DENSE, rank=E-TOPK, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A18-pre.yaml,A18
+A19,lme,A_arch,A19,F-RETRIEVE,"Validity intervals keep superseded facts. | context=F-RETRIEVE, unit=A-FACT, write=B-CRUD, store=C-DENSE, rank=E-TOPK, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=chrono",configs/archs/A19.yaml,A18
+A20,lme,A_arch,A20,F-RETRIEVE,"Batched extract is the affordable fact baseline. | context=F-RETRIEVE, unit=A-FACT, write=B-EXTRACT, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A20.yaml,A15
+A21,lme,A_arch,A21,F-RETRIEVE,"Reflection adds notes; may help MS. | context=F-RETRIEVE, unit=A-FACT, write=B-EXTRACT, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A21.yaml,A15
+A22,lme,A_arch,A22,F-RETRIEVE,"1-hop entity walk on C-GRAPH improves MS aggregation (v0.2 real walk). | context=F-RETRIEVE, unit=A-FACT, write=B-EXTRACT, store=C-GRAPH, rank=E-TOPK, k=10, pool=50, answer=G-DIRECT, order=relevance",configs/archs/A22.yaml,A19
+A23,lme,A_arch,A23,F-RETRIEVE,"PPR over graph helps multi-hop MS. | context=F-RETRIEVE, unit=A-FACT, write=B-EXTRACT, store=C-GRAPH, rank=E-TOPK, k=10, pool=50, answer=G-DIRECT, order=relevance",configs/archs/A23.yaml,A22
+A24,lme,A_arch,A24,F-RETRIEVE,"Tree summaries (session leaves + level-1 summaries) help long histories. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-TREE, rank=E-TOPK, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A24.yaml,A07
+A25,lme,A_arch,A25,F-RETRIEVE,"Core+archival tiers help preferences. | context=F-RETRIEVE, unit=A-ROUND, write=B-STOREALL, store=C-TIERS, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A25.yaml,A11
+A26,lme,A_arch,A26,F-RETRIEVE,"SQL-over-facts helps TR date filters. | context=F-RETRIEVE, unit=A-KVTIME, write=B-EXTRACT, store=C-TABLE, rank=E-TOPK, k=10, pool=50, answer=G-DIRECT, order=chrono",configs/archs/A26.yaml,A16
+A27,lme,A_arch,A27,F-RETRIEVE,"Rewrite lifts vague questions. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A27.yaml,A07
+A28,lme,A_arch,A28,F-RETRIEVE,"Time filter helps TR. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A28.yaml,A07
+A29,lme,A_arch,A29,F-RETRIEVE,"HyDE helps paraphrase gaps. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A29.yaml,A07
+A30,lme,A_arch,A30,F-RETRIEVE,"Decomposition helps MS counting. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A30.yaml,A07
+A31,lme,A_arch,A31,F-RETRIEVE,"Multi-query + RRF lifts recall. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A31.yaml,A07
+A32,lme,A_arch,A32,F-RETRIEVE,"Chrono vs relevance order matters for KU/TR. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=chrono",configs/archs/A32.yaml,A07
+A33,lme,A_arch,A33,F-RETRIEVE,"Edge positioning mitigates lost-in-the-middle. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A33.yaml,A07
+A34,lme,A_arch,A34,F-RETRIEVE,"Chain-of-Note helps MS/TR reading. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, con=true, order=relevance",configs/archs/A34.yaml,A07
+A35,lme,A_arch,A35,F-RETRIEVE,"JSON memory helps structured facts. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, json=true, order=relevance",configs/archs/A35.yaml,A07
+A36,lme,A_arch,A36,F-RETRIEVE,"Question-first (no question-last recite) vs A07 default. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A36.yaml,A07
+A37,lme,A_arch,A37,F-RETRIEVE,"Compaction may drop evidence; measure survival. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A37.yaml,A07
+A38,lme,A_arch,A38,F-RETRIEVE,"CoT helps TR date arithmetic. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-COT, dense_backend=fastembed, order=relevance",configs/archs/A38.yaml,A07
+A39,lme,A_arch,A39,F-RETRIEVE,"Verbal confidence abstain improves risk-coverage. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-VERBAL, dense_backend=fastembed, abstain=true, order=relevance",configs/archs/A39.yaml,A07
+A40,lme,A_arch,A40,F-RETRIEVE,"Self-consistency n=3; debug8 only. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-SC, dense_backend=fastembed, abstain=true, order=relevance",configs/archs/A40.yaml,A07
+A41,lme,A_arch,A41,F-RETRIEVE,"Retrieval-score abstain is free and calibrated later. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-SCORE, dense_backend=fastembed, abstain=true, order=relevance",configs/archs/A41.yaml,A07
+A42,lme,A_arch,A42,F-RETRIEVE,"Full cheap recipe: factkey+hybrid+rerank+time+CoN. | context=F-RETRIEVE, unit=A-FACTKEY, write=B-EXTRACT, store=C-HYBRID, rank=E-RERANK, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, con=true, json=true, order=chrono",configs/archs/A42.yaml,A14
+A43,lme,A_arch,A43,F-RETRIEVE,"A42 + validity CRUD. | context=F-RETRIEVE, unit=A-FACTKEY, write=B-CRUD, store=C-HYBRID, rank=E-RERANK, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, con=true, json=true, order=chrono",configs/archs/A43.yaml,A42
+A44,lme,A_arch,A44,F-RETRIEVE,"Full system with verbal abstain. | context=F-RETRIEVE, unit=A-FACTKEY, write=B-CRUD, store=C-HYBRID, rank=E-RERANK, k=10, pool=50, answer=G-VERBAL, dense_backend=fastembed, con=true, json=true, abstain=true, order=chrono",configs/archs/A44.yaml,A43
+A45,lme,A_arch,A45,F-RETRIEVE,"Cheap-write full system on S (catalogue M deferred). | context=F-RETRIEVE, unit=A-FACTKEY, write=B-EXTRACT, store=C-HYBRID, rank=E-RERANK, k=10, pool=50, answer=G-VERBAL, dense_backend=fastembed, con=true, json=true, abstain=true, order=chrono",configs/archs/A45.yaml,A44
+A46,lme,A_arch,A46,F-RETRIEVE,"Graph + rewrite + abstain. | context=F-RETRIEVE, unit=A-FACT, write=B-EXTRACT, store=C-GRAPH, rank=E-TOPK, k=10, pool=50, answer=G-VERBAL, abstain=true, order=relevance",configs/archs/A46.yaml,A22
+A47,lme,A_arch,A47,F-RETRIEVE,"Real bge-small dense beats the hash256 stand-in on evidence recall. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-DENSE, rank=E-TOPK, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A47.yaml,A06
+A48,lme,A_arch,A48,F-RETRIEVE,"Cross-encoder rerank on A72 improves evidence recall at context. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RERANK, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A48.yaml,A72
+A49,lme,A_arch,A49,F-RETRIEVE,"Chrono order + date tags on real hybrid help temporal / KU questions. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=chrono, rrf_k=60",configs/archs/A49.yaml,A72
+A50,lme,A_arch,A50,F-RETRIEVE,"MMR + token budget on real hybrid helps multi-session without drowning the reader. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-MMR, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A50.yaml,A72
+A51,lme,A_arch,A51,F-RETRIEVE,"Compacting assembled sessions (similarity) keeps evidence, drops fluff. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A51.yaml,A72
+A52,lme,A_arch,A52,F-RETRIEVE,"Rule classifier labels question type from text alone (0 calls). | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A52.yaml,A72
+A53,lme,A_arch,A53,F-RETRIEVE,"H-CLS-RULES + H-ROUTE predicted-label routing (D5 step 2). | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A53.yaml,A72
+A54,lme,A_arch,A54,F-RETRIEVE,"H-CLS-LLM (+1 call/Q) predicted-label routing when rules are not enough. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A54.yaml,A72
+A56,lme,A_arch,A56,F-RETRIEVE,"D-STEPBACK (+1 call/Q) fused with the raw question via E-RRF. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A56.yaml,A72
+A59,lme,A_arch,A59,F-RETRIEVE,"Dated B-EXTRACT+B-BATCH(N=10)+B-CONSOL+B-FACTSFIRST into hybrid (A7 free-ultra write≈9/Q accepted as SPEC-CHANGE). | context=F-RETRIEVE, unit=A-FACT, write=B-EXTRACT, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A59.yaml,A72
+A59-pre,lme,A_variant,A59-pre,F-RETRIEVE,"Question-aware retrieve-then-write — dated fact ladder over hybrid top-P≈50 sessions (not native full-history A59). | context=F-RETRIEVE, unit=A-FACT, write=B-EXTRACT, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A59-pre.yaml,A59
+A60,lme,A_arch,A60,F-RETRIEVE,"A59 + B-VALIDITY stored intervals on consolidated facts (canary skipped by user). | context=F-RETRIEVE, unit=A-FACT, write=B-EXTRACT, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A60.yaml,A59
+A61,lme,A_arch,A61,F-RETRIEVE,"C-TREE v0.2 2-layer (L1 session + L2 period fanout=8, top-down retrieve). | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-TREE, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A61.yaml,A72
+A61-pre,lme,A_variant,A61-pre,F-RETRIEVE,"Question-aware retrieve-then-write — two-layer tree over hybrid top-P≈50 sessions (not native full-history A61 / RAPTOR-over-M). | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-TREE, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A61-pre.yaml,A61
+A62,lme,A_arch,A62,F-RETRIEVE,"Explicit temporal prompting helps TR questions on real hybrid. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-TEMPORAL, dense_backend=fastembed, order=chrono, rrf_k=60",configs/archs/A62.yaml,A72
+A63,lme,A_arch,A63,F-RETRIEVE,"Enumerate-then-count helps multi-session aggregation on real hybrid. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=20, pool=50, answer=G-AGG, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A63.yaml,A72
+A64,lme,A_arch,A64,F-RETRIEVE,"Calibrated verbal abstention reduces wrong answers on thin evidence. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-CALIB, dense_backend=fastembed, abstain=true, order=relevance, rrf_k=60",configs/archs/A64.yaml,A72
+A64-retrieval,lme,A_variant,A64,retrieval_variant,,,inferred from manifests
+A71,lme,A_arch,A71,F-RETRIEVE,"Oracle routing upper bound — branches only if they beat parent on their type. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A71.yaml,A72
+A72,lme,A_arch,A72,F-RETRIEVE,"Real hybrid (in-repo Okapi BM25 + fastembed bge-small, RRF k=60) is the s04 retrieval baseline. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A72.yaml,A07
+A72B,lme,A_arch,A72B,F-RETRIEVE,"BM25-only EVREC screen for s05 variants (no dense download). | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-BM25, rank=E-TOPK, k=5, pool=50, answer=G-DIRECT, dense_backend=hash256, order=relevance",configs/archs/A72B.yaml,A72
+A72__s06_smoke3,lme,A_variant,A72__s06_smoke3,F-RETRIEVE,"Real hybrid (in-repo Okapi BM25 + fastembed bge-small, RRF k=60) is the s04 retrieval baseline. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A72__s06_smoke3.yaml,A07
+A73,lme,A_arch,A73,F-RETRIEVE,"Chronological reader order with date headers kept (s08 stage-1 register only). | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=chrono, rrf_k=60",configs/archs/A73.yaml,A72
+A74,lme,A_arch,A74,F-RETRIEVE,"Session score = best ~400-token piece; reader still sees whole sessions. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A74.yaml,A72
+A75,lme,A_arch,A75,F-RETRIEVE,"k=10 lifts all-gold recall vs A72 k=5 on hard30. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A75.yaml,A72
+A76,lme,A_arch,A76,F-RETRIEVE,"Decomposition with k=10 helps MS counting on hard30. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A76.yaml,A30
+A77,lme,A_arch,A77,F-RETRIEVE,"HyDE with real dense backend helps paraphrase gaps on hard30. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A77.yaml,A29
+A78,lme,A_arch,A78,F-RETRIEVE,"Multi-query + RRF with real dense lifts recall on hard30. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A78.yaml,A31
+A79,lme,A_arch,A79,F-RETRIEVE,"Self-consistency n=3 with real dense reduces thin-evidence errors. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-SC, dense_backend=fastembed, abstain=true, order=relevance, rrf_k=60",configs/archs/A79.yaml,A40
+A80,lme,A_arch,A80,F-RETRIEVE,"Second-pass verification abstains on unsupported answers (ABS errors). | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-VERIFY, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/A80.yaml,A72
+A81,lme,A_arch,A81,F-RETRIEVE,"Round unit with real hybrid (fastembed) on hard30; A11 lacked dense_backend. | context=F-RETRIEVE, unit=A-ROUND, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A81.yaml,A11
+A82,lme,A_arch,A82,F-RETRIEVE,"Turn unit with real hybrid (fastembed) on hard30; A12 lacked dense_backend. | context=F-RETRIEVE, unit=A-TURN, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance",configs/archs/A82.yaml,A12
+B1-1000,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm B1-1000,,inferred from results/legal
+B1-2000,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm B1-2000,,inferred from results/legal
+B2-500,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm B2-500,,inferred from results/legal
+B3-2000,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm B3-2000,,inferred from results/legal
+B3-2000-twinB-fb,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm B3-2000-twinB-fb,,inferred from results/legal
+B4-sent,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm B4-sent,,inferred from results/legal
+B4-sent-twinB-fb,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm B4-sent-twinB-fb,,inferred from results/legal
+B5-parent,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm B5-parent,,inferred from results/legal
+B5-parent-twinB-fb,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm B5-parent-twinB-fb,,inferred from results/legal
+B6-semantic,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm B6-semantic,,inferred from results/legal
+C1-path,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm C1-path,,inferred from results/legal
+C1-path-twinB,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm C1-path-twinB,,inferred from results/legal
+D2-lemma,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm D2-lemma,,inferred from results/legal
+D2-raw,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm D2-raw,,inferred from results/legal
+D3-e5,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm D3-e5,,inferred from results/legal
+D3-e5-twinB-fb,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm D3-e5-twinB-fb,,inferred from results/legal
+D4-rrf,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm D4-rrf,,inferred from results/legal
+D4-rrf-twinB-fb,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm D4-rrf-twinB-fb,,inferred from results/legal
+D5-minilm,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm D5-minilm,,inferred from results/legal
+D5-minilm-twinB-fb,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm D5-minilm-twinB-fb,,inferred from results/legal
+D6-doc1,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm D6-doc1,,inferred from results/legal
+D6-route,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm D6-route,,inferred from results/legal
+D6-route-twinB,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm D6-route-twinB,,inferred from results/legal
+D6-route-twinB-fb,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm D6-route-twinB-fb,,inferred from results/legal
+D6-short,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm D6-short,,inferred from results/legal
+D6-short-twinB,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm D6-short-twinB,,inferred from results/legal
+D6-short-twinB-fb,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm D6-short-twinB-fb,,inferred from results/legal
+E2-template,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm E2-template,,inferred from results/legal
+E2-template-twinB-fb,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm E2-template-twinB-fb,,inferred from results/legal
+F1-xref,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm F1-xref,,inferred from results/legal
+F1-xref-twinB-fb,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm F1-xref-twinB-fb,,inferred from results/legal
+G2-budget,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm G2-budget,,inferred from results/legal
+G3-mmr,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm G3-mmr,,inferred from results/legal
+G3-mmr-twinB-fb,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm G3-mmr-twinB-fb,,inferred from results/legal
+G4-trim,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm G4-trim,,inferred from results/legal
+HyDE-D6-short-twinB-fb,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm HyDE-D6-short-twinB-fb,,inferred from results/legal
+HyDE-E2-template-twinB-fb,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm HyDE-E2-template-twinB-fb,,inferred from results/legal
+HyDE-F1-xref-twinB-fb,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm HyDE-F1-xref-twinB-fb,,inferred from results/legal
+HyDE-G3-mmr-twinB-fb,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm HyDE-G3-mmr-twinB-fb,,inferred from results/legal
+S12-A53,lme,S12_arm,,reader_replay,,,inferred from manifests
+S12-A71,lme,S12_arm,,reader_replay,,,inferred from manifests
+S12-COMB,lme,S12_arm,,reader_replay,,,inferred from manifests
+S12-CON,lme,S12_arm,,reader_replay,,,inferred from manifests
+S12-CUE,lme,S12_arm,,reader_replay,,,inferred from manifests
+S12-CUR,lme,S12_arm,,reader_replay,,,inferred from manifests
+S12-ENUM,lme,S12_arm,,reader_replay,,,inferred from manifests
+S12-HARD,lme,S12_arm,,reader_replay,,,inferred from manifests
+S12-JSON,lme,S12_arm,,reader_replay,,,inferred from manifests
+S12-REASON-CUE,lme,S12_arm,,reader_replay,,,inferred from manifests
+S12-REASON-CUR,lme,S12_arm,,reader_replay,,,inferred from manifests
+S12-TEMP,lme,S12_arm,,reader_replay,,,inferred from manifests
+S13-COMB,lme,S13_arm,,reader_replay,,,inferred from manifests
+S13-CON,lme,S13_arm,,reader_replay,,,inferred from manifests
+S13-CUR-RERUN,lme,S13_arm,,reader_replay,,,inferred from manifests
+S13-CUR-RERUN-2,lme,S13_arm,,reader_replay,,,inferred from manifests
+S13-D2,lme,S13_arm,,reader_replay,,,inferred from manifests
+S13-E2,lme,S13_arm,,reader_replay,,,inferred from manifests
+S13-REASON-CUE,lme,S13_arm,,reader_replay,,,inferred from manifests
+S13-SCRATCH-ONLY,lme,S13_arm,,reader_replay,,,inferred from manifests
+S13-SCRATCH-SOFT,lme,S13_arm,,reader_replay,,,inferred from manifests
+S13-TEMP,lme,S13_arm,,reader_replay,,,inferred from manifests
+S13-TEMP-2,lme,S13_arm,,reader_replay,,,inferred from manifests
+S13-TEMP-WORDS-ONLY,lme,S13_arm,,reader_replay,,,inferred from manifests
+reference,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm reference,,inferred from results/legal
+v1b/C2-context,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm v1b/C2-context,,inferred from results/legal
+v1b/E3-decomp,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm v1b/E3-decomp,,inferred from results/legal
+v1b/E4-hyde,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm v1b/E4-hyde,,inferred from results/legal
+v1b/F2-iter,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm v1b/F2-iter,,inferred from results/legal
+v1b/H1-read,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm v1b/H1-read,,inferred from results/legal

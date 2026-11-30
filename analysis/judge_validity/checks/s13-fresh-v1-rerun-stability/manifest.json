@@ -1,0 +1,63 @@
+{
+  "schema": "judge_validity.v1",
+  "check_id": "s13-fresh-v1-rerun-stability",
+  "type": "stability_agreement",
+  "agreement_kind": "run_rerun_stability",
+  "created_at": "2026-11-28T00:00:00Z",
+  "status": "imported_existing",
+  "judge": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_id": "lme/judge_prompts.py::get_anscheck_prompt (s13 same Ultra as s12, per brief)",
+    "mode": "single"
+  },
+  "sample": {
+    "set_id": "s13 fresh_v1 (40q, 32 primary)",
+    "selection_rule": "same set, rerun at temperature 0",
+    "n_items": 40,
+    "source_runs": [
+      "results/lme/S13-CUR-RERUN__fresh_v1/20261128_105053",
+      "results/lme/S13-CUR-RERUN-2__fresh_v1/20261128_111516",
+      "results/lme/S13-TEMP__fresh_v1/20261128_105613",
+      "results/lme/S13-TEMP-2__fresh_v1/20261128_112058",
+      "results/lme/S13-SCRATCH-ONLY__fresh_v1/20261128_110236",
+      "results/lme/S13-TEMP-WORDS-ONLY__fresh_v1/20261128_110858"
+    ]
+  },
+  "comparison": {
+    "pairs": [
+      {
+        "arm_a": "CUR-RERUN",
+        "arm_b": "CUR-RERUN-2",
+        "label_flips_all40": 0,
+        "label_flips_primary32": 0,
+        "scores": [
+          "30/40",
+          "30/40"
+        ]
+      },
+      {
+        "arm_a": "TEMP",
+        "arm_b": "TEMP-2",
+        "label_flips_all40": 2,
+        "label_flips_primary32": 1,
+        "scores": [
+          "31/40",
+          "29/40"
+        ],
+        "note": "TEMP-vs-CUR net moved +2 to +1 between pairings; one primary flip b0479f84 blind-correct in both runs per close note"
+      }
+    ]
+  },
+  "evidence_paths": [
+    "spec/stages/s13-reader-robustness/reader-close-note.md",
+    "spec/stages/s13-reader-robustness/checks/fresh-v1-report.json"
+  ],
+  "notes": "Run-to-run stability, not judge-vs-human. CUR identical labels 40/40; TEMP 38/40 same labels, 31/32 primary same labels.",
+  "files": {
+    "items": "items.jsonl",
+    "key": "key.jsonl",
+    "verdicts": "verdicts.jsonl",
+    "agreement": "agreement.json",
+    "report": "report.md"
+  }
+}

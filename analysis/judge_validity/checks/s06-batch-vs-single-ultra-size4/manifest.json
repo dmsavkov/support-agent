@@ -1,0 +1,49 @@
+{
+  "schema": "judge_validity.v1",
+  "check_id": "s06-batch-vs-single-ultra-size4",
+  "type": "judge_agreement",
+  "agreement_kind": "batch_judge_vs_saved_single_labels",
+  "created_at": "2026-11-01T00:00:00Z",
+  "status": "imported_existing",
+  "judge": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_id": "lme/judge_batch.py / batched judge prompts",
+    "mode": "batch",
+    "batch_size": 4
+  },
+  "baseline_judge": {
+    "model": "saved laguna_label (single-judge reference in inputs)",
+    "prompt_id": "unknown/from saved labels",
+    "mode": "single"
+  },
+  "sample": {
+    "set_id": "s06 validation study",
+    "selection_rule": "s06 frozen validation sample; see pass-rules.sc7.json / inputs.json",
+    "n_items": 80,
+    "source_runs": [
+      "spec/stages/s06-performance/checks/validation/ultra/inputs.json"
+    ]
+  },
+  "comparison": {
+    "reference": "saved laguna_label",
+    "strict_disagreements": [
+      "A72/20261030_230800/a89d7624",
+      "A62/20261031_030703/a89d7624"
+    ],
+    "lenient_flips": [],
+    "real_calls": 20
+  },
+  "evidence_paths": [
+    "spec/stages/s06-performance/checks/pass-rules.sc7.json",
+    "spec/stages/s06-performance/checks/validation/ultra/summary.json",
+    "spec/stages/s06-performance/checks/validation/ultra/report.md"
+  ],
+  "notes": "size 8 and 4 both failed named-qid shuffle; keep 8 (78/80=0.975 vs Laguna) as SC7 D7 caveat",
+  "files": {
+    "items": "items.jsonl",
+    "key": "key.jsonl",
+    "verdicts": "verdicts.jsonl",
+    "agreement": "agreement.json",
+    "report": "report.md"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "judge_validity.v1",
+  "check_id": "s13-s4-blind2",
+  "type": "judge_vs_human",
+  "agreement_kind": "judge_vs_blind_rater",
+  "created_at": "2026-11-29T14:14:16.974391+00:00",
+  "normalized_at": "2026-11-29T14:23:44.859931+00:00",
+  "status": "normalized_legacy",
+  "judge": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_id": "lme/judge_prompts.py::get_anscheck_prompt (s13 same Ultra judge as s12, per brief)",
+    "mode": "single"
+  },
+  "sample": {
+    "set_id": "s13 s4",
+    "selection_rule": "S13 S4 blind2 sample",
+    "n_items": 12
+  },
+  "blinding": {
+    "hide_arm_labels": true,
+    "hide_judge_labels": true,
+    "hide_other_model_answers": true
+  },
+  "rater": {
+    "kind": "agent_or_human",
+    "id": "s13-s4-blind2-rater"
+  },
+  "files": {
+    "items": "items.jsonl",
+    "key": "key.jsonl",
+    "verdicts": "verdicts.jsonl",
+    "agreement": "agreement.json",
+    "report": "report.md"
+  },
+  "legacy_sources": [
+    "spec/stages/s13-reader-robustness/checks/s4-blind2-items.json",
+    "spec/stages/s13-reader-robustness/checks/s4-blind2-key.json",
+    "spec/stages/s13-reader-robustness/checks/s4-blind2-agreement.json"
+  ],
+  "notes": "S13 S4 blind2 agreement.",
+  "rater_method": "blind_rater_saw_items_only_no_arm_no_judge_label",
+  "evidence_paths": [
+    "spec/stages/s13-reader-robustness/checks/s4-blind2-agreement.json"
+  ]
+}

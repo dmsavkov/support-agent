@@ -1,0 +1,34 @@
+{
+  "schema": "judge_validity.agreement.v1",
+  "check_id": "s06-batch-vs-single-vl-size16",
+  "n_scored": 80,
+  "n_skipped": 0,
+  "agree": 80,
+  "disagree": 0,
+  "agreement_rate": 1.0,
+  "wilson_ci95": [
+    0.954180263735425,
+    1
+  ],
+  "disagreements": [],
+  "per_arm": {},
+  "judge": {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt_id": "lme/judge_batch.py / batched judge prompts",
+    "mode": "batch",
+    "batch_size": 16
+  },
+  "baseline_judge": {
+    "model": "saved laguna_label (single-judge reference in inputs)",
+    "prompt_id": "unknown/from saved labels",
+    "mode": "single"
+  },
+  "sample": {
+    "set_id": "s06 validation study",
+    "selection_rule": "s06 frozen validation sample; see pass-rules.sc7.json / inputs.json",
+    "n_items": 80,
+    "source_runs": [
+      "spec/stages/s06-performance/checks/validation/vl/inputs.json"
+    ]
+  }
+}

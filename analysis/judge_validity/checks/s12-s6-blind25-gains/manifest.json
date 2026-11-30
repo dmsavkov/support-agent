@@ -1,0 +1,52 @@
+{
+  "schema": "judge_validity.v1",
+  "check_id": "s12-s6-blind25-gains",
+  "type": "judge_vs_human",
+  "agreement_kind": "judge_vs_blind_rater",
+  "created_at": "2026-11-29T14:14:16.842928+00:00",
+  "normalized_at": "2026-11-29T14:23:44.734725+00:00",
+  "status": "normalized_legacy",
+  "judge": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_id": "lme/judge_prompts.py::get_anscheck_prompt (s12 reader-fix)",
+    "mode": "single"
+  },
+  "sample": {
+    "set_id": "s12-reader-fix pool120 gains",
+    "selection_rule": "25 frozen CUR->arm gains; pre-rated before looking at outcomes",
+    "n_items": 25,
+    "source_runs": [
+      "results/lme/* (see s12 reader-fix-report.md / pool120 summaries)"
+    ]
+  },
+  "blinding": {
+    "hide_arm_labels": true,
+    "hide_judge_labels": true,
+    "hide_other_model_answers": true
+  },
+  "rater": {
+    "kind": "agent",
+    "id": "generalPurpose:bc-f150d46a-2b0d-5792-b584-7c0e81b1d9b3"
+  },
+  "files": {
+    "items": "items.jsonl",
+    "key": "key.jsonl",
+    "verdicts": "verdicts.jsonl",
+    "agreement": "agreement.json",
+    "report": "report.md"
+  },
+  "legacy_sources": [
+    "spec/stages/s12-reader-fix/checks/s6-blind25-items.json",
+    "spec/stages/s12-reader-fix/checks/s6-blind25-key.json",
+    "spec/stages/s12-reader-fix/checks/s6-blind25-agreement.json"
+  ],
+  "notes": "S12 blind25 gains. Judge=Nemotron 3 Ultra free per s12 report. Rater verdicts extracted from agreement rows.",
+  "source_runs": [
+    "results/lme/* (see s12 reader-fix-report.md / pool120 summaries)"
+  ],
+  "rater_method": "blind_rater_saw_items_only_no_arm_no_judge_label",
+  "evidence_paths": [
+    "spec/stages/s12-reader-fix/reader-fix-report.md",
+    "spec/stages/s12-reader-fix/checks/s6-blind25-agreement.json"
+  ]
+}

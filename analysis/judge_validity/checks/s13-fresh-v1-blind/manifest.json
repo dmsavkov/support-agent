@@ -1,0 +1,64 @@
+{
+  "schema": "judge_validity.v1",
+  "check_id": "s13-fresh-v1-blind",
+  "type": "judge_vs_human",
+  "agreement_kind": "judge_vs_blind_rater",
+  "created_at": "2026-11-29T14:14:16.892960+00:00",
+  "normalized_at": "2026-11-29T14:23:44.785878+00:00",
+  "status": "normalized_legacy",
+  "judge": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_id": "lme/judge_prompts.py::get_anscheck_prompt (s13 same Ultra judge as s12, per brief)",
+    "mode": "single"
+  },
+  "sample": {
+    "set_id": "s13 fresh_v1 (40q, 32 primary)",
+    "selection_rule": "Discordant-question blind sample; see fresh-v1 report/close note",
+    "n_items": 34,
+    "source_runs": [
+      "results/lme/S13-CUR-RERUN__fresh_v1/20261128_105053",
+      "results/lme/S13-CUR-RERUN-2__fresh_v1/20261128_111516",
+      "results/lme/S13-TEMP__fresh_v1/20261128_105613",
+      "results/lme/S13-TEMP-2__fresh_v1/20261128_112058",
+      "results/lme/S13-SCRATCH-ONLY__fresh_v1/20261128_110236",
+      "results/lme/S13-TEMP-WORDS-ONLY__fresh_v1/20261128_110858"
+    ]
+  },
+  "blinding": {
+    "hide_arm_labels": true,
+    "hide_judge_labels": true,
+    "hide_other_model_answers": true
+  },
+  "rater": {
+    "kind": "agent_or_human",
+    "id": "s13-fresh-v1-blind-rater"
+  },
+  "files": {
+    "items": "items.jsonl",
+    "key": "key.jsonl",
+    "verdicts": "verdicts.jsonl",
+    "agreement": "agreement.json",
+    "report": "report.md"
+  },
+  "legacy_sources": [
+    "spec/stages/s13-reader-robustness/checks/fresh-v1-blind-items.json",
+    "spec/stages/s13-reader-robustness/checks/fresh-v1-blind-key.json",
+    "spec/stages/s13-reader-robustness/checks/fresh-v1-blind-agreement.json",
+    "spec/stages/s13-reader-robustness/checks/fresh-v1-blind-verdicts.json"
+  ],
+  "notes": "S13 fresh-v1 blind judge-vs-rater. Reader Nemotron 3.5 Super VL free; judge same Ultra as s12 (per s13 brief).",
+  "source_runs": [
+    "results/lme/S13-CUR-RERUN__fresh_v1/20261128_105053",
+    "results/lme/S13-CUR-RERUN-2__fresh_v1/20261128_111516",
+    "results/lme/S13-TEMP__fresh_v1/20261128_105613",
+    "results/lme/S13-TEMP-2__fresh_v1/20261128_112058",
+    "results/lme/S13-SCRATCH-ONLY__fresh_v1/20261128_110236",
+    "results/lme/S13-TEMP-WORDS-ONLY__fresh_v1/20261128_110858"
+  ],
+  "rater_method": "blind_rater_saw_items_only_no_arm_no_judge_label; 34 anonymised answers on 10 discordant questions per close note",
+  "evidence_paths": [
+    "spec/stages/s13-reader-robustness/reader-close-note.md",
+    "spec/stages/s13-reader-robustness/checks/fresh-v1-report.json",
+    "spec/stages/s13-reader-robustness/checks/fresh-v1-blind-agreement.json"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "judge_validity.agreement.v1",
+  "check_id": "s13-s5-blind",
+  "computed_at": "2026-11-29T14:23:44.854141+00:00",
+  "n_scored": 74,
+  "n_skipped": 74,
+  "agree": 73,
+  "disagree": 1,
+  "agreement_rate": 0.9864864864864865,
+  "wilson_ci95": [
+    0.9273446957024043,
+    0.9976105981250607
+  ],
+  "disagreements": [],
+  "per_arm": {},
+  "judge": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_id": "lme/judge_prompts.py::get_anscheck_prompt (s13 same Ultra judge as s12, per brief)",
+    "mode": "single"
+  },
+  "rater": {
+    "kind": "agent_or_human",
+    "id": "s13-s5-blind-rater"
+  },
+  "sample": {
+    "set_id": "s13 s5",
+    "selection_rule": "S13 S5 blind sample",
+    "n_items": 74
+  },
+  "legacy_agreement_fallback": {
+    "path": "spec/stages/s13-reader-robustness/checks/s5-blind-agreement.json",
+    "n": 74,
+    "agree": 73,
+    "disagree": null
+  }
+}

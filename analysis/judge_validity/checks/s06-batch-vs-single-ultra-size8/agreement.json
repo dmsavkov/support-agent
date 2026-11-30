@@ -1,0 +1,43 @@
+{
+  "schema": "judge_validity.agreement.v1",
+  "check_id": "s06-batch-vs-single-ultra-size8",
+  "n_scored": 80,
+  "n_skipped": 0,
+  "agree": 78,
+  "disagree": 2,
+  "agreement_rate": 0.975,
+  "wilson_ci95": [
+    0.9133539994467789,
+    0.9931172511018748
+  ],
+  "disagreements": [
+    {
+      "id": "A72/20261030_230800/a89d7624",
+      "kind": "strict"
+    },
+    {
+      "id": "A62/20261031_030703/a89d7624",
+      "kind": "strict"
+    }
+  ],
+  "per_arm": {},
+  "judge": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_id": "lme/judge_batch.py / batched judge prompts",
+    "mode": "batch",
+    "batch_size": 8
+  },
+  "baseline_judge": {
+    "model": "saved laguna_label (single-judge reference in inputs)",
+    "prompt_id": "unknown/from saved labels",
+    "mode": "single"
+  },
+  "sample": {
+    "set_id": "s06 validation study",
+    "selection_rule": "s06 frozen validation sample; see pass-rules.sc7.json / inputs.json",
+    "n_items": 80,
+    "source_runs": [
+      "spec/stages/s06-performance/checks/validation/ultra/inputs.json"
+    ]
+  }
+}

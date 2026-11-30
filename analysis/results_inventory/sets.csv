@@ -1,0 +1,51 @@
+set_id,track,setting,split,lang,validation_role,n_items,definition_path,notes
+legal:en:confirm200,legal,legal,confirm200,en,confirm,200,,inferred from results
+legal:en:debug16,legal,legal,debug16,en,diagnostic,16,,inferred from results
+legal:en:legal-hard40,legal,legal,legal-hard40,en,diagnostic,40,,inferred from results
+legal:en:legal-hard40-B1-2000,legal,legal,legal-hard40-B1-2000,en,diagnostic,,,inferred from results
+legal:en:legal-hard40-E4-hyde,legal,legal,legal-hard40-E4-hyde,en,diagnostic,,,inferred from results
+legal:en:legal-hard40-base,legal,legal,legal-hard40-base,en,diagnostic,,,inferred from results
+legal:en:legal-route-miss9,legal,legal,legal-route-miss9,en,diagnostic,9,,inferred from results
+legal:en:smoke4,legal,legal,smoke4,en,dev_smoke,4,,inferred from results
+legal:en:val80,legal,legal,val80,en,screen,80,,inferred from results
+legal:ru:confirm200,legal,legal,confirm200,ru,confirm,98,,inferred from results
+legal:ru:debug16,legal,legal,debug16,ru,diagnostic,8,,inferred from results
+legal:ru:smoke4,legal,legal,smoke4,ru,dev_smoke,2,,inferred from results
+legal:ru:val80,legal,legal,val80,ru,screen,40,,inferred from results
+lme:confirm150,lme,,confirm150,,confirm,150,sets/confirm150.json,
+lme:d12_debug8,lme,,d12_debug8,,dev_debug,8,sets/d12_debug8.json,
+lme:d12_smoke3,lme,,d12_smoke3,,dev_smoke,3,sets/d12_smoke3.json,
+lme:date_shift_debug8,lme,,date_shift_debug8,,dev_debug,4,sets/date_shift_debug8.json,
+lme:date_shift_smoke3,lme,,date_shift_smoke3,,dev_smoke,2,sets/date_shift_smoke3.json,
+lme:debug8,lme,,debug8,,dev_debug,8,sets/debug8.json,
+lme:deep_gold_a75,lme,s,deep_gold_a75,,special,3,,inferred from results
+lme:deletion_debug8,lme,,deletion_debug8,,dev_debug,4,sets/deletion_debug8.json,
+lme:deletion_smoke3,lme,,deletion_smoke3,,dev_smoke,3,sets/deletion_smoke3.json,
+lme:distractors_debug8,lme,,distractors_debug8,,dev_debug,8,sets/distractors_debug8.json,
+lme:distractors_smoke3,lme,,distractors_smoke3,,dev_smoke,3,sets/distractors_smoke3.json,
+lme:fresh40,lme,s,fresh40,,special,40,,inferred from results
+lme:fresh_v1,lme,s,fresh_v1,,special,40,,inferred from results
+lme:full500,lme,,full500,,final,500,sets/full500.json,
+lme:hard30,lme,s,hard30,,screen,30,,inferred from results
+lme:lme-hard30,lme,,lme-hard30,,screen,30,sets/lme-hard30.json,
+lme:lme-hard30.meta,lme,,lme-hard30.meta,,screen,,sets/lme-hard30.meta.json,
+lme:locomo_debug10,lme,,locomo_debug10,,dev_debug,10,sets/locomo_debug10.json,
+lme:locomo_full,lme,,locomo_full,,transfer,1982,sets/locomo_full.json,
+lme:locomo_smoke3,lme,,locomo_smoke3,,dev_smoke,3,sets/locomo_smoke3.json,
+lme:locomo_val100,lme,,locomo_val100,,transfer,100,sets/locomo_val100.json,
+lme:m_debug8,lme,,m_debug8,,dev_debug,8,sets/m_debug8.json,
+lme:m_hard30,lme,,m_hard30,,screen,30,sets/m_hard30.json,
+lme:m_smoke1,lme,,m_smoke1,,dev_smoke,1,sets/m_smoke1.json,
+lme:m_smoke3,lme,,m_smoke3,,dev_smoke,3,sets/m_smoke3.json,
+lme:m_union61,lme,,m_union61,,m_eval,61,sets/m_union61.json,
+lme:m_union61_a75,lme,s,m_union61_a75,,special,60,,inferred from results
+lme:m_union61_a82,lme,s,m_union61_a82,,special,61,,inferred from results
+lme:m_val40,lme,,m_val40,,screen,40,sets/m_val40.json,
+lme:mini,lme,s,mini,,dev_debug,29,,inferred from results
+lme:noise_debug8,lme,,noise_debug8,,dev_debug,8,sets/noise_debug8.json,
+lme:noise_smoke3,lme,,noise_smoke3,,dev_smoke,3,sets/noise_smoke3.json,
+lme:pool120,lme,s,pool120,,screen,120,,inferred from results
+lme:s08_pool120,lme,,s08_pool120,,screen,120,sets/s08_pool120.json,
+lme:smoke3,lme,,smoke3,,dev_smoke,3,sets/smoke3.json,
+lme:unknown,lme,,unknown,,unknown,30,,inferred from results
+lme:val40,lme,,val40,,screen,40,sets/val40.json,

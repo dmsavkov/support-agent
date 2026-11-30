@@ -1,0 +1,125 @@
+{
+  "schema": "judge_validity.agreement.v1",
+  "check_id": "s13-fresh-v1-blind",
+  "computed_at": "2026-11-29T14:23:44.788670+00:00",
+  "n_scored": 34,
+  "n_skipped": 0,
+  "agree": 29,
+  "disagree": 5,
+  "agreement_rate": 0.8529411764705882,
+  "wilson_ci95": [
+    0.6987161182594804,
+    0.9355065361737359
+  ],
+  "disagreements": [
+    {
+      "item_id": "F015",
+      "qid": "80ec1f4f_abs",
+      "arm": [
+        "CUR-RERUN",
+        "CUR-RERUN-2",
+        "TEMP",
+        "SCRATCH-ONLY"
+      ],
+      "judge_label": true,
+      "rater_label": false,
+      "note": "Refusal; gold is 0"
+    },
+    {
+      "item_id": "F016",
+      "qid": "80ec1f4f_abs",
+      "arm": [
+        "TEMP-2",
+        "TEMP-WORDS-ONLY"
+      ],
+      "judge_label": false,
+      "rater_label": true,
+      "note": ""
+    },
+    {
+      "item_id": "F023",
+      "qid": "b0479f84",
+      "arm": [
+        "TEMP-2"
+      ],
+      "judge_label": false,
+      "rater_label": true,
+      "note": "Includes Tiger King and nature titles matching tastes"
+    },
+    {
+      "item_id": "F012",
+      "qid": "66f24dbb",
+      "arm": [
+        "CUR-RERUN",
+        "CUR-RERUN-2"
+      ],
+      "judge_label": false,
+      "rater_label": true,
+      "note": ""
+    },
+    {
+      "item_id": "F007",
+      "qid": "57f827a0",
+      "arm": [
+        "TEMP-WORDS-ONLY"
+      ],
+      "judge_label": true,
+      "rater_label": false,
+      "note": "Generic tips; ignores dresser replacement and mid-century style"
+    }
+  ],
+  "per_arm": {
+    "CUR-RERUN": {
+      "n": 10,
+      "agree": 8,
+      "disagree": 2
+    },
+    "CUR-RERUN-2": {
+      "n": 10,
+      "agree": 8,
+      "disagree": 2
+    },
+    "TEMP": {
+      "n": 10,
+      "agree": 9,
+      "disagree": 1
+    },
+    "TEMP-2": {
+      "n": 10,
+      "agree": 8,
+      "disagree": 2
+    },
+    "SCRATCH-ONLY": {
+      "n": 10,
+      "agree": 9,
+      "disagree": 1
+    },
+    "TEMP-WORDS-ONLY": {
+      "n": 10,
+      "agree": 8,
+      "disagree": 2
+    }
+  },
+  "judge": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_id": "lme/judge_prompts.py::get_anscheck_prompt (s13 same Ultra judge as s12, per brief)",
+    "mode": "single"
+  },
+  "rater": {
+    "kind": "agent_or_human",
+    "id": "s13-fresh-v1-blind-rater"
+  },
+  "sample": {
+    "set_id": "s13 fresh_v1 (40q, 32 primary)",
+    "selection_rule": "Discordant-question blind sample; see fresh-v1 report/close note",
+    "n_items": 34,
+    "source_runs": [
+      "results/lme/S13-CUR-RERUN__fresh_v1/20261128_105053",
+      "results/lme/S13-CUR-RERUN-2__fresh_v1/20261128_111516",
+      "results/lme/S13-TEMP__fresh_v1/20261128_105613",
+      "results/lme/S13-TEMP-2__fresh_v1/20261128_112058",
+      "results/lme/S13-SCRATCH-ONLY__fresh_v1/20261128_110236",
+      "results/lme/S13-TEMP-WORDS-ONLY__fresh_v1/20261128_110858"
+    ]
+  }
+}

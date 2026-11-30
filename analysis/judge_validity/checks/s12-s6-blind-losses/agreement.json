@@ -1,0 +1,53 @@
+{
+  "schema": "judge_validity.agreement.v1",
+  "check_id": "s12-s6-blind-losses",
+  "computed_at": "2026-11-29T14:23:44.744220+00:00",
+  "n_scored": 9,
+  "n_skipped": 0,
+  "agree": 8,
+  "disagree": 1,
+  "agreement_rate": 0.8888888888888888,
+  "wilson_ci95": [
+    0.5649937852319399,
+    0.9801096286728695
+  ],
+  "disagreements": [
+    {
+      "item_id": "L05",
+      "qid": "gpt4_f49edff3",
+      "arm": "CON",
+      "judge_label": false,
+      "rater_label": true,
+      "note": ""
+    }
+  ],
+  "per_arm": {
+    "CON": {
+      "n": 5,
+      "agree": 4,
+      "disagree": 1
+    },
+    "COMB": {
+      "n": 4,
+      "agree": 4,
+      "disagree": 0
+    }
+  },
+  "judge": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_id": "lme/judge_prompts.py::get_anscheck_prompt (s12 reader-fix)",
+    "mode": "single"
+  },
+  "rater": {
+    "kind": "agent",
+    "id": "s12-blind-losses-rater"
+  },
+  "sample": {
+    "set_id": "s12-reader-fix pool120 losses",
+    "selection_rule": "S12 blind losses sample",
+    "n_items": 9,
+    "source_runs": [
+      "results/lme/* (see s12 reader-fix-report.md / pool120 summaries)"
+    ]
+  }
+}

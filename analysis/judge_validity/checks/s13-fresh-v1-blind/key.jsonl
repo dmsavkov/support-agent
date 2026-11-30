@@ -1,0 +1,34 @@
+{"id": "F001", "qid": "09ba9854_abs", "arms": ["CUR-RERUN", "CUR-RERUN-2"], "judge": {"CUR-RERUN": true, "CUR-RERUN-2": true}}
+{"id": "F002", "qid": "09ba9854_abs", "arms": ["TEMP"], "judge": {"TEMP": false}}
+{"id": "F003", "qid": "09ba9854_abs", "arms": ["TEMP-2"], "judge": {"TEMP-2": false}}
+{"id": "F004", "qid": "09ba9854_abs", "arms": ["SCRATCH-ONLY"], "judge": {"SCRATCH-ONLY": false}}
+{"id": "F005", "qid": "09ba9854_abs", "arms": ["TEMP-WORDS-ONLY"], "judge": {"TEMP-WORDS-ONLY": false}}
+{"id": "F006", "qid": "57f827a0", "arms": ["CUR-RERUN", "CUR-RERUN-2", "TEMP", "TEMP-2", "SCRATCH-ONLY"], "judge": {"CUR-RERUN": false, "CUR-RERUN-2": false, "TEMP": false, "TEMP-2": false, "SCRATCH-ONLY": false}}
+{"id": "F007", "qid": "57f827a0", "arms": ["TEMP-WORDS-ONLY"], "judge": {"TEMP-WORDS-ONLY": true}}
+{"id": "F008", "qid": "58ef2f1c", "arms": ["CUR-RERUN", "CUR-RERUN-2"], "judge": {"CUR-RERUN": false, "CUR-RERUN-2": false}}
+{"id": "F009", "qid": "58ef2f1c", "arms": ["TEMP", "TEMP-WORDS-ONLY"], "judge": {"TEMP": true, "TEMP-WORDS-ONLY": true}}
+{"id": "F010", "qid": "58ef2f1c", "arms": ["TEMP-2"], "judge": {"TEMP-2": true}}
+{"id": "F011", "qid": "58ef2f1c", "arms": ["SCRATCH-ONLY"], "judge": {"SCRATCH-ONLY": true}}
+{"id": "F012", "qid": "66f24dbb", "arms": ["CUR-RERUN", "CUR-RERUN-2"], "judge": {"CUR-RERUN": false, "CUR-RERUN-2": false}}
+{"id": "F013", "qid": "66f24dbb", "arms": ["TEMP", "TEMP-2"], "judge": {"TEMP": true, "TEMP-2": true}}
+{"id": "F014", "qid": "66f24dbb", "arms": ["SCRATCH-ONLY", "TEMP-WORDS-ONLY"], "judge": {"SCRATCH-ONLY": true, "TEMP-WORDS-ONLY": true}}
+{"id": "F015", "qid": "80ec1f4f_abs", "arms": ["CUR-RERUN", "CUR-RERUN-2", "TEMP", "SCRATCH-ONLY"], "judge": {"CUR-RERUN": true, "CUR-RERUN-2": true, "TEMP": true, "SCRATCH-ONLY": true}}
+{"id": "F016", "qid": "80ec1f4f_abs", "arms": ["TEMP-2", "TEMP-WORDS-ONLY"], "judge": {"TEMP-2": false, "TEMP-WORDS-ONLY": false}}
+{"id": "F017", "qid": "a2f3aa27", "arms": ["CUR-RERUN", "CUR-RERUN-2", "SCRATCH-ONLY"], "judge": {"CUR-RERUN": false, "CUR-RERUN-2": false, "SCRATCH-ONLY": false}}
+{"id": "F018", "qid": "a2f3aa27", "arms": ["TEMP"], "judge": {"TEMP": false}}
+{"id": "F019", "qid": "a2f3aa27", "arms": ["TEMP-2"], "judge": {"TEMP-2": false}}
+{"id": "F020", "qid": "a2f3aa27", "arms": ["TEMP-WORDS-ONLY"], "judge": {"TEMP-WORDS-ONLY": true}}
+{"id": "F021", "qid": "b0479f84", "arms": ["CUR-RERUN", "CUR-RERUN-2"], "judge": {"CUR-RERUN": true, "CUR-RERUN-2": true}}
+{"id": "F022", "qid": "b0479f84", "arms": ["TEMP"], "judge": {"TEMP": true}}
+{"id": "F023", "qid": "b0479f84", "arms": ["TEMP-2"], "judge": {"TEMP-2": false}}
+{"id": "F024", "qid": "b0479f84", "arms": ["SCRATCH-ONLY"], "judge": {"SCRATCH-ONLY": true}}
+{"id": "F025", "qid": "b0479f84", "arms": ["TEMP-WORDS-ONLY"], "judge": {"TEMP-WORDS-ONLY": true}}
+{"id": "F026", "qid": "d851d5ba", "arms": ["CUR-RERUN", "CUR-RERUN-2", "TEMP-WORDS-ONLY"], "judge": {"CUR-RERUN": true, "CUR-RERUN-2": true, "TEMP-WORDS-ONLY": true}}
+{"id": "F027", "qid": "d851d5ba", "arms": ["TEMP", "TEMP-2"], "judge": {"TEMP": false, "TEMP-2": false}}
+{"id": "F028", "qid": "d851d5ba", "arms": ["SCRATCH-ONLY"], "judge": {"SCRATCH-ONLY": true}}
+{"id": "F029", "qid": "gpt4_d9af6064", "arms": ["CUR-RERUN", "CUR-RERUN-2"], "judge": {"CUR-RERUN": false, "CUR-RERUN-2": false}}
+{"id": "F030", "qid": "gpt4_d9af6064", "arms": ["TEMP", "TEMP-2", "SCRATCH-ONLY", "TEMP-WORDS-ONLY"], "judge": {"TEMP": true, "TEMP-2": true, "SCRATCH-ONLY": true, "TEMP-WORDS-ONLY": true}}
+{"id": "F031", "qid": "gpt4_e072b769", "arms": ["CUR-RERUN", "CUR-RERUN-2"], "judge": {"CUR-RERUN": true, "CUR-RERUN-2": true}}
+{"id": "F032", "qid": "gpt4_e072b769", "arms": ["TEMP", "TEMP-2"], "judge": {"TEMP": true, "TEMP-2": true}}
+{"id": "F033", "qid": "gpt4_e072b769", "arms": ["SCRATCH-ONLY"], "judge": {"SCRATCH-ONLY": true}}
+{"id": "F034", "qid": "gpt4_e072b769", "arms": ["TEMP-WORDS-ONLY"], "judge": {"TEMP-WORDS-ONLY": false}}

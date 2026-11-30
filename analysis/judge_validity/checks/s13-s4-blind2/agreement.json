@@ -1,0 +1,63 @@
+{
+  "schema": "judge_validity.agreement.v1",
+  "check_id": "s13-s4-blind2",
+  "computed_at": "2026-11-29T14:23:44.862475+00:00",
+  "n_scored": 12,
+  "n_skipped": 0,
+  "agree": 10,
+  "disagree": 2,
+  "agreement_rate": 0.8333333333333334,
+  "wilson_ci95": [
+    0.5519636426153274,
+    0.9530358523851776
+  ],
+  "disagreements": [
+    {
+      "item_id": "C1",
+      "qid": "22d2cb42",
+      "arm": "TEMP",
+      "judge_label": false,
+      "rater_label": true,
+      "note": ""
+    },
+    {
+      "item_id": "C9",
+      "qid": "a89d7624",
+      "arm": "TEMP",
+      "judge_label": false,
+      "rater_label": true,
+      "note": ""
+    }
+  ],
+  "per_arm": {
+    "TEMP": {
+      "n": 10,
+      "agree": 8,
+      "disagree": 2
+    },
+    "CON": {
+      "n": 1,
+      "agree": 1,
+      "disagree": 0
+    },
+    "SCRATCH-SOFT": {
+      "n": 1,
+      "agree": 1,
+      "disagree": 0
+    }
+  },
+  "judge": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_id": "lme/judge_prompts.py::get_anscheck_prompt (s13 same Ultra judge as s12, per brief)",
+    "mode": "single"
+  },
+  "rater": {
+    "kind": "agent_or_human",
+    "id": "s13-s4-blind2-rater"
+  },
+  "sample": {
+    "set_id": "s13 s4",
+    "selection_rule": "S13 S4 blind2 sample",
+    "n_items": 12
+  }
+}

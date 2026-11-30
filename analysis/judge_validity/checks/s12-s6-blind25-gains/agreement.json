@@ -1,0 +1,49 @@
+{
+  "schema": "judge_validity.agreement.v1",
+  "check_id": "s12-s6-blind25-gains",
+  "computed_at": "2026-11-29T14:23:44.738127+00:00",
+  "n_scored": 25,
+  "n_skipped": 0,
+  "agree": 25,
+  "disagree": 0,
+  "agreement_rate": 1.0,
+  "wilson_ci95": [
+    0.8668035060468213,
+    1.0
+  ],
+  "disagreements": [],
+  "per_arm": {
+    "COMB": {
+      "n": 8,
+      "agree": 8,
+      "disagree": 0
+    },
+    "CON": {
+      "n": 8,
+      "agree": 8,
+      "disagree": 0
+    },
+    "TEMP": {
+      "n": 9,
+      "agree": 9,
+      "disagree": 0
+    }
+  },
+  "judge": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_id": "lme/judge_prompts.py::get_anscheck_prompt (s12 reader-fix)",
+    "mode": "single"
+  },
+  "rater": {
+    "kind": "agent",
+    "id": "generalPurpose:bc-f150d46a-2b0d-5792-b584-7c0e81b1d9b3"
+  },
+  "sample": {
+    "set_id": "s12-reader-fix pool120 gains",
+    "selection_rule": "25 frozen CUR->arm gains; pre-rated before looking at outcomes",
+    "n_items": 25,
+    "source_runs": [
+      "results/lme/* (see s12 reader-fix-report.md / pool120 summaries)"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{"id": "C1", "qid": "22d2cb42", "arm": "TEMP", "kind": "judge_no", "judge": false}
+{"id": "C2", "qid": "71315a70", "arm": "CON", "kind": "judge_no", "judge": false}
+{"id": "C3", "qid": "06878be2", "arm": "TEMP", "kind": "win", "judge": true}
+{"id": "C4", "qid": "370a8ff4", "arm": "TEMP", "kind": "judge_no", "judge": false}
+{"id": "C5", "qid": "0a995998", "arm": "TEMP", "kind": "judge_no", "judge": false}
+{"id": "C6", "qid": "129d1232", "arm": "TEMP", "kind": "judge_no", "judge": false}
+{"id": "C7", "qid": "ba61f0b9", "arm": "TEMP", "kind": "win", "judge": true}
+{"id": "C8", "qid": "ce6d2d27", "arm": "SCRATCH-SOFT", "kind": "judge_no", "judge": false}
+{"id": "C9", "qid": "a89d7624", "arm": "TEMP", "kind": "judge_no", "judge": false}
+{"id": "C10", "qid": "07741c45", "arm": "TEMP", "kind": "win", "judge": true}
+{"id": "C11", "qid": "gpt4_9a159967", "arm": "TEMP", "kind": "judge_no", "judge": false}
+{"id": "C12", "qid": "2788b940", "arm": "TEMP", "kind": "win", "judge": true}

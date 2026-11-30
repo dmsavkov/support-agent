@@ -1,0 +1,53 @@
+{
+  "schema": "judge_validity.agreement.v1",
+  "check_id": "s13-fresh-v1-rerun-stability",
+  "n_scored": 80,
+  "n_skipped": 0,
+  "agree": 78,
+  "disagree": 2,
+  "agreement_rate": 0.975,
+  "wilson_ci95": [
+    0.9133539994467789,
+    0.9931172511018748
+  ],
+  "disagreements": [
+    {
+      "pair": "TEMP vs TEMP-2",
+      "label_flips_all40": 2,
+      "label_flips_primary32": 1,
+      "qid_note": "b0479f84 primary flip, blind-correct in both runs per close note"
+    }
+  ],
+  "per_pair": {
+    "CUR-RERUN vs CUR-RERUN-2": {
+      "n": 40,
+      "agree": 40,
+      "disagree": 0,
+      "agreement_rate": 1.0
+    },
+    "TEMP vs TEMP-2": {
+      "n": 40,
+      "agree": 38,
+      "disagree": 2,
+      "agreement_rate": 0.95
+    }
+  },
+  "judge": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_id": "lme/judge_prompts.py::get_anscheck_prompt (s13 same Ultra as s12, per brief)",
+    "mode": "single"
+  },
+  "sample": {
+    "set_id": "s13 fresh_v1 (40q, 32 primary)",
+    "selection_rule": "same set, rerun at temperature 0",
+    "n_items": 40,
+    "source_runs": [
+      "results/lme/S13-CUR-RERUN__fresh_v1/20261128_105053",
+      "results/lme/S13-CUR-RERUN-2__fresh_v1/20261128_111516",
+      "results/lme/S13-TEMP__fresh_v1/20261128_105613",
+      "results/lme/S13-TEMP-2__fresh_v1/20261128_112058",
+      "results/lme/S13-SCRATCH-ONLY__fresh_v1/20261128_110236",
+      "results/lme/S13-TEMP-WORDS-ONLY__fresh_v1/20261128_110858"
+    ]
+  }
+}
