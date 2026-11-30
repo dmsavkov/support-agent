@@ -5,3 +5,6 @@
 {"ts": "2026-11-30T13:46:23.384311+00:00", "arm": "S14-ERN-connectivity-check", "qid": "-", "attempts": 1, "attempts_429": 0, "usable": 1}
 {"ts": "2026-11-30T13:46:31.904377+00:00", "arm": "S14-R3-ERN", "qid": "3d86fd0a", "attempts": 1, "attempts_429": 0, "usable": 1}
 {"ts": "2026-11-30T13:46:37.175105+00:00", "arm": "S14-R3-ERN", "qid": "3d86fd0a", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-11-30T13:47:00.754943+00:00", "arm": "S14-NEM-CUR", "qid": "3d86fd0a", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-11-30T13:47:09.854175+00:00", "arm": "S14-NEM-CUR", "qid": "70b3e69b", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-11-30T13:47:20.612272+00:00", "arm": "S14-NEM-CUR", "qid": "a89d7624", "attempts": 2, "attempts_429": 0, "usable": 2}
