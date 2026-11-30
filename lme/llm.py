@@ -43,6 +43,15 @@ class LLMResult:
     tokens_in: int | None = None
     tokens_out: int | None = None
     latency_ms: float | None = None
+    # s14 V4: fields below are additive; old call sites ignore them.
+    reasoning_tokens: int | None = None
+    raw_usage: dict | None = None
+    provider: str | None = None
+    attempts: int = 1
+    text_source: str = "content"
+    reasoning_body_dropped: bool = False
+    reasoning_requested: str = "off"
+    flags: tuple = ()
 
 
 @dataclass
@@ -58,13 +67,35 @@ class CallRecord:
     tokens_in: int | None = None
     tokens_out: int | None = None
     latency_ms: float | None = None
+    reasoning_tokens: int | None = None
+    raw_usage: dict | None = None
+    provider: str | None = None
+    attempts: int = 1
+    text_source: str = "content"
+    reasoning_body_dropped: bool = False
+    reasoning_requested: str = "off"
+    flags: tuple = ()
+
+
+# s14: roles that spend quota. extract/agent/chain/topic are new (s14 methods).
+ROLES = ("write", "query", "read", "judge", "extract", "agent", "chain", "topic")
+# Roles served from cache only under LME_REPLAY=1 (the "gate stays live" rule). write/query
+# keep the older rule of always reading from cache.
+_GATED_ROLES = frozenset({"read", "judge", "extract", "agent", "chain", "topic"})
+
+
+def _zero_by_role() -> dict:
+    return {role: 0 for role in ROLES}
 
 
 class Budget:
     def __init__(self, cap: int) -> None:
         self.cap = cap
         self.real_calls = 0
-        self.real_calls_by_role = {"write": 0, "query": 0, "read": 0, "judge": 0}
+        self.real_calls_by_role = _zero_by_role()
+        # s14 O6: every HTTP request sent (usable or not) vs. usable calls above.
+        self.attempts = 0
+        self.attempts_429 = 0
 
     def before_call(self) -> None:
         if self.real_calls >= self.cap:
@@ -82,6 +113,44 @@ def _message_text(message: object) -> str:
         return str(content)
     reasoning = getattr(message, "reasoning", None)
     return str(reasoning or "")
+
+
+def _text_source(message: object) -> str:
+    """'content' normally; 'reasoning_fallback' when the answer text is the reasoning field."""
+    if getattr(message, "content", None):
+        return "content"
+    return "reasoning_fallback" if getattr(message, "reasoning", None) else "content"
+
+
+def _usage_fields(usage: object) -> tuple[int | None, int | None, int | None, dict | None]:
+    """(prompt, completion, reasoning, raw). reasoning is None (not 0) when the provider omits it."""
+    if usage is None:
+        return None, None, None, None
+    if hasattr(usage, "model_dump"):
+        raw = usage.model_dump()
+    elif isinstance(usage, dict):
+        raw = dict(usage)
+    else:
+        raw = {k: getattr(usage, k) for k in ("prompt_tokens", "completion_tokens") if hasattr(usage, k)}
+    details = raw.get("completion_tokens_details") or {}
+    reasoning = details.get("reasoning_tokens") if isinstance(details, dict) else None
+    if reasoning is None:
+        reasoning = raw.get("reasoning_tokens")
+    tin, tout = raw.get("prompt_tokens"), raw.get("completion_tokens")
+    return (
+        None if tin is None else int(tin),
+        None if tout is None else int(tout),
+        None if reasoning is None else int(reasoning),
+        raw,
+    )
+
+
+def _provider_of(response: object) -> str | None:
+    provider = getattr(response, "provider", None)
+    if provider is None:
+        extra = getattr(response, "model_extra", None) or {}
+        provider = extra.get("provider")
+    return None if provider is None else str(provider)
 
 
 def _parse_json_loose(text: str):
@@ -108,6 +177,62 @@ def cache_writable(*, role: str, text: str, finish_reason: str) -> bool:
     return True
 
 
+def _reasoning_label(enable_reasoning: bool, omit_body: bool) -> str:
+    if omit_body:
+        return "omitted"
+    return "on" if enable_reasoning else "off"
+
+
+def attempt_event(
+    tag: dict,
+    *,
+    role: str,
+    model_requested: str,
+    model_served: str | None,
+    ok: bool,
+    http_status: int | None,
+    attempt: int,
+    real_call: bool,
+    cached: bool,
+    finish_reason: str | None = None,
+    latency_ms: float | None = None,
+    tokens_in: int | None = None,
+    tokens_out: int | None = None,
+    reasoning_tokens: int | None = None,
+    raw_usage: dict | None = None,
+    provider: str | None = None,
+    reasoning_requested: str = "off",
+    reasoning_body_dropped: bool = False,
+    text_source: str = "content",
+    flags: tuple = (),
+) -> dict:
+    """One s14 `calls.jsonl` row (schema: spec/stages/s14-closeout/plan.md section 4)."""
+    return {
+        "arm": tag.get("arm"),
+        "qid": tag.get("qid"),
+        "role": role,
+        "step": tag.get("step", 0),
+        "model_requested": model_requested,
+        "model_served": model_served,
+        "provider": provider,
+        "ok": ok,
+        "http_status": http_status,
+        "attempt": attempt,
+        "real_call": real_call,
+        "cached": cached,
+        "finish_reason": finish_reason,
+        "latency_ms": latency_ms,
+        "tokens_in": tokens_in,
+        "tokens_out": tokens_out,
+        "reasoning_tokens": reasoning_tokens,
+        "raw_usage": raw_usage,
+        "reasoning_requested": reasoning_requested,
+        "reasoning_body_dropped": reasoning_body_dropped,
+        "text_source": text_source,
+        "flags": list(flags),
+    }
+
+
 class FakeLLM:
     """Deterministic stand-in. Counts zero real calls. Schema-valid per role."""
 
@@ -116,9 +241,11 @@ class FakeLLM:
         self.call_count = 0
         self.call_log: list[CallRecord] = []
         self.http_calls = 0
-        self.cache_hits = {"write": 0, "query": 0, "read": 0, "judge": 0}
-        self.real_calls_by_role = {"write": 0, "query": 0, "read": 0, "judge": 0}
+        self.cache_hits = _zero_by_role()
+        self.real_calls_by_role = _zero_by_role()
         self.last_max_tokens: dict[str, int] = {}
+        self.tag: dict = {}
+        self.attempt_events: list[dict] = []
 
     def chat(
         self,
@@ -134,8 +261,11 @@ class FakeLLM:
         setting: str | None = None,
         enable_reasoning: bool = False,
         reasoning_max_tokens: int = 800,
+        timeout_s: float | None = None,
+        max_attempts: int | None = None,
     ) -> LLMResult:
         del temperature, fallbacks, prompt_version, setting, enable_reasoning, reasoning_max_tokens
+        del timeout_s, max_attempts
         self.seen.append(role)
         self.call_count += 1
         self.last_max_tokens[role] = max_tokens
@@ -173,6 +303,24 @@ class FakeLLM:
                 tokens_in=0,
                 tokens_out=0,
                 latency_ms=0.0,
+            )
+        )
+        self.attempt_events.append(
+            attempt_event(
+                self.tag,
+                role=role,
+                model_requested=model,
+                model_served=used,
+                ok=True,
+                http_status=200,
+                attempt=1,
+                real_call=False,
+                cached=False,
+                finish_reason="stop",
+                latency_ms=0.0,
+                tokens_in=0,
+                tokens_out=0,
+                raw_usage={"prompt_tokens": 0, "completion_tokens": 0},
             )
         )
         return result
@@ -272,14 +420,19 @@ class OpenRouterLLM:
         self.cache_dir = cache_dir
         if cache_dir is not None:
             cache_dir.mkdir(parents=True, exist_ok=True)
-        self.cache_hits = {"write": 0, "query": 0, "read": 0, "judge": 0}
+        self.cache_hits = _zero_by_role()
         self.real_calls_by_role = budget.real_calls_by_role
         self.http_calls = 0
         self.call_log: list[CallRecord] = []
+        # s14: set by arm runners ({"arm", "qid", "step"}); copied into every attempt event.
+        self.tag: dict = {}
+        self.attempt_events: list[dict] = []
         # Applied when chat(..., fallbacks=None) — covers write/query which omit the kwarg.
         self.default_fallbacks = list(default_fallbacks or [])
         # Paid models are opt-in (LME_ALLOW_PAID=1). Default stays on :free routes only.
         self.allow_paid = os.environ.get("LME_ALLOW_PAID", "").strip() in {"1", "true", "yes"}
+        if self.allow_paid and os.environ.get("LME_S14") == "1":
+            raise LLMCallError("LME_ALLOW_PAID is refused in s14 mode (LME_S14=1): paid calls are never allowed")
         self.client = OpenAI(
             base_url="https://openrouter.ai/api/v1",
             api_key=api_key,
@@ -335,15 +488,17 @@ class OpenRouterLLM:
         setting: str | None = None,
         enable_reasoning: bool = False,
         reasoning_max_tokens: int = 800,
+        timeout_s: float | None = None,
+        max_attempts: int | None = None,
     ) -> LLMResult:
         temp = self.temperature if temperature is None else temperature
         pver = prompt_version or self.prompt_version
         set_name = setting if setting is not None else self.setting
         replay = os.environ.get("LME_REPLAY") == "1"
         # Gate stays live for read/judge. Replay serves all roles from cache only.
-        read_from_cache = role in {"write", "query"} or (replay and role in {"write", "query", "read", "judge"})
-        # Write all roles so a later replay can hit; gate still does not read read/judge.
-        write_to_cache = role in {"write", "query", "read", "judge"}
+        read_from_cache = role in {"write", "query"} or (replay and role in ROLES)
+        # Write all roles so a later replay can hit; gate still does not read gated roles.
+        write_to_cache = role in ROLES
         # Explicit fallbacks=... wins; None → client default (writer/query path).
         fb = self.default_fallbacks if fallbacks is None else list(fallbacks)
         models = _filter_models([model, *fb], allow_paid=self.allow_paid)
@@ -371,6 +526,7 @@ class OpenRouterLLM:
                 usage = data.get("usage") or {}
                 tokens_in = usage.get("prompt_tokens")
                 tokens_out = usage.get("completion_tokens")
+                extras = data.get("s14") or {}
                 result = LLMResult(
                     text=data["text"],
                     model=data.get("model") or candidate,
@@ -382,22 +538,14 @@ class OpenRouterLLM:
                     tokens_in=tokens_in if tokens_in is None else int(tokens_in),
                     tokens_out=tokens_out if tokens_out is None else int(tokens_out),
                     latency_ms=0.0,
+                    reasoning_tokens=extras.get("reasoning_tokens"),
+                    raw_usage=extras.get("raw_usage"),
+                    provider=extras.get("provider"),
+                    text_source=extras.get("text_source", "content"),
+                    reasoning_body_dropped=bool(extras.get("reasoning_body_dropped", False)),
+                    reasoning_requested=extras.get("reasoning_requested", "off"),
                 )
-                self.call_log.append(
-                    CallRecord(
-                        role=role,
-                        model=result.model,
-                        max_tokens=max_tokens,
-                        finish_reason=result.finish_reason,
-                        text=result.text,
-                        cached=True,
-                        real=False,
-                        seed=seed,
-                        tokens_in=result.tokens_in,
-                        tokens_out=result.tokens_out,
-                        latency_ms=result.latency_ms,
-                    )
-                )
+                self._log(result, role=role, seed=seed, max_tokens=max_tokens, requested=candidate, http_status=None)
                 return result
             if replay and read_from_cache:
                 raise ReplayMiss(f"cache miss role={role} model={candidate}")
@@ -414,6 +562,8 @@ class OpenRouterLLM:
                     has_more_models=has_more,
                     enable_reasoning=enable_reasoning,
                     reasoning_max_tokens=reasoning_max_tokens,
+                    timeout_s=timeout_s,
+                    max_attempts=max_attempts,
                 )
                 result.role = role
                 result.max_tokens = max_tokens
@@ -440,26 +590,20 @@ class OpenRouterLLM:
                                 "cache_schema": CACHE_SCHEMA,
                                 "setting": set_name,
                                 "usage": usage_blob,
+                                "s14": {
+                                    "reasoning_tokens": result.reasoning_tokens,
+                                    "raw_usage": result.raw_usage,
+                                    "provider": result.provider,
+                                    "text_source": result.text_source,
+                                    "reasoning_body_dropped": result.reasoning_body_dropped,
+                                    "reasoning_requested": result.reasoning_requested,
+                                },
                                 "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                             }
                         ),
                         encoding="utf-8",
                     )
-                self.call_log.append(
-                    CallRecord(
-                        role=role,
-                        model=result.model,
-                        max_tokens=max_tokens,
-                        finish_reason=result.finish_reason,
-                        text=result.text,
-                        cached=False,
-                        real=result.real,
-                        seed=seed,
-                        tokens_in=result.tokens_in,
-                        tokens_out=result.tokens_out,
-                        latency_ms=result.latency_ms,
-                    )
-                )
+                self._log(result, role=role, seed=seed, max_tokens=max_tokens, requested=candidate, http_status=200)
                 return result
             except LLMCallError as exc:
                 last_error = exc
@@ -468,6 +612,83 @@ class OpenRouterLLM:
                 if has_more:
                     print(f"llm {candidate} fallbackable: {exc}; try next model", flush=True)
         raise LLMCallError(f"all models failed: {last_error}")
+
+    def _log(
+        self,
+        result: LLMResult,
+        *,
+        role: str,
+        seed: int | None,
+        max_tokens: int,
+        requested: str,
+        http_status: int | None,
+    ) -> None:
+        self.call_log.append(
+            CallRecord(
+                role=role,
+                model=result.model,
+                max_tokens=max_tokens,
+                finish_reason=result.finish_reason,
+                text=result.text,
+                cached=result.cached,
+                real=result.real,
+                seed=seed,
+                tokens_in=result.tokens_in,
+                tokens_out=result.tokens_out,
+                latency_ms=result.latency_ms,
+                reasoning_tokens=result.reasoning_tokens,
+                raw_usage=result.raw_usage,
+                provider=result.provider,
+                attempts=result.attempts,
+                text_source=result.text_source,
+                reasoning_body_dropped=result.reasoning_body_dropped,
+                reasoning_requested=result.reasoning_requested,
+                flags=result.flags,
+            )
+        )
+        self.attempt_events.append(
+            attempt_event(
+                self.tag,
+                role=role,
+                model_requested=requested,
+                model_served=result.model,
+                ok=True,
+                http_status=http_status,
+                attempt=result.attempts,
+                real_call=result.real,
+                cached=result.cached,
+                finish_reason=result.finish_reason,
+                latency_ms=result.latency_ms,
+                tokens_in=result.tokens_in,
+                tokens_out=result.tokens_out,
+                reasoning_tokens=result.reasoning_tokens,
+                raw_usage=result.raw_usage,
+                provider=result.provider,
+                reasoning_requested=result.reasoning_requested,
+                reasoning_body_dropped=result.reasoning_body_dropped,
+                text_source=result.text_source,
+                flags=result.flags,
+            )
+        )
+
+    def _failed_attempt(
+        self, *, role: str, model: str, attempt: int, http_status: int | None, reason: str, enable_reasoning: bool
+    ) -> None:
+        self.attempt_events.append(
+            attempt_event(
+                self.tag,
+                role=role,
+                model_requested=model,
+                model_served=None,
+                ok=False,
+                http_status=http_status,
+                attempt=attempt,
+                real_call=False,
+                cached=False,
+                reasoning_requested=_reasoning_label(enable_reasoning, False),
+                flags=(reason,),
+            )
+        )
 
     def _call(
         self,
@@ -481,12 +702,17 @@ class OpenRouterLLM:
         has_more_models: bool = False,
         enable_reasoning: bool = False,
         reasoning_max_tokens: int = 800,
+        timeout_s: float | None = None,
+        max_attempts: int | None = None,
     ) -> LLMResult:
         delay = 1.0
         last: Exception | None = None
+        body_dropped = False
         # Free routes: stay on the same id and wait out per-min 429s (do not jump to paid).
         # Transport failures with a backup available: short retry then fall through.
         attempts = 10 if ":free" in model else 4
+        if max_attempts is not None:
+            attempts = max(1, int(max_attempts))
         transport_attempts = 2 if has_more_models else attempts
         # T18: stay on the same free id through per-min 429s (never jump to paid).
         # When another *free* backup remains, bail after a few waits and try it.
@@ -495,6 +721,7 @@ class OpenRouterLLM:
             _pace_free_route(model)
             self.budget.before_call()
             started = time.perf_counter()
+            self.budget.attempts += 1
             try:
                 response = self._create(
                     model,
@@ -504,9 +731,14 @@ class OpenRouterLLM:
                     enable_reasoning=enable_reasoning,
                     reasoning_max_tokens=reasoning_max_tokens,
                     seed=seed,
+                    timeout_s=timeout_s,
                 )
             except (APITimeoutError, APIConnectionError) as exc:
                 last = exc
+                self._failed_attempt(
+                    role=role, model=model, attempt=_attempt + 1, http_status=None,
+                    reason=type(exc).__name__, enable_reasoning=enable_reasoning,
+                )
                 print(
                     f"llm {model} {type(exc).__name__} attempt={_attempt+1}/{attempts}; sleep {delay:.0f}s",
                     flush=True,
@@ -517,12 +749,21 @@ class OpenRouterLLM:
                 delay = min(delay * 2, 30.0)
                 continue
             except APIStatusError as exc:
+                if exc.status_code == 429:
+                    self.budget.attempts_429 += 1
+                self._failed_attempt(
+                    role=role, model=model, attempt=_attempt + 1, http_status=exc.status_code,
+                    reason=f"http_{exc.status_code}", enable_reasoning=enable_reasoning,
+                )
                 if _daily_limit(exc):
                     raise BudgetExhausted(str(exc)) from exc
                 if exc.status_code in {401, 402, 403, 404}:
                     raise LLMCallError(str(exc)) from exc
                 if exc.status_code == 400 and "reasoning" in str(exc).lower():
                     # Model rejects the reasoning payload — omit extra_body entirely.
+                    # s14 O4: this used to be silent; the result now carries reasoning_body_dropped.
+                    body_dropped = True
+                    self.budget.attempts += 1
                     try:
                         response = self._create(
                             model,
@@ -533,6 +774,7 @@ class OpenRouterLLM:
                             reasoning_max_tokens=0,
                             seed=seed,
                             omit_reasoning_body=True,
+                            timeout_s=timeout_s,
                         )
                     except APIStatusError as again:
                         raise LLMCallError(str(again)) from again
@@ -576,9 +818,9 @@ class OpenRouterLLM:
             used = getattr(response, "model", None) or model
             finish = getattr(choice, "finish_reason", None) or "stop"
             usage = getattr(response, "usage", None)
-            tokens_in = getattr(usage, "prompt_tokens", None) if usage is not None else None
-            tokens_out = getattr(usage, "completion_tokens", None) if usage is not None else None
+            tokens_in, tokens_out, reasoning_tokens, raw_usage = _usage_fields(usage)
             text = _message_text(message)
+            text_source = _text_source(message)
             # Empty / refusal body: short retry, then fall through to ultra when available.
             if not (text or "").strip() or _looks_like_refusal(text):
                 last = LLMCallError(f"empty/refused response from {model}")
@@ -613,14 +855,26 @@ class OpenRouterLLM:
             self.budget.after_call(role)
             self.http_calls += 1
             _mark_free_route(model)
+            flags = tuple(
+                f for f, on in (("reasoning_fallback", text_source == "reasoning_fallback"),
+                                ("reasoning_body_dropped", body_dropped)) if on
+            )
             return LLMResult(
                 text=text,
                 model=str(used),
                 real=True,
                 finish_reason=str(finish),
-                tokens_in=int(tokens_in) if tokens_in is not None else None,
-                tokens_out=int(tokens_out) if tokens_out is not None else None,
+                tokens_in=tokens_in,
+                tokens_out=tokens_out,
                 latency_ms=latency_ms,
+                reasoning_tokens=reasoning_tokens,
+                raw_usage=raw_usage,
+                provider=_provider_of(response),
+                attempts=_attempt + 1,
+                text_source=text_source,
+                reasoning_body_dropped=body_dropped,
+                reasoning_requested=_reasoning_label(enable_reasoning, body_dropped),
+                flags=flags,
             )
         raise LLMCallError(str(last))
 
@@ -635,6 +889,7 @@ class OpenRouterLLM:
         reasoning_max_tokens: int,
         seed: int | None,
         omit_reasoning_body: bool = False,
+        timeout_s: float | None = None,
     ):
         """Build the OpenRouter chat call.
 
@@ -661,7 +916,8 @@ class OpenRouterLLM:
             }
         else:
             kwargs["extra_body"] = {"reasoning": {"enabled": False}}
-        return self.client.chat.completions.create(**kwargs)
+        client = self.client if timeout_s is None else self.client.with_options(timeout=float(timeout_s))
+        return client.chat.completions.create(**kwargs)
 
 
 def _daily_limit(exc: APIStatusError) -> bool:
