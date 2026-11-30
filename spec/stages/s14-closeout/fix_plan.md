@@ -63,14 +63,14 @@ Counted: reader, judge, extractor, controller steps, gates (smoke3 + debug8 ≈ 
 |---|---|---|
 | R3 probe | 2 models × 2 settings | 4 |
 | Gates (ERN reader, NEM reader, replay path) | smoke3 + debug8, reader + judge | ≈ 60 |
-| R1 | 70 rows × 2 readers × (read + judge) | 280 |
-| ERN replicate 2 | 70 × 2 | 140 |
+| R1 | 105 rows (35 S + 35 M A72 + 35 M A75) × 2 readers × (read + judge, `_abs` rule-judged) ≈ 1.8 | ≈ 380 |
+| ERN replicate 2 | 105 × 1.8 | ≈ 190 |
 | R2 Ernie cores | union61 × 2 archs × 2 + hard30 oracle 30 × 2 | ≈ 300 |
 | S2 (oracle at same k), both readers | 70 × 2 readers × 2 | 280 |
 | S3 noise, both readers | 40 rows × 2 points × 2 readers × 2 | 320 |
-| **Tier 1 before P6** | | **≈ 1,380** |
+| **Tier 1 before P6** | (re-issued after audit r2: R1 and replicate 2 cover all 105 rows) | **≈ 1,530** |
 | P6 headline (day 7) | CUR/A75/TEMP × 2 readers × 2 replicates, minus replicates already bought; winners on ERN | 1,100–1,400 |
-| **Tier 1 total** | | **≈ 2,500–2,800** |
+| **Tier 1 total** | | **≈ 2,650–2,950** |
 | T2 (c) X5 | 20 rows × ≈ 15 calls | ≈ 300 |
 | T2 (a)(b)(d) X1, X2, X6 on `dev_x30` | 30 rows × (≈ 10 extract + 1 read + 1 judge) × 3 arms | ≈ 1,080 |
 | T2 (e) query screen planner calls (Q2, Q6 ×4, Q8; Q1/Q3/Q4/Q5/Q7 rule-based = 0) + top 2–3 to reader | ≈ 400 + 3 × 61 × 2 | ≈ 770 |
@@ -78,9 +78,9 @@ Counted: reader, judge, extractor, controller steps, gates (smoke3 + debug8 ≈ 
 | T2 (g) R4 low | 53 rows × 1 level × 2 | ≈ 110 |
 | T2 (h) S4 screen | 0 (reader only if gain) | 0–200 |
 | **Tier 2 total** | | **≈ 2,800–3,000** |
-| **Tier 1 + Tier 2** | | **≈ 5,300–5,800 of 6,300** |
+| **Tier 1 + Tier 2** | | **≈ 5,450–5,950 of 6,300** |
 
-Margin ≈ 500–1,000 for 429-wasted attempts and re-runs. If a phase-end re-estimate pushes Tier 1 + Tier 2 above 6,300, cut Tier 2 from the bottom: (h) → (g) → (f) → (e) top-arm reader runs → (d) → (b) → (a); X5 last to go because it sets batching. Cutting is recorded as `not run — budget`. Dmitry is told in that day's status note.
+Margin ≈ 350–850 for 429-wasted attempts and re-runs. If a phase-end re-estimate pushes Tier 1 + Tier 2 above 6,300, cut Tier 2 from the bottom: (h) → (g) → (f) → (e) top-arm reader runs → (d) → (b) → (a); X5 last to go because it sets batching. Cutting is recorded as `not run — budget`. Dmitry is told in that day's status note.
 
 ## F. Method-status table (A10; one row per `methods.md` id; updated at each phase end)
 
@@ -125,6 +125,15 @@ Legend: `pending`, `done: confirmed / directional / refuted`, `PAUSED (ERN)`, `d
   - #12 **F3 denominator, pre-registered.** `plan.md` section 6 says n = 35 (all rows); the R1 card says ALL-gold rows (brief A6). The primary test follows the brief: ERN - NEM net on the ALL-gold S rows must exceed `0.082 * n_all_gold` (and win the exact sign test for "confirmed"). The all-35-rows result is reported beside it. The M rows follow the same rule. If the two disagree, the label is the weaker of the two.
   - #13 smoke3 and debug8 gates for NEM and ERN read the saved real debug8 A72 pack `results/lme/A72/20261101_103141` under the non-fresh name `dev_debug8_pack` (set status `diagnostic`); smoke3 is its first three qids. No fresh_v2 row is read before R1.
   - Planted-bug requirement for auditors: satisfied by the ten test plants (`checks/plants/plants.md`) per the "test or auditor" wording in `orchestration.md`; no separate auditor plant is run.
+
+- **GATE P0 audit r2 (saved `audits/2026-11-30-audit-base-p0-r2.md`): TRUSTWORTHY WITH CAVEATS; R3 and smoke3/debug8 may start, R1 waits on #1-#3.** Closed after r2:
+  - r2 #1 `summarise` pairing is fail-closed: both manifests must carry `set`, `set_status`, `judge`, `pack_prompts_sha256`, `prompt`, `reasoning` and agree on them (`--allow-ablation` relaxes only `prompt` and `reasoning`). Reader-gain rows are ALL-gold in *both* runs. Manifests now store `prompt`.
+  - r2 #2 `load_run` refuses every status except `success` (`--allow-partial` for diagnostics). `run_arm` exits 3 for `quota_stopped`, 4 for other non-success statuses, and writes `stop_reason` (`attempts_cap`, `mid_arm_budget_check`, `daily_quota_429_or_run_cap`, `llm_call_error`). On `--resume`, the estimate covers unfinished questions only, and `metrics.json` is computed from the whole `predictions.jsonl`; a failing question's usable calls are added to the manifest total.
+  - r2 #3 **The earlier rebuttal was wrong.** `GET /api/v1/key` returns `free_model_daily_requests {used, limit, remaining}` (live today: used 0, limit 1000). `lme/s14_budget.remote_used()` reads it; preflight, the arm start and a re-check every 10 questions take `spent = max(local, provider counter)`. If the counter is unreachable the local ledger applies and a warning is logged. R3 doubles as calibration: record `used` before and after R3 and compare with the logged attempts and 429s (`checks/status-2026-11-30.md`).
+  - r2 #4 The probe caps each read at 2 attempts (`PROBE_MAX_ATTEMPTS`), catches `BudgetExhausted`, and has tests (4 requests, held-out refusal). Docstring fixed.
+  - r2 #6 Cost table: `usable_calls` (was `attempts`), disjoint `attempts_429` / `failed_attempts` / `discarded_attempts`, plus `discarded_tokens_in`. A failed second request in the reasoning-400 path is now logged and counts its 429. `discarded:empty_choices` has a test.
+  - r2 #7 **F3 pins, added to H #12.** n for the primary test is the count of ALL-gold rows in that pack including `_abs` rows with status ALL, stated in every table. M is judged per pack (A72-M and A75-M each on the same 35 qids); an M claim needs both packs to pass, and the label is the weakest of the two packs and of the ALL-gold and all-rows readings (the two M packs are not independent evidence). §E now prices R1 and the ERN replicate on all 105 rows (Tier 1 + Tier 2 ≈ 5,450–5,950 of 6,300, still inside the cap).
+  - Deferred with reason: r2 #5 wiring `matched`/`token_ratio` into the S2 tables is built when S2 is built (no S2 table exists yet); `checkpoint.json` stays in the run folder (the run folder is the unit that `--resume` takes); recall-curves.md "follows with S1h" is superseded by `gold-in-final-pack.md`.
 
 ## G. Review log
 

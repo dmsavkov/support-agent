@@ -5,7 +5,7 @@ No retrieval and no memory rebuild: the pack comes from a `results/lme/S14-PACK-
 or any saved run with `prompts.md`. Scoring: the `_abs`-only rule first (abstention_rule_label), then Ultra free as judge.
 
   python3 scripts/s14_replay.py run --model ERN --arm CUR --pack-run <dir> --set-name fresh_v2_s_pack --replicate 1
-  python3 scripts/s14_replay.py probe --pack-run <dir> --qids q1 q2          # R3: {NEM, ERN} x {reasoning off, on}
+  python3 scripts/s14_replay.py probe --pack-run <dir> --qids q1                 # R3: {NEM, ERN} x {reasoning off, on}, 4 requests
 
 Invariants (each one has a test in tests/test_s14_ernie.py / tests/test_s14_budget.py):
 - ERN reads have no fallbacks; a read whose `model_served` does not start with the ERN stem marks the run
@@ -65,6 +65,8 @@ CALLS_PER_QID = 2.0  # read + judge; _abs rows are rule-judged so the true mean 
 # An arm stops (status quota_stopped) once its HTTP attempts pass this multiple of its estimate: a 429/5xx storm must
 # not drain the day's quota inside one arm (audit r1 #3).
 ATTEMPTS_CAP_FACTOR = 1.5
+PROBE_MAX_ATTEMPTS = 2  # R3 is approved for 2-4 requests; a retry storm must not multiply that
+REMOTE_CHECK_EVERY = 10  # questions between provider-counter budget re-checks
 
 
 class InvalidModel(RuntimeError):
@@ -194,25 +196,29 @@ def run_arm(
     arm_label = f"S14-{model_label}-{arm}{tag}"
     ns = f"s14-{model_label}-{arm}{tag}-rep{replicate}-{set_name}"
     run_id = f"{arm_label}__{set_name}__rep{replicate}"
-    est = int(len(todo) * CALLS_PER_QID + 0.999)
+    resumed = []
+    if resume and (resume / "predictions.jsonl").exists():
+        resumed = [json.loads(line)["question_id"] for line in (resume / "predictions.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    # On --resume only the unfinished questions are budgeted; the attempts cap is per session.
+    est = int((len(todo) - len(set(resumed) & set(todo))) * CALLS_PER_QID + 0.999)
     if not fake:
         if os.environ.get("LME_REPLAY") == "1":
             raise SystemExit("LME_REPLAY=1: scored s14 runs must hit the live model")
         if _dirty_tracked():
             raise SystemExit("real run refused: tracked files are modified (commit first; plan.md section 5 item 3)")
-        s14_budget.check(ROOT, run_id, est)
+        s14_budget.check(ROOT, run_id, est, remote=s14_budget.remote_used())
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     out = resume or (ROOT / "results/lme" / f"S14-{model_label}-{arm}{tag}__{set_name}__rep{replicate}" / ts)
     out.mkdir(parents=True, exist_ok=True)
     pred_path = out / "predictions.jsonl"
-    done: list[str] = []
-    if resume and pred_path.exists():
-        done = [json.loads(line)["question_id"] for line in pred_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    done: list[str] = list(resumed)
+    if resumed:
         logger.info("resuming {}: {} done", out, len(done))
 
     llm = _make_llm(fake, est, ns)
     rows, status = [], "success"
     real_calls = 0
+    stop_reason = None
     mode = "a" if resume else "w"
     with pred_path.open(mode, encoding="utf-8") as fh:
         for qid in todo:
@@ -220,8 +226,15 @@ def run_arm(
                 continue
             if not fake and llm.budget.attempts > ATTEMPTS_CAP_FACTOR * est:
                 logger.error("{}: {} attempts passed {}x the estimate {}; stopping the arm", arm_label, llm.budget.attempts, ATTEMPTS_CAP_FACTOR, est)
-                status = "quota_stopped"
+                status, stop_reason = "quota_stopped", "attempts_cap"
                 break
+            if not fake and rows and len(rows) % REMOTE_CHECK_EVERY == 0:
+                try:
+                    s14_budget.check(ROOT, run_id, int((len(todo) - len(done)) * CALLS_PER_QID), remote=s14_budget.remote_used())
+                except RuntimeError as exc:
+                    logger.error("{}: mid-arm budget check refused: {}", arm_label, exc)
+                    status, stop_reason = "quota_stopped", "mid_arm_budget_check"
+                    break
             pred = preds[qid]
             memory = mems.get(qid)
             if memory is None:
@@ -259,9 +272,11 @@ def run_arm(
                 logger.error("{} {}: {}", arm_label, qid, exc)
                 if status != "INVALID_MODEL":
                     status = "quota_stopped" if isinstance(exc, BudgetExhausted) else "infra_error"
+                    stop_reason = "daily_quota_429_or_run_cap" if isinstance(exc, BudgetExhausted) else "llm_call_error"
                 _flush_events(llm, out, run_id)
                 if not fake:
                     n = llm.budget.real_calls - before
+                    real_calls += n
                     add_calls(day_file(ROOT, {"day_file": s14_budget.DAY_FILE}), n)
                     s14_budget.record_attempts(
                         ROOT, arm=arm_label, qid=qid, attempts=llm.budget.attempts - before_att,
@@ -319,6 +334,7 @@ def run_arm(
                     ROOT, arm=arm_label, qid=qid, attempts=llm.budget.attempts - before_att,
                     attempts_429=llm.budget.attempts_429 - before_429, usable=q_real,
                 )
+    rows = [json.loads(line) for line in pred_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     cache_hits = _count_cached(out / "calls.jsonl")
     if not fake and cache_hits and status == "success":
         logger.error("{}: {} cached rows in a real run; scored runs must be live draws", arm_label, cache_hits)
@@ -338,6 +354,7 @@ def run_arm(
         "mode": "fake" if fake else "real",
         "tag": "s14",
         "status": status,
+        "stop_reason": stop_reason,
         "model_label": model_label,
         "reader_requested": reader_id,
         "judge": JUDGE_ID,
@@ -347,6 +364,7 @@ def run_arm(
         "replay_only": True,
         "real_calls": real_calls,
         "reasoning": reasoning,
+        "prompt": spec["prompt"],
         "pack_run": str(pack_run),
         "pack_prompts_sha256": _sha256(pack_run / "prompts.md"),
         "git_sha": _git_sha(),
@@ -360,6 +378,8 @@ def run_arm(
         raise SystemExit(2)
     if status == "quota_stopped":
         raise SystemExit(3)
+    if status != "success":
+        raise SystemExit(4)
     return {"metrics": metrics, "out": str(out), "rows": rows}
 
 
@@ -380,7 +400,7 @@ def probe(pack_run: Path, qids: list[str], fake: bool) -> dict:
     if not fake:
         if _dirty_tracked():
             raise SystemExit("real run refused: tracked files are modified")
-        s14_budget.check(ROOT, "R3", est)
+        s14_budget.check(ROOT, "R3", est, remote=s14_budget.remote_used())
     llm = _make_llm(fake, est, "s14-R3")
     rows = []
     for label in ("NEM", "ERN"):
@@ -393,7 +413,7 @@ def probe(pack_run: Path, qids: list[str], fake: bool) -> dict:
                 try:
                     r = llm.chat(
                         msgs, model=MODELS[label], max_tokens=READER_MAX_TOKENS, role="read", temperature=0,
-                        fallbacks=[], prompt_version="s14-r3", setting="s14-R3",
+                        fallbacks=[], prompt_version="s14-r3", setting="s14-R3", max_attempts=PROBE_MAX_ATTEMPTS,
                         enable_reasoning=reasoning, reasoning_max_tokens=REASONING_MAX_TOKENS,
                     )
                     row = {
@@ -402,7 +422,7 @@ def probe(pack_run: Path, qids: list[str], fake: bool) -> dict:
                         "finish_reason": r.finish_reason, "tokens_out": r.tokens_out, "raw_usage": r.raw_usage,
                         "body_dropped": r.reasoning_body_dropped, "answer_chars": len(r.text or ""), "answer_head": (r.text or "")[:160],
                     }
-                except LLMCallError as exc:
+                except (LLMCallError, BudgetExhausted) as exc:
                     row = {"model": label, "reasoning": reasoning, "qid": qid, "error": str(exc)[:300]}
                 rows.append(row)
                 _flush_events(llm, out, "S14-R3")

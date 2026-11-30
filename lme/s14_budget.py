@@ -8,6 +8,8 @@ per-minute 429s are rejected before they cost quota. Taking the larger number er
 from __future__ import annotations
 
 import json
+import os
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -65,9 +67,32 @@ def spent_today(root: Path) -> dict:
     }
 
 
-def check(root: Path, step: str, estimate: int) -> dict:
-    """Raise RuntimeError when `spent + estimate` would pass `min(approved_cap, 1000) - 100`."""
+def remote_used() -> int | None:
+    """OpenRouter's own free-model request counter for the current UTC day (`GET /api/v1/key`, no completion).
+
+    Authoritative for what the provider will refuse, and it counts requests we may not have logged (other agents,
+    429s if the provider counts them). None when the key or the endpoint is unavailable.
+    """
+    key = os.environ.get("OPENROUTER_API_KEY")
+    if not key:
+        return None
+    try:
+        req = urllib.request.Request("https://openrouter.ai/api/v1/key", headers={"Authorization": f"Bearer {key}"})
+        data = json.load(urllib.request.urlopen(req, timeout=20))["data"]
+        return int(data["free_model_daily_requests"]["used"])
+    except Exception as exc:  # noqa: BLE001 - network/shape failures must not crash a run; the local ledger still applies
+        logger.warning("remote free-model counter unavailable: {}", exc)
+        return None
+
+
+def check(root: Path, step: str, estimate: int, remote: int | None = None) -> dict:
+    """Raise RuntimeError when `spent + estimate` would pass `min(approved_cap, 1000) - 100`.
+
+    `remote` (provider counter) raises `spent` when it is larger than the local ledger.
+    """
     s = spent_today(root)
+    if remote is not None:
+        s = {**s, "remote_used": remote, "spent": max(s["spent"], remote)}
     approved = approved_cap(root / APPROVALS)
     if approved is None and s["spent"] + estimate > SOFT_CAP:
         raise RuntimeError(

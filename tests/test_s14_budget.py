@@ -45,3 +45,17 @@ def test_attempts_ledger_counts_failed_attempts_but_not_429s(tmp_path):
 def test_usable_counter_wins_when_larger(tmp_path):
     root = _root(tmp_path, usable=100, approvals={sb.today(): 1000}, attempts=[(10, 0, 10)])
     assert sb.spent_today(root)["spent"] == 100
+
+
+def test_remote_counter_raises_spent_and_can_refuse(tmp_path):
+    root = _root(tmp_path, usable=10, approvals={sb.today(): 1000})
+    rec = sb.check(root, "r", 5, remote=700)
+    assert rec["spent"] == 700 and rec["remote_used"] == 700
+    with pytest.raises(RuntimeError, match="limit 900"):
+        sb.check(root, "r", 250, remote=700)
+    assert sb.check(root, "r", 250, remote=None)["spent"] == 10
+
+
+def test_remote_used_none_without_key(monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    assert sb.remote_used() is None

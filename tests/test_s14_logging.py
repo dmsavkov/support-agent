@@ -130,6 +130,15 @@ def test_discarded_bodies_are_logged_with_usage(monkeypatch, tmp_path):
     assert len(llm.attempt_events) == 3
 
 
+def test_empty_choices_attempt_is_logged(monkeypatch, tmp_path):
+    llm = _llm(tmp_path)
+    replies = iter([SimpleNamespace(choices=[], model="a:free", usage=None, provider="P1"), _resp("a:free")])
+    monkeypatch.setattr(OpenRouterLLM, "_create", lambda self, model, *a, **k: next(replies))
+    monkeypatch.setattr("lme.llm.time.sleep", lambda s: None)
+    llm.chat(MSGS, model="a:free", max_tokens=10, role="read", max_attempts=3)
+    assert [e["flags"][0] for e in llm.attempt_events if not e["ok"]] == ["discarded:empty_choices"]
+
+
 def test_cache_roundtrip_keeps_s14_fields(monkeypatch, tmp_path):
     llm = _llm(tmp_path)
     usage = {"prompt_tokens": 1, "completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 1}}

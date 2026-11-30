@@ -2,7 +2,11 @@
 """s14 per-arm STD-ACC and STD-COST tables (methods.md section 0). 0 LLM calls.
 
 Reads one or more run folders written by scripts/s14_replay.py (predictions.jsonl, calls.jsonl, manifest.json).
-- A run with manifest status INVALID_MODEL is refused: a non-ERN row must never enter an ERN table.
+- A run with manifest status INVALID_MODEL is refused: a non-ERN row must never enter an ERN table. Any other status
+  but `success` (quota_stopped, infra_error, invalid_cache_hits, ...) is refused unless --allow-partial.
+- With --baseline both manifests must carry set, set_status, judge, pack_prompts_sha256, prompt and reasoning and
+  agree on them (fail closed); prompt/reasoning differences need --allow-ablation. Reader-gain rows are the ALL-gold
+  rows of BOTH runs.
 - Rows whose text came from the reasoning channel (`text_source == reasoning_fallback`) are excluded from accuracy and
   counted in their own column, so a reasoning dump is never scored as an answer.
 - With --baseline, adds paired W/L and the exact sign test against that run on shared qids.
@@ -38,10 +42,12 @@ def _pct(values: list[float], q: float) -> float | None:
     return round(s[min(len(s) - 1, int(q * len(s)))], 1)
 
 
-def load_run(run: Path, allow_fake: bool = False) -> dict:
+def load_run(run: Path, allow_fake: bool = False, allow_partial: bool = False) -> dict:
     manifest = json.loads((run / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("status") == "INVALID_MODEL":
         raise SystemExit(f"{run}: status INVALID_MODEL, refusing to summarise")
+    if manifest.get("status") != "success" and not allow_partial:
+        raise SystemExit(f"{run}: status {manifest.get('status')!r} is not 'success'; pass --allow-partial for diagnostics")
     if manifest.get("mode") == "fake" and not allow_fake:
         raise SystemExit(f"{run}: fake run, pass --allow-fake to summarise it")
     return {"run": run, "manifest": manifest, "rows": _jsonl(run / "predictions.jsonl"), "calls": _jsonl(run / "calls.jsonl")}
@@ -89,10 +95,12 @@ def std_cost(rows: list[dict], calls: list[dict], wall_s: float | None = None) -
     failed = [c for c in calls if not c.get("ok") and not c.get("cached")]
     discarded = [c for c in failed if any(str(f).startswith("discarded:") for f in c.get("flags") or [])]
     return {
-        "attempts": len(real),
-        "failed_attempts": len(failed) - len(discarded),
+        "usable_calls": len(real),
+        # The four failure columns are disjoint; their sum plus usable_calls is the HTTP request count.
         "attempts_429": sum(1 for c in failed if c.get("http_status") == 429),
+        "failed_attempts": sum(1 for c in failed if c.get("http_status") != 429 and c not in discarded),
         "discarded_attempts": len(discarded),
+        "discarded_tokens_in": sum(c.get("tokens_in") or 0 for c in discarded),
         "discarded_tokens_out": sum(c.get("tokens_out") or 0 for c in discarded),
         "calls_per_q_by_role": {k: round(v / n, 2) for k, v in sorted(by_role.items())},
         "tokens_in_per_q": round(sum(c.get("tokens_in") or 0 for c in real) / n, 1),
@@ -109,18 +117,27 @@ def std_cost(rows: list[dict], calls: list[dict], wall_s: float | None = None) -
     }
 
 
-def summarise(run: dict, baseline: dict | None = None) -> dict:
+PAIR_KEYS = ("set", "set_status", "judge", "pack_prompts_sha256")
+ABLATION_KEYS = ("prompt", "reasoning")
+
+
+def summarise(run: dict, baseline: dict | None = None, allow_ablation: bool = False) -> dict:
     out = {"arm": run["manifest"].get("arch"), "model_label": run["manifest"].get("model_label"), "run": str(run["run"]),
            "STD-ACC": std_acc(run["rows"]), "STD-COST": std_cost(run["rows"], run["calls"])}
     if baseline is not None:
-        mismatch = {k: (baseline["manifest"].get(k), run["manifest"].get(k)) for k in ("set", "set_status", "judge")
-                    if baseline["manifest"].get(k) != run["manifest"].get(k)}
+        keys = PAIR_KEYS if allow_ablation else PAIR_KEYS + ABLATION_KEYS
+        missing = [k for k in keys for m in (baseline["manifest"], run["manifest"]) if m.get(k) is None]
+        if missing:
+            raise SystemExit(f"refusing paired table: manifest fields missing {sorted(set(missing))}")
+        mismatch = {k: (baseline["manifest"][k], run["manifest"][k]) for k in keys if baseline["manifest"][k] != run["manifest"][k]}
         if mismatch:
-            raise SystemExit(f"refusing paired table across different set/set_status/judge: {mismatch}")
+            raise SystemExit(f"refusing paired table across different {sorted(mismatch)}: {mismatch}")
         verdict = lambda rows: {r["question_id"]: r["correct"] is True for r in rows if r.get("text_source") != "reasoning_fallback"}  # noqa: E731
         out["paired_vs_baseline"] = {"baseline": str(baseline["run"]), **s14_stats.paired(verdict(baseline["rows"]), verdict(run["rows"]))}
         # Reader-gain evidence uses rows whose pack holds ALL gold; PARTIAL/ABSENT rows are retrieval failures (audit r1 #7).
-        usable = {r["question_id"] for r in s14_stats.exclude_non_all_gold(run["rows"])}
+        usable = {r["question_id"] for r in s14_stats.exclude_non_all_gold(run["rows"])} & {
+            r["question_id"] for r in s14_stats.exclude_non_all_gold(baseline["rows"])
+        }
         gain = lambda rows: {q: v for q, v in verdict(rows).items() if q in usable}  # noqa: E731
         out["paired_vs_baseline_all_gold"] = {"baseline": str(baseline["run"]), **s14_stats.paired(gain(baseline["rows"]), gain(run["rows"]))}
     return out
@@ -141,10 +158,12 @@ def main() -> int:
     p.add_argument("runs", nargs="+", type=Path)
     p.add_argument("--baseline", type=Path)
     p.add_argument("--allow-fake", action="store_true")
+    p.add_argument("--allow-partial", action="store_true")
+    p.add_argument("--allow-ablation", action="store_true")
     p.add_argument("--out", type=Path, help="write summary json + md next to this stem")
     args = p.parse_args()
-    base = load_run(args.baseline, args.allow_fake) if args.baseline else None
-    summaries = [summarise(load_run(r, args.allow_fake), base) for r in args.runs]
+    base = load_run(args.baseline, args.allow_fake, args.allow_partial) if args.baseline else None
+    summaries = [summarise(load_run(r, args.allow_fake, args.allow_partial), base, args.allow_ablation) for r in args.runs]
     text = to_markdown(summaries)
     print(text)
     if args.out:

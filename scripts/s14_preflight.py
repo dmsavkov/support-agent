@@ -21,7 +21,7 @@ from loguru import logger
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from lme.s14_budget import STAGE_CHECKS, check  # noqa: E402
+from lme.s14_budget import STAGE_CHECKS, check, remote_used  # noqa: E402
 
 ERN_ID = "baidu/ernie-5.5-flash-preview:free"
 
@@ -41,7 +41,7 @@ def main() -> None:
     ap.add_argument("--check-ernie", action="store_true")
     args = ap.parse_args()
     try:
-        rec = check(ROOT, args.step, args.estimate)
+        rec = check(ROOT, args.step, args.estimate, remote=remote_used())
     except RuntimeError as exc:
         logger.error("preflight REFUSED: {}", exc)
         raise SystemExit(1)

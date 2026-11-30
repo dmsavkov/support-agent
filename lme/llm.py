@@ -792,6 +792,12 @@ class OpenRouterLLM:
                             timeout_s=timeout_s,
                         )
                     except APIStatusError as again:
+                        if again.status_code == 429:
+                            self.budget.attempts_429 += 1
+                        self._failed_attempt(
+                            role=role, model=model, attempt=_attempt + 1, http_status=again.status_code,
+                            reason=f"http_{again.status_code}_after_reasoning_drop", enable_reasoning=False,
+                        )
                         raise LLMCallError(str(again)) from again
                 elif exc.status_code == 429 or exc.status_code >= 500:
                     last = exc

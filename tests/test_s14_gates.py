@@ -90,3 +90,58 @@ def test_manifest_records_git_sha_and_cache_hits(monkeypatch, tmp_path):
     out = rp.run_arm(**_args(tmp_path, fake=True))
     man = json.loads((Path(out["out"]) / "manifest.json").read_text())
     assert man["cache_hits"] == 0 and "git_sha" in man and man["pack_prompts_sha256"]
+
+
+class RecordingLLM(FakeWithBudget):
+    def __init__(self):
+        super().__init__()
+        self.calls = []
+
+    def chat(self, *a, **k):
+        self.calls.append(k)
+        return super().chat(*a, **k)
+
+
+def test_probe_sends_four_requests_with_attempt_cap(monkeypatch, tmp_path):
+    llm = RecordingLLM()
+    monkeypatch.setattr(rp, "_make_llm", lambda fake, est, ns: llm)
+    out = rp.probe(_pack(tmp_path), ["qtest1", "ignored"], fake=True)
+    assert len(out["rows"]) == 4 and len(llm.calls) == 4
+    assert {c["model"] for c in llm.calls} == {rp.NEM_ID, rp.ERN_ID}
+    assert all(c["max_attempts"] == rp.PROBE_MAX_ATTEMPTS for c in llm.calls)
+
+
+def test_probe_refuses_heldout(tmp_path):
+    held = sorted(lg.ban_sets()["heldout110"])[0]
+    pack = _pack(tmp_path)
+    row = json.loads((pack / "predictions.jsonl").read_text())
+    row["question_id"] = held
+    (pack / "predictions.jsonl").write_text(json.dumps(row) + "\n")
+    with pytest.raises(SystemExit, match="held-out"):
+        rp.probe(pack, [held], fake=True)
+
+
+def test_attempts_cap_stops_a_real_arm(monkeypatch, tmp_path):
+    from lme import s14_budget
+
+    class Storm(FakeWithBudget):
+        def chat(self, *a, **k):
+            self.budget.attempts += 100
+            return super().chat(*a, **k)
+
+    monkeypatch.setattr(rp, "_make_llm", lambda fake, est, ns: Storm())
+    monkeypatch.setattr(rp, "_dirty_tracked", lambda: False)
+    monkeypatch.setattr(s14_budget, "check", lambda *a, **k: {})
+    monkeypatch.setattr(s14_budget, "remote_used", lambda: None)
+    pack = _pack(tmp_path)
+    row = json.loads((pack / "predictions.jsonl").read_text())
+    rows = [{**row, "question_id": f"qtest{i}"} for i in range(1, 4)]
+    (pack / "predictions.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    text = (pack / "prompts.md").read_text()
+    (pack / "prompts.md").write_text(text + "\n".join(f"\n## qtest{i}\n\n<memory>\nm\n</memory>\n" for i in (2, 3)))
+    with pytest.raises(SystemExit) as exc:
+        rp.run_arm(**_args(tmp_path, pack_run=pack, fake=False))
+    assert exc.value.code == 3
+    run = next((tmp_path / "results/lme").glob("S14-NEM-CUR*/*"))
+    man = json.loads((run / "manifest.json").read_text())
+    assert man["status"] == "quota_stopped" and man["stop_reason"] == "attempts_cap"
