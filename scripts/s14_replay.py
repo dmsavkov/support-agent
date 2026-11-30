@@ -383,7 +383,7 @@ def run_arm(
     return {"metrics": metrics, "out": str(out), "rows": rows}
 
 
-def probe(pack_run: Path, qids: list[str], fake: bool) -> dict:
+def probe(pack_run: Path, qids: list[str], fake: bool, models: tuple[str, ...] = ("NEM", "ERN")) -> dict:
     """R3: {NEM, ERN} x {reasoning off, on} on one qid (4 reads, no judge)."""
     preds, mems = _load_preds(pack_run), load_memories(pack_run)
     enter_s14_mode()
@@ -393,7 +393,7 @@ def probe(pack_run: Path, qids: list[str], fake: bool) -> dict:
         raise SystemExit("held-out qids refused (never read)")
     if not fake and os.environ.get("LME_REPLAY") == "1":
         raise SystemExit("LME_REPLAY=1: the R3 probe must hit the live model")
-    est = len(qids) * 4
+    est = len(qids) * 2 * len(models)
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     out = ROOT / "results/lme/S14-R3-probe" / ts
     out.mkdir(parents=True, exist_ok=True)
@@ -403,7 +403,7 @@ def probe(pack_run: Path, qids: list[str], fake: bool) -> dict:
         s14_budget.check(ROOT, "R3", est, remote=s14_budget.remote_used())
     llm = _make_llm(fake, est, "s14-R3")
     rows = []
-    for label in ("NEM", "ERN"):
+    for label in models:
         for reasoning in (False, True):
             for qid in qids:
                 p = preds[qid]
@@ -465,11 +465,12 @@ def main() -> None:
     p.add_argument("--pack-run", required=True, type=Path)
     p.add_argument("--qids", nargs=1, required=True)
     p.add_argument("--fake", action="store_true")
+    p.add_argument("--models", nargs="+", choices=sorted(MODELS), default=["NEM", "ERN"], help="re-run only the cells that failed")
     args = ap.parse_args()
     enter_s14_mode()
     pack = args.pack_run if args.pack_run.is_absolute() else ROOT / args.pack_run
     if args.cmd == "probe":
-        probe(pack, args.qids, args.fake)
+        probe(pack, args.qids, args.fake, tuple(args.models))
         return
     run_arm(
         model_label=args.model, arm=args.arm, pack_run=pack, set_name=args.set_name, set_status=args.set_status,
