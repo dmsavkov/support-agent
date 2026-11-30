@@ -49,6 +49,7 @@ Fixed in plan = covered by `plan.md`; "runtime" = needs code in the S1 phase.
 | SC-4 | saturation by non-significance | tightened with upper bound + ceiling (O14) | non-significance ≠ saturation |
 | SC-5 | all `methods.md` entries "kept, each separate"; 7+ days | 7 quota days, ≈ 6,300 req; Tier 3 methods deferred (not refuted); Tier 2 in fixed order | Dmitry, chat 2026-11-30 15:35 MSK |
 | SC-6 | R1/S2/S3 each 70 rows | S3 noise points on a seeded 40-row subset (`fresh_v2_noise40`) to fit the cap; Tier-2 X arms on `dev_x30` | cost (derived in §E) |
+| SC-7 | S4 (dense/reranker rerun) "if V6 confirms truncation", reader run only | V6 fired (93.7% of units > 512 tokens, S and M), so the S4 **retrieval-recall screen (0 requests)** is Tier 1 and runs before any saturation claim is written; the S4 reader run stays Tier 2, conditional on a recall gain ≥ +3 pts all-evidence | `checks/truncation-audit.md`; a saturation claim that ignores a truncated dense half would be unsafe |
 
 ## D. Approval lines (append when given)
 
@@ -97,6 +98,17 @@ Legend: `pending`, `done: confirmed / directional / refuted`, `PAUSED (ERN)`, `d
 | S4 | 2 (screen only) | pending (conditional on V6) | C1 | 3 | deferred — budget (tier 3) |
 | S5 | 3 | deferred — budget (tier 3) | W1 | 3 | deferred — budget (tier 3) |
 | HL1 | 1 (day 7) | pending | L1, L2 | 3 | deferred — budget (tier 3) |
+
+## H. Phase 0 progress and corrections (appended 2026-11-30; newest last)
+
+- **V5 discrepancy.** The brief's "DECOMP fell back on 14/61 (23%)" is not reproduced: the exact fallback count in saved logs is 0/61 on both 61-row M runs; the nearest quantity is a no-op plan (every sub-query equals the raw question), 7/61. Both are reported, the rule uses the exact rate (`checks/fallback-count.md`). D-TIME and D-REWRITE have no recoverable rate for most runs ("undetermined", upper bound shown), so Q6 reruns them.
+- **V6 → SC-7** (above).
+- **V7 / V8: D2 PASS.** No empty session text, every gold session is in the rebuilt prompts; the all-NONE outputs were model replies to non-empty prompts. D2 stays valid and is relabelled (`checks/d2-rebuild.md`).
+- **V12 correction.** The 1M noise point does not fit either reader with the 10% tokenizer margin (NEM ctx 1,000,000 < 1M plus prompt). It stays Tier 3 and is now also "does not fit"; the 100k point is the largest noise level (`checks/context-limits.md`).
+- **V11: judge not a primary threat.** Blind subagent vs judge on 50 saved answers: 48/50 agree (96%, Wilson 95% [87%, 99%], kappa 0.92), threshold was 20% disagreement. Both disagreements are judge `incorrect` vs rater `correct` (a preference answer and an `_abs` item with gold 0). Dmitry's 10-item spot check is still open (`analysis/judge_validity/checks/s14-v11/`).
+- **S1k: planted bugs.** All ten plants are caught by their test file, and the unmutated control passes (`checks/plants/plants.md`, `scripts/s14_plant_check.py`).
+- **Oracle pack caveat.** On A72-S, three oracle packs could not match the method pack's char ratio within ±5% because the gold sessions alone exceed it (token ratio up to 1.62). They are listed in each `pack-summary.json` (`unmatched_or_exhausted`) and are reported as oracle-heavier; the S2 rule reads them as favouring the oracle, so a "saturated" call on those rows is conservative.
+- **R2 inputs decision.** R2 uses the saved `m_union61` A72-M / A75-M packs (reproduction verified byte-identical) instead of rebuilding them. The saved hard30 oracle run still has to be located at R2 time; if it cannot be found it is rebuilt by `s14_pack_builder.py build --mode oracle`.
 
 ## G. Review log
 
