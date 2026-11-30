@@ -1,23 +1,44 @@
 # plan — s14-closeout
 
-**Status: DRAFT. Not frozen.** Freeze = Dmitry confirms in chat; then the start commit goes on the next line and this file is never edited again (changes go to `fix_plan.md`).
-**Start commit (set at freeze):** `<pending>`. Drafted against master `c3bbac0`, branch `cursor/s14-closeout-plan-9e75`, baseline `pytest`: 207 passed, 1 skipped.
+**Status: FROZEN 2026-11-30 (Dmitry confirmed in chat, 15:35 MSK, with the tier re-plan below).** This file is not edited again; changes go to `fix_plan.md`.
+**Start commit:** `<set-in-freeze-commit>`. Branch `cursor/s14-closeout-plan-9e75`, master base `c3bbac0`, baseline `pytest`: 207 passed, 1 skipped.
 **Reads with:** `brief.md` (wins on conflict), `fix_plan.md` (wins over this file), `methods.md` (per-method detail), `orchestration.md` (agents, audits, day order).
 **Owns:** layout, sets, schemas, commands, frozen decision rules, step list, test list. Does not restate goals or method rationale.
 
-## 1. Phase map
+## 1. Tiers, phase map, day plan
 
-| Phase | Steps | Gate before next | Req (central est.) |
+**Hard cap: 7 quota days (UTC 2026-11-30 … 2026-12-06), about 6,300 requests including judge calls and gates** (900/day, 100 reserve; Dmitry, chat 2026-11-30 15:35 MSK). Day 7 (2026-12-06) is reserved for Phase 6. Tier 1 must finish; Tier 2 fills the remaining budget **in the listed order** and is cut from the bottom if the phase-end re-estimate says Tier 1 + Tier 2 will not fit (Dmitry is told in that day's status note); Tier 3 is recorded as deferred with its reason and does not run unless Dmitry reopens it.
+
+| Tier | Items | Req (central) |
+|---|---|---|
+| **1 — must finish** | Phase 0 (0 req); R3 probe; R1 (CUR, NEM + ERN, fresh_v2) + **ERN replicate 2**; R2 Ernie cores; S2 oracle-at-same-k and S3 noise curve (+30k, +100k) on **both readers**; Phase 6 headline rerun on fresh_v2 (HL1 ×2, with the arms listed in §7) | ≈ 2,600–3,000 |
+| **2 — fill in this order** | (a) X1, (b) X2, (c) X5, (d) X6 (ERN extractor; X8 is therefore built in); (e) Q1–Q8 **retrieval-recall screen** (0-call except Q2/Q6/Q8 planner calls), then only the **top 2–3 query arms** go to the reader; (f) G3 + G0 agent arms; (g) R4 low reasoning level on dev sets, only if R3 shows `reasoning_tokens > 0`; (h) S4 retrieval-recall screen on chunked units only if V6 flags truncation, reader run only if the screen shows a gain | ≈ 3,000–3,300 |
+| **3 — deferred, reason recorded** | G1a/G1b, G2 (budget; G3/G0 cover the agent question first); C1 chained reading (budget; whole-history reads cost 10+ calls per row); X3, X4, X7 (budget; after X1/X2/X6 show whether extraction helps at all); W1 A61 Ernie writer (budget); R4 high level (budget; only low is run); S3 1M noise point (budget and latency); S5 many-questions-one-context (budget); L1/L2 low-priority replays (budget); NEM-extractor variants of X methods (budget) | 0 |
+
+Deferred rows appear in `fix_plan.md` §F as `deferred — budget (tier 3)`; they are not "refuted".
+
+| Phase | Steps | Gate before next | Req (central) |
 |---|---|---|---|
-| P0 (0 req) | S0 plan, S1a–S1k below | GATE P0 (`orchestration.md` §2) | 0 |
-| P1 Ernie | R3 → R1 (+ERN replicate) → S2-ERN → R2 → X1/X6-ERN → W1 → S3-ERN → R4 (dev) → R5 | audit-experiment-results P1 | 2,100–2,800 |
-| P2 saturation | S2-NEM, S3-NEM, S5, S4 (if V6 confirms), R4-NEM (if probe) | audit-experiment-results P2 (saturation table) | 650–1,300 |
-| P3 extract + query | query screens → readers; X5 → X1/X2/X4/X7 → X3; Q8 (may run earlier on Day 3 per orchestration §2); ERN cells | audit-base per new path; audit-experiment-results P3 | 4,600–5,400 |
-| P4 agents | G0 → G1a → G2 → G3 ×2 → G1b | audit-base (controller plants); audit-experiment-results P4 | ~1,200 |
-| P5 chain | C1 | — | 400–750 |
-| P6 headline + report | HL1 ×2, L1/L2 if slot, ledger, report | audit-experiment-results + blind-rater; audit-trajectory close | 1,500–2,000 |
+| P0 (0 req) | S0 plan, S1-0 … S1k below | GATE P0 (`orchestration.md` §2) | 0 |
+| P1 Ernie (T1) | R3 → gates → R1 + ERN rep2 → S2-ERN → R2 → S3-ERN | audit-experiment-results P1 | 1,300–1,500 |
+| P2 both readers (T1) | S2-NEM → S3-NEM; Day-by-day re-estimate | audit-experiment-results P2 (saturation table) | 500–650 |
+| P3 (T2) | X5 → X1 → X2 → X6; Q screen → top 2–3 query arms → reader; R4-low; S4 screen | audit-base per new path | 2,200–2,500 |
+| P4 (T2) | G0, G3 | audit-base (controller plants) | 450–600 |
+| P6 (T1, day 7) | HL1 ×2, ledger, report | audit-experiment-results + blind-rater; audit-trajectory close | 1,100–1,400 |
 
-Total central ≈ 12,500 (range 10,500–14,000) including gates (smoke3 + debug8 ≈ 30–40 req per new arm). Derivation and the cut list: `fix_plan.md` §E. The per-phase estimate is re-issued before each phase from measured per-arm cost.
+(The old P5 chain phase is Tier 3 and is not run.) Day plan (UTC days; every day starts with `s14_preflight`, an `approvals.json` entry and a status note):
+
+| Day | Date | Content |
+|---|---|---|
+| 1 | 2026-11-30 | Phase 0; R3; ERN/NEM gates; R1 as quota allows |
+| 2 | 2026-12-01 | R1 finish + ERN rep2; S2-ERN; R2 |
+| 3 | 2026-12-02 | S3-ERN; S2-NEM; S3-NEM; re-estimate → Tier 2 start |
+| 4 | 2026-12-03 | Tier 2 (a)–(c) |
+| 5 | 2026-12-04 | Tier 2 (d)–(e) |
+| 6 | 2026-12-05 | Tier 2 (f)–(h); cut line; final re-estimate; freeze Phase 6 arm list |
+| 7 | 2026-12-06 | Phase 6 only; report |
+
+If ERN disappears (orchestration §4) its arms are PAUSED and their slots go to the next Tier-2 item; Tier 1 is then re-derived with NEM-only arms plus the recorded PAUSED list. Per-arm costs are measured on the first completed arm and the phase-end estimate is re-issued from them.
 
 ## 2. Sets
 
@@ -27,6 +48,7 @@ All set files are JSON lists of qids (the repo's `--set` shape). All live in `sp
 |---|---|---|---|
 | `fresh_v2` | procedure below | clean | headlines (R1, S2, HL1, final R4 config); never for tuning |
 | `fresh_v2_s`, `fresh_v2_m` | split of `fresh_v2` | clean | S rows / M rows |
+| `fresh_v2_noise40` | seeded stratified 40 of `fresh_v2` (20 S + 20 M, drawn in S1g) | clean | S3 noise points (both readers); S2/R1 use all 70 |
 | `m_union61` (`sets/`) | existing | selected (all 61 are in hard30 ∪ val40) | dev / screening, M |
 | `pool120_minus_hard30_mini` | `sets/s08_pool120.json` minus hard30, mini | selected (TEMP selected on pool120) | dev / screening, S |
 | `deep_gold_a75` (s13 artifacts) | existing | selected | D2/X-screen subset (n=12) |
@@ -164,9 +186,9 @@ Run in the order of `orchestration.md` §2. For every new arm: write the arm car
 
 **R1 / R1-rep.** Reader-only replay on `fresh_v2` packs (A72-S, A72-M, A75-M) with CUR; models NEM and ERN; judge Ultra free single mode, `_abs`-only rule. `s14_replay.py` refuses a set that is not on the leak-guard-passing list and refuses to run ERN if `served_model` mismatches.
 
-**R4 on dev, not on fresh_v2 (SC-2).** Levels off / low / high on `overabs23` + `hard30` (diagnostic). Only the pre-registered final reasoning setting enters fresh_v2, once, in Phase 6. `reasoning_effort` is sent only to models whose metadata lists it (ERN); NEM-VL uses `reasoning.max_tokens` buckets (0 / 800 / 3000) — two different scales, never pooled.
+**R4 on dev, not on fresh_v2 (SC-2); Tier 2, low level only (high is Tier 3).** Levels off / low on `overabs23` + `hard30` (diagnostic). Only the pre-registered final reasoning setting enters fresh_v2, once, in Phase 6. `reasoning_effort` is sent only to models whose metadata lists it (ERN); NEM-VL uses `reasoning.max_tokens` buckets (0 / 800 / 3000) — two different scales, never pooled.
 
-**X-methods:** until X5 reports, every extraction arm uses one session per call (X5 level 1) so Phase-1 X1/X6-ERN arms are comparable; X5's winner only changes Phase 3 arms (recorded as a batching variable in the arm card). Prompt text lives in `lme/s14_extract.py`; the prompt sha is logged and the file is committed before the arm's smoke. Contract (all X1–X4, X7): each fact is `{item, value, date, session_id, quote}`; `quote` must occur verbatim in that session (checked in code; failing quotes are dropped and counted); `NONE` is allowed only if the model also returns `no_quote_possible: true`, and the code re-asks once with the instruction "copy the lines that mention <entity>" before accepting `NONE` (counted as an extract call). Draft X1 prompt skeleton: *"Question: …(date). List every statement in the session below that could help answer it. For each, give the session id, the date, the value, and an exact quote. If nothing relates, return an empty list and say why in one line."*
+**X-methods:** until X5 reports, every extraction arm uses one session per call (X5 level 1) so the X1/X2/X6 arms are comparable; X5's winner only changes Phase 3 arms (recorded as a batching variable in the arm card). Prompt text lives in `lme/s14_extract.py`; the prompt sha is logged and the file is committed before the arm's smoke. Contract (all X1–X4, X7): each fact is `{item, value, date, session_id, quote}`; `quote` must occur verbatim in that session (checked in code; failing quotes are dropped and counted); `NONE` is allowed only if the model also returns `no_quote_possible: true`, and the code re-asks once with the instruction "copy the lines that mention <entity>" before accepting `NONE` (counted as an extract call). Tier-2 X arms run on `dev_x30` (30 rows of `m_union61`, stratified by type, seed `20261201`, built by `s14_build_dev_sets.py`) with the ERN extractor; Draft X1 prompt skeleton: *"Question: …(date). List every statement in the session below that could help answer it. For each, give the session id, the date, the value, and an exact quote. If nothing relates, return an empty list and say why in one line."*
 
 **Q-methods:** `predicted_type` from rules first (keyword/regex on the question text, ordered), one cheap call only when rules return `unknown`. Q1 templates frozen in `lme/s14_query.py` (update / multi-session / temporal / preference / other). Q7 date window: parse range from question relative to the question date; empty range falls through to unfiltered retrieval and is logged (`empty_range=true`).
 
@@ -176,7 +198,7 @@ Run in the order of `orchestration.md` §2. For every new arm: write the arm car
 
 **C1:** chunker splits the full M history (date order) into chunks of ≤ 100k reader tokens; call i sees chunk i + question + notes so far; the last call sees notes only. Notes must carry dates and quotes (X1 contract).
 
-**P6:** `HL1` arms: CUR (NEM), CUR (ERN), A75 (NEM, ERN), TEMP (NEM), best retrieval, Phase 3–5 winners at their frozen configs. Replicate 2 for every arm; flips reported. `blind-rater` on every claimed gain. Then `findings-ledger.md`, `closeout-report.md` (A13), Pareto figures, README + `ARCHITECTURE.md` updates (`fresh_v2` ban, logging fields, 0-call pack builder, ERN rule, attempts ledger, header "current stage").
+**P6 (day 7):** `HL1` arms, each ×2 replicates with flips reported: CUR (NEM, ERN), A75 (NEM, ERN; M rows), TEMP (NEM, ERN), plus the Tier-2 winners that reached the reader, at their frozen configs and on the ERN reader (the NEM replicate only if budget remains), plus the R4-low setting if R4 ran and passed. Replicates already run in Phase 1 (R1, ERN rep2) count as replicates and are not re-bought; the cut order inside P6 is: Tier-2 winners on NEM, then TEMP-NEM rep2. `blind-rater` on every claimed gain. Then `findings-ledger.md`, `closeout-report.md` (A13), Pareto figures, README + `ARCHITECTURE.md` updates (`fresh_v2` ban, logging fields, 0-call pack builder, ERN rule, attempts ledger, header "current stage"). Methods not run appear in the report as `deferred — budget (tier 3)`.
 
 ## 8. Tests (mapped to acceptance rules and planted bugs)
 

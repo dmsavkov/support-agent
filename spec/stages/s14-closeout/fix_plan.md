@@ -1,19 +1,18 @@
 # fix_plan — s14-closeout
 
 Priority when files disagree: `brief.md` > this file > `plan.md`. Append-only after the plan is frozen.
-**State:** plan DRAFT, awaiting Dmitry's confirmation of §A. No scored calls made. Review pass 1 and 2 done on 2026-11-30 (see §G).
+**State:** plan FROZEN 2026-11-30 (Dmitry, chat 15:35 MSK). Phase 0 started; no scored calls yet. Reviews: §G.
 
-## A. Decisions needed from Dmitry (before freeze)
+## A. Decisions (resolved by Dmitry, chat 2026-11-30 15:35 MSK)
 
-| # | Question | Why it matters | Default if you say "go" |
-|---|---|---|---|
-| **E1** | **fresh-v2 cannot hold ≥ 12 `_abs` questions.** Only 5 `_abs` ids survive the leak guard (30 `_abs` exist in S; 25 are banned by exact id or twin). Accept `_abs` n = 5 on fresh_v2? | A6/A9 `_abs` rule is described in the brief with n ≥ 12. With 5 the guard is descriptive only. | Accept n = 5, all included; the `_abs` guard also reported on a pooled dev `_abs` board, labelled diagnostic (SC-1). |
-| **E2** | **Estimated total ≈ 12,500 requests (range 10,500–14,000)**; the brief's own stop trigger is "above 12,000". Counting judge calls and gates. | OPEN 4 says re-estimate and ask above 12k. | Proceed; the §E cut list (≈ 1,900 req) is pre-agreed and applies if a phase-end re-estimate exceeds 14,000. |
-| **E3** | **Merge conflict between sources.** `spec/common-traps.txt` says git merge is allowed by default; the brief and orchestration say no merge, no push to master. | The brief wins by the stated priority. | No merge and no push to master; one branch, one PR; nothing is merged by me. |
-| **E4** | **R4 (reasoning ablation) on dev sets, not fresh_v2.** The brief says reasoning ablation on fresh_v2; but each fresh_v2 use beyond the frozen headline arms needs your chat OK (orchestration §3), and R4 has three levels × two models. | A fresh set used for tuning is no longer fresh. | R4 runs on `overabs23` + `hard30` (diagnostic). The winning setting is tested once on fresh_v2 in Phase 6 (SC-2). |
-| **E5** | **Daily approvals.** Plan stays ≤ 900/day. Days above 750 need an `approvals.json` entry plus an approval line here. | Existing rule from s12/s13. | I add `{date: 1000}` at the start of each day and an approval line below; you can veto in chat. |
-
-Critical, not just procedural: **E1** (a brief acceptance number that cannot be met) and **E2** (cost above the brief's trigger). E3–E5 are defaults I would apply anyway.
+| # | Decision |
+|---|---|
+| E1 | **Accepted:** `_abs` n = 5 on fresh_v2 (all 5 clean ones included) + pooled dev `_abs` diagnostic (SC-1). |
+| E2 | **Replaced by a priority reorder:** hard cap 7 quota days (UTC 2026-11-30 … 2026-12-06), about 6,300 requests including judge calls; Tier 1 / 2 / 3 as in `plan.md` §1; Tier 2 is cut from the bottom if Tier 1 + Tier 2 will not fit, and Dmitry is told; last day reserved for Phase 6 (SC-5). |
+| E3 | **Accepted:** no merge and no push to master; one branch, one PR. |
+| E4 | **Accepted:** R4 on dev sets (low level only; high is Tier 3); the winning setting is tested once on fresh_v2 in Phase 6 (SC-2). |
+| E5 | **Accepted:** `approvals.json` entry per day, plan ≤ 900/day; approval line in §D. |
+| Extra | **Accepted:** SC-3 (ERN replicate 2 right after R1), SC-4 (tightened saturation rule), the noise floor `0.082·n`. |
 
 ## B. Operational fixes found in review (O1–O18)
 
@@ -48,39 +47,56 @@ Fixed in plan = covered by `plan.md`; "runtime" = needs code in the S1 phase.
 | SC-2 | R4 on fresh_v2 | R4 on dev (`overabs23`, `hard30`); final config once on fresh_v2 in P6 | keeps fresh_v2 clean (E4) |
 | SC-3 | replicate 2 for ERN at HL1 | additional ERN replicate 2 right after R1 | ERN may vanish (O15) |
 | SC-4 | saturation by non-significance | tightened with upper bound + ceiling (O14) | non-significance ≠ saturation |
+| SC-5 | all `methods.md` entries "kept, each separate"; 7+ days | 7 quota days, ≈ 6,300 req; Tier 3 methods deferred (not refuted); Tier 2 in fixed order | Dmitry, chat 2026-11-30 15:35 MSK |
+| SC-6 | R1/S2/S3 each 70 rows | S3 noise points on a seeded 40-row subset (`fresh_v2_noise40`) to fit the cap; Tier-2 X arms on `dev_x30` | cost (derived in §E) |
 
 ## D. Approval lines (append when given)
 
-- _none yet._ (Day approvals `{date: 1000}` go here with the date, one line per day.)
+- 2026-11-30: Dmitry approved E5 (chat 15:35 MSK): per-day `{date: 1000}` entries, plan ≤ 900/day, through 2026-12-06. Day 1 entry: 2026-11-30.
 
-## E. Cost estimate (requests), central case
+## E. Cost estimate (requests) under the 7-day cap — central case, re-issued at each phase end
 
-Counted: reader calls, judge calls (1 per row, `_abs`-only rule as in s13), extractor calls, controller steps, gates (smoke3 + debug8 ≈ 11 reader + 11 judge ≈ 22–40 per new path). Pack builds and S1 curves are 0.
+Counted: reader, judge, extractor, controller steps, gates (smoke3 + debug8 ≈ 22–40 per new path). Pack builds, recall curves and retrieval screens are 0.
 
-| Block | Rows × calls | Req |
+| Block | Derivation | Req |
 |---|---|---|
-| P1: R3 4; R1 (70 rows × 2 models × reader+judge = 280) + ERN rep2 (140); S2-ERN (oracle + method packs: 2 × 70 × 2 = 280); R2 (union61 × 2 archs × 2 + hard30 oracle 60 ≈ 300); X1/X6-ERN ≈ 500; W1 debug8 ≈ 150; S3-ERN (2 noise points × 70 × 2 = 280); R4 on dev (53 rows × 3 levels × 2 models × 2 = 640, ~320 if the probe limits it to one model); gates ≈ 150 | | 2,100–2,800 |
-| P2: S2-NEM (280), S3-NEM (280), S5 (≈ 200), S4 (≈ 0–300 if V6 flags truncation), R4-NEM probe branch | | 650–1,300 |
-| P3: query arms (Q1–Q8, retrieval screens 0, reader on survivors) ≈ 1,500; extraction arms (X1–X4, X7, X8; screens 0) ≈ 2,500; X5 ≈ 400; Q8/ERN cells ≈ 500; gates ≈ 300 | | 4,600–5,400 |
-| P4: G0–G3 on ≤ 61 rows: G1a/G2/G3 ≈ 6 steps × 61 × 3 arms + judge ≈ 1,100–1,300; G1b ≈ 60 | | ~1,200 |
-| P5: C1 on 12–20 M rows × (≈ 10 chunk calls + judge) | | 400–750 |
-| P6: HL1 ×2 (≈ 8 arms × 70 rows × 2 reps × 2 calls = 2,240 before sharing with earlier replicas; with cached ERN/NEM CUR replicas reused ≈ 1,500–2,000) | | 1,500–2,000 |
-| **Total** | | **≈ 12,500 (10,500–14,000)** |
+| R3 probe | 2 models × 2 settings | 4 |
+| Gates (ERN reader, NEM reader, replay path) | smoke3 + debug8, reader + judge | ≈ 60 |
+| R1 | 70 rows × 2 readers × (read + judge) | 280 |
+| ERN replicate 2 | 70 × 2 | 140 |
+| R2 Ernie cores | union61 × 2 archs × 2 + hard30 oracle 30 × 2 | ≈ 300 |
+| S2 (oracle at same k), both readers | 70 × 2 readers × 2 | 280 |
+| S3 noise, both readers | 40 rows × 2 points × 2 readers × 2 | 320 |
+| **Tier 1 before P6** | | **≈ 1,380** |
+| P6 headline (day 7) | CUR/A75/TEMP × 2 readers × 2 replicates, minus replicates already bought; winners on ERN | 1,100–1,400 |
+| **Tier 1 total** | | **≈ 2,500–2,800** |
+| T2 (c) X5 | 20 rows × ≈ 15 calls | ≈ 300 |
+| T2 (a)(b)(d) X1, X2, X6 on `dev_x30` | 30 rows × (≈ 10 extract + 1 read + 1 judge) × 3 arms | ≈ 1,080 |
+| T2 (e) query screen planner calls (Q2, Q6 ×4, Q8; Q1/Q3/Q4/Q5/Q7 rule-based = 0) + top 2–3 to reader | ≈ 400 + 3 × 61 × 2 | ≈ 770 |
+| T2 (f) G3 + G0 | 30 rows × ≈ 8 calls × 2 | ≈ 500 |
+| T2 (g) R4 low | 53 rows × 1 level × 2 | ≈ 110 |
+| T2 (h) S4 screen | 0 (reader only if gain) | 0–200 |
+| **Tier 2 total** | | **≈ 2,800–3,000** |
+| **Tier 1 + Tier 2** | | **≈ 5,300–5,800 of 6,300** |
 
-At 900/day that is ≈ 14 UTC days; the brief's "7+ days" assumes a lower number, so the wall-clock expectation is **two weeks**, not one. Daily re-estimate goes in `checks/status-<date>.md`.
+Margin ≈ 500–1,000 for 429-wasted attempts and re-runs. If a phase-end re-estimate pushes Tier 1 + Tier 2 above 6,300, cut Tier 2 from the bottom: (h) → (g) → (f) → (e) top-arm reader runs → (d) → (b) → (a); X5 last to go because it sets batching. Cutting is recorded as `not run — budget`. Dmitry is told in that day's status note.
 
-**Cut list if a phase-end re-estimate exceeds 14,000 (≈ 1,900 req, in this order):** (1) S5 many-questions-one-context to 8 rows; (2) X8 only on the two best X methods; (3) Q5/Q6 reader runs skipped when the retrieval screen shows no gain; (4) L1/L2; (5) HL1 drops the non-winning Phase 3 arm. Cutting a method is recorded as "not run — budget" in §F, never as "refuted".
+## F. Method-status table (A10; one row per `methods.md` id; updated at each phase end)
 
-## F. Method-status table (A10; one row per `methods.md` id, updated at each phase end)
+Legend: `pending`, `done: confirmed / directional / refuted`, `PAUSED (ERN)`, `deferred — budget (tier 3)`, `not run — budget`, `not run — blocked (<why>)`.
 
-| Id | Status | Id | Status | Id | Status |
+| Id | Tier | Status | Id | Tier | Status |
 |---|---|---|---|---|---|
-| V1–V12 | pending (P0) | S1–S5 | pending | W1 | pending |
-| R1–R5 | pending | X1–X8 | pending | G0–G3 | pending |
-| Q1–Q8 | pending | C1 | pending | HL1 | pending |
-| L1, L2 | pending (low priority) | | | | |
-
-Legend: `pending`, `done: confirmed / directional / refuted`, `PAUSED (ERN)`, `not run — budget`, `not run — blocked (<why>)`.
+| V1–V12 | 1 (P0) | pending | X1, X2, X5, X6 | 2 | pending |
+| R1, R2, R3 | 1 | pending | X8 (ERN extractor) | 2 (built into X arms) | pending |
+| R4 (low only) | 2 | pending (conditional on R3) | X3, X4, X7 | 3 | deferred — budget (tier 3) |
+| R5 residual labelling | 1 (free, Cursor) | pending | Q1–Q8 screen | 2 | pending |
+| S1 recall curves | 1 (0 req) | pending | Q reader runs (top 2–3) | 2 | pending |
+| S2, S3 (+30k, +100k) | 1 | pending | G0, G3 | 2 | pending |
+| S3 1M point | 3 | deferred — budget (tier 3) | G1a, G1b, G2 | 3 | deferred — budget (tier 3) |
+| S4 | 2 (screen only) | pending (conditional on V6) | C1 | 3 | deferred — budget (tier 3) |
+| S5 | 3 | deferred — budget (tier 3) | W1 | 3 | deferred — budget (tier 3) |
+| HL1 | 1 (day 7) | pending | L1, L2 | 3 | deferred — budget (tier 3) |
 
 ## G. Review log
 
