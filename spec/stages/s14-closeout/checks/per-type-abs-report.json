@@ -1,0 +1,1396 @@
+{
+  "meta": {
+    "rule": "_abs-only: abstention is correct only on *_abs ids (lme.parse.abstention_rule_label)",
+    "dev_sets": [
+      "pool120",
+      "hard30",
+      "mini",
+      "val40",
+      "m_union61",
+      "m_union61_a75",
+      "m_union61_a82"
+    ],
+    "min_n": 29,
+    "arms": [
+      "A72",
+      "A75",
+      "A82",
+      "CUR",
+      "TEMP",
+      "CON",
+      "COMB",
+      "SCRATCH-ONLY",
+      "TEMP-WORDS-ONLY"
+    ],
+    "excluded_sets": "fresh40 / fresh_v1 / debug8 / deep_gold_a75 (not dev sets or n < 29)",
+    "type_columns_count_non_abs_rows_only": true,
+    "over_abs": "abstained answer on a non-_abs id",
+    "over_ans": "non-abstaining answer on an _abs id",
+    "n_runs": 29
+  },
+  "runs": [
+    {
+      "set": "pool120",
+      "set_status": "selected",
+      "arm": "A72",
+      "arch": "A72",
+      "run": "A72/20261105_131455",
+      "ts": "20261105_131455",
+      "replicate": false,
+      "judge_rule": "old",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 71,
+      "ledger_correct": 71,
+      "n": 120,
+      "correct": 71,
+      "by_type": {
+        "single-session-user": {
+          "n": 11,
+          "correct": 9
+        },
+        "single-session-assistant": {
+          "n": 14,
+          "correct": 14
+        },
+        "single-session-preference": {
+          "n": 7,
+          "correct": 3
+        },
+        "multi-session": {
+          "n": 32,
+          "correct": 10
+        },
+        "knowledge-update": {
+          "n": 18,
+          "correct": 14
+        },
+        "temporal-reasoning": {
+          "n": 32,
+          "correct": 16
+        }
+      },
+      "abs_n": 6,
+      "abs_correct": 5,
+      "over_ans": 1,
+      "over_abs": 16,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "pool120",
+      "set_status": "selected",
+      "arm": "CUR",
+      "arch": "S12-CUR",
+      "run": "S12-CUR__pool120/20261125_001427",
+      "ts": "20261125_001427",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 69,
+      "ledger_correct": 69,
+      "n": 120,
+      "correct": 69,
+      "by_type": {
+        "single-session-user": {
+          "n": 11,
+          "correct": 9
+        },
+        "single-session-assistant": {
+          "n": 14,
+          "correct": 14
+        },
+        "single-session-preference": {
+          "n": 7,
+          "correct": 1
+        },
+        "multi-session": {
+          "n": 32,
+          "correct": 10
+        },
+        "knowledge-update": {
+          "n": 18,
+          "correct": 14
+        },
+        "temporal-reasoning": {
+          "n": 32,
+          "correct": 16
+        }
+      },
+      "abs_n": 6,
+      "abs_correct": 5,
+      "over_ans": 1,
+      "over_abs": 16,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "pool120",
+      "set_status": "selected",
+      "arm": "TEMP",
+      "arch": "S12-TEMP",
+      "run": "S12-TEMP__pool120/20261125_002144",
+      "ts": "20261125_002144",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 92,
+      "ledger_correct": 92,
+      "n": 120,
+      "correct": 92,
+      "by_type": {
+        "single-session-user": {
+          "n": 11,
+          "correct": 9
+        },
+        "single-session-assistant": {
+          "n": 14,
+          "correct": 14
+        },
+        "single-session-preference": {
+          "n": 7,
+          "correct": 3
+        },
+        "multi-session": {
+          "n": 32,
+          "correct": 18
+        },
+        "knowledge-update": {
+          "n": 18,
+          "correct": 17
+        },
+        "temporal-reasoning": {
+          "n": 32,
+          "correct": 26
+        }
+      },
+      "abs_n": 6,
+      "abs_correct": 5,
+      "over_ans": 1,
+      "over_abs": 7,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "pool120",
+      "set_status": "selected",
+      "arm": "CON",
+      "arch": "S12-CON",
+      "run": "S12-CON__pool120/20261125_014517",
+      "ts": "20261125_014517",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 86,
+      "ledger_correct": 86,
+      "n": 120,
+      "correct": 86,
+      "by_type": {
+        "single-session-user": {
+          "n": 11,
+          "correct": 9
+        },
+        "single-session-assistant": {
+          "n": 14,
+          "correct": 14
+        },
+        "single-session-preference": {
+          "n": 7,
+          "correct": 4
+        },
+        "multi-session": {
+          "n": 32,
+          "correct": 17
+        },
+        "knowledge-update": {
+          "n": 18,
+          "correct": 16
+        },
+        "temporal-reasoning": {
+          "n": 32,
+          "correct": 21
+        }
+      },
+      "abs_n": 6,
+      "abs_correct": 5,
+      "over_ans": 1,
+      "over_abs": 9,
+      "abstained_flag_mismatch": 1
+    },
+    {
+      "set": "pool120",
+      "set_status": "selected",
+      "arm": "COMB",
+      "arch": "S12-COMB",
+      "run": "S12-COMB__pool120/20261125_033318",
+      "ts": "20261125_033318",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 85,
+      "ledger_correct": 85,
+      "n": 120,
+      "correct": 85,
+      "by_type": {
+        "single-session-user": {
+          "n": 11,
+          "correct": 8
+        },
+        "single-session-assistant": {
+          "n": 14,
+          "correct": 14
+        },
+        "single-session-preference": {
+          "n": 7,
+          "correct": 2
+        },
+        "multi-session": {
+          "n": 32,
+          "correct": 14
+        },
+        "knowledge-update": {
+          "n": 18,
+          "correct": 16
+        },
+        "temporal-reasoning": {
+          "n": 32,
+          "correct": 25
+        }
+      },
+      "abs_n": 6,
+      "abs_correct": 6,
+      "over_ans": 0,
+      "over_abs": 16,
+      "abstained_flag_mismatch": 1
+    },
+    {
+      "set": "hard30",
+      "set_status": "selected",
+      "arm": "A72",
+      "arch": "A72",
+      "run": "A72/20261105_153035",
+      "ts": "20261105_153035",
+      "replicate": false,
+      "judge_rule": "old",
+      "abs_credit_rows": 5,
+      "status": "rescored",
+      "correct_as_logged": 16,
+      "ledger_correct": 16,
+      "n": 30,
+      "correct": 11,
+      "by_type": {
+        "single-session-user": {
+          "n": 2,
+          "correct": 1
+        },
+        "single-session-assistant": {
+          "n": 0,
+          "correct": 0
+        },
+        "single-session-preference": {
+          "n": 2,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 8,
+          "correct": 2
+        },
+        "knowledge-update": {
+          "n": 5,
+          "correct": 3
+        },
+        "temporal-reasoning": {
+          "n": 12,
+          "correct": 5
+        }
+      },
+      "abs_n": 1,
+      "abs_correct": 0,
+      "over_ans": 1,
+      "over_abs": 6,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "hard30",
+      "set_status": "selected",
+      "arm": "A72",
+      "arch": "A72",
+      "run": "A72/20261106_100918",
+      "ts": "20261106_100918",
+      "replicate": false,
+      "judge_rule": "old",
+      "abs_credit_rows": 5,
+      "status": "rescored",
+      "correct_as_logged": 16,
+      "ledger_correct": 16,
+      "n": 30,
+      "correct": 11,
+      "by_type": {
+        "single-session-user": {
+          "n": 2,
+          "correct": 1
+        },
+        "single-session-assistant": {
+          "n": 0,
+          "correct": 0
+        },
+        "single-session-preference": {
+          "n": 2,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 8,
+          "correct": 2
+        },
+        "knowledge-update": {
+          "n": 5,
+          "correct": 3
+        },
+        "temporal-reasoning": {
+          "n": 12,
+          "correct": 5
+        }
+      },
+      "abs_n": 1,
+      "abs_correct": 0,
+      "over_ans": 1,
+      "over_abs": 6,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "hard30",
+      "set_status": "selected",
+      "arm": "A75",
+      "arch": "A75",
+      "run": "A75/20261106_101245",
+      "ts": "20261106_101245",
+      "replicate": false,
+      "judge_rule": "old",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 14,
+      "ledger_correct": 14,
+      "n": 30,
+      "correct": 14,
+      "by_type": {
+        "single-session-user": {
+          "n": 2,
+          "correct": 1
+        },
+        "single-session-assistant": {
+          "n": 0,
+          "correct": 0
+        },
+        "single-session-preference": {
+          "n": 2,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 8,
+          "correct": 2
+        },
+        "knowledge-update": {
+          "n": 5,
+          "correct": 3
+        },
+        "temporal-reasoning": {
+          "n": 12,
+          "correct": 8
+        }
+      },
+      "abs_n": 1,
+      "abs_correct": 0,
+      "over_ans": 1,
+      "over_abs": 5,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "hard30",
+      "set_status": "selected",
+      "arm": "A82",
+      "arch": "A82",
+      "run": "A82/20261107_113702",
+      "ts": "20261107_113702",
+      "replicate": false,
+      "judge_rule": "old",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 18,
+      "ledger_correct": 18,
+      "n": 30,
+      "correct": 18,
+      "by_type": {
+        "single-session-user": {
+          "n": 2,
+          "correct": 1
+        },
+        "single-session-assistant": {
+          "n": 0,
+          "correct": 0
+        },
+        "single-session-preference": {
+          "n": 2,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 8,
+          "correct": 5
+        },
+        "knowledge-update": {
+          "n": 5,
+          "correct": 5
+        },
+        "temporal-reasoning": {
+          "n": 12,
+          "correct": 7
+        }
+      },
+      "abs_n": 1,
+      "abs_correct": 0,
+      "over_ans": 1,
+      "over_abs": 4,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "hard30",
+      "set_status": "selected",
+      "arm": "TEMP",
+      "arch": "S12-TEMP",
+      "run": "S12-TEMP__hard30/20261124_011731",
+      "ts": "20261124_011731",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 21,
+      "ledger_correct": 21,
+      "n": 30,
+      "correct": 21,
+      "by_type": {
+        "single-session-user": {
+          "n": 2,
+          "correct": 1
+        },
+        "single-session-assistant": {
+          "n": 0,
+          "correct": 0
+        },
+        "single-session-preference": {
+          "n": 2,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 8,
+          "correct": 5
+        },
+        "knowledge-update": {
+          "n": 5,
+          "correct": 4
+        },
+        "temporal-reasoning": {
+          "n": 12,
+          "correct": 10
+        }
+      },
+      "abs_n": 1,
+      "abs_correct": 1,
+      "over_ans": 0,
+      "over_abs": 5,
+      "abstained_flag_mismatch": 1
+    },
+    {
+      "set": "hard30",
+      "set_status": "selected",
+      "arm": "CON",
+      "arch": "S12-CON",
+      "run": "S12-CON__hard30/20261124_015550",
+      "ts": "20261124_015550",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 19,
+      "ledger_correct": 19,
+      "n": 30,
+      "correct": 19,
+      "by_type": {
+        "single-session-user": {
+          "n": 2,
+          "correct": 1
+        },
+        "single-session-assistant": {
+          "n": 0,
+          "correct": 0
+        },
+        "single-session-preference": {
+          "n": 2,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 8,
+          "correct": 5
+        },
+        "knowledge-update": {
+          "n": 5,
+          "correct": 4
+        },
+        "temporal-reasoning": {
+          "n": 12,
+          "correct": 9
+        }
+      },
+      "abs_n": 1,
+      "abs_correct": 0,
+      "over_ans": 1,
+      "over_abs": 5,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "hard30",
+      "set_status": "selected",
+      "arm": "COMB",
+      "arch": "S12-COMB",
+      "run": "S12-COMB__hard30/20261124_014607",
+      "ts": "20261124_014607",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 16,
+      "ledger_correct": 16,
+      "n": 30,
+      "correct": 16,
+      "by_type": {
+        "single-session-user": {
+          "n": 2,
+          "correct": 1
+        },
+        "single-session-assistant": {
+          "n": 0,
+          "correct": 0
+        },
+        "single-session-preference": {
+          "n": 2,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 8,
+          "correct": 3
+        },
+        "knowledge-update": {
+          "n": 5,
+          "correct": 2
+        },
+        "temporal-reasoning": {
+          "n": 12,
+          "correct": 9
+        }
+      },
+      "abs_n": 1,
+      "abs_correct": 1,
+      "over_ans": 0,
+      "over_abs": 8,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "mini",
+      "set_status": "selected",
+      "arm": "CUR",
+      "arch": "S12-CUR",
+      "run": "S12-CUR__mini/20261124_003621",
+      "ts": "20261124_003621",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 12,
+      "ledger_correct": 12,
+      "n": 29,
+      "correct": 12,
+      "by_type": {
+        "single-session-user": {
+          "n": 1,
+          "correct": 0
+        },
+        "single-session-assistant": {
+          "n": 0,
+          "correct": 0
+        },
+        "single-session-preference": {
+          "n": 3,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 7,
+          "correct": 2
+        },
+        "knowledge-update": {
+          "n": 3,
+          "correct": 2
+        },
+        "temporal-reasoning": {
+          "n": 9,
+          "correct": 3
+        }
+      },
+      "abs_n": 6,
+      "abs_correct": 5,
+      "over_ans": 1,
+      "over_abs": 15,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "val40",
+      "set_status": "selected",
+      "arm": "A72",
+      "arch": "A72",
+      "run": "A72/20261101_163235",
+      "ts": "20261101_163235",
+      "replicate": false,
+      "judge_rule": "old",
+      "abs_credit_rows": 1,
+      "status": "rescored",
+      "correct_as_logged": 31,
+      "ledger_correct": 31,
+      "n": 40,
+      "correct": 30,
+      "by_type": {
+        "single-session-user": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-preference": {
+          "n": 2,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 8,
+          "correct": 5
+        },
+        "knowledge-update": {
+          "n": 8,
+          "correct": 5
+        },
+        "temporal-reasoning": {
+          "n": 8,
+          "correct": 6
+        }
+      },
+      "abs_n": 8,
+      "abs_correct": 8,
+      "over_ans": 0,
+      "over_abs": 2,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "val40",
+      "set_status": "selected",
+      "arm": "A72",
+      "arch": "A72",
+      "run": "A72/20261105_133045",
+      "ts": "20261105_133045",
+      "replicate": false,
+      "judge_rule": "old",
+      "abs_credit_rows": 1,
+      "status": "rescored",
+      "correct_as_logged": 30,
+      "ledger_correct": 30,
+      "n": 40,
+      "correct": 29,
+      "by_type": {
+        "single-session-user": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-preference": {
+          "n": 2,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 8,
+          "correct": 5
+        },
+        "knowledge-update": {
+          "n": 8,
+          "correct": 5
+        },
+        "temporal-reasoning": {
+          "n": 8,
+          "correct": 5
+        }
+      },
+      "abs_n": 8,
+      "abs_correct": 8,
+      "over_ans": 0,
+      "over_abs": 2,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "val40",
+      "set_status": "selected",
+      "arm": "A72",
+      "arch": "A72",
+      "run": "A72/20261105_134602",
+      "ts": "20261105_134602",
+      "replicate": false,
+      "judge_rule": "old",
+      "abs_credit_rows": 1,
+      "status": "rescored",
+      "correct_as_logged": 30,
+      "ledger_correct": 30,
+      "n": 40,
+      "correct": 29,
+      "by_type": {
+        "single-session-user": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-preference": {
+          "n": 2,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 8,
+          "correct": 5
+        },
+        "knowledge-update": {
+          "n": 8,
+          "correct": 5
+        },
+        "temporal-reasoning": {
+          "n": 8,
+          "correct": 5
+        }
+      },
+      "abs_n": 8,
+      "abs_correct": 8,
+      "over_ans": 0,
+      "over_abs": 2,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "val40",
+      "set_status": "selected",
+      "arm": "CUR",
+      "arch": "S13-CUR-RERUN",
+      "run": "S13-CUR-RERUN__val40/20261126_005159",
+      "ts": "20261126_005159",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 30,
+      "ledger_correct": 30,
+      "n": 40,
+      "correct": 30,
+      "by_type": {
+        "single-session-user": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-preference": {
+          "n": 2,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 8,
+          "correct": 5
+        },
+        "knowledge-update": {
+          "n": 8,
+          "correct": 5
+        },
+        "temporal-reasoning": {
+          "n": 8,
+          "correct": 6
+        }
+      },
+      "abs_n": 8,
+      "abs_correct": 8,
+      "over_ans": 0,
+      "over_abs": 2,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "val40",
+      "set_status": "contaminated",
+      "arm": "TEMP",
+      "arch": "S13-TEMP",
+      "run": "S13-TEMP__val40/20261126_010412",
+      "ts": "20261126_010412",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 34,
+      "ledger_correct": 34,
+      "n": 40,
+      "correct": 34,
+      "by_type": {
+        "single-session-user": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-preference": {
+          "n": 2,
+          "correct": 1
+        },
+        "multi-session": {
+          "n": 8,
+          "correct": 6
+        },
+        "knowledge-update": {
+          "n": 8,
+          "correct": 7
+        },
+        "temporal-reasoning": {
+          "n": 8,
+          "correct": 6
+        }
+      },
+      "abs_n": 8,
+      "abs_correct": 8,
+      "over_ans": 1,
+      "over_abs": 1,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "val40",
+      "set_status": "selected",
+      "arm": "CON",
+      "arch": "S13-CON",
+      "run": "S13-CON__val40/20261126_021229",
+      "ts": "20261126_021229",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 32,
+      "ledger_correct": 32,
+      "n": 40,
+      "correct": 32,
+      "by_type": {
+        "single-session-user": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-preference": {
+          "n": 2,
+          "correct": 1
+        },
+        "multi-session": {
+          "n": 8,
+          "correct": 6
+        },
+        "knowledge-update": {
+          "n": 8,
+          "correct": 5
+        },
+        "temporal-reasoning": {
+          "n": 8,
+          "correct": 6
+        }
+      },
+      "abs_n": 8,
+      "abs_correct": 8,
+      "over_ans": 1,
+      "over_abs": 1,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "val40",
+      "set_status": "selected",
+      "arm": "COMB",
+      "arch": "S13-COMB",
+      "run": "S13-COMB__val40/20261126_022152",
+      "ts": "20261126_022152",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 30,
+      "ledger_correct": 30,
+      "n": 40,
+      "correct": 30,
+      "by_type": {
+        "single-session-user": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-preference": {
+          "n": 2,
+          "correct": 1
+        },
+        "multi-session": {
+          "n": 8,
+          "correct": 5
+        },
+        "knowledge-update": {
+          "n": 8,
+          "correct": 4
+        },
+        "temporal-reasoning": {
+          "n": 8,
+          "correct": 6
+        }
+      },
+      "abs_n": 8,
+      "abs_correct": 8,
+      "over_ans": 1,
+      "over_abs": 3,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "m_union61",
+      "set_status": "selected",
+      "arm": "A72",
+      "arch": "A72",
+      "run": "A72__m_union61/20261121_204850",
+      "ts": "20261121_204850",
+      "replicate": false,
+      "judge_rule": "old",
+      "abs_credit_rows": 2,
+      "status": "rescored",
+      "correct_as_logged": 36,
+      "ledger_correct": 36,
+      "n": 61,
+      "correct": 34,
+      "by_type": {
+        "single-session-user": {
+          "n": 5,
+          "correct": 4
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-preference": {
+          "n": 4,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 15,
+          "correct": 8
+        },
+        "knowledge-update": {
+          "n": 11,
+          "correct": 9
+        },
+        "temporal-reasoning": {
+          "n": 14,
+          "correct": 3
+        }
+      },
+      "abs_n": 9,
+      "abs_correct": 7,
+      "over_ans": 2,
+      "over_abs": 10,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "m_union61",
+      "set_status": "selected",
+      "arm": "A75",
+      "arch": "A75",
+      "run": "A75__m_union61/20261121_224720",
+      "ts": "20261121_224720",
+      "replicate": false,
+      "judge_rule": "old",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 33,
+      "ledger_correct": 33,
+      "n": 61,
+      "correct": 33,
+      "by_type": {
+        "single-session-user": {
+          "n": 5,
+          "correct": 3
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-preference": {
+          "n": 4,
+          "correct": 1
+        },
+        "multi-session": {
+          "n": 15,
+          "correct": 8
+        },
+        "knowledge-update": {
+          "n": 11,
+          "correct": 6
+        },
+        "temporal-reasoning": {
+          "n": 14,
+          "correct": 5
+        }
+      },
+      "abs_n": 9,
+      "abs_correct": 7,
+      "over_ans": 2,
+      "over_abs": 7,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "m_union61",
+      "set_status": "selected",
+      "arm": "A82",
+      "arch": "A82",
+      "run": "A82__m_union61/20261122_000607",
+      "ts": "20261122_000607",
+      "replicate": false,
+      "judge_rule": "old",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 35,
+      "ledger_correct": 35,
+      "n": 61,
+      "correct": 35,
+      "by_type": {
+        "single-session-user": {
+          "n": 5,
+          "correct": 4
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 0
+        },
+        "single-session-preference": {
+          "n": 4,
+          "correct": 1
+        },
+        "multi-session": {
+          "n": 15,
+          "correct": 7
+        },
+        "knowledge-update": {
+          "n": 11,
+          "correct": 10
+        },
+        "temporal-reasoning": {
+          "n": 14,
+          "correct": 5
+        }
+      },
+      "abs_n": 9,
+      "abs_correct": 8,
+      "over_ans": 1,
+      "over_abs": 14,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "m_union61",
+      "set_status": "selected",
+      "arm": "CUR",
+      "arch": "S13-CUR-RERUN",
+      "run": "S13-CUR-RERUN__m_union61/20261126_025249",
+      "ts": "20261126_025249",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 31,
+      "ledger_correct": 31,
+      "n": 61,
+      "correct": 31,
+      "by_type": {
+        "single-session-user": {
+          "n": 5,
+          "correct": 4
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-preference": {
+          "n": 4,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 15,
+          "correct": 7
+        },
+        "knowledge-update": {
+          "n": 11,
+          "correct": 8
+        },
+        "temporal-reasoning": {
+          "n": 14,
+          "correct": 2
+        }
+      },
+      "abs_n": 9,
+      "abs_correct": 7,
+      "over_ans": 2,
+      "over_abs": 13,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "m_union61",
+      "set_status": "contaminated",
+      "arm": "TEMP",
+      "arch": "S13-TEMP",
+      "run": "S13-TEMP__m_union61/20261126_030455",
+      "ts": "20261126_030455",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 33,
+      "ledger_correct": 33,
+      "n": 61,
+      "correct": 33,
+      "by_type": {
+        "single-session-user": {
+          "n": 5,
+          "correct": 4
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-preference": {
+          "n": 4,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 15,
+          "correct": 7
+        },
+        "knowledge-update": {
+          "n": 11,
+          "correct": 7
+        },
+        "temporal-reasoning": {
+          "n": 14,
+          "correct": 5
+        }
+      },
+      "abs_n": 9,
+      "abs_correct": 7,
+      "over_ans": 3,
+      "over_abs": 8,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "m_union61_a75",
+      "set_status": "selected",
+      "arm": "CUR",
+      "arch": "S13-CUR-RERUN",
+      "run": "S13-CUR-RERUN__m_union61_a75/20261127_000747",
+      "ts": "20261127_000747",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 31,
+      "ledger_correct": 31,
+      "n": 60,
+      "correct": 31,
+      "by_type": {
+        "single-session-user": {
+          "n": 4,
+          "correct": 4
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-preference": {
+          "n": 4,
+          "correct": 0
+        },
+        "multi-session": {
+          "n": 15,
+          "correct": 8
+        },
+        "knowledge-update": {
+          "n": 11,
+          "correct": 6
+        },
+        "temporal-reasoning": {
+          "n": 14,
+          "correct": 3
+        }
+      },
+      "abs_n": 9,
+      "abs_correct": 7,
+      "over_ans": 2,
+      "over_abs": 6,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "m_union61_a75",
+      "set_status": "contaminated",
+      "arm": "TEMP",
+      "arch": "S13-TEMP",
+      "run": "S13-TEMP__m_union61_a75/20261127_001710",
+      "ts": "20261127_001710",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 39,
+      "ledger_correct": 39,
+      "n": 60,
+      "correct": 39,
+      "by_type": {
+        "single-session-user": {
+          "n": 4,
+          "correct": 4
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 3
+        },
+        "single-session-preference": {
+          "n": 4,
+          "correct": 1
+        },
+        "multi-session": {
+          "n": 15,
+          "correct": 9
+        },
+        "knowledge-update": {
+          "n": 11,
+          "correct": 7
+        },
+        "temporal-reasoning": {
+          "n": 14,
+          "correct": 7
+        }
+      },
+      "abs_n": 9,
+      "abs_correct": 8,
+      "over_ans": 2,
+      "over_abs": 5,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "m_union61_a82",
+      "set_status": "selected",
+      "arm": "CUR",
+      "arch": "S13-CUR-RERUN",
+      "run": "S13-CUR-RERUN__m_union61_a82/20261127_003914",
+      "ts": "20261127_003914",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 34,
+      "ledger_correct": 34,
+      "n": 61,
+      "correct": 34,
+      "by_type": {
+        "single-session-user": {
+          "n": 5,
+          "correct": 4
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 0
+        },
+        "single-session-preference": {
+          "n": 4,
+          "correct": 1
+        },
+        "multi-session": {
+          "n": 15,
+          "correct": 7
+        },
+        "knowledge-update": {
+          "n": 11,
+          "correct": 9
+        },
+        "temporal-reasoning": {
+          "n": 14,
+          "correct": 5
+        }
+      },
+      "abs_n": 9,
+      "abs_correct": 8,
+      "over_ans": 1,
+      "over_abs": 14,
+      "abstained_flag_mismatch": 0
+    },
+    {
+      "set": "m_union61_a82",
+      "set_status": "contaminated",
+      "arm": "TEMP",
+      "arch": "S13-TEMP",
+      "run": "S13-TEMP__m_union61_a82/20261127_012315",
+      "ts": "20261127_012315",
+      "replicate": false,
+      "judge_rule": "abs_only",
+      "abs_credit_rows": 0,
+      "status": "as-logged",
+      "correct_as_logged": 38,
+      "ledger_correct": 38,
+      "n": 61,
+      "correct": 38,
+      "by_type": {
+        "single-session-user": {
+          "n": 5,
+          "correct": 4
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "correct": 0
+        },
+        "single-session-preference": {
+          "n": 4,
+          "correct": 1
+        },
+        "multi-session": {
+          "n": 15,
+          "correct": 7
+        },
+        "knowledge-update": {
+          "n": 11,
+          "correct": 9
+        },
+        "temporal-reasoning": {
+          "n": 14,
+          "correct": 9
+        }
+      },
+      "abs_n": 9,
+      "abs_correct": 8,
+      "over_ans": 2,
+      "over_abs": 10,
+      "abstained_flag_mismatch": 0
+    }
+  ]
+}
