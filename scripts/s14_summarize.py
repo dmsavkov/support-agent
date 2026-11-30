@@ -117,7 +117,7 @@ def std_cost(rows: list[dict], calls: list[dict], wall_s: float | None = None) -
     }
 
 
-PAIR_KEYS = ("set", "set_status", "judge", "pack_prompts_sha256")
+PAIR_KEYS = ("set", "set_status", "judge", "pack_prompts_sha256", "qids_sha256")
 ABLATION_KEYS = ("prompt", "reasoning")
 
 

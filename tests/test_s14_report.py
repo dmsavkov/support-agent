@@ -11,7 +11,7 @@ def row(qid, correct, **kw):
     return {**base, **kw}
 
 
-PAIR_DEFAULTS = {"set": "s", "set_status": "clean", "judge": "j", "pack_prompts_sha256": "abc", "prompt": "direct", "reasoning": False}
+PAIR_DEFAULTS = {"set": "s", "set_status": "clean", "judge": "j", "pack_prompts_sha256": "abc", "qids_sha256": "q", "prompt": "direct", "reasoning": False}
 
 
 def make_run(tmp_path, name, rows, status="success", mode="real", **extra):
@@ -132,3 +132,10 @@ def test_all_gold_rows_must_be_all_gold_in_both_runs(tmp_path):
     base = sm.load_run(make_run(tmp_path, "b6", [row("a", False, gold_pack_status="PARTIAL")]))
     arm = sm.load_run(make_run(tmp_path, "a6", [row("a", True)]))
     assert sm.summarise(arm, base)["paired_vs_baseline_all_gold"]["wins"] == 0
+
+
+def test_pairing_refuses_different_qid_sets(tmp_path):
+    base = sm.load_run(make_run(tmp_path, "b", [row("a", True)], qids_sha256="q1"))
+    other = sm.load_run(make_run(tmp_path, "o", [row("a", True)], qids_sha256="q2"))
+    with pytest.raises(SystemExit, match="qids_sha256"):
+        sm.summarise(other, base)

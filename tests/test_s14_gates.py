@@ -145,3 +145,103 @@ def test_attempts_cap_stops_a_real_arm(monkeypatch, tmp_path):
     run = next((tmp_path / "results/lme").glob("S14-NEM-CUR*/*"))
     man = json.loads((run / "manifest.json").read_text())
     assert man["status"] == "quota_stopped" and man["stop_reason"] == "attempts_cap"
+
+
+def _pack3(tmp_path):
+    pack = _pack(tmp_path)
+    row = json.loads((pack / "predictions.jsonl").read_text())
+    rows = [{**row, "question_id": f"qtest{i}"} for i in range(1, 4)]
+    (pack / "predictions.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    text = (pack / "prompts.md").read_text()
+    (pack / "prompts.md").write_text(text + "".join(f"\n## qtest{i}\n\n<memory>\nm\n</memory>\n" for i in (2, 3)))
+    return pack
+
+
+def _real(monkeypatch, llm_factory):
+    from lme import s14_budget
+
+    monkeypatch.setattr(rp, "_make_llm", lambda fake, est, ns: llm_factory())
+    monkeypatch.setattr(rp, "_dirty_tracked", lambda: False)
+    monkeypatch.setattr(s14_budget, "check", lambda *a, **k: {})
+    monkeypatch.setattr(s14_budget, "remote_used", lambda: None)
+
+
+def test_429_attempts_do_not_trip_the_attempts_cap(monkeypatch, tmp_path):
+    class Burst(FakeWithBudget):
+        def chat(self, *a, **k):
+            self.budget.attempts += 50
+            self.budget.attempts_429 += 50
+            return super().chat(*a, **k)
+
+    _real(monkeypatch, Burst)
+    out = rp.run_arm(**_args(tmp_path, pack_run=_pack3(tmp_path)))
+    assert out["metrics"]["status"] == "success" and out["metrics"]["n"] == 3
+
+
+def test_resume_continues_same_folder_and_rejects_other_identity(monkeypatch, tmp_path):
+    class StormOnce(FakeWithBudget):
+        n = 0
+
+        def chat(self, *a, **k):
+            StormOnce.n += 1
+            if StormOnce.n == 3:
+                self.budget.attempts += 1000
+            return super().chat(*a, **k)
+
+    pack = _pack3(tmp_path)
+    _real(monkeypatch, StormOnce)
+    with pytest.raises(SystemExit) as exc:
+        rp.run_arm(**_args(tmp_path, pack_run=pack))
+    assert exc.value.code == 3
+    run = next((tmp_path / "results/lme").glob("S14-NEM-CUR*/*"))
+    assert json.loads((run / "manifest.json").read_text())["status"] == "quota_stopped"
+
+    with pytest.raises(SystemExit, match="identity differs"):
+        rp.run_arm(**_args(tmp_path, pack_run=pack, model_label="ERN", resume=run))
+
+    _real(monkeypatch, FakeWithBudget)
+    out = rp.run_arm(**_args(tmp_path, pack_run=pack, resume=run))
+    man = json.loads((run / "manifest.json").read_text())
+    assert out["metrics"]["n"] == 3 and man["n"] == 3 and man["status"] == "success"
+    assert len(man["sessions"]) == 2 and man["sessions"][0]["stop_reason"] == "attempts_cap"
+    assert man["real_calls"] == sum(json.loads(ln)["real_calls"] for ln in (run / "predictions.jsonl").read_text().splitlines())
+
+
+@pytest.mark.parametrize("msg,reason", [("real call cap 5 reached", "run_call_cap"), ("429 daily quota", "provider_daily_limit")])
+def test_stop_reason_separates_run_cap_from_provider_limit(monkeypatch, tmp_path, msg, reason):
+    class Boom(FakeWithBudget):
+        def chat(self, *a, **k):
+            raise BudgetExhausted(msg)
+
+    _real(monkeypatch, Boom)
+    with pytest.raises(SystemExit) as exc:
+        rp.run_arm(**_args(tmp_path))
+    assert exc.value.code == 3
+    run = next((tmp_path / "results/lme").glob("S14-NEM-CUR*/*"))
+    assert json.loads((run / "manifest.json").read_text())["stop_reason"] == reason
+
+
+def test_mixed_served_models_in_one_arm_are_invalid(monkeypatch, tmp_path):
+    import dataclasses
+
+    class Mixed(FakeWithBudget):
+        n = 0
+
+        def chat(self, *a, **k):
+            res = super().chat(*a, **k)
+            if k.get("role") == "read":
+                Mixed.n += 1
+                return dataclasses.replace(res, model="m-a" if Mixed.n == 1 else "m-b")
+            return res
+
+    _real(monkeypatch, Mixed)
+    with pytest.raises(SystemExit) as exc:
+        rp.run_arm(**_args(tmp_path, pack_run=_pack3(tmp_path)))
+    assert exc.value.code == 4
+
+
+def test_probe_models_subset(monkeypatch, tmp_path):
+    llm = RecordingLLM()
+    monkeypatch.setattr(rp, "_make_llm", lambda fake, est, ns: llm)
+    out = rp.probe(_pack(tmp_path), ["qtest1"], fake=True, models=("ERN",))
+    assert len(out["rows"]) == 2 and {c["model"] for c in llm.calls} == {rp.ERN_ID}

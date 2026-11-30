@@ -25,6 +25,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -111,9 +112,14 @@ def _count_cached(calls_path: Path) -> int:
     return sum(1 for line in calls_path.read_text(encoding="utf-8").splitlines() if line.strip() and json.loads(line).get("cached"))
 
 
+# The budget ledgers are tracked and rewritten after every question, so they must not block a mid-arm --resume.
+LEDGER_FILES = ("results/lme/_budget/budget_day.json",)
+
+
 def _dirty_tracked() -> bool:
     out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, capture_output=True, text=True)
-    return bool(out.stdout.strip())
+    dirty = [ln[3:] for ln in out.stdout.splitlines() if ln.strip()]
+    return any(p not in LEDGER_FILES and not (p.startswith("spec/stages/s14-closeout/checks/attempts-") and p.endswith(".jsonl")) for p in dirty)
 
 
 def _make_llm(fake: bool, est: int, replicate_ns: str):
@@ -196,6 +202,17 @@ def run_arm(
     arm_label = f"S14-{model_label}-{arm}{tag}"
     ns = f"s14-{model_label}-{arm}{tag}-rep{replicate}-{set_name}"
     run_id = f"{arm_label}__{set_name}__rep{replicate}"
+    ident = {
+        "arch": arm_label, "model_label": model_label, "set": set_name, "set_status": set_status, "replicate": replicate,
+        "pack_prompts_sha256": _sha256(pack_run / "prompts.md"), "prompt": spec["prompt"], "reasoning": reasoning,
+        "qids_sha256": hashlib.sha256("\n".join(todo).encode()).hexdigest(),
+    }
+    if resume:
+        old_path = resume / "manifest.json"
+        old = json.loads(old_path.read_text(encoding="utf-8")) if old_path.exists() else {}
+        bad = {k: (old.get(k), v) for k, v in ident.items() if old.get(k) != v}
+        if bad:
+            raise SystemExit(f"--resume refused: folder identity differs from this invocation: {bad}")
     resumed = []
     if resume and (resume / "predictions.jsonl").exists():
         resumed = [json.loads(line)["question_id"] for line in (resume / "predictions.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -210,6 +227,12 @@ def run_arm(
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     out = resume or (ROOT / "results/lme" / f"S14-{model_label}-{arm}{tag}__{set_name}__rep{replicate}" / ts)
     out.mkdir(parents=True, exist_ok=True)
+    prior = json.loads((out / "manifest.json").read_text(encoding="utf-8")) if resume else {}
+    sessions = list(prior.get("sessions") or []) + [{"git_sha": _git_sha(), "ts": ts, "start": _utc()}]
+    if not resume:
+        # A "running" stub makes a killed arm identifiable and resumable (audit r3 #1).
+        (out / "manifest.json").write_text(json.dumps({**ident, "status": "running", "mode": "fake" if fake else "real", "tag": "s14", "sessions": sessions}, indent=2) + "\n", encoding="utf-8")
+    t_start = time.perf_counter()
     pred_path = out / "predictions.jsonl"
     done: list[str] = list(resumed)
     if resumed:
@@ -224,8 +247,8 @@ def run_arm(
         for qid in todo:
             if qid in done:
                 continue
-            if not fake and llm.budget.attempts > ATTEMPTS_CAP_FACTOR * est:
-                logger.error("{}: {} attempts passed {}x the estimate {}; stopping the arm", arm_label, llm.budget.attempts, ATTEMPTS_CAP_FACTOR, est)
+            if not fake and (llm.budget.attempts - llm.budget.attempts_429) > ATTEMPTS_CAP_FACTOR * est:
+                logger.error("{}: {} non-429 attempts passed {}x the estimate {}; stopping the arm", arm_label, llm.budget.attempts - llm.budget.attempts_429, ATTEMPTS_CAP_FACTOR, est)
                 status, stop_reason = "quota_stopped", "attempts_cap"
                 break
             if not fake and rows and len(rows) % REMOTE_CHECK_EVERY == 0:
@@ -272,7 +295,10 @@ def run_arm(
                 logger.error("{} {}: {}", arm_label, qid, exc)
                 if status != "INVALID_MODEL":
                     status = "quota_stopped" if isinstance(exc, BudgetExhausted) else "infra_error"
-                    stop_reason = "daily_quota_429_or_run_cap" if isinstance(exc, BudgetExhausted) else "llm_call_error"
+                    if isinstance(exc, BudgetExhausted):
+                        stop_reason = "run_call_cap" if str(exc).startswith("real call cap") else "provider_daily_limit"
+                    else:
+                        stop_reason = "llm_call_error"
                 _flush_events(llm, out, run_id)
                 if not fake:
                     n = llm.budget.real_calls - before
@@ -335,6 +361,10 @@ def run_arm(
                     attempts_429=llm.budget.attempts_429 - before_429, usable=q_real,
                 )
     rows = [json.loads(line) for line in pred_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    served_models = sorted({r.get("served_model") for r in rows})
+    if not fake and len(served_models) > 1 and status == "success":
+        logger.error("{}: mixed served models in one arm: {}", arm_label, served_models)
+        status = "invalid_mixed_served_models"
     cache_hits = _count_cached(out / "calls.jsonl")
     if not fake and cache_hits and status == "success":
         logger.error("{}: {} cached rows in a real run; scored runs must be live draws", arm_label, cache_hits)
@@ -345,31 +375,29 @@ def run_arm(
         "status": status,
         "n": len(rows),
         "n_correct": sum(1 for r in rows if r["correct"] is True),
-        "real_calls": real_calls,
+        "real_calls": sum(r.get("real_calls", 0) for r in rows),
         "text_source_reasoning_fallback": sum(1 for r in rows if r["text_source"] == "reasoning_fallback"),
         "fake": fake,
     }
+    sessions[-1].update({"stop_reason": stop_reason, "wall_s": round(time.perf_counter() - t_start, 1)})
     manifest = {
-        "arch": arm_label,
+        **ident,
         "mode": "fake" if fake else "real",
         "tag": "s14",
         "status": status,
         "stop_reason": stop_reason,
-        "model_label": model_label,
         "reader_requested": reader_id,
         "judge": JUDGE_ID,
-        "set": set_name,
-        "set_status": set_status,
-        "replicate": replicate,
         "replay_only": True,
-        "real_calls": real_calls,
-        "reasoning": reasoning,
-        "prompt": spec["prompt"],
+        "real_calls": metrics["real_calls"],
+        "n": len(rows),
+        "served_models": served_models,
+        "wall_s": round(sum(x.get("wall_s", 0) for x in sessions), 1),
+        "sessions": sessions,
         "pack_run": str(pack_run),
-        "pack_prompts_sha256": _sha256(pack_run / "prompts.md"),
-        "git_sha": _git_sha(),
+        "git_sha": sessions[0]["git_sha"],
         "cache_hits": cache_hits,
-        "ts": ts,
+        "ts": sessions[0]["ts"],
     }
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -434,7 +462,7 @@ def probe(pack_run: Path, qids: list[str], fake: bool, models: tuple[str, ...] =
                         attempts_429=llm.budget.attempts_429 - b_429, usable=n,
                     )
     (out / "probe.json").write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
-    (out / "manifest.json").write_text(json.dumps({"arch": "S14-R3-probe", "mode": "fake" if fake else "real", "tag": "s14", "real_calls": llm.budget.real_calls, "ts": ts}, indent=2) + "\n", encoding="utf-8")
+    (out / "manifest.json").write_text(json.dumps({"arch": "S14-R3-probe", "mode": "fake" if fake else "real", "tag": "s14", "real_calls": llm.budget.real_calls, "models": list(models), "git_sha": _git_sha(), "ts": ts}, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(rows, indent=1))
     return {"rows": rows, "out": str(out)}
 

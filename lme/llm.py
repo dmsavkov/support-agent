@@ -675,7 +675,7 @@ class OpenRouterLLM:
         self, *, role: str, model: str, attempt: int, http_status: int | None, reason: str, enable_reasoning: bool,
         model_served: str | None = None, finish_reason: str | None = None, latency_ms: float | None = None,
         tokens_in: int | None = None, tokens_out: int | None = None, reasoning_tokens: int | None = None,
-        raw_usage: dict | None = None, text_source: str = "content",
+        raw_usage: dict | None = None, text_source: str = "content", detail: str | None = None,
     ) -> None:
         """Log one HTTP attempt that produced no usable result (transport/status error, or a discarded body).
 
@@ -701,7 +701,8 @@ class OpenRouterLLM:
                 raw_usage=raw_usage,
                 reasoning_requested=_reasoning_label(enable_reasoning, False),
                 text_source=text_source,
-                flags=(reason,),
+                # detail = truncated provider error text, so 429 bursts vs. daily limits can be told apart later.
+                flags=(reason,) + ((f"detail:{detail[:200]}",) if detail else ()),
             )
         )
 
@@ -768,7 +769,7 @@ class OpenRouterLLM:
                     self.budget.attempts_429 += 1
                 self._failed_attempt(
                     role=role, model=model, attempt=_attempt + 1, http_status=exc.status_code,
-                    reason=f"http_{exc.status_code}", enable_reasoning=enable_reasoning,
+                    reason=f"http_{exc.status_code}", enable_reasoning=enable_reasoning, detail=str(exc),
                 )
                 if _daily_limit(exc):
                     raise BudgetExhausted(str(exc)) from exc
@@ -818,7 +819,7 @@ class OpenRouterLLM:
                     print(f"llm {model} HTTP {exc.status_code}; wait {wait:.0f}s (attempt {_attempt+1}/{attempts})", flush=True)
                     if _attempt + 1 >= rate_limit_attempts:
                         raise LLMCallError(
-                            f"free-route-exhausted on {model} after {_attempt+1} rate-limit waits"
+                            f"free-route-exhausted on {model} after {_attempt+1} rate-limited attempts"
                         ) from exc
                     time.sleep(wait)
                     delay = min(delay * 2, 60.0)
