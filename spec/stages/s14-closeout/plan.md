@@ -1,7 +1,7 @@
 # plan — s14-closeout
 
 **Status: FROZEN 2026-11-30 (Dmitry confirmed in chat, 15:35 MSK, with the tier re-plan below).** This file is not edited again; changes go to `fix_plan.md`.
-**Start commit:** `<set-in-freeze-commit>`. Branch `cursor/s14-closeout-plan-9e75`, master base `c3bbac0`, baseline `pytest`: 207 passed, 1 skipped.
+**Start commit:** `3b5325c`. Branch `cursor/s14-closeout-plan-9e75`, master base `c3bbac0`, baseline `pytest`: 207 passed, 1 skipped.
 **Reads with:** `brief.md` (wins on conflict), `fix_plan.md` (wins over this file), `methods.md` (per-method detail), `orchestration.md` (agents, audits, day order).
 **Owns:** layout, sets, schemas, commands, frozen decision rules, step list, test list. Does not restate goals or method rationale.
 
