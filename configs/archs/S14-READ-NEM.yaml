@@ -1,0 +1,34 @@
+arch: S14-READ-NEM
+parent: A72
+prediction: s14 reader-only arm config for nvidia/nemotron-3.5-super-vl:free. Reader and writer have no fallbacks (an ERN row is never served by another model id; orchestration.md#ernie-halt).
+data:
+  setting: s
+set: spec/stages/s14-closeout/artifacts/fresh_v2_s.json
+budget:
+  max_calls: 40
+reader:
+  model: nvidia/nemotron-3.5-super-vl:free
+  max_tokens: 1200
+  fallbacks: []
+writer:
+  model: nvidia/nemotron-3.5-super-vl:free
+  max_tokens: 8000
+  fallbacks: []
+judge:
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
+  max_tokens: 200
+  fallbacks: []
+batch:
+  judge: 0
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed

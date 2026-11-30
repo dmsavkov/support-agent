@@ -129,4 +129,6 @@ def assert_disjoint(
 def require_guard(set_name: str, qids: Iterable[str]) -> None:
     """Every ``fresh*`` set name is guarded before scoring (s13 kept this only in scripts/s13_replay.py)."""
     if set_name.startswith("fresh"):
-        assert_disjoint(qids, set_name, exclude={set_name})
+        # Derived names (fresh_v2_s, fresh_v2_noise40, ...) share their family's ban entry with the frozen parent set.
+        family = {n for n in BAN_NAMES if set_name.startswith(n)} | {set_name}
+        assert_disjoint(qids, set_name, exclude=family)

@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""s14 0-call pack builder CLI (plan.md section 2, "Packs"). No LLM call is made, ever.
+
+  reproduce  rebuild a saved run's packs with the NoLLM pipeline and compare the <memory> text byte for byte.
+  build      write a run-like folder under results/lme/S14-PACK-<arch>__<set>[-<mode>]/<ts>/ (mode: pack-only).
+             --mode method | oracle | noise30k | noise100k
+
+Every qid goes through the leak guard (`fresh*` sets: disjoint from all other ban sets; any set: never held-out 110).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+
+from loguru import logger
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from analysis.s10.gold_mark import gold_spans_for_row  # noqa: E402
+from analysis.s10.prompts_extract import load_memories  # noqa: E402
+from lme import leak_guard as lg  # noqa: E402
+from lme.s14_packs import (  # noqa: E402
+    build_method_pack,
+    load_pairs,
+    methods_for,
+    noise_pack,
+    oracle_at_k,
+    write_pack_run,
+)
+
+NOISE_CHARS = {"noise30k": 30_000 * 4, "noise100k": 100_000 * 4}  # ~4 chars per reader token
+
+
+def _qids(path: Path) -> list[str]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return data["ids"] if isinstance(data, dict) and "ids" in data else data
+
+
+def _guard(set_name: str, qids: list[str]) -> None:
+    held = lg.ban_sets()["heldout110"]
+    hit = [q for q in qids if q in held]
+    if hit:
+        raise SystemExit(f"refusing {len(hit)} held-out qids (never read; count only)")
+    lg.require_guard(set_name, qids)
+
+
+def _cfg(arch: str, history: str | None):
+    cfg, methods = methods_for(ROOT, arch)
+    if history:
+        cfg["data"]["history_path"] = history
+    return cfg, methods
+
+
+def reproduce(arch: str, run: Path, n: int, history: str | None) -> int:
+    saved = load_memories(run)
+    qids = [q for q in saved][:n]
+    cfg, methods = _cfg(arch, history)
+    bad = []
+    for row, public, gold in load_pairs(ROOT, cfg, qids):
+        pack = build_method_pack(cfg, methods, row, public, gold)
+        if pack.memory_text != saved[public.qid]:
+            bad.append(public.qid)
+    logger.info("reproduce {} vs {}: {}/{} identical", arch, run.name, len(qids) - len(bad), len(qids))
+    out = {"arch": arch, "run": str(run.relative_to(ROOT)), "n": len(qids), "identical": len(qids) - len(bad), "different": bad}
+    print(json.dumps(out))
+    return 0 if not bad else 1
+
+
+def build(arch: str, qid_file: Path, set_name: str, mode: str, history: str | None, limit: int | None) -> Path:
+    qids = _qids(qid_file)[:limit]
+    _guard(set_name, qids)
+    cfg, methods = _cfg(arch, history)
+    setting = cfg["data"]["setting"]
+    packs = []
+    ratios, status_counts, unmatched = [], Counter(), []
+    for row, public, gold in load_pairs(ROOT, cfg, qids):
+        pack = build_method_pack(cfg, methods, row, public, gold)
+        variant = None
+        if mode == "oracle":
+            variant = oracle_at_k(pack)
+            ratios.append(variant["token_ratio"])
+            if not variant["matched"]:
+                unmatched.append(pack.qid)
+        elif mode in NOISE_CHARS:
+            variant = noise_pack(pack, NOISE_CHARS[mode])
+            if variant["exhausted"]:
+                unmatched.append(pack.qid)
+        ids_rem = variant["session_ids"] if variant else pack.session_ids_remapped
+        info = gold_spans_for_row(
+            row,
+            reader_context_ids=pack.to_original(ids_rem),
+            ranked_session_ids=pack.to_original(pack.ranked_remapped),
+            reader_context_ids_remapped=ids_rem,
+        )
+        status = info["gold_pack_status"]
+        status_counts[status] += 1
+        packs.append((pack, variant, status))
+    ts = time.strftime("%Y%m%d_%H%M%S", time.gmtime())
+    suffix = "" if mode == "method" else f"-{mode}"
+    out = ROOT / "results/lme" / f"S14-PACK-{arch.removeprefix('S14-PACK-')}__{set_name}{suffix}" / ts
+    write_pack_run(out, packs, arch=arch, set_name=set_name, setting=setting, mode=mode)
+    summary = {"gold_pack_status": dict(status_counts), "unmatched_or_exhausted": unmatched}
+    if ratios:
+        summary["token_ratio_min_max"] = [min(ratios), max(ratios)]
+    (out / "pack-summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    logger.info("{} {} {}: {}", arch, set_name, mode, summary)
+    print(out)
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("reproduce")
+    r.add_argument("--arch", required=True)
+    r.add_argument("--run", required=True, type=Path)
+    r.add_argument("--n", type=int, default=10)
+    r.add_argument("--history")
+    b = sub.add_parser("build")
+    b.add_argument("--arch", required=True)
+    b.add_argument("--qids", required=True, type=Path)
+    b.add_argument("--set-name", required=True)
+    b.add_argument("--mode", default="method", choices=["method", "oracle", *NOISE_CHARS])
+    b.add_argument("--history")
+    b.add_argument("--limit", type=int)
+    args = ap.parse_args()
+    if args.cmd == "reproduce":
+        raise SystemExit(reproduce(args.arch, (ROOT / args.run).resolve(), args.n, args.history))
+    build(args.arch, args.qids, args.set_name, args.mode, args.history, args.limit)
+
+
+if __name__ == "__main__":
+    main()
