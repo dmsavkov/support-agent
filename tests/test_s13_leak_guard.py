@@ -52,7 +52,7 @@ def test_assert_disjoint_passes_and_refuses():
 def test_real_ban_sets_shape():
     bans = lg.ban_sets()
     assert {k: len(v) for k, v in bans.items()} == {
-        "pool120": 120, "hard30": 30, "mini": 29, "val40": 40, "union61": 61, "heldout110": 110, "fresh_v1": 40,
+        "pool120": 120, "hard30": 30, "mini": 29, "val40": 40, "union61": 61, "heldout110": 110, "fresh_v1": 40, "fresh_v2": 70,
     }
     assert not bans["heldout110"] & bans["val40"]
     # pool120 was drawn from full500 - confirm150, so it cannot touch the held-out 110.
