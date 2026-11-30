@@ -1,6 +1,6 @@
 # support-agent — Architecture Invariants
 
-- **Scope:** LongMemEval harness. Last closed scoring stage: `spec/stages/s09-new-runs/` (hard30 / hard40 screen; merged). Current stage: `spec/stages/s10-error-analysis/` (saved-run error analysis; no new answer runs). Direction: `spec/PROJECT.md`. Domain (current): `context/v2/spec-v3.html`, `context/v2/METHODS-v0.2.md`; method cards `context/v3/method-cards.md`. v1 remains `context/v1/spec.html`, `context/v1/METHODS.md`. Decision: `context/v1/DECISION-001-dataset-settings.md`. Process: `.cursor/rules/spec.mdc` (submodule `.cursor`).
+- **Scope:** LongMemEval harness. Last closed scoring stage: `spec/stages/s13-reader-robustness/` (merged). Current stage: `spec/stages/s14-closeout/` (plan DRAFT; Ernie reader, saturation, extraction, agents; `fresh_v2` to be added to the ban list after freeze). Direction: `spec/PROJECT.md`. Domain (current): `context/v2/spec-v3.html`, `context/v2/METHODS-v0.2.md`; method cards `context/v3/method-cards.md`. v1 remains `context/v1/spec.html`, `context/v1/METHODS.md`. Decision: `context/v1/DECISION-001-dataset-settings.md`. Process: `.cursor/rules/spec.mdc` (submodule `.cursor`).
 - **Entrypoint:** `main.py`
 - **Python:** 3.12 on the cloud VM is accepted. Preferred local pin remains `.python-version` (`3.13.5`).
 - **Secrets:** `OPENROUTER_API_KEY` from the environment. Never commit `.env`.
