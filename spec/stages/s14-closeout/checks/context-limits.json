@@ -1,0 +1,167 @@
+{
+  "check": "V12 context-limit check (s14 S1j)",
+  "completions": 0,
+  "fetch_error": null,
+  "models": {
+    "ERN": {
+      "source": "openrouter /api/v1/models",
+      "id": "baidu/ernie-5.5-flash-preview:free",
+      "context_length": 1024000,
+      "max_completion_tokens": 921600,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ],
+      "reasoning_listed": true,
+      "reasoning_effort_listed": true,
+      "pricing_prompt": "0",
+      "pricing_completion": "0",
+      "free_pricing_is_zero": true,
+      "modality": "text->text"
+    },
+    "NEM": {
+      "source": "openrouter /api/v1/models",
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "context_length": 1000000,
+      "max_completion_tokens": 131072,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "response_format",
+        "seed",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ],
+      "reasoning_listed": true,
+      "reasoning_effort_listed": false,
+      "pricing_prompt": "0",
+      "pricing_completion": "0",
+      "free_pricing_is_zero": true,
+      "modality": "text+image+video->text"
+    },
+    "ULTRA-JUDGE": {
+      "source": "openrouter /api/v1/models",
+      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "context_length": 1000000,
+      "max_completion_tokens": 65536,
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "seed",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ],
+      "reasoning_listed": true,
+      "reasoning_effort_listed": true,
+      "pricing_prompt": "0",
+      "pricing_completion": "0",
+      "free_pricing_is_zero": true,
+      "modality": "text->text"
+    },
+    "ULTRA-PAID": {
+      "source": "openrouter /api/v1/models",
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "context_length": 262144,
+      "max_completion_tokens": 235929,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logit_bias",
+        "logprobs",
+        "max_tokens",
+        "min_p",
+        "presence_penalty",
+        "reasoning",
+        "reasoning_effort",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "reasoning_listed": true,
+      "reasoning_effort_listed": true,
+      "pricing_prompt": "0.0000005",
+      "pricing_completion": "0.00000215",
+      "free_pricing_is_zero": false,
+      "modality": "text->text"
+    }
+  },
+  "assumptions": {
+    "chunk_tokens": 100000,
+    "noise_point_tokens": 1000000,
+    "overhead_tokens": 2000,
+    "max_out_tokens": 1200,
+    "tokenizer_margin": 0.1,
+    "session_tokens": {
+      "source": "results/lme/A75__m_union61/20261121_224720",
+      "n_rows": 61,
+      "tokens_per_session": 2852.029508196721
+    }
+  },
+  "derived": {
+    "ERN": {
+      "usable_input_tokens": 918400,
+      "chunk_100k_below_ctx": true,
+      "chunk_100k_share_of_ctx": 0.09765625,
+      "max_sessions_per_call_x5": 322,
+      "noise_1m_nominal_fits": false,
+      "noise_1m_strictly_below_ctx": true,
+      "max_noise_point_tokens": 918400,
+      "max_completion_tokens": 921600
+    },
+    "NEM": {
+      "usable_input_tokens": 896800,
+      "chunk_100k_below_ctx": true,
+      "chunk_100k_share_of_ctx": 0.1,
+      "max_sessions_per_call_x5": 314,
+      "noise_1m_nominal_fits": false,
+      "noise_1m_strictly_below_ctx": false,
+      "max_noise_point_tokens": 896800,
+      "max_completion_tokens": 131072
+    },
+    "ULTRA-JUDGE": {
+      "usable_input_tokens": 896800,
+      "chunk_100k_below_ctx": true,
+      "chunk_100k_share_of_ctx": 0.1,
+      "max_sessions_per_call_x5": 314,
+      "noise_1m_nominal_fits": false,
+      "noise_1m_strictly_below_ctx": false,
+      "max_noise_point_tokens": 896800,
+      "max_completion_tokens": 65536
+    },
+    "ULTRA-PAID": {
+      "usable_input_tokens": 232729,
+      "chunk_100k_below_ctx": true,
+      "chunk_100k_share_of_ctx": 0.3814697265625,
+      "max_sessions_per_call_x5": 81,
+      "noise_1m_nominal_fits": false,
+      "noise_1m_strictly_below_ctx": false,
+      "max_noise_point_tokens": 232729,
+      "max_completion_tokens": 235929
+    }
+  },
+  "pricing_problems": []
+}
