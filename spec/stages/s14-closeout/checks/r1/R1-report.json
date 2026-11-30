@@ -32,8 +32,12 @@
       "p": 0.21875
     },
     "flips": 2,
-    "label": "directional",
-    "n_all_gold": 29
+    "label_all_gold": "directional",
+    "label_all_rows": "refuted",
+    "label": "refuted",
+    "n_all_gold": 29,
+    "r1_wins_where_nem_abstained": 3,
+    "r1_wins_all_rows": 4
   },
   "M (A72-M)": {
     "nem_correct": 15,
@@ -68,8 +72,12 @@
       "p": 0.015625
     },
     "flips": 3,
+    "label_all_gold": "confirmed",
+    "label_all_rows": "confirmed",
     "label": "confirmed",
-    "n_all_gold": 23
+    "n_all_gold": 23,
+    "r1_wins_where_nem_abstained": 1,
+    "r1_wins_all_rows": 5
   },
   "M (A75-M)": {
     "nem_correct": 15,
@@ -104,7 +112,13 @@
       "p": 0.6875
     },
     "flips": 3,
+    "label_all_gold": "directional",
+    "label_all_rows": "confirmed",
     "label": "directional",
-    "n_all_gold": 24
-  }
+    "n_all_gold": 24,
+    "r1_wins_where_nem_abstained": 2,
+    "r1_wins_all_rows": 7
+  },
+  "S_label": "refuted",
+  "M_label": "directional"
 }

@@ -1,0 +1,230 @@
+[
+  {
+    "arm": "S14-NEM-CUR",
+    "model_label": "NEM",
+    "run": "results/lme/S14-NEM-CUR__fresh_v2_m_A75__rep1/20261130_142938",
+    "STD-ACC": {
+      "n": 35,
+      "excluded_reasoning_fallback": 0,
+      "correct": 15,
+      "wrong": 20,
+      "over_abs": 10,
+      "over_ans_on_abs": 2,
+      "abs_correct": 1,
+      "abs_n": 3,
+      "gold_pack_status": {
+        "ALL": 24,
+        "PARTIAL": 9,
+        "ABSENT": 2
+      },
+      "correct_by_gold_pack_status": {
+        "ABSENT": "0/2",
+        "ALL": "13/24",
+        "PARTIAL": "2/9"
+      },
+      "per_type": {
+        "knowledge-update": "2/5",
+        "multi-session": "1/9",
+        "single-session-assistant": "4/4",
+        "single-session-preference": "1/2",
+        "single-session-user": "4/6",
+        "temporal-reasoning": "3/9"
+      },
+      "median_answer_to_gold_len": 1.0,
+      "answers_over_3x_gold": 7
+    },
+    "STD-COST": {
+      "usable_calls": 59,
+      "attempts_429": 0,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.69,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 27830.3,
+      "tokens_out_per_q": 29.7,
+      "reasoning_tokens_reported": 59,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 28075,
+      "latency_ms_p50": 1658.1,
+      "latency_ms_p95": 3893.9,
+      "wall_s": null,
+      "finish_reason": {
+        "stop": 59
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    },
+    "paired_vs_baseline": {
+      "baseline": "results/lme/S14-NEM-CUR__fresh_v2_m_A75__rep1/20261130_142938",
+      "n": 35,
+      "wins": 0,
+      "losses": 0,
+      "net": 0,
+      "p": 1.0
+    },
+    "paired_vs_baseline_all_gold": {
+      "baseline": "results/lme/S14-NEM-CUR__fresh_v2_m_A75__rep1/20261130_142938",
+      "n": 24,
+      "wins": 0,
+      "losses": 0,
+      "net": 0,
+      "p": 1.0
+    }
+  },
+  {
+    "arm": "S14-ERN-CUR",
+    "model_label": "ERN",
+    "run": "results/lme/S14-ERN-CUR__fresh_v2_m_A75__rep1/20261130_154526",
+    "STD-ACC": {
+      "n": 35,
+      "excluded_reasoning_fallback": 0,
+      "correct": 21,
+      "wrong": 14,
+      "over_abs": 6,
+      "over_ans_on_abs": 1,
+      "abs_correct": 2,
+      "abs_n": 3,
+      "gold_pack_status": {
+        "ALL": 24,
+        "PARTIAL": 9,
+        "ABSENT": 2
+      },
+      "correct_by_gold_pack_status": {
+        "ABSENT": "0/2",
+        "ALL": "18/24",
+        "PARTIAL": "3/9"
+      },
+      "per_type": {
+        "knowledge-update": "2/5",
+        "multi-session": "4/9",
+        "single-session-assistant": "4/4",
+        "single-session-preference": "1/2",
+        "single-session-user": "6/6",
+        "temporal-reasoning": "4/9"
+      },
+      "median_answer_to_gold_len": 1.78,
+      "answers_over_3x_gold": 15
+    },
+    "STD-COST": {
+      "usable_calls": 62,
+      "attempts_429": 25,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.77,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 26737.4,
+      "tokens_out_per_q": 34.5,
+      "reasoning_tokens_reported": 62,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 26928,
+      "latency_ms_p50": 1541.8,
+      "latency_ms_p95": 4111.5,
+      "wall_s": null,
+      "finish_reason": {
+        "stop": 62
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    },
+    "paired_vs_baseline": {
+      "baseline": "results/lme/S14-NEM-CUR__fresh_v2_m_A75__rep1/20261130_142938",
+      "n": 35,
+      "wins": 7,
+      "losses": 1,
+      "net": 6,
+      "p": 0.0703125
+    },
+    "paired_vs_baseline_all_gold": {
+      "baseline": "results/lme/S14-NEM-CUR__fresh_v2_m_A75__rep1/20261130_142938",
+      "n": 24,
+      "wins": 6,
+      "losses": 1,
+      "net": 5,
+      "p": 0.125
+    }
+  },
+  {
+    "arm": "S14-ERN-CUR",
+    "model_label": "ERN",
+    "run": "results/lme/S14-ERN-CUR__fresh_v2_m_A75__rep2/20261130_173126",
+    "STD-ACC": {
+      "n": 35,
+      "excluded_reasoning_fallback": 0,
+      "correct": 18,
+      "wrong": 17,
+      "over_abs": 4,
+      "over_ans_on_abs": 1,
+      "abs_correct": 2,
+      "abs_n": 3,
+      "gold_pack_status": {
+        "ALL": 24,
+        "PARTIAL": 9,
+        "ABSENT": 2
+      },
+      "correct_by_gold_pack_status": {
+        "ABSENT": "0/2",
+        "ALL": "15/24",
+        "PARTIAL": "3/9"
+      },
+      "per_type": {
+        "knowledge-update": "2/5",
+        "multi-session": "4/9",
+        "single-session-assistant": "4/4",
+        "single-session-preference": "0/2",
+        "single-session-user": "5/6",
+        "temporal-reasoning": "3/9"
+      },
+      "median_answer_to_gold_len": 2.16,
+      "answers_over_3x_gold": 15
+    },
+    "STD-COST": {
+      "usable_calls": 64,
+      "attempts_429": 18,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.83,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 26752.7,
+      "tokens_out_per_q": 38.9,
+      "reasoning_tokens_reported": 64,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 26928,
+      "latency_ms_p50": 1253.4,
+      "latency_ms_p95": 2106.7,
+      "wall_s": null,
+      "finish_reason": {
+        "stop": 64
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    },
+    "paired_vs_baseline": {
+      "baseline": "results/lme/S14-NEM-CUR__fresh_v2_m_A75__rep1/20261130_142938",
+      "n": 35,
+      "wins": 5,
+      "losses": 2,
+      "net": 3,
+      "p": 0.453125
+    },
+    "paired_vs_baseline_all_gold": {
+      "baseline": "results/lme/S14-NEM-CUR__fresh_v2_m_A75__rep1/20261130_142938",
+      "n": 24,
+      "wins": 4,
+      "losses": 2,
+      "net": 2,
+      "p": 0.6875
+    }
+  }
+]

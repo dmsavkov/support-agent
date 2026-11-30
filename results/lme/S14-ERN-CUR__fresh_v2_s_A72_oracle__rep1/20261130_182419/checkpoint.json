@@ -1,0 +1,20 @@
+{
+ "arm": "S14-ERN-CUR",
+ "run_id": "S14-ERN-CUR__fresh_v2_s_A72_oracle__rep1",
+ "completed_qids": [
+  "031748ae_abs",
+  "0bc8ad93",
+  "0e5e2d1a",
+  "184da446",
+  "1c0ddc50",
+  "21436231",
+  "28dc39ac",
+  "2ce6a0f2",
+  "38146c39",
+  "3ba21379",
+  "41275add",
+  "4adc0475",
+  "4fd1909e"
+ ],
+ "next_qid": "50635ada"
+}
