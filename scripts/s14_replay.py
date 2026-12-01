@@ -70,6 +70,10 @@ PROBE_MAX_ATTEMPTS = 2  # R3 is approved for 2-4 requests; a retry storm must no
 REMOTE_CHECK_EVERY = 10  # questions between provider-counter budget re-checks
 
 
+LONG_READ_CHARS = 250_000
+LONG_READ_TIMEOUT_S = 600.0
+
+
 class InvalidModel(RuntimeError):
     """A read labelled ERN was served by another model id."""
 
@@ -190,7 +194,7 @@ def run_arm(
     spec = ARMS[arm]
     reader_id = MODELS[model_label]
     preds = _load_preds(pack_run)
-    mems = load_memories(pack_run)
+    mems = load_memories(pack_run, set(preds))
     todo = [q for q in (qids or list(preds)) if q in preds]
     if limit is not None:
         todo = todo[:limit]
@@ -283,6 +287,8 @@ def run_arm(
                     setting=ns,
                     enable_reasoning=reasoning,
                     reasoning_max_tokens=REASONING_MAX_TOKENS,
+                    # Noise100k reads are ~100k+ tokens; the 120 s client default is untested at that size (audit S3 #2).
+                    timeout_s=LONG_READ_TIMEOUT_S if len(memory) > LONG_READ_CHARS else None,
                 )
                 if not served_ok(model_label, read.model):
                     status = "INVALID_MODEL"
@@ -413,7 +419,8 @@ def run_arm(
 
 def probe(pack_run: Path, qids: list[str], fake: bool, models: tuple[str, ...] = ("NEM", "ERN")) -> dict:
     """R3: {NEM, ERN} x {reasoning off, on} on one qid (4 reads, no judge)."""
-    preds, mems = _load_preds(pack_run), load_memories(pack_run)
+    preds = _load_preds(pack_run)
+    mems = load_memories(pack_run, set(preds))
     enter_s14_mode()
     qids = qids[:1]
     held = lg.ban_sets()["heldout110"]
