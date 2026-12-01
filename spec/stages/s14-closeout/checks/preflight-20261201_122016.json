@@ -1,0 +1,17 @@
+{
+  "usable": 528,
+  "attempts": 637,
+  "attempts_429": 108,
+  "spent": 675,
+  "remote_used": 675,
+  "step": "S3smoke-ERN-fresh_v2_noise40_s_n100k_smoke",
+  "estimate": 4,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 225,
+  "ts": "2026-12-01T12:20:16.095861+00:00",
+  "ernie": {
+    "listed": true,
+    "id": "baidu/ernie-5.5-flash-preview:free"
+  }
+}
