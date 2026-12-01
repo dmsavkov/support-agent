@@ -184,3 +184,20 @@ Legend: `pending`, `done: confirmed / directional / refuted`, `PAUSED (ERN)`, `d
 - **Pass 2:** plan checked against brief acceptance rules A1–A14 (traceability table in plan §9; every rule has an enforcement point), methods ids V1–V12/R1–R5/S1–S5/X1–X8/W1/Q1–Q8/G0–G3/C1/HL1/L1–L2 all appear in the status table and phase map; layout names match file names that exist (`scripts/s10_heldout_grep.py`, `sets/full500.json`, `sets/s08_pool120.json`, `orchestration.md#ernie-halt`). Open risks, not yet resolved: ERN served-model naming (verified only at R3), ERN per-minute limit (unknown until first run), `reasoning_effort` semantics for NEM-VL (not supported by metadata).
 - **Pass 2b (fresh read-only subagent, 2026-11-30):** found 6 ordering defects and 5 contradictions; all fixed in `plan.md`: (a) Phase 0 had no step building the harness modules or the pure-code halves of query/extract/agent that the planted bugs need → new step S1-0; (b) `fresh_v2` would have banned itself → `exclude` form + shared `require_guard`; (c) hard30/union61 packs for R2 and noise/S5 packs had no builder step → S1h and builder modes; (d) X5 batch size vs Phase-1 X1/X6 → one session per call until X5 reports; (e) the later_mentions gate cannot apply to G0/G1a/G2 → gate only where the tool exists; (f) Q8 on Day 3 needs Q1/Q2 → written in S1-0; (g) floor/falsifier wording unified (net ≤ `floor(n)` ⇒ refuted); (h) approvals wording (code 750 vs orchestration 900) reconciled; (i) `overabs23` defined; (j) S1b exclusion counts corrected (fake 244; 81 legacy manifests without `mode` kept); (k) tests added for A10–A14 gaps; (l) Q2–Q5, L1/L2, S5 contracts added.
 - **Audit rounds (fresh auditors, cap 3):** none yet; they start after the plan is frozen (orchestration §5).
+
+## 2026-12-01 (UTC, Day 2 idle) - Q retrieval-recall screen, Q3 queued for the reader
+
+0-call screen (`scripts/s14_query_screen.py`, outputs in `checks/q-screen/`), set `union61` (diagnostic):
+
+| Pack | Method | ALL | ANY | vs Q0+3 control (ALL / ANY) |
+|---|---|---|---|---|
+| A75-M | Q0 baseline | 47 | 55 | - |
+| A75-M | Q3 sweep (+3 BM25 sessions) | 50 | 57 | +3 / +2 |
+| A75-M | Q1 templates | 44 | 55 | -3 / 0 |
+| A72-M | Q0 baseline | 37 | 50 | - |
+| A72-M | Q3 sweep | 44 | 55 | 0 / +2 |
+| A72-M | Q1 templates | 35 | 52 | -9 / -1 |
+
+Reading: on A72-M most of the Q3 gain is a depth effect (Q0+3 gives the same ALL +7). On A75-M, where the pack is already deeper, the control gives +0 and Q3 gives ALL +3, so the sweep itself adds evidence there. Q1 lowers ALL (rule fallback rate 0.33). Q7 is not exercised (its window parser fires on 1 of 61 questions). Only Q3 goes to the reader: `checks/arm-Q3.md`, driver `/tmp/q3d3.sh` (waits for X1DONE; estimate 112). Q2, Q4/Q5, Q6, Q8 are not implemented.
+
+Pack fix: the pack-builder round-trip check now compares modulo line endings, because some raw session text contains CRLF and `prompts.md` is re-read with universal newlines (affects the saved A75-M method pack for one qid as well; the reader sees LF in every replayed pack).

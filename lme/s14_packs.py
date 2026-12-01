@@ -217,6 +217,44 @@ def noise_pack(pack: Pack, extra_chars: int) -> dict:
     }
 
 
+def sweep_sessions(pack: Pack, k_add: int = 3) -> list[str]:
+    """Q3 entity sweep: top BM25 sessions (remapped ids) for the question's content words that the pack does not hold."""
+    from lme.retrieve import ItemIndex
+    from lme.s14_query import main_entity
+
+    index = ItemIndex(pack.store_items)
+    have, added = set(pack.session_ids_remapped), []
+    for item_id, score in index.bm25(main_entity(pack.public.question)):
+        sid = index.by_id[item_id].session_id
+        if score <= 0:
+            break
+        if sid not in have and sid not in added:
+            added.append(sid)
+        if len(added) >= k_add:
+            break
+    return added
+
+
+def sweep_pack(pack: Pack, k_add: int = 3) -> dict:
+    """Method pack plus the swept sessions appended after it (the method's own text and order are untouched)."""
+    added = sweep_sessions(pack, k_add)
+    by_sid = _items_by_session(pack)
+    items = [it for sid in added for it in by_sid.get(sid, [])]
+    extra = _render(pack, items, {it.item_id: 0.0 for it in items})[1] if items else ""
+    memory = pack.memory_text + ("\n\n" + extra if extra else "")
+    messages = build_reader_messages(pack.public, memory=memory, methods=pack.methods)
+    return {
+        "oracle_kind": "sweep",
+        "messages": messages,
+        "memory_text": memory,
+        "session_ids": list(pack.session_ids_remapped) + added,
+        "method_pack_ids": pack.to_original(pack.session_ids_remapped),
+        "swept_ids": pack.to_original(added),
+        "added_chars": len(memory) - len(pack.memory_text),
+        "token_ratio": round(len(memory) / len(pack.memory_text), 4) if pack.memory_text else 1.0,
+    }
+
+
 def prediction_row(pack: Pack, variant: dict | None, gold_status: str | None, setting: str) -> dict:
     ids_rem = variant["session_ids"] if variant else pack.session_ids_remapped
     ids_orig = pack.to_original(ids_rem)

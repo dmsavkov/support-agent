@@ -8,7 +8,7 @@ import pytest
 
 from analysis.s10.prompts_extract import load_memories
 from lme.pipeline import run_pipeline
-from lme.s14_packs import NoLLM, NoLLMCalled, build_method_pack, load_pairs, methods_for, noise_pack, oracle_at_k
+from lme.s14_packs import NoLLM, NoLLMCalled, build_method_pack, load_pairs, methods_for, noise_pack, oracle_at_k, sweep_pack
 
 ROOT = Path(__file__).resolve().parents[1]
 SAVED = ROOT / "results/lme/A72/20261105_131455"
@@ -67,3 +67,14 @@ def test_noise_pack_adds_only_non_gold_after_gold(packs):
     assert noisy["oracle_pack_ids"][: len(base["oracle_pack_ids"])] == base["oracle_pack_ids"]
     assert set(p.gold.answer_session_ids) <= set(noisy["oracle_pack_ids"])
     assert noisy["added_chars"] >= 20_000 or noisy["exhausted"]
+
+
+def test_sweep_pack_appends_new_sessions_and_keeps_method_text(packs):
+    _saved, built = packs
+    for p in built:
+        v = sweep_pack(p)
+        assert v["memory_text"].startswith(p.memory_text)
+        assert v["session_ids"][: len(p.session_ids_remapped)] == list(p.session_ids_remapped)
+        added = v["session_ids"][len(p.session_ids_remapped):]
+        assert len(added) <= 3 and not set(added) & set(p.session_ids_remapped)
+        assert v["added_chars"] == len(v["memory_text"]) - len(p.memory_text)

@@ -31,6 +31,7 @@ from lme.s14_packs import (  # noqa: E402
     methods_for,
     noise_pack,
     oracle_at_k,
+    sweep_pack,
     write_pack_run,
 )
 
@@ -87,6 +88,9 @@ def build(arch: str, qid_file: Path, set_name: str, mode: str, history: str | No
             ratios.append(variant["token_ratio"])
             if not variant["matched"]:
                 unmatched.append(pack.qid)
+        elif mode == "sweep3":
+            variant = sweep_pack(pack)
+            ratios.append(variant["token_ratio"])
         elif mode in NOISE_CHARS:
             variant = noise_pack(pack, NOISE_CHARS[mode])
             if variant["exhausted"]:
@@ -108,7 +112,10 @@ def build(arch: str, qid_file: Path, set_name: str, mode: str, history: str | No
     # Round trip: every row must load back from prompts.md with the memory text it was built from. Distractor sessions can
     # carry `## <word>` headings that used to cut a row (audit S3 #1); this catches any such regression at build time.
     loaded = load_memories(out, {p.qid for p, _, _ in packs})
-    bad = [p.qid for p, v, _ in packs if loaded.get(p.qid) != (v["memory_text"] if v else p.memory_text)]
+    # prompts.md is re-read with universal newlines, so CRLF inside raw session text (present in some distractor sessions) comes
+    # back as LF; the saved pack is what the reader sees, so compare modulo line-ending style.
+    norm = lambda t: None if t is None else t.replace("\r\n", "\n").replace("\r", "\n")  # noqa: E731
+    bad = [p.qid for p, v, _ in packs if norm(loaded.get(p.qid)) != norm(v["memory_text"] if v else p.memory_text)]
     if bad:
         raise SystemExit(f"pack round-trip failed for {len(bad)} qids: {bad[:5]}")
     summary = {"gold_pack_status": dict(status_counts), "unmatched_or_exhausted": unmatched}
@@ -132,7 +139,7 @@ def main() -> None:
     b.add_argument("--arch", required=True)
     b.add_argument("--qids", required=True, type=Path)
     b.add_argument("--set-name", required=True)
-    b.add_argument("--mode", default="method", choices=["method", "oracle", *NOISE_CHARS])
+    b.add_argument("--mode", default="method", choices=["method", "oracle", "sweep3", *NOISE_CHARS])
     b.add_argument("--history")
     b.add_argument("--limit", type=int)
     args = ap.parse_args()
