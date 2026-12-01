@@ -1,0 +1,22 @@
+{
+  "gold_pack_status": {
+    "ALL": 29,
+    "PARTIAL": 1
+  },
+  "unmatched_or_exhausted": [
+    "ba61f0b9",
+    "gpt4_468eb063",
+    "gpt4_9a159967",
+    "3a704032",
+    "gpt4_21adecb5",
+    "5d3d2817",
+    "a3838d2b",
+    "gpt4_a56e767c",
+    "c18a7dc8",
+    "d6233ab6"
+  ],
+  "token_ratio_min_max": [
+    0.964,
+    1.327
+  ]
+}

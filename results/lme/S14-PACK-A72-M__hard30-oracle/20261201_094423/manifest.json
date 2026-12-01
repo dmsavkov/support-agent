@@ -1,0 +1,12 @@
+{
+  "arch": "S14-PACK-A72-M",
+  "set": "hard30",
+  "setting": "m",
+  "mode": "pack-only",
+  "pack_mode": "oracle",
+  "real_calls": 0,
+  "llm_calls": 0,
+  "n": 30,
+  "prompts_sha256": "ff816b9d13bc2a59e11b7160cc294c697ee482ad0efc768f8f286c2a253f5b66",
+  "ts": "20261201_094423"
+}
