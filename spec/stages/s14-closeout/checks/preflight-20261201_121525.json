@@ -1,0 +1,13 @@
+{
+  "usable": 470,
+  "attempts": 579,
+  "attempts_429": 108,
+  "spent": 617,
+  "remote_used": 617,
+  "step": "R2-NEM-hard30_oracle_A72",
+  "estimate": 64,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 283,
+  "ts": "2026-12-01T12:15:25.683160+00:00"
+}
