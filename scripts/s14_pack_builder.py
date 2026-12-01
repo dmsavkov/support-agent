@@ -105,6 +105,12 @@ def build(arch: str, qid_file: Path, set_name: str, mode: str, history: str | No
     suffix = "" if mode == "method" else f"-{mode}"
     out = ROOT / "results/lme" / f"S14-PACK-{arch.removeprefix('S14-PACK-')}__{set_name}{suffix}" / ts
     write_pack_run(out, packs, arch=arch, set_name=set_name, setting=setting, mode=mode)
+    # Round trip: every row must load back from prompts.md with the memory text it was built from. Distractor sessions can
+    # carry `## <word>` headings that used to cut a row (audit S3 #1); this catches any such regression at build time.
+    loaded = load_memories(out, {p.qid for p, _, _ in packs})
+    bad = [p.qid for p, v, _ in packs if loaded.get(p.qid) != (v["memory_text"] if v else p.memory_text)]
+    if bad:
+        raise SystemExit(f"pack round-trip failed for {len(bad)} qids: {bad[:5]}")
     summary = {"gold_pack_status": dict(status_counts), "unmatched_or_exhausted": unmatched}
     if ratios:
         summary["token_ratio_min_max"] = [min(ratios), max(ratios)]
