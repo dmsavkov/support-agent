@@ -287,3 +287,17 @@
 {"ts": "2026-12-01T12:19:57.444809+00:00", "arm": "S14-NEM-CUR", "qid": "29f2956b", "attempts": 2, "attempts_429": 0, "usable": 2}
 {"ts": "2026-12-01T12:20:15.896716+00:00", "arm": "S14-NEM-CUR", "qid": "6d550036", "attempts": 2, "attempts_429": 0, "usable": 2}
 {"ts": "2026-12-01T12:20:25.235983+00:00", "arm": "S14-ERN-CUR", "qid": "6d550036", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:20:32.564263+00:00", "arm": "S14-ERN-CUR", "qid": "0bc8ad93", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:20:43.714997+00:00", "arm": "S14-ERN-CUR", "qid": "184da446", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:23:06.662444+00:00", "arm": "S14-ERN-CUR", "qid": "21436231", "attempts": 4, "attempts_429": 2, "usable": 2}
+{"ts": "2026-12-01T12:23:15.634797+00:00", "arm": "S14-ERN-CUR", "qid": "2ce6a0f2", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:23:26.534528+00:00", "arm": "S14-ERN-CUR", "qid": "38146c39", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:23:39.592641+00:00", "arm": "S14-ERN-CUR", "qid": "41275add", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:27:07.833088+00:00", "arm": "S14-ERN-CUR", "qid": "4adc0475", "attempts": 5, "attempts_429": 3, "usable": 2}
+{"ts": "2026-12-01T12:27:17.416541+00:00", "arm": "S14-ERN-CUR", "qid": "4fd1909e", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:27:27.605548+00:00", "arm": "S14-ERN-CUR", "qid": "50635ada", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:27:39.566244+00:00", "arm": "S14-ERN-CUR", "qid": "6d550036", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:31:08.130861+00:00", "arm": "S14-ERN-CUR", "qid": "8c18457d", "attempts": 5, "attempts_429": 3, "usable": 2}
+{"ts": "2026-12-01T12:31:17.393846+00:00", "arm": "S14-ERN-CUR", "qid": "8ebdbe50", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:31:28.206863+00:00", "arm": "S14-ERN-CUR", "qid": "91b15a6e", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:31:38.002310+00:00", "arm": "S14-ERN-CUR", "qid": "9aaed6a3", "attempts": 2, "attempts_429": 0, "usable": 2}

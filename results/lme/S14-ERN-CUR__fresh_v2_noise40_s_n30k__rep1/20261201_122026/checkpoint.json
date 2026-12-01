@@ -1,0 +1,21 @@
+{
+ "arm": "S14-ERN-CUR",
+ "run_id": "S14-ERN-CUR__fresh_v2_noise40_s_n30k__rep1",
+ "completed_qids": [
+  "0bc8ad93",
+  "184da446",
+  "21436231",
+  "2ce6a0f2",
+  "38146c39",
+  "41275add",
+  "4adc0475",
+  "4fd1909e",
+  "50635ada",
+  "6d550036",
+  "8c18457d",
+  "8ebdbe50",
+  "91b15a6e",
+  "9aaed6a3"
+ ],
+ "next_qid": "9ea5eabc"
+}
