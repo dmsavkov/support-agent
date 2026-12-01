@@ -1,0 +1,13 @@
+{
+ "arm": "S14-ERN-CUR",
+ "run_id": "S14-ERN-CUR__hard30_oracle_A72__rep1",
+ "completed_qids": [
+  "67e0d0f2",
+  "ba61f0b9",
+  "eace081b",
+  "gpt4_7de946e7",
+  "gpt4_65aabe59",
+  "gpt4_1e4a8aeb"
+ ],
+ "next_qid": "71017276"
+}

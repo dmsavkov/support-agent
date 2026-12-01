@@ -1,0 +1,21 @@
+{
+  "arch": "S14-ERN-CUR",
+  "model_label": "ERN",
+  "set": "hard30_oracle_A72",
+  "set_status": "diagnostic",
+  "replicate": 1,
+  "pack_prompts_sha256": "ff816b9d13bc2a59e11b7160cc294c697ee482ad0efc768f8f286c2a253f5b66",
+  "prompt": "direct",
+  "reasoning": false,
+  "qids_sha256": "d91a32ba0d0aac957fa59ba8add10a5d5e32a67f68fd678c249886b7371537c7",
+  "status": "running",
+  "mode": "real",
+  "tag": "s14",
+  "sessions": [
+    {
+      "git_sha": "22546103a3c7223443ed9e660b532c9a67579df2",
+      "ts": "20261201_114319",
+      "start": "2026-12-01T11:43:19.587832+00:00"
+    }
+  ]
+}
