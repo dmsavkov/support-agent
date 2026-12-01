@@ -1,0 +1,13 @@
+{
+  "usable": 0,
+  "attempts": 0,
+  "attempts_429": 0,
+  "spent": 0,
+  "remote_used": 0,
+  "step": "S2-NEM-fresh_v2_s_A72",
+  "estimate": 64,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 900,
+  "ts": "2026-12-01T09:37:25.970467+00:00"
+}
