@@ -1,0 +1,12 @@
+{
+  "arch": "S14-PACK-A72-M",
+  "set": "fresh_v2_noise40_m",
+  "setting": "m",
+  "mode": "pack-only",
+  "pack_mode": "noise100k",
+  "real_calls": 0,
+  "llm_calls": 0,
+  "n": 20,
+  "prompts_sha256": "0c5b4d4232f8131b6769ab6642e47ab3c65ef18b432b605e9438810d2c1cefd1",
+  "ts": "20261201_093941"
+}
