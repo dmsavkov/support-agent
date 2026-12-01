@@ -1,0 +1,21 @@
+{
+  "arch": "S14-ERN-CUR",
+  "model_label": "ERN",
+  "set": "union61_A75",
+  "set_status": "diagnostic",
+  "replicate": 1,
+  "pack_prompts_sha256": "b1fab7749444e1a13c2a79b478d778023abef1edc3e9cd5f28e222c2d30a85cf",
+  "prompt": "direct",
+  "reasoning": false,
+  "qids_sha256": "7f0297edeca6b928283e0a62fb98d1253a67f2984f99af039a6f53cf6609c6d9",
+  "status": "running",
+  "mode": "real",
+  "tag": "s14",
+  "sessions": [
+    {
+      "git_sha": "64907ba6c880947ea3233850ef29c6fafbf9c572",
+      "ts": "20261201_105109",
+      "start": "2026-12-01T10:51:09.906052+00:00"
+    }
+  ]
+}
