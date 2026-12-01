@@ -301,3 +301,9 @@
 {"ts": "2026-12-01T12:31:17.393846+00:00", "arm": "S14-ERN-CUR", "qid": "8ebdbe50", "attempts": 2, "attempts_429": 0, "usable": 2}
 {"ts": "2026-12-01T12:31:28.206863+00:00", "arm": "S14-ERN-CUR", "qid": "91b15a6e", "attempts": 2, "attempts_429": 0, "usable": 2}
 {"ts": "2026-12-01T12:31:38.002310+00:00", "arm": "S14-ERN-CUR", "qid": "9aaed6a3", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:35:06.386543+00:00", "arm": "S14-ERN-CUR", "qid": "9ea5eabc", "attempts": 5, "attempts_429": 3, "usable": 2}
+{"ts": "2026-12-01T12:35:16.678656+00:00", "arm": "S14-ERN-CUR", "qid": "fca762bc", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:35:28.659575+00:00", "arm": "S14-ERN-CUR", "qid": "gpt4_0b2f1d21", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:35:38.338321+00:00", "arm": "S14-ERN-CUR", "qid": "gpt4_5438fa52", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:35:48.064925+00:00", "arm": "S14-ERN-CUR", "qid": "gpt4_d6585ce8", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:38:10.426552+00:00", "arm": "S14-ERN-CUR", "qid": "gpt4_e414231e", "attempts": 4, "attempts_429": 2, "usable": 2}
