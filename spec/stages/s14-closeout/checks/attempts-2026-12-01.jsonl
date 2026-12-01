@@ -286,3 +286,4 @@
 {"ts": "2026-12-01T12:19:48.842537+00:00", "arm": "S14-NEM-CUR", "qid": "18bc8abd", "attempts": 2, "attempts_429": 0, "usable": 2}
 {"ts": "2026-12-01T12:19:57.444809+00:00", "arm": "S14-NEM-CUR", "qid": "29f2956b", "attempts": 2, "attempts_429": 0, "usable": 2}
 {"ts": "2026-12-01T12:20:15.896716+00:00", "arm": "S14-NEM-CUR", "qid": "6d550036", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-01T12:20:25.235983+00:00", "arm": "S14-ERN-CUR", "qid": "6d550036", "attempts": 2, "attempts_429": 0, "usable": 2}
