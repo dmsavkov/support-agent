@@ -201,3 +201,23 @@ Legend: `pending`, `done: confirmed / directional / refuted`, `PAUSED (ERN)`, `d
 Reading: on A72-M most of the Q3 gain is a depth effect (Q0+3 gives the same ALL +7). On A75-M, where the pack is already deeper, the control gives +0 and Q3 gives ALL +3, so the sweep itself adds evidence there. Q1 lowers ALL (rule fallback rate 0.33). Q7 is not exercised (its window parser fires on 1 of 61 questions). Only Q3 goes to the reader: `checks/arm-Q3.md`, driver `/tmp/q3d3.sh` (waits for X1DONE; estimate 112). Q2, Q4/Q5, Q6, Q8 are not implemented.
 
 Pack fix: the pack-builder round-trip check now compares modulo line endings, because some raw session text contains CRLF and `prompts.md` is re-read with universal newlines (affects the saved A75-M method pack for one qid as well; the reader sees LF in every replayed pack).
+
+## 2026-12-01 (UTC) - audit-experiment-results p1b r1 (S2, R2, S3-ERN): disposition
+
+Report saved verbatim: `audits/2026-12-01-audit-experiment-results-p1b-r1.md` (verdict NOT TRUSTWORTHY as labelled; run data and arithmetic hold). Each issue was re-checked by a script on the raw `predictions.jsonl` (0 calls). The supersession below is a reporting and labelling change; it does not alter `brief.md` or the frozen decision rule for fresh_v2 headline claims.
+
+| # | Sev | Verdict | Evidence from my re-check | Action |
+|---|---|---|---|---|
+| 1 | BLOCKING | **CONFIRMED** | ALL-gold rows have the same sessions in method and oracle packs; the prompt text is byte-identical on 19/29 (S), 11/23 (A72-M), 11/24 (A75-M) rows and differs only by session order on the rest. ERN oracle-vs-method flips on ALL-gold rows 12/76; rep1-vs-rep2 flips 6/76 | S2 report now shows "all rows" as the oracle-headroom reading and relabels ALL-gold as an ordering/noise control; the earlier "consistent with F1 (reader near ceiling)" sentence is withdrawn |
+| 2 | BLOCKING | **CONFIRMED (partly)** | The exact bound conditions on the discordant count (0 discordant pairs gives bound 0). A joint Jeffreys bound keeps NEM ALL-gold cells under the floor (0.97 and 0.39 vs 1.89 and 1.97) but pushes NEM S all-rows and the M all-rows cells above it (2.35, 4.62, 3.33 vs 2.87) | `saturation_cell` now also reports `net_upper90_joint` and says "no gain observed" only if both bounds are under the floor; the word "saturated" is dropped from S2 labels (`tests/test_s14_stats.py`) |
+| 3 | BLOCKING | **CONFIRMED, then resolved** | Pack identity is not in doubt: `prompt_sha256` is identical for all 61 (A72) and all 60 (A75) NEM S13 rows vs the ERN S14 rows. ERN-NEM paired by qid: A72 +7 (8/1, p 0.039), A75 +6 (9/3, p 0.146); still cross-session, selected on Nemotron failures, no S14 NEM rerun | R2 row restated as a paired, cross-session, selection-biased diagnostic; "A75-A72 = 0 under NEM" is not used |
+| 4 | MAJOR | **CONFIRMED (partly)** | hard30 oracle fails: ERN 10, NEM 11, 8 shared (union 13), so the failures overlap strongly, but no non-oracle ERN control and no R5 labels exist | "not reader-limited" is withdrawn; reported as "20/30 and 19/30, 8 failures shared, R5 pending" |
+| 5 | MAJOR | **CONFIRMED** | ERN oracle vs rep2 all rows: S +2 (5/3), A72-M +5 (5/0, p 0.06), A75-M +10 (11/1, p 0.006) | S2 report now prints both ERN replicates |
+| 6 | MAJOR | **CONFIRMED** | `abstain_long` is true on 0 of 831 S14 rows; 21 answers read as refusals ("do not state", "not recorded") but are not `abstained` | `s14_summarize.py` adds a `refusal_like_not_abstained` column (reporting only; scoring unchanged) |
+| 7 | MAJOR | **CONFIRMED** | ledger had no S14 run; S2 and S3 had no STD tables; R2 `wall_s` was null | ledger regenerated (741 manifests, 38 S14 matches); `checks/std-phase1b.{md,json}` covers S2, S3 and R2 arms with set names and wall_s; superseding EXPERIMENTS rows appended; the Pareto view is still open (Phase 6) |
+| 8 | MINOR | **CONFIRMED** | NEM S3 30k arm exists (14/20, 38 calls) and is reported by the NEM S3 report, not before | none |
+| 9 | MINOR | **CONFIRMED** | the `p < 0.10 at +3` clause of the Q3 rule cannot hold at n=61 | `arm-Q3.md` rule changed to net >= +6 rows only, with a rerun of the ERN A75 baseline if net lies in +3..+8 |
+
+Open questions for the user (neither blocks anything queued): (1) F1 reads "oracle-at-same-k" as all-rows headroom unless the user wants the ALL-gold subset tested by a different design; (2) the frozen S3 rule can say "length does not hurt" only if net and upper90 are both <= 3.2 at n=39, which needs about 3 or fewer discordant pairs, so for ERN that label is effectively unreachable; "no harm shown (underpowered)" is the likely S3 outcome whichever way the data fall.
+
+Next: audit round r2 after the Day 3 NEM S3 results arrive, covering the fixes above.

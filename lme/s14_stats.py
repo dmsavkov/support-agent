@@ -6,6 +6,7 @@ All functions are pure so tests can pin them. Changing a rule after the first sc
 from __future__ import annotations
 
 import math
+import random
 from typing import Iterable, Mapping
 
 from loguru import logger
@@ -105,10 +106,27 @@ def upper_bound_p(wins: int, d: int, conf: float = 0.90) -> float:
     return hi
 
 
+def joint_net_upper(wins: int, losses: int, n: int, conf: float = 0.90, draws: int = 20000) -> float:
+    """90th percentile of the posterior of n*(P(win)-P(loss)) under a Jeffreys Dirichlet(1/2,1/2,1/2) prior on (win, loss, tie).
+
+    Unlike `upper_bound_p` this does not treat the number of discordant pairs d as fixed: with 0 observed disagreements the
+    bound is still positive (audit p1b #2). Seeded, so the report is reproducible.
+    """
+    rng = random.Random(20261201)
+    ties = n - wins - losses
+    xs = []
+    for _ in range(draws):
+        g = [rng.gammavariate(c + 0.5, 1.0) for c in (wins, losses, ties)]
+        xs.append(n * (g[0] - g[1]) / sum(g))
+    xs.sort()
+    return xs[int(conf * draws)]
+
+
 def saturation_cell(oracle: Mapping[str, bool], method: Mapping[str, bool], method_has_all_gold: Mapping[str, bool]) -> dict:
     """Is the reader saturated on this cell? (plan.md section 6, SC-4)
 
-    saturated: exact 90% upper bound of (oracle - method) net <= floor(n).
+    saturated: exact 90% upper bound of (oracle - method) net <= floor(n) AND the joint bound `joint_net_upper` <= floor(n)
+    (audit p1b #2: the exact bound alone conditions on the observed number of discordant pairs).
     ceiling_limited: even a perfect gain on the rows whose method pack lacks ALL gold cannot exceed floor(n),
     so 'not different' says nothing about reader saturation.
     """
@@ -117,6 +135,7 @@ def saturation_cell(oracle: Mapping[str, bool], method: Mapping[str, bool], meth
     d = pr["wins"] + pr["losses"]
     p_up = upper_bound_p(pr["wins"], d)
     net_upper = d * (2 * p_up - 1) if d else 0.0
+    joint = joint_net_upper(pr["wins"], pr["losses"], n) if n else 0.0
     ids = set(oracle) & set(method)
     ceiling_rows = sum(1 for q in ids if not method_has_all_gold.get(q, False))
     fl = floor_n(n)
@@ -126,8 +145,9 @@ def saturation_cell(oracle: Mapping[str, bool], method: Mapping[str, bool], meth
         "losses": pr["losses"],
         "net": pr["net"],
         "net_upper90": round(net_upper, 3),
+        "net_upper90_joint": round(joint, 3),
         "floor": round(fl, 3),
         "ceiling_rows": ceiling_rows,
-        "saturated": net_upper <= fl,
+        "saturated": net_upper <= fl and joint <= fl,
         "ceiling_limited": ceiling_rows <= fl,
     }

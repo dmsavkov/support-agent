@@ -61,3 +61,15 @@ def test_saturation_needs_ceiling():
     none_gold = {q: False for q in oracle}
     cell2 = saturation_cell(oracle, gappy, none_gold)
     assert not cell2["ceiling_limited"]
+
+
+def test_joint_bound_is_positive_with_zero_discordant_pairs():
+    from lme.s14_stats import joint_net_upper, saturation_cell
+
+    assert 0.5 < joint_net_upper(0, 0, 23) < 3.0
+    # with 0 disagreements the conditional bound is 0, so only the joint bound can refuse "saturated" (audit p1b #2)
+    ids = [f"q{i}" for i in range(23)]
+    same = {q: True for q in ids}
+    cell = saturation_cell(same, same, {q: True for q in ids})
+    assert cell["net_upper90"] == 0 and cell["net_upper90_joint"] > 0
+    assert cell["saturated"] is (cell["net_upper90_joint"] <= cell["floor"])

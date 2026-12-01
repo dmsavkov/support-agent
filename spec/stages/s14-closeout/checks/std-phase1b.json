@@ -1,0 +1,894 @@
+[
+  {
+    "arm": "S14-ERN-CUR",
+    "model_label": "ERN",
+    "set": "fresh_v2_m_A72_oracle",
+    "run": "results/lme/S14-ERN-CUR__fresh_v2_m_A72_oracle__rep1/20261130_184921",
+    "STD-ACC": {
+      "n": 35,
+      "excluded_reasoning_fallback": 0,
+      "correct": 28,
+      "wrong": 7,
+      "over_abs": 1,
+      "refusal_like_not_abstained": 1,
+      "over_ans_on_abs": 1,
+      "abs_correct": 3,
+      "abs_n": 3,
+      "gold_pack_status": {
+        "ALL": 33,
+        "PARTIAL": 2
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "26/33",
+        "PARTIAL": "2/2"
+      },
+      "per_type": {
+        "knowledge-update": "4/5",
+        "multi-session": "7/9",
+        "single-session-assistant": "4/4",
+        "single-session-preference": "0/2",
+        "single-session-user": "6/6",
+        "temporal-reasoning": "7/9"
+      },
+      "median_answer_to_gold_len": 1.08,
+      "answers_over_3x_gold": 11
+    },
+    "STD-COST": {
+      "usable_calls": 67,
+      "attempts_429": 20,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.91,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 14266.2,
+      "tokens_out_per_q": 48.6,
+      "reasoning_tokens_reported": 67,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 14445,
+      "latency_ms_p50": 1125.5,
+      "latency_ms_p95": 2982.2,
+      "wall_s": 1665.3,
+      "finish_reason": {
+        "stop": 67
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-ERN-CUR",
+    "model_label": "ERN",
+    "set": "fresh_v2_m_A75_oracle",
+    "run": "results/lme/S14-ERN-CUR__fresh_v2_m_A75_oracle__rep1/20261130_191707",
+    "STD-ACC": {
+      "n": 35,
+      "excluded_reasoning_fallback": 0,
+      "correct": 28,
+      "wrong": 7,
+      "over_abs": 0,
+      "refusal_like_not_abstained": 2,
+      "over_ans_on_abs": 1,
+      "abs_correct": 3,
+      "abs_n": 3,
+      "gold_pack_status": {
+        "ALL": 33,
+        "PARTIAL": 2
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "26/33",
+        "PARTIAL": "2/2"
+      },
+      "per_type": {
+        "knowledge-update": "5/5",
+        "multi-session": "6/9",
+        "single-session-assistant": "4/4",
+        "single-session-preference": "1/2",
+        "single-session-user": "6/6",
+        "temporal-reasoning": "6/9"
+      },
+      "median_answer_to_gold_len": 1.42,
+      "answers_over_3x_gold": 12
+    },
+    "STD-COST": {
+      "usable_calls": 68,
+      "attempts_429": 15,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.94,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 27224.0,
+      "tokens_out_per_q": 34.1,
+      "reasoning_tokens_reported": 68,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 27143,
+      "latency_ms_p50": 1193.2,
+      "latency_ms_p95": 1741.4,
+      "wall_s": 1298.8,
+      "finish_reason": {
+        "stop": 68
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-ERN-CUR",
+    "model_label": "ERN",
+    "set": "fresh_v2_s_A72_oracle",
+    "run": "results/lme/S14-ERN-CUR__fresh_v2_s_A72_oracle__rep1/20261130_182419",
+    "STD-ACC": {
+      "n": 35,
+      "excluded_reasoning_fallback": 0,
+      "correct": 27,
+      "wrong": 8,
+      "over_abs": 0,
+      "refusal_like_not_abstained": 0,
+      "over_ans_on_abs": 1,
+      "abs_correct": 1,
+      "abs_n": 2,
+      "gold_pack_status": {
+        "ALL": 34,
+        "PARTIAL": 1
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "26/34",
+        "PARTIAL": "1/1"
+      },
+      "per_type": {
+        "knowledge-update": "5/6",
+        "multi-session": "7/8",
+        "single-session-assistant": "4/4",
+        "single-session-preference": "1/2",
+        "single-session-user": "5/5",
+        "temporal-reasoning": "5/10"
+      },
+      "median_answer_to_gold_len": 1.01,
+      "answers_over_3x_gold": 10
+    },
+    "STD-COST": {
+      "usable_calls": 69,
+      "attempts_429": 18,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.97,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 14700.3,
+      "tokens_out_per_q": 32.8,
+      "reasoning_tokens_reported": 69,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 14480,
+      "latency_ms_p50": 1000.5,
+      "latency_ms_p95": 2203.0,
+      "wall_s": 1501.1,
+      "finish_reason": {
+        "stop": 69
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-NEM-CUR",
+    "model_label": "NEM",
+    "set": "fresh_v2_m_A72_oracle",
+    "run": "results/lme/S14-NEM-CUR__fresh_v2_m_A72_oracle__rep1/20261201_094300",
+    "STD-ACC": {
+      "n": 35,
+      "excluded_reasoning_fallback": 0,
+      "correct": 17,
+      "wrong": 18,
+      "over_abs": 7,
+      "refusal_like_not_abstained": 0,
+      "over_ans_on_abs": 2,
+      "abs_correct": 1,
+      "abs_n": 3,
+      "gold_pack_status": {
+        "ALL": 33,
+        "PARTIAL": 2
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "16/33",
+        "PARTIAL": "1/2"
+      },
+      "per_type": {
+        "knowledge-update": "2/5",
+        "multi-session": "2/9",
+        "single-session-assistant": "4/4",
+        "single-session-preference": "0/2",
+        "single-session-user": "4/6",
+        "temporal-reasoning": "5/9"
+      },
+      "median_answer_to_gold_len": 1.0,
+      "answers_over_3x_gold": 6
+    },
+    "STD-COST": {
+      "usable_calls": 62,
+      "attempts_429": 0,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.77,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 14846.1,
+      "tokens_out_per_q": 30.0,
+      "reasoning_tokens_reported": 62,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 15216,
+      "latency_ms_p50": 1218.5,
+      "latency_ms_p95": 1874.4,
+      "wall_s": 289.2,
+      "finish_reason": {
+        "stop": 62
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-NEM-CUR",
+    "model_label": "NEM",
+    "set": "fresh_v2_m_A75_oracle",
+    "run": "results/lme/S14-NEM-CUR__fresh_v2_m_A75_oracle__rep1/20261201_094750",
+    "STD-ACC": {
+      "n": 35,
+      "excluded_reasoning_fallback": 0,
+      "correct": 16,
+      "wrong": 19,
+      "over_abs": 7,
+      "refusal_like_not_abstained": 0,
+      "over_ans_on_abs": 2,
+      "abs_correct": 1,
+      "abs_n": 3,
+      "gold_pack_status": {
+        "ALL": 33,
+        "PARTIAL": 2
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "15/33",
+        "PARTIAL": "1/2"
+      },
+      "per_type": {
+        "knowledge-update": "3/5",
+        "multi-session": "1/9",
+        "single-session-assistant": "4/4",
+        "single-session-preference": "0/2",
+        "single-session-user": "4/6",
+        "temporal-reasoning": "4/9"
+      },
+      "median_answer_to_gold_len": 1.0,
+      "answers_over_3x_gold": 6
+    },
+    "STD-COST": {
+      "usable_calls": 62,
+      "attempts_429": 0,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.77,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 28308.5,
+      "tokens_out_per_q": 29.9,
+      "reasoning_tokens_reported": 62,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 28317,
+      "latency_ms_p50": 1649.2,
+      "latency_ms_p95": 3539.8,
+      "wall_s": 338.7,
+      "finish_reason": {
+        "stop": 62
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-NEM-CUR",
+    "model_label": "NEM",
+    "set": "fresh_v2_s_A72_oracle",
+    "run": "results/lme/S14-NEM-CUR__fresh_v2_s_A72_oracle__rep1/20261201_093727",
+    "STD-ACC": {
+      "n": 35,
+      "excluded_reasoning_fallback": 0,
+      "correct": 20,
+      "wrong": 15,
+      "over_abs": 4,
+      "refusal_like_not_abstained": 0,
+      "over_ans_on_abs": 1,
+      "abs_correct": 1,
+      "abs_n": 2,
+      "gold_pack_status": {
+        "ALL": 34,
+        "PARTIAL": 1
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "19/34",
+        "PARTIAL": "1/1"
+      },
+      "per_type": {
+        "knowledge-update": "3/6",
+        "multi-session": "4/8",
+        "single-session-assistant": "4/4",
+        "single-session-preference": "0/2",
+        "single-session-user": "5/5",
+        "temporal-reasoning": "4/10"
+      },
+      "median_answer_to_gold_len": 1.0,
+      "answers_over_3x_gold": 8
+    },
+    "STD-COST": {
+      "usable_calls": 65,
+      "attempts_429": 0,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.86,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 15296.9,
+      "tokens_out_per_q": 28.4,
+      "reasoning_tokens_reported": 65,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 14968,
+      "latency_ms_p50": 1238.2,
+      "latency_ms_p95": 6038.7,
+      "wall_s": 330.5,
+      "finish_reason": {
+        "stop": 65
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-ERN-CUR",
+    "model_label": "ERN",
+    "set": "fresh_v2_noise40_m_n100k",
+    "run": "results/lme/S14-ERN-CUR__fresh_v2_noise40_m_n100k__rep1/20261201_124928",
+    "STD-ACC": {
+      "n": 20,
+      "excluded_reasoning_fallback": 0,
+      "correct": 14,
+      "wrong": 6,
+      "over_abs": 0,
+      "refusal_like_not_abstained": 1,
+      "over_ans_on_abs": 0,
+      "abs_correct": 1,
+      "abs_n": 1,
+      "gold_pack_status": {
+        "ALL": 20
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "14/20"
+      },
+      "per_type": {
+        "knowledge-update": "3/3",
+        "multi-session": "4/5",
+        "single-session-assistant": "2/2",
+        "single-session-preference": "0/1",
+        "single-session-user": "4/4",
+        "temporal-reasoning": "1/5"
+      },
+      "median_answer_to_gold_len": 1.39,
+      "answers_over_3x_gold": 6
+    },
+    "STD-COST": {
+      "usable_calls": 39,
+      "attempts_429": 10,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.95,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 101189.4,
+      "tokens_out_per_q": 42.1,
+      "reasoning_tokens_reported": 39,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 101834.5,
+      "latency_ms_p50": 2746.9,
+      "latency_ms_p95": 14027.0,
+      "wall_s": 973.6,
+      "finish_reason": {
+        "stop": 39
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-ERN-CUR",
+    "model_label": "ERN",
+    "set": "fresh_v2_noise40_m_n30k",
+    "run": "results/lme/S14-ERN-CUR__fresh_v2_noise40_m_n30k__rep1/20261201_123811",
+    "STD-ACC": {
+      "n": 20,
+      "excluded_reasoning_fallback": 0,
+      "correct": 14,
+      "wrong": 6,
+      "over_abs": 0,
+      "refusal_like_not_abstained": 1,
+      "over_ans_on_abs": 1,
+      "abs_correct": 0,
+      "abs_n": 1,
+      "gold_pack_status": {
+        "ALL": 20
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "14/20"
+      },
+      "per_type": {
+        "knowledge-update": "2/3",
+        "multi-session": "4/5",
+        "single-session-assistant": "2/2",
+        "single-session-preference": "0/1",
+        "single-session-user": "4/4",
+        "temporal-reasoning": "2/5"
+      },
+      "median_answer_to_gold_len": 1.1,
+      "answers_over_3x_gold": 6
+    },
+    "STD-COST": {
+      "usable_calls": 40,
+      "attempts_429": 7,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 1.0,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 41804.0,
+      "tokens_out_per_q": 41.4,
+      "reasoning_tokens_reported": 40,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 41653.5,
+      "latency_ms_p50": 1657.2,
+      "latency_ms_p95": 3871.6,
+      "wall_s": 676.2,
+      "finish_reason": {
+        "stop": 40
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-ERN-CUR",
+    "model_label": "ERN",
+    "set": "fresh_v2_noise40_s_n100k",
+    "run": "results/lme/S14-ERN-CUR__fresh_v2_noise40_s_n100k__rep1/20261201_130543",
+    "STD-ACC": {
+      "n": 20,
+      "excluded_reasoning_fallback": 0,
+      "correct": 15,
+      "wrong": 5,
+      "over_abs": 0,
+      "refusal_like_not_abstained": 2,
+      "over_ans_on_abs": 0,
+      "abs_correct": 0,
+      "abs_n": 0,
+      "gold_pack_status": {
+        "ALL": 20
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "15/20"
+      },
+      "per_type": {
+        "knowledge-update": "2/3",
+        "multi-session": "4/5",
+        "single-session-assistant": "2/2",
+        "single-session-preference": "0/1",
+        "single-session-user": "3/3",
+        "temporal-reasoning": "4/6"
+      },
+      "median_answer_to_gold_len": 2.21,
+      "answers_over_3x_gold": 8
+    },
+    "STD-COST": {
+      "usable_calls": 40,
+      "attempts_429": 14,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 1.0,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 99719.4,
+      "tokens_out_per_q": 40.8,
+      "reasoning_tokens_reported": 40,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 100031.5,
+      "latency_ms_p50": 3089.0,
+      "latency_ms_p95": 13074.8,
+      "wall_s": 1240.4,
+      "finish_reason": {
+        "stop": 40
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-ERN-CUR",
+    "model_label": "ERN",
+    "set": "fresh_v2_noise40_s_n30k",
+    "run": "results/lme/S14-ERN-CUR__fresh_v2_noise40_s_n30k__rep1/20261201_122026",
+    "STD-ACC": {
+      "n": 20,
+      "excluded_reasoning_fallback": 0,
+      "correct": 15,
+      "wrong": 5,
+      "over_abs": 0,
+      "refusal_like_not_abstained": 2,
+      "over_ans_on_abs": 0,
+      "abs_correct": 0,
+      "abs_n": 0,
+      "gold_pack_status": {
+        "ALL": 20
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "15/20"
+      },
+      "per_type": {
+        "knowledge-update": "2/3",
+        "multi-session": "3/5",
+        "single-session-assistant": "2/2",
+        "single-session-preference": "1/1",
+        "single-session-user": "3/3",
+        "temporal-reasoning": "4/6"
+      },
+      "median_answer_to_gold_len": 2.36,
+      "answers_over_3x_gold": 7
+    },
+    "STD-COST": {
+      "usable_calls": 40,
+      "attempts_429": 13,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 1.0,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 41027.9,
+      "tokens_out_per_q": 43.4,
+      "reasoning_tokens_reported": 40,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 40655.5,
+      "latency_ms_p50": 1693.8,
+      "latency_ms_p95": 3069.3,
+      "wall_s": 1064.2,
+      "finish_reason": {
+        "stop": 40
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-NEM-CUR",
+    "model_label": "NEM",
+    "set": "fresh_v2_noise40_s_n30k",
+    "run": "results/lme/S14-NEM-CUR__fresh_v2_noise40_s_n30k__rep1/20261201_132625",
+    "STD-ACC": {
+      "n": 20,
+      "excluded_reasoning_fallback": 0,
+      "correct": 14,
+      "wrong": 6,
+      "over_abs": 2,
+      "refusal_like_not_abstained": 0,
+      "over_ans_on_abs": 0,
+      "abs_correct": 0,
+      "abs_n": 0,
+      "gold_pack_status": {
+        "ALL": 20
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "14/20"
+      },
+      "per_type": {
+        "knowledge-update": "3/3",
+        "multi-session": "3/5",
+        "single-session-assistant": "2/2",
+        "single-session-preference": "0/1",
+        "single-session-user": "3/3",
+        "temporal-reasoning": "3/6"
+      },
+      "median_answer_to_gold_len": 1.0,
+      "answers_over_3x_gold": 3
+    },
+    "STD-COST": {
+      "usable_calls": 38,
+      "attempts_429": 0,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.9,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 42721.1,
+      "tokens_out_per_q": 26.9,
+      "reasoning_tokens_reported": 38,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 42334.0,
+      "latency_ms_p50": 1880.4,
+      "latency_ms_p95": 4772.3,
+      "wall_s": 202.3,
+      "finish_reason": {
+        "stop": 38
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-ERN-CUR",
+    "model_label": "ERN",
+    "set": "union61_A72",
+    "run": "results/lme/S14-ERN-CUR__union61_A72__rep1/20261201_095337",
+    "STD-ACC": {
+      "n": 61,
+      "excluded_reasoning_fallback": 0,
+      "correct": 38,
+      "wrong": 23,
+      "over_abs": 6,
+      "refusal_like_not_abstained": 1,
+      "over_ans_on_abs": 3,
+      "abs_correct": 7,
+      "abs_n": 9,
+      "gold_pack_status": {
+        "ALL": 37,
+        "ABSENT": 11,
+        "PARTIAL": 13
+      },
+      "correct_by_gold_pack_status": {
+        "ABSENT": "2/11",
+        "ALL": "31/37",
+        "PARTIAL": "5/13"
+      },
+      "per_type": {
+        "knowledge-update": "11/12",
+        "multi-session": "10/18",
+        "single-session-assistant": "3/3",
+        "single-session-preference": "0/4",
+        "single-session-user": "7/8",
+        "temporal-reasoning": "7/16"
+      },
+      "median_answer_to_gold_len": 1.78,
+      "answers_over_3x_gold": 26
+    },
+    "STD-COST": {
+      "usable_calls": 110,
+      "attempts_429": 44,
+      "failed_attempts": 1,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.8,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 14038.6,
+      "tokens_out_per_q": 28.8,
+      "reasoning_tokens_reported": 110,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 14097,
+      "latency_ms_p50": 1250.8,
+      "latency_ms_p95": 2633.2,
+      "wall_s": 3451.1,
+      "finish_reason": {
+        "stop": 110
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-ERN-CUR",
+    "model_label": "ERN",
+    "set": "union61_A75",
+    "run": "results/lme/S14-ERN-CUR__union61_A75__rep1/20261201_105109",
+    "STD-ACC": {
+      "n": 61,
+      "excluded_reasoning_fallback": 0,
+      "correct": 37,
+      "wrong": 24,
+      "over_abs": 5,
+      "refusal_like_not_abstained": 2,
+      "over_ans_on_abs": 4,
+      "abs_correct": 7,
+      "abs_n": 9,
+      "gold_pack_status": {
+        "ALL": 47,
+        "PARTIAL": 8,
+        "ABSENT": 6
+      },
+      "correct_by_gold_pack_status": {
+        "ABSENT": "2/6",
+        "ALL": "34/47",
+        "PARTIAL": "1/8"
+      },
+      "per_type": {
+        "knowledge-update": "10/12",
+        "multi-session": "11/18",
+        "single-session-assistant": "3/3",
+        "single-session-preference": "1/4",
+        "single-session-user": "7/8",
+        "temporal-reasoning": "5/16"
+      },
+      "median_answer_to_gold_len": 1.46,
+      "answers_over_3x_gold": 22
+    },
+    "STD-COST": {
+      "usable_calls": 112,
+      "attempts_429": 39,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.84,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 27509.0,
+      "tokens_out_per_q": 30.7,
+      "reasoning_tokens_reported": 112,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 27789,
+      "latency_ms_p50": 1447.6,
+      "latency_ms_p95": 2540.4,
+      "wall_s": 3128.7,
+      "finish_reason": {
+        "stop": 112
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-ERN-CUR",
+    "model_label": "ERN",
+    "set": "hard30_oracle_A72",
+    "run": "results/lme/S14-ERN-CUR__hard30_oracle_A72__rep1/20261201_114319",
+    "STD-ACC": {
+      "n": 30,
+      "excluded_reasoning_fallback": 0,
+      "correct": 20,
+      "wrong": 10,
+      "over_abs": 1,
+      "refusal_like_not_abstained": 1,
+      "over_ans_on_abs": 1,
+      "abs_correct": 0,
+      "abs_n": 1,
+      "gold_pack_status": {
+        "ALL": 29,
+        "PARTIAL": 1
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "20/29",
+        "PARTIAL": "0/1"
+      },
+      "per_type": {
+        "knowledge-update": "4/5",
+        "multi-session": "6/8",
+        "single-session-preference": "0/2",
+        "single-session-user": "2/2",
+        "temporal-reasoning": "8/13"
+      },
+      "median_answer_to_gold_len": 5.9,
+      "answers_over_3x_gold": 17
+    },
+    "STD-COST": {
+      "usable_calls": 59,
+      "attempts_429": 25,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.97,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 14501.8,
+      "tokens_out_per_q": 30.5,
+      "reasoning_tokens_reported": 59,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 14566.5,
+      "latency_ms_p50": 1278.3,
+      "latency_ms_p95": 2260.6,
+      "wall_s": 1925.9,
+      "finish_reason": {
+        "stop": 59
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-NEM-CUR",
+    "model_label": "NEM",
+    "set": "hard30_oracle_A72",
+    "run": "results/lme/S14-NEM-CUR__hard30_oracle_A72__rep1/20261201_121526",
+    "STD-ACC": {
+      "n": 30,
+      "excluded_reasoning_fallback": 0,
+      "correct": 19,
+      "wrong": 11,
+      "over_abs": 4,
+      "refusal_like_not_abstained": 0,
+      "over_ans_on_abs": 1,
+      "abs_correct": 0,
+      "abs_n": 1,
+      "gold_pack_status": {
+        "ALL": 29,
+        "PARTIAL": 1
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "19/29",
+        "PARTIAL": "0/1"
+      },
+      "per_type": {
+        "knowledge-update": "5/5",
+        "multi-session": "6/8",
+        "single-session-preference": "0/2",
+        "single-session-user": "1/2",
+        "temporal-reasoning": "7/13"
+      },
+      "median_answer_to_gold_len": 1.0,
+      "answers_over_3x_gold": 6
+    },
+    "STD-COST": {
+      "usable_calls": 56,
+      "attempts_429": 0,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.87,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 15066.5,
+      "tokens_out_per_q": 22.0,
+      "reasoning_tokens_reported": 56,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 15182.0,
+      "latency_ms_p50": 1111.6,
+      "latency_ms_p95": 2432.8,
+      "wall_s": 271.1,
+      "finish_reason": {
+        "stop": 56
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  }
+]

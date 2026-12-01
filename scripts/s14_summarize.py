@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import statistics
 import sys
 from collections import Counter, defaultdict
@@ -27,6 +28,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from lme import s14_stats  # noqa: E402
+
+
+# Long-form refusals the rule-based `abstained()` misses ("The records do not state ..."). Reported beside, never used for
+# scoring (audit p1b #6): scoring stays on the judge so that arms remain comparable.
+REFUSAL_LIKE = re.compile(
+    r"do(?:es)? not (?:state|specify|mention|say|include)|don't (?:state|specify)|not recorded|no .{0,40} (?:recorded|mentioned)|not mentioned", re.I
+)
 
 
 def _jsonl(path: Path) -> list[dict]:
@@ -71,6 +79,7 @@ def std_acc(rows: list[dict]) -> dict:
         "correct": len(ok),
         "wrong": len(scored) - len(ok),
         "over_abs": sum(1 for r in plain_wrong if r.get("abstained")),
+        "refusal_like_not_abstained": sum(1 for r in scored if not r.get("abstained") and REFUSAL_LIKE.search(str(r.get("answer") or ""))),
         "over_ans_on_abs": sum(1 for r in abs_rows if not r.get("abstained")),
         "abs_correct": sum(1 for r in abs_rows if r["correct"] is True),
         "abs_n": len(abs_rows),
@@ -122,8 +131,8 @@ ABLATION_KEYS = ("prompt", "reasoning")
 
 
 def summarise(run: dict, baseline: dict | None = None, allow_ablation: bool = False) -> dict:
-    out = {"arm": run["manifest"].get("arch"), "model_label": run["manifest"].get("model_label"), "run": str(run["run"]),
-           "STD-ACC": std_acc(run["rows"]), "STD-COST": std_cost(run["rows"], run["calls"])}
+    out = {"arm": run["manifest"].get("arch"), "model_label": run["manifest"].get("model_label"), "set": run["manifest"].get("set"), "run": str(run["run"]),
+           "STD-ACC": std_acc(run["rows"]), "STD-COST": std_cost(run["rows"], run["calls"], run["manifest"].get("wall_s"))}
     if baseline is not None:
         keys = PAIR_KEYS if allow_ablation else PAIR_KEYS + ABLATION_KEYS
         missing = [k for k in keys for m in (baseline["manifest"], run["manifest"]) if m.get(k) is None]
@@ -144,10 +153,10 @@ def summarise(run: dict, baseline: dict | None = None, allow_ablation: bool = Fa
 
 
 def to_markdown(summaries: list[dict]) -> str:
-    lines = ["| arm | n | correct | OVER-ABS | OVER-ANS(_abs) | tok in/q | tok out/q | calls/q | lat p50 ms | parse fail |", "|---|---|---|---|---|---|---|---|---|---|"]
+    lines = ["| arm | set | n | correct | OVER-ABS | refusal-like | OVER-ANS(_abs) | tok in/q | tok out/q | calls/q | lat p50 ms | parse fail |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for s in summaries:
         a, c = s["STD-ACC"], s["STD-COST"]
-        lines.append(f"| {s['arm']} ({s['model_label']}) | {a['n']} | {a['correct']} | {a['over_abs']} | {a['over_ans_on_abs']} | "
+        lines.append(f"| {s['arm']} ({s['model_label']}) | {s.get('set')} | {a['n']} | {a['correct']} | {a['over_abs']} | {a['refusal_like_not_abstained']} | {a['over_ans_on_abs']} | "
                      f"{c['tokens_in_per_q']} | {c['tokens_out_per_q']} | {round(sum(c['calls_per_q_by_role'].values()), 2)} | "
                      f"{c['latency_ms_p50']} | {c['parse_failure_rate']} |")
     return "\n".join(lines) + "\n"
