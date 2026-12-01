@@ -1,0 +1,12 @@
+{
+ "arm": "S14-ERN-CUR",
+ "run_id": "S14-ERN-CUR__union61_A72__rep1",
+ "completed_qids": [
+  "3d86fd0a",
+  "c8c3f81d",
+  "c5e8278d",
+  "70b3e69b",
+  "4c36ccef"
+ ],
+ "next_qid": "8aef76bc"
+}
