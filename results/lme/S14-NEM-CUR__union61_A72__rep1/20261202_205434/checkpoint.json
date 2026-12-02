@@ -1,0 +1,11 @@
+{
+ "arm": "S14-NEM-CUR",
+ "run_id": "S14-NEM-CUR__union61_A72__rep1",
+ "completed_qids": [
+  "3d86fd0a",
+  "c8c3f81d",
+  "c5e8278d",
+  "70b3e69b"
+ ],
+ "next_qid": "4c36ccef"
+}

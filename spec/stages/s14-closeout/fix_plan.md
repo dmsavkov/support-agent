@@ -277,3 +277,7 @@ NEM CUR on A75-M union61 method pack: **32/61**, 108 usable calls (`S14-NEM-CUR_
 ## 2026-12-02 ~20:48 UTC - NEM Q3 done; R4-low hard30 running
 
 NEM Q3 sweep3: **34/61** vs method baseline **32/61** (net +2; gain/loss in `checks/q3/NEM-Q3-report.md`). Diagnostic only. NEM R4-low on hard30 oracle in flight; post-R4 queue: NEM A72 union61 then NEM R4-low on A75 union61 if Day 3 headroom remains (~273 at R4 start).
+
+## 2026-12-02 ~20:54 UTC - NEM R4-low hard30 done; A72 union61 started
+
+NEM R4-low hard30 oracle: see `checks/r4/NEM-R4-low-hard30.md` (paired vs prior NEM hard30 oracle off). Day 3 remaining ~218 at A72 preflight; NEM CUR A72 union61 running, then optional A75 R4-low.
