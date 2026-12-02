@@ -221,3 +221,16 @@ Report saved verbatim: `audits/2026-12-01-audit-experiment-results-p1b-r1.md` (v
 Open questions for the user (neither blocks anything queued): (1) F1 reads "oracle-at-same-k" as all-rows headroom unless the user wants the ALL-gold subset tested by a different design; (2) the frozen S3 rule can say "length does not hurt" only if net and upper90 are both <= 3.2 at n=39, which needs about 3 or fewer discordant pairs, so for ERN that label is effectively unreachable; "no harm shown (underpowered)" is the likely S3 outcome whichever way the data fall.
 
 Next: audit round r2 after the Day 3 NEM S3 results arrive, covering the fixes above.
+
+## 2026-12-02 (UTC Day 3) - NEM S3 done; X1 extract started
+
+NEM S3 remaining arms finished (drivers `s14-d3`): M 30k 8/20 (37 calls), M 100k (success), S 100k (success). S 30k was already done on Day 2. Report: `checks/s3/S3-NEM-report.md`.
+
+| point | primary n=39 | oracle | noise | harm W/L | net | upper90 | floor | label (frozen arm-S3 rule) |
+|---|---|---|---|---|---|---|---|---|
+| +30k | pooled | 21 | 22 | 2/3 | -1 | 2.53 | 3.20 | length does not hurt |
+| +100k | pooled | 21 | 24 | 1/4 | -3 | 0.84 | 3.20 | length does not hurt |
+
+Reading: NEM meets the frozen "length does not hurt" rule at both points (net and upper90 under the floor). This is the label the p1b audit said was effectively unreachable for ERN; NEM's same-prompt noise is lower (~8%) and the point estimate leans slightly toward noise helping. Caveats carried forward: oracle points are from a different run session than the Day-3 noise points; S 100k is nearly the whole haystack; M-only cells remain underpowered. Per audit r1 guidance this does not reopen ERN S3 (still "no harm shown / underpowered").
+
+Spend at X1 extract start: ~111 of 900. X1 extract (~345) then compose (54) then TEMP ref (54) are chained in `s14-x1`; Q3 reader (~112) waits on X1DONE in `s14-q3`.
