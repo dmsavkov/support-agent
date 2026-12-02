@@ -1,0 +1,13 @@
+{
+  "usable": 71,
+  "attempts": 71,
+  "attempts_429": 0,
+  "spent": 71,
+  "remote_used": 68,
+  "step": "S3-NEM-fresh_v2_noise40_s_n100k",
+  "estimate": 40,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 829,
+  "ts": "2026-12-02T09:49:33.462716+00:00"
+}
