@@ -58,3 +58,6 @@
 {"ts": "2026-12-02T09:53:23.914375+00:00", "arm": "S14-NEM-CUR", "qid": "gpt4_5438fa52", "attempts": 2, "attempts_429": 0, "usable": 2}
 {"ts": "2026-12-02T09:53:38.033462+00:00", "arm": "S14-NEM-CUR", "qid": "gpt4_d6585ce8", "attempts": 2, "attempts_429": 0, "usable": 2}
 {"ts": "2026-12-02T09:53:51.258462+00:00", "arm": "S14-NEM-CUR", "qid": "gpt4_e414231e", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-02T10:13:15.860710+00:00", "arm": "S14-ERN-X1EXTRACT", "qid": "0100672e", "attempts": 35, "attempts_429": 16, "usable": 19}
+{"ts": "2026-12-02T10:25:27.771304+00:00", "arm": "S14-ERN-X1EXTRACT", "qid": "06878be2", "attempts": 24, "attempts_429": 10, "usable": 14}
+{"ts": "2026-12-02T10:38:26.376626+00:00", "arm": "S14-ERN-X1EXTRACT", "qid": "10e09553", "attempts": 28, "attempts_429": 10, "usable": 18}
