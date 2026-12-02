@@ -1,0 +1,21 @@
+{
+  "arch": "S14-NEM-CUR",
+  "model_label": "NEM",
+  "set": "hard30_oracle_A72_r4low",
+  "set_status": "diagnostic",
+  "replicate": 1,
+  "pack_prompts_sha256": "ff816b9d13bc2a59e11b7160cc294c697ee482ad0efc768f8f286c2a253f5b66",
+  "prompt": "direct",
+  "reasoning": true,
+  "qids_sha256": "d91a32ba0d0aac957fa59ba8add10a5d5e32a67f68fd678c249886b7371537c7",
+  "status": "running",
+  "mode": "real",
+  "tag": "s14",
+  "sessions": [
+    {
+      "git_sha": "d37454de19e473a569172d248e06189bd3255246",
+      "ts": "20261202_204751",
+      "start": "2026-12-02T20:47:51.237800+00:00"
+    }
+  ]
+}

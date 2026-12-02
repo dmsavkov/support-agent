@@ -273,3 +273,7 @@ Reading: NEM traffic alone did not starve ERN on this sample. That is consistent
 ## 2026-12-02 ~20:24 UTC - NEM A75 method baseline done
 
 NEM CUR on A75-M union61 method pack: **32/61**, 108 usable calls (`S14-NEM-CUR__union61_A75__rep1/20261202_201506`). ERN A75 R2 was 37/61 on the same pack family. NEM Q3 sweep3 reader started immediately after (remaining Day 3 headroom ~383 at Q3 preflight).
+
+## 2026-12-02 ~20:48 UTC - NEM Q3 done; R4-low hard30 running
+
+NEM Q3 sweep3: **34/61** vs method baseline **32/61** (net +2; gain/loss in `checks/q3/NEM-Q3-report.md`). Diagnostic only. NEM R4-low on hard30 oracle in flight; post-R4 queue: NEM A72 union61 then NEM R4-low on A75 union61 if Day 3 headroom remains (~273 at R4 start).
