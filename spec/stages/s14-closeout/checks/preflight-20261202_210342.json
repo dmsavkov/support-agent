@@ -1,0 +1,13 @@
+{
+  "usable": 773,
+  "attempts": 996,
+  "attempts_429": 220,
+  "spent": 787,
+  "remote_used": 787,
+  "step": "NEM-R4-low-union61-A75",
+  "estimate": 112,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 113,
+  "ts": "2026-12-02T21:03:42.029891+00:00"
+}
