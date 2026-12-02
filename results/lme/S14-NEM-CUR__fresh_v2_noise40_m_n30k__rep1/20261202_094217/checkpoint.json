@@ -1,0 +1,27 @@
+{
+ "arm": "S14-NEM-CUR",
+ "run_id": "S14-NEM-CUR__fresh_v2_noise40_m_n30k__rep1",
+ "completed_qids": [
+  "0f05491a",
+  "1f2b8d4f",
+  "1faac195",
+  "45dc21b6",
+  "58bf7951",
+  "5c40ec5b",
+  "6ade9755",
+  "8cf51dda",
+  "95228167",
+  "9d25d4e0",
+  "bc149d6b",
+  "d682f1a2",
+  "e01b8e2f",
+  "e982271f",
+  "eac54add",
+  "gpt4_18c2b244",
+  "gpt4_4cd9eba1",
+  "gpt4_70e84552_abs",
+  "gpt4_76048e76",
+  "gpt4_7fce9456"
+ ],
+ "next_qid": null
+}
