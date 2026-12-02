@@ -251,3 +251,15 @@ Report saved verbatim: `audits/2026-12-02-audit-experiment-results-p1b-r2.md` (v
 | 4 | NOTE | **ACCEPTED** | Cross-session oracle / S-driven "noise better" lean kept as caveats; label stays the frozen wording, not "length helps" |
 
 Tier 2 may continue (X1 already running). No r3 needed unless a later arm reopens labelling.
+
+## 2026-12-02 ~20:15 UTC - pause X1 (ERN free RPM); switch Day 3 remainder to NEM
+
+X1 extract paused at **16/30** notes (`S14-X1-NOTES-ERN__dev_x30__rep1/20261202_095405`), recall 20/22, ~282 usable extract calls. Root cause: OpenRouter free-tier HTTP 429s (~45% of attempts), not model downtime. Drivers `s14-x1` / `s14-q3` stopped so they cannot start ERN compose/Q3 tonight.
+
+Day 3 remainder (~494 of 900 left at pause) burns on **NEM** (Tier 2 fill while ERN is rate-starved):
+1. NEM CUR on A75-M `union61` method pack (Q3 baseline, diagnostic) ~112
+2. NEM CUR on `union61-sweep3` (Q3 reader cell, diagnostic) ~112
+3. If headroom: NEM R4-low on hard30 oracle (`--reasoning`, max_tokens 800) ~54
+4. Optional pool probe: a few ERN calls while NEM is mid-arm, to test whether free RPM pools are separate
+
+X1 resume: `scripts/s14_extract_run.py ... --resume` on the same notes folder (Day 4+ / when ERN free RPM is usable). ERN Q3 stays queued after X1 compose+TEMP ref.
