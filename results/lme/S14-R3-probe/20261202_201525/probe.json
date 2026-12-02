@@ -1,0 +1,84 @@
+[
+  {
+    "model": "ERN",
+    "reasoning": false,
+    "qid": "3d86fd0a",
+    "served": "baidu/ernie-5.5-flash-preview:free",
+    "reasoning_tokens": 0,
+    "text_source": "content",
+    "finish_reason": "stop",
+    "tokens_out": 16,
+    "raw_usage": {
+      "completion_tokens": 16,
+      "prompt_tokens": 23624,
+      "total_tokens": 23640,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "body_dropped": false,
+    "answer_chars": 48,
+    "answer_head": "ANSWER: A coffee shop in the city\nEVIDENCE: s121"
+  },
+  {
+    "model": "ERN",
+    "reasoning": true,
+    "qid": "3d86fd0a",
+    "served": "baidu/ernie-5.5-flash-preview:free",
+    "reasoning_tokens": 56,
+    "text_source": "content",
+    "finish_reason": "stop",
+    "tokens_out": 72,
+    "raw_usage": {
+      "completion_tokens": 72,
+      "prompt_tokens": 23630,
+      "total_tokens": 23702,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 56,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "body_dropped": false,
+    "answer_chars": 48,
+    "answer_head": "ANSWER: A coffee shop in the city\nEVIDENCE: s121"
+  }
+]

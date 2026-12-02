@@ -263,3 +263,9 @@ Day 3 remainder (~494 of 900 left at pause) burns on **NEM** (Tier 2 fill while 
 4. Optional pool probe: a few ERN calls while NEM is mid-arm, to test whether free RPM pools are separate
 
 X1 resume: `scripts/s14_extract_run.py ... --resume` on the same notes folder (Day 4+ / when ERN free RPM is usable). ERN Q3 stays queued after X1 compose+TEMP ref.
+
+## 2026-12-02 ~20:15 UTC - free-pool probe while NEM runs
+
+After pausing X1, NEM CUR on A75 union61 started immediately with no 429s (~1 q / 9 s). Concurrent ERN R3 probe (`probe --models ERN`, qid `3d86fd0a`, reasoning off+on): **both calls succeeded in ~7 s, 0 HTTP 429s**, served `baidu/ernie-5.5-flash-preview:free` (`checks` via `results/lme/S14-R3-probe/20261202_201525/`).
+
+Reading: NEM traffic alone did not starve ERN on this sample. That is consistent with **separate per-model free RPM buckets** (or a shared bucket that NEM's ~7 rpm does not fill). It does **not** prove we can run X1-density ERN extract in parallel with NEM; X1 was the load that filled Ernie's bucket. Practical rule for now: burn Day 3 on NEM; keep ERN X1 for later at lower concurrency or alone; short ERN reader arms may be OK alongside NEM.

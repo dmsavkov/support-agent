@@ -1,0 +1,11 @@
+{
+  "arch": "S14-R3-probe",
+  "mode": "real",
+  "tag": "s14",
+  "real_calls": 2,
+  "models": [
+    "ERN"
+  ],
+  "git_sha": "7180774a1c4e613db1d9989919d57dec6e7ac831",
+  "ts": "20261202_201525"
+}
