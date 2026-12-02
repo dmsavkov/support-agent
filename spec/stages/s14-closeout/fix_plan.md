@@ -234,3 +234,7 @@ NEM S3 remaining arms finished (drivers `s14-d3`): M 30k 8/20 (37 calls), M 100k
 Reading: NEM meets the frozen "length does not hurt" rule at both points (net and upper90 under the floor). This is the label the p1b audit said was effectively unreachable for ERN; NEM's same-prompt noise is lower (~8%) and the point estimate leans slightly toward noise helping. Caveats carried forward: oracle points are from a different run session than the Day-3 noise points; S 100k is nearly the whole haystack; M-only cells remain underpowered. Per audit r1 guidance this does not reopen ERN S3 (still "no harm shown / underpowered").
 
 Spend at X1 extract start: ~111 of 900. X1 extract (~345) then compose (54) then TEMP ref (54) are chained in `s14-x1`; Q3 reader (~112) waits on X1DONE in `s14-q3`.
+
+## 2026-12-02 ~10:20 UTC - X1 extract rate
+
+X1 extract started 09:54 UTC after S3NEMDONE. First qid `0100672e`: 10 sessions, 19 real calls, 9 reasks, facts=3, recall 1/2, ~19 min wall under ERN per-min 429s. Extrapolation: ~9 h for 30 questions if the rate holds; usable spend ~570 more + 108 compose/ref + 112 Q3 ≈ 790 on top of the 130 already spent, still under the 900 day limit. No cut. If wall-clock spills past 00:00 UTC, `--resume` on the notes folder continues on Day 4.
