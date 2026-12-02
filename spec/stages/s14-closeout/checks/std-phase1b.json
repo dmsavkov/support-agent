@@ -594,6 +594,180 @@
   {
     "arm": "S14-NEM-CUR",
     "model_label": "NEM",
+    "set": "fresh_v2_noise40_m_n100k",
+    "run": "results/lme/S14-NEM-CUR__fresh_v2_noise40_m_n100k__rep1/20261202_094537",
+    "STD-ACC": {
+      "n": 20,
+      "excluded_reasoning_fallback": 0,
+      "correct": 9,
+      "wrong": 11,
+      "over_abs": 6,
+      "refusal_like_not_abstained": 0,
+      "over_ans_on_abs": 1,
+      "abs_correct": 0,
+      "abs_n": 1,
+      "gold_pack_status": {
+        "ALL": 20
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "9/20"
+      },
+      "per_type": {
+        "knowledge-update": "2/3",
+        "multi-session": "2/5",
+        "single-session-assistant": "2/2",
+        "single-session-preference": "0/1",
+        "single-session-user": "2/4",
+        "temporal-reasoning": "1/5"
+      },
+      "median_answer_to_gold_len": 1.0,
+      "answers_over_3x_gold": 3
+    },
+    "STD-COST": {
+      "usable_calls": 34,
+      "attempts_429": 0,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.7,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 105407.1,
+      "tokens_out_per_q": 27.7,
+      "reasoning_tokens_reported": 34,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 106223.5,
+      "latency_ms_p50": 4455.2,
+      "latency_ms_p95": 6880.9,
+      "wall_s": 235.6,
+      "finish_reason": {
+        "stop": 34
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-NEM-CUR",
+    "model_label": "NEM",
+    "set": "fresh_v2_noise40_m_n30k",
+    "run": "results/lme/S14-NEM-CUR__fresh_v2_noise40_m_n30k__rep1/20261202_094217",
+    "STD-ACC": {
+      "n": 20,
+      "excluded_reasoning_fallback": 0,
+      "correct": 8,
+      "wrong": 12,
+      "over_abs": 3,
+      "refusal_like_not_abstained": 0,
+      "over_ans_on_abs": 1,
+      "abs_correct": 0,
+      "abs_n": 1,
+      "gold_pack_status": {
+        "ALL": 20
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "8/20"
+      },
+      "per_type": {
+        "knowledge-update": "2/3",
+        "multi-session": "1/5",
+        "single-session-assistant": "2/2",
+        "single-session-preference": "0/1",
+        "single-session-user": "2/4",
+        "temporal-reasoning": "1/5"
+      },
+      "median_answer_to_gold_len": 1.0,
+      "answers_over_3x_gold": 3
+    },
+    "STD-COST": {
+      "usable_calls": 37,
+      "attempts_429": 0,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.85,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 43551.2,
+      "tokens_out_per_q": 34.5,
+      "reasoning_tokens_reported": 37,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 43534.5,
+      "latency_ms_p50": 2269.1,
+      "latency_ms_p95": 3306.7,
+      "wall_s": 197.9,
+      "finish_reason": {
+        "stop": 37
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-NEM-CUR",
+    "model_label": "NEM",
+    "set": "fresh_v2_noise40_s_n100k",
+    "run": "results/lme/S14-NEM-CUR__fresh_v2_noise40_s_n100k__rep1/20261202_094934",
+    "STD-ACC": {
+      "n": 20,
+      "excluded_reasoning_fallback": 0,
+      "correct": 15,
+      "wrong": 5,
+      "over_abs": 0,
+      "refusal_like_not_abstained": 0,
+      "over_ans_on_abs": 0,
+      "abs_correct": 0,
+      "abs_n": 0,
+      "gold_pack_status": {
+        "ALL": 20
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "15/20"
+      },
+      "per_type": {
+        "knowledge-update": "3/3",
+        "multi-session": "3/5",
+        "single-session-assistant": "2/2",
+        "single-session-preference": "1/1",
+        "single-session-user": "3/3",
+        "temporal-reasoning": "3/6"
+      },
+      "median_answer_to_gold_len": 1.0,
+      "answers_over_3x_gold": 3
+    },
+    "STD-COST": {
+      "usable_calls": 40,
+      "attempts_429": 0,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 1.0,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 104108.1,
+      "tokens_out_per_q": 29.2,
+      "reasoning_tokens_reported": 40,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 104338.0,
+      "latency_ms_p50": 4279.4,
+      "latency_ms_p95": 5969.5,
+      "wall_s": 256.3,
+      "finish_reason": {
+        "stop": 40
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  },
+  {
+    "arm": "S14-NEM-CUR",
+    "model_label": "NEM",
     "set": "fresh_v2_noise40_s_n30k",
     "run": "results/lme/S14-NEM-CUR__fresh_v2_noise40_s_n30k__rep1/20261201_132625",
     "STD-ACC": {

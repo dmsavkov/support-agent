@@ -9,11 +9,11 @@
     ]
   },
   "summary": {
-    "n_runs": 741,
+    "n_runs": 744,
     "by_validity": {
       "VALID": {
-        "runs": 278,
-        "real_calls": 7035
+        "runs": 281,
+        "real_calls": 7146
       },
       "LEGACY_REAL": {
         "runs": 81,
@@ -36,18 +36,18 @@
       "proxy|EXCLUDED_NO_REAL_CALLS": 54,
       "real|EXCLUDED_NO_REAL_CALLS": 16,
       "real|INVALID_ACCURACY": 49,
-      "real|VALID": 278,
+      "real|VALID": 281,
       "replay|EXCLUDED_NO_REAL_CALLS": 1
     },
-    "numbered_rows": 357,
+    "numbered_rows": 360,
     "set_status_numbered": {
-      "clean": 22,
+      "clean": 25,
       "contaminated": 14,
       "selected": 312,
       "unknown": 9
     },
     "judge_rule_numbered": {
-      "abs_only": 113,
+      "abs_only": 116,
       "old": 244
     },
     "judge_rule_source_numbered": {
@@ -55,12 +55,12 @@
       "git_sha_descends_from_rule_commit": 1,
       "git_sha_lacks_rule_commit": 177,
       "git_sha_lacks_rule_commit_dirty_tree": 53,
-      "replay_script_applies_rule": 26,
-      "rule_marker_in_predictions": 86
+      "replay_script_applies_rule": 27,
+      "rule_marker_in_predictions": 88
     },
     "judge_mode_numbered": {
       "batch8": 66,
-      "single": 291
+      "single": 294
     },
     "set_unknown_numbered": 0,
     "judge_rule_unknown_numbered": 0,
@@ -16943,6 +16943,75 @@
       "judge_mode": "single",
       "abs_credit_rows": 0,
       "created": "2026-12-01T09:47:50+00:00"
+    },
+    {
+      "arch": "S14-NEM-CUR",
+      "run": "S14-NEM-CUR__fresh_v2_noise40_m_n100k__rep1/20261202_094537",
+      "set": "fresh_v2_noise40_m_n100k",
+      "setting": null,
+      "mode": "real",
+      "status": "success",
+      "replay_only": true,
+      "query_method": null,
+      "real_calls": 34,
+      "validity": "VALID",
+      "validity_reason": "mode=real, real_calls>0",
+      "set_status": "clean",
+      "set_note": null,
+      "n": 20,
+      "correct": 9,
+      "accuracy": 0.45,
+      "judge_rule": "abs_only",
+      "judge_rule_source": "rule_marker_in_predictions",
+      "judge_mode": "single",
+      "abs_credit_rows": 0,
+      "created": "2026-12-02T09:45:37+00:00"
+    },
+    {
+      "arch": "S14-NEM-CUR",
+      "run": "S14-NEM-CUR__fresh_v2_noise40_m_n30k__rep1/20261202_094217",
+      "set": "fresh_v2_noise40_m_n30k",
+      "setting": null,
+      "mode": "real",
+      "status": "success",
+      "replay_only": true,
+      "query_method": null,
+      "real_calls": 37,
+      "validity": "VALID",
+      "validity_reason": "mode=real, real_calls>0",
+      "set_status": "clean",
+      "set_note": null,
+      "n": 20,
+      "correct": 8,
+      "accuracy": 0.4,
+      "judge_rule": "abs_only",
+      "judge_rule_source": "rule_marker_in_predictions",
+      "judge_mode": "single",
+      "abs_credit_rows": 0,
+      "created": "2026-12-02T09:42:17+00:00"
+    },
+    {
+      "arch": "S14-NEM-CUR",
+      "run": "S14-NEM-CUR__fresh_v2_noise40_s_n100k__rep1/20261202_094934",
+      "set": "fresh_v2_noise40_s_n100k",
+      "setting": null,
+      "mode": "real",
+      "status": "success",
+      "replay_only": true,
+      "query_method": null,
+      "real_calls": 40,
+      "validity": "VALID",
+      "validity_reason": "mode=real, real_calls>0",
+      "set_status": "clean",
+      "set_note": null,
+      "n": 20,
+      "correct": 15,
+      "accuracy": 0.75,
+      "judge_rule": "abs_only",
+      "judge_rule_source": "replay_script_applies_rule",
+      "judge_mode": "single",
+      "abs_credit_rows": 0,
+      "created": "2026-12-02T09:49:34+00:00"
     },
     {
       "arch": "S14-NEM-CUR",

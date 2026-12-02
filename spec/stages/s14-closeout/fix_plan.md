@@ -238,3 +238,16 @@ Spend at X1 extract start: ~111 of 900. X1 extract (~345) then compose (54) then
 ## 2026-12-02 ~10:20 UTC - X1 extract rate
 
 X1 extract started 09:54 UTC after S3NEMDONE. First qid `0100672e`: 10 sessions, 19 real calls, 9 reasks, facts=3, recall 1/2, ~19 min wall under ERN per-min 429s. Extrapolation: ~9 h for 30 questions if the rate holds; usable spend ~570 more + 108 compose/ref + 112 Q3 ≈ 790 on top of the 130 already spent, still under the 900 day limit. No cut. If wall-clock spills past 00:00 UTC, `--resume` on the notes folder continues on Day 4.
+
+## 2026-12-02 - audit-experiment-results p1b r2 (NEM S3 + r1 fix verify): disposition
+
+Report saved verbatim: `audits/2026-12-02-audit-experiment-results-p1b-r2.md` (verdict **TRUSTWORTHY WITH CAVEATS**; no BLOCKING). NEM S3 report re-run matched the saved numbers (prefix assert held).
+
+| # | Sev | Verdict | Action |
+|---|---|---|---|
+| 1 | MAJOR | **CONFIRMED, then closed** | Regenerated `findings-ledger` (281 VALID; all four NEM noise40 arms present) and `checks/std-phase1b.{md,json}` (all four NEM noise arms listed) |
+| 2 | MINOR | **CONFIRMED** | Appended superseding EXPERIMENTS row `s14-S3-NEM-v2` with this audit path; numeric verdict unchanged |
+| 3 | MINOR | **OPEN for Dmitry** | `arm-S3.md` still says F1/F3; EXPERIMENTS says F2. Not changed mid-stage; which finding id should S3 feed? |
+| 4 | NOTE | **ACCEPTED** | Cross-session oracle / S-driven "noise better" lean kept as caveats; label stays the frozen wording, not "length helps" |
+
+Tier 2 may continue (X1 already running). No r3 needed unless a later arm reopens labelling.
