@@ -269,3 +269,7 @@ X1 resume: `scripts/s14_extract_run.py ... --resume` on the same notes folder (D
 After pausing X1, NEM CUR on A75 union61 started immediately with no 429s (~1 q / 9 s). Concurrent ERN R3 probe (`probe --models ERN`, qid `3d86fd0a`, reasoning off+on): **both calls succeeded in ~7 s, 0 HTTP 429s**, served `baidu/ernie-5.5-flash-preview:free` (`checks` via `results/lme/S14-R3-probe/20261202_201525/`).
 
 Reading: NEM traffic alone did not starve ERN on this sample. That is consistent with **separate per-model free RPM buckets** (or a shared bucket that NEM's ~7 rpm does not fill). It does **not** prove we can run X1-density ERN extract in parallel with NEM; X1 was the load that filled Ernie's bucket. Practical rule for now: burn Day 3 on NEM; keep ERN X1 for later at lower concurrency or alone; short ERN reader arms may be OK alongside NEM.
+
+## 2026-12-02 ~20:24 UTC - NEM A75 method baseline done
+
+NEM CUR on A75-M union61 method pack: **32/61**, 108 usable calls (`S14-NEM-CUR__union61_A75__rep1/20261202_201506`). ERN A75 R2 was 37/61 on the same pack family. NEM Q3 sweep3 reader started immediately after (remaining Day 3 headroom ~383 at Q3 preflight).
