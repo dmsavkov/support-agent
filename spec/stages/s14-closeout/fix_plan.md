@@ -285,3 +285,7 @@ NEM R4-low hard30 oracle: see `checks/r4/NEM-R4-low-hard30.md` (paired vs prior 
 ## 2026-12-02 ~21:04 UTC - A72 done; full R4-union61 blocked by estimate; lim50 R4
 
 NEM A72 union61: **35/61** (106 calls). Full A75 R4-low refused: run_arm est 122 > remaining 113 (driver had under-estimated at 112). Burning remainder with `--limit 50` R4-low on A75 (~100 calls). Day 3 spend ~787/900 before lim50.
+
+## 2026-12-02 ~21:15 UTC - Day 3 NEM burn complete (~859/900)
+
+Final cell: NEM R4-low A75 lim50 **33/50 vs 28 off (+5)** (`checks/r4/NEM-R4-low-A75-lim50.md`). Aligns with hard30 R4 +5. ~41 usable left unused (too small for another arm). Day 4 plan: resume X1 ERN extract; then compose/TEMP/ERN Q3; finish full A75 R4-low if budget; keep short ERN arms eligible beside NEM given pool probe.

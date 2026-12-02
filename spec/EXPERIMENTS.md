@@ -139,3 +139,16 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 | s14-S3-ERN-v2 | 2026-12-01 | F2: does distractor length hurt ERN | fresh_v2_noise40 (primary n=39) | oracle pack vs oracle + noise | oracle 32/39; +30k 29; +100k 28 | harm net +3 (7/4, p 0.55), +4 (7/3, p 0.34); upper90 7.3-7.7 vs floor 3.2 | No harm shown (underpowered); up to about 7 of 39 rows of harm not excluded | S14-ERN-CUR__fresh_v2_noise40_{s,m}_n{30k,100k}__rep1 | audit p1b r1, `checks/s3/S3-ERN-report.md` | supersedes s14-S3-ERN (F-link F2 kept); oracle points are from a different day; refusal-like answers are in 2 of 4 S 30k harms |
 | s14-S3-NEM | 2026-12-02 | F2: does distractor length hurt NEM | fresh_v2_noise40 (primary n=39) | oracle pack vs oracle + noise | oracle 21/39; +30k 22; +100k 24 | harm net -1 (2/3, p 1.0) at +30k; -3 (1/4, p 0.375) at +100k; upper90 2.53 / 0.84 vs floor 3.20 | **Length does not hurt** (frozen arm-S3 rule) at both points | S14-NEM-CUR__fresh_v2_noise40_{s,m}_n{30k,100k}__rep1 | `checks/s3/S3-NEM-report.md` | oracle points from earlier session; S100k nearly whole haystack; M-only underpowered |
 | s14-S3-NEM-v2 | 2026-12-02 | F2: does distractor length hurt NEM | fresh_v2_noise40 (primary n=39) | oracle pack vs oracle + noise | oracle 21/39; +30k 22; +100k 24 | harm net -1 (2/3, p 1.0) at +30k; -3 (1/4, p 0.375) at +100k; upper90 2.53 / 0.84 vs floor 3.20 | **Length does not hurt** (frozen arm-S3 rule) at both points | S14-NEM-CUR__fresh_v2_noise40_{s,m}_n{30k,100k}__rep1 | `audits/2026-12-02-audit-experiment-results-p1b-r2.md`, `checks/s3/S3-NEM-report.md` | supersedes s14-S3-NEM (adds audit path); oracle points from earlier session; S100k nearly whole haystack; M-only underpowered; do not read as "length helps" |
+
+## s14-NEM-Q3-v1 (2026-12-02, diagnostic)
+
+- **Setup:** NEM CUR on A75-M union61 method pack vs Q3 sweep3 pack (61 paired).
+- **Result:** baseline 32/61 → Q3 34/61 (net +2; gain 5 / loss 3).
+- **Reading:** small diagnostic move; ERN Q3 reader still the planned card cell after X1.
+
+## s14-NEM-R4-low-v1 (2026-12-02, diagnostic)
+
+- **Setup:** NEM CUR `reasoning.max_tokens=800` vs off.
+- **hard30 oracle A72:** off 19/30 → R4-low 24/30 (**net +5**; reasoning_tokens mean ~555, all 30 nonzero).
+- **A75 union61 lim50:** off 28/50 → R4-low 33/50 (**net +5**; mean ~548, all 50 nonzero). Full 61 deferred (Day 3 headroom).
+- **Reading:** R4-low looks promising on NEM; promote needs full union61 + ERN cell Day 4+.
