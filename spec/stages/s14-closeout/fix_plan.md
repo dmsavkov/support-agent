@@ -281,3 +281,7 @@ NEM Q3 sweep3: **34/61** vs method baseline **32/61** (net +2; gain/loss in `che
 ## 2026-12-02 ~20:54 UTC - NEM R4-low hard30 done; A72 union61 started
 
 NEM R4-low hard30 oracle: see `checks/r4/NEM-R4-low-hard30.md` (paired vs prior NEM hard30 oracle off). Day 3 remaining ~218 at A72 preflight; NEM CUR A72 union61 running, then optional A75 R4-low.
+
+## 2026-12-02 ~21:04 UTC - A72 done; full R4-union61 blocked by estimate; lim50 R4
+
+NEM A72 union61: **35/61** (106 calls). Full A75 R4-low refused: run_arm est 122 > remaining 113 (driver had under-estimated at 112). Burning remainder with `--limit 50` R4-low on A75 (~100 calls). Day 3 spend ~787/900 before lim50.
