@@ -293,3 +293,7 @@ Final cell: NEM R4-low A75 lim50 **33/50 vs 28 off (+5)** (`checks/r4/NEM-R4-low
 ## 2026-12-03 ~00:07 UTC - Day 4 start
 
 Approvals 1000 written. Budget fresh (usable 0, remote 0, remaining 900). Resuming X1 ERN extract (`--resume` `S14-X1-NOTES-ERN__dev_x30__rep1/20261202_095405`, 14 qids left) → compose → TEMP ref → ERN Q3. Parallel: NEM full A75 R4-low (~122) while X1 runs (pool probe Day 3).
+
+## 2026-12-03 ~00:12 UTC - parallel confirmed: NEM healthy, X1 ERN RPM-bound
+
+NEM R4-full progressing (~18/61 in 4 min, 0×429). X1 resume immediately re-entered ERN HTTP 429 backoff (notes still 16/30). Reading: free **RPM buckets look per-model** — NEM does not clear Ernie's extract-density throttle. Keep X1 crawling; NEM burns Day 4 in parallel. After R4: write full A75 report; next NEM fill = G0/G3 (needs runner) or S4 screen / other Tier-2 without ERN extract.
