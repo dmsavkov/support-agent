@@ -33,7 +33,6 @@ from scripts import s14_extract_run as xr  # noqa: E402
 from scripts import s14_replay as rp  # noqa: E402
 
 G0_TOOLS = frozenset({"open_session", "answer"})
-TOOL_JSON = re.compile(r"\{[^{}]*\"tool\"[^{}]*\}", re.DOTALL)
 # G0: ≤6 agent steps + 1 judge. Pad for refusals / parse retries.
 CALLS_PER_QID = 8.0
 VARIANTS = {
@@ -70,18 +69,23 @@ def store_from_memory(memory: str) -> Store:
 
 
 def _parse_tool(raw: str) -> tuple[str, dict] | None:
-    m = TOOL_JSON.search(raw or "")
-    if not m:
-        return None
-    try:
-        obj = json.loads(m.group(0))
-    except json.JSONDecodeError:
-        return None
-    tool = str(obj.get("tool") or "").strip()
-    args = obj.get("args") if isinstance(obj.get("args"), dict) else {}
-    if not tool:
-        return None
-    return tool, {str(k): v for k, v in args.items()}
+    """Extract the first JSON object with a `tool` field. Must allow nested `args` braces."""
+    text = raw or ""
+    start = text.find("{")
+    dec = json.JSONDecoder()
+    while start >= 0:
+        try:
+            obj, _end = dec.raw_decode(text[start:])
+        except json.JSONDecodeError:
+            start = text.find("{", start + 1)
+            continue
+        if isinstance(obj, dict) and obj.get("tool"):
+            args = obj.get("args") if isinstance(obj.get("args"), dict) else {}
+            tool = str(obj["tool"]).strip()
+            if tool:
+                return tool, {str(k): v for k, v in args.items()}
+        start = text.find("{", start + 1)
+    return None
 
 
 def _system(variant: str, session_ids: list[str]) -> str:

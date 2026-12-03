@@ -325,3 +325,7 @@ X1 resume at 24/30 (6 qids left; ~50×429 today). Soft G0 prompt nudge (browse b
 ## 2026-12-03 ~02:42 UTC - G0 nudge failed; NEM still answer-without-browse
 
 lim5 after soft nudge: again 0/5, 0 opens, steps=1. Soft text is not enough for NEM-VL G0. Leave opens unforced; next lever is a one-shot open→answer example in the system prompt (still not code-forced). Full G0/G3 after X1/Q3.
+
+## 2026-12-03 ~02:45 UTC - G0 lim5 0/5 was a parser bug
+
+`_parse_tool` regex `[^{}]*` rejected nested `args:{...}`. Model was emitting valid `open_session` JSON (confirmed live + cache); harness forced "I don't know" after 3 parse fails. Fixed with `JSONDecoder.raw_decode`. Prior lim5 reports marked invalid. Re-smoke lim5 now.

@@ -59,3 +59,9 @@ def test_tools_and_buckets():
     assert a.classify(c2, {"s2"}, True) == "correct"
     c3 = a.Controller("q", "other", store())
     assert a.classify(c3, {"s2"}, False) == "stopped_too_early"
+
+
+def test_g0_tool_json_allows_nested_args():
+    from scripts.s14_agent_run import _parse_tool
+
+    assert _parse_tool('{"tool":"open_session","args":{"id":"s121"}}') == ("open_session", {"id": "s121"})
