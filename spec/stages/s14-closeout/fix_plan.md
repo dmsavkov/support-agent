@@ -341,3 +341,7 @@ Extract exit 3: `BudgetExhausted` real call cap 171 — `_make_llm(est_left)` wi
 ## 2026-12-03 ~04:43 UTC - X1 extract COMPLETE 30/30; compose started
 
 Extract success on `S14-X1-NOTES-ERN__dev_x30__rep1/20261202_095405`. See `checks/x1/X1-extract-ERN-dev_x30.md`. TEMP compose on notes running; then TEMP ref on method pack; then ERN Q3. Day remaining ~242 at compose preflight.
+
+## 2026-12-03 ~05:25 UTC - X1 compose done; TEMP ref started
+
+Compose on X1 notes: see `checks/x1/X1-compose-ERN-dev_x30.md`. TEMP ref preflight remaining 186 (est 54) — leaves ~132 for Q3 (est 112). Tight but planned.

@@ -1,0 +1,10 @@
+{
+ "arm": "S14-ERN-TEMP",
+ "run_id": "S14-ERN-TEMP__dev_x30_temp_ref__rep1",
+ "completed_qids": [
+  "0100672e",
+  "06878be2",
+  "10e09553"
+ ],
+ "next_qid": "129d1232"
+}
