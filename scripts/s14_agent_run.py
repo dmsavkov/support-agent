@@ -39,7 +39,11 @@ CALLS_PER_QID = 8.0
 VARIANTS = {
     "G0": {
         "tools": G0_TOOLS,
-        "blurb": "You may ONLY call open_session(id) and answer(text, evidence_session_ids).",
+        # Soft nudge only: do not code-force opens (G0 must stay a weak floor if the model skips browse).
+        "blurb": (
+            "You may ONLY call open_session(id) and answer(text, evidence_session_ids). "
+            "Browse with open_session before answer — open at least one relevant session, then answer from what you read."
+        ),
     },
 }
 
@@ -107,7 +111,7 @@ def _run_qid(llm, *, variant: str, model_id: str, setting: str, pred: dict, memo
             "content": (
                 f"Question date: {pred.get('question_date') or ''}\n"
                 f"Question: {pred['question']}\n"
-                "Call a tool now."
+                "First tool call should be open_session on a promising id (not answer)."
             ),
         },
     ]

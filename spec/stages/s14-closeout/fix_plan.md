@@ -317,3 +317,7 @@ NEM TEMP vs CUR on A75: **34/61 vs 32 (+2)**. Spend ~422/900; remaining ~478. Re
 ## 2026-12-03 ~02:03 UTC - G0 NEM lim5 smoke 0/5 (stopped_too_early)
 
 Harness live. All 5 qids: answer on step 1, zero opens. Floor behavior / prompt weakness, not a controller bug. Soft prompt nudge before full G0; keep opens unforced.
+
+## 2026-12-03 ~02:40 UTC - X1 24/30; G0 prompt nudge; lim5 re-smoke
+
+X1 resume at 24/30 (6 qids left; ~50×429 today). Soft G0 prompt nudge (browse before answer, unforced). Re-smoke NEM G0 lim5 to check whether opens appear; reserve ~330 for X1 remainder+compose+ref+Q3.
