@@ -333,3 +333,7 @@ lim5 after soft nudge: again 0/5, 0 opens, steps=1. Soft text is not enough for 
 ## 2026-12-03 ~03:20 UTC - X1 quota_stopped at 25/30 (per-run Budget, not day cap)
 
 Extract exit 3: `BudgetExhausted` real call cap 171 — `_make_llm(est_left)` with `CALLS_PER_SESSION=1.15` under-counted NONE re-asks (~18 usable/qid observed). Daily remaining was still ~330. Bumped `CALLS_PER_SESSION` to 2.0; resume2 for 5 left → compose → TEMP ref → ERN Q3. Prior q3d4 stopped on exit 3; replaced with q3d4b waiting on X1DONE from x1d4b.
+
+## 2026-12-03 ~04:00 UTC - X1 resume2 at 27/30
+
+3 qids left (`gpt4_65aabe59`, `gpt4_7de946e7`, `gpt4_a56e767c`). Day spend ~599/900; headroom still covers extract remainder + compose + TEMP ref + ERN Q3. No per-run BudgetExhausted this resume (CALLS_PER_SESSION=2.0).
