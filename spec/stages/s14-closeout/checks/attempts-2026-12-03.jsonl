@@ -204,3 +204,5 @@
 {"ts": "2026-12-03T02:45:47.390709+00:00", "arm": "S14-G0-NEM", "qid": "c5e8278d", "attempts": 3, "attempts_429": 0, "usable": 3}
 {"ts": "2026-12-03T02:46:21.498779+00:00", "arm": "S14-G0-NEM", "qid": "70b3e69b", "attempts": 8, "attempts_429": 0, "usable": 8}
 {"ts": "2026-12-03T02:46:54.579471+00:00", "arm": "S14-G0-NEM", "qid": "4c36ccef", "attempts": 8, "attempts_429": 0, "usable": 8}
+{"ts": "2026-12-03T03:02:03.085098+00:00", "arm": "S14-ERN-X1EXTRACT", "qid": "gpt4_21adecb5", "attempts": 27, "attempts_429": 4, "usable": 18}
+{"ts": "2026-12-03T03:03:37.108053+00:00", "arm": "S14-ERN-X1EXTRACT", "qid": "gpt4_2d58bcd6", "attempts": 8, "attempts_429": 0, "usable": 8}

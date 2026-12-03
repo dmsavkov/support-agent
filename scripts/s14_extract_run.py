@@ -51,7 +51,9 @@ from scripts import s14_replay as rp  # noqa: E402
 
 HEADER = re.compile(r"^\[id=(?P<sid>[^\s|\]]+) \| (?P<date>[^\]]*)\]$", re.MULTILINE)
 EXTRACT_MAX_TOKENS = 1500
-CALLS_PER_SESSION = 1.15  # one call per session plus the occasional NONE re-ask
+# Empirically ~1.7–1.9 usable extract calls/session on X1 (NONE re-asks). 1.15 under-budgeted Day4 resume
+# (BudgetExhausted at 25/30 with cap 171). Pad to 2.0 so a resume finishes without mid-arm cap stops.
+CALLS_PER_SESSION = 2.0
 MIN_QUOTE_CHARS = 15
 LONG_SESSION_CHARS = 250_000
 

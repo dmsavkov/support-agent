@@ -329,3 +329,7 @@ lim5 after soft nudge: again 0/5, 0 opens, steps=1. Soft text is not enough for 
 ## 2026-12-03 ~02:45 UTC - G0 lim5 0/5 was a parser bug
 
 `_parse_tool` regex `[^{}]*` rejected nested `args:{...}`. Model was emitting valid `open_session` JSON (confirmed live + cache); harness forced "I don't know" after 3 parse fails. Fixed with `JSONDecoder.raw_decode`. Prior lim5 reports marked invalid. Re-smoke lim5 now.
+
+## 2026-12-03 ~03:20 UTC - X1 quota_stopped at 25/30 (per-run Budget, not day cap)
+
+Extract exit 3: `BudgetExhausted` real call cap 171 — `_make_llm(est_left)` with `CALLS_PER_SESSION=1.15` under-counted NONE re-asks (~18 usable/qid observed). Daily remaining was still ~330. Bumped `CALLS_PER_SESSION` to 2.0; resume2 for 5 left → compose → TEMP ref → ERN Q3. Prior q3d4 stopped on exit 3; replaced with q3d4b waiting on X1DONE from x1d4b.
