@@ -22,6 +22,14 @@ def test_ungated_type_answers_directly():
     assert c.call("answer", text="cat", evidence_session_ids=[])["ok"]
 
 
+def test_g0_update_answers_without_later_mentions():
+    """G0 omits later_mentions; update/temporal rows answer without the G3 gate (methods.md)."""
+    c = a.Controller("q", "update", store(), allowed_tools=frozenset({"open_session", "answer"}))
+    assert c.call("search", keywords="x")["ok"] is False
+    assert c.call("answer", text="Berlin", evidence_session_ids=["s2"])["ok"]
+    assert not c.gate_waived
+
+
 def test_step_cap_forces_answer():
     c = a.Controller("q", "other", store())
     for _ in range(a.STEP_CAP - 1):

@@ -73,6 +73,8 @@ class Controller:
     qid: str
     predicted_type: str
     store: Store
+    # None = full TOOLS. Arms like G0 omit later_mentions; the update/temporal answer gate only applies when that tool is listed.
+    allowed_tools: frozenset[str] | None = None
     log: list[AgentStepLog] = field(default_factory=list)
     opened: list[str] = field(default_factory=list)
     steps: int = 0
@@ -80,6 +82,9 @@ class Controller:
     gate_waived: bool = False
     answer_text: str | None = None
     answer_evidence: list[str] = field(default_factory=list)
+
+    def _tools(self) -> frozenset[str]:
+        return self.allowed_tools if self.allowed_tools is not None else frozenset(TOOLS)
 
     def _record(self, tool: str, args: dict[str, Any], tokens: int, refusal: str | None) -> None:
         self.log.append(AgentStepLog(qid=self.qid, step=self.steps, tool=tool, args=args, result_tokens=tokens,
@@ -105,13 +110,17 @@ class Controller:
     def _refusal(self, tool: str, args: dict[str, Any]) -> str | None:
         if tool not in TOOLS:
             return f"unknown tool {tool}"
+        if tool not in self._tools():
+            return f"tool {tool} not available in this arm"
         if self.steps >= STEP_CAP and tool != "answer":
             return "step cap reached: call answer now"
         if tool == "answer":
             if not str(args.get("text", "")).strip():
                 return "answer needs text"
+            # Gate only when later_mentions is on the arm (G3/G1b). G0/G1a/G2 answer without it (methods.md).
             # At the cap the gate is waived (otherwise a gated question could never end); the waiver is recorded.
-            if self.predicted_type in GATED_TYPES and not self.later_called and self.steps < STEP_CAP:
+            gated = "later_mentions" in self._tools() and self.predicted_type in GATED_TYPES
+            if gated and not self.later_called and self.steps < STEP_CAP:
                 return "call later_mentions(entity) once before answering an update or temporal question"
         return None
 
@@ -131,7 +140,8 @@ class Controller:
             return (self.store.neighbors(sid) if sid in self.store.by_id else []), 0
         if tool == "search":
             return self.store.search(str(args.get("keywords", "")), args.get("start"), args.get("end")), 0
-        self.gate_waived = self.predicted_type in GATED_TYPES and not self.later_called
+        gated = "later_mentions" in self._tools() and self.predicted_type in GATED_TYPES
+        self.gate_waived = gated and not self.later_called
         self.answer_text = str(args["text"])
         self.answer_evidence = [str(x) for x in args.get("evidence_session_ids", [])]
         return {"answered": True}, 0

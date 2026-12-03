@@ -309,3 +309,7 @@ NEM R4-low A72: **37/61 vs 35 off (+2)** (`checks/r4/NEM-R4-low-A72-full.md`). W
 ## 2026-12-03 ~02:00 UTC - NEM TEMP A75 +2; X1 21/30; headroom reserved for ERN path
 
 NEM TEMP vs CUR on A75: **34/61 vs 32 (+2)**. Spend ~422/900; remaining ~478. Reserve ~380 for X1 remainder+compose+ref+Q3; spare ~100 — no further large NEM arm this hour. Next code: G0 JSON-tool runner smoke (NEM, lim≤5) if extract still crawling.
+
+## 2026-12-03 ~02:02 UTC - G0 runner scaffolded; fake smoke OK
+
+`scripts/s14_agent_run.py` (G0 JSON-tool loop) + `Controller.allowed_tools` so G0 update/temporal rows are not gated without `later_mentions`. Fake smoke 3/3 on A75 pack. Next: real NEM G0 lim5 (~40 calls) while X1 crawls; full ~30q G0 after X1/Q3 headroom is clearer.
