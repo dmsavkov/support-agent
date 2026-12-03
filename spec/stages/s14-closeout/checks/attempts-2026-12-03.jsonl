@@ -208,3 +208,5 @@
 {"ts": "2026-12-03T03:03:37.108053+00:00", "arm": "S14-ERN-X1EXTRACT", "qid": "gpt4_2d58bcd6", "attempts": 8, "attempts_429": 0, "usable": 8}
 {"ts": "2026-12-03T03:27:18.771642+00:00", "arm": "S14-ERN-X1EXTRACT", "qid": "gpt4_2d58bcd6", "attempts": 19, "attempts_429": 5, "usable": 14}
 {"ts": "2026-12-03T03:33:13.612849+00:00", "arm": "S14-ERN-X1EXTRACT", "qid": "gpt4_468eb063", "attempts": 24, "attempts_429": 4, "usable": 20}
+{"ts": "2026-12-03T04:04:47.256189+00:00", "arm": "S14-ERN-X1EXTRACT", "qid": "gpt4_65aabe59", "attempts": 23, "attempts_429": 5, "usable": 18}
+{"ts": "2026-12-03T04:10:39.776898+00:00", "arm": "S14-ERN-X1EXTRACT", "qid": "gpt4_7de946e7", "attempts": 23, "attempts_429": 4, "usable": 19}
