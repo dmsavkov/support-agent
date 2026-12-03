@@ -289,3 +289,7 @@ NEM A72 union61: **35/61** (106 calls). Full A75 R4-low refused: run_arm est 122
 ## 2026-12-02 ~21:15 UTC - Day 3 NEM burn complete (~859/900)
 
 Final cell: NEM R4-low A75 lim50 **33/50 vs 28 off (+5)** (`checks/r4/NEM-R4-low-A75-lim50.md`). Aligns with hard30 R4 +5. ~41 usable left unused (too small for another arm). Day 4 plan: resume X1 ERN extract; then compose/TEMP/ERN Q3; finish full A75 R4-low if budget; keep short ERN arms eligible beside NEM given pool probe.
+
+## 2026-12-03 ~00:07 UTC - Day 4 start
+
+Approvals 1000 written. Budget fresh (usable 0, remote 0, remaining 900). Resuming X1 ERN extract (`--resume` `S14-X1-NOTES-ERN__dev_x30__rep1/20261202_095405`, 14 qids left) → compose → TEMP ref → ERN Q3. Parallel: NEM full A75 R4-low (~122) while X1 runs (pool probe Day 3).
