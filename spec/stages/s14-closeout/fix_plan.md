@@ -349,3 +349,7 @@ Compose on X1 notes: see `checks/x1/X1-compose-ERN-dev_x30.md`. TEMP ref preflig
 ## 2026-12-03 ~06:00 UTC - X1 TEMP ref done 23/30; compose was 19/30; Q3 ~21/61
 
 X1 notes TEMP **19/30** vs method TEMP ref **23/30** (net −4) despite extract recall 39/43. Report: `checks/x1/X1-ERN-dev_x30-report.md`. ERN Q3 reader in flight (remaining day ~94 at 806/900).
+
+## 2026-12-03 ~06:26 UTC - ERN Q3 done 37/61 (net 0 vs method); Day 4 Tier-2 block closed
+
+ERN Q3 = method baseline 37/61 (net 0). X1 notes TEMP underperformed method TEMP (−4) despite 39/43 extract recall. Day spend ~876/900. Next UTC day: X2/X5/X6, full G0/G3, S4 screen.

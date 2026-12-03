@@ -167,3 +167,13 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 
 - CUR 32/61 → TEMP 34/61 (**net +2**; gain 6 / loss 4).
 - See `checks/temp/NEM-TEMP-A75.md`.
+
+## s14-ERN-Q3-v1 (2026-12-03)
+
+- ERN CUR A75 method 37/61 → Q3 sweep3 37/61 (net 0; gain/loss in checks/q3/ERN-Q3-report.md).
+- NEM Day3 diagnostic was +2 on same set family.
+
+## s14-X1-ERN-dev_x30-v1 (2026-12-03)
+
+- Extract recall 39/43; TEMP compose on notes 19/30 vs method TEMP ref 23/30 (net −4).
+- High extract recall did not lift TEMP accuracy on this 30-qid set. See checks/x1/.
