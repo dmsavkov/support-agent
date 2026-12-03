@@ -1,0 +1,17 @@
+{
+  "usable": 764,
+  "attempts": 863,
+  "attempts_429": 94,
+  "spent": 769,
+  "remote_used": 761,
+  "step": "Q3-ERN-reader",
+  "estimate": 112,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 131,
+  "ts": "2026-12-03T05:39:57.559757+00:00",
+  "ernie": {
+    "listed": true,
+    "id": "baidu/ernie-5.5-flash-preview:free"
+  }
+}
