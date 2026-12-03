@@ -301,3 +301,7 @@ NEM R4-full progressing (~18/61 in 4 min, 0×429). X1 resume immediately re-ente
 ## 2026-12-03 ~00:42 UTC - NEM R4 A75 full +5; X1 at 18/30; next A72 R4
 
 NEM R4-low A75 full: **37/61 vs 32 off (+5)**; reasoning on all 61 (`checks/r4/NEM-R4-low-A75-full.md`). X1 resume at 18/30 (ERN RPM still binds extract). Launching NEM R4-low A72 union61 (~122) in parallel. Fixed x1d4 QF path to `artifacts/` before compose/ref.
+
+## 2026-12-03 ~01:20 UTC - NEM R4 A72 +2; X1 19/30
+
+NEM R4-low A72: **37/61 vs 35 off (+2)** (`checks/r4/NEM-R4-low-A72-full.md`). Weaker than A75's +5 but same direction. X1 at 19/30 (28×429 so far today). Next fill while X1 crawls: start G0 runner (Tier 2f) for NEM smoke — X2/X5/X6 stay ERN-extract and share X1's RPM bind.

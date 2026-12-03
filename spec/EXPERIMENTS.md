@@ -157,3 +157,8 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 
 - Off 32/61 → R4-low 37/61 (net +5); mean reasoning_tokens=566.6.
 - Completes Day 3 lim50 (+5) on full set. See `checks/r4/NEM-R4-low-A75-full.md`.
+
+## s14-NEM-R4-low-A72 (2026-12-03)
+
+- Off 35/61 → R4-low 37/61 (**net +2**); mean rt≈496; all 61 nonzero.
+- Direction matches A75 +5 / hard30 +5; smaller on A72. See `checks/r4/NEM-R4-low-A72-full.md`.
