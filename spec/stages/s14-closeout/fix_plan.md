@@ -297,3 +297,7 @@ Approvals 1000 written. Budget fresh (usable 0, remote 0, remaining 900). Resumi
 ## 2026-12-03 ~00:12 UTC - parallel confirmed: NEM healthy, X1 ERN RPM-bound
 
 NEM R4-full progressing (~18/61 in 4 min, 0×429). X1 resume immediately re-entered ERN HTTP 429 backoff (notes still 16/30). Reading: free **RPM buckets look per-model** — NEM does not clear Ernie's extract-density throttle. Keep X1 crawling; NEM burns Day 4 in parallel. After R4: write full A75 report; next NEM fill = G0/G3 (needs runner) or S4 screen / other Tier-2 without ERN extract.
+
+## 2026-12-03 ~00:42 UTC - NEM R4 A75 full +5; X1 at 18/30; next A72 R4
+
+NEM R4-low A75 full: **37/61 vs 32 off (+5)**; reasoning on all 61 (`checks/r4/NEM-R4-low-A75-full.md`). X1 resume at 18/30 (ERN RPM still binds extract). Launching NEM R4-low A72 union61 (~122) in parallel. Fixed x1d4 QF path to `artifacts/` before compose/ref.
