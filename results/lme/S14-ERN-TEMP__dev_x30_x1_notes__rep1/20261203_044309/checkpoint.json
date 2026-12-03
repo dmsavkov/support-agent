@@ -2,7 +2,27 @@
  "arm": "S14-ERN-TEMP",
  "run_id": "S14-ERN-TEMP__dev_x30_x1_notes__rep1",
  "completed_qids": [
-  "0100672e"
+  "0100672e",
+  "06878be2",
+  "10e09553",
+  "129d1232",
+  "18bc8abd",
+  "2133c1b5_abs",
+  "32260d93",
+  "3a704032",
+  "3d86fd0a",
+  "6456829e",
+  "67e0d0f2",
+  "71017276",
+  "71315a70",
+  "8aef76bc",
+  "bc8a6e93_abs",
+  "c18a7dc8",
+  "c5e8278d",
+  "c8090214_abs",
+  "c8c3f81d",
+  "ce6d2d27",
+  "eace081b"
  ],
- "next_qid": "06878be2"
+ "next_qid": "edced276_abs"
 }
