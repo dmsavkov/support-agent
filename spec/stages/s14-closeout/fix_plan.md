@@ -313,3 +313,7 @@ NEM TEMP vs CUR on A75: **34/61 vs 32 (+2)**. Spend ~422/900; remaining ~478. Re
 ## 2026-12-03 ~02:02 UTC - G0 runner scaffolded; fake smoke OK
 
 `scripts/s14_agent_run.py` (G0 JSON-tool loop) + `Controller.allowed_tools` so G0 update/temporal rows are not gated without `later_mentions`. Fake smoke 3/3 on A75 pack. Next: real NEM G0 lim5 (~40 calls) while X1 crawls; full ~30q G0 after X1/Q3 headroom is clearer.
+
+## 2026-12-03 ~02:03 UTC - G0 NEM lim5 smoke 0/5 (stopped_too_early)
+
+Harness live. All 5 qids: answer on step 1, zero opens. Floor behavior / prompt weakness, not a controller bug. Soft prompt nudge before full G0; keep opens unforced.
