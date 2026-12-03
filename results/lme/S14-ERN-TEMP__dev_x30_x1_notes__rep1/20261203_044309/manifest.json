@@ -8,14 +8,30 @@
   "prompt": "temp_noabs",
   "reasoning": false,
   "qids_sha256": "d0bde6b62767898002228317520a3fac9ffd0b3f74797c7ffd7fd26243405916",
-  "status": "running",
   "mode": "real",
   "tag": "s14",
+  "status": "success",
+  "stop_reason": null,
+  "reader_requested": "baidu/ernie-5.5-flash-preview:free",
+  "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "replay_only": true,
+  "real_calls": 56,
+  "n": 30,
+  "served_models": [
+    "baidu/ernie-5.5-flash-preview:free"
+  ],
+  "wall_s": 1045.6,
   "sessions": [
     {
       "git_sha": "3e7dac5406d1c04e671cbc62fa9ca3c50ee2c591",
       "ts": "20261203_044309",
-      "start": "2026-12-03T04:43:09.376715+00:00"
+      "start": "2026-12-03T04:43:09.376715+00:00",
+      "stop_reason": null,
+      "wall_s": 1045.6
     }
-  ]
+  ],
+  "pack_run": "/agent/repos/support-agent/results/lme/S14-X1-NOTES-ERN__dev_x30__rep1/20261202_095405",
+  "git_sha": "3e7dac5406d1c04e671cbc62fa9ca3c50ee2c591",
+  "cache_hits": 0,
+  "ts": "20261203_044309"
 }
