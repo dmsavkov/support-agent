@@ -337,3 +337,7 @@ Extract exit 3: `BudgetExhausted` real call cap 171 — `_make_llm(est_left)` wi
 ## 2026-12-03 ~04:00 UTC - X1 resume2 at 27/30
 
 3 qids left (`gpt4_65aabe59`, `gpt4_7de946e7`, `gpt4_a56e767c`). Day spend ~599/900; headroom still covers extract remainder + compose + TEMP ref + ERN Q3. No per-run BudgetExhausted this resume (CALLS_PER_SESSION=2.0).
+
+## 2026-12-03 ~04:43 UTC - X1 extract COMPLETE 30/30; compose started
+
+Extract success on `S14-X1-NOTES-ERN__dev_x30__rep1/20261202_095405`. See `checks/x1/X1-extract-ERN-dev_x30.md`. TEMP compose on notes running; then TEMP ref on method pack; then ERN Q3. Day remaining ~242 at compose preflight.
