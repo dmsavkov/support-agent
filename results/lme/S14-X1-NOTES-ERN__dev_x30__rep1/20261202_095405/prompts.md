@@ -346,3 +346,74 @@ You are a helpful assistant with access to records of your past conversations wi
 [id=s430 | 2023-05-15 (Mon)]
 - master's thesis submission date: 2023-05-15 (date 2023-05-15) | quote: "I just submitted my master's thesis on computer science today, and I'm looking to stay up-to-date with the latest developments in the field."
 </memory>
+
+## gpt4_2d58bcd6
+
+<memory>
+[id=s098 | 2023-05-23 (Tue)]
+- The Hate U Give — finish timing: Finished a few days before the book club meeting two weeks before 2023-05-23 (i.e., roughly early May 2023) (date 2023-05-23) | quote: "I just finished "The Hate U Give" by Angie Thomas, which I had to rush to finish for my book club meeting two weeks ago - I was the only one who hadn't finished it, but I managed to finish it a few days before."
+- The Nightingale — finish timing: Finished last weekend (weekend before 2023-05-23), along with two other novels (date 2023-05-23) | quote: "I actually finished reading three fiction novels last weekend - "The Seven Husbands of Evelyn Hugo", "The Silent Patient", and "The Nightingale"."
+- The Hate U Give — audiobook/narration reference (later in same session): Mentioned as finished just in time for the book club meeting, consistent with the earlier timing (date 2023-05-23) | quote: "since I was able to finish "The Hate U Give" just in time for my book club meeting"
+
+[id=s006 | 2023-05-23 (Tue)]
+- The Nightingale (Kristin Hannah) — date finished reading: January 25th (date 2023-05-23 (Tue)) | quote: "I just finished a historical fiction novel, "The Nightingale" by Kristin Hannah, on January 25th, and I'm in the mood for something similar."
+
+[id=s363 | 2023-05-23 (Tue)]
+- The Nightingale: Finished (last weekend before 2023-05-23) (date 2023-05-23) | quote: "I just finished reading three fiction novels - "The Seven Husbands of Evelyn Hugo" by Taylor Jenkins Reid, "The Silent Patient" by Alex Michaelides, and "The Nightingale" by Kristin Hannah, which I finished last weekend."
+- The Hate U Give: Not mentioned anywhere in the session (date 2023-05-23) | quote: "I just finished reading three fiction novels - "The Seven Husbands of Evelyn Hugo" by Taylor Jenkins Reid, "The Silent Patient" by Alex Michaelides, and "The Nightingale" by Kristin Hannah, which I finished last weekend."
+
+[id=s448 | 2023-05-23 (Tue)]
+- book finished reading: The Nightingale (date 2023-05-23) | quote: "I just finished "The Nightingale" and loved it."
+
+[id=s149 | 2023-05-23 (Tue)]
+- User has already read 'The Nightingale': Already read (completed) The Nightingale (date 2023-05-23 (Tue)) | quote: "I've actually already read The Nightingale, but I'll definitely check out the other suggestions."
+- 'The Hate U Give' mentioned in session: Not mentioned at all in the session (date 2023-05-23 (Tue)) | quote: "I've actually already read The Nightingale, but I'll definitely check out the other suggestions."
+
+[id=s092 | 2023-05-23 (Tue)]
+- The Nightingale (book finished reading/discussed): Finished reading (book club just finished discussing it) (date 2023-05-23 (Tue)) | quote: "we just finished discussing our latest book, "The Nightingale"."
+- The Hate U Give (book finished reading): No mention in session (date 2023-05-23 (Tue)) | quote: "I'm looking for some book recommendations."
+</memory>
+
+## gpt4_468eb063
+
+<memory>
+(no facts extracted)
+</memory>
+
+## gpt4_65aabe59
+
+<memory>
+[id=s228 | 2023-05-21 (Sun)]
+- smart thermostat setup timing: set up about a month before 2023-05-21 (i.e., around April 2023) (date 2023-05-21) | quote: "Also, since I set up my smart thermostat a month ago, I've noticed that it's been learning my schedule and preferences"
+- smart thermostat (existence/helpfulness): user has set up a new smart thermostat, which has been helpful for energy bills (date 2023-05-21) | quote: "By the way, I've been trying to reduce my energy bills and set up a new smart thermostat, which has been helpful."
+- mesh network system: no mention anywhere in the session; cannot be compared (date 2023-05-21) | quote: "Wi-Fi: Wi-Fi 6 (802.11ax) is the latest standard, providing faster and more reliable connectivity."
+
+[id=s334 | 2023-05-21 (Sun)]
+- mesh network system setup: recently upgraded (date 2023-05-21) | quote: "Since I recently upgraded my home Wi-Fi router to a new mesh network system, which has significantly improved my internet connection"
+- mesh network system setup: upgraded 3 weeks ago (date 2023-05-21) | quote: "Since I've recently upgraded my home Wi-Fi router 3 weeks ago, which has significantly improved the coverage and speed of my internet connection throughout the house"
+</memory>
+
+## gpt4_7de946e7
+
+<memory>
+[id=s005 | 2023-02-28 (Tue)]
+- skin tag removal: minor surgical procedure to remove a skin tag on the neck on February 22nd, now healed (date 2023-02-28 (Tue)) | quote: "Also, I had a minor surgical procedure to remove a skin tag on my neck on February 22nd, and I'm just happy that it's all healed up now."
+- skin tag removal: recently had a skin tag removed from the neck (date 2023-02-28 (Tue)) | quote: "I recently had a skin tag removed from my neck and I'm still taking antibiotics for pneumonia."
+- pneumonia (antibiotics, not a cough): still taking antibiotics for pneumonia, supposed to finish soon (date 2023-02-28 (Tue)) | quote: "I'm actually still taking antibiotics for pneumonia, which I'm supposed to finish soon."
+</memory>
+
+## gpt4_a56e767c
+
+<memory>
+[id=s302 | 2023-05-26 (Fri)]
+- movie festivals attended: AFI Fest (in LA) — attended a screening of "Joker" and a Q&A with Todd Phillips and Joaquin Phoenix (date 2023-05-26) | quote: "By the way, I just got back from AFI Fest in LA, where I attended a screening of "Joker" and got to see Todd Phillips and Joaquin Phoenix during the Q&A session - it was really thought-provoking."
+- movie festivals attended (restated): AFI Fest — saw "Joker" and attended the Q&A with Todd Phillips and Joaquin Phoenix (date 2023-05-26) | quote: "I've been fortunate enough to attend some amazing festivals, like AFI Fest, where I got to see "Joker" and attend a Q&A session with Todd Phillips and Joaquin Phoenix."
+
+[id=s406 | 2023-05-29 (Mon)]
+- lectures and workshops attended: five lectures and workshops in the past three months (not movie festivals) (date 2023-05-29) | quote: "I've attended five lectures and workshops in the past three months, which has been really helpful for my professional development."
+- last lecture attended: a lecture on time management by speaker Michael (not a movie festival) (date 2023-05-29) | quote: "I've been thinking about the last lecture I attended, the one on time management. The speaker, Michael, shared some valuable tips on prioritizing tasks and avoiding procrastination."
+- leadership skills training program attended: attended last month (not a movie festival) (date 2023-05-29) | quote: "I've been thinking about the leadership skills training program I attended last month, and I realized that I need to work on my strengths and weaknesses."
+
+[id=s035 | 2023-05-20 (Sat)]
+- literary festival attended: 1 (February 17th, City Convention Center, panel discussion featuring James Lee) (date 2023-05-20) | quote: "I remember the literary festival was on February 17th at the city's convention center, where I listened to a panel discussion featuring James Lee. Can you add that to the events list?"
+</memory>
