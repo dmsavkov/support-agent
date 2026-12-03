@@ -321,3 +321,7 @@ Harness live. All 5 qids: answer on step 1, zero opens. Floor behavior / prompt 
 ## 2026-12-03 ~02:40 UTC - X1 24/30; G0 prompt nudge; lim5 re-smoke
 
 X1 resume at 24/30 (6 qids left; ~50×429 today). Soft G0 prompt nudge (browse before answer, unforced). Re-smoke NEM G0 lim5 to check whether opens appear; reserve ~330 for X1 remainder+compose+ref+Q3.
+
+## 2026-12-03 ~02:42 UTC - G0 nudge failed; NEM still answer-without-browse
+
+lim5 after soft nudge: again 0/5, 0 opens, steps=1. Soft text is not enough for NEM-VL G0. Leave opens unforced; next lever is a one-shot open→answer example in the system prompt (still not code-forced). Full G0/G3 after X1/Q3.
