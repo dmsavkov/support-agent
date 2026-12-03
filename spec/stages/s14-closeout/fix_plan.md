@@ -305,3 +305,7 @@ NEM R4-low A75 full: **37/61 vs 32 off (+5)**; reasoning on all 61 (`checks/r4/N
 ## 2026-12-03 ~01:20 UTC - NEM R4 A72 +2; X1 19/30
 
 NEM R4-low A72: **37/61 vs 35 off (+2)** (`checks/r4/NEM-R4-low-A72-full.md`). Weaker than A75's +5 but same direction. X1 at 19/30 (28×429 so far today). Next fill while X1 crawls: start G0 runner (Tier 2f) for NEM smoke — X2/X5/X6 stay ERN-extract and share X1's RPM bind.
+
+## 2026-12-03 ~02:00 UTC - NEM TEMP A75 +2; X1 21/30; headroom reserved for ERN path
+
+NEM TEMP vs CUR on A75: **34/61 vs 32 (+2)**. Spend ~422/900; remaining ~478. Reserve ~380 for X1 remainder+compose+ref+Q3; spare ~100 — no further large NEM arm this hour. Next code: G0 JSON-tool runner smoke (NEM, lim≤5) if extract still crawling.

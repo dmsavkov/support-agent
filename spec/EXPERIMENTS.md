@@ -162,3 +162,8 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 
 - Off 35/61 → R4-low 37/61 (**net +2**); mean rt≈496; all 61 nonzero.
 - Direction matches A75 +5 / hard30 +5; smaller on A72. See `checks/r4/NEM-R4-low-A72-full.md`.
+
+## s14-NEM-TEMP-A75 (2026-12-03, diagnostic)
+
+- CUR 32/61 → TEMP 34/61 (**net +2**; gain 6 / loss 4).
+- See `checks/temp/NEM-TEMP-A75.md`.
