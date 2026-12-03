@@ -152,3 +152,8 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 - **hard30 oracle A72:** off 19/30 → R4-low 24/30 (**net +5**; reasoning_tokens mean ~555, all 30 nonzero).
 - **A75 union61 lim50:** off 28/50 → R4-low 33/50 (**net +5**; mean ~548, all 50 nonzero). Full 61 deferred (Day 3 headroom).
 - **Reading:** R4-low looks promising on NEM; promote needs full union61 + ERN cell Day 4+.
+
+## s14-NEM-R4-low-A75-full (2026-12-03)
+
+- Off 32/61 → R4-low 37/61 (net +5); mean reasoning_tokens=566.6.
+- Completes Day 3 lim50 (+5) on full set. See `checks/r4/NEM-R4-low-A75-full.md`.
