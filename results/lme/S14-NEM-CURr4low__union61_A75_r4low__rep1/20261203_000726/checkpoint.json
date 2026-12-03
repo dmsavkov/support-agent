@@ -1,0 +1,13 @@
+{
+ "arm": "S14-NEM-CURr4low",
+ "run_id": "S14-NEM-CURr4low__union61_A75_r4low__rep1",
+ "completed_qids": [
+  "3d86fd0a",
+  "c8c3f81d",
+  "c5e8278d",
+  "70b3e69b",
+  "4c36ccef",
+  "8aef76bc"
+ ],
+ "next_qid": "a89d7624"
+}

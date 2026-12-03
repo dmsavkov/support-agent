@@ -1,0 +1,21 @@
+{
+  "arch": "S14-NEM-CURr4low",
+  "model_label": "NEM",
+  "set": "union61_A75_r4low",
+  "set_status": "diagnostic",
+  "replicate": 1,
+  "pack_prompts_sha256": "b1fab7749444e1a13c2a79b478d778023abef1edc3e9cd5f28e222c2d30a85cf",
+  "prompt": "direct",
+  "reasoning": true,
+  "qids_sha256": "7f0297edeca6b928283e0a62fb98d1253a67f2984f99af039a6f53cf6609c6d9",
+  "status": "running",
+  "mode": "real",
+  "tag": "s14",
+  "sessions": [
+    {
+      "git_sha": "f9c4ec8659e60b6ecc7ecc4381ac636a11bee5ad",
+      "ts": "20261203_000726",
+      "start": "2026-12-03T00:07:26.960638+00:00"
+    }
+  ]
+}
