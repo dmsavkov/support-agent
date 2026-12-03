@@ -1,0 +1,28 @@
+{
+ "arm": "S14-ERN-CUR",
+ "run_id": "S14-ERN-CUR__union61_A75_q3__rep1",
+ "completed_qids": [
+  "3d86fd0a",
+  "c8c3f81d",
+  "c5e8278d",
+  "70b3e69b",
+  "4c36ccef",
+  "8aef76bc",
+  "a89d7624",
+  "06878be2",
+  "6456829e",
+  "0a995998",
+  "67e0d0f2",
+  "77eafa52",
+  "2788b940",
+  "720133ac",
+  "bb7c3b45",
+  "129d1232",
+  "26bdc477",
+  "07741c45",
+  "ba61f0b9",
+  "22d2cb42",
+  "eace081b"
+ ],
+ "next_qid": "ce6d2d27"
+}

@@ -345,3 +345,7 @@ Extract success on `S14-X1-NOTES-ERN__dev_x30__rep1/20261202_095405`. See `check
 ## 2026-12-03 ~05:25 UTC - X1 compose done; TEMP ref started
 
 Compose on X1 notes: see `checks/x1/X1-compose-ERN-dev_x30.md`. TEMP ref preflight remaining 186 (est 54) — leaves ~132 for Q3 (est 112). Tight but planned.
+
+## 2026-12-03 ~06:00 UTC - X1 TEMP ref done 23/30; compose was 19/30; Q3 ~21/61
+
+X1 notes TEMP **19/30** vs method TEMP ref **23/30** (net −4) despite extract recall 39/43. Report: `checks/x1/X1-ERN-dev_x30-report.md`. ERN Q3 reader in flight (remaining day ~94 at 806/900).
