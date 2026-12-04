@@ -203,3 +203,8 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 - **G3 NEM lim15b:** 7/15; tool steps dominated by open_session/answer; search rare; no later_mentions/neighbors.
 - **X2:** quota_stopped at 10/30 — mid-arm used full start est_left while parallel NEM raised spent. Fix: recompute remain_est each mid-arm check.
 
+## 2026-12-04 — X2 TEMP compose partial 11/16
+
+- **Compose:** ERN TEMP on 16 X2 notes → **11/16**. X1 notes TEMP was 19/30; method TEMP ref 23/30.
+- **Extract:** 18/30 mid (after chunk3 hang); recall still very high (~24/25 logged). ERN free RPM + occasional hung HTTP remain the bottleneck.
+

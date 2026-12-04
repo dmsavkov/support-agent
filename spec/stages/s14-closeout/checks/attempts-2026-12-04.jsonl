@@ -85,3 +85,5 @@
 {"ts": "2026-12-04T03:25:15.804894+00:00", "arm": "S14-ERN-TEMP", "qid": "8aef76bc", "attempts": 2, "attempts_429": 0, "usable": 2}
 {"ts": "2026-12-04T03:25:20.217073+00:00", "arm": "S14-ERN-TEMP", "qid": "bc8a6e93_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
 {"ts": "2026-12-04T03:25:25.024563+00:00", "arm": "S14-ERN-TEMP", "qid": "c18a7dc8", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-04T03:30:13.229882+00:00", "arm": "S14-ERN-X2EXTRACT", "qid": "c5e8278d", "attempts": 22, "attempts_429": 3, "usable": 19}
+{"ts": "2026-12-04T03:32:49.937935+00:00", "arm": "S14-ERN-X2EXTRACT", "qid": "c8090214_abs", "attempts": 20, "attempts_429": 1, "usable": 19}
