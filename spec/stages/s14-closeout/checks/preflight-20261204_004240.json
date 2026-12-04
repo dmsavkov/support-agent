@@ -1,0 +1,13 @@
+{
+  "usable": 356,
+  "attempts": 366,
+  "attempts_429": 10,
+  "spent": 369,
+  "remote_used": 369,
+  "step": "G3-gate",
+  "estimate": 120,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 531,
+  "ts": "2026-12-04T00:42:40.372807+00:00"
+}
