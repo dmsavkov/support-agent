@@ -185,3 +185,10 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 - **Delta:** Confirms Day-3 pool probe — free RPM appears per-model; day quota shared.
 - **Architecture:** G3 variant added to `s14_agent_run.py` (JSON-tool loop; Controller.allowed_tools = G3 set).
 
+## 2026-12-04 — S14 Day 5 G0 full30 + X2 mid
+
+- **G0 NEM full30:** 7/30 (23.3%); buckets correct 7 / evidence_not_opened 23. Mean opens 4.7, steps 7.2. Soft browse nudge insufficient as floor on union61.
+- **X2 ERN extract (mid 5/30):** session-level recall 9/10 so far; ERN free RPM 429s slow throughput but progressing.
+- **Parallel:** NEM finished G0 while ERN crawled — separate RPM pools confirmed under load.
+- **Next:** G3 NEM smoke; X2 compose when extract completes.
+
