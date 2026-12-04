@@ -4,7 +4,7 @@
   "mode": "pack-only",
   "pack_mode": "notes",
   "source_pack": "results/lme/S14-PACK-A75-M__union61/20261201_094519",
-  "n": 18,
-  "real_calls": 321,
-  "prompts_sha256": "ed074d6d6400de9b51b7d9d4be3b011ab179a21d28cf3105d630bf60d916f833"
+  "n": 22,
+  "real_calls": 395,
+  "prompts_sha256": "bf45062c5a02d8edc7f5a644f5e340db9182716c112b6960a28d816b2415aab3"
 }

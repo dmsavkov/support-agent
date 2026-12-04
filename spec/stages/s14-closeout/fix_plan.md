@@ -364,3 +364,10 @@ Approvals 1000. Launch: X2 ERN extract on dev_x30/A75-M; parallel NEM G0 full li
 - Early signal: ERN 429 on first call; NEM progressing (supports separate free RPM pools).
 - G3 wired in `scripts/s14_agent_run.py` (tools: open_session, later_mentions, neighbors, search, answer).
 
+### Day 5 close (2026-12-04 UTC)
+
+- Soft day burned ~871 spent / ~29 remaining — stop.
+- G0 7/30; G3 lim15b 7/15 (extra tools mostly unused).
+- X2 extract 22/30 (recall high); TEMP compose partial 11/16.
+- Day 6: finish X2 8 qids + full TEMP recompose; then optional NEM/S4.
+

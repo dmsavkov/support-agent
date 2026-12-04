@@ -269,3 +269,40 @@ You are a helpful assistant with access to records of your past conversations wi
 - Holiday Market attendance date: a week before Black Friday (date 2023-05-25) | quote: "I attended the annual Holiday Market at the local mall a week before Black Friday, and I saw some unique handmade jewelry there, but I'm not sure if that's her style."
 - Holiday Market attendance date (repeated mention): a week before Black Friday (date 2023-05-25) | quote: "I attended the annual Holiday Market at the local mall a week before Black Friday, and I saw some unique handmade jewelry there that I think she might like."
 </memory>
+
+## c8c3f81d
+
+<memory>
+[id=s444 | 2023-05-30 (Tue)]
+- favorite running shoe brand: Nike (date 2023-05-30) | quote: "Nike has been my favourite brand so far for running shoes."
+
+[id=s431 | 2023-05-29 (Mon)]
+- running shoe brand/model: ASICS (Gel-Kayano 27) (date 2023-05-29) | quote: "do you know when I bought my new ASICS Gel-Kayano 27 running shoes?"
+- running shoe purchase date: February 10th, from Road Runner Sports, 10% discount (date 2023-05-29) | quote: "Ah, yeah, I found the email - I bought them on February 10th from Road Runner Sports."
+</memory>
+
+## ce6d2d27
+
+<memory>
+[id=s312 | 2023-06-30 (Fri)]
+- cocktail-making class day: Friday (date 2023-06-30) | quote: "By the way, I have a cocktail-making class on Fridays, so maybe something I can experiment with then."
+
+[id=s028 | 2023-06-16 (Fri)]
+- cocktail-making class day: Thursday (date 2023-06-16) | quote: "And by the way, I have a cocktail-making class on Thursday, so I'm excited to try out some new recipes."
+</memory>
+
+## eace081b
+
+<memory>
+[id=s343 | 2023-05-26 (Fri)]
+- island to stay on for the Hawaii birthday trip: Oahu (date 2023-05-26) | quote: "I'm actually planning to stay on Oahu, so the Hanauma Bay Nature Preserve and Shark's Cove sound perfect for me."
+</memory>
+
+## edced276_abs
+
+<memory>
+[id=s137 | 2023-05-22 (Mon)]
+- Hawaii trip duration: 10 days (date 2023-05-22) | quote: "With my family, we had to plan everything out for the 10-day so far in advance, and it was hard to make changes on the fly."
+- Hawaii trip (mention, no duration): just got back from an island-hopping trip to Hawaii with family (date 2023-05-22) | quote: "By the way, I just got back from an amazing island-hopping trip to Hawaii with my family and it got me thinking about this."
+- Seattle trip duration: no data (date 2023-05-22) | quote: "I've always been fascinated by Japan. I've heard the food is amazing and the culture is so unique. What's the best time to visit Japan, and are there any specific festivals or events I should try to catch?"
+</memory>

@@ -208,3 +208,10 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 - **Compose:** ERN TEMP on 16 X2 notes → **11/16**. X1 notes TEMP was 19/30; method TEMP ref 23/30.
 - **Extract:** 18/30 mid (after chunk3 hang); recall still very high (~24/25 logged). ERN free RPM + occasional hung HTTP remain the bottleneck.
 
+## 2026-12-04 — S14 Day 5 close
+
+- Soft day ~834 usable / ~29 remaining — stop further burns.
+- **G0 NEM 7/30**; **G3 NEM lim15b 7/15** (search rare; no later_mentions/neighbors).
+- **X2:** extract 22/30 recall 28/30; TEMP compose on 16 notes **11/16**.
+- Architecture deltas: G3 date coerce; X2 mid-arm remain_est; notes pack all-done on resume.
+
