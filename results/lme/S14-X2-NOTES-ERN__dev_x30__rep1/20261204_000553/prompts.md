@@ -252,3 +252,20 @@ You are a helpful assistant with access to records of your past conversations wi
 [id=s325 | 2023-05-27 (Sat)]
 - cousin Alex graduation (not user's own graduation): Alex graduated from college about two weeks before 2023-05-27; this is the cousin, not the user (date 2023-05-27) | quote: "I'm looking for some gift ideas for my cousin Alex, who graduated with a degree in engineering from college about two weeks ago."
 </memory>
+
+## c5e8278d
+
+<memory>
+[id=s013 | 2023-05-20 (Sat)]
+- last name before change: Johnson (date 2023-05-20) | quote: "By the way, I just recently changed my last name, and I'm still getting used to it - it's funny, my old name was Johnson, but now it's Winters."
+- last name before change (assistant restatement): Johnson (date 2023-05-20) | quote: "Let them know you need to update your address and name (from Johnson to Winters)."
+- new last name after change: Winters (date 2023-05-20) | quote: "By the way, I just recently changed my last name, and I'm still getting used to it - it's funny, my old name was Johnson, but now it's Winters."
+</memory>
+
+## c8090214_abs
+
+<memory>
+[id=s360 | 2023-05-25 (Thu)]
+- Holiday Market attendance date: a week before Black Friday (date 2023-05-25) | quote: "I attended the annual Holiday Market at the local mall a week before Black Friday, and I saw some unique handmade jewelry there, but I'm not sure if that's her style."
+- Holiday Market attendance date (repeated mention): a week before Black Friday (date 2023-05-25) | quote: "I attended the annual Holiday Market at the local mall a week before Black Friday, and I saw some unique handmade jewelry there that I think she might like."
+</memory>
