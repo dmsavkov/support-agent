@@ -1,0 +1,22 @@
+{
+  "run_id": "S14-ERN-X2EXTRACT__dev_x30__rep1",
+  "status": "quota_stopped",
+  "n": 10,
+  "n_sessions": 100,
+  "n_facts": 96,
+  "dropped_quotes": 2,
+  "reasks": 72,
+  "accepted_none": 75,
+  "parse_failed": 0,
+  "gold_turns_packed": 16,
+  "gold_turns_covered": 15,
+  "gold_turns_not_packed": 2,
+  "real_calls": 172,
+  "extraction_recall": 0.9375,
+  "quote_valid_rate": 0.9796,
+  "prompt_sha256": "5d84b07438469cdfd8cf50c576a9a0f1b15a4140df69296a5113cae5dacf60ee",
+  "wall_s": 274.6,
+  "stop_reason": "mid_arm_budget_check",
+  "fake": false,
+  "empty_session_rate": 0.75
+}
