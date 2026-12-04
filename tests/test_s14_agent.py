@@ -65,3 +65,13 @@ def test_g0_tool_json_allows_nested_args():
     from scripts.s14_agent_run import _parse_tool
 
     assert _parse_tool('{"tool":"open_session","args":{"id":"s121"}}') == ("open_session", {"id": "s121"})
+
+
+def test_search_accepts_iso_date_strings():
+    """G3 lim15 crashed when the model passed start/end as ISO strings (date vs str compare)."""
+    c = a.Controller("q", "other", store())
+    r = c.call("search", keywords="cat", start="2023-04-01", end="2023-12-31")
+    assert r["ok"] and r["result"] == ["s3"]
+    r2 = c.call("search", keywords=["moved", "Berlin"], start="2023-02-01")
+    assert r2["ok"] and "s2" in r2["result"]
+    assert a._as_date("not-a-date") is None

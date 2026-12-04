@@ -14,7 +14,7 @@ import math
 import re
 from collections import Counter
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from typing import Any
 
 from lme.s14_log import AgentStepLog
@@ -34,6 +34,34 @@ class Session:
 
 def _tokens(text: str) -> list[str]:
     return re.findall(r"[a-z0-9']+", text.lower())
+
+
+def _as_date(value: Any) -> date | None:
+    """Model tool args often send ISO strings; Store compares against datetime.date."""
+    if value is None or value == "":
+        return None
+    if isinstance(value, date) and not isinstance(value, datetime):
+        return value
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, str):
+        text = value.strip()
+        if not text:
+            return None
+        # Accept YYYY-MM-DD or longer ISO timestamps.
+        try:
+            return date.fromisoformat(text[:10])
+        except ValueError:
+            return None
+    return None
+
+
+def _as_keywords(value: Any) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, (list, tuple)):
+        return " ".join(str(x) for x in value)
+    return str(value)
 
 
 class Store:
@@ -134,12 +162,20 @@ class Controller:
             return {"id": sid, "date": s.date.isoformat(), "text": s.text}, len(s.text) // 4
         if tool == "later_mentions":
             self.later_called = True
-            return self.store.later_mentions(str(args.get("entity", ""))), 0
+            return self.store.later_mentions(
+                str(args.get("entity", "")),
+                after=_as_date(args.get("after")),
+            ), 0
         if tool == "neighbors":
             sid = str(args.get("id", ""))
             return (self.store.neighbors(sid) if sid in self.store.by_id else []), 0
         if tool == "search":
-            return self.store.search(str(args.get("keywords", "")), args.get("start"), args.get("end")), 0
+            # LLM JSON args pass start/end as strings; coerce before Store date compares.
+            return self.store.search(
+                _as_keywords(args.get("keywords")),
+                _as_date(args.get("start")),
+                _as_date(args.get("end")),
+            ), 0
         gated = "later_mentions" in self._tools() and self.predicted_type in GATED_TYPES
         self.gate_waived = gated and not self.later_called
         self.answer_text = str(args["text"])
