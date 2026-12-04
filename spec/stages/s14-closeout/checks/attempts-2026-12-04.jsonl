@@ -69,3 +69,9 @@
 {"ts": "2026-12-04T02:46:11.175364+00:00", "arm": "S14-ERN-X2EXTRACT", "qid": "8aef76bc", "attempts": 24, "attempts_429": 6, "usable": 18}
 {"ts": "2026-12-04T02:50:02.080201+00:00", "arm": "S14-ERN-X2EXTRACT", "qid": "bc8a6e93_abs", "attempts": 22, "attempts_429": 2, "usable": 20}
 {"ts": "2026-12-04T02:52:37.639171+00:00", "arm": "S14-ERN-X2EXTRACT", "qid": "c18a7dc8", "attempts": 20, "attempts_429": 1, "usable": 19}
+{"ts": "2026-12-04T03:22:05.685333+00:00", "arm": "S14-ERN-TEMP", "qid": "0100672e", "attempts": 2, "attempts_429": 1, "usable": 1}
+{"ts": "2026-12-04T03:22:16.039214+00:00", "arm": "S14-ERN-TEMP", "qid": "06878be2", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-04T03:22:25.233195+00:00", "arm": "S14-ERN-TEMP", "qid": "10e09553", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-04T03:22:34.505051+00:00", "arm": "S14-ERN-TEMP", "qid": "129d1232", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-04T03:22:46.632305+00:00", "arm": "S14-ERN-TEMP", "qid": "18bc8abd", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-04T03:22:51.459759+00:00", "arm": "S14-ERN-TEMP", "qid": "2133c1b5_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
