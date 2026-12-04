@@ -199,3 +199,56 @@ You are a helpful assistant with access to records of your past conversations wi
 [id=s375 | 2023-05-28 (Sun)]
 - cucumber plants initially planted: 3 (date 2023-05-28) | quote: "By the way, I've been growing my own cucumbers in my garden, and I've got 3 plants that are producing a lot of them!"
 </memory>
+
+## 67e0d0f2
+
+<memory>
+[id=s110 | 2023-05-22 (Mon)]
+- online_courses_completed_count: No total count stated; the user only mentions coursework, not online courses (date 2023-05-22) | quote: "I completed all my coursework for the first month ahead of schedule, which is a great feeling!"
+- online_course_enrollment_status: Considering / planning to take an online course (not completed) (date 2023-05-22) | quote: "I'm considering taking an online course to get ahead on my electives."
+- certification_earned: 1 data analysis certification (earned over winter break; not stated as an online course) (date 2023-05-22) | quote: "I'm also interested in learning more about the certification I received in data analysis over winter break."
+
+[id=s182 | 2023-05-24 (Wed)]
+- Completed online courses on Coursera: 12 (date 2023-05-24) | quote: "Since I've already completed 12 courses on Coursera, I'm confident that I have a solid foundation in data analysis, and I'm looking forward to building on that foundation with this course."
+
+[id=s095 | 2023-05-22 (Mon)]
+- online courses completed (edX, data analysis foundation): 8 (date 2023-05-22) | quote: "I'm glad I already have a solid foundation in data analysis from my previous 8 edX courses, so I'm confident that I can focus on machine learning concepts in this course."
+</memory>
+
+## 71017276
+
+<memory>
+[id=s441 | 2023-03-04 (Sat)]
+- Meeting with aunt and receiving the crystal chandelier: Received the crystal chandelier from aunt on this date (0 weeks before 2023-04-01) (date 2023-03-04) | quote: "By the way, I also got a stunning crystal chandelier from my aunt today, which used to belong to my great-grandmother - it's got intricate etchings and sparkling droplets that catch the light."
+</memory>
+
+## 71315a70
+
+<memory>
+[id=s384 | 2023-06-17 (Sat)]
+- hours spent on abstract ocean sculpture: 10-12 hours (date 2023-06-17) | quote: "By the way, I've been spending a lot of time on my abstract ocean sculpture lately - I've already put in 10-12 hours, and it's still a work in progress."
+- hours spent on abstract ocean sculpture: 10-12 hours (date 2023-06-17) | quote: "I've already spent 10-12 hours on my abstract ocean sculpture, and I'm excited to explore new techniques and materials for my next piece."
+
+[id=s085 | 2023-06-11 (Sun)]
+- abstract ocean sculpture: 5-6 hours spent so far (date 2023-06-11) | quote: "I've been working on an abstract ocean sculpture at home, and I've spent around 5-6 hours on it so far."
+</memory>
+
+## 8aef76bc
+
+<memory>
+[id=s399 | 2023-05-29 (Mon)]
+- Sealant recommended for the newspaper flower vase: Mod Podge or another sealant to make it water-resistant (date 2023-05-29 (Mon)) | quote: "Seal the vase with Mod Podge or another sealant to make it water-resistant."
+</memory>
+
+## bc8a6e93_abs
+
+<memory>
+(no facts extracted)
+</memory>
+
+## c18a7dc8
+
+<memory>
+[id=s325 | 2023-05-27 (Sat)]
+- cousin Alex graduation (not user's own graduation): Alex graduated from college about two weeks before 2023-05-27; this is the cousin, not the user (date 2023-05-27) | quote: "I'm looking for some gift ideas for my cousin Alex, who graduated with a degree in engineering from college about two weeks ago."
+</memory>

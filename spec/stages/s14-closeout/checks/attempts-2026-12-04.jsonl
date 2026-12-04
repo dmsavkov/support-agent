@@ -66,3 +66,6 @@
 {"ts": "2026-12-04T02:23:26.279257+00:00", "arm": "S14-ERN-X2EXTRACT", "qid": "67e0d0f2", "attempts": 21, "attempts_429": 4, "usable": 17}
 {"ts": "2026-12-04T02:29:17.480688+00:00", "arm": "S14-ERN-X2EXTRACT", "qid": "71017276", "attempts": 23, "attempts_429": 4, "usable": 19}
 {"ts": "2026-12-04T02:31:50.670608+00:00", "arm": "S14-ERN-X2EXTRACT", "qid": "71315a70", "attempts": 19, "attempts_429": 1, "usable": 18}
+{"ts": "2026-12-04T02:46:11.175364+00:00", "arm": "S14-ERN-X2EXTRACT", "qid": "8aef76bc", "attempts": 24, "attempts_429": 6, "usable": 18}
+{"ts": "2026-12-04T02:50:02.080201+00:00", "arm": "S14-ERN-X2EXTRACT", "qid": "bc8a6e93_abs", "attempts": 22, "attempts_429": 2, "usable": 20}
+{"ts": "2026-12-04T02:52:37.639171+00:00", "arm": "S14-ERN-X2EXTRACT", "qid": "c18a7dc8", "attempts": 20, "attempts_429": 1, "usable": 19}

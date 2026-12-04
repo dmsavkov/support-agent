@@ -269,9 +269,11 @@ def _empty_sessions(out: Path) -> int:
 def write_notes_pack(out: Path, todo: list[str], done: dict[str, dict], preds: dict[str, dict], args, pack_run: Path) -> None:
     """Notes pack for `s14_replay.py run --pack-run`: same layout as the 0-call pack builder."""
     chunks = ["# Reader prompts\n", "System prompt:\n", SYSTEM_READER_V1, ""]
+    # Chunk resumes pass a partial todo; still emit every completed note so compose sees full prompts.md.
+    ordered = list(todo) + [q for q in done if q not in todo]
     with (out / "predictions.jsonl").open("w", encoding="utf-8") as fh:
-        for qid in todo:
-            if qid not in done:
+        for qid in ordered:
+            if qid not in done or qid not in preds:
                 continue
             chunks.append(f"## {qid}\n\n<memory>\n{done[qid]['memory']}\n</memory>\n")
             fh.write(json.dumps({**preds[qid], "gold_pack_status": preds[qid].get("gold_pack_status"), "extract_variant": args.variant}, ensure_ascii=False) + "\n")
