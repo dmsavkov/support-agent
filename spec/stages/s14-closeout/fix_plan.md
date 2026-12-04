@@ -357,3 +357,10 @@ ERN Q3 = method baseline 37/61 (net 0). X1 notes TEMP underperformed method TEMP
 ## 2026-12-04 ~00:05 UTC - Day 5 start
 
 Approvals 1000. Launch: X2 ERN extract on dev_x30/A75-M; parallel NEM G0 full lim30. G3 tool arm to be wired in `s14_agent_run.py`. S4 screen deferred (needs chunked retrieval runner; V6 already mandatory).
+
+### Day 5 boot (2026-12-04 UTC)
+- Approvals `2026-12-04=1000`; soft remaining 900 at open.
+- Running **X2 ERN extract** (`dev_x30`) + **NEM G0 full30** in parallel.
+- Early signal: ERN 429 on first call; NEM progressing (supports separate free RPM pools).
+- G3 wired in `scripts/s14_agent_run.py` (tools: open_session, later_mentions, neighbors, search, answer).
+
