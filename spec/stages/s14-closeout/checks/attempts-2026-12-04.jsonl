@@ -47,3 +47,7 @@
 {"ts": "2026-12-04T00:46:23.368230+00:00", "arm": "S14-ERN-X2EXTRACT", "qid": "32260d93", "attempts": 18, "attempts_429": 2, "usable": 16}
 {"ts": "2026-12-04T00:51:09.436598+00:00", "arm": "S14-ERN-X2EXTRACT", "qid": "3a704032", "attempts": 20, "attempts_429": 3, "usable": 17}
 {"ts": "2026-12-04T00:53:44.553174+00:00", "arm": "S14-ERN-X2EXTRACT", "qid": "3d86fd0a", "attempts": 20, "attempts_429": 1, "usable": 19}
+{"ts": "2026-12-04T01:20:51.242010+00:00", "arm": "S14-G3-NEM", "qid": "3d86fd0a", "attempts": 3, "attempts_429": 0, "usable": 3}
+{"ts": "2026-12-04T01:21:24.714144+00:00", "arm": "S14-G3-NEM", "qid": "c8c3f81d", "attempts": 8, "attempts_429": 0, "usable": 8}
+{"ts": "2026-12-04T01:21:37.313872+00:00", "arm": "S14-G3-NEM", "qid": "c5e8278d", "attempts": 3, "attempts_429": 0, "usable": 3}
+{"ts": "2026-12-04T01:22:09.914654+00:00", "arm": "S14-G3-NEM", "qid": "70b3e69b", "attempts": 8, "attempts_429": 0, "usable": 8}

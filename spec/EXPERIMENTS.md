@@ -192,3 +192,9 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 - **Parallel:** NEM finished G0 while ERN crawled — separate RPM pools confirmed under load.
 - **Next:** G3 NEM smoke; X2 compose when extract completes.
 
+## 2026-12-04 — G3 search date TypeError + X2 hang resume
+
+- **Bug:** G3 `search` with ISO string `start`/`end` → TypeError in `Store.search` (date vs str). Crash at lim15 qid 6 after model finally used `search`.
+- **Fix:** coerce in Controller via `_as_date` / `_as_keywords`.
+- **X2:** 9/30 then hung ~26m on socket; resume from notes pack. Session recall mid **13/14**.
+
