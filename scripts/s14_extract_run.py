@@ -157,8 +157,13 @@ def run(args: argparse.Namespace) -> dict:
                 status, stop_reason = "quota_stopped", "attempts_cap"
                 break
             if not args.fake and len(done) and len(done) % 5 == 0:
+                # Shrink estimate to qids still ahead — a stale start-of-arm est_left false-stops
+                # resumes when parallel arms (or earlier qids) already spent into the soft day.
+                remain_est = math.ceil(
+                    sum(len(split_sessions(mems[q])) for q in todo if q not in done and q in mems) * CALLS_PER_SESSION
+                )
                 try:
-                    s14_budget.check(ROOT, run_id, est_left, remote=s14_budget.remote_used())
+                    s14_budget.check(ROOT, run_id, remain_est, remote=s14_budget.remote_used())
                 except RuntimeError as exc:
                     logger.error("{}: mid-arm budget check refused: {}", arm_label, exc)
                     status, stop_reason = "quota_stopped", "mid_arm_budget_check"
