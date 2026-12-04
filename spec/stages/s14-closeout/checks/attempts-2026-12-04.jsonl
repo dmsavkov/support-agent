@@ -38,3 +38,5 @@
 {"ts": "2026-12-04T00:41:28.662115+00:00", "arm": "S14-G3-NEM", "qid": "c5e8278d", "attempts": 3, "attempts_429": 0, "usable": 3}
 {"ts": "2026-12-04T00:42:00.752649+00:00", "arm": "S14-G3-NEM", "qid": "70b3e69b", "attempts": 8, "attempts_429": 0, "usable": 8}
 {"ts": "2026-12-04T00:42:39.983793+00:00", "arm": "S14-G3-NEM", "qid": "4c36ccef", "attempts": 8, "attempts_429": 0, "usable": 8}
+{"ts": "2026-12-04T00:42:44.181782+00:00", "arm": "S14-ERN-X2EXTRACT", "qid": "2133c1b5_abs", "attempts": 22, "attempts_429": 2, "usable": 19}
+{"ts": "2026-12-04T00:42:52.986048+00:00", "arm": "S14-G3-NEM", "qid": "3d86fd0a", "attempts": 3, "attempts_429": 0, "usable": 3}
