@@ -1,0 +1,13 @@
+{
+  "usable": 457,
+  "attempts": 476,
+  "attempts_429": 18,
+  "spent": 467,
+  "remote_used": 467,
+  "step": "G3-NEM-lim15b",
+  "estimate": 120,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 433,
+  "ts": "2026-12-04T01:20:40.493111+00:00"
+}
