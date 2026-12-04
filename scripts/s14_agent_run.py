@@ -33,7 +33,8 @@ from scripts import s14_extract_run as xr  # noqa: E402
 from scripts import s14_replay as rp  # noqa: E402
 
 G0_TOOLS = frozenset({"open_session", "answer"})
-# G0: ≤6 agent steps + 1 judge. Pad for refusals / parse retries.
+G3_TOOLS = frozenset({"open_session", "later_mentions", "neighbors", "search", "answer"})
+# ≤6 agent steps + 1 judge. Pad for refusals / parse retries.
 CALLS_PER_QID = 8.0
 VARIANTS = {
     "G0": {
@@ -42,6 +43,15 @@ VARIANTS = {
         "blurb": (
             "You may ONLY call open_session(id) and answer(text, evidence_session_ids). "
             "Browse with open_session before answer — open at least one relevant session, then answer from what you read."
+        ),
+    },
+    "G3": {
+        "tools": G3_TOOLS,
+        "blurb": (
+            "Tools: open_session(id), later_mentions(entity), neighbors(id), search(keywords, start?, end?), "
+            "answer(text, evidence_session_ids). "
+            "For update/temporal questions call later_mentions once before answer. "
+            "Browse before answering."
         ),
     },
 }
@@ -153,6 +163,11 @@ def _run_qid(llm, *, variant: str, model_id: str, setting: str, pred: dict, memo
         # Normalize open_session id key.
         if tool == "open_session" and "id" not in args and "session_id" in args:
             args = {**args, "id": args["session_id"]}
+        if tool == "neighbors" and "id" not in args and "session_id" in args:
+            args = {**args, "id": args["session_id"]}
+        # search date_range → start/end if the model emits a single range field
+        if tool == "search" and "date_range" in args and "start" not in args:
+            args = {k: v for k, v in args.items() if k != "date_range"}
         out = ctrl.call(tool, **args)
         messages.append({"role": "user", "content": json.dumps(out, default=str)[:4000]})
         if ctrl.answer_text is not None:

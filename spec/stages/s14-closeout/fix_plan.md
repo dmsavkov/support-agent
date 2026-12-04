@@ -353,3 +353,7 @@ X1 notes TEMP **19/30** vs method TEMP ref **23/30** (net −4) despite extract 
 ## 2026-12-03 ~06:26 UTC - ERN Q3 done 37/61 (net 0 vs method); Day 4 Tier-2 block closed
 
 ERN Q3 = method baseline 37/61 (net 0). X1 notes TEMP underperformed method TEMP (−4) despite 39/43 extract recall. Day spend ~876/900. Next UTC day: X2/X5/X6, full G0/G3, S4 screen.
+
+## 2026-12-04 ~00:05 UTC - Day 5 start
+
+Approvals 1000. Launch: X2 ERN extract on dev_x30/A75-M; parallel NEM G0 full lim30. G3 tool arm to be wired in `s14_agent_run.py`. S4 screen deferred (needs chunked retrieval runner; V6 already mandatory).
