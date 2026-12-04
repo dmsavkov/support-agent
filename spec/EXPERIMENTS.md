@@ -177,3 +177,11 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 
 - Extract recall 39/43; TEMP compose on notes 19/30 vs method TEMP ref 23/30 (net −4).
 - High extract recall did not lift TEMP accuracy on this 30-qid set. See checks/x1/.
+
+## 2026-12-04 — S14 Day 5 parallel ERN+NEM
+
+- **Setup:** Soft day open usable 0/900 (approvals 1000). Drivers: X2 ERN extract on A75-M/dev_x30; NEM G0 lim30 on union61.
+- **Observation (t≈1–2 min):** ERN first call HTTP 429 (65s backoff); NEM completed several qids with 0×429. Soft day usable shared.
+- **Delta:** Confirms Day-3 pool probe — free RPM appears per-model; day quota shared.
+- **Architecture:** G3 variant added to `s14_agent_run.py` (JSON-tool loop; Controller.allowed_tools = G3 set).
+
