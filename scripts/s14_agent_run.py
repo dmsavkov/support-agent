@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""s14 G0 agent runner (methods.md section 7): JSON-tool loop over the packed sessions.
+"""s14 G0/G3 agent runner (methods.md section 7): JSON-tool loop over the packed sessions.
 
   python3 scripts/s14_agent_run.py --variant G0 --model NEM --pack-run results/lme/S14-PACK-A75-M__union61/<ts> \\
       --set-name debug8_g0 --set-status diagnostic --limit 3
 
-G0 tools: open_session(id), answer(text, evidence_session_ids). The controller enforces the step cap;
-later_mentions is not on the arm, so update/temporal rows are not gated (plan.md Agents).
+G0 tools: open_session(id), answer(...). G3 adds later_mentions, neighbors, search; Controller gates
+update/temporal rows only when later_mentions is in allowed_tools (plan.md Agents).
 The model must emit one JSON object per turn: {"tool":"...","args":{...}}. No native tool API.
 """
 

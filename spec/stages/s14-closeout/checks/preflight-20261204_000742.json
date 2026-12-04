@@ -1,0 +1,13 @@
+{
+  "usable": 22,
+  "attempts": 22,
+  "attempts_429": 0,
+  "spent": 22,
+  "remote_used": 22,
+  "step": "day5-b",
+  "estimate": 1,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 878,
+  "ts": "2026-12-04T00:07:42.149252+00:00"
+}
