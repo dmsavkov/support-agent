@@ -27,6 +27,7 @@ from analysis.s10.prompts_extract import load_memories  # noqa: E402
 from lme import leak_guard as lg  # noqa: E402
 from lme.s14_packs import (  # noqa: E402
     build_method_pack,
+    gold_only,
     load_pairs,
     methods_for,
     noise_pack,
@@ -88,6 +89,10 @@ def build(arch: str, qid_file: Path, set_name: str, mode: str, history: str | No
             ratios.append(variant["token_ratio"])
             if not variant["matched"]:
                 unmatched.append(pack.qid)
+        elif mode == "gold":
+            # Gold answer sessions only — no distractor fill (retrieval-headroom read).
+            variant = gold_only(pack)
+            ratios.append(variant["token_ratio"])
         elif mode == "sweep3":
             variant = sweep_pack(pack)
             ratios.append(variant["token_ratio"])
@@ -139,7 +144,7 @@ def main() -> None:
     b.add_argument("--arch", required=True)
     b.add_argument("--qids", required=True, type=Path)
     b.add_argument("--set-name", required=True)
-    b.add_argument("--mode", default="method", choices=["method", "oracle", "sweep3", *NOISE_CHARS])
+    b.add_argument("--mode", default="method", choices=["method", "oracle", "gold", "sweep3", *NOISE_CHARS])
     b.add_argument("--history")
     b.add_argument("--limit", type=int)
     args = ap.parse_args()

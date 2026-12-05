@@ -61,8 +61,9 @@ ARMS: dict[str, dict[str, Any]] = {
     "TEMP": {"instr": INSTR_TEMPORAL_NOABS_V1, "prompt": "temp_noabs"},
 }
 READER_MAX_TOKENS = 1200
-REASONING_MAX_TOKENS = 800
+REASONING_MAX_TOKENS = 800  # R4-low default; pass reasoning_max_tokens=3000 for R4-high (NEM)
 CALLS_PER_QID = 2.0  # read + judge; _abs rows are rule-judged so the true mean is a little lower
+R4_HIGH_MAX_TOKENS = 3000
 # An arm stops (status quota_stopped) once its HTTP attempts pass this multiple of its estimate: a 429/5xx storm must
 # not drain the day's quota inside one arm (audit r1 #3).
 ATTEMPTS_CAP_FACTOR = 1.5
@@ -190,9 +191,11 @@ def run_arm(
     resume: Path | None = None,
     reasoning: bool = False,
     tag: str = "",
+    reasoning_max_tokens: int | None = None,
 ) -> dict:
     spec = ARMS[arm]
     reader_id = MODELS[model_label]
+    rmax = REASONING_MAX_TOKENS if reasoning_max_tokens is None else int(reasoning_max_tokens)
     preds = _load_preds(pack_run)
     mems = load_memories(pack_run, set(preds))
     todo = [q for q in (qids or list(preds)) if q in preds]
@@ -209,6 +212,7 @@ def run_arm(
     ident = {
         "arch": arm_label, "model_label": model_label, "set": set_name, "set_status": set_status, "replicate": replicate,
         "pack_prompts_sha256": _sha256(pack_run / "prompts.md"), "prompt": spec["prompt"], "reasoning": reasoning,
+        "reasoning_max_tokens": rmax if reasoning else 0,
         "qids_sha256": hashlib.sha256("\n".join(todo).encode()).hexdigest(),
     }
     if resume:
@@ -286,7 +290,7 @@ def run_arm(
                     prompt_version=f"s14-{spec['prompt']}",
                     setting=ns,
                     enable_reasoning=reasoning,
-                    reasoning_max_tokens=REASONING_MAX_TOKENS,
+                    reasoning_max_tokens=rmax,
                     # Noise100k reads are ~100k+ tokens; the 120 s client default is untested at that size (audit S3 #2).
                     timeout_s=LONG_READ_TIMEOUT_S if len(memory) > LONG_READ_CHARS else None,
                 )
@@ -495,6 +499,12 @@ def main() -> None:
     r.add_argument("--fake", action="store_true")
     r.add_argument("--resume", type=Path)
     r.add_argument("--reasoning", action="store_true")
+    r.add_argument(
+        "--reasoning-max-tokens",
+        type=int,
+        default=None,
+        help="NEM reasoning.max_tokens override (default 800 low / pass 3000 for high)",
+    )
     r.add_argument("--tag", default="")
     p = sub.add_parser("probe")
     p.add_argument("--pack-run", required=True, type=Path)
@@ -511,6 +521,7 @@ def main() -> None:
         model_label=args.model, arm=args.arm, pack_run=pack, set_name=args.set_name, set_status=args.set_status,
         replicate=args.replicate, qids=args.qids, fake=args.fake, limit=args.limit,
         resume=args.resume, reasoning=args.reasoning, tag=args.tag,
+        reasoning_max_tokens=args.reasoning_max_tokens,
     )
 
 

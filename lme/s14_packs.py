@@ -127,6 +127,51 @@ def _items_by_session(pack: Pack) -> dict[str, list[MemoryItem]]:
     return out
 
 
+def _gold_session_ids(pack: Pack) -> list[str]:
+    """Remapped gold answer session ids that exist in this pack's store (order preserved)."""
+    inv = {orig: rem for rem, orig in pack.id_map.items()}
+    return list(dict.fromkeys(inv[g] for g in pack.gold.answer_session_ids if g in inv))
+
+
+def gold_only(pack: Pack) -> dict:
+    """Memory = gold answer sessions only (no distractor fill). `_abs` / no-gold rows keep the method pack.
+
+    Used for a pure retrieval-headroom read: same prompt as the method pack, but only gold evidence.
+    """
+    if pack.qid.endswith("_abs") or not pack.gold.answer_session_ids:
+        return {
+            "oracle_kind": "method_pack",
+            "messages": pack.messages,
+            "memory_text": pack.memory_text,
+            "session_ids": pack.session_ids_remapped,
+            "method_pack_ids": pack.to_original(pack.session_ids_remapped),
+            "oracle_pack_ids": pack.to_original(pack.session_ids_remapped),
+            "n_gold_in_method_pack": 0,
+            "token_ratio": 1.0,
+            "matched": True,
+        }
+    by_sid = _items_by_session(pack)
+    chosen = _gold_session_ids(pack)
+    items = [it for sid in chosen for it in by_sid.get(sid, [])]
+    scores = {it.item_id: float(len(items) - i) for i, it in enumerate(items)}
+    messages, memory, sids_out = _render(pack, items, scores)
+    target = len(pack.memory_text)
+    ratio = len(memory) / target if target else 1.0
+    return {
+        "oracle_kind": "gold_only",
+        "messages": messages,
+        "memory_text": memory,
+        "session_ids": sids_out,
+        "method_pack_ids": pack.to_original(pack.session_ids_remapped),
+        "oracle_pack_ids": pack.to_original(chosen),
+        "n_gold_in_method_pack": sum(
+            1 for g in pack.gold.answer_session_ids if g in set(pack.to_original(pack.session_ids_remapped))
+        ),
+        "token_ratio": round(ratio, 4),
+        "matched": True,
+    }
+
+
 def oracle_at_k(pack: Pack) -> dict:
     """Gold sessions first, then top-ranked non-gold sessions until the method's k and size (+-5 %) are matched.
 
@@ -146,10 +191,8 @@ def oracle_at_k(pack: Pack) -> dict:
             "token_ratio": 1.0,
             "matched": True,
         }
-    inv = {orig: rem for rem, orig in pack.id_map.items()}
-    gold_remapped = [inv[g] for g in pack.gold.answer_session_ids if g in inv]
     by_sid = _items_by_session(pack)
-    chosen: list[str] = list(dict.fromkeys(gold_remapped))
+    chosen: list[str] = _gold_session_ids(pack)
     rest = [s for s in pack.ranked_remapped if s not in set(chosen)]
     target = len(pack.memory_text)
 
