@@ -306,3 +306,112 @@ You are a helpful assistant with access to records of your past conversations wi
 - Hawaii trip (mention, no duration): just got back from an island-hopping trip to Hawaii with family (date 2023-05-22) | quote: "By the way, I just got back from an amazing island-hopping trip to Hawaii with my family and it got me thinking about this."
 - Seattle trip duration: no data (date 2023-05-22) | quote: "I've always been fascinated by Japan. I've heard the food is amazing and the culture is so unique. What's the best time to visit Japan, and are there any specific festivals or events I should try to catch?"
 </memory>
+
+## ef9cf60a
+
+<memory>
+[id=s303 | 2023-05-27 (Sat)]
+- silver necklace for sister's birthday: no price stated (date 2023-05-27) | quote: "By the way, speaking of gifts, I've been doing a lot of gift shopping lately. I got my cousin a set of baby clothes and toys from the baby store near my place, and I spent around $40 on those gifts."
+
+[id=s401 | 2023-05-29 (Mon)]
+- Gift card to sister's favorite spa (previous gift): $100 (date 2023-05-29) | quote: "By the way, I got her a gift card to her favorite spa last time, which was $100, and she loved it."
+
+[id=s442 | 2023-05-30 (Tue)]
+- Gift for sister (silver necklace with small pendant from Tiffany's): around $200 (date 2023-05-30) | quote: "By the way, I just got a great gift for my sister recently - a silver necklace with a small pendant from Tiffany's that cost around $200."
+- Gift for sister (silver necklace with small pendant from Tiffany's): around $200 (date 2023-05-30) | quote: "By the way, I recently got my sister a silver necklace with a small pendant from Tiffany's that cost around $200, and she loved it."
+</memory>
+
+## gpt4_1e4a8aeb
+
+<memory>
+[id=s358 | 2023-04-21 (Fri)]
+- Tomato saplings planted: 12 new tomato saplings planted (date 2023-04-21) | quote: "By the way, I just planted 12 new tomato saplings today and I'm excited to see them grow."
+
+[id=s011 | 2023-03-17 (Fri)]
+- day attended the gardening workshop at a local nursery: 2023-03-17 (date 2023-03-17) | quote: "I just learned about composting and making my own potting soil at a gardening workshop at a local nursery today, so I'm hoping to incorporate those practices into my routine to improve soil health."
+
+[id=s168 | 2023-04-16 (Sun)]
+- attended gardening workshop (learned companion planting and crop rotation at a local workshop): date not stated; only that gardening began consistently three months before 2023-04-16, every Saturday morning (date 2023-04-16) | quote: "I'm glad I started gardening consistently three months ago, every Saturday morning, and learned about companion planting and crop rotation at a local workshop."
+- planted tomato saplings: no date or occurrence mentioned; tomatoes appear only as a crop type and companion-planting subject (date 2023-04-16) | quote: "Tomatoes, peppers, eggplants, and okra prefer warmer temperatures."
+</memory>
+
+## gpt4_21adecb5
+
+<memory>
+[id=s233 | 2022-11-17 (Thu)]
+- undergraduate degree completion: completed (no date given) (date 2022-11-17) | quote: "By the way, I just completed my undergraduate degree in computer science, so I have a solid foundation in CS concepts."
+
+[id=s430 | 2023-05-15 (Mon)]
+- Master's thesis submission date: 2023-05-15 (date 2023-05-15) | quote: "I just submitted my master's thesis on computer science today, and I'm looking to stay up-to-date with the latest developments in the field."
+</memory>
+
+## gpt4_2d58bcd6
+
+<memory>
+[id=s098 | 2023-05-23 (Tue)]
+- Finished reading 'The Hate U Give': finished (rushed to finish for book club meeting two weeks ago; finished a few days before the meeting) (date 2023-05-23 (Tue)) | quote: "I just finished "The Hate U Give" by Angie Thomas, which I had to rush to finish for my book club meeting two weeks ago - I was the only one who hadn't finished it, but I managed to finish it a few days before."
+- Finished reading 'The Nightingale': finished last weekend (date 2023-05-23 (Tue)) | quote: "I actually finished reading three fiction novels last weekend - "The Seven Husbands of Evelyn Hugo", "The Silent Patient", and "The Nightingale"."
+
+[id=s006 | 2023-05-23 (Tue)]
+- The Nightingale finish date: January 25th (date 2023-05-23) | quote: "I just finished a historical fiction novel, "The Nightingale" by Kristin Hannah, on January 25th, and I'm in the mood for something similar."
+- The Hate U Give mention: not mentioned in session (date 2023-05-23) | quote: "I've also got a few contemporary fiction novels on my list, including "The Hating Game" which I really enjoyed recently."
+
+[id=s363 | 2023-05-23 (Tue)]
+- The Nightingale: finished reading (last weekend relative to 2023-05-23) (date 2023-05-23) | quote: "I just finished reading three fiction novels - "The Seven Husbands of Evelyn Hugo" by Taylor Jenkins Reid, "The Silent Patient" by Alex Michaelides, and "The Nightingale" by Kristin Hannah, which I finished last weekend."
+
+[id=s448 | 2023-05-23 (Tue)]
+- Finished reading 'The Nightingale': finished (date 2023-05-23 (Tue)) | quote: "I just finished "The Nightingale" and loved it."
+- Finished reading 'The Hate U Give': no record found (date 2023-05-23 (Tue)) | quote: "I'm looking for some book recommendations."
+
+[id=s149 | 2023-05-23 (Tue)]
+- The Nightingale: already read (finished before 2023-05-23) (date 2023-05-23) | quote: "I've actually already read The Nightingale, but I'll definitely check out the other suggestions."
+- The Hate U Give: no mention in session (date 2023-05-23) | quote: "I'm looking for some new audiobook recommendations. I've been listening to a lot of self-help and history books lately, but I'm open to trying something different. Do you have any suggestions?"
+
+[id=s092 | 2023-05-23 (Tue)]
+- The Nightingale — completion status: finished reading (book club just finished discussing it) (date 2023-05-23) | quote: "we just finished discussing our latest book, "The Nightingale""
+- The Hate U Give — completion status: no mention anywhere in the session (date 2023-05-23) | quote: "I'm looking for some book recommendations."
+</memory>
+
+## gpt4_468eb063
+
+<memory>
+(no facts extracted)
+</memory>
+
+## gpt4_65aabe59
+
+<memory>
+[id=s228 | 2023-05-21 (Sun)]
+- smart thermostat setup date: set up a month ago (about 2023-04-21) (date 2023-05-21) | quote: "since I set up my smart thermostat a month ago, I've noticed that it's been learning my schedule and preferences"
+- smart thermostat status: already set up and helpful for energy bills (date 2023-05-21) | quote: "I've been trying to reduce my energy bills and set up a new smart thermostat, which has been helpful."
+- mesh network system: no mention in session (date 2023-05-21) | quote: "Wi-Fi: Wi-Fi 6 (802.11ax) is the latest standard, providing faster and more reliable connectivity."
+
+[id=s334 | 2023-05-21 (Sun)]
+- mesh network system setup date: upgraded 3 weeks before 2023-05-21 (approx. 2023-04-30) (date 2023-05-21) | quote: "Since I've recently upgraded my home Wi-Fi router 3 weeks ago, which has significantly improved the coverage and speed of my internet connection throughout the house"
+- smart thermostat setup date: not mentioned in session (date 2023-05-21) | quote: "Since I recently upgraded my home Wi-Fi router to a new mesh network system, which has significantly improved my internet connection, I'm thinking maybe it's time to upgrade my computer too."
+</memory>
+
+## gpt4_7de946e7
+
+<memory>
+[id=s005 | 2023-02-28 (Tue)]
+- skin tag removal: minor surgical procedure to remove a skin tag on the neck on February 22nd (already healed) (date 2023-02-28) | quote: "Also, I had a minor surgical procedure to remove a skin tag on my neck on February 22nd, and I'm just happy that it's all healed up now."
+- skin tag removal: recently had a skin tag removed from the neck (no date given) (date 2023-02-28) | quote: "I recently had a skin tag removed from my neck and I'm still taking antibiotics for pneumonia."
+- pneumonia / antibiotics: still taking antibiotics for pneumonia, no onset date given (date 2023-02-28) | quote: "I'm actually still taking antibiotics for pneumonia, which I'm supposed to finish soon."
+</memory>
+
+## gpt4_a56e767c
+
+<memory>
+[id=s302 | 2023-05-26 (Fri)]
+- movie festival attended: AFI Fest (in LA) — attended a screening of "Joker" and a Q&A with Todd Phillips and Joaquin Phoenix (date 2023-05-26) | quote: "By the way, I just got back from AFI Fest in LA, where I attended a screening of "Joker" and got to see Todd Phillips and Joaquin Phoenix during the Q&A session - it was really thought-provoking."
+- movie festival attended (restated): AFI Fest — saw "Joker" and attended Q&A session with Todd Phillips and Joaquin Phoenix (date 2023-05-26) | quote: "I've been fortunate enough to attend some amazing festivals, like AFI Fest, where I got to see "Joker" and attend a Q&A session with Todd Phillips and Joaquin Phoenix."
+
+[id=s105 | 2023-05-22 (Mon)]
+- music festival attended: local festival (saw The Whiskey Wanderers) (date before 2023-05-22 (exact date not stated)) | quote: "I saw them at a local festival recently and loved their folk-rock sound."
+
+[id=s035 | 2023-05-20 (Sat)]
+- Literary Festival: 1 (Event 2: February 17th, City Convention Center - panel discussion featuring James Lee) (date 2023-05-20) | quote: "I remember the literary festival was on February 17th at the city's convention center, where I listened to a panel discussion featuring James Lee. Can you add that to the events list?"
+- Local Library author reading (not a festival): Event 1: February 10th, Local Library - Rachel Smith reading (date 2023-05-20) | quote: "The event was on February 10th at the local library, where Rachel Smith read from her debut novel "The Lost City"."
+- Poetry reading (not a festival): Event 3: March 2nd, Independent Bookstore (Arts District) - Emily Patel (date 2023-05-20) | quote: "I also attended a poetry reading by Emily Patel on March 2nd at an independent bookstore in the arts district. Can you add that to the events list?"
+</memory>
