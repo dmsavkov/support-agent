@@ -381,3 +381,9 @@ Approvals 1000. Launch: X2 ERN extract on dev_x30/A75-M; parallel NEM G0 full li
 - G3 full30 **9/30** (+2 vs G0). Extra tools barely used.
 - Soft remaining ~468. Phase 6 on 2026-12-06.
 
+### Day 6 freeze (2026-12-05 UTC)
+
+- Tier 2 done for runnable arms: X1/X2, Q3, G0/G3, NEM R4-low.
+- Cut / deferred: X5, X6, S4 screen (no runner) — see `checks/phase6-freeze-2026-12-05.md`.
+- Phase 6 (2026-12-06): NEM R1 rep2; HL1 ×2; final R4 once; report. Open: arm-S3 F-link.
+

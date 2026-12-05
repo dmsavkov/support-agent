@@ -227,3 +227,9 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 - Tools: later_mentions×2, search×3, neighbors×0 — G3 surface almost unused; **+2 vs G0 7/30**.
 - **X2 closed:** TEMP 20/30 (+1 vs X1 notes 19/30; −3 vs method TEMP 23/30).
 
+## 2026-12-05 — Day 6 Phase 6 freeze
+
+- Soft remaining ~465 held. Tier 2 cut: X5/X6/S4 screen not run (runners missing / Day-7 reserve).
+- Locked diagnostics: X2 TEMP 20/30; G3 9/30; G0 7/30; X1 TEMP 19/30.
+- Phase 6 list frozen in `checks/phase6-freeze-2026-12-05.md`.
+
