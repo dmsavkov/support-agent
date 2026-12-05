@@ -30,4 +30,4 @@ Open question (unchanged): `arm-S3.md` F-link F1/F3 vs F2.
 
 ## Soft-day policy rest of Day 6
 
-Hold remaining ~465 as slack / optional tiny diagnostics only. Do **not** start X5/X6 or S4 implementation tonight — Phase 6 quota has priority tomorrow.
+**Superseded:** unused daily soft is lost at 03:00 MSK; Phase 6 still gets tomorrow's 900. Day-6 burn spent leftover on gold-only oracle (NEM+ERN), Q4/Q5 screens, NEM R4-high, and X1/X2 loss labels — stopped with **~120** soft remaining (≥50). See `checks/days1-6-ledger.md`. Do **not** start X5/X6 or S4 — Phase 6 quota has priority on Day 7.

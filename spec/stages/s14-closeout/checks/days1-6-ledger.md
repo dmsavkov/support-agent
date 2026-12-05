@@ -15,10 +15,10 @@ Noise floor for a scored cell: **floor(n) = 0.082·n** (plan §6). A delta “ex
 | 3 · 2026-12-02 | 859 | 1082 | 220 | **862** | 38 |
 | 4 · 2026-12-03 | 876 | 1000 | 119 | **881** | 19 |
 | 5 · 2026-12-04 | 834 | 882 | 47 | **835** | 65 |
-| 6 · 2026-12-05 | *in progress — see live `spent_today`* | — | — | — | target stop ≤50 rem |
-| **sum D1–D5** | | | | **4127** | |
+| 6 · 2026-12-05 | 763 | 830 | 55 | **780** (remote) | **120** (stop ≥50) |
+| **sum D1–D6** | | | | **≈4907** | |
 
-Day-6 burn (this closeout pass): gold-only oracle NEM+ERN on union61, Q4/Q5 0-call screens, NEM R4-high, X1/X2 loss labels — stop with **≤50** soft remaining.
+Day-6 burn completed (a→d): gold-only oracle NEM+ERN, Q4/Q5 screens, NEM R4-high, X1/X2 loss taxonomy. Soft remaining **120** (≥50 stop).
 
 ---
 
@@ -70,12 +70,15 @@ Full S2 / S3 cell tables: `checks/s2/S2-{ERN,NEM}-report.md`, `checks/s3/S3-{ERN
 
 ### Day-6 burn (this pass)
 
-| Arm | status |
-|-----|--------|
-| Gold-only oracle CUR NEM A75 union61 | running / see results dir |
-| Gold-only oracle CUR ERN A75 union61 | queued after NEM |
-| NEM R4-high A75 union61 (reasoning.max_tokens=3000) | queued after oracles |
-| Q4/Q5 retrieval-recall screens | 0-call; see `checks/q-screen/*-Q45*` |
+| Arm | req | n | score | baseline | Δ | floor | >floor? |
+|-----|----:|--:|------:|----------|--:|------:|:-------:|
+| Gold-only CUR NEM A75 union61 | 113 | 61 | 45/61 | method 32/61 | **+13** | 5.0 | **yes** |
+| Gold-only CUR ERN A75 union61 | 114 | 61 | 48/61 | method 37/61 | **+11** | 5.0 | **yes** |
+| NEM R4-high A75 union61 | 107 | 61 | 40/61 | R4-low 37/61 · off 32/61 | +3 / **+8** | 5.0 | no / **yes** |
+| Q4/Q5 screens (A72+A75) | 0 | 61 | recall flat | Q0 | 0 | — | no pass |
+| X1/X2 loss taxonomy | 0 | — | labelled | — | — | — | `checks/x-loss/` |
+
+Reports: `checks/oracle-gold/union61-A75-gold-CUR.md`, `checks/r4/NEM-R4-high-A75-full.md`, `checks/q-screen/*-Q45*`.
 
 ---
 
@@ -102,10 +105,10 @@ Full S2 / S3 cell tables: `checks/s2/S2-{ERN,NEM}-report.md`, `checks/s3/S3-{ERN
 | (b) X2 | **done** | 20/30 vs method 23/30 (−3); +1 vs X1; still fails pass rule. Loss taxonomy: `checks/x-loss/X1-X2-losses-vs-TEMP.md`. |
 | (c) X5 | **cut** | Batching runner not wired beyond level-1; Day-7 reserve. |
 | (d) X6 | **cut** | No dedicated extract variant; Day-7 reserve. |
-| (e) Q1–Q8 retrieval-recall screen | **partial** | Q1/Q3/Q7 screened Day 3; **Q4/Q5** screened Day 6 (0-call). **Q2/Q6/Q8** need planner LLM calls — not run (no planner harness in `s14_query_screen`). Only Q3 went to reader. |
+| (e) Q1–Q8 retrieval-recall screen | **partial** | Q1/Q3/Q7 Day 3; Q4/Q5 Day 6 (0-call, no pass). Q2/Q6/Q8 deferred — planner harness missing (`q-screen/Q2-Q6-Q8-deferred.md`). |
 | (e′) top query arms → reader | **partial** | Q3 only; net 0 ERN / +2 NEM (inside floor). |
 | (f) G3 + G0 | **done** | G0 7/30; G3 9/30 (+2, inside floor). |
-| (g) R4 low on dev | **done** (NEM) | A75 +5 / A72 +2 / hard30 +5. ERN R4 skipped (RPM / Tier-2 order). R4-high was Tier 3; Day-6 burn tests it anyway. |
+| (g) R4 low on dev | **done** (NEM) | A75 +5 / A72 +2 / hard30 +5. Day-6 R4-high 40/61 (+3 vs low, inside floor; +8 vs off). Freeze low for Phase 6. |
 | (h) S4 chunked retrieval screen | **cut** | No chunked reindex runner; V6 truncation audit already mandatory. |
 
 ### Tier 3 (deferred — recorded, not run unless reopened)
@@ -116,7 +119,7 @@ G1a/G1b, G2, C1, X3/X4/X7, W1, S3 1M, S5, L1/L2, NEM-extractor X variants — **
 
 ## 4. Why ~10 scored arms in 6 days (one paragraph)
 
-See closeout note in the Day-6 burn report / chat reply: the binding constraint was **per-arm request cost under a hard daily soft cap**, not engineering idle time alone — extract arms alone burned ~1k usable calls, agent arms another ~700, and ERN 429/hang retries inflated wall time so only a handful of fully scored reader cells fit per day after Tier-1 saturation/noise buys.
+Six days produced about ten fully scored arms because **per-arm request cost under the 900 soft day was the binding constraint**, not idle engineering time and not a pure wait queue. After Tier 1 bought R1/S2/S3 (~2k calls), each Tier-2 reader cell still cost ~110 usable calls and extract/agent arms ate ~1.0k + ~0.7k more; ERN 429 backoffs stretched wall clock so days ended RPM-starved with leftover soft quota that could not buy another scored cell. Engineering time mattered for harness gaps (X5/X6/S4/Q2 planners), but the throughput math — ~2 calls/qid including judge, 61-qid sets, two readers — is what capped the scoreboard at ~10.
 
 ---
 

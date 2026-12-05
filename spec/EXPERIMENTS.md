@@ -233,3 +233,13 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 - Locked diagnostics: X2 TEMP 20/30; G3 9/30; G0 7/30; X1 TEMP 19/30.
 - Phase 6 list frozen in `checks/phase6-freeze-2026-12-05.md`.
 
+## 2026-12-05 — Day 6 pre–Phase 6 burn (soft leftover → stop ≥50 rem)
+
+- **Policy correction:** daily unused soft is lost at 03:00 MSK; Phase 6 still gets Day-7's 900. Spent Day-6 leftover a→d; final soft remaining **~120**.
+- **Gold-only oracle** A75 union61 CUR: NEM **45/61** (+13 vs method 32); ERN **48/61** (+11 vs 37). Floor 5.0 — both exceed. Pack ALL 57 / PARTIAL 2 / ABSENT 2.
+- **Q4/Q5 screen** (0-call): A75 and A72 recall flat vs Q0 (no pass). Q2/Q6/Q8 deferred (planner).
+- **NEM R4-high** (reasoning.max_tokens=3000): **40/61** vs low 37 (+3, inside floor) vs off 32 (+8). Fix: completion `max_tokens = 1200 + rmax`.
+- **X1/X2 losses vs TEMP:** taxonomy in `checks/x-loss/` (dropped operand / wrong compose / wrong item).
+- **Ledger:** `checks/days1-6-ledger.md` (day spend, per-arm Δ vs floor, Tier 1/2 status including S2/S3).
+- Architecture: `gold_only` packs; `standing_pack` Q4/Q5; R4-high max_tokens budget.
+
