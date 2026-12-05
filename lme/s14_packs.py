@@ -298,6 +298,54 @@ def sweep_pack(pack: Pack, k_add: int = 3) -> dict:
     }
 
 
+# ~1.5k reader tokens for the standing profile add-on (methods.md Q4/Q5); char proxy matches noise_pack (4 chars/token).
+STANDING_EXTRA_CHARS = 1500 * 4
+
+
+def standing_pack(pack: Pack, queries: tuple[str, ...] | list[str], extra_chars: int = STANDING_EXTRA_CHARS) -> dict:
+    """Method pack plus sessions hit by standing BM25 queries, appended until `extra_chars` (Q4/Q5 profile pack)."""
+    from lme.retrieve import ItemIndex
+
+    index = ItemIndex(pack.store_items)
+    by_sid = _items_by_session(pack)
+    have = set(pack.session_ids_remapped)
+    scores: dict[str, float] = {}
+    for q in queries:
+        for item_id, score in index.bm25(q):
+            if score <= 0:
+                continue
+            sid = index.by_id[item_id].session_id
+            if sid in have:
+                continue
+            scores[sid] = max(scores.get(sid, 0.0), float(score))
+    ranked = [sid for sid, _ in sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))]
+    added: list[str] = []
+    memory = pack.memory_text
+    for sid in ranked:
+        items = by_sid.get(sid, [])
+        if not items:
+            continue
+        chunk = _render(pack, items, {it.item_id: 0.0 for it in items})[1]
+        if added and len(memory) + 2 + len(chunk) - len(pack.memory_text) > extra_chars:
+            break
+        added.append(sid)
+        memory = memory + ("\n\n" + chunk if chunk else "")
+        if len(memory) - len(pack.memory_text) >= extra_chars:
+            break
+    messages = build_reader_messages(pack.public, memory=memory, methods=pack.methods)
+    return {
+        "oracle_kind": "standing",
+        "messages": messages,
+        "memory_text": memory,
+        "session_ids": list(pack.session_ids_remapped) + added,
+        "method_pack_ids": pack.to_original(pack.session_ids_remapped),
+        "standing_ids": pack.to_original(added),
+        "standing_queries": list(queries),
+        "added_chars": len(memory) - len(pack.memory_text),
+        "token_ratio": round(len(memory) / len(pack.memory_text), 4) if pack.memory_text else 1.0,
+    }
+
+
 def prediction_row(pack: Pack, variant: dict | None, gold_status: str | None, setting: str) -> dict:
     ids_rem = variant["session_ids"] if variant else pack.session_ids_remapped
     ids_orig = pack.to_original(ids_rem)

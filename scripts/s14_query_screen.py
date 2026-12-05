@@ -19,7 +19,9 @@ Methods implemented here (the rule-based, no-call ones):
       not already in the pack are appended (tokens added are reported; this method is NOT at equal tokens).
 - Q7  real date window parsed from the question and the question date, hard filter in retrieval with a fall-through to
       the unfiltered plan when no stored session falls in the window (empty-range rate reported).
-Q4/Q5 (profile pack), Q2, Q6, Q8 need design or model calls and are not in this script.
+- Q4  profile pack: fixed STANDING_QUERIES BM25 hits appended (≤ ~1.5k tokens).
+- Q5  same as Q4 but STANDING_BY_TYPE[predicted_type] (unknown → other).
+Q2, Q6, Q8 need planner/model calls and are not in this script (0-call screen skips them).
 """
 
 from __future__ import annotations
@@ -37,12 +39,22 @@ sys.path.insert(0, str(ROOT))
 
 from lme import leak_guard as lg  # noqa: E402
 from lme import pipeline  # noqa: E402
-from lme.s14_packs import build_method_pack, load_pairs, methods_for, sweep_pack  # noqa: E402
-from lme.s14_query import filter_by_window, parse_qdate, parse_window, plan_log, predict_type, q1_queries  # noqa: E402
+from lme.s14_packs import build_method_pack, load_pairs, methods_for, standing_pack, sweep_pack  # noqa: E402
+from lme.s14_query import (  # noqa: E402
+    STANDING_BY_TYPE,
+    STANDING_QUERIES,
+    filter_by_window,
+    parse_qdate,
+    parse_window,
+    plan_log,
+    predict_type,
+    q1_queries,
+)
 from lme.types import QueryPlan  # noqa: E402
 
 SWEEP_ADD = 3
 STAGE = ROOT / "spec/stages/s14-closeout"
+ZERO_CALL = ("Q1", "Q3", "Q4", "Q5", "Q7")
 
 
 def _session_dates(instance) -> dict[str, "date"]:
@@ -96,7 +108,7 @@ def main() -> int:
     ap.add_argument("--qids-file", required=True)
     ap.add_argument("--history", required=True)
     ap.add_argument("--set-name", required=True)
-    ap.add_argument("--methods", nargs="+", default=["Q1", "Q3", "Q7"], choices=["Q1", "Q3", "Q7"])
+    ap.add_argument("--methods", nargs="+", default=["Q1", "Q3", "Q4", "Q5", "Q7"], choices=list(ZERO_CALL))
     ap.add_argument("--limit", type=int)
     ap.add_argument("--out")
     args = ap.parse_args()
@@ -126,7 +138,36 @@ def main() -> int:
                 if m == "Q3":
                     v = sweep_pack(base, SWEEP_ADD)
                     ids = set(base.to_original(v["session_ids"]))
-                    rows[m][public.qid] = {"type": gold.question_type, "status": status(g, ids), "added_sessions": len(v["swept_ids"]), "added_chars": v["added_chars"]}
+                    rows[m][public.qid] = {
+                        "type": gold.question_type,
+                        "status": status(g, ids),
+                        "added_sessions": len(v["swept_ids"]),
+                        "added_chars": v["added_chars"],
+                    }
+                    continue
+                if m in ("Q4", "Q5"):
+                    predicted = predict_type(public.question)
+                    if m == "Q4":
+                        queries = STANDING_QUERIES
+                    else:
+                        key = predicted if predicted in STANDING_BY_TYPE else "other"
+                        queries = STANDING_BY_TYPE[key]
+                    v = standing_pack(base, queries)
+                    ids = set(base.to_original(v["session_ids"]))
+                    rows[m][public.qid] = {
+                        "type": gold.question_type,
+                        "status": status(g, ids),
+                        "added_sessions": len(v["standing_ids"]),
+                        "added_chars": v["added_chars"],
+                        "predicted_type": predicted,
+                    }
+                    plan_logs.setdefault(m, {})[public.qid] = {
+                        "method": m,
+                        "predicted_type": predicted,
+                        "standing_queries": list(queries),
+                        "standing_ids": v["standing_ids"],
+                        "added_chars": v["added_chars"],
+                    }
                     continue
                 factory = PlanFactory(m)
                 pipeline.plan_query = factory
@@ -135,8 +176,12 @@ def main() -> int:
                 finally:
                     pipeline.plan_query = real_plan
                 ids = set(pack.to_original(pack.session_ids_remapped))
-                rows[m][public.qid] = {"type": gold.question_type, "status": status(g, ids), "added_chars": 0,
-                                       "fallback": bool(factory.logs.get(public.qid, {}).get("fallback"))}
+                rows[m][public.qid] = {
+                    "type": gold.question_type,
+                    "status": status(g, ids),
+                    "added_chars": 0,
+                    "fallback": bool(factory.logs.get(public.qid, {}).get("fallback")),
+                }
                 plan_logs.setdefault(m, {})[public.qid] = factory.logs.get(public.qid)
             logger.info("{}: {}", public.qid, {m: rows[m][public.qid]["status"] for m in rows})
     finally:
@@ -144,6 +189,7 @@ def main() -> int:
     report = summarise(rows, args.methods)
     report["arch"], report["set"] = args.arch, args.set_name
     report["plan_logs"] = plan_logs
+    report["skipped_need_planner"] = ["Q2", "Q6", "Q8"]
     stem = Path(args.out) if args.out else STAGE / "checks" / "q-screen" / f"{args.arch}__{args.set_name}"
     stem.parent.mkdir(parents=True, exist_ok=True)
     stem.with_suffix(".json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
