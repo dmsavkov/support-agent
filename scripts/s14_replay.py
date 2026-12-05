@@ -280,10 +280,14 @@ def run_arm(
             before = llm.budget.real_calls
             before_att, before_429 = llm.budget.attempts, llm.budget.attempts_429
             try:
+                # OpenRouter max_tokens budgets the whole completion (reasoning + answer).
+                # R4-high sets reasoning.max_tokens=3000; with READER_MAX_TOKENS=1200 alone the
+                # model fills the cap with reasoning and every retry dies as reasoning-only/length.
+                read_max = READER_MAX_TOKENS + (rmax if reasoning else 0)
                 read = llm.chat(
                     msgs,
                     model=reader_id,
-                    max_tokens=READER_MAX_TOKENS,
+                    max_tokens=read_max,
                     role="read",
                     temperature=0,
                     fallbacks=[],
