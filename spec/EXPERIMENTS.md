@@ -215,3 +215,9 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 - **X2:** extract 22/30 recall 28/30; TEMP compose on 16 notes **11/16**.
 - Architecture deltas: G3 date coerce; X2 mid-arm remain_est; notes pack all-done on resume.
 
+## 2026-12-05 — X2 full extract+TEMP compose
+
+- **X2 extract:** 30/30; recall 40/43.
+- **X2 TEMP compose:** **20/30**. Delta vs X1 notes TEMP 19/30 = **+1**; vs method TEMP ref 23/30 = **−3**.
+- High extract recall again did not close the gap to method TEMP ref (same pattern as X1: 19/30 vs 23/30).
+
