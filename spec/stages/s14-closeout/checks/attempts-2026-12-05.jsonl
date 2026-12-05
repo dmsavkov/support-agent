@@ -60,3 +60,9 @@
 {"ts": "2026-12-05T01:03:28.637206+00:00", "arm": "S14-G3-NEM", "qid": "ce6d2d27", "attempts": 8, "attempts_429": 0, "usable": 8}
 {"ts": "2026-12-05T01:04:05.815296+00:00", "arm": "S14-G3-NEM", "qid": "71315a70", "attempts": 9, "attempts_429": 0, "usable": 9}
 {"ts": "2026-12-05T01:05:14.664086+00:00", "arm": "S14-G3-NEM", "qid": "4b24c848", "attempts": 9, "attempts_429": 0, "usable": 9}
+{"ts": "2026-12-05T01:20:57.370861+00:00", "arm": "S14-G3-NEM", "qid": "370a8ff4", "attempts": 9, "attempts_429": 0, "usable": 9}
+{"ts": "2026-12-05T01:21:31.007604+00:00", "arm": "S14-G3-NEM", "qid": "gpt4_7de946e7", "attempts": 8, "attempts_429": 0, "usable": 8}
+{"ts": "2026-12-05T01:22:09.169014+00:00", "arm": "S14-G3-NEM", "qid": "gpt4_98f46fc6", "attempts": 9, "attempts_429": 0, "usable": 9}
+{"ts": "2026-12-05T01:22:48.032358+00:00", "arm": "S14-G3-NEM", "qid": "gpt4_65aabe59", "attempts": 9, "attempts_429": 0, "usable": 9}
+{"ts": "2026-12-05T01:23:22.167192+00:00", "arm": "S14-G3-NEM", "qid": "gpt4_1e4a8aeb", "attempts": 8, "attempts_429": 0, "usable": 8}
+{"ts": "2026-12-05T01:23:55.275740+00:00", "arm": "S14-G3-NEM", "qid": "71017276", "attempts": 8, "attempts_429": 0, "usable": 8}
