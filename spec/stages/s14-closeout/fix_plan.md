@@ -371,3 +371,7 @@ Approvals 1000. Launch: X2 ERN extract on dev_x30/A75-M; parallel NEM G0 full li
 - X2 extract 22/30 (recall high); TEMP compose partial 11/16.
 - Day 6: finish X2 8 qids + full TEMP recompose; then optional NEM/S4.
 
+### Day 6 start (2026-12-05 UTC)
+
+- Approvals `2026-12-05=1000`. Priority: X2 extract remaining 8 → full TEMP recompose.
+
