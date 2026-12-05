@@ -1,0 +1,10 @@
+{
+  "arm": "S14-ERN-TEMP",
+  "run_id": "S14-ERN-TEMP__dev_x30_x2_notes__rep2",
+  "status": "success",
+  "n": 30,
+  "n_correct": 20,
+  "real_calls": 55,
+  "text_source_reasoning_fallback": 0,
+  "fake": false
+}

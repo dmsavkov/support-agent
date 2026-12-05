@@ -1,7 +1,8 @@
-# X2 ERN TEMP compose on notes (partial 16)
+# X2 ERN TEMP compose on notes — full 30
 
-- Run: `results/lme/S14-ERN-TEMP__dev_x30_x2_notes__rep1/20261204_032058`
-- Notes pack at compose time: **16/30** extracted (prompts.md rebuilt from notes.jsonl).
-- **Score: 11/16 (68.8%)**
-- Compare (not like-for-like): X1 notes TEMP **19/30 (63.3%)**; method TEMP ref **23/30**.
-- Partial X2 rate is slightly above X1 notes rate; need full 30 extract + recompose for a fair cut.
+- Run: `results/lme/S14-ERN-TEMP__dev_x30_x2_notes__rep2/20261205_004523`
+- Notes pack: X2 extract complete (30/30).
+- **Score: 20/30**
+- Compare: X1 notes TEMP **19/30**; method TEMP ref **23/30**.
+- Day5 partial (16 notes) was **11/16**.
+- Net vs X1 notes: **+1**; vs method TEMP ref: **-3**.
