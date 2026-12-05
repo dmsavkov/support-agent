@@ -375,3 +375,9 @@ Approvals 1000. Launch: X2 ERN extract on dev_x30/A75-M; parallel NEM G0 full li
 
 - Approvals `2026-12-05=1000`. Priority: X2 extract remaining 8 → full TEMP recompose.
 
+### Day 6 mid (2026-12-05 UTC)
+
+- X2 extract 30/30 recall 40/43; TEMP compose **20/30** (+1 vs X1, −3 vs method TEMP ref).
+- G3 full30 **9/30** (+2 vs G0). Extra tools barely used.
+- Soft remaining ~468. Phase 6 on 2026-12-06.
+

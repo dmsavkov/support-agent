@@ -221,3 +221,9 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 - **X2 TEMP compose:** **20/30**. Delta vs X1 notes TEMP 19/30 = **+1**; vs method TEMP ref 23/30 = **−3**.
 - High extract recall again did not close the gap to method TEMP ref (same pattern as X1: 19/30 vs 23/30).
 
+## 2026-12-05 — NEM G3 full30 = 9/30
+
+- **G3 NEM full30:** 9/30 (head24 hung → tail6). Buckets: correct 9 / evidence_not_opened 21.
+- Tools: later_mentions×2, search×3, neighbors×0 — G3 surface almost unused; **+2 vs G0 7/30**.
+- **X2 closed:** TEMP 20/30 (+1 vs X1 notes 19/30; −3 vs method TEMP 23/30).
+
