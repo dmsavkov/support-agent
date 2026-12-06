@@ -1,0 +1,38 @@
+{
+  "arch": "S14-NEM-CURp6dist",
+  "model_label": "NEM",
+  "set": "fresh_v2_noise40_m_n30k_rand",
+  "set_status": "clean",
+  "replicate": 1,
+  "pack_prompts_sha256": "01ca9c334cc1dd3da04c1626605a15ebee0e3c15de0f705187745bd7ed1d77f4",
+  "prompt": "direct",
+  "reasoning": false,
+  "reasoning_max_tokens": 0,
+  "qids_sha256": "c335f8b0a622528af928a3e6006be179763870012e0041d88d0ced384b0ab81e",
+  "mode": "real",
+  "tag": "s14",
+  "status": "success",
+  "stop_reason": null,
+  "reader_requested": "nvidia/nemotron-3.5-super-vl:free",
+  "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "replay_only": true,
+  "real_calls": 27,
+  "n": 15,
+  "served_models": [
+    "nvidia/nemotron-3.5-super-vl:free"
+  ],
+  "wall_s": 144.5,
+  "sessions": [
+    {
+      "git_sha": "8f2e8226151d47ced0a51c05bf8e7b9f17aa79cd",
+      "ts": "20261206_191320",
+      "start": "2026-12-06T19:13:20.948602+00:00",
+      "stop_reason": null,
+      "wall_s": 144.5
+    }
+  ],
+  "pack_run": "/agent/repos/support-agent/results/lme/S14-PACK-A72-M__fresh_v2_noise40_m-noise30k_random/20261206_190936",
+  "git_sha": "8f2e8226151d47ced0a51c05bf8e7b9f17aa79cd",
+  "cache_hits": 0,
+  "ts": "20261206_191320"
+}
