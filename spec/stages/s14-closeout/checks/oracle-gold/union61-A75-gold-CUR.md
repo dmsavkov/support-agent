@@ -13,4 +13,6 @@ ALL-gold pack rows only (n=57): NEM gold 42/57 vs method 29/57; ERN gold 45/57 v
 
 Gold-only packs lift both readers well above the noise floor (+13 NEM, +11 ERN). Retrieval still leaves accuracy on the table vs method packs — consistent with S2 ERN headroom on M. ABSENT/PARTIAL rows (4/61) are an upper bound the reader cannot recover without better retrieval.
 
+**Type split (0-call):** 77% (NEM) / 82% (ERN) of the net is **multi-session + temporal-reasoning** — structure-leak risk on gold-only packs. See `union61-A75-gold-by-type.md`.
+
 Runs: NEM `S14-NEM-CURgold__union61_A75_gold__rep1/20261205_110348` (113 calls); ERN `S14-ERN-CURgold__union61_A75_gold__rep1/20261205_111330` (114 calls).

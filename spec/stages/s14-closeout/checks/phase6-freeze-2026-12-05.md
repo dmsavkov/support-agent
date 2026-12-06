@@ -26,7 +26,7 @@ Soft day mid: usable ~429 / remaining ~465. Day 7 (2026-12-06) reserved for Phas
 3. **Final R4 setting once** on `fresh_v2` if R3/R4-dev pre-registered a low setting (NEM R4-low is the candidate from Day 3–4; confirm against `checks/r4/` before fire).
 4. **Report** — SC-5 closeout writeup; no new Tier 2 arms.
 
-Open question (unchanged): `arm-S3.md` F-link F1/F3 vs F2.
+S3 F-link **resolved 2026-12-06:** F1/F3 (not F2).
 
 ## Soft-day policy rest of Day 6
 

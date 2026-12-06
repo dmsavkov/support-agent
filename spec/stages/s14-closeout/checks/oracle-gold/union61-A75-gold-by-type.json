@@ -1,0 +1,116 @@
+{
+  "NEM": {
+    "reader": "NEM",
+    "total_net": 13,
+    "multi_session_plus_temporal_net": 10,
+    "share_multi_temporal": 0.769,
+    "by_type": {
+      "single-session-user": {
+        "n": 8,
+        "method": 7,
+        "gold": 7,
+        "wins": 0,
+        "losses": 0,
+        "net": 0
+      },
+      "single-session-assistant": {
+        "n": 3,
+        "method": 3,
+        "gold": 3,
+        "wins": 0,
+        "losses": 0,
+        "net": 0
+      },
+      "single-session-preference": {
+        "n": 4,
+        "method": 1,
+        "gold": 1,
+        "wins": 0,
+        "losses": 0,
+        "net": 0
+      },
+      "multi-session": {
+        "n": 18,
+        "method": 10,
+        "gold": 13,
+        "wins": 3,
+        "losses": 0,
+        "net": 3
+      },
+      "knowledge-update": {
+        "n": 12,
+        "method": 7,
+        "gold": 10,
+        "wins": 3,
+        "losses": 0,
+        "net": 3
+      },
+      "temporal-reasoning": {
+        "n": 16,
+        "method": 4,
+        "gold": 11,
+        "wins": 7,
+        "losses": 0,
+        "net": 7
+      }
+    },
+    "structure_leak_flag": true
+  },
+  "ERN": {
+    "reader": "ERN",
+    "total_net": 11,
+    "multi_session_plus_temporal_net": 9,
+    "share_multi_temporal": 0.818,
+    "by_type": {
+      "single-session-user": {
+        "n": 8,
+        "method": 7,
+        "gold": 8,
+        "wins": 1,
+        "losses": 0,
+        "net": 1
+      },
+      "single-session-assistant": {
+        "n": 3,
+        "method": 3,
+        "gold": 3,
+        "wins": 0,
+        "losses": 0,
+        "net": 0
+      },
+      "single-session-preference": {
+        "n": 4,
+        "method": 1,
+        "gold": 2,
+        "wins": 1,
+        "losses": 0,
+        "net": 1
+      },
+      "multi-session": {
+        "n": 18,
+        "method": 11,
+        "gold": 16,
+        "wins": 6,
+        "losses": 1,
+        "net": 5
+      },
+      "knowledge-update": {
+        "n": 12,
+        "method": 10,
+        "gold": 10,
+        "wins": 0,
+        "losses": 0,
+        "net": 0
+      },
+      "temporal-reasoning": {
+        "n": 16,
+        "method": 5,
+        "gold": 9,
+        "wins": 4,
+        "losses": 0,
+        "net": 4
+      }
+    },
+    "structure_leak_flag": true
+  }
+}

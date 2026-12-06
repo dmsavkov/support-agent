@@ -1,6 +1,6 @@
 # Arm card S3: noise curve (does reader context length hurt)
 
-- **Finding / paper section:** F1 and F3 (length effect, per reader); methods.md S3.
+- **Finding / paper section:** **F1 and F3** (length effect, per reader); methods.md S3. **Resolved (2026-12-06):** not F2 — Dmitry confirmed F1/F3.
 - **Set:** `fresh_v2_noise40` = 20 S + 20 M rows drawn in S1g (`artifacts/fresh_v2_noise40.json`, split into `_s` and `_m` lists). Packs (0-call builds): `S14-PACK-A72-{S,M}__fresh_v2_noise40_{s,m}-noise{30k,100k}`. Gold sessions first, then non-gold sessions by descending retrieval rank (deterministic, no seed), until +30k / +100k reader tokens (builder assumes 4 chars per token; measured about 4.5 for NEM, 4.65 for ERN, so realised additions are about 10% lower). The curve's x-axis is the measured `tokens_in`, not the label.
 - **Points:** oracle (reused from the finished S2 rows of the same qids, same reader; prefix identity is asserted by `scripts/s14_s3_report.py`), +30k, +100k.
 - **`--set-name` (pinned):** `fresh_v2_noise40_{s,m}_n{30k,100k}`; `--set-status clean`; CUR prompt, reasoning off, judge Ultra free, `_abs`-only rule. Smoke: `fresh_v2_noise40_s_n100k_smoke` (diagnostic, 1 qid: `6d550036`, the row whose headings broke the old loader and the only exhausted row).

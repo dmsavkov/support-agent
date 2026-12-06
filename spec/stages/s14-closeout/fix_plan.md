@@ -247,7 +247,7 @@ Report saved verbatim: `audits/2026-12-02-audit-experiment-results-p1b-r2.md` (v
 |---|---|---|---|
 | 1 | MAJOR | **CONFIRMED, then closed** | Regenerated `findings-ledger` (281 VALID; all four NEM noise40 arms present) and `checks/std-phase1b.{md,json}` (all four NEM noise arms listed) |
 | 2 | MINOR | **CONFIRMED** | Appended superseding EXPERIMENTS row `s14-S3-NEM-v2` with this audit path; numeric verdict unchanged |
-| 3 | MINOR | **OPEN for Dmitry** | `arm-S3.md` still says F1/F3; EXPERIMENTS says F2. Not changed mid-stage; which finding id should S3 feed? |
+| 3 | MINOR | **RESOLVED 2026-12-06** | `arm-S3.md` → **F1/F3** (not F2); Dmitry confirmed. |
 | 4 | NOTE | **ACCEPTED** | Cross-session oracle / S-driven "noise better" lean kept as caveats; label stays the frozen wording, not "length helps" |
 
 Tier 2 may continue (X1 already running). No r3 needed unless a later arm reopens labelling.
