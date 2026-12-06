@@ -33,7 +33,13 @@ def _last(name: str) -> Path:
 
 
 def _rows(model: str, set_name: str) -> list[dict]:
-    d = _last(f"S14-{model}-CUR__{set_name}__rep1")
+    # post-freeze random arms may carry a tag suffix on the arm label (e.g. CURp6dist)
+    candidates = sorted(
+        (ROOT / "results/lme").glob(f"S14-{model}-CUR*__{set_name}__rep1"),
+        key=lambda p: p.stat().st_mtime,
+    )
+    assert candidates, f"no run for {model} {set_name}"
+    d = _last(candidates[-1].name)
     assert json.loads((d / "manifest.json").read_text())["status"] in {"success", "quota_stopped"}, d
     return [json.loads(x) for x in (d / "predictions.jsonl").read_text().splitlines() if x.strip()]
 
