@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import random
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -222,21 +223,20 @@ def oracle_at_k(pack: Pack) -> dict:
     }
 
 
-def noise_pack(pack: Pack, extra_chars: int) -> dict:
-    """Oracle pack plus non-gold sessions (descending retrieval rank, deterministic) until `extra_chars` are added.
+def _noise_fill(pack: Pack, extra_chars: int, pool: list[str], *, tight: bool = False) -> dict:
+    """Oracle prefix plus `pool` sessions until `extra_chars` are added (shared by ranked/random noise).
 
-    Gold sessions keep their oracle rank (first). `_abs` rows add noise to the method pack instead.
+    `tight=True` (random arm): prefer the next shuffled session that stays within 10% of the target
+    length so A/B token counts stay matched; fall back to the closest overshoot if none fit.
     """
     base = oracle_at_k(pack)
     by_sid = _items_by_session(pack)
     inv = {orig: rem for rem, orig in pack.id_map.items()}
     have = [inv.get(o, o) for o in base["oracle_pack_ids"]]
     order = list(have)
-    ranked_rest = [s for s in pack.ranked_remapped if s not in set(order)]
-    unranked = [s.session_id for s in pack.public.sessions if s.session_id not in set(order) and s.session_id not in set(ranked_rest)]
     target = len(base["memory_text"]) + extra_chars
-    pool = ranked_rest + unranked
-    pos = 0
+    remaining = list(pool)
+    cap = int(target * 1.10) if tight else None
 
     def build(sids):
         items = [it for sid in sids for it in by_sid.get(sid, [])]
@@ -244,9 +244,21 @@ def noise_pack(pack: Pack, extra_chars: int) -> dict:
         return _render(pack, items, scores)
 
     messages, memory, sids_out = build(order)
-    while pos < len(pool) and len(memory) < target:
-        order.append(pool[pos])
-        pos += 1
+    while remaining and len(memory) < target:
+        if not tight:
+            order.append(remaining.pop(0))
+            messages, memory, sids_out = build(order)
+            continue
+        # Prefer a session that reaches toward target without blowing past 1.10× target.
+        pick = None
+        for i, sid in enumerate(remaining):
+            _, mem_t, _ = build(order + [sid])
+            if len(mem_t) <= cap:
+                pick = i
+                break
+        if pick is None:
+            pick = min(range(len(remaining)), key=lambda i: abs(len(build(order + [remaining[i]])[1]) - target))
+        order.append(remaining.pop(pick))
         messages, memory, sids_out = build(order)
     return {
         **base,
@@ -257,6 +269,45 @@ def noise_pack(pack: Pack, extra_chars: int) -> dict:
         "added_chars": len(memory) - len(base["memory_text"]),
         "requested_extra_chars": extra_chars,
         "exhausted": len(memory) < target,
+    }
+
+
+def _non_gold_pool(pack: Pack) -> list[str]:
+    """Non-gold session ids: retrieval-ranked first, then any unranked sessions (deterministic order)."""
+    base = oracle_at_k(pack)
+    inv = {orig: rem for rem, orig in pack.id_map.items()}
+    have = {inv.get(o, o) for o in base["oracle_pack_ids"]}
+    ranked_rest = [s for s in pack.ranked_remapped if s not in have]
+    unranked = [
+        s.session_id
+        for s in pack.public.sessions
+        if s.session_id not in have and s.session_id not in set(ranked_rest)
+    ]
+    return ranked_rest + unranked
+
+
+def noise_pack(pack: Pack, extra_chars: int) -> dict:
+    """Oracle pack plus non-gold sessions (descending retrieval rank, deterministic) until `extra_chars` are added.
+
+    Gold sessions keep their oracle rank (first). `_abs` rows add noise to the method pack instead.
+    First distractors are the hardest retrieval negatives.
+    """
+    return {**_noise_fill(pack, extra_chars, _non_gold_pool(pack)), "distractor_kind": "ranked"}
+
+
+def noise_random_pack(pack: Pack, extra_chars: int, *, seed: int = 20261206) -> dict:
+    """Oracle pack plus randomly ordered non-gold sessions until `extra_chars` (token-matched to ranked noise).
+
+    Same char budget as `noise_pack`, but the filler order is a seeded per-qid shuffle. Use this as the
+    control when asking whether similar distractors — not length — drive the gold-only gap.
+    """
+    pool = _non_gold_pool(pack)
+    rng = random.Random(f"{seed}:{pack.qid}")
+    rng.shuffle(pool)
+    return {
+        **_noise_fill(pack, extra_chars, pool, tight=True),
+        "distractor_kind": "random",
+        "random_seed": seed,
     }
 
 

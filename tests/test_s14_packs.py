@@ -8,7 +8,17 @@ import pytest
 
 from analysis.s10.prompts_extract import load_memories
 from lme.pipeline import run_pipeline
-from lme.s14_packs import NoLLM, NoLLMCalled, build_method_pack, load_pairs, methods_for, noise_pack, oracle_at_k, sweep_pack
+from lme.s14_packs import (
+    NoLLM,
+    NoLLMCalled,
+    build_method_pack,
+    load_pairs,
+    methods_for,
+    noise_pack,
+    noise_random_pack,
+    oracle_at_k,
+    sweep_pack,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SAVED = ROOT / "results/lme/A72/20261105_131455"
@@ -67,6 +77,23 @@ def test_noise_pack_adds_only_non_gold_after_gold(packs):
     assert noisy["oracle_pack_ids"][: len(base["oracle_pack_ids"])] == base["oracle_pack_ids"]
     assert set(p.gold.answer_session_ids) <= set(noisy["oracle_pack_ids"])
     assert noisy["added_chars"] >= 20_000 or noisy["exhausted"]
+    assert noisy["distractor_kind"] == "ranked"
+
+
+def test_noise_random_pack_matches_ranked_budget_and_keeps_gold_prefix(packs):
+    _saved, built = packs
+    p = next(x for x in built if not x.qid.endswith("_abs"))
+    base = oracle_at_k(p)
+    ranked = noise_pack(p, 20_000)
+    rnd = noise_random_pack(p, ranked["added_chars"], seed=20261206)
+    assert rnd["oracle_pack_ids"][: len(base["oracle_pack_ids"])] == base["oracle_pack_ids"]
+    assert set(p.gold.answer_session_ids) <= set(rnd["oracle_pack_ids"])
+    assert rnd["distractor_kind"] == "random"
+    # Same target; session granularity can overshoot equally on both sides.
+    assert abs(rnd["added_chars"] - ranked["added_chars"]) <= max(ranked["added_chars"] * 0.15, 500) or rnd["exhausted"]
+    # Different filler order on a large enough budget (hard negatives ≠ random).
+    if ranked["added_chars"] >= 5_000 and not ranked["exhausted"]:
+        assert rnd["oracle_pack_ids"] != ranked["oracle_pack_ids"]
 
 
 def test_sweep_pack_appends_new_sessions_and_keeps_method_text(packs):

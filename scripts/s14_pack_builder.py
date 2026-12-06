@@ -3,7 +3,7 @@
 
   reproduce  rebuild a saved run's packs with the NoLLM pipeline and compare the <memory> text byte for byte.
   build      write a run-like folder under results/lme/S14-PACK-<arch>__<set>[-<mode>]/<ts>/ (mode: pack-only).
-             --mode method | oracle | noise30k | noise100k
+             --mode method | oracle | noise30k | noise100k | noise30k_random | noise100k_random
 
 Every qid goes through the leak guard (`fresh*` sets: disjoint from all other ban sets; any set: never held-out 110).
 """
@@ -31,12 +31,16 @@ from lme.s14_packs import (  # noqa: E402
     load_pairs,
     methods_for,
     noise_pack,
+    noise_random_pack,
     oracle_at_k,
     sweep_pack,
     write_pack_run,
 )
 
 NOISE_CHARS = {"noise30k": 30_000 * 4, "noise100k": 100_000 * 4}  # ~4 chars per reader token
+# Random distractors match the ranked noise arm's per-qid added_chars (not a fresh absolute budget).
+NOISE_RANDOM = {"noise30k_random": "noise30k", "noise100k_random": "noise100k"}
+NOISE_RANDOM_SEED = 20261206
 
 
 def _qids(path: Path) -> list[str]:
@@ -100,6 +104,14 @@ def build(arch: str, qid_file: Path, set_name: str, mode: str, history: str | No
             variant = noise_pack(pack, NOISE_CHARS[mode])
             if variant["exhausted"]:
                 unmatched.append(pack.qid)
+        elif mode in NOISE_RANDOM:
+            # Match each qid's ranked-noise added_chars so A/B compare similarity, not length.
+            ranked = noise_pack(pack, NOISE_CHARS[NOISE_RANDOM[mode]])
+            variant = noise_random_pack(pack, ranked["added_chars"], seed=NOISE_RANDOM_SEED)
+            variant["ranked_added_chars"] = ranked["added_chars"]
+            variant["matched_from"] = NOISE_RANDOM[mode]
+            if variant["exhausted"]:
+                unmatched.append(pack.qid)
         ids_rem = variant["session_ids"] if variant else pack.session_ids_remapped
         info = gold_spans_for_row(
             row,
@@ -144,7 +156,11 @@ def main() -> None:
     b.add_argument("--arch", required=True)
     b.add_argument("--qids", required=True, type=Path)
     b.add_argument("--set-name", required=True)
-    b.add_argument("--mode", default="method", choices=["method", "oracle", "gold", "sweep3", *NOISE_CHARS])
+    b.add_argument(
+        "--mode",
+        default="method",
+        choices=["method", "oracle", "gold", "sweep3", *NOISE_CHARS, *NOISE_RANDOM],
+    )
     b.add_argument("--history")
     b.add_argument("--limit", type=int)
     args = ap.parse_args()
