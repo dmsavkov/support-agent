@@ -31,7 +31,7 @@ Ledger: `findings-ledger.md` / `.json`. Day spend: `checks/days1-6-ledger.md`. P
 - **S2 oracle-at-same-k** (fresh_v2, CUR): `checks/s2/`. NEM nets −1…+2 (noise). ERN S +2…+4 (noise under ±3); M +5…+10 (directional).
 - **S3 noise** (`checks/s3/`): NEM — length does not hurt; ERN — underpowered. **Open:** F-link F1/F3 vs F2.
 - **Gold-only** A75 union61 (Day 6): NEM **+13**, ERN **+11** vs method CUR — **main F1 finding**.
-- **Distractor test** (post-freeze): NEM oracle+ranked vs oracle+random at matched +30k chars on S3 qids — see `checks/distractor/` (in progress if soft rem allows).
+- **Distractor test** (post-freeze): NEM ranked vs random @ matched +30k — S net **0**, pooled overlap n=35 net **+2** (noise under ±3). M random incomplete (15/20). `checks/distractor/`. Does **not** yet explain gold-only.
 
 ### Label
 **Confirmed** packing/retrieval headroom on the selected gold-only probe. **Directional** on clean S2 M. S saturation not confirmed.
@@ -122,8 +122,8 @@ Extraction-as-notes **refuted** as an accuracy win on dev_x30. Agent tools **no 
 | Step | Status |
 |------|--------|
 | 1. ERN R3/R2 reasoning tokens (0 calls) | **done** — ERN reasoned; fair vs NEM |
-| 2. NEM distractor ranked vs random (S3 qids) | **in progress** — packs built; replay uses rem ~69 |
-| 3. NEM R4-high A75 union61 rep2 | **blocked** — needs ~107; rem ~69; 7-day window ends 2026-12-06 |
+| 2. NEM distractor ranked vs random (S3 qids) | **partial** — S 20/20 (net 0 vs ranked); M 15/20 (soft cut); pooled net +2 = noise |
+| 3. NEM R4-high A75 union61 rep2 | **blocked** — rem **4** at stop; needs ~107; 7-day window ends 2026-12-06 |
 
 ### Phase 6 HL1 / R4 scoreboard (fresh_v2)
 
@@ -142,9 +142,10 @@ Extraction-as-notes **refuted** as an accuracy win on dev_x30. Agent tools **no 
 | Block | ~calls |
 |-------|-------:|
 | Days 1–6 | ≈4900 |
-| Phase 6 frozen list | ≈831 (rem ≈69) |
-| Post-freeze distractor B (NEM random) | ≈72 if fully funded |
-| Post-freeze R4-high rep2 | ≈107 (not fit in rem 69) |
+| Phase 6 frozen list | ≈831 |
+| Post-freeze distractor B (NEM random S+partial M) | ≈65 (S 38 + M 27) |
+| Soft rem at stop | **4** |
+| Post-freeze R4-high rep2 | ≈107 (**blocked**) |
 | **7-day soft capacity** | **≈6300** (UTC 2026-11-30 … 2026-12-06) |
 
 ---
