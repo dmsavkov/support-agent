@@ -110,7 +110,7 @@ X1/X2 notes below method TEMP; G0/G3 no confirmed tool gain. Deferred: X5–X7, 
 
 See `checks/day8-plan-2026-12-07.md`. Order: TEMP+R4-low NEM M72/M75 → ERN TEMP rep2 (S/M72/M75) → **P1** bigger pack ERN CUR on **union61 M (dev)** 2×/4× → **C1** only if P1 beats CUR above noise and ≥300 rem. New arms **dev only**. Other excluded methods stay deferred: **cannot change a finding**.
 
-Today (2026-12-06): reserve released (`S14_RESERVE=20`); TEMP+R4-low NEM fresh_v2 **S**.
+Today (2026-12-06): reserve released (`S14_RESERVE=20`); TEMP+R4-low NEM fresh_v2 **S = 25/35** (no clear gain vs TEMP-only; rem 18). M72/M75 tomorrow.
 
 ---
 
