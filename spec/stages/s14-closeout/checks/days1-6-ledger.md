@@ -90,12 +90,13 @@ Reports: `checks/oracle-gold/union61-A75-gold-CUR.md`, `checks/r4/NEM-R4-high-A7
 |------|--------|--------|
 | Phase 0 (0 req) | **done** | Harness, packs, plants, tests landed Day 0–1. |
 | R3 probe | **done** | NEM+ERN × reasoning off/on; NEM shows reasoning_tokens&gt;0. |
-| R1 CUR NEM + ERN on fresh_v2 | **partial** | All first replicates done; **NEM rep2 deferred to Phase 6**. ERN rep2 done. |
+| R1 CUR NEM + ERN on fresh_v2 | **done** | First replicates Day 1; ERN rep2 Day 1; NEM rep2 Day 7 (S 22 / M72 14 / M75 13). |
 | ERN replicate 2 | **done** | S/M A72/A75 rep2 on Day 1. |
 | R2 Ernie cores | **done** | union61 A72/A75 + hard30 oracle ERN; NEM hard30 control done. |
 | S2 oracle-at-same-k both readers | **done** | Reports in `checks/s2/`; ERN shows retrieval headroom on M; NEM nets inside floor on primary cells. |
 | S3 noise curve (+30k,+100k) both readers | **done** | Reports in `checks/s3/`; NEM: length does not hurt; ERN: underpowered / no harm claim. S3 1M point stays Tier 3. |
-| Phase 6 HL1 ×2 + final R4 | **pending** | Frozen for Day 7 (`phase6-freeze-2026-12-05.md`). |
+| Phase 6 HL1 ×2 + final R4 | **partial → done under freeze cuts** | TEMP NEM ×2 done; TEMP ERN ×1 done (rep2 cut); R4-low A75 done (S/M72 cut: rem 69 < est 70). See Day-7 status. |
+| R1 NEM rep2 on fresh_v2 | **done** (Day 7) | S 22 / M72 14 / M75 13. |
 
 ### Tier 2 — fill order
 

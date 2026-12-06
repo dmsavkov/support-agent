@@ -9,11 +9,11 @@
     ]
   },
   "summary": {
-    "n_runs": 782,
+    "n_runs": 784,
     "by_validity": {
       "VALID": {
-        "runs": 308,
-        "real_calls": 9209
+        "runs": 311,
+        "real_calls": 9399
       },
       "LEGACY_REAL": {
         "runs": 88,
@@ -24,7 +24,7 @@
         "real_calls": 1739
       },
       "EXCLUDED_NO_REAL_CALLS": {
-        "runs": 337,
+        "runs": 336,
         "real_calls": 1068
       }
     },
@@ -34,20 +34,20 @@
       "none|LEGACY_REAL": 88,
       "pack-only|EXCLUDED_NO_REAL_CALLS": 17,
       "proxy|EXCLUDED_NO_REAL_CALLS": 54,
-      "real|EXCLUDED_NO_REAL_CALLS": 17,
+      "real|EXCLUDED_NO_REAL_CALLS": 16,
       "real|INVALID_ACCURACY": 49,
-      "real|VALID": 308,
+      "real|VALID": 311,
       "replay|EXCLUDED_NO_REAL_CALLS": 1
     },
-    "numbered_rows": 393,
+    "numbered_rows": 396,
     "set_status_numbered": {
-      "clean": 35,
+      "clean": 38,
       "contaminated": 14,
       "selected": 312,
       "unknown": 32
     },
     "judge_rule_numbered": {
-      "abs_only": 149,
+      "abs_only": 152,
       "old": 244
     },
     "judge_rule_source_numbered": {
@@ -57,11 +57,11 @@
       "git_sha_lacks_rule_commit": 177,
       "git_sha_lacks_rule_commit_dirty_tree": 53,
       "replay_script_applies_rule": 27,
-      "rule_marker_in_predictions": 115
+      "rule_marker_in_predictions": 118
     },
     "judge_mode_numbered": {
       "batch8": 66,
-      "single": 327
+      "single": 330
     },
     "set_unknown_numbered": 0,
     "judge_rule_unknown_numbered": 0,
@@ -16951,22 +16951,45 @@
       "set": "fresh_v2_m_A72_temp",
       "setting": null,
       "mode": "real",
-      "status": "running",
-      "replay_only": false,
+      "status": "success",
+      "replay_only": true,
       "query_method": null,
-      "real_calls": 0,
-      "validity": "EXCLUDED_NO_REAL_CALLS",
-      "validity_reason": "real_calls=0",
+      "real_calls": 66,
+      "validity": "VALID",
+      "validity_reason": "mode=real, real_calls>0",
       "set_status": "clean",
       "set_note": null,
-      "n": null,
-      "correct": null,
-      "accuracy": null,
-      "judge_rule": "n/a",
-      "judge_rule_source": "no_accuracy_number",
-      "judge_mode": "n/a",
-      "abs_credit_rows": null,
+      "n": 35,
+      "correct": 24,
+      "accuracy": 0.685714,
+      "judge_rule": "abs_only",
+      "judge_rule_source": "rule_marker_in_predictions",
+      "judge_mode": "single",
+      "abs_credit_rows": 0,
       "created": "2026-12-06T01:27:11+00:00"
+    },
+    {
+      "arch": "S14-ERN-TEMPp6hl1",
+      "run": "S14-ERN-TEMPp6hl1__fresh_v2_m_A75_temp__rep1/20261206_013841",
+      "set": "fresh_v2_m_A75_temp",
+      "setting": null,
+      "mode": "real",
+      "status": "success",
+      "replay_only": true,
+      "query_method": null,
+      "real_calls": 67,
+      "validity": "VALID",
+      "validity_reason": "mode=real, real_calls>0",
+      "set_status": "clean",
+      "set_note": null,
+      "n": 35,
+      "correct": 23,
+      "accuracy": 0.657143,
+      "judge_rule": "abs_only",
+      "judge_rule_source": "rule_marker_in_predictions",
+      "judge_mode": "single",
+      "abs_credit_rows": 0,
+      "created": "2026-12-06T01:38:41+00:00"
     },
     {
       "arch": "S14-ERN-TEMPp6hl1",
@@ -17657,6 +17680,29 @@
       "judge_mode": "single",
       "abs_credit_rows": 0,
       "created": "2026-12-06T00:06:41+00:00"
+    },
+    {
+      "arch": "S14-NEM-CURp6r4",
+      "run": "S14-NEM-CURp6r4__fresh_v2_m_A75_r4low__rep1/20261206_014513",
+      "set": "fresh_v2_m_A75_r4low",
+      "setting": null,
+      "mode": "real",
+      "status": "success",
+      "replay_only": true,
+      "query_method": null,
+      "real_calls": 57,
+      "validity": "VALID",
+      "validity_reason": "mode=real, real_calls>0",
+      "set_status": "clean",
+      "set_note": null,
+      "n": 35,
+      "correct": 19,
+      "accuracy": 0.542857,
+      "judge_rule": "abs_only",
+      "judge_rule_source": "rule_marker_in_predictions",
+      "judge_mode": "single",
+      "abs_credit_rows": 0,
+      "created": "2026-12-06T01:45:13+00:00"
     },
     {
       "arch": "S14-NEM-CURr4high",
