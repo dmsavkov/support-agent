@@ -21,7 +21,9 @@ DAY_FILE = "results/lme/_budget/budget_day.json"
 APPROVALS = "results/lme/_budget/approvals.json"
 STAGE_CHECKS = "spec/stages/s14-closeout/checks"
 HARD_DAY_CAP = 1000
-RESERVE = 100
+# Default keep-back from the approved cap. Override with S14_RESERVE (e.g. 20) when Dmitry
+# releases the buffer for a named burn and wants a hard stop-at-N-left.
+RESERVE = int(os.environ.get("S14_RESERVE", "100"))
 SOFT_CAP = 750
 
 

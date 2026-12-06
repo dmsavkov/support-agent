@@ -106,14 +106,11 @@ X1/X2 notes below method TEMP; G0/G3 no confirmed tool gain. Deferred: X5–X7, 
 | Distractor ranked vs random | **partial / underpowered** — no extension |
 | R4-high rep2 | **not run** — no extension |
 
-### If one more soft day is approved later
+### Last soft day (2026-12-07) — authorized
 
-Not authorized now. Requested menu only:
+See `checks/day8-plan-2026-12-07.md`. Order: TEMP+R4-low NEM M72/M75 → ERN TEMP rep2 (S/M72/M75) → **P1** bigger pack ERN CUR on **union61 M (dev)** 2×/4× → **C1** only if P1 beats CUR above noise and ≥300 rem. New arms **dev only**. Other excluded methods stay deferred: **cannot change a finding**.
 
-1. **TEMP + R4-low** NEM on fresh_v2 (**S, M72, M75**)
-2. **ERN TEMP rep2** on the same packs
-
-No distractor tail; no R4-high rep2 in that menu.
+Today (2026-12-06): reserve released (`S14_RESERVE=20`); TEMP+R4-low NEM fresh_v2 **S**.
 
 ---
 

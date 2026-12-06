@@ -311,6 +311,52 @@ def noise_random_pack(pack: Pack, extra_chars: int, *, seed: int = 20261206) -> 
     }
 
 
+def expand_pack(pack: Pack, factor: float) -> dict:
+    """Method pack plus more retrieval-ranked sessions until ~`factor` × method `memory_text` chars (P1 bigger pack).
+
+    Keeps the method pack prefix (retrieval order), then appends unused ranked sessions. Raises gold-in-pack
+    odds on M without switching to oracle-first. `factor` 2.0 / 4.0 → pack2x / pack4x.
+    """
+    if factor < 1.0:
+        raise ValueError(f"expand_pack factor must be >= 1, got {factor}")
+    by_sid = _items_by_session(pack)
+    order = list(pack.session_ids_remapped)
+    have = set(order)
+    pool = [s for s in pack.ranked_remapped if s not in have]
+    pool += [
+        s.session_id
+        for s in pack.public.sessions
+        if s.session_id not in have and s.session_id not in set(pool)
+    ]
+    target = max(len(pack.memory_text), int(len(pack.memory_text) * factor))
+
+    def build(sids):
+        items = [it for sid in sids for it in by_sid.get(sid, [])]
+        scores = {it.item_id: float(len(items) - i) for i, it in enumerate(items)}
+        return _render(pack, items, scores)
+
+    messages, memory, sids_out = build(order)
+    pos = 0
+    while pos < len(pool) and len(memory) < target:
+        order.append(pool[pos])
+        pos += 1
+        messages, memory, sids_out = build(order)
+    return {
+        "oracle_kind": "expand",
+        "messages": messages,
+        "memory_text": memory,
+        "session_ids": sids_out,
+        "method_pack_ids": pack.to_original(pack.session_ids_remapped),
+        "oracle_pack_ids": pack.to_original(order),
+        "expand_factor": factor,
+        "method_chars": len(pack.memory_text),
+        "added_chars": len(memory) - len(pack.memory_text),
+        "target_chars": target,
+        "exhausted": len(memory) < target,
+        "token_ratio": round(len(memory) / len(pack.memory_text), 4) if pack.memory_text else 1.0,
+    }
+
+
 def sweep_sessions(pack: Pack, k_add: int = 3) -> list[str]:
     """Q3 entity sweep: top BM25 sessions (remapped ids) for the question's content words that the pack does not hold."""
     from lme.retrieve import ItemIndex

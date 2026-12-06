@@ -54,6 +54,7 @@ Fixed in plan = covered by `plan.md`; "runtime" = needs code in the S1 phase.
 ## D. Approval lines (append when given)
 
 - 2026-11-30: Dmitry approved E5 (chat 15:35 MSK): per-day `{date: 1000}` entries, plan ≤ 900/day, through 2026-12-06. Day 1 entry: 2026-11-30.
+- 2026-12-06: Dmitry released the +100 day reserve for TEMP+R4-low NEM fresh_v2 S (`S14_RESERVE=20`, stop at 20 left); approved one last soft day 2026-12-07 (approvals 1000) for TEMP+R4 NEM M72/M75 → ERN TEMP rep2 → P1 (dev) → optional C1.
 
 ## E. Cost estimate (requests) under the 7-day cap — central case, re-issued at each phase end
 

@@ -3,7 +3,7 @@
 
   reproduce  rebuild a saved run's packs with the NoLLM pipeline and compare the <memory> text byte for byte.
   build      write a run-like folder under results/lme/S14-PACK-<arch>__<set>[-<mode>]/<ts>/ (mode: pack-only).
-             --mode method | oracle | noise30k | noise100k | noise30k_random | noise100k_random
+             --mode method | oracle | noise30k | noise100k | noise30k_random | noise100k_random | pack2x | pack4x
 
 Every qid goes through the leak guard (`fresh*` sets: disjoint from all other ban sets; any set: never held-out 110).
 """
@@ -30,6 +30,7 @@ from lme.s14_packs import (  # noqa: E402
     gold_only,
     load_pairs,
     methods_for,
+    expand_pack,
     noise_pack,
     noise_random_pack,
     oracle_at_k,
@@ -41,6 +42,7 @@ NOISE_CHARS = {"noise30k": 30_000 * 4, "noise100k": 100_000 * 4}  # ~4 chars per
 # Random distractors match the ranked noise arm's per-qid added_chars (not a fresh absolute budget).
 NOISE_RANDOM = {"noise30k_random": "noise30k", "noise100k_random": "noise100k"}
 NOISE_RANDOM_SEED = 20261206
+EXPAND_FACTORS = {"pack2x": 2.0, "pack4x": 4.0}  # P1 bigger pack on M (method prefix + ranked fill)
 
 
 def _qids(path: Path) -> list[str]:
@@ -112,6 +114,11 @@ def build(arch: str, qid_file: Path, set_name: str, mode: str, history: str | No
             variant["matched_from"] = NOISE_RANDOM[mode]
             if variant["exhausted"]:
                 unmatched.append(pack.qid)
+        elif mode in EXPAND_FACTORS:
+            variant = expand_pack(pack, EXPAND_FACTORS[mode])
+            ratios.append(variant["token_ratio"])
+            if variant["exhausted"]:
+                unmatched.append(pack.qid)
         ids_rem = variant["session_ids"] if variant else pack.session_ids_remapped
         info = gold_spans_for_row(
             row,
@@ -159,7 +166,7 @@ def main() -> None:
     b.add_argument(
         "--mode",
         default="method",
-        choices=["method", "oracle", "gold", "sweep3", *NOISE_CHARS, *NOISE_RANDOM],
+        choices=["method", "oracle", "gold", "sweep3", *NOISE_CHARS, *NOISE_RANDOM, *EXPAND_FACTORS],
     )
     b.add_argument("--history")
     b.add_argument("--limit", type=int)

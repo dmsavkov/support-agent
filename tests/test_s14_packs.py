@@ -12,6 +12,7 @@ from lme.s14_packs import (
     NoLLM,
     NoLLMCalled,
     build_method_pack,
+    expand_pack,
     load_pairs,
     methods_for,
     noise_pack,
@@ -94,6 +95,15 @@ def test_noise_random_pack_matches_ranked_budget_and_keeps_gold_prefix(packs):
     # Different filler order on a large enough budget (hard negatives ≠ random).
     if ranked["added_chars"] >= 5_000 and not ranked["exhausted"]:
         assert rnd["oracle_pack_ids"] != ranked["oracle_pack_ids"]
+
+
+def test_expand_pack_keeps_method_prefix_and_grows(packs):
+    _saved, built = packs
+    p = next(x for x in built if not x.qid.endswith("_abs"))
+    big = expand_pack(p, 2.0)
+    assert big["session_ids"][: len(p.session_ids_remapped)] == list(p.session_ids_remapped)
+    assert big["token_ratio"] >= 1.5 or big["exhausted"]
+    assert big["method_chars"] == len(p.memory_text)
 
 
 def test_sweep_pack_appends_new_sessions_and_keeps_method_text(packs):
