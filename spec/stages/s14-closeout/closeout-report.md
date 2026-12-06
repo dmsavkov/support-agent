@@ -14,7 +14,7 @@ Ledger: `findings-ledger.md` / `.json`. Day spend: `checks/days1-6-ledger.md`. P
 |---------|-------|----------------|
 | **F1 — reading, not finding (S)** | **directional** | S2 all-rows oracle headroom small on NEM; ERN S +2/+4 vs method with bound > floor — not confirmed saturation. ALL-gold ordering cells often “no gain”. |
 | **F1 / packing on M** | **directional** | S2 ERN M all-rows nets **+5…+10** (retrieval headroom). Gold-only union61 CUR: NEM +13, ERN +11 vs method (>> floor). Q3 reader inside floor. |
-| **F2 — prompt fixes on clean sets** | **directional → leaning confirmed (TEMP/NEM)** | HL1 TEMP NEM ×2 on fresh_v2: S **24–25**/35, M72 **18–19**, M75 **19–20** vs CUR **13–22** (nets ≈+3…+7, > floor; stable across reps). ERN TEMP / R4 still running. s13 TEMP-on-fresh_v1 remains unsupported. |
+| **F2 — prompt fixes on clean sets** | **leaning confirmed (TEMP)** | HL1 TEMP NEM ×2: S **24–25**, M72 **18–19**, M75 **19–20**. ERN TEMP S **29/35** (+4…+6 vs CUR 23–25). M ERN TEMP + R4 in flight. s13 TEMP-on-fresh_v1 remains unsupported. |
 | **F3 — stronger reader (ERN)** | **directional → leaning confirmed on M** | fresh_v2 CUR: ERN beats NEM on M (e.g. A72 20–23 vs 14–15); S weaker (+2–4). Both readers have ≥2 replicates. Exact paired ALL-gold sign tests: see `checks/r1/`. |
 | **F4 — extraction / write-time** | **refuted (as-run) for X1/X2 gain** | X1/X2 extract recall high, but TEMP-on-notes **19/30** and **20/30** vs method TEMP **23/30** (worse beyond floor). Write-time / X5–X7 deferred — budget. |
 
@@ -107,8 +107,8 @@ Extraction-as-notes **refuted** as an accuracy win on dev_x30. Agent tools **no 
 |------|--------|
 | NEM R1 rep2 | **done** (`checks/r1/NEM-R1-rep2.md`) |
 | HL1 TEMP NEM ×2 | **done** (S 24–25, M72 18–19, M75 19–20) |
-| HL1 TEMP ERN ×1 | **in flight** (rep2 cut — budget; soft ~328 at start of ERN block) |
-| Final R4-low on fresh_v2 | **queued** after ERN TEMP (as many packs as soft allows) |
+| HL1 TEMP ERN ×1 | S **29/35** done; M72/M75 **resumed** after dirty-tree refuse (rep2 cut) |
+| Final R4-low on fresh_v2 | **queued** after ERN M packs (A75 first if soft tight) |
 | Blind-rater | not run this closeout (tooling) — flips tables only |
 
 Soft remaining tracked in `attempts-2026-12-06.jsonl`.

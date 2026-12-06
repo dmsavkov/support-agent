@@ -1,0 +1,22 @@
+{
+  "arch": "S14-ERN-TEMPp6hl1",
+  "model_label": "ERN",
+  "set": "fresh_v2_m_A72_temp",
+  "set_status": "clean",
+  "replicate": 1,
+  "pack_prompts_sha256": "aa82904110255d674aff82f8b3e4a4ff31979825af8cf9a20f434024352c768e",
+  "prompt": "temp_noabs",
+  "reasoning": false,
+  "reasoning_max_tokens": 0,
+  "qids_sha256": "842eb7417608aa0bbca493508fd6b0e4825fbd27165d2833d1adbd42ed49c862",
+  "status": "running",
+  "mode": "real",
+  "tag": "s14",
+  "sessions": [
+    {
+      "git_sha": "aa96b1bdb9209c3aaa8d1cc5f6c5e7a9c4f9705c",
+      "ts": "20261206_012711",
+      "start": "2026-12-06T01:27:11.266477+00:00"
+    }
+  ]
+}
