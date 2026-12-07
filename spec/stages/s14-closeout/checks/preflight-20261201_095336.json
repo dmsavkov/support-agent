@@ -1,0 +1,17 @@
+{
+  "usable": 189,
+  "attempts": 189,
+  "attempts_429": 0,
+  "spent": 189,
+  "remote_used": 184,
+  "step": "R2-ERN-union61_A72",
+  "estimate": 130,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 711,
+  "ts": "2026-12-01T09:53:36.863595+00:00",
+  "ernie": {
+    "listed": true,
+    "id": "baidu/ernie-5.5-flash-preview:free"
+  }
+}

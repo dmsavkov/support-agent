@@ -1,0 +1,1735 @@
+{
+ "n": 61,
+ "methods": {
+  "Q0+3": {
+   "ALL": 44,
+   "ANY": 53,
+   "ABSENT": 8,
+   "ALL_by_type": {
+    "single-session-user": 5,
+    "single-session-assistant": 3,
+    "single-session-preference": 2,
+    "multi-session": 13,
+    "knowledge-update": 12,
+    "temporal-reasoning": 9
+   },
+   "delta_ALL": 7,
+   "delta_ANY": 3,
+   "delta_ALL_by_type": {
+    "single-session-user": 0,
+    "single-session-preference": 2,
+    "multi-session": 2,
+    "temporal-reasoning": 0,
+    "single-session-assistant": 0,
+    "knowledge-update": 3
+   },
+   "dALL_vs_Q0+3": 0,
+   "dANY_vs_Q0+3": 0,
+   "pass_to_reader": true,
+   "flips": {
+    "ABSENT->ALL": 2,
+    "ABSENT->ANY": 1,
+    "ANY->ALL": 5
+   },
+   "fallback_rows": 0,
+   "fallback_rate": 0.0,
+   "mean_added_chars": 0
+  },
+  "Q4": {
+   "ALL": 37,
+   "ANY": 51,
+   "ABSENT": 10,
+   "ALL_by_type": {
+    "single-session-user": 5,
+    "single-session-assistant": 3,
+    "multi-session": 11,
+    "knowledge-update": 9,
+    "temporal-reasoning": 9
+   },
+   "delta_ALL": 0,
+   "delta_ANY": 1,
+   "delta_ALL_by_type": {
+    "single-session-user": 0,
+    "multi-session": 0,
+    "temporal-reasoning": 0,
+    "single-session-assistant": 0,
+    "knowledge-update": 0
+   },
+   "dALL_vs_Q0+3": -7,
+   "dANY_vs_Q0+3": -2,
+   "pass_to_reader": false,
+   "flips": {
+    "ABSENT->ANY": 1
+   },
+   "fallback_rows": 0,
+   "fallback_rate": 0.0,
+   "mean_added_chars": 12884
+  },
+  "Q5": {
+   "ALL": 37,
+   "ANY": 50,
+   "ABSENT": 11,
+   "ALL_by_type": {
+    "single-session-user": 5,
+    "single-session-assistant": 3,
+    "multi-session": 11,
+    "knowledge-update": 9,
+    "temporal-reasoning": 9
+   },
+   "delta_ALL": 0,
+   "delta_ANY": 0,
+   "delta_ALL_by_type": {
+    "single-session-user": 0,
+    "multi-session": 0,
+    "temporal-reasoning": 0,
+    "single-session-assistant": 0,
+    "knowledge-update": 0
+   },
+   "dALL_vs_Q0+3": -7,
+   "dANY_vs_Q0+3": -3,
+   "pass_to_reader": false,
+   "flips": {},
+   "fallback_rows": 0,
+   "fallback_rate": 0.0,
+   "mean_added_chars": 11451
+  }
+ },
+ "baseline": {
+  "ALL": 37,
+  "ANY": 50,
+  "ABSENT": 11,
+  "ALL_by_type": {
+   "single-session-user": 5,
+   "single-session-assistant": 3,
+   "multi-session": 11,
+   "knowledge-update": 9,
+   "temporal-reasoning": 9
+  }
+ },
+ "arch": "S14-PACK-A72-M",
+ "set": "union61",
+ "plan_logs": {
+  "Q4": {
+   "3d86fd0a": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "f1597b1c"
+    ],
+    "added_chars": 15311
+   },
+   "c8c3f81d": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "70035376"
+    ],
+    "added_chars": 10988
+   },
+   "c5e8278d": {
+    "method": "Q4",
+    "predicted_type": "update",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "90e55108_1"
+    ],
+    "added_chars": 15805
+   },
+   "70b3e69b": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "24724d6d"
+    ],
+    "added_chars": 13517
+   },
+   "4c36ccef": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "b2ecce8d_1"
+    ],
+    "added_chars": 13354
+   },
+   "8aef76bc": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "7732b1cc"
+    ],
+    "added_chars": 13625
+   },
+   "a89d7624": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "36d5bbde_1"
+    ],
+    "added_chars": 10806
+   },
+   "06878be2": {
+    "method": "Q4",
+    "predicted_type": "update",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "be6eb800"
+    ],
+    "added_chars": 13344
+   },
+   "6456829e": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "69bd3d4a_2"
+    ],
+    "added_chars": 15144
+   },
+   "0a995998": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "095dc4e0"
+    ],
+    "added_chars": 13517
+   },
+   "67e0d0f2": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "3d05c4d0_2"
+    ],
+    "added_chars": 12951
+   },
+   "77eafa52": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "82ded648_2"
+    ],
+    "added_chars": 12513
+   },
+   "2788b940": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "a4815e8e_3"
+    ],
+    "added_chars": 14120
+   },
+   "720133ac": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "69bd3d4a_2"
+    ],
+    "added_chars": 15144
+   },
+   "bb7c3b45": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "dbc494dc_1"
+    ],
+    "added_chars": 14358
+   },
+   "129d1232": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "answer_1de862d6_1"
+    ],
+    "added_chars": 14818
+   },
+   "26bdc477": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "e6e4fd83_3"
+    ],
+    "added_chars": 15975
+   },
+   "07741c45": {
+    "method": "Q4",
+    "predicted_type": "update",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "a4815e8e_3"
+    ],
+    "added_chars": 14120
+   },
+   "ba61f0b9": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "619f21e4"
+    ],
+    "added_chars": 13193
+   },
+   "22d2cb42": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "sharegpt_oz8LVen_0"
+    ],
+    "added_chars": 3537
+   },
+   "eace081b": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "4152811a_1"
+    ],
+    "added_chars": 13769
+   },
+   "ce6d2d27": {
+    "method": "Q4",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "011aa62a"
+    ],
+    "added_chars": 9423
+   },
+   "71315a70": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "f1597b1c"
+    ],
+    "added_chars": 15311
+   },
+   "4b24c848": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "5571a13c_2"
+    ],
+    "added_chars": 12087
+   },
+   "370a8ff4": {
+    "method": "Q4",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "b2642d15_3"
+    ],
+    "added_chars": 10145
+   },
+   "gpt4_7de946e7": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "a4815e8e_4"
+    ],
+    "added_chars": 13721
+   },
+   "gpt4_98f46fc6": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "6eda1e9b_2"
+    ],
+    "added_chars": 7397
+   },
+   "gpt4_65aabe59": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "e2304e5e_2"
+    ],
+    "added_chars": 8721
+   },
+   "gpt4_1e4a8aeb": {
+    "method": "Q4",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "fb4246c5_1"
+    ],
+    "added_chars": 13840
+   },
+   "71017276": {
+    "method": "Q4",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "779a72eb"
+    ],
+    "added_chars": 8396
+   },
+   "gpt4_468eb063": {
+    "method": "Q4",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "b2ecce8d_1"
+    ],
+    "added_chars": 13354
+   },
+   "gpt4_9a159967": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "e86c8701"
+    ],
+    "added_chars": 11619
+   },
+   "f4f1d8a4_abs": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "719a18dd_2"
+    ],
+    "added_chars": 9908
+   },
+   "2311e44b_abs": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "24724d6d"
+    ],
+    "added_chars": 13517
+   },
+   "29f2956b_abs": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "66369fde_5"
+    ],
+    "added_chars": 11399
+   },
+   "6456829e_abs": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "3afe42d6_1"
+    ],
+    "added_chars": 12874
+   },
+   "bc8a6e93_abs": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "b7bf66b1_2"
+    ],
+    "added_chars": 8757
+   },
+   "edced276_abs": {
+    "method": "Q4",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "36359cba_1"
+    ],
+    "added_chars": 12891
+   },
+   "2133c1b5_abs": {
+    "method": "Q4",
+    "predicted_type": "update",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "b2ecce8d_3"
+    ],
+    "added_chars": 15623
+   },
+   "c8090214_abs": {
+    "method": "Q4",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "843738b3"
+    ],
+    "added_chars": 16907
+   },
+   "3a704032": {
+    "method": "Q4",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "fb4246c5_2"
+    ],
+    "added_chars": 16640
+   },
+   "ef9cf60a": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "32615aa6_3"
+    ],
+    "added_chars": 16412
+   },
+   "982b5123": {
+    "method": "Q4",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "70035376"
+    ],
+    "added_chars": 10988
+   },
+   "gpt4_88806d6e": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "e2304e5e_1"
+    ],
+    "added_chars": 10175
+   },
+   "e4e14d04": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "89c7a48a_3"
+    ],
+    "added_chars": 10488
+   },
+   "59524333": {
+    "method": "Q4",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "ccaf07c8_1"
+    ],
+    "added_chars": 14450
+   },
+   "gpt4_fe651585_abs": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "61c6329b_1"
+    ],
+    "added_chars": 12751
+   },
+   "10e09553": {
+    "method": "Q4",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "f12125b0_2"
+    ],
+    "added_chars": 14603
+   },
+   "87f22b4a": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "e00298a6_1"
+    ],
+    "added_chars": 10021
+   },
+   "gpt4_21adecb5": {
+    "method": "Q4",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "ab46b602"
+    ],
+    "added_chars": 17748
+   },
+   "32260d93": {
+    "method": "Q4",
+    "predicted_type": "preference",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "3d05c4d0_2"
+    ],
+    "added_chars": 12951
+   },
+   "5d3d2817": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "e3b16a36_1"
+    ],
+    "added_chars": 13952
+   },
+   "a3838d2b": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "843b5efa"
+    ],
+    "added_chars": 12123
+   },
+   "5025383b": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "4fb01417_2"
+    ],
+    "added_chars": 8775
+   },
+   "gpt4_a56e767c": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "51fe163e_1"
+    ],
+    "added_chars": 15537
+   },
+   "c18a7dc8": {
+    "method": "Q4",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "8132ac45"
+    ],
+    "added_chars": 14345
+   },
+   "d6233ab6": {
+    "method": "Q4",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "661ee6d9_2"
+    ],
+    "added_chars": 10960
+   },
+   "0100672e": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "ed521aa0"
+    ],
+    "added_chars": 15793
+   },
+   "gpt4_2d58bcd6": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "4152811a_1"
+    ],
+    "added_chars": 13769
+   },
+   "18bc8abd": {
+    "method": "Q4",
+    "predicted_type": "update",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "fe4dd702_2"
+    ],
+    "added_chars": 13191
+   },
+   "29f2956b": {
+    "method": "Q4",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit",
+     "I can't I'm allergic I don't eat I have to I need to",
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "ccaf07c8_1"
+    ],
+    "added_chars": 14450
+   }
+  },
+  "Q5": {
+   "3d86fd0a": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "e8b75dae"
+    ],
+    "added_chars": 14003
+   },
+   "c8c3f81d": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "ultrachat_257963"
+    ],
+    "added_chars": 4426
+   },
+   "c5e8278d": {
+    "method": "Q5",
+    "predicted_type": "update",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet",
+     "I used to now I switched I moved I changed"
+    ],
+    "standing_ids": [
+     "ultrachat_143028"
+    ],
+    "added_chars": 5896
+   },
+   "70b3e69b": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "ultrachat_371785"
+    ],
+    "added_chars": 6893
+   },
+   "4c36ccef": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "ultrachat_224196"
+    ],
+    "added_chars": 5076
+   },
+   "8aef76bc": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "a9dae6b6_2"
+    ],
+    "added_chars": 12924
+   },
+   "a89d7624": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "sharegpt_AR23SwB_0"
+    ],
+    "added_chars": 9511
+   },
+   "06878be2": {
+    "method": "Q5",
+    "predicted_type": "update",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet",
+     "I used to now I switched I moved I changed"
+    ],
+    "standing_ids": [
+     "68ace657_1"
+    ],
+    "added_chars": 14795
+   },
+   "6456829e": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "f0c5ec49"
+    ],
+    "added_chars": 13957
+   },
+   "0a995998": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "3f5cc353"
+    ],
+    "added_chars": 15423
+   },
+   "67e0d0f2": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "1974452e"
+    ],
+    "added_chars": 8758
+   },
+   "77eafa52": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "ultrachat_250284"
+    ],
+    "added_chars": 4795
+   },
+   "2788b940": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "b8b66ad7"
+    ],
+    "added_chars": 13907
+   },
+   "720133ac": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "e43c094e_1"
+    ],
+    "added_chars": 13777
+   },
+   "bb7c3b45": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "70764af1_6"
+    ],
+    "added_chars": 15895
+   },
+   "129d1232": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "c9dfeaea_2"
+    ],
+    "added_chars": 11097
+   },
+   "26bdc477": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "27971ce6_4"
+    ],
+    "added_chars": 17583
+   },
+   "07741c45": {
+    "method": "Q5",
+    "predicted_type": "update",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet",
+     "I used to now I switched I moved I changed"
+    ],
+    "standing_ids": [
+     "12cff183_3"
+    ],
+    "added_chars": 9532
+   },
+   "ba61f0b9": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "3e43bf49_4"
+    ],
+    "added_chars": 11292
+   },
+   "22d2cb42": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "sharegpt_Hr4ZH5Y_0"
+    ],
+    "added_chars": 3453
+   },
+   "eace081b": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "ultrachat_348619"
+    ],
+    "added_chars": 8066
+   },
+   "ce6d2d27": {
+    "method": "Q5",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I usually I always every day my routine my habit"
+    ],
+    "standing_ids": [
+     "011aa62a"
+    ],
+    "added_chars": 9423
+   },
+   "71315a70": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "2917b130_1"
+    ],
+    "added_chars": 7495
+   },
+   "4b24c848": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "9d337abe_1"
+    ],
+    "added_chars": 10312
+   },
+   "370a8ff4": {
+    "method": "Q5",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I usually I always every day my routine my habit"
+    ],
+    "standing_ids": [
+     "b2642d15_3"
+    ],
+    "added_chars": 10145
+   },
+   "gpt4_7de946e7": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "18e413f9"
+    ],
+    "added_chars": 11275
+   },
+   "gpt4_98f46fc6": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "6eda1e9b_2"
+    ],
+    "added_chars": 7397
+   },
+   "gpt4_65aabe59": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "5226d6b5_1"
+    ],
+    "added_chars": 16569
+   },
+   "gpt4_1e4a8aeb": {
+    "method": "Q5",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I usually I always every day my routine my habit"
+    ],
+    "standing_ids": [
+     "fb4246c5_1"
+    ],
+    "added_chars": 13840
+   },
+   "71017276": {
+    "method": "Q5",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I usually I always every day my routine my habit"
+    ],
+    "standing_ids": [
+     "779a72eb"
+    ],
+    "added_chars": 8396
+   },
+   "gpt4_468eb063": {
+    "method": "Q5",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I usually I always every day my routine my habit"
+    ],
+    "standing_ids": [
+     "b2ecce8d_1"
+    ],
+    "added_chars": 13354
+   },
+   "gpt4_9a159967": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "9a4ed51c_1"
+    ],
+    "added_chars": 14709
+   },
+   "f4f1d8a4_abs": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "fc9d19f7_3"
+    ],
+    "added_chars": 15624
+   },
+   "2311e44b_abs": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "0aacd15f_8"
+    ],
+    "added_chars": 14648
+   },
+   "29f2956b_abs": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "a3118ef0_1"
+    ],
+    "added_chars": 7789
+   },
+   "6456829e_abs": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "5260c678_2"
+    ],
+    "added_chars": 16038
+   },
+   "bc8a6e93_abs": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "ultrachat_42273"
+    ],
+    "added_chars": 4521
+   },
+   "edced276_abs": {
+    "method": "Q5",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I usually I always every day my routine my habit"
+    ],
+    "standing_ids": [
+     "36359cba_1"
+    ],
+    "added_chars": 12891
+   },
+   "2133c1b5_abs": {
+    "method": "Q5",
+    "predicted_type": "update",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet",
+     "I used to now I switched I moved I changed"
+    ],
+    "standing_ids": [
+     "67d6f18f_1"
+    ],
+    "added_chars": 15763
+   },
+   "c8090214_abs": {
+    "method": "Q5",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I usually I always every day my routine my habit"
+    ],
+    "standing_ids": [
+     "843738b3"
+    ],
+    "added_chars": 16907
+   },
+   "3a704032": {
+    "method": "Q5",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I usually I always every day my routine my habit"
+    ],
+    "standing_ids": [
+     "fb4246c5_2"
+    ],
+    "added_chars": 16640
+   },
+   "ef9cf60a": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "89d49715_1"
+    ],
+    "added_chars": 14587
+   },
+   "982b5123": {
+    "method": "Q5",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I usually I always every day my routine my habit"
+    ],
+    "standing_ids": [
+     "70035376"
+    ],
+    "added_chars": 10988
+   },
+   "gpt4_88806d6e": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "sharegpt_6QV1gPO_171"
+    ],
+    "added_chars": 10023
+   },
+   "e4e14d04": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "ultrachat_447648"
+    ],
+    "added_chars": 8281
+   },
+   "59524333": {
+    "method": "Q5",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I usually I always every day my routine my habit"
+    ],
+    "standing_ids": [
+     "d576152e_4"
+    ],
+    "added_chars": 18237
+   },
+   "gpt4_fe651585_abs": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "ultrachat_59813"
+    ],
+    "added_chars": 4908
+   },
+   "10e09553": {
+    "method": "Q5",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I usually I always every day my routine my habit"
+    ],
+    "standing_ids": [
+     "f12125b0_2"
+    ],
+    "added_chars": 14603
+   },
+   "87f22b4a": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "b4703377_2"
+    ],
+    "added_chars": 12667
+   },
+   "gpt4_21adecb5": {
+    "method": "Q5",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I usually I always every day my routine my habit"
+    ],
+    "standing_ids": [
+     "ab46b602"
+    ],
+    "added_chars": 17748
+   },
+   "32260d93": {
+    "method": "Q5",
+    "predicted_type": "preference",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid",
+     "I usually I always every day my routine my habit"
+    ],
+    "standing_ids": [
+     "3d05c4d0_2"
+    ],
+    "added_chars": 12951
+   },
+   "5d3d2817": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "ultrachat_42273"
+    ],
+    "added_chars": 4521
+   },
+   "a3838d2b": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "f5d9dad4"
+    ],
+    "added_chars": 4749
+   },
+   "5025383b": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "ultrachat_521109"
+    ],
+    "added_chars": 4305
+   },
+   "gpt4_a56e767c": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "f5c7d070_3"
+    ],
+    "added_chars": 12099
+   },
+   "c18a7dc8": {
+    "method": "Q5",
+    "predicted_type": "temporal",
+    "standing_queries": [
+     "I usually I always every day my routine my habit"
+    ],
+    "standing_ids": [
+     "8132ac45"
+    ],
+    "added_chars": 14345
+   },
+   "d6233ab6": {
+    "method": "Q5",
+    "predicted_type": "unknown",
+    "standing_queries": [
+     "I like I love my favorite",
+     "I dislike I hate I can't stand I avoid"
+    ],
+    "standing_ids": [
+     "ultrachat_546114"
+    ],
+    "added_chars": 7512
+   },
+   "0100672e": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "4cb841a8_2"
+    ],
+    "added_chars": 14898
+   },
+   "gpt4_2d58bcd6": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "a63b3cd0"
+    ],
+    "added_chars": 12153
+   },
+   "18bc8abd": {
+    "method": "Q5",
+    "predicted_type": "update",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet",
+     "I used to now I switched I moved I changed"
+    ],
+    "standing_ids": [
+     "6a3553af"
+    ],
+    "added_chars": 19704
+   },
+   "29f2956b": {
+    "method": "Q5",
+    "predicted_type": "multi_session",
+    "standing_queries": [
+     "I own I have I bought my car my phone my pet"
+    ],
+    "standing_ids": [
+     "ccaf07c8_1"
+    ],
+    "added_chars": 14450
+   }
+  }
+ },
+ "skipped_need_planner": [
+  "Q2",
+  "Q6",
+  "Q8"
+ ]
+}

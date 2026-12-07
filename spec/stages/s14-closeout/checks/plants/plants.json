@@ -1,0 +1,120 @@
+{
+ "control": {
+  "exit": 0,
+  "ok": true,
+  "tail": ""
+ },
+ "plants": [
+  {
+   "id": 1,
+   "severity": "BLOCKING",
+   "bug": "real_calls=0 / non-real run included in an accuracy table",
+   "file": "scripts/s14_build_ledger.py",
+   "tests": [
+    "tests/test_s14_ledger.py"
+   ],
+   "caught": true,
+   "tail": "F\n=================================== FAILURES ===================================\n____________________________ test_validity_classes _____________________________\n\ntmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-70/test_validity_classes0')\n\n    def test_validity_classes(tmp_path):\n        rows = by_run(build_ledger(fake_tree(tmp_path)))\n>       assert rows[\"A72/20261101_100000\"][\"validity\"] == EXCLUDED\nE       AssertionError: assert 'VALID' == 'EXCLUDED_NO_REAL_CALLS'\nE         \nE         - EXCLUDED_NO_REAL_CALLS\nE         + VALID\n\ntests/test_s14_ledger.py:82: AssertionError\n----------------------------- Captured stderr call -----------------------------\n2026-11-30 13:43:16.178 | INFO     | scripts.s14_build_ledger:build_rows:365 - scanning 8 manifests under /tmp/pytest-of-ubuntu/pytest-70/test_validity_classes0/results/lme\n2026-11-30 13:43:16.180 | INFO     | scripts.s14_build_ledger:build_rows:439 - built 8 rows (0 unreadable)\n2026-11-30 13:43:16.180 | INFO     | scripts.s14_build_ledger:check_pins:505 - pin check: 0 pins, 0 not mode=real\n=========================== short test summary info ============================\nFAILED tests/test_s14_ledger.py::test_validity_classes - AssertionError: asse...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.13s\n"
+  },
+  {
+   "id": 2,
+   "severity": "BLOCKING",
+   "bug": "query row that fell back to the raw question counted as the method",
+   "file": "lme/s14_query.py",
+   "tests": [
+    "tests/test_s14_query.py"
+   ],
+   "caught": true,
+   "tail": "...F\n=================================== FAILURES ===================================\n____________________ test_fallback_rows_are_not_the_method _____________________\n\n    def test_fallback_rows_are_not_the_method():\n        log = q.plan_log(\"q1\", \"Q1\", \"unknown\", [\"x\"], parse_ok=False, fallback_reason=\"no rule matched\")\n        assert log.fallback is True\n        rows = [log.model_dump(), q.plan_log(\"q2\", \"Q1\", \"update\", [\"y\"], parse_ok=True).model_dump()]\n>       assert [r[\"qid\"] for r in q.method_rows(rows)] == [\"q2\"]\nE       AssertionError: assert ['q1', 'q2'] == ['q2']\nE         \nE         At index 0 diff: 'q1' != 'q2'\nE         Left contains one more item: 'q2'\nE         Use -v to get more diff\n\ntests/test_s14_query.py:31: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_s14_query.py::test_fallback_rows_are_not_the_method - Asser...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 passed in 0.09s\n"
+  },
+  {
+   "id": 3,
+   "severity": "BLOCKING",
+   "bug": "query planner takes the dataset type label",
+   "file": "lme/s14_query.py",
+   "tests": [
+    "tests/test_s14_query.py"
+   ],
+   "caught": true,
+   "tail": "F\n=================================== FAILURES ===================================\n__________________ test_predict_type_uses_question_text_only ___________________\n\n    def test_predict_type_uses_question_text_only():\n>       assert \"label\" not in inspect.signature(q.predict_type).parameters\nE       assert 'label' not in mappingproxy(OrderedDict({'question': <Parameter \"question: 'str'\">, 'label': <Parameter \"label: 'str' = ''\">}))\nE        +  where mappingproxy(OrderedDict({'question': <Parameter \"question: 'str'\">, 'label': <Parameter \"label: 'str' = ''\">})) = <Signature (question: 'str', label: 'str' = '') -> 'str'>.parameters\nE        +    where <Signature (question: 'str', label: 'str' = '') -> 'str'> = <function signature at 0x7f53c2b83ec0>(<function predict_type at 0x7f53c17899e0>)\nE        +      where <function signature at 0x7f53c2b83ec0> = inspect.signature\nE        +      and   <function predict_type at 0x7f53c17899e0> = q.predict_type\n\ntests/test_s14_query.py:8: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_s14_query.py::test_predict_type_uses_question_text_only - a...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.09s\n"
+  },
+  {
+   "id": 4,
+   "severity": "BLOCKING",
+   "bug": "ERN-labelled row served by another model id is accepted",
+   "file": "scripts/s14_replay.py",
+   "tests": [
+    "tests/test_s14_ernie.py"
+   ],
+   "caught": true,
+   "tail": ".F\n=================================== FAILURES ===================================\n_______________ test_ern_row_served_by_another_model_is_invalid ________________\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f59004cfa10>\ntmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-71/test_ern_row_served_by_another0')\n\n    def test_ern_row_served_by_another_model_is_invalid(monkeypatch, tmp_path):\n>       with pytest.raises(SystemExit) as exc:\nE       Failed: DID NOT RAISE SystemExit\n\ntests/test_s14_ernie.py:62: Failed\n----------------------------- Captured stderr call -----------------------------\n2026-11-30 13:43:17.386 | INFO     | lme.s14_log:write_calls_jsonl:112 - calls.jsonl: wrote 2 rows to /tmp/pytest-of-ubuntu/pytest-71/test_ern_row_served_by_another0/results/lme/S14-ERN-CUR__devx__rep1/20261130_134317/calls.jsonl\n2026-11-30 13:43:17.386 | INFO     | scripts.s14_replay:run_arm:330 - S14-ERN-CUR qtest1 correct=True real=0\n2026-11-30 13:43:17.387 | INFO     | scripts.s14_replay:run_arm:376 - done {'arm': 'S14-ERN-CUR', 'run_id': 'S14-ERN-CUR__devx__rep1', 'status': 'success', 'n': 1, 'n_correct': 1, 'real_calls': 0, 'text_source_reasoning_fallback': 0, 'fake': True}\n=========================== short test summary info ============================\nFAILED tests/test_s14_ernie.py::test_ern_row_served_by_another_model_is_invalid\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 0.39s\n"
+  },
+  {
+   "id": 5,
+   "severity": "MAJOR",
+   "bug": "reasoning_tokens reported as 0 when the provider omits it",
+   "file": "lme/llm.py",
+   "tests": [
+    "tests/test_s14_logging.py"
+   ],
+   "caught": true,
+   "tail": "..F\n=================================== FAILURES ===================================\n________________ test_reasoning_tokens_none_when_provider_omits ________________\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f400b847e30>\ntmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-72/test_reasoning_tokens_none_whe0')\n\n    def test_reasoning_tokens_none_when_provider_omits(monkeypatch, tmp_path):\n        llm = _llm(tmp_path)\n        usage = SimpleNamespace(prompt_tokens=5, completion_tokens=7)\n        monkeypatch.setattr(OpenRouterLLM, \"_create\", lambda self, model, *a, **k: _resp(model, usage=usage))\n        res = llm.chat(MSGS, model=\"a:free\", max_tokens=10, role=\"read\")\n>       assert res.reasoning_tokens is None and res.tokens_in == 5 and res.provider == \"P1\"\nE       AssertionError: assert (0 is None)\nE        +  where 0 = LLMResult(text='ANSWER: x', model='a:free', real=True, finish_reason='stop', cached=False, max_tokens=10, role='read',...}, provider='P1', attempts=1, text_source='content', reasoning_body_dropped=False, reasoning_requested='off', flags=()).reasoning_tokens\n\ntests/test_s14_logging.py:52: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_s14_logging.py::test_reasoning_tokens_none_when_provider_omits\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 2 passed in 0.37s\n"
+  },
+  {
+   "id": 6,
+   "severity": "BLOCKING",
+   "bug": "_abs twin of a banned id not recognised by the leak guard",
+   "file": "lme/leak_guard.py",
+   "tests": [
+    "tests/test_s14_fresh_v2.py",
+    "tests/test_s13_leak_guard.py"
+   ],
+   "caught": true,
+   "tail": "...F\n=================================== FAILURES ===================================\n__________________ test_all_clean_abs_questions_are_included ___________________\n\n    def test_all_clean_abs_questions_are_included():\n        qids = set(_ids(\"fresh_v2_qids.json\"))\n        full = lg.load_qids(lg.ROOT / \"sets/full500.json\")\n        bans = {k: v for k, v in lg.ban_sets().items() if k != \"fresh_v2\"}\n        clean_abs = [\n            q for q in full if q.endswith(\"_abs\") and not lg.overlaps([q], bans)[\"exact\"] and not lg.overlaps([q], bans)[\"twin\"]\n        ]\n>       assert len(clean_abs) == 5 and set(clean_abs) <= qids\nE       AssertionError: assert (11 == 5)\nE        +  where 11 = len(['gpt4_70e84552_abs', 'gpt4_93159ced_abs', 'eeda8a6d_abs', 'gpt4_372c3eed_abs', '031748ae_abs', '2698e78f_abs', ...])\n\ntests/test_s14_fresh_v2.py:51: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_s14_fresh_v2.py::test_all_clean_abs_questions_are_included\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 passed in 0.05s\n"
+  },
+  {
+   "id": 7,
+   "severity": "MAJOR",
+   "bug": "extraction quote not present in the session counted as valid",
+   "file": "lme/s14_extract.py",
+   "tests": [
+    "tests/test_s14_extract.py"
+   ],
+   "caught": true,
+   "tail": "___________________ test_invented_quote_dropped_and_counted ____________________\n\n    def test_invented_quote_dropped_and_counted():\n        out = x.process_session(qid=\"q\", session_id=\"s1\", session_text=TEXT, entity=\"eggs\", reask=lambda p: \"\",\n                                first_output=reply([fact(\"I bought 40 dozen eggs for $60\"), fact(\"I bought 90 geese\")]))\n>       assert len(out.facts) == 1 and out.dropped_quotes == 1\nE       AssertionError: assert (2 == 1)\nE        +  where 2 = len([Fact(item='eggs', value='40 dozen', date='2023-05-01', session_id='s1', quote='I bought 40 dozen eggs for $60'), Fact(item='eggs', value='40 dozen', date='2023-05-01', session_id='s1', quote='I bought 90 geese')])\nE        +    where [Fact(item='eggs', value='40 dozen', date='2023-05-01', session_id='s1', quote='I bought 40 dozen eggs for $60'), Fact(item='eggs', value='40 dozen', date='2023-05-01', session_id='s1', quote='I bought 90 geese')] = SessionResult(log=ExtractLog(qid='q', session_id='s1', batch_id='b0', input_chars=64, prompt_sha='e3b0c44298fc1c149afb...te='I bought 90 geese')], dropped_quotes=0, reasks=0, accepted_none=False, parse_failed=False, extra_calls=0, notes=[]).facts\n\ntests/test_s14_extract.py:19: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_s14_extract.py::test_invented_quote_dropped_and_counted - A...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.09s\n"
+  },
+  {
+   "id": 8,
+   "severity": "MAJOR",
+   "bug": "agent controller lets `answer` through on an update question without later_mentions",
+   "file": "lme/s14_agent.py",
+   "tests": [
+    "tests/test_s14_agent.py"
+   ],
+   "caught": true,
+   "tail": "F\n=================================== FAILURES ===================================\n________________ test_gated_answer_refused_until_later_mentions ________________\n\n    def test_gated_answer_refused_until_later_mentions():\n        c = a.Controller(\"q\", \"update\", store())\n>       assert c.call(\"answer\", text=\"Paris\", evidence_session_ids=[\"s1\"])[\"ok\"] is False\nE       assert True is False\n\ntests/test_s14_agent.py:13: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_s14_agent.py::test_gated_answer_refused_until_later_mentions\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.09s\n"
+  },
+  {
+   "id": 9,
+   "severity": "MAJOR",
+   "bug": "embedding unit above 512 tokens silently not flagged",
+   "file": "scripts/s14_truncation_audit.py",
+   "tests": [
+    "tests/test_s14_truncation.py"
+   ],
+   "caught": true,
+   "tail": "F\n=================================== FAILURES ===================================\n________________ test_unit_over_512_is_flagged_not_silently_cut ________________\n\n    def test_unit_over_512_is_flagged_not_silently_cut():\n        res = trunc.audit_units([\"w \" * 513], _count)\n>       assert res[\"n_over\"] == 1\nE       assert 0 == 1\n\ntests/test_s14_truncation.py:31: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_s14_truncation.py::test_unit_over_512_is_flagged_not_silently_cut\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.16s\n"
+  },
+  {
+   "id": 10,
+   "severity": "MAJOR",
+   "bug": "PARTIAL/ABSENT-gold row counted as a reader gain",
+   "file": "lme/s14_stats.py",
+   "tests": [
+    "tests/test_s14_stats.py"
+   ],
+   "caught": true,
+   "tail": "....F\n=================================== FAILURES ===================================\n________________ test_partial_and_absent_gold_rows_are_excluded ________________\n\n    def test_partial_and_absent_gold_rows_are_excluded():\n        rows = [\n            {\"qid\": \"1\", \"gold_pack_status\": \"ALL\"},\n            {\"qid\": \"2\", \"gold_pack_status\": \"PARTIAL\"},\n            {\"qid\": \"3\", \"gold_pack_status\": \"ABSENT\"},\n        ]\n>       assert [r[\"qid\"] for r in exclude_non_all_gold(rows)] == [\"1\"]\nE       AssertionError: assert ['1', '2', '3'] == ['1']\nE         \nE         Left contains 2 more items, first extra item: '2'\nE         Use -v to get more diff\n\ntests/test_s14_stats.py:45: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_s14_stats.py::test_partial_and_absent_gold_rows_are_excluded\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 passed in 0.04s\n"
+  }
+ ]
+}

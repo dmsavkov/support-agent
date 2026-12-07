@@ -1,0 +1,110 @@
+{
+ "schema": "judge_validity.v1",
+ "check_id": "s14-v11",
+ "type": "judge_vs_human",
+ "agreement_kind": "judge_vs_blind_rater",
+ "created_at": "2026-11-30T12:56:56.973914+00:00",
+ "status": "complete",
+ "judge": {
+  "model": "per item, see key.jsonl judge_model (Ultra / Laguna / rule:abstention)",
+  "prompt_id": "lme-official@9e0b455f4ef0e2ab8f2e582289761153549043fc",
+  "mode": "single|batch8, per run"
+ },
+ "sample": {
+  "source_runs": [
+   "results/lme/A72/20261128_104257",
+   "results/lme/S12-A53__hard30/20261124_020711",
+   "results/lme/S12-A71__hard30/20261124_020102",
+   "results/lme/S12-COMB__pool120/20261125_033318",
+   "results/lme/S12-CON__hard30/20261124_015550",
+   "results/lme/S12-CON__pool120/20261125_014517",
+   "results/lme/S12-CUR__pool120/20261125_001427",
+   "results/lme/S12-REASON-CUR__mini/20261124_004358",
+   "results/lme/S12-TEMP__hard30/20261124_011731",
+   "results/lme/S12-TEMP__pool120/20261125_002144",
+   "results/lme/S13-CON__val40/20261126_021229",
+   "results/lme/S13-CUR-RERUN__debug8/20261128_002016",
+   "results/lme/S13-CUR-RERUN__fresh40/20261128_002231",
+   "results/lme/S13-CUR-RERUN__fresh_v1/20261128_105053",
+   "results/lme/S13-CUR-RERUN__m_union61_a75/20261127_000747",
+   "results/lme/S13-CUR-RERUN__m_union61_a82/20261127_003914",
+   "results/lme/S13-D2__deep_gold_a75/20261126_035634",
+   "results/lme/S13-D2__deep_gold_a75/20261127_020146",
+   "results/lme/S13-E2__m_union61_a75/20261127_014051",
+   "results/lme/S13-SCRATCH-ONLY__fresh_v1/20261128_110236",
+   "results/lme/S13-TEMP-2__fresh_v1/20261128_112058",
+   "results/lme/S13-TEMP-WORDS-ONLY__fresh_v1/20261128_110858",
+   "results/lme/S13-TEMP__fresh40/20261128_002835",
+   "results/lme/S13-TEMP__fresh_v1/20261128_105613",
+   "results/lme/S13-TEMP__m_union61/20261126_030455",
+   "results/lme/S13-TEMP__m_union61_a75/20261127_001710",
+   "results/lme/S13-TEMP__m_union61_a82/20261127_012315"
+  ],
+  "set_id": "mixed dev sets (no held-out-110, no twins of it)",
+  "selection_rule": "VALID/LEGACY_REAL runs with judge_rule=abs_only; one row per qid; greedy stratified draw: 25 judged correct / 25 incorrect, even quotas by question type and arm family, >= 6 _abs",
+  "seed": 20261201,
+  "n_items": 50,
+  "strata": {
+   "question_type": {
+    "knowledge-update": 9,
+    "multi-session": 9,
+    "single-session-assistant": 8,
+    "single-session-preference": 8,
+    "single-session-user": 8,
+    "temporal-reasoning": 8
+   },
+   "arm_family": {
+    "A5x-A7x": 8,
+    "A75": 7,
+    "A82": 8,
+    "CUR": 9,
+    "OTHER": 9,
+    "TEMP": 9
+   },
+   "judge_verdict": {
+    "correct": 25,
+    "incorrect": 25
+   },
+   "abstention_question": {
+    "abs": 8,
+    "non_abs": 42
+   },
+   "arm": {
+    "A72": 5,
+    "S12-A53": 2,
+    "S12-A71": 1,
+    "S12-COMB": 2,
+    "S12-CON": 4,
+    "S12-CUR": 3,
+    "S12-REASON-CUR": 1,
+    "S12-TEMP": 3,
+    "S13-CON": 2,
+    "S13-CUR-RERUN": 10,
+    "S13-D2": 2,
+    "S13-E2": 2,
+    "S13-SCRATCH-ONLY": 1,
+    "S13-TEMP": 9,
+    "S13-TEMP-2": 2,
+    "S13-TEMP-WORDS-ONLY": 1
+   }
+  }
+ },
+ "blinding": {
+  "hide_arm_labels": true,
+  "hide_judge_labels": true,
+  "hide_other_model_answers": true
+ },
+ "rater": {
+  "kind": "agent",
+  "id": "blind-subagent"
+ },
+ "files": {
+  "items": "items.jsonl",
+  "key": "key.jsonl",
+  "verdicts": "verdicts.jsonl",
+  "agreement": "agreement.json",
+  "report": "report.md"
+ },
+ "decision_rule": "disagreement > 20% -> judge is a primary threat",
+ "notes": "Packet adds `abstention_question` so the rater can apply the abstention rule; s13 raters lacked it."
+}

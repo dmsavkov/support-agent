@@ -1,0 +1,10 @@
+{
+  "arm": "S14-ERN-CUR",
+  "run_id": "S14-ERN-CUR__fresh_v2_m_A75__rep1",
+  "status": "success",
+  "n": 35,
+  "n_correct": 21,
+  "real_calls": 62,
+  "text_source_reasoning_fallback": 0,
+  "fake": false
+}

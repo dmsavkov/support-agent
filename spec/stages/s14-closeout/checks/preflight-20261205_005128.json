@@ -1,0 +1,13 @@
+{
+  "usable": 195,
+  "attempts": 204,
+  "attempts_429": 9,
+  "spent": 195,
+  "remote_used": 193,
+  "step": "day6-postcompose",
+  "estimate": 1,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 705,
+  "ts": "2026-12-05T00:51:28.121803+00:00"
+}

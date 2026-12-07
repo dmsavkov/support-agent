@@ -1,0 +1,13 @@
+{
+  "usable": 483,
+  "attempts": 528,
+  "attempts_429": 45,
+  "spent": 493,
+  "remote_used": 493,
+  "step": "G0-NEM-lim5-nudge",
+  "estimate": 40,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 407,
+  "ts": "2026-12-03T02:40:47.353020+00:00"
+}

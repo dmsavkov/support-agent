@@ -1,0 +1,10 @@
+{
+  "arch": "S14-X2-NOTES-ERN",
+  "set": "dev_x30",
+  "mode": "pack-only",
+  "pack_mode": "notes",
+  "source_pack": "results/lme/S14-PACK-A75-M__union61/20261201_094519",
+  "n": 30,
+  "real_calls": 535,
+  "prompts_sha256": "0e0f28a16cf81caf483a3631c83fe9e9fc51701c20b3904a7da9852da76d4a88"
+}

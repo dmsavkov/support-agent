@@ -126,3 +126,132 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 | s13-L2-fresh-N | 2026-11-28 | Can a fresh set of >= 25 S questions be built from saved packs | full500 minus the six ban sets | `scripts/s13_fresh_n.py` | 230 pass the guard by exact id (218 with twins excluded); saved packs exist for 160 of 500 questions (pool120 120, hard30/mini/val40/union61 the rest); **0 of the 230 have a saved pack**; held-out 110 have 0 packs; pool120 qids all fail the guard | N = 0 | **STOP (N < 25, no padding).** A fresh set needs new packs (retrieval + memory build), which the replay-only rule forbids | 0 calls | `checks/fresh-n-report.json` | type mix of the 218 guard-passing questions, for sizing a future pack build: temporal 57, multi-session 55, single-session-user 34, knowledge-update 33, single-session-assistant 25, preference 14 |
 | s13-L3-pooled | 2026-11-28 | TEMP vs CUR-RERUN across every scored board, deduped by question id | val40 30, A72-M 34, A75-M 42, A82-M 39, fresh40 40 (primary boards) | pooled sign test, one outcome per qid (sign of summed TEMP-minus-CUR over its boards) | boards: val40 4/0, A72-M 6/3, A75-M 9/2, A82-M 4/0, fresh40 3/0; 185 board rows = 86 independent qids; pooled 17/4 (net +13, p=0.007); excluding val40 qids 10/2 (net +8, p=0.039); fresh40 only 3/0 (p=0.25) | n/a | **Descriptive only, no new claim.** All five boards are contaminated for TEMP (labelled in the table) | 0 calls | `checks/pooled-temp-vs-cur.{json,md}` (`scripts/s13_pooled.py`) | p values describe these questions only; reader noise (A75 4 flips) and the bundled prompt are not addressed |
 | s13-F1-fresh-v1 | 2026-11-28 | Does TEMP beat CUR on a set no selection has touched, and which component drives it | fresh_v1: 40 S questions, stratified by type (KU 6, MS 10, SSA 5, SSP 3, SSU 6, TR 10; 4 `_abs`), guard-passing (disjoint from pool120, hard30, mini, val40, union61, held-out 110); primary board 32 (ALL-gold, answerable) | fresh A72 packs (production config, no tuning); reader-only replay of CUR-RERUN x2, TEMP x2, SCRATCH-ONLY, TEMP-WORDS-ONLY; free reader and judge; SC8 pre-registered | primary 32: CUR 24/24, TEMP 26/25, SCRATCH-ONLY 27, WORDS-ONLY 28; all 40: CUR 30/30, TEMP 31/29, SCRATCH-ONLY 32, WORDS-ONLY 32 | TEMP vs CUR on primary +2 (3/1, p=0.62) and +1 (3/2, p=1.00); SCRATCH-ONLY +3 (3/0); WORDS-ONLY +4 (5/1); blind-adjusted +1/+1, +2, +2 | **Inconclusive; frozen rule 1 = NO (not supported).** NO is decided by one contested `_abs` item (`80ec1f4f_abs`); with blind labels rule 1 would be YES at rank level (p=1.0). No component identifiable; abstention clause, recency line and a neutral-rewording control untested | S13-{CUR-RERUN,CUR-RERUN-2,TEMP,TEMP-2,SCRATCH-ONLY,TEMP-WORDS-ONLY}__fresh_v1 (see `checks/fresh-v1-report.json`); packs A72/20261128_104257 | `checks/fresh-v1-report.{json,md}`; `checks/fresh-v1-blind-agreement.json` (29/34); `audits/2026-11-28-audit-experiment-results-fresh-v1.md`; `reader-close-note.md`; `fix_plan.md#SC8` | `_abs` over-answered CUR 0/0, TEMP 1/2, SCRATCH-ONLY 1, WORDS-ONLY 2 of 4; over-abstention 4/4, 3/1, 3, 0; median answer 13 chars (CUR) vs 68/57.5 (TEMP); reader noise: CUR 0 flips, TEMP 1 primary / 2 of 40; 535 calls (pack 46, gates 42, scored 447), ledger 202 -> 737; fresh_v1 now on the ban list; twin pair 80ec1f4f inside the set (n about 39) |
+| s14-R3 | 2026-11-30 | Do reasoning toggles work on both readers (R4 feasibility) | 1 qid (3d86fd0a) | NEM and ERN, reasoning off / low (`max_tokens`=800) | toggle changes reasoning tokens for both models | mechanism only | Mechanism confirmed (not a benefit) | S14-R3-probe | `checks/R3-result.md` | 1 qid; ERN cells needed a re-run after 429 bursts (5 usable, 9 HTTP requests) |
+| s14-R1 | 2026-11-30 | F3: is ERN better than NEM as reader (CUR prompt) | fresh_v2: S (A72-S), M (A72-M), M (A75-M), 35 rows each | NEM vs ERN rep1 and rep2, judge Ultra, reasoning off | correct of 35: S 21 vs 23/25; A72-M 15 vs 20/23; A75-M 15 vs 21/18 | ALL-gold net rep1/rep2: S +3/+4 (n=29, p=0.375); A72-M +5/+7 (n=23, p=0.062); A75-M +5/+2 (n=24, p=0.125) | F3 on S **refuted** (weaker of ALL-gold and all-rows); F3 on M **directional**; nothing confirmed | S14-{NEM,ERN}-CUR__fresh_v2_{s_A72,m_A72,m_A75}__rep{1,2} | `checks/r1/R1-report.md`; `audits/2026-11-30-audit-experiment-results-p1a-r1.md` | NEM has no replicate; most S wins are NEM wrong abstentions; judge has false positives on hedged ERN answers; only 5 `_abs` rows |
+| s14-S2-ERN | 2026-11-30 | F1: is ERN saturated at the pack k (oracle-at-same-k vs method pack) | fresh_v2 S, A72-M, A75-M (35 rows each; ALL-gold n 29/23/24) | ERN CUR on oracle packs vs R1 rep1 method packs | ALL-gold oracle-method net: S 0 (3/3), A72-M +2 (2/0), A75-M +2 (3/1) | upper90 3.59 / 2.00 / 3.79 vs floor 2.38 / 1.89 / 1.97 | **Saturation not shown** (bound > floor at this n; not evidence of headroom). All-rows gains (+4, +8, +7) are retrieval-miss rows | S14-ERN-CUR__fresh_v2_{s_A72,m_A72,m_A75}_oracle__rep1 | `checks/s2/S2-ERN-report.md` | NEM side pending (Day 2); about 68 requests per arm |
+| s14-S2-NEM | 2026-12-01 | F1: is NEM saturated at the pack k (oracle-at-same-k vs method pack) | fresh_v2 S, A72-M, A75-M (ALL-gold n 29/23/24) | NEM CUR on oracle packs vs R1 method packs | ALL-gold oracle-method net: S -1 (2/3), A72-M 0 (0/0), A75-M -1 (0/1) | upper90 2.53 / 0.00 / 0.80 vs floor 2.38 / 1.89 / 1.97 | **Saturated on both M packs; S not shown (2.53 vs 2.38)** | S14-NEM-CUR__fresh_v2_{s_A72,m_A72,m_A75}_oracle__rep1 | `checks/s2/S2-NEM-report.md` | all-rows gains +/-1..2 are retrieval-miss rows; no NEM replicate |
+| s14-R2 | 2026-12-01 | Do ERN cores on known packs match NEM; do hard30 failures survive oracle evidence | union61 (A72-M, A75-M), hard30 oracle (A72 ranking) | ERN CUR x3, NEM CUR on hard30 oracle; NEM union61 reused from S13 | correct: ERN union61 38/61 (A72), 37/61 (A75); hard30 oracle ERN 20/30, NEM 19/30; NEM union61 31/61, 31/60 | ERN-NEM +7 / +6; A75-A72 -1 (ERN) vs 0 (NEM) | diagnostic only; hard30 failures not reader-limited (<=22/30); M-retrieval-not-saturated condition not met | S14-{ERN,NEM}-CUR__{union61_A72,union61_A75,hard30_oracle_A72}__rep1 | `checks/r2/` | selection sets; single runs; no NEM rerun |
+| s14-S3-ERN | 2026-12-01 | F2: does adding distractor sessions (+30k, +100k tokens) to an oracle pack hurt ERN | fresh_v2_noise40 (20 S + 20 M; primary n=39 gold-fixed) | oracle pack vs oracle + noise, paired by qid | correct oracle 32/39; noise 29 (+30k), 28 (+100k) | harm net +3 (7/4, p=0.55) at +30k; +4 (7/3, p=0.34) at +100k; upper90 7.3-7.7 vs floor 3.2 | **No harm shown (underpowered)** at both points | S14-ERN-CUR__fresh_v2_noise40_{s,m}_n{30k,100k}__rep1 | `checks/s3/S3-ERN-report.md` | NEM S3 in progress (Day 3); oracle points from a different run session; S100k nearly whole haystack |
+| s14-Q-screen | 2026-12-01 | F2: do rule-based query methods raise gold-session coverage of the A72-M/A75-M packs | union61 (n=61, diagnostic), 0 calls | Q1 predicted-type templates; Q3 +3 BM25 sessions appended; Q7 window filter; control Q0+3 (baseline ranking 3 sessions deeper) | A75-M: ALL 47 -> Q3 50, Q1 44, Q7 47; ANY 55 -> Q3 57. A72-M: ALL 37 -> Q3 44 (Q0+3 44), Q1 35 | A75-M Q3 vs Q0+3: ALL +3, ANY +2; A72-M Q3 vs Q0+3: ALL 0, ANY +2 | Q3 to reader (queued Day 3); Q1 and Q7 not | `results/lme/S14-PACK-A75-M__union61-sweep3` (pack only) | `checks/q-screen/` | session-level recall, not evidence-turn recall; Q7 parser fires on 1/61 |
+| s14-S2-ERN-v2 | 2026-12-01 | F1: does perfect retrieval at the same k help ERN (oracle-at-same-k vs method pack) | fresh_v2 S, A72-M, A75-M (35 rows each) | ERN CUR; oracle vs R1 rep1 and rep2 method packs | all rows, oracle-method net vs rep1/rep2: S +4 (7/3) / +2 (5/3); A72-M +8 (8/0) / +5 (5/0); A75-M +7 (8/1) / +10 (11/1) | joint upper90 7.7 / 11.0 / 10.4 (rep1) vs floor 2.87; ALL-gold rows (same sessions, reorder only) +0, +2, +2 vs rep1 | Oracle headroom on M (p 0.008, 0.039 vs rep1; 0.06, 0.006 vs rep2), not shown on S; ALL-gold reading is an ordering control, not a saturation test | S14-ERN-CUR__fresh_v2_{s_A72,m_A72,m_A75}{,_oracle}__rep{1,2} | `audits/2026-12-01-audit-experiment-results-p1b-r1.md`, `checks/s2/S2-ERN-report.md` | supersedes s14-S2-ERN; baseline replicate noise 7.6-16% |
+| s14-S2-NEM-v2 | 2026-12-01 | F1: does perfect retrieval at the same k help NEM | fresh_v2 S, A72-M, A75-M | NEM CUR; oracle vs R1 method packs | all rows net: S -1 (3/4), A72-M +2 (3/1), A75-M +1 (2/1); ALL-gold: -1 (2/3), 0 (0/0), -1 (0/1) | joint upper90 all rows 2.35 / 4.62 / 3.33 vs floor 2.87; ALL-gold 1.87 / 0.97 / 0.39 vs 2.38 / 1.89 / 1.97 | No oracle gain observed for NEM (not significant); not a saturation test | S14-NEM-CUR__fresh_v2_{s_A72,m_A72,m_A75}{,_oracle}__rep1 | audit p1b r1, `checks/s2/S2-NEM-report.md` | supersedes s14-S2-NEM (drops "Saturated"); single replicate |
+| s14-R2-v2 | 2026-12-01 | Do ERN cores on known packs differ from NEM on identical packs; do hard30 failures survive oracle evidence | union61 (A72-M, A75-M), hard30 oracle (A72 ranking) | ERN CUR; NEM from S13 reruns (identical prompt_sha256 on all 61 / 60 rows); hard30 oracle both readers | ERN 38/61 (A72), 37/61 (A75); NEM 31/61, 31/60; hard30 oracle ERN 20/30, NEM 19/30 | ERN-NEM paired by qid: +7 (8/1, p 0.039) A72, +6 (9/3, p 0.146) A75; hard30 failures 10 and 11, 8 shared | diagnostic only (selected on NEM failures, different sessions, single runs) | S14-ERN-CUR__{union61_A72,union61_A75,hard30_oracle_A72}__rep1, S14-NEM-CUR__hard30_oracle_A72__rep1, S13-CUR-RERUN__{m_union61,m_union61_a75} | audit p1b r1, `checks/r2/` | supersedes s14-R2; "not reader-limited" withdrawn, R5 pending |
+| s14-S3-ERN-v2 | 2026-12-01 | F2: does distractor length hurt ERN | fresh_v2_noise40 (primary n=39) | oracle pack vs oracle + noise | oracle 32/39; +30k 29; +100k 28 | harm net +3 (7/4, p 0.55), +4 (7/3, p 0.34); upper90 7.3-7.7 vs floor 3.2 | No harm shown (underpowered); up to about 7 of 39 rows of harm not excluded | S14-ERN-CUR__fresh_v2_noise40_{s,m}_n{30k,100k}__rep1 | audit p1b r1, `checks/s3/S3-ERN-report.md` | supersedes s14-S3-ERN (F-link F2 kept); oracle points are from a different day; refusal-like answers are in 2 of 4 S 30k harms |
+| s14-S3-NEM | 2026-12-02 | F2: does distractor length hurt NEM | fresh_v2_noise40 (primary n=39) | oracle pack vs oracle + noise | oracle 21/39; +30k 22; +100k 24 | harm net -1 (2/3, p 1.0) at +30k; -3 (1/4, p 0.375) at +100k; upper90 2.53 / 0.84 vs floor 3.20 | **Length does not hurt** (frozen arm-S3 rule) at both points | S14-NEM-CUR__fresh_v2_noise40_{s,m}_n{30k,100k}__rep1 | `checks/s3/S3-NEM-report.md` | oracle points from earlier session; S100k nearly whole haystack; M-only underpowered |
+| s14-S3-NEM-v2 | 2026-12-02 | F2: does distractor length hurt NEM | fresh_v2_noise40 (primary n=39) | oracle pack vs oracle + noise | oracle 21/39; +30k 22; +100k 24 | harm net -1 (2/3, p 1.0) at +30k; -3 (1/4, p 0.375) at +100k; upper90 2.53 / 0.84 vs floor 3.20 | **Length does not hurt** (frozen arm-S3 rule) at both points | S14-NEM-CUR__fresh_v2_noise40_{s,m}_n{30k,100k}__rep1 | `audits/2026-12-02-audit-experiment-results-p1b-r2.md`, `checks/s3/S3-NEM-report.md` | supersedes s14-S3-NEM (adds audit path); oracle points from earlier session; S100k nearly whole haystack; M-only underpowered; do not read as "length helps" |
+
+## s14-NEM-Q3-v1 (2026-12-02, diagnostic)
+
+- **Setup:** NEM CUR on A75-M union61 method pack vs Q3 sweep3 pack (61 paired).
+- **Result:** baseline 32/61 → Q3 34/61 (net +2; gain 5 / loss 3).
+- **Reading:** small diagnostic move; ERN Q3 reader still the planned card cell after X1.
+
+## s14-NEM-R4-low-v1 (2026-12-02, diagnostic)
+
+- **Setup:** NEM CUR `reasoning.max_tokens=800` vs off.
+- **hard30 oracle A72:** off 19/30 → R4-low 24/30 (**net +5**; reasoning_tokens mean ~555, all 30 nonzero).
+- **A75 union61 lim50:** off 28/50 → R4-low 33/50 (**net +5**; mean ~548, all 50 nonzero). Full 61 deferred (Day 3 headroom).
+- **Reading:** R4-low looks promising on NEM; promote needs full union61 + ERN cell Day 4+.
+
+## s14-NEM-R4-low-A75-full (2026-12-03)
+
+- Off 32/61 → R4-low 37/61 (net +5); mean reasoning_tokens=566.6.
+- Completes Day 3 lim50 (+5) on full set. See `checks/r4/NEM-R4-low-A75-full.md`.
+
+## s14-NEM-R4-low-A72 (2026-12-03)
+
+- Off 35/61 → R4-low 37/61 (**net +2**); mean rt≈496; all 61 nonzero.
+- Direction matches A75 +5 / hard30 +5; smaller on A72. See `checks/r4/NEM-R4-low-A72-full.md`.
+
+## s14-NEM-TEMP-A75 (2026-12-03, diagnostic)
+
+- CUR 32/61 → TEMP 34/61 (**net +2**; gain 6 / loss 4).
+- See `checks/temp/NEM-TEMP-A75.md`.
+
+## s14-ERN-Q3-v1 (2026-12-03)
+
+- ERN CUR A75 method 37/61 → Q3 sweep3 37/61 (net 0; gain/loss in checks/q3/ERN-Q3-report.md).
+- NEM Day3 diagnostic was +2 on same set family.
+
+## s14-X1-ERN-dev_x30-v1 (2026-12-03)
+
+- Extract recall 39/43; TEMP compose on notes 19/30 vs method TEMP ref 23/30 (net −4).
+- High extract recall did not lift TEMP accuracy on this 30-qid set. See checks/x1/.
+
+## 2026-12-04 — S14 Day 5 parallel ERN+NEM
+
+- **Setup:** Soft day open usable 0/900 (approvals 1000). Drivers: X2 ERN extract on A75-M/dev_x30; NEM G0 lim30 on union61.
+- **Observation (t≈1–2 min):** ERN first call HTTP 429 (65s backoff); NEM completed several qids with 0×429. Soft day usable shared.
+- **Delta:** Confirms Day-3 pool probe — free RPM appears per-model; day quota shared.
+- **Architecture:** G3 variant added to `s14_agent_run.py` (JSON-tool loop; Controller.allowed_tools = G3 set).
+
+## 2026-12-04 — S14 Day 5 G0 full30 + X2 mid
+
+- **G0 NEM full30:** 7/30 (23.3%); buckets correct 7 / evidence_not_opened 23. Mean opens 4.7, steps 7.2. Soft browse nudge insufficient as floor on union61.
+- **X2 ERN extract (mid 5/30):** session-level recall 9/10 so far; ERN free RPM 429s slow throughput but progressing.
+- **Parallel:** NEM finished G0 while ERN crawled — separate RPM pools confirmed under load.
+- **Next:** G3 NEM smoke; X2 compose when extract completes.
+
+## 2026-12-04 — G3 search date TypeError + X2 hang resume
+
+- **Bug:** G3 `search` with ISO string `start`/`end` → TypeError in `Store.search` (date vs str). Crash at lim15 qid 6 after model finally used `search`.
+- **Fix:** coerce in Controller via `_as_date` / `_as_keywords`.
+- **X2:** 9/30 then hung ~26m on socket; resume from notes pack. Session recall mid **13/14**.
+
+## 2026-12-04 — G3 lim15b 7/15; X2 mid-arm stale est
+
+- **G3 NEM lim15b:** 7/15; tool steps dominated by open_session/answer; search rare; no later_mentions/neighbors.
+- **X2:** quota_stopped at 10/30 — mid-arm used full start est_left while parallel NEM raised spent. Fix: recompute remain_est each mid-arm check.
+
+## 2026-12-04 — X2 TEMP compose partial 11/16
+
+- **Compose:** ERN TEMP on 16 X2 notes → **11/16**. X1 notes TEMP was 19/30; method TEMP ref 23/30.
+- **Extract:** 18/30 mid (after chunk3 hang); recall still very high (~24/25 logged). ERN free RPM + occasional hung HTTP remain the bottleneck.
+
+## 2026-12-04 — S14 Day 5 close
+
+- Soft day ~834 usable / ~29 remaining — stop further burns.
+- **G0 NEM 7/30**; **G3 NEM lim15b 7/15** (search rare; no later_mentions/neighbors).
+- **X2:** extract 22/30 recall 28/30; TEMP compose on 16 notes **11/16**.
+- Architecture deltas: G3 date coerce; X2 mid-arm remain_est; notes pack all-done on resume.
+
+## 2026-12-05 — X2 full extract+TEMP compose
+
+- **X2 extract:** 30/30; recall 40/43.
+- **X2 TEMP compose:** **20/30**. Delta vs X1 notes TEMP 19/30 = **+1**; vs method TEMP ref 23/30 = **−3**.
+- High extract recall again did not close the gap to method TEMP ref (same pattern as X1: 19/30 vs 23/30).
+
+## 2026-12-05 — NEM G3 full30 = 9/30
+
+- **G3 NEM full30:** 9/30 (head24 hung → tail6). Buckets: correct 9 / evidence_not_opened 21.
+- Tools: later_mentions×2, search×3, neighbors×0 — G3 surface almost unused; **+2 vs G0 7/30**.
+- **X2 closed:** TEMP 20/30 (+1 vs X1 notes 19/30; −3 vs method TEMP 23/30).
+
+## 2026-12-05 — Day 6 Phase 6 freeze
+
+- Soft remaining ~465 held. Tier 2 cut: X5/X6/S4 screen not run (runners missing / Day-7 reserve).
+- Locked diagnostics: X2 TEMP 20/30; G3 9/30; G0 7/30; X1 TEMP 19/30.
+- Phase 6 list frozen in `checks/phase6-freeze-2026-12-05.md`.
+
+## 2026-12-05 — Day 6 pre–Phase 6 burn (soft leftover → stop ≥50 rem)
+
+- **Policy correction:** daily unused soft is lost at 03:00 MSK; Phase 6 still gets Day-7's 900. Spent Day-6 leftover a→d; final soft remaining **~120**.
+- **Gold-only oracle** A75 union61 CUR: NEM **45/61** (+13 vs method 32); ERN **48/61** (+11 vs 37). Floor 5.0 — both exceed. Pack ALL 57 / PARTIAL 2 / ABSENT 2.
+- **Q4/Q5 screen** (0-call): A75 and A72 recall flat vs Q0 (no pass). Q2/Q6/Q8 deferred (planner).
+- **NEM R4-high** (reasoning.max_tokens=3000): **40/61** vs low 37 (+3, inside floor) vs off 32 (+8). Fix: completion `max_tokens = 1200 + rmax`.
+- **X1/X2 losses vs TEMP:** taxonomy in `checks/x-loss/` (dropped operand / wrong compose / wrong item).
+- **Ledger:** `checks/days1-6-ledger.md` (day spend, per-arm Δ vs floor, Tier 1/2 status including S2/S3).
+- Architecture: `gold_only` packs; `standing_pack` Q4/Q5; R4-high max_tokens budget.
+
+## 2026-12-07 — Day 8 soft closeout (last soft day)
+
+- TEMP+R4-low NEM fresh_v2: S **25/35** (Day-7 extra 100); M72/M75 **22/35**. No clear gain vs TEMP-only.
+- ERN TEMP rep2: S **29**, M72 **25**, M75 **22** — S lift stable; M mixed vs CUR reps.
+- **P1** ERN CUR bigger pack on union61 (dev): pack2× **38/61** (net +1), pack4× **37/61** (net 0) vs method CUR **37**; ALL 52 / 58; med tokens ≈56k / 111k vs 28k. Noise; does not change F1 (gold-only still the packing signal). Limitation: ERN oracle-at-k M +7/+8 likely position/set, not presence.
+- **C1 skipped:** rem ~353 but P1 failed net>5 gate. Soft spent ~547 / 900.
+- Evidence: `checks/p1/P1-ERN-bigger-pack.md`, `checks/p1/C1-skip.md`, `closeout-report.md`.
+
+## 2026-12-07 — F2 qid-bootstrap (0 calls)
+
+- Replaced row-level n=140 Jeffreys CI with **qid-clustered bootstrap** (resample qids; keep all reader×pack rows together). Pool fresh_v1+v2: n_qids=110, net +24, 90% CI **[+14, +35]**. Per-cell deltas in `checks/hl1/TEMP-vs-CUR-pooled.md`.
+

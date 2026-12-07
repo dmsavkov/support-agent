@@ -1,0 +1,15 @@
+{
+ "arm": "S14-NEM-CUR",
+ "run_id": "S14-NEM-CUR__dev_debug8_pack__rep1",
+ "completed_qids": [
+  "3d86fd0a",
+  "70b3e69b",
+  "a89d7624",
+  "6456829e",
+  "26bdc477",
+  "370a8ff4",
+  "f4f1d8a4_abs",
+  "0a995998"
+ ],
+ "next_qid": null
+}

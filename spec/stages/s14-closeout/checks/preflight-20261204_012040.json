@@ -1,0 +1,17 @@
+{
+  "usable": 457,
+  "attempts": 476,
+  "attempts_429": 18,
+  "spent": 467,
+  "remote_used": 467,
+  "step": "X2-ERN-extract-resume",
+  "estimate": 420,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 433,
+  "ts": "2026-12-04T01:20:40.690375+00:00",
+  "ernie": {
+    "listed": true,
+    "id": "baidu/ernie-5.5-flash-preview:free"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "usable": 722,
+  "attempts": 764,
+  "attempts_429": 41,
+  "spent": 739,
+  "remote_used": 739,
+  "step": "X2-chunk3-gate",
+  "estimate": 100,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 161,
+  "ts": "2026-12-04T03:25:25.515624+00:00",
+  "ernie": {
+    "listed": true,
+    "id": "baidu/ernie-5.5-flash-preview:free"
+  }
+}

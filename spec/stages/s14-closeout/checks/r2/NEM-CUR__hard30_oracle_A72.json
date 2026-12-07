@@ -1,0 +1,59 @@
+[
+  {
+    "arm": "S14-NEM-CUR",
+    "model_label": "NEM",
+    "run": "results/lme/S14-NEM-CUR__hard30_oracle_A72__rep1/20261201_121526",
+    "STD-ACC": {
+      "n": 30,
+      "excluded_reasoning_fallback": 0,
+      "correct": 19,
+      "wrong": 11,
+      "over_abs": 4,
+      "over_ans_on_abs": 1,
+      "abs_correct": 0,
+      "abs_n": 1,
+      "gold_pack_status": {
+        "ALL": 29,
+        "PARTIAL": 1
+      },
+      "correct_by_gold_pack_status": {
+        "ALL": "19/29",
+        "PARTIAL": "0/1"
+      },
+      "per_type": {
+        "knowledge-update": "5/5",
+        "multi-session": "6/8",
+        "single-session-preference": "0/2",
+        "single-session-user": "1/2",
+        "temporal-reasoning": "7/13"
+      },
+      "median_answer_to_gold_len": 1.0,
+      "answers_over_3x_gold": 6
+    },
+    "STD-COST": {
+      "usable_calls": 56,
+      "attempts_429": 0,
+      "failed_attempts": 0,
+      "discarded_attempts": 0,
+      "discarded_tokens_in": 0,
+      "discarded_tokens_out": 0,
+      "calls_per_q_by_role": {
+        "judge": 0.87,
+        "read": 1.0
+      },
+      "tokens_in_per_q": 15066.5,
+      "tokens_out_per_q": 22.0,
+      "reasoning_tokens_reported": 56,
+      "reasoning_tokens_total": 0,
+      "reader_context_tokens_median": 15182.0,
+      "latency_ms_p50": 1111.6,
+      "latency_ms_p95": 2432.8,
+      "wall_s": null,
+      "finish_reason": {
+        "stop": 56
+      },
+      "cap_hits": 0,
+      "parse_failure_rate": 0.0
+    }
+  }
+]

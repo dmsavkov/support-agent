@@ -1,0 +1,669 @@
+{
+  "check": "V7 D2 offline prompt rebuild + V8 relabel (s14 S1e)",
+  "calls": 0,
+  "d2_run": "results/lme/S13-D2__deep_gold_a75/20261127_020146",
+  "qids": [
+    "720133ac",
+    "gpt4_98f46fc6",
+    "32260d93",
+    "e4e14d04",
+    "gpt4_21adecb5"
+  ],
+  "any_empty": false,
+  "gold_missing_qids": [],
+  "alignment_mismatch_qids": [],
+  "verdict": "V7 PASS: no empty session text; every gold session is in the rebuilt prompts; D2 stays valid on this check (the all-NONE outputs were model replies to non-empty prompts)",
+  "v8": {
+    "label": "S13-D2-on-A75-packs",
+    "d2_run": "results/lme/S13-D2__deep_gold_a75/20261127_020146",
+    "context_runs": {
+      "results/lme/A75__m_union61/20261121_224720": {
+        "arch": "A75",
+        "context": "F-RETRIEVE",
+        "rank": "E-RRF",
+        "k": 10
+      }
+    },
+    "ran_on_a75_retrieved_packs_not_oracle": true,
+    "statement": "D2 ran on A75 retrieved packs (k=10, hybrid RRF; context_run = A75 union61), not on oracle packs. Ledger label: `S13-D2-on-A75-packs`; the run folder is not renamed."
+  },
+  "per_qid": [
+    {
+      "qid": "720133ac",
+      "context_run": "results/lme/A75__m_union61/20261121_224720",
+      "n_prompts": 10,
+      "n_extract_calls_saved": 10,
+      "n_prompts_matches_saved_calls": true,
+      "instruction_sha256_matches_saved": true,
+      "saved_all_none": true,
+      "input_chars_total": 124550,
+      "session_chars_total": 116150,
+      "session_ids_in_prompt": [
+        "s351",
+        "s382",
+        "s205",
+        "s453",
+        "s058",
+        "s070",
+        "s249",
+        "s251",
+        "s403",
+        "s294"
+      ],
+      "gold": [
+        {
+          "gold_session_id": "answer_c9dfeaea_2",
+          "prompt_session_id": "s205",
+          "in_prompt": true,
+          "gold_chars": 11097,
+          "has_answer_quotes_total": 1,
+          "has_answer_quotes_found_in_session_text": 1,
+          "gold_marked_in_text": true
+        },
+        {
+          "gold_session_id": "answer_c9dfeaea_1",
+          "prompt_session_id": "s453",
+          "in_prompt": true,
+          "gold_chars": 8841,
+          "has_answer_quotes_total": 1,
+          "has_answer_quotes_found_in_session_text": 1,
+          "gold_marked_in_text": true
+        }
+      ],
+      "gold_pack_status": "ALL",
+      "gold_present": true,
+      "empty_session_ids": [],
+      "empty": false,
+      "per_session": [
+        {
+          "session_id": "s351",
+          "session_chars": 9615,
+          "body_chars": 9584,
+          "input_chars": 10455,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s382",
+          "session_chars": 10281,
+          "body_chars": 10250,
+          "input_chars": 11121,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s205",
+          "session_chars": 11097,
+          "body_chars": 11066,
+          "input_chars": 11937,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s453",
+          "session_chars": 8841,
+          "body_chars": 8810,
+          "input_chars": 9681,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s058",
+          "session_chars": 17673,
+          "body_chars": 17642,
+          "input_chars": 18513,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s070",
+          "session_chars": 13376,
+          "body_chars": 13345,
+          "input_chars": 14216,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s249",
+          "session_chars": 4802,
+          "body_chars": 4771,
+          "input_chars": 5642,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s251",
+          "session_chars": 16219,
+          "body_chars": 16188,
+          "input_chars": 17059,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s403",
+          "session_chars": 11578,
+          "body_chars": 11547,
+          "input_chars": 12418,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s294",
+          "session_chars": 12668,
+          "body_chars": 12639,
+          "input_chars": 13508,
+          "text_in_prompt": true,
+          "empty": false
+        }
+      ]
+    },
+    {
+      "qid": "gpt4_98f46fc6",
+      "context_run": "results/lme/A75__m_union61/20261121_224720",
+      "n_prompts": 10,
+      "n_extract_calls_saved": 10,
+      "n_prompts_matches_saved_calls": true,
+      "instruction_sha256_matches_saved": true,
+      "saved_all_none": true,
+      "input_chars_total": 149708,
+      "session_chars_total": 141118,
+      "session_ids_in_prompt": [
+        "s005",
+        "s366",
+        "s401",
+        "s215",
+        "s361",
+        "s386",
+        "s095",
+        "s448",
+        "s305",
+        "s359"
+      ],
+      "gold": [
+        {
+          "gold_session_id": "answer_5850de18_2",
+          "prompt_session_id": "s215",
+          "in_prompt": true,
+          "gold_chars": 15536,
+          "has_answer_quotes_total": 1,
+          "has_answer_quotes_found_in_session_text": 1,
+          "gold_marked_in_text": true
+        },
+        {
+          "gold_session_id": "answer_5850de18_1",
+          "prompt_session_id": "s366",
+          "in_prompt": true,
+          "gold_chars": 12822,
+          "has_answer_quotes_total": 1,
+          "has_answer_quotes_found_in_session_text": 1,
+          "gold_marked_in_text": true
+        }
+      ],
+      "gold_pack_status": "ALL",
+      "gold_present": true,
+      "empty_session_ids": [],
+      "empty": false,
+      "per_session": [
+        {
+          "session_id": "s005",
+          "session_chars": 14527,
+          "body_chars": 14496,
+          "input_chars": 15386,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s366",
+          "session_chars": 12822,
+          "body_chars": 12791,
+          "input_chars": 13681,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s401",
+          "session_chars": 11592,
+          "body_chars": 11561,
+          "input_chars": 12451,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s215",
+          "session_chars": 15536,
+          "body_chars": 15505,
+          "input_chars": 16395,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s361",
+          "session_chars": 10484,
+          "body_chars": 10453,
+          "input_chars": 11343,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s386",
+          "session_chars": 12283,
+          "body_chars": 12252,
+          "input_chars": 13142,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s095",
+          "session_chars": 14105,
+          "body_chars": 14074,
+          "input_chars": 14964,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s448",
+          "session_chars": 18299,
+          "body_chars": 18268,
+          "input_chars": 19158,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s305",
+          "session_chars": 19358,
+          "body_chars": 19327,
+          "input_chars": 20217,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s359",
+          "session_chars": 12112,
+          "body_chars": 12083,
+          "input_chars": 12971,
+          "text_in_prompt": true,
+          "empty": false
+        }
+      ]
+    },
+    {
+      "qid": "32260d93",
+      "context_run": "results/lme/A75__m_union61/20261121_224720",
+      "n_prompts": 10,
+      "n_extract_calls_saved": 10,
+      "n_prompts_matches_saved_calls": true,
+      "instruction_sha256_matches_saved": true,
+      "saved_all_none": true,
+      "input_chars_total": 145639,
+      "session_chars_total": 137289,
+      "session_ids_in_prompt": [
+        "s298",
+        "s289",
+        "s408",
+        "s111",
+        "s416",
+        "s293",
+        "s176",
+        "s369",
+        "s363",
+        "s223"
+      ],
+      "gold": [
+        {
+          "gold_session_id": "answer_0250ae1c",
+          "prompt_session_id": "s369",
+          "in_prompt": true,
+          "gold_chars": 17094,
+          "has_answer_quotes_total": 1,
+          "has_answer_quotes_found_in_session_text": 1,
+          "gold_marked_in_text": true
+        }
+      ],
+      "gold_pack_status": "ALL",
+      "gold_present": true,
+      "empty_session_ids": [],
+      "empty": false,
+      "per_session": [
+        {
+          "session_id": "s298",
+          "session_chars": 13019,
+          "body_chars": 12988,
+          "input_chars": 13854,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s289",
+          "session_chars": 12354,
+          "body_chars": 12323,
+          "input_chars": 13189,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s408",
+          "session_chars": 16539,
+          "body_chars": 16508,
+          "input_chars": 17374,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s111",
+          "session_chars": 11290,
+          "body_chars": 11259,
+          "input_chars": 12125,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s416",
+          "session_chars": 14063,
+          "body_chars": 14032,
+          "input_chars": 14898,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s293",
+          "session_chars": 16003,
+          "body_chars": 15972,
+          "input_chars": 16838,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s176",
+          "session_chars": 6147,
+          "body_chars": 6116,
+          "input_chars": 6982,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s369",
+          "session_chars": 17094,
+          "body_chars": 17063,
+          "input_chars": 17929,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s363",
+          "session_chars": 13517,
+          "body_chars": 13486,
+          "input_chars": 14352,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s223",
+          "session_chars": 17263,
+          "body_chars": 17234,
+          "input_chars": 18098,
+          "text_in_prompt": true,
+          "empty": false
+        }
+      ]
+    },
+    {
+      "qid": "e4e14d04",
+      "context_run": "results/lme/A75__m_union61/20261121_224720",
+      "n_prompts": 10,
+      "n_extract_calls_saved": 10,
+      "n_prompts_matches_saved_calls": true,
+      "instruction_sha256_matches_saved": true,
+      "saved_all_none": true,
+      "input_chars_total": 131680,
+      "session_chars_total": 123120,
+      "session_ids_in_prompt": [
+        "s215",
+        "s305",
+        "s023",
+        "s033",
+        "s325",
+        "s166",
+        "s354",
+        "s295",
+        "s370",
+        "s055"
+      ],
+      "gold": [
+        {
+          "gold_session_id": "answer_cf425855_1",
+          "prompt_session_id": "s033",
+          "in_prompt": true,
+          "gold_chars": 15076,
+          "has_answer_quotes_total": 1,
+          "has_answer_quotes_found_in_session_text": 1,
+          "gold_marked_in_text": true
+        },
+        {
+          "gold_session_id": "answer_cf425855_2",
+          "prompt_session_id": "s305",
+          "in_prompt": true,
+          "gold_chars": 14136,
+          "has_answer_quotes_total": 1,
+          "has_answer_quotes_found_in_session_text": 1,
+          "gold_marked_in_text": true
+        }
+      ],
+      "gold_pack_status": "ALL",
+      "gold_present": true,
+      "empty_session_ids": [],
+      "empty": false,
+      "per_session": [
+        {
+          "session_id": "s215",
+          "session_chars": 14790,
+          "body_chars": 14759,
+          "input_chars": 15646,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s305",
+          "session_chars": 14136,
+          "body_chars": 14105,
+          "input_chars": 14992,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s023",
+          "session_chars": 10894,
+          "body_chars": 10863,
+          "input_chars": 11750,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s033",
+          "session_chars": 15076,
+          "body_chars": 15045,
+          "input_chars": 15932,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s325",
+          "session_chars": 13460,
+          "body_chars": 13429,
+          "input_chars": 14316,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s166",
+          "session_chars": 10425,
+          "body_chars": 10394,
+          "input_chars": 11281,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s354",
+          "session_chars": 7082,
+          "body_chars": 7051,
+          "input_chars": 7938,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s295",
+          "session_chars": 14542,
+          "body_chars": 14511,
+          "input_chars": 15398,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s370",
+          "session_chars": 12252,
+          "body_chars": 12221,
+          "input_chars": 13108,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s055",
+          "session_chars": 10463,
+          "body_chars": 10434,
+          "input_chars": 11319,
+          "text_in_prompt": true,
+          "empty": false
+        }
+      ]
+    },
+    {
+      "qid": "gpt4_21adecb5",
+      "context_run": "results/lme/A75__m_union61/20261121_224720",
+      "n_prompts": 10,
+      "n_extract_calls_saved": 10,
+      "n_prompts_matches_saved_calls": true,
+      "instruction_sha256_matches_saved": true,
+      "saved_all_none": true,
+      "input_chars_total": 155421,
+      "session_chars_total": 146511,
+      "session_ids_in_prompt": [
+        "s244",
+        "s222",
+        "s081",
+        "s355",
+        "s343",
+        "s072",
+        "s429",
+        "s233",
+        "s430",
+        "s210"
+      ],
+      "gold": [
+        {
+          "gold_session_id": "answer_1e2369c9_1",
+          "prompt_session_id": "s233",
+          "in_prompt": true,
+          "gold_chars": 20687,
+          "has_answer_quotes_total": 1,
+          "has_answer_quotes_found_in_session_text": 1,
+          "gold_marked_in_text": true
+        },
+        {
+          "gold_session_id": "answer_1e2369c9_2",
+          "prompt_session_id": "s430",
+          "in_prompt": true,
+          "gold_chars": 22754,
+          "has_answer_quotes_total": 1,
+          "has_answer_quotes_found_in_session_text": 1,
+          "gold_marked_in_text": true
+        }
+      ],
+      "gold_pack_status": "ALL",
+      "gold_present": true,
+      "empty_session_ids": [],
+      "empty": false,
+      "per_session": [
+        {
+          "session_id": "s244",
+          "session_chars": 19246,
+          "body_chars": 19215,
+          "input_chars": 20137,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s222",
+          "session_chars": 18793,
+          "body_chars": 18762,
+          "input_chars": 19684,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s081",
+          "session_chars": 3039,
+          "body_chars": 3008,
+          "input_chars": 3930,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s355",
+          "session_chars": 9928,
+          "body_chars": 9897,
+          "input_chars": 10819,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s343",
+          "session_chars": 20888,
+          "body_chars": 20857,
+          "input_chars": 21779,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s072",
+          "session_chars": 11408,
+          "body_chars": 11377,
+          "input_chars": 12299,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s429",
+          "session_chars": 9687,
+          "body_chars": 9656,
+          "input_chars": 10578,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s233",
+          "session_chars": 20687,
+          "body_chars": 20656,
+          "input_chars": 21578,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s430",
+          "session_chars": 22754,
+          "body_chars": 22723,
+          "input_chars": 23645,
+          "text_in_prompt": true,
+          "empty": false
+        },
+        {
+          "session_id": "s210",
+          "session_chars": 10081,
+          "body_chars": 10052,
+          "input_chars": 10972,
+          "text_in_prompt": true,
+          "empty": false
+        }
+      ]
+    }
+  ],
+  "caveat": "The original extract prompts were not stored; this rebuilds them with the same code from the same saved pack. Matching call count and instruction hash, plus the saved 3-token replies, support the rebuild; they cannot prove byte equality of each prompt."
+}

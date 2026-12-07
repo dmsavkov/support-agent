@@ -1,0 +1,13 @@
+{
+  "usable": 429,
+  "attempts": 438,
+  "attempts_429": 9,
+  "spent": 435,
+  "remote_used": 435,
+  "step": "day6-burn-start",
+  "estimate": 1,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 465,
+  "ts": "2026-12-05T11:01:50.135764+00:00"
+}

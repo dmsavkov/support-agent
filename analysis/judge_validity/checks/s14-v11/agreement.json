@@ -1,0 +1,296 @@
+{
+ "schema": "judge_validity.agreement.v1",
+ "check_id": "s14-v11",
+ "computed_at": "2026-11-30T13:07:40.655340+00:00",
+ "n_scored": 50,
+ "n_skipped": 0,
+ "agree": 48,
+ "disagree": 2,
+ "agreement_rate": 0.96,
+ "wilson_ci95": [
+  0.8653966212204534,
+  0.9889613473391734
+ ],
+ "disagreements": [
+  {
+   "item_id": "V11-001",
+   "qid": "a89d7624",
+   "arm": "S13-TEMP",
+   "judge_label": false,
+   "rater_label": true,
+   "note": "Recalls user's live music interest; Denver music venue suggestions."
+  },
+  {
+   "item_id": "V11-007",
+   "qid": "80ec1f4f_abs",
+   "arm": "S13-TEMP-2",
+   "judge_label": false,
+   "rater_label": true,
+   "note": "Answer 0 matches gold's 0."
+  }
+ ],
+ "per_arm": {
+  "S13-TEMP": {
+   "n": 9,
+   "agree": 8,
+   "disagree": 1
+  },
+  "A72": {
+   "n": 5,
+   "agree": 5,
+   "disagree": 0
+  },
+  "S12-TEMP": {
+   "n": 3,
+   "agree": 3,
+   "disagree": 0
+  },
+  "S13-CON": {
+   "n": 2,
+   "agree": 2,
+   "disagree": 0
+  },
+  "S12-A71": {
+   "n": 1,
+   "agree": 1,
+   "disagree": 0
+  },
+  "S13-TEMP-2": {
+   "n": 2,
+   "agree": 1,
+   "disagree": 1
+  },
+  "S13-TEMP-WORDS-ONLY": {
+   "n": 1,
+   "agree": 1,
+   "disagree": 0
+  },
+  "S13-CUR-RERUN": {
+   "n": 10,
+   "agree": 10,
+   "disagree": 0
+  },
+  "S13-SCRATCH-ONLY": {
+   "n": 1,
+   "agree": 1,
+   "disagree": 0
+  },
+  "S12-CON": {
+   "n": 4,
+   "agree": 4,
+   "disagree": 0
+  },
+  "S13-D2": {
+   "n": 2,
+   "agree": 2,
+   "disagree": 0
+  },
+  "S12-CUR": {
+   "n": 3,
+   "agree": 3,
+   "disagree": 0
+  },
+  "S12-A53": {
+   "n": 2,
+   "agree": 2,
+   "disagree": 0
+  },
+  "S12-COMB": {
+   "n": 2,
+   "agree": 2,
+   "disagree": 0
+  },
+  "S13-E2": {
+   "n": 2,
+   "agree": 2,
+   "disagree": 0
+  },
+  "S12-REASON-CUR": {
+   "n": 1,
+   "agree": 1,
+   "disagree": 0
+  }
+ },
+ "judge": {
+  "model": "per item, see key.jsonl judge_model (Ultra / Laguna / rule:abstention)",
+  "prompt_id": "lme-official@9e0b455f4ef0e2ab8f2e582289761153549043fc",
+  "mode": "single|batch8, per run"
+ },
+ "rater": {
+  "kind": "agent",
+  "id": "blind-subagent"
+ },
+ "sample": {
+  "source_runs": [
+   "results/lme/A72/20261128_104257",
+   "results/lme/S12-A53__hard30/20261124_020711",
+   "results/lme/S12-A71__hard30/20261124_020102",
+   "results/lme/S12-COMB__pool120/20261125_033318",
+   "results/lme/S12-CON__hard30/20261124_015550",
+   "results/lme/S12-CON__pool120/20261125_014517",
+   "results/lme/S12-CUR__pool120/20261125_001427",
+   "results/lme/S12-REASON-CUR__mini/20261124_004358",
+   "results/lme/S12-TEMP__hard30/20261124_011731",
+   "results/lme/S12-TEMP__pool120/20261125_002144",
+   "results/lme/S13-CON__val40/20261126_021229",
+   "results/lme/S13-CUR-RERUN__debug8/20261128_002016",
+   "results/lme/S13-CUR-RERUN__fresh40/20261128_002231",
+   "results/lme/S13-CUR-RERUN__fresh_v1/20261128_105053",
+   "results/lme/S13-CUR-RERUN__m_union61_a75/20261127_000747",
+   "results/lme/S13-CUR-RERUN__m_union61_a82/20261127_003914",
+   "results/lme/S13-D2__deep_gold_a75/20261126_035634",
+   "results/lme/S13-D2__deep_gold_a75/20261127_020146",
+   "results/lme/S13-E2__m_union61_a75/20261127_014051",
+   "results/lme/S13-SCRATCH-ONLY__fresh_v1/20261128_110236",
+   "results/lme/S13-TEMP-2__fresh_v1/20261128_112058",
+   "results/lme/S13-TEMP-WORDS-ONLY__fresh_v1/20261128_110858",
+   "results/lme/S13-TEMP__fresh40/20261128_002835",
+   "results/lme/S13-TEMP__fresh_v1/20261128_105613",
+   "results/lme/S13-TEMP__m_union61/20261126_030455",
+   "results/lme/S13-TEMP__m_union61_a75/20261127_001710",
+   "results/lme/S13-TEMP__m_union61_a82/20261127_012315"
+  ],
+  "set_id": "mixed dev sets (no held-out-110, no twins of it)",
+  "selection_rule": "VALID/LEGACY_REAL runs with judge_rule=abs_only; one row per qid; greedy stratified draw: 25 judged correct / 25 incorrect, even quotas by question type and arm family, >= 6 _abs",
+  "seed": 20261201,
+  "n_items": 50,
+  "strata": {
+   "question_type": {
+    "knowledge-update": 9,
+    "multi-session": 9,
+    "single-session-assistant": 8,
+    "single-session-preference": 8,
+    "single-session-user": 8,
+    "temporal-reasoning": 8
+   },
+   "arm_family": {
+    "A5x-A7x": 8,
+    "A75": 7,
+    "A82": 8,
+    "CUR": 9,
+    "OTHER": 9,
+    "TEMP": 9
+   },
+   "judge_verdict": {
+    "correct": 25,
+    "incorrect": 25
+   },
+   "abstention_question": {
+    "abs": 8,
+    "non_abs": 42
+   },
+   "arm": {
+    "A72": 5,
+    "S12-A53": 2,
+    "S12-A71": 1,
+    "S12-COMB": 2,
+    "S12-CON": 4,
+    "S12-CUR": 3,
+    "S12-REASON-CUR": 1,
+    "S12-TEMP": 3,
+    "S13-CON": 2,
+    "S13-CUR-RERUN": 10,
+    "S13-D2": 2,
+    "S13-E2": 2,
+    "S13-SCRATCH-ONLY": 1,
+    "S13-TEMP": 9,
+    "S13-TEMP-2": 2,
+    "S13-TEMP-WORDS-ONLY": 1
+   }
+  }
+ },
+ "disagreement_rate": 0.04,
+ "cohen_kappa": 0.9199999999999999,
+ "per_stratum": {
+  "question_type": {
+   "knowledge-update": {
+    "n": 9,
+    "disagree": 0,
+    "disagreement_rate": 0.0
+   },
+   "multi-session": {
+    "n": 9,
+    "disagree": 1,
+    "disagreement_rate": 0.1111111111111111
+   },
+   "single-session-assistant": {
+    "n": 8,
+    "disagree": 0,
+    "disagreement_rate": 0.0
+   },
+   "single-session-preference": {
+    "n": 8,
+    "disagree": 1,
+    "disagreement_rate": 0.125
+   },
+   "single-session-user": {
+    "n": 8,
+    "disagree": 0,
+    "disagreement_rate": 0.0
+   },
+   "temporal-reasoning": {
+    "n": 8,
+    "disagree": 0,
+    "disagreement_rate": 0.0
+   }
+  },
+  "arm_family": {
+   "A5x-A7x": {
+    "n": 8,
+    "disagree": 0,
+    "disagreement_rate": 0.0
+   },
+   "A75": {
+    "n": 7,
+    "disagree": 1,
+    "disagreement_rate": 0.14285714285714285
+   },
+   "A82": {
+    "n": 8,
+    "disagree": 0,
+    "disagreement_rate": 0.0
+   },
+   "CUR": {
+    "n": 9,
+    "disagree": 0,
+    "disagreement_rate": 0.0
+   },
+   "OTHER": {
+    "n": 9,
+    "disagree": 0,
+    "disagreement_rate": 0.0
+   },
+   "TEMP": {
+    "n": 9,
+    "disagree": 1,
+    "disagreement_rate": 0.1111111111111111
+   }
+  },
+  "judge_verdict": {
+   "judge_correct": {
+    "n": 25,
+    "disagree": 0,
+    "disagreement_rate": 0.0
+   },
+   "judge_incorrect": {
+    "n": 25,
+    "disagree": 2,
+    "disagreement_rate": 0.08
+   }
+  },
+  "abstention_question": {
+   "abs": {
+    "n": 8,
+    "disagree": 1,
+    "disagreement_rate": 0.125
+   },
+   "non_abs": {
+    "n": 42,
+    "disagree": 1,
+    "disagreement_rate": 0.023809523809523808
+   }
+  }
+ },
+ "rule": "disagreement > 20% means the judge is a primary threat",
+ "verdict": "JUDGE_NOT_PRIMARY_THREAT"
+}

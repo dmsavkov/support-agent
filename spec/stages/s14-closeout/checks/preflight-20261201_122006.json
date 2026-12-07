@@ -1,0 +1,13 @@
+{
+  "usable": 526,
+  "attempts": 635,
+  "attempts_429": 108,
+  "spent": 670,
+  "remote_used": 670,
+  "step": "S3smoke-NEM-fresh_v2_noise40_s_n100k_smoke",
+  "estimate": 4,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 230,
+  "ts": "2026-12-01T12:20:06.803875+00:00"
+}

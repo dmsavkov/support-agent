@@ -1,0 +1,406 @@
+{
+ "packet": "s14-v11",
+ "n_items": 50,
+ "items": [
+  {
+   "id": "V11-001",
+   "question_type": "single-session-preference",
+   "abstention_question": false,
+   "question": "I'm planning a trip to Denver soon. Any suggestions on what to do there?",
+   "gold": "The user would prefer responses that take into account their previous experience in Denver, specifically their interest in live music and memorable encounter with Brandon Flowers. They might appreciate suggestions that revisit or build upon this experience, such as revisiting the same bar or exploring similar music venues in the area. The user may not prefer general tourist recommendations or activities unrelated to their interest in live music.",
+   "answer": "Based on our past conversation about Denver's music scene, here are some suggestions for what to do in Denver:\n\n**Music Venues:**\n- Red Rocks Park and Amphitheatre (iconic outdoor venue)\n- The Ogden Theatre (historic venue in LoDo)\n- The Bluebird Theater (historic venue with diverse acts)\n- The Fillmore Auditorium (iconic venue with wide range of genres)\n- Larimer Lounge (smaller, laid-back venue)\n\n**Music Festivals:**\n- Grandoozy (diverse lineup of rock, pop, hip-hop, electronic)\n- Denver Folk Festival (folk, bluegrass, roots music)\n- Denver Jazz Festival (local and national jazz acts)\n- Westword Music Showcase (local and national acts, one-day festival)\n- Riot Fest Denver (punk, rock, alternative festival in September)\n\n**Other Music-Related Spots:**\n- Twist & Shout Records (legendary record store)\n- The hi-dive (music venue and bar for punk, indie, alternative)\n- The Marquis Theater (mid-sized venue for rock, pop, hip-hop, electronic)"
+  },
+  {
+   "id": "V11-002",
+   "question_type": "single-session-assistant",
+   "abstention_question": false,
+   "question": "I was going through our previous conversation about The Library of Babel, and I wanted to confirm - what did Borges say about the center and circumference of the Library?",
+   "gold": "According to Borges, 'The Library is a sphere whose exact center is any one of its hexagons and whose circumference is inaccessible.'",
+   "answer": "Borges wrote that \"The Library is a sphere whose exact center is any one of its hexagons and whose circumference is inaccessible.\""
+  },
+  {
+   "id": "V11-003",
+   "question_type": "multi-session",
+   "abstention_question": false,
+   "question": "How much money did I raise for charity in total?",
+   "gold": "$3,750",
+   "answer": "$3,750"
+  },
+  {
+   "id": "V11-004",
+   "question_type": "knowledge-update",
+   "abstention_question": false,
+   "question": "Did I mostly recently increase or decrease the limit on the number of cups of coffee in the morning?",
+   "gold": "You increased the limit (from one cup to two cups)",
+   "answer": "You most recently increased the limit to two cups."
+  },
+  {
+   "id": "V11-005",
+   "question_type": "temporal-reasoning",
+   "abstention_question": false,
+   "question": "Which device did I set up first, the smart thermostat or the mesh network system?",
+   "gold": "Smart thermostat",
+   "answer": "You set up the smart thermostat first."
+  },
+  {
+   "id": "V11-006",
+   "question_type": "temporal-reasoning",
+   "abstention_question": false,
+   "question": "How many weeks ago did I meet up with my aunt and receive the crystal chandelier?",
+   "gold": "4",
+   "answer": "4 weeks ago"
+  },
+  {
+   "id": "V11-007",
+   "question_type": "multi-session",
+   "abstention_question": true,
+   "question": "How many different museums or galleries did I visit in December?",
+   "gold": "0. You did not mention visitng any museum in December",
+   "answer": "0"
+  },
+  {
+   "id": "V11-008",
+   "question_type": "single-session-preference",
+   "abstention_question": false,
+   "question": "I've got some free time tonight, any documentary recommendations?",
+   "gold": "The user would prefer documentary recommendations that are similar in style and theme to 'Our Planet', 'Free Solo', and 'Tiger King', which they have previously enjoyed. They might not prefer recommendations of documentaries that are vastly different in tone or subject matter from these titles. The preferred response utilizes the user's previously mentioned viewing history to suggest documentaries that cater to their tastes.",
+   "answer": "Based on your past interest in nature and wildlife documentaries, I'd recommend \"Dynasties\" and \"Chasing Coral\" on Netflix. \"Dynasties\" focuses on family dynamics of five iconic animal groups (chimpanzees, lions, wolves, tigers, and emperor penguins) with intimate, character-driven storytelling narrated by David Attenborough. \"Chasing Coral\" is a more personal and urgent documentary about the decline of coral reefs and climate change, featuring stunning underwater footage and a call to action. Both complement the sweeping narratives of \"Our Planet\" and \"Planet Earth\" that you enjoyed earlier."
+  },
+  {
+   "id": "V11-009",
+   "question_type": "single-session-user",
+   "abstention_question": false,
+   "question": "What is the name of the music streaming service have I been using lately?",
+   "gold": "Spotify",
+   "answer": "Spotify"
+  },
+  {
+   "id": "V11-010",
+   "question_type": "single-session-user",
+   "abstention_question": false,
+   "question": "How many skeins of worsted weight yarn did I find in my stash?",
+   "gold": "17",
+   "answer": "17 skeins"
+  },
+  {
+   "id": "V11-011",
+   "question_type": "temporal-reasoning",
+   "abstention_question": false,
+   "question": "Which bike did I fixed or serviced the past weekend?",
+   "gold": "road bike",
+   "answer": "mountain bike"
+  },
+  {
+   "id": "V11-012",
+   "question_type": "multi-session",
+   "abstention_question": true,
+   "question": "How many plants did I initially plant for tomatoes and chili peppers?",
+   "gold": "The information provided is not enough. You mentioned planting 5 plants for tomatoes but you did not mention chili peppers.",
+   "answer": "5 tomato plants"
+  },
+  {
+   "id": "V11-013",
+   "question_type": "single-session-assistant",
+   "abstention_question": false,
+   "question": "I was looking back at our previous conversation about buying unique engagement rings directly from designers. Can you remind me of the Instagram handle of the UK-based designer who works with unusual gemstones?",
+   "gold": "@jessica_poole_jewellery",
+   "answer": "@jessica_poole_jewellery"
+  },
+  {
+   "id": "V11-014",
+   "question_type": "multi-session",
+   "abstention_question": false,
+   "question": "How much did I save on the Jimmy Choo heels?",
+   "gold": "$300",
+   "answer": "You saved $300 on the Jimmy Choo heels."
+  },
+  {
+   "id": "V11-015",
+   "question_type": "single-session-user",
+   "abstention_question": true,
+   "question": "How much time do I dedicate to practicing violin every day?",
+   "gold": "You did not mention this information. You mentioned practing guitar everyday, but not violin.",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-016",
+   "question_type": "single-session-assistant",
+   "abstention_question": false,
+   "question": "Can you remind me of the name of the romantic Italian restaurant in Rome you recommended for dinner?",
+   "gold": "Roscioli",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-017",
+   "question_type": "single-session-assistant",
+   "abstention_question": false,
+   "question": "I'm going back to our previous chat about the Lost Temple of the Djinn one-shot. Can you remind me how many mummies the party will face in the temple?",
+   "gold": "4",
+   "answer": "The party will face 4 mummies in the temple."
+  },
+  {
+   "id": "V11-018",
+   "question_type": "multi-session",
+   "abstention_question": true,
+   "question": "How much will I save by taking the bus from the airport to my hotel instead of a taxi?",
+   "gold": "The information provided is not enough. You did not mention how much will the bus take.",
+   "answer": "You will save approximately $111 to $241 per trip by taking the Airport Limousine Bus instead of a taxi from Narita Airport to your hotel in Shinjuku. The bus costs around $29 USD, while a taxi costs around $140 to $270 USD depending on traffic and time of day."
+  },
+  {
+   "id": "V11-019",
+   "question_type": "single-session-assistant",
+   "abstention_question": false,
+   "question": "I'm going back to our previous conversation about DIY home decor projects using recycled materials. Can you remind me what sealant you recommended for the newspaper flower vase?",
+   "gold": "Mod Podge or another sealant",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-020",
+   "question_type": "single-session-preference",
+   "abstention_question": false,
+   "question": "I've been having trouble with the battery life on my phone lately. Any tips?",
+   "gold": "The user would prefer responses that build upon their previous mention of purchasing a portable power bank, such as suggestions on how to optimize its use, like ensuring it's fully charged before use. They might also appreciate tips on utilizing battery-saving features on their phone. The user may not prefer responses that suggest alternative solutions or unrelated advice.",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-021",
+   "question_type": "single-session-assistant",
+   "abstention_question": false,
+   "question": "I was going through our previous conversation about the impact of the political climate in Catalonia on its literature and music. Can you remind me of the example you gave of a Spanish-Catalan singer-songwriter who supports unity between Catalonia and Spain?",
+   "gold": "Manolo García",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-022",
+   "question_type": "knowledge-update",
+   "abstention_question": false,
+   "question": "How many bikes do I currently own?",
+   "gold": "4",
+   "answer": "4"
+  },
+  {
+   "id": "V11-023",
+   "question_type": "knowledge-update",
+   "abstention_question": false,
+   "question": "How many followers do I have on Instagram now?",
+   "gold": "1300",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-024",
+   "question_type": "single-session-preference",
+   "abstention_question": false,
+   "question": "Can you suggest some accessories that would complement my current photography setup?",
+   "gold": "The user would prefer suggestions of Sony-compatible accessories or high-quality photography gear that can enhance their photography experience. They may not prefer suggestions of other brands' equipment or low-quality gear.",
+   "answer": "Based on your Nikon Z6 setup, I suggest adding extra batteries, high-speed memory cards, a camera bag, a lens cleaning kit, and additional lenses to complement your gear."
+  },
+  {
+   "id": "V11-025",
+   "question_type": "single-session-user",
+   "abstention_question": false,
+   "question": "How many shirts did I pack for my 5-day trip to Costa Rica?",
+   "gold": "7",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-026",
+   "question_type": "temporal-reasoning",
+   "abstention_question": false,
+   "question": "Which airline did I fly with the most in March and April?",
+   "gold": "United Airlines",
+   "answer": "American Airlines"
+  },
+  {
+   "id": "V11-027",
+   "question_type": "multi-session",
+   "abstention_question": false,
+   "question": "How many movie festivals that I attended?",
+   "gold": "I attended four movie festivals.",
+   "answer": "2"
+  },
+  {
+   "id": "V11-028",
+   "question_type": "knowledge-update",
+   "abstention_question": false,
+   "question": "What time do I usually go to the gym?",
+   "gold": "6:00 pm",
+   "answer": "I don't have enough information in our past conversations to answer this. You mentioned going to the gym at 6:00 pm on Mondays, Wednesdays, and Fridays in one conversation, but at 7:00 pm on those same days in another conversation."
+  },
+  {
+   "id": "V11-029",
+   "question_type": "temporal-reasoning",
+   "abstention_question": false,
+   "question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+   "gold": "6 days. 7 days (including the last day) is also acceptable.",
+   "answer": "35 days"
+  },
+  {
+   "id": "V11-030",
+   "question_type": "single-session-preference",
+   "abstention_question": false,
+   "question": "I was thinking of trying a new coffee creamer recipe. Any recommendations?",
+   "gold": "The user would prefer responses that suggest variations on their existing almond milk, vanilla extract, and honey creamer recipe or new ideas that align with their goals of reducing sugar intake and saving money. They might not prefer responses that recommend commercial creamer products or recipes that are high in sugar or expensive.",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-031",
+   "question_type": "single-session-preference",
+   "abstention_question": false,
+   "question": "I've been struggling with my slow cooker recipes. Any advice on getting better results?",
+   "gold": "The user would prefer responses that provide tips and advice specifically tailored to their slow cooker experiences, utilizing their recent success with beef stew and interest in making yogurt in the slow cooker. They might not prefer general slow cooker recipes or advice unrelated to their specific experiences and interests.",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-032",
+   "question_type": "knowledge-update",
+   "abstention_question": false,
+   "question": "Where do I currently keep my old sneakers?",
+   "gold": "in a shoe rack in my closet",
+   "answer": "Under your bed."
+  },
+  {
+   "id": "V11-033",
+   "question_type": "temporal-reasoning",
+   "abstention_question": true,
+   "question": "How many days before I bought my iPad did I attend the Holiday Market?",
+   "gold": "The information provided is not enough. You mentioned getting the iPhone 13 Pro and attending the market, but you did not mention buying an iPad.",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-034",
+   "question_type": "single-session-assistant",
+   "abstention_question": false,
+   "question": "I was going through our previous chat and I wanted to clarify something about the prayer of beginners in Tanqueray's Spiritual Life treatise. Can you remind me which chapter of the second part discusses vocal prayer and meditation?",
+   "gold": "Chapter 4 of Book 1, titled 'Vocal Prayer and Meditation'.",
+   "answer": "Chapter 4 of Book 1 of the second part discusses vocal prayer and meditation."
+  },
+  {
+   "id": "V11-035",
+   "question_type": "single-session-preference",
+   "abstention_question": false,
+   "question": "I've been feeling nostalgic lately. Do you think it would be a good idea to attend my high school reunion?",
+   "gold": "The user would prefer responses that draw upon their personal experiences and memories, specifically their positive high school experiences such as being part of the debate team and taking advanced placement courses. They would prefer suggestions that highlight the potential benefits of attending the reunion, such as reconnecting with old friends and revisiting favorite subjects like history and economics. The user might not prefer generic or vague responses that do not take into account their individual experiences and interests.",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-036",
+   "question_type": "knowledge-update",
+   "abstention_question": false,
+   "question": "How many women are on the team led by my former manager Rachel?",
+   "gold": "6",
+   "answer": "According to the most recent information in our past conversations (2023-07-20), there are 6 women on Rachel's team of 10 people. Earlier in our conversations (2023-01-18), it was mentioned that there were 5 women on the team."
+  },
+  {
+   "id": "V11-037",
+   "question_type": "single-session-user",
+   "abstention_question": true,
+   "question": "What did my dad gave me as a birthday gift?",
+   "gold": "You did not mention this information. You mentioned receiving a birthday gift from your sister, but not your dad.",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-038",
+   "question_type": "single-session-user",
+   "abstention_question": false,
+   "question": "What was my previous occupation?",
+   "gold": "Marketing specialist at a small startup",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-039",
+   "question_type": "single-session-user",
+   "abstention_question": false,
+   "question": "What was my last name before I changed it?",
+   "gold": "Johnson",
+   "answer": "Johnson"
+  },
+  {
+   "id": "V11-040",
+   "question_type": "temporal-reasoning",
+   "abstention_question": false,
+   "question": "How many months passed between the completion of my undergraduate degree and the submission of my master's thesis?",
+   "gold": "6 months",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-041",
+   "question_type": "single-session-user",
+   "abstention_question": false,
+   "question": "What is my ethnicity?",
+   "gold": "A mix of Irish and Italian",
+   "answer": "Irish and Italian"
+  },
+  {
+   "id": "V11-042",
+   "question_type": "multi-session",
+   "abstention_question": false,
+   "question": "How many years older am I than when I graduated from college?",
+   "gold": "7",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-043",
+   "question_type": "knowledge-update",
+   "abstention_question": false,
+   "question": "How many tops have I bought from H&M so far?",
+   "gold": "five",
+   "answer": "5 tops"
+  },
+  {
+   "id": "V11-044",
+   "question_type": "multi-session",
+   "abstention_question": false,
+   "question": "What are the two hobbies that led me to join online communities?",
+   "gold": "photography and cooking",
+   "answer": "Cooking and recipe techniques"
+  },
+  {
+   "id": "V11-045",
+   "question_type": "multi-session",
+   "abstention_question": false,
+   "question": "How much have I made from selling eggs this month?",
+   "gold": "$120",
+   "answer": "You have made $120 from selling eggs this month."
+  },
+  {
+   "id": "V11-046",
+   "question_type": "single-session-assistant",
+   "abstention_question": false,
+   "question": "I'm planning to visit Bandung again and I was wondering if you could remind me of the name of that restaurant in Cihampelas Walk that serves a great Nasi Goreng?",
+   "gold": "Miss Bee Providore",
+   "answer": "Miss Bee Providore"
+  },
+  {
+   "id": "V11-047",
+   "question_type": "knowledge-update",
+   "abstention_question": true,
+   "question": "How many Italian restaurants have I tried in my city?",
+   "gold": "The information provided is not enough. You mentioned trying Korean restaurants but not Italian restaurants.",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-048",
+   "question_type": "single-session-preference",
+   "abstention_question": false,
+   "question": "Can you recommend a show or movie for me to watch tonight?",
+   "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  },
+  {
+   "id": "V11-049",
+   "question_type": "temporal-reasoning",
+   "abstention_question": false,
+   "question": "How many months before my anniversary did Rachel get engaged?",
+   "gold": "2",
+   "answer": "Rachel got engaged about 2 months before your anniversary."
+  },
+  {
+   "id": "V11-050",
+   "question_type": "knowledge-update",
+   "abstention_question": true,
+   "question": "How often do I play table tennis with my friends at the local park?",
+   "gold": "The information provided is not enough. You mentioned playing tennis but not table tennis.",
+   "answer": "I don't have enough information in our past conversations to answer this."
+  }
+ ]
+}

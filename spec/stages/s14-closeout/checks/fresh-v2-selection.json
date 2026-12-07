@@ -1,0 +1,98 @@
+{
+ "seed": 20261201,
+ "n": 70,
+ "n_s": 35,
+ "n_m": 35,
+ "candidates_pass_guard": 175,
+ "candidates_by_type": {
+  "knowledge-update": 27,
+  "multi-session": 43,
+  "single-session-assistant": 20,
+  "single-session-preference": 11,
+  "single-session-user": 27,
+  "temporal-reasoning": 47
+ },
+ "candidates_abs": 5,
+ "pool_excluding_abs_and_their_bases": 165,
+ "allocation_non_abs": {
+  "knowledge-update": 9,
+  "multi-session": 16,
+  "single-session-assistant": 8,
+  "single-session-preference": 4,
+  "single-session-user": 11,
+  "temporal-reasoning": 17
+ },
+ "type_mix": {
+  "knowledge-update": 11,
+  "multi-session": 17,
+  "single-session-assistant": 8,
+  "single-session-preference": 4,
+  "single-session-user": 11,
+  "temporal-reasoning": 19
+ },
+ "type_mix_s": {
+  "knowledge-update": 6,
+  "multi-session": 8,
+  "single-session-assistant": 4,
+  "single-session-preference": 2,
+  "single-session-user": 5,
+  "temporal-reasoning": 10
+ },
+ "type_mix_m": {
+  "knowledge-update": 5,
+  "multi-session": 9,
+  "single-session-assistant": 4,
+  "single-session-preference": 2,
+  "single-session-user": 6,
+  "temporal-reasoning": 9
+ },
+ "n_abs": 5,
+ "n_abs_s": 2,
+ "n_abs_m": 3,
+ "noise40_type_mix": {
+  "knowledge-update": 6,
+  "multi-session": 10,
+  "single-session-assistant": 4,
+  "single-session-preference": 2,
+  "single-session-user": 7,
+  "temporal-reasoning": 11
+ },
+ "noise40_n_s": 20,
+ "noise40_n_m": 20,
+ "sha256": {
+  "fresh_v2_qids.json": "49f7c2ff8580cadef00bdd0709a995b107c9774ad219126b5d6f3d0768cad38c",
+  "fresh_v2_s.json": "20c59009d68e99e8454258238911735b1d5c7b80066745d7fba10269f45462c0",
+  "fresh_v2_m.json": "c97cad520db9d92a263784dddfbeff7412258c21c6da0269512ba246b68f2400",
+  "fresh_v2_noise40.json": "ec38e05509a9a11b142b3ff9049aa634f66f3b68b6baaf0c847997aa97bad04c"
+ },
+ "guard": {
+  "pool120": {
+   "exact": 0,
+   "twin": 0
+  },
+  "hard30": {
+   "exact": 0,
+   "twin": 0
+  },
+  "mini": {
+   "exact": 0,
+   "twin": 0
+  },
+  "val40": {
+   "exact": 0,
+   "twin": 0
+  },
+  "union61": {
+   "exact": 0,
+   "twin": 0
+  },
+  "heldout110": {
+   "exact": 0,
+   "twin": 0
+  },
+  "fresh_v1": {
+   "exact": 0,
+   "twin": 0
+  }
+ }
+}

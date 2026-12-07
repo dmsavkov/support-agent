@@ -1,0 +1,12 @@
+{
+  "gold_pack_status": {
+    "ALL": 52,
+    "ABSENT": 4,
+    "PARTIAL": 5
+  },
+  "unmatched_or_exhausted": [],
+  "token_ratio_min_max": [
+    2.0009,
+    2.1592
+  ]
+}

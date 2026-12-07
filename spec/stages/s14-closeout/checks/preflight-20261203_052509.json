@@ -1,0 +1,17 @@
+{
+  "usable": 709,
+  "attempts": 799,
+  "attempts_429": 85,
+  "spent": 714,
+  "remote_used": 708,
+  "step": "X1-ERN-tempref",
+  "estimate": 54,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 186,
+  "ts": "2026-12-03T05:25:09.563076+00:00",
+  "ernie": {
+    "listed": true,
+    "id": "baidu/ernie-5.5-flash-preview:free"
+  }
+}

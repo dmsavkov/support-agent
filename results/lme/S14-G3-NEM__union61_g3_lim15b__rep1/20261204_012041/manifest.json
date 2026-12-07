@@ -1,0 +1,14 @@
+{
+  "arm": "S14-G3-NEM",
+  "run_id": "S14-G3-NEM__union61_g3_lim15b__rep1",
+  "status": "success",
+  "n": 15,
+  "n_correct": 7,
+  "real_calls": 108,
+  "fake": false,
+  "variant": "G3",
+  "pack_run": "results/lme/S14-PACK-A75-M__union61/20261201_094519",
+  "set_status": "diagnostic",
+  "ts": "20261204_012041",
+  "started": "2026-12-04T01:28:26.589516+00:00"
+}

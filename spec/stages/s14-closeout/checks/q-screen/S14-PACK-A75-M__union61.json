@@ -1,0 +1,2055 @@
+{
+ "n": 61,
+ "methods": {
+  "Q0+3": {
+   "ALL": 47,
+   "ANY": 55,
+   "ABSENT": 6,
+   "ALL_by_type": {
+    "single-session-user": 5,
+    "single-session-assistant": 3,
+    "single-session-preference": 3,
+    "multi-session": 14,
+    "knowledge-update": 12,
+    "temporal-reasoning": 10
+   },
+   "delta_ALL": 0,
+   "delta_ANY": 0,
+   "delta_ALL_by_type": {
+    "multi-session": 0,
+    "single-session-preference": 0,
+    "knowledge-update": 0,
+    "temporal-reasoning": 0,
+    "single-session-assistant": 0,
+    "single-session-user": 0
+   },
+   "dALL_vs_Q0+3": 0,
+   "dANY_vs_Q0+3": 0,
+   "pass_to_reader": false,
+   "flips": {},
+   "fallback_rows": 0,
+   "fallback_rate": 0.0,
+   "mean_added_chars": 0
+  },
+  "Q1": {
+   "ALL": 44,
+   "ANY": 55,
+   "ABSENT": 6,
+   "ALL_by_type": {
+    "single-session-user": 5,
+    "single-session-assistant": 3,
+    "single-session-preference": 2,
+    "multi-session": 14,
+    "knowledge-update": 12,
+    "temporal-reasoning": 8
+   },
+   "delta_ALL": -3,
+   "delta_ANY": 0,
+   "delta_ALL_by_type": {
+    "multi-session": 0,
+    "single-session-preference": -1,
+    "knowledge-update": 0,
+    "temporal-reasoning": -2,
+    "single-session-assistant": 0,
+    "single-session-user": 0
+   },
+   "dALL_vs_Q0+3": -3,
+   "dANY_vs_Q0+3": 0,
+   "pass_to_reader": false,
+   "flips": {
+    "ABSENT->ANY": 1,
+    "ALL->ABSENT": 1,
+    "ALL->ANY": 3,
+    "ANY->ALL": 1
+   },
+   "fallback_rows": 20,
+   "fallback_rate": 0.328,
+   "mean_added_chars": 0
+  },
+  "Q3": {
+   "ALL": 50,
+   "ANY": 57,
+   "ABSENT": 4,
+   "ALL_by_type": {
+    "single-session-user": 6,
+    "single-session-assistant": 3,
+    "single-session-preference": 3,
+    "multi-session": 14,
+    "knowledge-update": 12,
+    "temporal-reasoning": 12
+   },
+   "delta_ALL": 3,
+   "delta_ANY": 2,
+   "delta_ALL_by_type": {
+    "multi-session": 0,
+    "single-session-preference": 0,
+    "knowledge-update": 0,
+    "temporal-reasoning": 2,
+    "single-session-assistant": 0,
+    "single-session-user": 1
+   },
+   "dALL_vs_Q0+3": 3,
+   "dANY_vs_Q0+3": 2,
+   "pass_to_reader": true,
+   "flips": {
+    "ABSENT->ALL": 2,
+    "ANY->ALL": 1
+   },
+   "fallback_rows": 0,
+   "fallback_rate": 0.0,
+   "mean_added_chars": 36690
+  },
+  "Q7": {
+   "ALL": 47,
+   "ANY": 55,
+   "ABSENT": 6,
+   "ALL_by_type": {
+    "single-session-user": 5,
+    "single-session-assistant": 3,
+    "single-session-preference": 3,
+    "multi-session": 14,
+    "knowledge-update": 12,
+    "temporal-reasoning": 10
+   },
+   "delta_ALL": 0,
+   "delta_ANY": 0,
+   "delta_ALL_by_type": {
+    "multi-session": 0,
+    "single-session-preference": 0,
+    "knowledge-update": 0,
+    "temporal-reasoning": 0,
+    "single-session-assistant": 0,
+    "single-session-user": 0
+   },
+   "dALL_vs_Q0+3": 0,
+   "dANY_vs_Q0+3": 0,
+   "pass_to_reader": false,
+   "flips": {},
+   "fallback_rows": 60,
+   "fallback_rate": 0.984,
+   "mean_added_chars": 0
+  }
+ },
+ "baseline": {
+  "ALL": 47,
+  "ANY": 55,
+  "ABSENT": 6,
+  "ALL_by_type": {
+   "single-session-user": 5,
+   "single-session-assistant": 3,
+   "single-session-preference": 3,
+   "multi-session": 14,
+   "knowledge-update": 12,
+   "temporal-reasoning": 10
+  }
+ },
+ "arch": "S14-PACK-A75-M",
+ "set": "union61",
+ "plan_logs": {
+  "Q1": {
+   "3d86fd0a": {
+    "qid": "3d86fd0a",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "Where did I meet Sophia?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "c8c3f81d": {
+    "qid": "c8c3f81d",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "What brand are my favorite running shoes?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "c5e8278d": {
+    "qid": "c5e8278d",
+    "method": "Q1",
+    "predicted_type": "update",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "What was my last name before I changed it?",
+     "last name before changed now currently changed moved switched updated"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "70b3e69b": {
+    "qid": "70b3e69b",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "I was going through our previous conversation about the impact of the political climate in Catalonia on its literature and music. Can you remind me of the example you gave of a Spanish-Catalan singer-songwriter who supports unity between Catalonia and Spain?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "4c36ccef": {
+    "qid": "4c36ccef",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "Can you remind me of the name of the romantic Italian restaurant in Rome you recommended for dinner?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "8aef76bc": {
+    "qid": "8aef76bc",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "I'm going back to our previous conversation about DIY home decor projects using recycled materials. Can you remind me what sealant you recommended for the newspaper flower vase?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "a89d7624": {
+    "qid": "a89d7624",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "I'm planning a trip to Denver soon. Any suggestions on what to do there?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "06878be2": {
+    "qid": "06878be2",
+    "method": "Q1",
+    "predicted_type": "update",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "Can you suggest some accessories that would complement my current photography setup?",
+     "suggest some accessories complement current photography now currently changed moved switched updated"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "6456829e": {
+    "qid": "6456829e",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many plants did I initially plant for tomatoes and cucumbers?",
+     "every time I plants initially plant tomatoes cucumbers",
+     "each plants initially plant tomatoes cucumbers I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "0a995998": {
+    "qid": "0a995998",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many items of clothing do I need to pick up or return from a store?",
+     "every time I items clothing need pick up return",
+     "each items clothing need pick up return I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "67e0d0f2": {
+    "qid": "67e0d0f2",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "What is the total number of online courses I've completed?",
+     "every time I total number online courses I've completed",
+     "each total number online courses I've completed I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "77eafa52": {
+    "qid": "77eafa52",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "How much more did I have to pay for the trip after the initial quote?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "2788b940": {
+    "qid": "2788b940",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many fitness classes do I attend in a typical week?",
+     "every time I fitness classes attend typical week",
+     "each fitness classes attend typical week I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "720133ac": {
+    "qid": "720133ac",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "What is the total cost of Lola's vet visit and flea medication?",
+     "every time I total cost Lola's vet visit flea",
+     "each total cost Lola's vet visit flea I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "bb7c3b45": {
+    "qid": "bb7c3b45",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "How much did I save on the Jimmy Choo heels?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "129d1232": {
+    "qid": "129d1232",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How much money did I raise in total through all the charity events I participated in?",
+     "every time I money raise total through all charity",
+     "each money raise total through all charity I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "26bdc477": {
+    "qid": "26bdc477",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many trips have I taken my Canon EOS 80D camera on?",
+     "every time I trips taken Canon EOS 80D camera",
+     "each trips taken Canon EOS 80D camera I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "07741c45": {
+    "qid": "07741c45",
+    "method": "Q1",
+    "predicted_type": "update",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "Where do I currently keep my old sneakers?",
+     "currently keep old sneakers now currently changed moved switched updated"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "ba61f0b9": {
+    "qid": "ba61f0b9",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many women are on the team led by my former manager Rachel?",
+     "every time I women team led former manager Rachel",
+     "each women team led former manager Rachel I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "22d2cb42": {
+    "qid": "22d2cb42",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "Where did I get my guitar serviced?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "eace081b": {
+    "qid": "eace081b",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "Where am I planning to stay for my birthday trip to Hawaii?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "ce6d2d27": {
+    "qid": "ce6d2d27",
+    "method": "Q1",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "What day of the week do I take a cocktail-making class?",
+     "day week take cocktail making class on date when"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "71315a70": {
+    "qid": "71315a70",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many hours have I spent on my abstract ocean sculpture?",
+     "every time I hours spent abstract ocean sculpture",
+     "each hours spent abstract ocean sculpture I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "4b24c848": {
+    "qid": "4b24c848",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many tops have I bought from H&M so far?",
+     "every time I tops bought H M so far",
+     "each tops bought H M so far I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "370a8ff4": {
+    "qid": "370a8ff4",
+    "method": "Q1",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many weeks had passed since I recovered from the flu when I went on my 10th jog outdoors?",
+     "weeks passed since recovered flu went on date when"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_7de946e7": {
+    "qid": "gpt4_7de946e7",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "Which health issue did I deal with first, the persistent cough or the skin tag removal?",
+     "every time I health issue deal first persistent cough",
+     "each health issue deal first persistent cough I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_98f46fc6": {
+    "qid": "gpt4_98f46fc6",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "Which event did I participate in first, the charity gala or the charity bake sale?",
+     "every time I event participate first charity gala charity",
+     "each event participate first charity gala charity I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_65aabe59": {
+    "qid": "gpt4_65aabe59",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "Which device did I set up first, the smart thermostat or the mesh network system?",
+     "every time I device set up first smart thermostat",
+     "each device set up first smart thermostat I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_1e4a8aeb": {
+    "qid": "gpt4_1e4a8aeb",
+    "method": "Q1",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+     "days passed between day attended gardening on date when"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "71017276": {
+    "qid": "71017276",
+    "method": "Q1",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many weeks ago did I meet up with my aunt and receive the crystal chandelier?",
+     "weeks ago meet up aunt receive on date when"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_468eb063": {
+    "qid": "gpt4_468eb063",
+    "method": "Q1",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many days ago did I meet Emma?",
+     "days ago meet Emma on date when"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_9a159967": {
+    "qid": "gpt4_9a159967",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "Which airline did I fly with the most in March and April?",
+     "every time I airline fly most March April",
+     "each airline fly most March April I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "f4f1d8a4_abs": {
+    "qid": "f4f1d8a4_abs",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "What did my dad gave me as a birthday gift?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "2311e44b_abs": {
+    "qid": "2311e44b_abs",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many pages do I have left to read in 'Sapiens'?",
+     "every time I pages left read 'Sapiens'",
+     "each pages left read 'Sapiens' I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "29f2956b_abs": {
+    "qid": "29f2956b_abs",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How much time do I dedicate to practicing violin every day?",
+     "every time I time dedicate practicing violin every day",
+     "each time dedicate practicing violin every day I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "6456829e_abs": {
+    "qid": "6456829e_abs",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many plants did I initially plant for tomatoes and chili peppers?",
+     "every time I plants initially plant tomatoes chili peppers",
+     "each plants initially plant tomatoes chili peppers I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "bc8a6e93_abs": {
+    "qid": "bc8a6e93_abs",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "What did I bake for my uncle's birthday party?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "edced276_abs": {
+    "qid": "edced276_abs",
+    "method": "Q1",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many days did I spend in total traveling in Hawaii and in Seattle?",
+     "days spend total traveling Hawaii Seattle on date when"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "2133c1b5_abs": {
+    "qid": "2133c1b5_abs",
+    "method": "Q1",
+    "predicted_type": "update",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How long have I been living in my current apartment in Shinjuku?",
+     "long living current apartment Shinjuku now currently changed moved switched updated"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "c8090214_abs": {
+    "qid": "c8090214_abs",
+    "method": "Q1",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many days before I bought my iPad did I attend the Holiday Market?",
+     "days before bought iPad attend Holiday on date when"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "3a704032": {
+    "qid": "3a704032",
+    "method": "Q1",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many plants did I acquire in the last month?",
+     "plants acquire last month on date when"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "ef9cf60a": {
+    "qid": "ef9cf60a",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "How much did I spend on gifts for my sister?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "982b5123": {
+    "qid": "982b5123",
+    "method": "Q1",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many months ago did I book the Airbnb in San Francisco?",
+     "months ago book Airbnb San Francisco on date when"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_88806d6e": {
+    "qid": "gpt4_88806d6e",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "Who did I meet first, Mark and Sarah or Tom?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "e4e14d04": {
+    "qid": "e4e14d04",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "How long had I been a member of 'Book Lovers Unite' when I attended the meetup?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "59524333": {
+    "qid": "59524333",
+    "method": "Q1",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "What time do I usually go to the gym?",
+     "time usually go gym on date when"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_fe651585_abs": {
+    "qid": "gpt4_fe651585_abs",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "Who became a parent first, Tom or Alex?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "10e09553": {
+    "qid": "10e09553",
+    "method": "Q1",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many largemouth bass did I catch with Alex on the earlier fishing trip to Lake Michigan before the 7/22 trip?",
+     "largemouth bass catch Alex earlier fishing on date when"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "87f22b4a": {
+    "qid": "87f22b4a",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "How much have I made from selling eggs this month?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_21adecb5": {
+    "qid": "gpt4_21adecb5",
+    "method": "Q1",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many months passed between the completion of my undergraduate degree and the submission of my master's thesis?",
+     "months passed between completion undergraduate degree on date when"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "32260d93": {
+    "qid": "32260d93",
+    "method": "Q1",
+    "predicted_type": "preference",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "Can you recommend a show or movie for me to watch tonight?",
+     "I like recommend show movie watch tonight",
+     "I prefer recommend show movie watch tonight",
+     "I usually recommend show movie watch tonight"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "5d3d2817": {
+    "qid": "5d3d2817",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "What was my previous occupation?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "a3838d2b": {
+    "qid": "a3838d2b",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many charity events did I participate in before the 'Run for the Cure' event?",
+     "every time I charity events participate before 'Run Cure'",
+     "each charity events participate before 'Run Cure' I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "5025383b": {
+    "qid": "5025383b",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "What are the two hobbies that led me to join online communities?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_a56e767c": {
+    "qid": "gpt4_a56e767c",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many movie festivals that I attended?",
+     "every time I movie festivals attended",
+     "each movie festivals attended I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "c18a7dc8": {
+    "qid": "c18a7dc8",
+    "method": "Q1",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many years older am I than when I graduated from college?",
+     "years older am than graduated college on date when"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "d6233ab6": {
+    "qid": "d6233ab6",
+    "method": "Q1",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "predicted type unknown (raw question used)",
+    "queries": [
+     "I've been feeling nostalgic lately. Do you think it would be a good idea to attend my high school reunion?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "0100672e": {
+    "qid": "0100672e",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How much did I spend on each coffee mug for my coworkers?",
+     "every time I spend each coffee mug coworkers",
+     "each spend each coffee mug coworkers I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_2d58bcd6": {
+    "qid": "gpt4_2d58bcd6",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "Which book did I finish reading first, 'The Hate U Give' or 'The Nightingale'?",
+     "every time I book finish reading first 'The Hate",
+     "each book finish reading first 'The Hate I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "18bc8abd": {
+    "qid": "18bc8abd",
+    "method": "Q1",
+    "predicted_type": "update",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "What brand of BBQ sauce am I currently obsessed with?",
+     "brand BBQ sauce am currently obsessed now currently changed moved switched updated"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "29f2956b": {
+    "qid": "29f2956b",
+    "method": "Q1",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How much time do I dedicate to practicing guitar every day?",
+     "every time I time dedicate practicing guitar every day",
+     "each time dedicate practicing guitar every day I"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   }
+  },
+  "Q7": {
+   "3d86fd0a": {
+    "qid": "3d86fd0a",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "Where did I meet Sophia?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "c8c3f81d": {
+    "qid": "c8c3f81d",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "What brand are my favorite running shoes?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "c5e8278d": {
+    "qid": "c5e8278d",
+    "method": "Q7",
+    "predicted_type": "update",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "What was my last name before I changed it?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "70b3e69b": {
+    "qid": "70b3e69b",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "I was going through our previous conversation about the impact of the political climate in Catalonia on its literature and music. Can you remind me of the example you gave of a Spanish-Catalan singer-songwriter who supports unity between Catalonia and Spain?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "4c36ccef": {
+    "qid": "4c36ccef",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "Can you remind me of the name of the romantic Italian restaurant in Rome you recommended for dinner?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "8aef76bc": {
+    "qid": "8aef76bc",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "I'm going back to our previous conversation about DIY home decor projects using recycled materials. Can you remind me what sealant you recommended for the newspaper flower vase?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "a89d7624": {
+    "qid": "a89d7624",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "I'm planning a trip to Denver soon. Any suggestions on what to do there?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "06878be2": {
+    "qid": "06878be2",
+    "method": "Q7",
+    "predicted_type": "update",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "Can you suggest some accessories that would complement my current photography setup?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "6456829e": {
+    "qid": "6456829e",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many plants did I initially plant for tomatoes and cucumbers?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "0a995998": {
+    "qid": "0a995998",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many items of clothing do I need to pick up or return from a store?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "67e0d0f2": {
+    "qid": "67e0d0f2",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "What is the total number of online courses I've completed?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "77eafa52": {
+    "qid": "77eafa52",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How much more did I have to pay for the trip after the initial quote?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "2788b940": {
+    "qid": "2788b940",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many fitness classes do I attend in a typical week?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "720133ac": {
+    "qid": "720133ac",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "What is the total cost of Lola's vet visit and flea medication?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "bb7c3b45": {
+    "qid": "bb7c3b45",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How much did I save on the Jimmy Choo heels?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "129d1232": {
+    "qid": "129d1232",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How much money did I raise in total through all the charity events I participated in?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "26bdc477": {
+    "qid": "26bdc477",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many trips have I taken my Canon EOS 80D camera on?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "07741c45": {
+    "qid": "07741c45",
+    "method": "Q7",
+    "predicted_type": "update",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "Where do I currently keep my old sneakers?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "ba61f0b9": {
+    "qid": "ba61f0b9",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many women are on the team led by my former manager Rachel?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "22d2cb42": {
+    "qid": "22d2cb42",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "Where did I get my guitar serviced?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "eace081b": {
+    "qid": "eace081b",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "Where am I planning to stay for my birthday trip to Hawaii?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "ce6d2d27": {
+    "qid": "ce6d2d27",
+    "method": "Q7",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "What day of the week do I take a cocktail-making class?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "71315a70": {
+    "qid": "71315a70",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many hours have I spent on my abstract ocean sculpture?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "4b24c848": {
+    "qid": "4b24c848",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many tops have I bought from H&M so far?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "370a8ff4": {
+    "qid": "370a8ff4",
+    "method": "Q7",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many weeks had passed since I recovered from the flu when I went on my 10th jog outdoors?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_7de946e7": {
+    "qid": "gpt4_7de946e7",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "Which health issue did I deal with first, the persistent cough or the skin tag removal?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_98f46fc6": {
+    "qid": "gpt4_98f46fc6",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "Which event did I participate in first, the charity gala or the charity bake sale?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_65aabe59": {
+    "qid": "gpt4_65aabe59",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "Which device did I set up first, the smart thermostat or the mesh network system?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_1e4a8aeb": {
+    "qid": "gpt4_1e4a8aeb",
+    "method": "Q7",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "71017276": {
+    "qid": "71017276",
+    "method": "Q7",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many weeks ago did I meet up with my aunt and receive the crystal chandelier?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_468eb063": {
+    "qid": "gpt4_468eb063",
+    "method": "Q7",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many days ago did I meet Emma?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_9a159967": {
+    "qid": "gpt4_9a159967",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "empty window: unfiltered",
+    "queries": [
+     "Which airline did I fly with the most in March and April?"
+    ],
+    "date_range": [
+     "2023-03-01",
+     "2023-03-31"
+    ],
+    "window_days": 31,
+    "empty_range": true
+   },
+   "f4f1d8a4_abs": {
+    "qid": "f4f1d8a4_abs",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "What did my dad gave me as a birthday gift?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "2311e44b_abs": {
+    "qid": "2311e44b_abs",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many pages do I have left to read in 'Sapiens'?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "29f2956b_abs": {
+    "qid": "29f2956b_abs",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How much time do I dedicate to practicing violin every day?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "6456829e_abs": {
+    "qid": "6456829e_abs",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many plants did I initially plant for tomatoes and chili peppers?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "bc8a6e93_abs": {
+    "qid": "bc8a6e93_abs",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "What did I bake for my uncle's birthday party?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "edced276_abs": {
+    "qid": "edced276_abs",
+    "method": "Q7",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many days did I spend in total traveling in Hawaii and in Seattle?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "2133c1b5_abs": {
+    "qid": "2133c1b5_abs",
+    "method": "Q7",
+    "predicted_type": "update",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How long have I been living in my current apartment in Shinjuku?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "c8090214_abs": {
+    "qid": "c8090214_abs",
+    "method": "Q7",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many days before I bought my iPad did I attend the Holiday Market?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "3a704032": {
+    "qid": "3a704032",
+    "method": "Q7",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": false,
+    "fallback_reason": null,
+    "queries": [
+     "How many plants did I acquire in the last month?"
+    ],
+    "date_range": [
+     "2023-03-31",
+     "2023-05-30"
+    ],
+    "window_days": 61,
+    "empty_range": false
+   },
+   "ef9cf60a": {
+    "qid": "ef9cf60a",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How much did I spend on gifts for my sister?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "982b5123": {
+    "qid": "982b5123",
+    "method": "Q7",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many months ago did I book the Airbnb in San Francisco?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_88806d6e": {
+    "qid": "gpt4_88806d6e",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "Who did I meet first, Mark and Sarah or Tom?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "e4e14d04": {
+    "qid": "e4e14d04",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How long had I been a member of 'Book Lovers Unite' when I attended the meetup?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "59524333": {
+    "qid": "59524333",
+    "method": "Q7",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "What time do I usually go to the gym?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_fe651585_abs": {
+    "qid": "gpt4_fe651585_abs",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "Who became a parent first, Tom or Alex?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "10e09553": {
+    "qid": "10e09553",
+    "method": "Q7",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many largemouth bass did I catch with Alex on the earlier fishing trip to Lake Michigan before the 7/22 trip?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "87f22b4a": {
+    "qid": "87f22b4a",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How much have I made from selling eggs this month?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_21adecb5": {
+    "qid": "gpt4_21adecb5",
+    "method": "Q7",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many months passed between the completion of my undergraduate degree and the submission of my master's thesis?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "32260d93": {
+    "qid": "32260d93",
+    "method": "Q7",
+    "predicted_type": "preference",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "Can you recommend a show or movie for me to watch tonight?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "5d3d2817": {
+    "qid": "5d3d2817",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "What was my previous occupation?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "a3838d2b": {
+    "qid": "a3838d2b",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many charity events did I participate in before the 'Run for the Cure' event?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "5025383b": {
+    "qid": "5025383b",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "What are the two hobbies that led me to join online communities?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_a56e767c": {
+    "qid": "gpt4_a56e767c",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many movie festivals that I attended?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "c18a7dc8": {
+    "qid": "c18a7dc8",
+    "method": "Q7",
+    "predicted_type": "temporal",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How many years older am I than when I graduated from college?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "d6233ab6": {
+    "qid": "d6233ab6",
+    "method": "Q7",
+    "predicted_type": "unknown",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "I've been feeling nostalgic lately. Do you think it would be a good idea to attend my high school reunion?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "0100672e": {
+    "qid": "0100672e",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How much did I spend on each coffee mug for my coworkers?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "gpt4_2d58bcd6": {
+    "qid": "gpt4_2d58bcd6",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "Which book did I finish reading first, 'The Hate U Give' or 'The Nightingale'?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "18bc8abd": {
+    "qid": "18bc8abd",
+    "method": "Q7",
+    "predicted_type": "update",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "What brand of BBQ sauce am I currently obsessed with?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   },
+   "29f2956b": {
+    "qid": "29f2956b",
+    "method": "Q7",
+    "predicted_type": "multi_session",
+    "plan": null,
+    "parse_ok": true,
+    "fallback": true,
+    "fallback_reason": "no window in question",
+    "queries": [
+     "How much time do I dedicate to practicing guitar every day?"
+    ],
+    "date_range": null,
+    "window_days": null,
+    "empty_range": false
+   }
+  }
+ }
+}

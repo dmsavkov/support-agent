@@ -27,7 +27,10 @@ DEEP_GOLD = ROOT / "spec/stages/s13-reader-robustness/artifacts/deep_gold_a75.js
 # fresh_v1 (s13 close-out, SC8) was used once for confirmation and is retired here: it is development data from now on.
 FRESH_V1 = ROOT / "spec/stages/s13-reader-robustness/artifacts/fresh_v1_qids.json"
 
-BAN_NAMES = ("pool120", "hard30", "mini", "val40", "union61", "heldout110", "fresh_v1")
+# fresh_v2 (s14 V10) is added to the ban list once its selection is frozen; its file is the frozen selection.
+FRESH_V2 = ROOT / "spec/stages/s14-closeout/artifacts/fresh_v2_qids.json"
+
+BAN_NAMES = ("pool120", "hard30", "mini", "val40", "union61", "heldout110", "fresh_v1", "fresh_v2")
 
 
 def base_id(qid: str) -> str:
@@ -47,7 +50,8 @@ def ban_sets(root: Path = ROOT) -> dict[str, set[str]]:
     val40 = set(load_qids(sets_dir / "val40.json"))
     confirm150 = set(load_qids(sets_dir / "confirm150.json"))
     mini_path = root / MINI.relative_to(ROOT)
-    return {
+    fresh_v2_path = root / FRESH_V2.relative_to(ROOT)
+    bans = {
         "pool120": set(load_qids(sets_dir / "s08_pool120.json")),
         "hard30": set(load_qids(sets_dir / "lme-hard30.json")),
         "mini": set(load_qids(mini_path)),
@@ -56,6 +60,9 @@ def ban_sets(root: Path = ROOT) -> dict[str, set[str]]:
         "heldout110": confirm150 - val40,
         "fresh_v1": set(load_qids(root / FRESH_V1.relative_to(ROOT))),
     }
+    if fresh_v2_path.exists():
+        bans["fresh_v2"] = set(load_qids(fresh_v2_path))
+    return bans
 
 
 def known_sets(root: Path = ROOT) -> dict[str, Path]:
@@ -72,6 +79,7 @@ def known_sets(root: Path = ROOT) -> dict[str, Path]:
         "deep_gold_a75": root / DEEP_GOLD.relative_to(ROOT),
         "fresh40": root / FRESH40.relative_to(ROOT),
         "fresh_v1": root / FRESH_V1.relative_to(ROOT),
+        **({"fresh_v2": root / FRESH_V2.relative_to(ROOT)} if (root / FRESH_V2.relative_to(ROOT)).exists() else {}),
     }
 
 
@@ -97,9 +105,17 @@ def assert_disjoint(
     qids: Iterable[str],
     label: str,
     bans: dict[str, set[str]] | None = None,
+    exclude: Iterable[str] = (),
 ) -> None:
-    """Raise SystemExit when ``qids`` overlaps any ban set (exact or twin). Call before scoring a fresh set."""
+    """Raise SystemExit when ``qids`` overlaps any ban set (exact or twin). Call before scoring a fresh set.
+
+    ``exclude`` names ban sets to skip: a frozen fresh set is checked against every *other* ban set,
+    not against its own ban entry (it would always fail against itself).
+    """
     qids = list(qids)
+    bans = dict(bans if bans is not None else ban_sets())
+    for name in exclude:
+        bans.pop(name, None)
     found = overlaps(qids, bans)
     if found["exact"] or found["twin"]:
         detail = {
@@ -108,3 +124,19 @@ def assert_disjoint(
         logger.error("leak guard: {} is not disjoint from the ban sets: {}", label, detail)
         raise SystemExit(f"leak guard: {label} overlaps {detail}; a fresh-set run is refused")
     logger.info("leak guard: {} ({} qids) is disjoint from {}", label, len(qids), ", ".join(BAN_NAMES))
+
+
+def require_guard(set_name: str, qids: Iterable[str]) -> None:
+    """Every ``fresh*`` set name is guarded before scoring (s13 kept this only in scripts/s13_replay.py)."""
+    if set_name.startswith("fresh"):
+        retired = [n for n in BAN_NAMES if n.startswith("fresh") and n != "fresh_v2" and set_name.startswith(n)]
+        if retired:
+            raise SystemExit(f"{set_name!r} uses retired name {retired[0]!r}: retired sets are development data, never 'fresh'")
+        if set_name.startswith("fresh_v2"):
+            frozen = set(json.loads(FRESH_V2.read_text(encoding="utf-8")))
+            stray = sorted(set(qids) - frozen)
+            if stray:
+                raise SystemExit(f"{set_name!r} carries {len(stray)} qids outside the frozen fresh_v2 selection: {stray[:3]}")
+        # Derived names (fresh_v2_s, fresh_v2_noise40, ...) share their family's ban entry with the frozen parent set.
+        family = {n for n in BAN_NAMES if set_name.startswith(n)} | {set_name}
+        assert_disjoint(qids, set_name, exclude=family)

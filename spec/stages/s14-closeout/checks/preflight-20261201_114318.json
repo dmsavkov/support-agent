@@ -1,0 +1,17 @@
+{
+  "usable": 411,
+  "attempts": 495,
+  "attempts_429": 83,
+  "spent": 556,
+  "remote_used": 556,
+  "step": "R2-ERN-hard30_oracle_A72",
+  "estimate": 64,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 344,
+  "ts": "2026-12-01T11:43:18.806538+00:00",
+  "ernie": {
+    "listed": true,
+    "id": "baidu/ernie-5.5-flash-preview:free"
+  }
+}

@@ -1,0 +1,21 @@
+arch: S14-PACK-A72-S
+parent: A72
+prediction: s14 0-call pack arch (A72 methods on fresh_v2). No LLM is ever called to build the pack; the reader and judge run in scripts/s14_replay.py.
+data:
+  setting: s
+  history_path: data/longmemeval_s_cleaned.json
+set: spec/stages/s14-closeout/artifacts/fresh_v2_s.json
+budget:
+  max_calls: 5
+methods:
+  context: F-RETRIEVE
+  unit: A-SESSION
+  write: B-STOREALL
+  store: C-HYBRID
+  rank: E-RRF
+  k: 5
+  pool: 50
+  rrf_k: 60
+  order: relevance
+  answer: G-DIRECT
+  dense_backend: fastembed

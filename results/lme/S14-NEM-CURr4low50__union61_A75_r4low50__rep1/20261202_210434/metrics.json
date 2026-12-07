@@ -1,0 +1,10 @@
+{
+  "arm": "S14-NEM-CURr4low50",
+  "run_id": "S14-NEM-CURr4low50__union61_A75_r4low50__rep1",
+  "status": "success",
+  "n": 50,
+  "n_correct": 33,
+  "real_calls": 86,
+  "text_source_reasoning_fallback": 0,
+  "fake": false
+}

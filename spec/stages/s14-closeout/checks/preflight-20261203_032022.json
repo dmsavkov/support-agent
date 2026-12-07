@@ -1,0 +1,17 @@
+{
+  "usable": 565,
+  "attempts": 619,
+  "attempts_429": 49,
+  "spent": 570,
+  "remote_used": 566,
+  "step": "X1-resume2",
+  "estimate": 100,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 330,
+  "ts": "2026-12-03T03:20:22.034317+00:00",
+  "ernie": {
+    "listed": true,
+    "id": "baidu/ernie-5.5-flash-preview:free"
+  }
+}

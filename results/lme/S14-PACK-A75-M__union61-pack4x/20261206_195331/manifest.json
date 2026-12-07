@@ -1,0 +1,12 @@
+{
+  "arch": "S14-PACK-A75-M",
+  "set": "union61",
+  "setting": "m",
+  "mode": "pack-only",
+  "pack_mode": "pack4x",
+  "real_calls": 0,
+  "llm_calls": 0,
+  "n": 61,
+  "prompts_sha256": "245e83b82a82969f169f81a095d3f2563f7fa384fdf9129ba583c6a914b05bd6",
+  "ts": "20261206_195331"
+}

@@ -1,0 +1,17 @@
+{
+  "usable": 0,
+  "attempts": 0,
+  "attempts_429": 0,
+  "spent": 0,
+  "remote_used": 0,
+  "step": "P6-NEM-R1-rep2",
+  "estimate": 186,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 900,
+  "ts": "2026-12-06T00:06:36.847032+00:00",
+  "ernie": {
+    "listed": true,
+    "id": "baidu/ernie-5.5-flash-preview:free"
+  }
+}

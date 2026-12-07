@@ -1,0 +1,13 @@
+{
+  "usable": 112,
+  "attempts": 127,
+  "attempts_429": 15,
+  "spent": 112,
+  "remote_used": 108,
+  "step": "R1-NEM-1-fresh_v2_m_A72",
+  "estimate": 64,
+  "cap": 1000,
+  "limit": 900,
+  "remaining": 788,
+  "ts": "2026-11-30T14:24:58.771202+00:00"
+}
