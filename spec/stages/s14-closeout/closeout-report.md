@@ -15,7 +15,7 @@ Headlines use **fresh_v2** (`set_status: clean`) unless noted. Selected sets (un
 | Finding | Claim (`methods.md`) | Label | Basis |
 |---------|----------------------|-------|-------|
 | **F1** | reading, not finding / packing headroom | **holds** | S2 + gold-only; gap still open. Distractor ranked-vs-random n≈35 net +2 = **underpowered**, not a refutation. |
-| **F2** | prompt fixes do not survive confirmation | **refuted on fresh_v2** | TEMP > CUR both readers; pooled S+M75 n=140 net **+15**, 90% CI **[+7.0, +23.2]** (`checks/hl1/TEMP-vs-CUR-pooled.md`). |
+| **F2** | prompt fixes do not survive confirmation | **refuted on fresh_v2** | TEMP > CUR both readers; **qid-boot** pool v1+v2 n_qids=110 net **+24**, 90% CI **[+14, +35]** (`checks/hl1/TEMP-vs-CUR-pooled.md`). |
 | **F3** | stronger reader removes most failures | **weakened** | ERN gain mostly on **M**; on gold-only packs ERN 48 vs NEM 45 (+3, ≤5/61 noise) — little extra once gold is present. |
 | **F4** | extraction / write-time | **refuted (X1/X2 as accuracy win)** | Notes TEMP below method TEMP by ≥3/30. |
 
@@ -29,9 +29,10 @@ Headlines use **fresh_v2** (`set_status: clean`) unless noted. Selected sets (un
 - **By type** (`checks/oracle-gold/union61-A75-gold-by-type.md`): **77% (NEM) / 82% (ERN)** of that net sits in **multi-session + temporal-reasoning**. Flag: gold-only packs can **leak structure** (every session relevant → easy counting/ordering). Treat magnitude as an upper bound on retrieval headroom.
 - S3: length does not hurt (NEM); ERN underpowered. Links to **F1/F3**.
 - Distractor ranked vs random @ matched +30k: S net 0; pooled overlap n=35 net +2 — **underpowered**, not a refutation of the gold-only gap.
+- **P1 (Day 8):** ERN CUR pack2×/4× raised gold ALL 47→52→**58**/61 with **no** accuracy lift (38/37 vs CUR 37). Limitation: ERN oracle-at-k **+7/+8 on M** is therefore likely a **position/set** effect (oracle session order / composition), **not** mere gold presence.
 
 ### Label
-**Holds.** Gold-only gap remains open; type split warns the gap may be inflated by structure leak on multi/temporal items.
+**Holds.** Gold-only gap remains open; type split warns structure leak; P1 shows ranked expansion ≠ oracle gain on M.
 
 ---
 
@@ -39,11 +40,12 @@ Headlines use **fresh_v2** (`set_status: clean`) unless noted. Selected sets (un
 
 ### What we know
 - Claim: prompt fixes do not survive confirmation.
-- fresh_v1 (contaminated): TEMP vs CUR net **+1**, 90% CI [−2.9, +4.8] — noise.
-- fresh_v2: TEMP > CUR on NEM (×2) and ERN (×1). Deduped pool S+M75 both readers: **n=140, net +15, p=0.004, 90% CI [+7.0, +23.2]** (excludes 0). Including fresh_v1: n=180, net +16, CI [+7.1, +24.9].
+- **Per-cell (TEMP−CUR r1):** fv1 NEM +1; fv2 NEM S/M72/M75 **+3/+4/+4**; ERN S/M72/M75 **+6/+4/+2** (`checks/hl1/TEMP-vs-CUR-pooled.md`).
+- **Pool (qid-clustered bootstrap, B=20k):** resample qids; keep all reader×pack rows of a qid together. Primary **fresh_v1 + fresh_v2**: n_qids=**110**, n_rows=250, net **+24**, 90% CI **[+14, +35]** (excludes 0). fresh_v2-only: n_qids=70, net +23, CI [+13, +33]. fresh_v1 alone: +1, CI [−3, +5] — noise.
+- **Retired:** row-level n=140 Jeffreys CI [+7.0, +23.2] (treated shared-qid reader/pack rows as independent).
 
 ### Label
-**Refuted on fresh_v2.** TEMP beats CUR for both readers under the operational noise rule / CI. (Per-cell ±3 swings still mean individual packs are not “main findings”; the pooled clean confirmation is.)
+**Refuted on fresh_v2** (and on the v1+v2 qid-boot pool). TEMP beats CUR under clustered CI. Per-cell ±3 swings still apply; the clustered pool is the confirmation unit.
 
 ---
 
@@ -85,14 +87,16 @@ X1/X2 notes below method TEMP; G0/G3 no confirmed tool gain. Deferred: X5–X7, 
 
 ---
 
-## 6. Threats to validity
+## 6. Threats / limitations
 
 | Threat | Status |
 |--------|--------|
 | ±3/35 replicate noise | Operational rule above floor(n) |
 | Gold-only structure leak | **Flagged** via type split |
 | Distractor underpowered | n≈35; not a refutation |
-| Selection contamination | fresh_v1 TEMP contaminated; F2 uses fresh_v2 |
+| Selection contamination | fresh_v1 TEMP contaminated; in F2 pool but alone is noise |
+| Row-level pooled CI | **Retired** — use qid-clustered bootstrap |
+| **P1 vs oracle-at-k on M** | P1 ALL→**58**/61, accuracy flat → ERN S2 M **+7/+8** likely **position/set**, not gold presence |
 | Soft rem / 7-day + Day 8 | Soft days closed 2026-12-07; rem ~353 unused (C1 not gated in) |
 
 ---
@@ -105,14 +109,17 @@ X1/X2 notes below method TEMP; G0/G3 no confirmed tool gain. Deferred: X5–X7, 
 | ERN R3 reasoning check | **done** — reasoned; fair vs NEM |
 | Distractor ranked vs random | **partial / underpowered** — no extension |
 | R4-high rep2 | **not run** — no extension |
-| Day 8 TEMP+R4 NEM M72/M75 | **done** — 22/35, 22/35 (S was 25/35) |
+| Day-7 extra-100 TEMP+R4 NEM S | **done** — **25/35** (`checks/r4/NEM-TEMP-R4-low-fresh-v2-S.md`); vs TEMP-only +1/0 = no gain |
+| Day 8 TEMP+R4 NEM M72/M75 | **done** — 22/35, 22/35 |
 | Day 8 ERN TEMP rep2 | **done** — S29 / M72:25 / M75:22 |
 | Day 8 **P1** bigger pack ERN CUR (dev) | **done** — pack2× **38/61**, pack4× **37/61** vs CUR 37; nets +1 / 0 = noise (`checks/p1/P1-ERN-bigger-pack.md`) |
 | Day 8 **C1** | **skipped** — P1 failed accuracy gate; rem ~353 (`checks/p1/C1-skip.md`) |
 
 See `checks/day8-plan-2026-12-07.md`. New arms stayed **dev only**. Other excluded methods remain deferred: **cannot change a finding**.
 
-**P1 takeaway (F1):** raising gold-in-pack ALL 47→58 and tokens ≈2×/4× did not beat method CUR. Gold-only (+11) remains the packing headline; ranked expansion alone is not enough on this selected set.
+**P1 takeaway (F1):** raising gold-in-pack ALL 47→58 and tokens ≈2×/4× did not beat method CUR. Gold-only (+11) remains the packing headline; ranked expansion alone is not enough. Combined with S2, ERN oracle-at-k on M is read as **position/set**, not presence.
+
+**TEMP+R4-low NEM fresh_v2 (all three packs):** S **25/35** (Day-7 reserve); M72/M75 **22/35**. No clear gain vs TEMP-only on any pack (±3 noise).
 
 ---
 
@@ -130,7 +137,7 @@ See `checks/day8-plan-2026-12-07.md`. New arms stayed **dev only**. Other exclud
 ## 9. Open questions
 
 1. Gold-only control that keeps non-gold fillers while guaranteeing gold coverage (structure-leak check).
-2. Why P1 ALL↑ did not move accuracy (composition vs length vs already-solved cases).
+2. What oracle packing position/set feature drives ERN M +7/+8 if presence alone (P1) does not.
 3. Tier 3 reopen — only if asked.
 
 ---

@@ -245,9 +245,13 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 
 ## 2026-12-07 — Day 8 soft closeout (last soft day)
 
-- TEMP+R4-low NEM fresh_v2 M72/M75: both **22/35** (S prior day 25/35). No clear gain vs TEMP-only.
+- TEMP+R4-low NEM fresh_v2: S **25/35** (Day-7 extra 100); M72/M75 **22/35**. No clear gain vs TEMP-only.
 - ERN TEMP rep2: S **29**, M72 **25**, M75 **22** — S lift stable; M mixed vs CUR reps.
-- **P1** ERN CUR bigger pack on union61 (dev): pack2× **38/61** (net +1), pack4× **37/61** (net 0) vs method CUR **37**; ALL 52 / 58; med tokens ≈56k / 111k vs 28k. Noise; does not change F1 (gold-only still the packing signal).
+- **P1** ERN CUR bigger pack on union61 (dev): pack2× **38/61** (net +1), pack4× **37/61** (net 0) vs method CUR **37**; ALL 52 / 58; med tokens ≈56k / 111k vs 28k. Noise; does not change F1 (gold-only still the packing signal). Limitation: ERN oracle-at-k M +7/+8 likely position/set, not presence.
 - **C1 skipped:** rem ~353 but P1 failed net>5 gate. Soft spent ~547 / 900.
 - Evidence: `checks/p1/P1-ERN-bigger-pack.md`, `checks/p1/C1-skip.md`, `closeout-report.md`.
+
+## 2026-12-07 — F2 qid-bootstrap (0 calls)
+
+- Replaced row-level n=140 Jeffreys CI with **qid-clustered bootstrap** (resample qids; keep all reader×pack rows together). Pool fresh_v1+v2: n_qids=110, net +24, 90% CI **[+14, +35]**. Per-cell deltas in `checks/hl1/TEMP-vs-CUR-pooled.md`.
 

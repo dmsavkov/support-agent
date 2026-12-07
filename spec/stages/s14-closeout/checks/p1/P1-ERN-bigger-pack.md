@@ -16,6 +16,8 @@
 
 More gold in the pack (ALL up to 58/61) did **not** lift ERN CUR above method. Contrast gold-only (+11): presence of gold alone is not enough when distractors remain — or method packing already captured the readable cases. Directional only; does not change F1 (gold-only gap still the main packing signal).
 
+**Limitation (closeout):** because P1 reaches ALL **58**/61 with flat accuracy, the ERN oracle-at-k **+7/+8 on M** (S2) is read as a **position/set** effect (oracle session order / composition), **not** as evidence that gold presence was the missing factor.
+
 ## C1 gate
 
 After P1: soft rem ≈**353** (≥300), but P1 did **not** beat CUR above noise → **C1 skipped**.
