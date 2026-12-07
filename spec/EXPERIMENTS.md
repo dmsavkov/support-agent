@@ -243,3 +243,11 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 - **Ledger:** `checks/days1-6-ledger.md` (day spend, per-arm Δ vs floor, Tier 1/2 status including S2/S3).
 - Architecture: `gold_only` packs; `standing_pack` Q4/Q5; R4-high max_tokens budget.
 
+## 2026-12-07 — Day 8 soft closeout (last soft day)
+
+- TEMP+R4-low NEM fresh_v2 M72/M75: both **22/35** (S prior day 25/35). No clear gain vs TEMP-only.
+- ERN TEMP rep2: S **29**, M72 **25**, M75 **22** — S lift stable; M mixed vs CUR reps.
+- **P1** ERN CUR bigger pack on union61 (dev): pack2× **38/61** (net +1), pack4× **37/61** (net 0) vs method CUR **37**; ALL 52 / 58; med tokens ≈56k / 111k vs 28k. Noise; does not change F1 (gold-only still the packing signal).
+- **C1 skipped:** rem ~353 but P1 failed net>5 gate. Soft spent ~547 / 900.
+- Evidence: `checks/p1/P1-ERN-bigger-pack.md`, `checks/p1/C1-skip.md`, `closeout-report.md`.
+

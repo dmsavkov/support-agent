@@ -1,6 +1,6 @@
 # s14 closeout report (SC-5 / A13)
 
-**Stage:** `spec/stages/s14-closeout/` · **Day 7 / Phase 6** (UTC 2026-12-06) · Branch `cursor/s14-closeout-plan-9e75` · **No merge to master.**
+**Stage:** `spec/stages/s14-closeout/` · **Day 8 closeout complete** (UTC 2026-12-07) · Branch `cursor/s14-closeout-plan-9e75` · **No merge to master.**
 
 Headlines use **fresh_v2** (`set_status: clean`) unless noted. Selected sets (union61, hard30, …) are diagnostic. Cost = usable LLM calls including judge.
 
@@ -69,7 +69,7 @@ Headlines use **fresh_v2** (`set_status: clean`) unless noted. Selected sets (un
 
 ## 4. Finding 4 — extraction / agents
 
-X1/X2 notes below method TEMP; G0/G3 no confirmed tool gain. Deferred: X5–X7, G1, C1, W1, S4 — budget.
+X1/X2 notes below method TEMP; G0/G3 no confirmed tool gain. Deferred: X5–X7, G1, W1, S4 — budget. **C1 skipped** on Day 8 (P1 gate failed).
 
 ---
 
@@ -93,11 +93,11 @@ X1/X2 notes below method TEMP; G0/G3 no confirmed tool gain. Deferred: X5–X7, 
 | Gold-only structure leak | **Flagged** via type split |
 | Distractor underpowered | n≈35; not a refutation |
 | Selection contamination | fresh_v1 TEMP contaminated; F2 uses fresh_v2 |
-| Soft rem / 7-day window | Ended 2026-12-06; rem ~4 |
+| Soft rem / 7-day + Day 8 | Soft days closed 2026-12-07; rem ~353 unused (C1 not gated in) |
 
 ---
 
-## 7. Phase 6 + post-freeze (final)
+## 7. Phase 6 + Day 8 (final)
 
 | Step | Status |
 |------|--------|
@@ -105,12 +105,14 @@ X1/X2 notes below method TEMP; G0/G3 no confirmed tool gain. Deferred: X5–X7, 
 | ERN R3 reasoning check | **done** — reasoned; fair vs NEM |
 | Distractor ranked vs random | **partial / underpowered** — no extension |
 | R4-high rep2 | **not run** — no extension |
+| Day 8 TEMP+R4 NEM M72/M75 | **done** — 22/35, 22/35 (S was 25/35) |
+| Day 8 ERN TEMP rep2 | **done** — S29 / M72:25 / M75:22 |
+| Day 8 **P1** bigger pack ERN CUR (dev) | **done** — pack2× **38/61**, pack4× **37/61** vs CUR 37; nets +1 / 0 = noise (`checks/p1/P1-ERN-bigger-pack.md`) |
+| Day 8 **C1** | **skipped** — P1 failed accuracy gate; rem ~353 (`checks/p1/C1-skip.md`) |
 
-### Last soft day (2026-12-07) — authorized
+See `checks/day8-plan-2026-12-07.md`. New arms stayed **dev only**. Other excluded methods remain deferred: **cannot change a finding**.
 
-See `checks/day8-plan-2026-12-07.md`. Order: TEMP+R4-low NEM M72/M75 → ERN TEMP rep2 (S/M72/M75) → **P1** bigger pack ERN CUR on **union61 M (dev)** 2×/4× → **C1** only if P1 beats CUR above noise and ≥300 rem. New arms **dev only**. Other excluded methods stay deferred: **cannot change a finding**.
-
-Today (2026-12-06): reserve released (`S14_RESERVE=20`); TEMP+R4-low NEM fresh_v2 **S = 25/35** (no clear gain vs TEMP-only; rem 18). M72/M75 tomorrow.
+**P1 takeaway (F1):** raising gold-in-pack ALL 47→58 and tokens ≈2×/4× did not beat method CUR. Gold-only (+11) remains the packing headline; ranked expansion alone is not enough on this selected set.
 
 ---
 
@@ -120,18 +122,19 @@ Today (2026-12-06): reserve released (`S14_RESERVE=20`); TEMP+R4-low NEM fresh_v
 |-------|-------:|
 | Days 1–6 | ≈4900 |
 | Phase 6 + post-freeze Day 7 | ≈896 (rem ≈4) |
-| 7-day capacity | ≈6300 |
+| Day 8 soft (TEMP+R4 M + ERN TEMP + P1) | ≈547 of 900 |
+| 7-day + soft-day capacity | ≈7300 approvals window |
 
 ---
 
 ## 9. Open questions
 
 1. Gold-only control that keeps non-gold fillers while guaranteeing gold coverage (structure-leak check).
-2. Optional soft day: TEMP+R4-low NEM fresh_v2 (S/M72/M75) + ERN TEMP rep2 — only if approved.
+2. Why P1 ALL↑ did not move accuracy (composition vs length vs already-solved cases).
 3. Tier 3 reopen — only if asked.
 
 ---
 
 ## 10. Deferred (tier 3 / cut)
 
-G1a/G1b, G2, C1, X3–X7, W1, S3 1M, S4, S5, L1/L2, Q2/Q6/Q8, ERN R4, distractor M tail, R4-high rep2.
+G1a/G1b, G2, **C1** (gate failed), X3–X7, W1, S3 1M, S4, S5, L1/L2, Q2/Q6/Q8, ERN R4, distractor M tail, R4-high rep2 — reason **cannot change a finding** / budget.

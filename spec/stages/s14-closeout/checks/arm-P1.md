@@ -11,4 +11,4 @@
 - **Metrics:** accuracy; **gold-in-pack rate**; tokens_in per question; paired net vs method CUR; floor 5.0; operational noise ≤5/61.
 - **Rule:** beats CUR above noise on dev → eligible for C1 gate; else stop. Selected-set → directional at best (A6).
 - **Estimate:** 2 × 61 × 1.8 ≈ **220** calls (~56k / ~112k tokens/q expected from 2×/4× × ~28k method).
-- **Status:** packs built; scored replay Day 8 after TEMP+R4 NEM M + ERN TEMP rep2.
+- **Status:** **done** Day 8. pack2× **38/61** (net +1), pack4× **37/61** (net 0) vs CUR 37 — both ≤5/61 noise. Report: `checks/p1/P1-ERN-bigger-pack.md`. C1 not unlocked.
