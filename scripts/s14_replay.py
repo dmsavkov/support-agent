@@ -44,6 +44,8 @@ from lme.llm import Budget, BudgetExhausted, FakeLLM, LLMCallError, OpenRouterLL
 from lme.parse import ABSTAIN_TEXT, abstained, abstention_rule_label, judge_label, parse_reader  # noqa: E402
 from lme.prompts import (  # noqa: E402
     INSTR_DIRECT_V1,
+    INSTR_SCRATCH_ONLY_V1,
+    INSTR_TEMP_WORDS_ONLY_V1,
     INSTR_TEMPORAL_NOABS_V1,
     READER_USER_TEMPLATE_V1,
     SYSTEM_READER_V1,
@@ -59,6 +61,9 @@ MODELS = {"NEM": NEM_ID, "ERN": ERN_ID}
 ARMS: dict[str, dict[str, Any]] = {
     "CUR": {"instr": INSTR_DIRECT_V1, "prompt": "direct"},
     "TEMP": {"instr": INSTR_TEMPORAL_NOABS_V1, "prompt": "temp_noabs"},
+    # s15 B3 ablation (existing s13 prompt strings; CUR/TEMP text unchanged)
+    "SCRATCH": {"instr": INSTR_SCRATCH_ONLY_V1, "prompt": "scratch_only"},
+    "WORDS": {"instr": INSTR_TEMP_WORDS_ONLY_V1, "prompt": "temp_words_only"},
 }
 READER_MAX_TOKENS = 1200
 REASONING_MAX_TOKENS = 800  # R4-low default; pass reasoning_max_tokens=3000 for R4-high (NEM)
