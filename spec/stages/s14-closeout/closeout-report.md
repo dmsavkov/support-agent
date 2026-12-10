@@ -8,6 +8,17 @@ Headlines use **fresh_v2** (`set_status: clean`) unless noted. Selected sets (un
 
 **S3 F-link (resolved):** `arm-S3.md` → **F1/F3**, not F2.
 
+**Phase 0:** V1–V12 inventory in `checks/phase0-V1-V12-inventory.md` (0 calls). **No F1–F4 label changes.**
+
+### INVALID / do-not-cite (accuracy)
+
+| Class | Kept out of accuracy claims | Key file |
+|-------|-----------------------------|----------|
+| **INVALID_ACCURACY** | All **D-TIME** (forced window); all **A59/A59-pre/A61/A61-pre** (parse/trunc) — 49 runs, cost kept | `findings-ledger.md` §4 |
+| **EXCLUDED_NO_REAL_CALLS** | Any `real_calls=0` / fake / proxy / pack-only — **340** runs | `findings-ledger.md` §1 |
+| **Contaminated (diagnostic only)** | fresh40; fresh_v1; TEMP on val40 / union61* | ledger `set_status` |
+| **Not measured** | V6 **where gold sits** inside >512-token units; V11 Dmitry spot-check | `truncation-audit.md`; `s14-v11/report.md` |
+
 ---
 
 ## Finding labels (lead)
@@ -97,7 +108,13 @@ X1/X2 notes below method TEMP; G0/G3 no confirmed tool gain. Deferred: X5–X7, 
 | Selection contamination | fresh_v1 TEMP contaminated; in F2 pool but alone is noise |
 | Row-level pooled CI | **Retired** — use qid-clustered bootstrap |
 | **P1 vs oracle-at-k on M** | P1 ALL→**58**/61, accuracy flat → ERN S2 M **+7/+8** likely **position/set**, not gold presence |
+| **V6 dense truncation** | **93.7%** A72/A75 units >512; gold offset **not measured**; S4 deferred — dense-only sat unsafe |
+| **V11 judge** | 4% disagreement (not primary threat); human spot-check open |
 | Soft rem / 7-day + Day 8 | Soft days closed 2026-12-07; rem ~353 unused (C1 not gated in) |
+
+### Phase 0 one-liner (V1–V12)
+
+All V-checks **done** except: V6 gold-position **not run**; V11 human spot-check **open**; V5 D-TIME fallback **undetermined** (accuracy already INVALID). Detail: `checks/phase0-V1-V12-inventory.md`.
 
 ---
 

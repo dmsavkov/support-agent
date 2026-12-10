@@ -255,3 +255,7 @@ Reader-only replay on saved packs; reader `nvidia/nemotron-3.5-super-vl:free`, U
 
 - Replaced row-level n=140 Jeffreys CI with **qid-clustered bootstrap** (resample qids; keep all reader×pack rows together). Pool fresh_v1+v2: n_qids=110, net +24, 90% CI **[+14, +35]**. Per-cell deltas in `checks/hl1/TEMP-vs-CUR-pooled.md`.
 
+## 2026-12-11 — Phase 0 V1–V12 inventory (0 calls)
+
+- Inventory: `checks/phase0-V1-V12-inventory.md`. V6 share >512 = **93.7%** S (gold position not measured). V5 DECOMP exact fallback **0%**; brief 14/61 not reproduced. V11 disagree **4%** (spot-check open). INVALID catalog marked in `closeout-report.md`. **No F1–F4 label changes.**
+
