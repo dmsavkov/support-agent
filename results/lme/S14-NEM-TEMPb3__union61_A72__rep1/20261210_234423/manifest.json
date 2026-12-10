@@ -1,0 +1,22 @@
+{
+  "arch": "S14-NEM-TEMPb3",
+  "model_label": "NEM",
+  "set": "union61_A72",
+  "set_status": "selected",
+  "replicate": 1,
+  "pack_prompts_sha256": "c5407e22d4fd70212dedd61575c09e27bf7cfb30ca4ae2cc29ecc94dfb2e72f8",
+  "prompt": "temp_noabs",
+  "reasoning": false,
+  "reasoning_max_tokens": 0,
+  "qids_sha256": "7f0297edeca6b928283e0a62fb98d1253a67f2984f99af039a6f53cf6609c6d9",
+  "status": "running",
+  "mode": "real",
+  "tag": "s14",
+  "sessions": [
+    {
+      "git_sha": "0fb58890accbf9e477c72e8d4aee7e6cd94c32ee",
+      "ts": "20261210_234423",
+      "start": "2026-12-10T23:44:23.540155+00:00"
+    }
+  ]
+}
