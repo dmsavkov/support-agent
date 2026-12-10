@@ -1,0 +1,10 @@
+{
+  "arm": "S14-ERN-CURb1",
+  "run_id": "S14-ERN-CURb1__union61_noctx__rep1",
+  "status": "infra_error",
+  "n": 0,
+  "n_correct": 0,
+  "real_calls": 0,
+  "text_source_reasoning_fallback": 0,
+  "fake": false
+}

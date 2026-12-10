@@ -1,0 +1,36 @@
+{
+  "arch": "S14-ERN-CURb1",
+  "model_label": "ERN",
+  "set": "union61_noctx",
+  "set_status": "selected",
+  "replicate": 1,
+  "pack_prompts_sha256": "ef235a7dde9a06c5dd782b1b89e3d12c94d86964e5a564459b0598f2ef9ece81",
+  "prompt": "direct",
+  "reasoning": false,
+  "reasoning_max_tokens": 0,
+  "qids_sha256": "604bbc4f570c03683e80e31e670564e5e299f101a0d285649e502a14986fc0ba",
+  "mode": "real",
+  "tag": "s14",
+  "status": "infra_error",
+  "stop_reason": "llm_call_error",
+  "reader_requested": "baidu/ernie-5.5-flash-preview:free",
+  "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "replay_only": true,
+  "real_calls": 0,
+  "n": 0,
+  "served_models": [],
+  "wall_s": 0.1,
+  "sessions": [
+    {
+      "git_sha": "c7cf157510f35950a96bfba2f60debc98ea9d76f",
+      "ts": "20261210_230905",
+      "start": "2026-12-10T23:09:05.807237+00:00",
+      "stop_reason": "llm_call_error",
+      "wall_s": 0.1
+    }
+  ],
+  "pack_run": "/agent/repos/support-agent/results/lme/S15-PACK-NOCTX__union61_noctx/20261210_230435",
+  "git_sha": "c7cf157510f35950a96bfba2f60debc98ea9d76f",
+  "cache_hits": 0,
+  "ts": "20261210_230905"
+}

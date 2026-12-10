@@ -59,3 +59,4 @@
 {"ts": "2026-12-10T23:08:56.020746+00:00", "arm": "S14-NEM-CURb1", "qid": "gpt4_9a159967", "attempts": 1, "attempts_429": 0, "usable": 1}
 {"ts": "2026-12-10T23:08:59.962460+00:00", "arm": "S14-NEM-CURb1", "qid": "gpt4_a56e767c", "attempts": 1, "attempts_429": 0, "usable": 1}
 {"ts": "2026-12-10T23:09:03.927115+00:00", "arm": "S14-NEM-CURb1", "qid": "gpt4_fe651585_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-10T23:09:05.957254+00:00", "arm": "S14-ERN-CURb1", "qid": "0100672e", "attempts": 1, "attempts_429": 0, "usable": 0}
