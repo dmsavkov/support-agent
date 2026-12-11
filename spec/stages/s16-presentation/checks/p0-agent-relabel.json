@@ -1,18 +1,25 @@
 {
   "G0": {
-    "run": "/agent/repos/support-agent/results/lme/S14-G0-NEM__union61_g0_full30__rep1/20261204_000606",
-    "counts": {
+    "sources": [
+      "/agent/repos/support-agent/results/lme/S14-G0-NEM__union61_g0_full30__rep1/20261204_000606"
+    ],
+    "n": 30,
+    "harness_counts": {
       "correct": 7,
-      "never_opened_gold": 11,
-      "opened_cited_still_wrong": 9,
+      "evidence_not_opened": 23
+    },
+    "presentation_counts": {
+      "correct": 7,
+      "never_opened_gold": 10,
+      "opened_cited_still_wrong": 10,
       "opened_not_cited": 3
     },
-    "n": 30,
     "detail": [
       {
         "qid": "3d86fd0a",
         "correct": true,
-        "bucket": "correct",
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
         "opened": [
           "s121"
         ],
@@ -26,7 +33,8 @@
       {
         "qid": "c8c3f81d",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s034",
           "s071",
@@ -42,7 +50,8 @@
       {
         "qid": "c5e8278d",
         "correct": true,
-        "bucket": "correct",
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
         "opened": [
           "s013"
         ],
@@ -56,7 +65,8 @@
       {
         "qid": "70b3e69b",
         "correct": true,
-        "bucket": "correct",
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
         "opened": [
           "s077",
           "s079",
@@ -74,7 +84,8 @@
       {
         "qid": "4c36ccef",
         "correct": true,
-        "bucket": "correct",
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
         "opened": [
           "s001",
           "s072",
@@ -92,7 +103,8 @@
       {
         "qid": "8aef76bc",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s009",
           "s029",
@@ -108,7 +120,8 @@
       {
         "qid": "a89d7624",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s054",
           "s105",
@@ -123,12 +136,15 @@
           "s226",
           "s240"
         ],
-        "gold": []
+        "gold": [
+          "s344"
+        ]
       },
       {
         "qid": "06878be2",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s108",
           "s164",
@@ -143,12 +159,15 @@
           "s223",
           "s278"
         ],
-        "gold": []
+        "gold": [
+          "s410"
+        ]
       },
       {
         "qid": "6456829e",
         "correct": false,
-        "bucket": "opened_cited_still_wrong",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s022",
           "s093",
@@ -169,7 +188,8 @@
       {
         "qid": "0a995998",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s010",
           "s045",
@@ -193,7 +213,8 @@
       {
         "qid": "67e0d0f2",
         "correct": false,
-        "bucket": "opened_not_cited",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_not_cited",
         "opened": [
           "s095",
           "s110",
@@ -210,7 +231,8 @@
       {
         "qid": "77eafa52",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s003",
           "s099",
@@ -227,7 +249,8 @@
       {
         "qid": "2788b940",
         "correct": false,
-        "bucket": "opened_cited_still_wrong",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s016",
           "s028",
@@ -240,14 +263,17 @@
           "s028"
         ],
         "gold": [
+          "s016",
           "s028",
-          "s067"
+          "s067",
+          "s474"
         ]
       },
       {
         "qid": "720133ac",
         "correct": false,
-        "bucket": "opened_cited_still_wrong",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s058",
           "s070",
@@ -268,7 +294,8 @@
       {
         "qid": "bb7c3b45",
         "correct": true,
-        "bucket": "correct",
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
         "opened": [
           "s017",
           "s063",
@@ -288,7 +315,8 @@
       {
         "qid": "129d1232",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s114",
           "s119",
@@ -299,12 +327,15 @@
         "cited": [
           "s149"
         ],
-        "gold": []
+        "gold": [
+          "s339"
+        ]
       },
       {
         "qid": "26bdc477",
         "correct": false,
-        "bucket": "opened_cited_still_wrong",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s039",
           "s047",
@@ -323,7 +354,8 @@
       {
         "qid": "07741c45",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s005",
           "s044",
@@ -339,13 +371,15 @@
           "s197"
         ],
         "gold": [
+          "s286",
           "s448"
         ]
       },
       {
         "qid": "ba61f0b9",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s068",
           "s071",
@@ -357,13 +391,15 @@
           "s282"
         ],
         "gold": [
+          "s282",
           "s443"
         ]
       },
       {
         "qid": "22d2cb42",
         "correct": false,
-        "bucket": "opened_cited_still_wrong",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s001",
           "s021",
@@ -382,7 +418,8 @@
       {
         "qid": "eace081b",
         "correct": false,
-        "bucket": "opened_cited_still_wrong",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s017",
           "s032",
@@ -405,7 +442,8 @@
       {
         "qid": "ce6d2d27",
         "correct": false,
-        "bucket": "opened_not_cited",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_not_cited",
         "opened": [
           "s004",
           "s028",
@@ -422,7 +460,8 @@
       {
         "qid": "71315a70",
         "correct": false,
-        "bucket": "opened_not_cited",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_not_cited",
         "opened": [
           "s012",
           "s068",
@@ -439,7 +478,8 @@
       {
         "qid": "4b24c848",
         "correct": false,
-        "bucket": "opened_cited_still_wrong",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s017",
           "s051",
@@ -458,7 +498,8 @@
       {
         "qid": "370a8ff4",
         "correct": false,
-        "bucket": "opened_cited_still_wrong",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s043",
           "s091",
@@ -477,7 +518,8 @@
       {
         "qid": "gpt4_7de946e7",
         "correct": false,
-        "bucket": "opened_cited_still_wrong",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s005",
           "s048",
@@ -497,7 +539,8 @@
       {
         "qid": "gpt4_98f46fc6",
         "correct": true,
-        "bucket": "correct",
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
         "opened": [
           "s005",
           "s095",
@@ -517,7 +560,8 @@
       {
         "qid": "gpt4_65aabe59",
         "correct": true,
-        "bucket": "correct",
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
         "opened": [
           "s042",
           "s043",
@@ -536,7 +580,8 @@
       {
         "qid": "gpt4_1e4a8aeb",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s011",
           "s066",
@@ -558,7 +603,8 @@
       {
         "qid": "71017276",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s111",
           "s119",
@@ -573,22 +619,31 @@
           "s441"
         ]
       }
-    ]
+    ],
+    "pack": "/agent/repos/support-agent/results/lme/S14-PACK-A75-M__union61/20261201_094519"
   },
   "G3": {
-    "run": "/agent/repos/support-agent/results/lme/S14-G3-NEM__union61_g3_full30__rep1/20261205_005136",
-    "counts": {
-      "correct": 7,
-      "never_opened_gold": 8,
-      "opened_not_cited": 3,
-      "opened_cited_still_wrong": 6
+    "sources": [
+      "/agent/repos/support-agent/results/lme/S14-G3-NEM__union61_g3_full30__rep1/20261205_005136",
+      "/agent/repos/support-agent/results/lme/S14-G3-NEM__union61_g3_full30_tail__rep1/20261205_012024"
+    ],
+    "n": 30,
+    "harness_counts": {
+      "correct": 9,
+      "evidence_not_opened": 21
     },
-    "n": 24,
+    "presentation_counts": {
+      "correct": 9,
+      "never_opened_gold": 8,
+      "opened_not_cited": 4,
+      "opened_cited_still_wrong": 9
+    },
     "detail": [
       {
         "qid": "3d86fd0a",
         "correct": true,
-        "bucket": "correct",
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
         "opened": [
           "s121"
         ],
@@ -602,7 +657,8 @@
       {
         "qid": "c8c3f81d",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s034",
           "s071",
@@ -625,7 +681,8 @@
       {
         "qid": "c5e8278d",
         "correct": true,
-        "bucket": "correct",
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
         "opened": [
           "s013"
         ],
@@ -639,7 +696,8 @@
       {
         "qid": "70b3e69b",
         "correct": true,
-        "bucket": "correct",
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
         "opened": [
           "s077",
           "s315",
@@ -656,7 +714,8 @@
       {
         "qid": "4c36ccef",
         "correct": true,
-        "bucket": "correct",
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
         "opened": [
           "s001",
           "s002",
@@ -674,7 +733,8 @@
       {
         "qid": "8aef76bc",
         "correct": true,
-        "bucket": "correct",
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
         "opened": [
           "s009",
           "s399"
@@ -689,7 +749,8 @@
       {
         "qid": "a89d7624",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s054",
           "s105",
@@ -698,12 +759,15 @@
           "s240"
         ],
         "cited": [],
-        "gold": []
+        "gold": [
+          "s344"
+        ]
       },
       {
         "qid": "06878be2",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s108",
           "s164",
@@ -712,12 +776,15 @@
           "s278"
         ],
         "cited": [],
-        "gold": []
+        "gold": [
+          "s410"
+        ]
       },
       {
         "qid": "6456829e",
         "correct": false,
-        "bucket": "opened_not_cited",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_not_cited",
         "opened": [
           "s022",
           "s093",
@@ -734,7 +801,8 @@
       {
         "qid": "0a995998",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s010",
           "s045",
@@ -758,7 +826,8 @@
       {
         "qid": "67e0d0f2",
         "correct": false,
-        "bucket": "opened_cited_still_wrong",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s095",
           "s110",
@@ -779,7 +848,8 @@
       {
         "qid": "77eafa52",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s003",
           "s099",
@@ -796,7 +866,8 @@
       {
         "qid": "2788b940",
         "correct": false,
-        "bucket": "opened_cited_still_wrong",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s016",
           "s028",
@@ -808,14 +879,17 @@
           "s028"
         ],
         "gold": [
+          "s016",
           "s028",
-          "s067"
+          "s067",
+          "s474"
         ]
       },
       {
         "qid": "720133ac",
         "correct": true,
-        "bucket": "correct",
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
         "opened": [
           "s058",
           "s205",
@@ -834,7 +908,8 @@
       {
         "qid": "bb7c3b45",
         "correct": true,
-        "bucket": "correct",
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
         "opened": [
           "s017",
           "s063",
@@ -854,7 +929,8 @@
       {
         "qid": "129d1232",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s114",
           "s119",
@@ -865,12 +941,15 @@
         "cited": [
           "s149"
         ],
-        "gold": []
+        "gold": [
+          "s339"
+        ]
       },
       {
         "qid": "26bdc477",
         "correct": false,
-        "bucket": "opened_cited_still_wrong",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s039",
           "s110",
@@ -887,7 +966,8 @@
       {
         "qid": "07741c45",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
         "opened": [
           "s005",
           "s044",
@@ -903,13 +983,15 @@
           "s197"
         ],
         "gold": [
+          "s286",
           "s448"
         ]
       },
       {
         "qid": "ba61f0b9",
         "correct": false,
-        "bucket": "never_opened_gold",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s068",
           "s071",
@@ -921,13 +1003,15 @@
           "s282"
         ],
         "gold": [
+          "s282",
           "s443"
         ]
       },
       {
         "qid": "22d2cb42",
         "correct": false,
-        "bucket": "opened_cited_still_wrong",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s001",
           "s021",
@@ -946,7 +1030,8 @@
       {
         "qid": "eace081b",
         "correct": false,
-        "bucket": "opened_cited_still_wrong",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s017",
           "s032",
@@ -966,7 +1051,8 @@
       {
         "qid": "ce6d2d27",
         "correct": false,
-        "bucket": "opened_not_cited",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_not_cited",
         "opened": [
           "s004",
           "s028",
@@ -985,7 +1071,8 @@
       {
         "qid": "71315a70",
         "correct": false,
-        "bucket": "opened_not_cited",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_not_cited",
         "opened": [
           "s012",
           "s068",
@@ -1002,7 +1089,8 @@
       {
         "qid": "4b24c848",
         "correct": false,
-        "bucket": "opened_cited_still_wrong",
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
         "opened": [
           "s017",
           "s051",
@@ -1017,7 +1105,132 @@
           "s017",
           "s318"
         ]
+      },
+      {
+        "qid": "370a8ff4",
+        "correct": false,
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s043",
+          "s091",
+          "s150",
+          "s210",
+          "s219"
+        ],
+        "cited": [
+          "s043",
+          "s091",
+          "s150"
+        ],
+        "gold": [
+          "s150",
+          "s375"
+        ]
+      },
+      {
+        "qid": "gpt4_7de946e7",
+        "correct": false,
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s005",
+          "s048",
+          "s141",
+          "s170",
+          "s223"
+        ],
+        "cited": [
+          "s005",
+          "s048"
+        ],
+        "gold": [
+          "s005",
+          "s048"
+        ]
+      },
+      {
+        "qid": "gpt4_98f46fc6",
+        "correct": true,
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
+        "opened": [
+          "s005",
+          "s095",
+          "s215",
+          "s305",
+          "s359"
+        ],
+        "cited": [
+          "s215",
+          "s386"
+        ],
+        "gold": [
+          "s215",
+          "s366"
+        ]
+      },
+      {
+        "qid": "gpt4_65aabe59",
+        "correct": false,
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "opened_not_cited",
+        "opened": [
+          "s042",
+          "s043",
+          "s099",
+          "s126",
+          "s228"
+        ],
+        "cited": [
+          "s042",
+          "s043",
+          "s099"
+        ],
+        "gold": [
+          "s228",
+          "s334"
+        ]
+      },
+      {
+        "qid": "gpt4_1e4a8aeb",
+        "correct": false,
+        "harness_bucket": "evidence_not_opened",
+        "presentation_bucket": "never_opened_gold",
+        "opened": [
+          "s011",
+          "s066",
+          "s079",
+          "s130",
+          "s132"
+        ],
+        "cited": [
+          "s011",
+          "s132"
+        ],
+        "gold": [
+          "s358"
+        ]
+      },
+      {
+        "qid": "71017276",
+        "correct": true,
+        "harness_bucket": "correct",
+        "presentation_bucket": "correct",
+        "opened": [
+          "s042",
+          "s127",
+          "s290",
+          "s441"
+        ],
+        "cited": [
+          "s441"
+        ],
+        "gold": [
+          "s441"
+        ]
       }
-    ]
+    ],
+    "pack": "/agent/repos/support-agent/results/lme/S14-PACK-A75-M__union61/20261201_094519"
   }
 }

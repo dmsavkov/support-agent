@@ -280,81 +280,107 @@ def fresh_exposure() -> list[dict]:
 # ---------- C. agent relabel ----------
 
 
+def _load_agent_preds(run_glob: str) -> tuple[list[dict], list[str]]:
+    runs = [p for p in RESULTS.glob(run_glob) if p.is_dir()]
+    if not runs:
+        return [], []
+    sess = latest_session(runs[0])
+    if not sess or not (sess / "predictions.jsonl").exists():
+        return [], []
+    preds = [
+        json.loads(l) for l in (sess / "predictions.jsonl").read_text().splitlines() if l.strip()
+    ]
+    return preds, [str(sess)]
+
+
 def agent_relabel() -> dict:
-    out = {}
-    for label, pattern in [
-        ("G0", "S14-G0-NEM__union61_g0_full30__rep1"),
-        ("G3", "S14-G3-NEM__union61_g3_full30__rep1"),
-    ]:
-        runs = [p for p in RESULTS.glob(pattern) if p.is_dir()]
-        if not runs:
-            # fallback any full30
-            runs = [p for p in RESULTS.glob(f"S14-{label}-NEM__*full30*") if p.is_dir()]
-        if not runs:
-            out[label] = {"error": "run not found"}
-            continue
-        sess = latest_session(runs[0])
-        preds = [
-            json.loads(l)
-            for l in (sess / "predictions.jsonl").read_text().splitlines()
-            if l.strip()
-        ]
-        # gold remapped ids: from opened∩evidence on correct, or pack
-        # Use evidence_session_ids from gold via pack if needed — predictions may store gold opens
-        buckets = Counter()
+    """Rebuild failure buckets: harness native + presentation (opened/cited/wrong).
+
+    G3 full30 was incomplete (24); merge `..._full30_tail` (6) for n=30.
+    Gold remapped ids come from the A75 pack used by G0/G3 (not A72).
+    """
+    pack = latest_session(RESULTS / "S14-PACK-A75-M__union61")
+    pack_preds = {}
+    if pack and (pack / "predictions.jsonl").exists():
+        for line in (pack / "predictions.jsonl").read_text().splitlines():
+            if line.strip():
+                pk = json.loads(line)
+                pack_preds[pk["question_id"]] = pk
+
+    def gold_rems(qid: str) -> set[str]:
+        pk = pack_preds.get(qid)
+        if not pk:
+            return set()
+        orig = pk.get("evidence_ids") or []
+        remap = pk.get("reader_context_ids_remapped") or []
+        ctx = pk.get("reader_context_ids") or []
+        out = set()
+        for o in orig:
+            if o in ctx:
+                out.add(remap[ctx.index(o)])
+        return out
+
+    def relabel_preds(preds: list[dict], sources: list[str]) -> dict:
+        harness = Counter()
+        present = Counter()
         detail = []
         for pr in preds:
             qid = pr["question_id"]
             opened = set(pr.get("opened") or [])
             cited = set(pr.get("evidence_session_ids") or [])
             correct = bool(pr.get("correct"))
-            # gold sessions: from steps that should have been opened — use pack gold remapped
-            # Heuristic: gold = evidence on correct answers OR intersection with known gold from pack
-            gold = set()
-            # Prefer explicit gold field
-            if pr.get("gold_session_ids"):
-                gold = set(pr["gold_session_ids"])
-            else:
-                # recover from A72 pack remapped evidence
-                pack = latest_session(RESULTS / "S14-PACK-A72-M__union61")
-                if pack:
-                    for line in (pack / "predictions.jsonl").read_text().splitlines():
-                        pk = json.loads(line)
-                        if pk["question_id"] == qid:
-                            # map evidence original -> remapped by zip
-                            orig = pk.get("evidence_ids") or []
-                            remap = pk.get("reader_context_ids_remapped") or []
-                            ctx = pk.get("reader_context_ids") or []
-                            for o in orig:
-                                if o in ctx:
-                                    gold.add(remap[ctx.index(o)])
-                            break
-            if not gold and cited:
-                # last resort: treat cited as candidate only when correct
-                gold = set(cited) if correct else set()
-
+            gold = gold_rems(qid)
+            h_bucket = pr.get("bucket") or "unknown"
+            harness[h_bucket] += 1
             opened_gold = bool(gold & opened)
             cited_gold = bool(gold & cited)
             if correct:
-                bucket = "correct"
+                p_bucket = "correct"
+            elif not gold:
+                p_bucket = "gold_unresolved"
             elif not opened_gold:
-                bucket = "never_opened_gold"
+                p_bucket = "never_opened_gold"
             elif opened_gold and not cited_gold:
-                bucket = "opened_not_cited"
+                p_bucket = "opened_not_cited"
             else:
-                bucket = "opened_cited_still_wrong"
-            buckets[bucket] += 1
+                p_bucket = "opened_cited_still_wrong"
+            present[p_bucket] += 1
             detail.append(
                 {
                     "qid": qid,
                     "correct": correct,
-                    "bucket": bucket,
+                    "harness_bucket": h_bucket,
+                    "presentation_bucket": p_bucket,
                     "opened": sorted(opened),
                     "cited": sorted(cited),
                     "gold": sorted(gold),
                 }
             )
-        out[label] = {"run": str(sess), "counts": dict(buckets), "n": len(preds), "detail": detail}
+        return {
+            "sources": sources,
+            "n": len(preds),
+            "harness_counts": dict(harness),
+            "presentation_counts": dict(present),
+            "detail": detail,
+            "pack": str(pack) if pack else None,
+        }
+
+    out = {}
+    g0, g0s = _load_agent_preds("S14-G0-NEM__union61_g0_full30__rep1")
+    out["G0"] = relabel_preds(g0, g0s) if g0 else {"error": "run not found"}
+
+    g3a, s3a = _load_agent_preds("S14-G3-NEM__union61_g3_full30__rep1")
+    g3b, s3b = _load_agent_preds("S14-G3-NEM__union61_g3_full30_tail__rep1")
+    # merge by qid (tail has no overlap)
+    by_qid = {p["question_id"]: p for p in g3a}
+    for p in g3b:
+        by_qid[p["question_id"]] = p
+    merged = list(by_qid.values())
+    out["G3"] = (
+        relabel_preds(merged, s3a + s3b)
+        if merged
+        else {"error": "run not found"}
+    )
     return out
 
 
@@ -585,21 +611,47 @@ def main() -> None:
     lines = [
         "# Phase 0 — G0/G3 failure relabel",
         "",
-        "Buckets from steps/opened/cited vs gold remapped ids:",
+        "Gold remapped ids from **A75** pack (the pack G0/G3 used). "
+        "G3 = `full30` (24) ∪ `full30_tail` (6) = 30.",
         "",
-        "| run | n | correct | never_opened_gold | opened_not_cited | opened_cited_still_wrong |",
-        "|-----|--:|--------:|------------------:|-----------------:|-------------------------:|",
+        "## Harness buckets (`lme/s14_agent.classify`)",
+        "",
+        "| run | n | correct | evidence_not_opened | found_but_wrong | stopped_too_early | other |",
+        "|-----|--:|--------:|--------------------:|----------------:|------------------:|------:|",
     ]
     for label, block in ag.items():
         if block.get("error"):
-            lines.append(f"| {label} | — | ERROR: {block['error']} | | | |")
+            lines.append(f"| {label} | — | ERROR: {block['error']} | | | | |")
             continue
-        c = block["counts"]
+        c = block["harness_counts"]
+        other = sum(v for k, v in c.items() if k not in ("correct", "evidence_not_opened", "found_but_wrong", "stopped_too_early"))
+        lines.append(
+            f"| {label} | {block['n']} | {c.get('correct',0)} | {c.get('evidence_not_opened',0)} | "
+            f"{c.get('found_but_wrong',0)} | {c.get('stopped_too_early',0)} | {other} |"
+        )
+    lines += [
+        "",
+        "## Presentation buckets (opened / cited / wrong)",
+        "",
+        "| run | n | correct | never_opened_gold | opened_not_cited | opened_cited_still_wrong | gold_unresolved |",
+        "|-----|--:|--------:|------------------:|-----------------:|-------------------------:|----------------:|",
+    ]
+    for label, block in ag.items():
+        if block.get("error"):
+            continue
+        c = block["presentation_counts"]
         lines.append(
             f"| {label} | {block['n']} | {c.get('correct',0)} | {c.get('never_opened_gold',0)} | "
-            f"{c.get('opened_not_cited',0)} | {c.get('opened_cited_still_wrong',0)} |"
+            f"{c.get('opened_not_cited',0)} | {c.get('opened_cited_still_wrong',0)} | {c.get('gold_unresolved',0)} |"
         )
-    lines += ["", "JSON: `p0-agent-relabel.json`.", ""]
+    lines += [
+        "",
+        "Harness `evidence_not_opened` ≈ presentation `never_opened_gold`. "
+        "`found_but_wrong` would map to opened(+cited) still wrong; count was **0** in these logs.",
+        "",
+        "JSON: `p0-agent-relabel.json`.",
+        "",
+    ]
     (OUT / "p0-agent-relabel.md").write_text("\n".join(lines), encoding="utf-8")
 
     print("cost scope…")
