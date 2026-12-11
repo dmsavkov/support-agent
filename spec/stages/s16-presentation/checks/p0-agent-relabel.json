@@ -1,0 +1,1023 @@
+{
+  "G0": {
+    "run": "/agent/repos/support-agent/results/lme/S14-G0-NEM__union61_g0_full30__rep1/20261204_000606",
+    "counts": {
+      "correct": 7,
+      "never_opened_gold": 11,
+      "opened_cited_still_wrong": 9,
+      "opened_not_cited": 3
+    },
+    "n": 30,
+    "detail": [
+      {
+        "qid": "3d86fd0a",
+        "correct": true,
+        "bucket": "correct",
+        "opened": [
+          "s121"
+        ],
+        "cited": [
+          "s121"
+        ],
+        "gold": [
+          "s121"
+        ]
+      },
+      {
+        "qid": "c8c3f81d",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s034",
+          "s071",
+          "s270",
+          "s274",
+          "s298"
+        ],
+        "cited": [],
+        "gold": [
+          "s444"
+        ]
+      },
+      {
+        "qid": "c5e8278d",
+        "correct": true,
+        "bucket": "correct",
+        "opened": [
+          "s013"
+        ],
+        "cited": [
+          "s013"
+        ],
+        "gold": [
+          "s013"
+        ]
+      },
+      {
+        "qid": "70b3e69b",
+        "correct": true,
+        "bucket": "correct",
+        "opened": [
+          "s077",
+          "s079",
+          "s111",
+          "s112",
+          "s266"
+        ],
+        "cited": [
+          "s077"
+        ],
+        "gold": [
+          "s077"
+        ]
+      },
+      {
+        "qid": "4c36ccef",
+        "correct": true,
+        "bucket": "correct",
+        "opened": [
+          "s001",
+          "s072",
+          "s093",
+          "s164",
+          "s191"
+        ],
+        "cited": [
+          "s093"
+        ],
+        "gold": [
+          "s093"
+        ]
+      },
+      {
+        "qid": "8aef76bc",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s009",
+          "s029",
+          "s173",
+          "s213",
+          "s231"
+        ],
+        "cited": [],
+        "gold": [
+          "s399"
+        ]
+      },
+      {
+        "qid": "a89d7624",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s054",
+          "s105",
+          "s171",
+          "s226",
+          "s240"
+        ],
+        "cited": [
+          "s054",
+          "s105",
+          "s171",
+          "s226",
+          "s240"
+        ],
+        "gold": []
+      },
+      {
+        "qid": "06878be2",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s108",
+          "s164",
+          "s170",
+          "s223",
+          "s278"
+        ],
+        "cited": [
+          "s108",
+          "s164",
+          "s170",
+          "s223",
+          "s278"
+        ],
+        "gold": []
+      },
+      {
+        "qid": "6456829e",
+        "correct": false,
+        "bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s022",
+          "s093",
+          "s137",
+          "s142",
+          "s205"
+        ],
+        "cited": [
+          "s022",
+          "s093",
+          "s137"
+        ],
+        "gold": [
+          "s137",
+          "s375"
+        ]
+      },
+      {
+        "qid": "0a995998",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s010",
+          "s045",
+          "s100",
+          "s159",
+          "s168"
+        ],
+        "cited": [
+          "s010",
+          "s045",
+          "s100",
+          "s159",
+          "s168"
+        ],
+        "gold": [
+          "s287",
+          "s294",
+          "s392"
+        ]
+      },
+      {
+        "qid": "67e0d0f2",
+        "correct": false,
+        "bucket": "opened_not_cited",
+        "opened": [
+          "s095",
+          "s110",
+          "s130",
+          "s182",
+          "s243"
+        ],
+        "cited": [],
+        "gold": [
+          "s095",
+          "s182"
+        ]
+      },
+      {
+        "qid": "77eafa52",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s003",
+          "s099",
+          "s103",
+          "s179",
+          "s181"
+        ],
+        "cited": [],
+        "gold": [
+          "s242",
+          "s287"
+        ]
+      },
+      {
+        "qid": "2788b940",
+        "correct": false,
+        "bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s016",
+          "s028",
+          "s055",
+          "s062",
+          "s067"
+        ],
+        "cited": [
+          "s016",
+          "s028"
+        ],
+        "gold": [
+          "s028",
+          "s067"
+        ]
+      },
+      {
+        "qid": "720133ac",
+        "correct": false,
+        "bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s058",
+          "s070",
+          "s205",
+          "s249",
+          "s251"
+        ],
+        "cited": [
+          "s058",
+          "s070",
+          "s205"
+        ],
+        "gold": [
+          "s205",
+          "s453"
+        ]
+      },
+      {
+        "qid": "bb7c3b45",
+        "correct": true,
+        "bucket": "correct",
+        "opened": [
+          "s017",
+          "s063",
+          "s066",
+          "s121",
+          "s179"
+        ],
+        "cited": [
+          "s017",
+          "s066"
+        ],
+        "gold": [
+          "s017",
+          "s066"
+        ]
+      },
+      {
+        "qid": "129d1232",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s114",
+          "s119",
+          "s149",
+          "s154",
+          "s281"
+        ],
+        "cited": [
+          "s149"
+        ],
+        "gold": []
+      },
+      {
+        "qid": "26bdc477",
+        "correct": false,
+        "bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s039",
+          "s047",
+          "s072",
+          "s110",
+          "s183"
+        ],
+        "cited": [
+          "s039"
+        ],
+        "gold": [
+          "s039",
+          "s478"
+        ]
+      },
+      {
+        "qid": "07741c45",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s005",
+          "s044",
+          "s143",
+          "s158",
+          "s197"
+        ],
+        "cited": [
+          "s005",
+          "s044",
+          "s143",
+          "s158",
+          "s197"
+        ],
+        "gold": [
+          "s448"
+        ]
+      },
+      {
+        "qid": "ba61f0b9",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s068",
+          "s071",
+          "s142",
+          "s163",
+          "s282"
+        ],
+        "cited": [
+          "s282"
+        ],
+        "gold": [
+          "s443"
+        ]
+      },
+      {
+        "qid": "22d2cb42",
+        "correct": false,
+        "bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s001",
+          "s021",
+          "s061",
+          "s065",
+          "s237"
+        ],
+        "cited": [
+          "s061"
+        ],
+        "gold": [
+          "s061",
+          "s403"
+        ]
+      },
+      {
+        "qid": "eace081b",
+        "correct": false,
+        "bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s017",
+          "s032",
+          "s132",
+          "s241",
+          "s326"
+        ],
+        "cited": [
+          "s017",
+          "s032",
+          "s132",
+          "s241",
+          "s326"
+        ],
+        "gold": [
+          "s017",
+          "s343"
+        ]
+      },
+      {
+        "qid": "ce6d2d27",
+        "correct": false,
+        "bucket": "opened_not_cited",
+        "opened": [
+          "s004",
+          "s028",
+          "s070",
+          "s144",
+          "s156"
+        ],
+        "cited": [],
+        "gold": [
+          "s028",
+          "s312"
+        ]
+      },
+      {
+        "qid": "71315a70",
+        "correct": false,
+        "bucket": "opened_not_cited",
+        "opened": [
+          "s012",
+          "s068",
+          "s085",
+          "s210",
+          "s278"
+        ],
+        "cited": [],
+        "gold": [
+          "s085",
+          "s384"
+        ]
+      },
+      {
+        "qid": "4b24c848",
+        "correct": false,
+        "bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s017",
+          "s051",
+          "s149",
+          "s189",
+          "s227"
+        ],
+        "cited": [
+          "s017"
+        ],
+        "gold": [
+          "s017",
+          "s318"
+        ]
+      },
+      {
+        "qid": "370a8ff4",
+        "correct": false,
+        "bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s043",
+          "s091",
+          "s150",
+          "s210",
+          "s219"
+        ],
+        "cited": [
+          "s150"
+        ],
+        "gold": [
+          "s150",
+          "s375"
+        ]
+      },
+      {
+        "qid": "gpt4_7de946e7",
+        "correct": false,
+        "bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s005",
+          "s048",
+          "s141",
+          "s170",
+          "s223"
+        ],
+        "cited": [
+          "s005",
+          "s048"
+        ],
+        "gold": [
+          "s005",
+          "s048"
+        ]
+      },
+      {
+        "qid": "gpt4_98f46fc6",
+        "correct": true,
+        "bucket": "correct",
+        "opened": [
+          "s005",
+          "s095",
+          "s215",
+          "s305",
+          "s359"
+        ],
+        "cited": [
+          "s215",
+          "s386"
+        ],
+        "gold": [
+          "s215",
+          "s366"
+        ]
+      },
+      {
+        "qid": "gpt4_65aabe59",
+        "correct": true,
+        "bucket": "correct",
+        "opened": [
+          "s042",
+          "s043",
+          "s099",
+          "s126",
+          "s228"
+        ],
+        "cited": [
+          "s228"
+        ],
+        "gold": [
+          "s228",
+          "s334"
+        ]
+      },
+      {
+        "qid": "gpt4_1e4a8aeb",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s011",
+          "s066",
+          "s079",
+          "s130",
+          "s132"
+        ],
+        "cited": [
+          "s011",
+          "s066",
+          "s079",
+          "s130",
+          "s132"
+        ],
+        "gold": [
+          "s358"
+        ]
+      },
+      {
+        "qid": "71017276",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s111",
+          "s119",
+          "s127",
+          "s290",
+          "s424"
+        ],
+        "cited": [
+          "s111"
+        ],
+        "gold": [
+          "s441"
+        ]
+      }
+    ]
+  },
+  "G3": {
+    "run": "/agent/repos/support-agent/results/lme/S14-G3-NEM__union61_g3_full30__rep1/20261205_005136",
+    "counts": {
+      "correct": 7,
+      "never_opened_gold": 8,
+      "opened_not_cited": 3,
+      "opened_cited_still_wrong": 6
+    },
+    "n": 24,
+    "detail": [
+      {
+        "qid": "3d86fd0a",
+        "correct": true,
+        "bucket": "correct",
+        "opened": [
+          "s121"
+        ],
+        "cited": [
+          "s121"
+        ],
+        "gold": [
+          "s121"
+        ]
+      },
+      {
+        "qid": "c8c3f81d",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s034",
+          "s071",
+          "s270",
+          "s274",
+          "s298"
+        ],
+        "cited": [
+          "s034",
+          "s071",
+          "s270",
+          "s274",
+          "s298",
+          "s331"
+        ],
+        "gold": [
+          "s444"
+        ]
+      },
+      {
+        "qid": "c5e8278d",
+        "correct": true,
+        "bucket": "correct",
+        "opened": [
+          "s013"
+        ],
+        "cited": [
+          "s013"
+        ],
+        "gold": [
+          "s013"
+        ]
+      },
+      {
+        "qid": "70b3e69b",
+        "correct": true,
+        "bucket": "correct",
+        "opened": [
+          "s077",
+          "s315",
+          "s365",
+          "s371"
+        ],
+        "cited": [
+          "s077"
+        ],
+        "gold": [
+          "s077"
+        ]
+      },
+      {
+        "qid": "4c36ccef",
+        "correct": true,
+        "bucket": "correct",
+        "opened": [
+          "s001",
+          "s002",
+          "s072",
+          "s093",
+          "s164"
+        ],
+        "cited": [
+          "s093"
+        ],
+        "gold": [
+          "s093"
+        ]
+      },
+      {
+        "qid": "8aef76bc",
+        "correct": true,
+        "bucket": "correct",
+        "opened": [
+          "s009",
+          "s399"
+        ],
+        "cited": [
+          "s399"
+        ],
+        "gold": [
+          "s399"
+        ]
+      },
+      {
+        "qid": "a89d7624",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s054",
+          "s105",
+          "s171",
+          "s226",
+          "s240"
+        ],
+        "cited": [],
+        "gold": []
+      },
+      {
+        "qid": "06878be2",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s108",
+          "s164",
+          "s170",
+          "s223",
+          "s278"
+        ],
+        "cited": [],
+        "gold": []
+      },
+      {
+        "qid": "6456829e",
+        "correct": false,
+        "bucket": "opened_not_cited",
+        "opened": [
+          "s022",
+          "s093",
+          "s137",
+          "s142",
+          "s205"
+        ],
+        "cited": [],
+        "gold": [
+          "s137",
+          "s375"
+        ]
+      },
+      {
+        "qid": "0a995998",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s010",
+          "s045",
+          "s100",
+          "s159",
+          "s168"
+        ],
+        "cited": [
+          "s010",
+          "s045",
+          "s100",
+          "s159",
+          "s168"
+        ],
+        "gold": [
+          "s287",
+          "s294",
+          "s392"
+        ]
+      },
+      {
+        "qid": "67e0d0f2",
+        "correct": false,
+        "bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s095",
+          "s110",
+          "s130",
+          "s182",
+          "s243"
+        ],
+        "cited": [
+          "s095",
+          "s110",
+          "s130"
+        ],
+        "gold": [
+          "s095",
+          "s182"
+        ]
+      },
+      {
+        "qid": "77eafa52",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s003",
+          "s099",
+          "s103",
+          "s179",
+          "s181"
+        ],
+        "cited": [],
+        "gold": [
+          "s242",
+          "s287"
+        ]
+      },
+      {
+        "qid": "2788b940",
+        "correct": false,
+        "bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s016",
+          "s028",
+          "s055",
+          "s062",
+          "s067"
+        ],
+        "cited": [
+          "s028"
+        ],
+        "gold": [
+          "s028",
+          "s067"
+        ]
+      },
+      {
+        "qid": "720133ac",
+        "correct": true,
+        "bucket": "correct",
+        "opened": [
+          "s058",
+          "s205",
+          "s351",
+          "s453"
+        ],
+        "cited": [
+          "s205",
+          "s453"
+        ],
+        "gold": [
+          "s205",
+          "s453"
+        ]
+      },
+      {
+        "qid": "bb7c3b45",
+        "correct": true,
+        "bucket": "correct",
+        "opened": [
+          "s017",
+          "s063",
+          "s066",
+          "s121",
+          "s179"
+        ],
+        "cited": [
+          "s017",
+          "s066"
+        ],
+        "gold": [
+          "s017",
+          "s066"
+        ]
+      },
+      {
+        "qid": "129d1232",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s114",
+          "s119",
+          "s149",
+          "s154",
+          "s281"
+        ],
+        "cited": [
+          "s149"
+        ],
+        "gold": []
+      },
+      {
+        "qid": "26bdc477",
+        "correct": false,
+        "bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s039",
+          "s110",
+          "s183"
+        ],
+        "cited": [
+          "s039"
+        ],
+        "gold": [
+          "s039",
+          "s478"
+        ]
+      },
+      {
+        "qid": "07741c45",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s005",
+          "s044",
+          "s143",
+          "s158",
+          "s197"
+        ],
+        "cited": [
+          "s005",
+          "s044",
+          "s143",
+          "s158",
+          "s197"
+        ],
+        "gold": [
+          "s448"
+        ]
+      },
+      {
+        "qid": "ba61f0b9",
+        "correct": false,
+        "bucket": "never_opened_gold",
+        "opened": [
+          "s068",
+          "s071",
+          "s142",
+          "s163",
+          "s282"
+        ],
+        "cited": [
+          "s282"
+        ],
+        "gold": [
+          "s443"
+        ]
+      },
+      {
+        "qid": "22d2cb42",
+        "correct": false,
+        "bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s001",
+          "s021",
+          "s061",
+          "s065",
+          "s237"
+        ],
+        "cited": [
+          "s061"
+        ],
+        "gold": [
+          "s061",
+          "s403"
+        ]
+      },
+      {
+        "qid": "eace081b",
+        "correct": false,
+        "bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s017",
+          "s032",
+          "s132",
+          "s241",
+          "s326"
+        ],
+        "cited": [
+          "s017",
+          "s326"
+        ],
+        "gold": [
+          "s017",
+          "s343"
+        ]
+      },
+      {
+        "qid": "ce6d2d27",
+        "correct": false,
+        "bucket": "opened_not_cited",
+        "opened": [
+          "s004",
+          "s028",
+          "s070",
+          "s144",
+          "s156"
+        ],
+        "cited": [
+          "s144"
+        ],
+        "gold": [
+          "s028",
+          "s312"
+        ]
+      },
+      {
+        "qid": "71315a70",
+        "correct": false,
+        "bucket": "opened_not_cited",
+        "opened": [
+          "s012",
+          "s068",
+          "s085",
+          "s210",
+          "s278"
+        ],
+        "cited": [],
+        "gold": [
+          "s085",
+          "s384"
+        ]
+      },
+      {
+        "qid": "4b24c848",
+        "correct": false,
+        "bucket": "opened_cited_still_wrong",
+        "opened": [
+          "s017",
+          "s051",
+          "s149",
+          "s189",
+          "s227"
+        ],
+        "cited": [
+          "s017"
+        ],
+        "gold": [
+          "s017",
+          "s318"
+        ]
+      }
+    ]
+  }
+}
