@@ -1,0 +1,14 @@
+{
+  "arch": "S15-PACK-A72-M-gold_fill",
+  "set": "union61_A72_gold_fill",
+  "setting": "m",
+  "mode": "pack-only",
+  "pack_mode": "gold_fill",
+  "real_calls": 0,
+  "llm_calls": 0,
+  "n": 61,
+  "prompts_sha256": "75604758c2b052889049cab8f799ed77362afe4dae645857d2c06f98cb597e1a",
+  "ts": "2026-12-10T23:04:36.160143+00:00",
+  "source_pack": "results/lme/S14-PACK-A72-M__union61/20261201_094458",
+  "source_store": "results/lme/A72__m_union61/20261121_204850"
+}

@@ -1,0 +1,10 @@
+{
+  "arm": "S14-NEM-TEMPb2",
+  "run_id": "S14-NEM-TEMPb2__union61_A72_gold_fill__rep2",
+  "status": "success",
+  "n": 61,
+  "n_correct": 35,
+  "real_calls": 100,
+  "text_source_reasoning_fallback": 0,
+  "fake": false
+}

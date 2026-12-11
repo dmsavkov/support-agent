@@ -1,0 +1,982 @@
+{
+  "check": "s15 Phase A",
+  "calls": 0,
+  "type_mix": {
+    "fresh_v1": {
+      "n": 40,
+      "n_abs": 4,
+      "by_type": {
+        "knowledge-update": 6,
+        "multi-session": 10,
+        "single-session-assistant": 5,
+        "single-session-preference": 3,
+        "single-session-user": 6,
+        "temporal-reasoning": 10
+      }
+    },
+    "fresh_v2": {
+      "n": 70,
+      "n_abs": 5,
+      "by_type": {
+        "knowledge-update": 11,
+        "multi-session": 17,
+        "single-session-assistant": 8,
+        "single-session-preference": 4,
+        "single-session-user": 11,
+        "temporal-reasoning": 19
+      }
+    },
+    "fresh_v2_s": {
+      "n": 35,
+      "n_abs": 2,
+      "by_type": {
+        "knowledge-update": 6,
+        "multi-session": 8,
+        "single-session-assistant": 4,
+        "single-session-preference": 2,
+        "single-session-user": 5,
+        "temporal-reasoning": 10
+      }
+    },
+    "fresh_v2_m": {
+      "n": 35,
+      "n_abs": 3,
+      "by_type": {
+        "knowledge-update": 5,
+        "multi-session": 9,
+        "single-session-assistant": 4,
+        "single-session-preference": 2,
+        "single-session-user": 6,
+        "temporal-reasoning": 9
+      }
+    }
+  },
+  "date_range": {
+    "note": "question_date not in prediction rows; not recovered without bench files"
+  },
+  "gold_coverage_A72": {
+    "fresh_v1": {
+      "ALL": 35,
+      "PARTIAL": 5
+    },
+    "fresh_v2_from_preds": {
+      "fv2_NEM_S72": {
+        "ALL": 29,
+        "PARTIAL": 4,
+        "ABSENT": 2
+      },
+      "fv2_NEM_M72": {
+        "ALL": 23,
+        "PARTIAL": 9,
+        "ABSENT": 3
+      },
+      "fv2_NEM_M75": {
+        "ALL": 24,
+        "PARTIAL": 9,
+        "ABSENT": 2
+      },
+      "fv2_ERN_S72": {
+        "ALL": 29,
+        "PARTIAL": 4,
+        "ABSENT": 2
+      },
+      "fv2_ERN_M72": {
+        "ALL": 23,
+        "PARTIAL": 9,
+        "ABSENT": 3
+      },
+      "fv2_ERN_M75": {
+        "ALL": 24,
+        "PARTIAL": 9,
+        "ABSENT": 2
+      }
+    }
+  },
+  "haystack_proxy_tokens_in": {
+    "fresh_v1": {
+      "median_tokens_in_across_cells": [
+        14352
+      ],
+      "mean_of_medians": 14352
+    },
+    "fresh_v2_S": {
+      "median_tokens_in_across_cells": [
+        14933,
+        14389
+      ],
+      "mean_of_medians": 14661
+    },
+    "fresh_v2_M": {
+      "median_tokens_in_across_cells": [
+        15086,
+        28075,
+        14371,
+        26928
+      ],
+      "mean_of_medians": 21115
+    }
+  },
+  "setup_notes": [
+    "fresh_v1: S-only, n=40; A72-S packs; s13 reader replay (LEGACY_REAL); CUR=S13-CUR-RERUN, TEMP=S13-TEMP; reasoning off.",
+    "fresh_v2: S+M, n=70 (35+35); packs S A72 + M A72 + M A75; s14 replay; NEM+ERN; TEMP=TEMPp6hl1; reasoning off for these cells.",
+    "Judge: both use Ultra free + abs_only on scored paths (s13 replays apply abs rule; s14 likewise).",
+    "Prompt family: CUR=INSTR_DIRECT_V1, TEMP=INSTR_TEMPORAL_NOABS_V1 (same strings across s13/s14)."
+  ],
+  "cells": {
+    "fv1_NEM": {
+      "set": "fresh_v1",
+      "reader": "NEM",
+      "pack": "S_A72",
+      "paired": {
+        "n": 40,
+        "wins": 3,
+        "losses": 2,
+        "net": 1,
+        "p": 1.0
+      },
+      "by_type": {
+        "multi-session": {
+          "n": 10,
+          "wins": 0,
+          "losses": 2,
+          "cur": 9,
+          "temp": 7,
+          "net": -2
+        },
+        "knowledge-update": {
+          "n": 6,
+          "wins": 0,
+          "losses": 0,
+          "cur": 5,
+          "temp": 5,
+          "net": 0
+        },
+        "single-session-user": {
+          "n": 6,
+          "wins": 2,
+          "losses": 0,
+          "cur": 4,
+          "temp": 6,
+          "net": 2
+        },
+        "single-session-assistant": {
+          "n": 5,
+          "wins": 0,
+          "losses": 0,
+          "cur": 5,
+          "temp": 5,
+          "net": 0
+        },
+        "single-session-preference": {
+          "n": 3,
+          "wins": 0,
+          "losses": 0,
+          "cur": 1,
+          "temp": 1,
+          "net": 0
+        },
+        "temporal-reasoning": {
+          "n": 10,
+          "wins": 1,
+          "losses": 0,
+          "cur": 6,
+          "temp": 7,
+          "net": 1
+        }
+      },
+      "cur_setup": {
+        "prompt": null,
+        "reasoning": null,
+        "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": "nvidia/nemotron-3.5-super-vl:free"
+      },
+      "temp_setup": {
+        "prompt": null,
+        "reasoning": null,
+        "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": "nvidia/nemotron-3.5-super-vl:free"
+      },
+      "pack_stats_cur": {
+        "run": "S13-CUR-RERUN__fresh_v1/20261128_105053",
+        "n": 40,
+        "median_sessions": null,
+        "median_tokens_in": 14352,
+        "gold_pack_status": {},
+        "manifest_prompt": null,
+        "manifest_reasoning": null,
+        "manifest_judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "manifest_set": "fresh_v1",
+        "model": "nvidia/nemotron-3.5-super-vl:free"
+      },
+      "pack_stats_temp": {
+        "run": "S13-TEMP__fresh_v1/20261128_105613",
+        "n": 40,
+        "median_sessions": null,
+        "median_tokens_in": 14397,
+        "gold_pack_status": {},
+        "manifest_prompt": null,
+        "manifest_reasoning": null,
+        "manifest_judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "manifest_set": "fresh_v1",
+        "model": "nvidia/nemotron-3.5-super-vl:free"
+      }
+    },
+    "fv2_NEM_S72": {
+      "set": "fresh_v2",
+      "reader": "NEM",
+      "pack": "S_A72",
+      "paired": {
+        "n": 35,
+        "wins": 4,
+        "losses": 1,
+        "net": 3,
+        "p": 0.375
+      },
+      "by_type": {
+        "knowledge-update": {
+          "n": 6,
+          "wins": 0,
+          "losses": 0,
+          "cur": 5,
+          "temp": 5,
+          "net": 0
+        },
+        "temporal-reasoning": {
+          "n": 10,
+          "wins": 3,
+          "losses": 0,
+          "cur": 3,
+          "temp": 6,
+          "net": 3
+        },
+        "single-session-assistant": {
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "cur": 4,
+          "temp": 4,
+          "net": 0
+        },
+        "single-session-preference": {
+          "n": 2,
+          "wins": 0,
+          "losses": 0,
+          "cur": 0,
+          "temp": 0,
+          "net": 0
+        },
+        "single-session-user": {
+          "n": 5,
+          "wins": 0,
+          "losses": 0,
+          "cur": 5,
+          "temp": 5,
+          "net": 0
+        },
+        "multi-session": {
+          "n": 8,
+          "wins": 1,
+          "losses": 1,
+          "cur": 4,
+          "temp": 4,
+          "net": 0
+        }
+      },
+      "cur_setup": {
+        "prompt": "direct",
+        "reasoning": false,
+        "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": null
+      },
+      "temp_setup": {
+        "prompt": "temp_noabs",
+        "reasoning": false,
+        "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": null
+      },
+      "pack_stats_cur": {
+        "run": "S14-NEM-CUR__fresh_v2_s_A72__rep1/20261130_141934",
+        "n": 35,
+        "median_sessions": null,
+        "median_tokens_in": 14933,
+        "gold_pack_status": {
+          "ALL": 29,
+          "PARTIAL": 4,
+          "ABSENT": 2
+        },
+        "manifest_prompt": "direct",
+        "manifest_reasoning": false,
+        "manifest_judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "manifest_set": "fresh_v2_s_A72",
+        "model": null
+      },
+      "pack_stats_temp": {
+        "run": "S14-NEM-TEMPp6hl1__fresh_v2_s_A72_temp__rep1/20261206_002741",
+        "n": 35,
+        "median_sessions": null,
+        "median_tokens_in": 14978,
+        "gold_pack_status": {
+          "ALL": 29,
+          "PARTIAL": 4,
+          "ABSENT": 2
+        },
+        "manifest_prompt": "temp_noabs",
+        "manifest_reasoning": false,
+        "manifest_judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "manifest_set": "fresh_v2_s_A72_temp",
+        "model": null
+      }
+    },
+    "fv2_NEM_M72": {
+      "set": "fresh_v2",
+      "reader": "NEM",
+      "pack": "M_A72",
+      "paired": {
+        "n": 35,
+        "wins": 5,
+        "losses": 1,
+        "net": 4,
+        "p": 0.21875
+      },
+      "by_type": {
+        "single-session-preference": {
+          "n": 2,
+          "wins": 1,
+          "losses": 0,
+          "cur": 0,
+          "temp": 1,
+          "net": 1
+        },
+        "knowledge-update": {
+          "n": 5,
+          "wins": 1,
+          "losses": 0,
+          "cur": 2,
+          "temp": 3,
+          "net": 1
+        },
+        "multi-session": {
+          "n": 9,
+          "wins": 0,
+          "losses": 1,
+          "cur": 2,
+          "temp": 1,
+          "net": -1
+        },
+        "single-session-user": {
+          "n": 6,
+          "wins": 1,
+          "losses": 0,
+          "cur": 4,
+          "temp": 5,
+          "net": 1
+        },
+        "single-session-assistant": {
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "cur": 4,
+          "temp": 4,
+          "net": 0
+        },
+        "temporal-reasoning": {
+          "n": 9,
+          "wins": 2,
+          "losses": 0,
+          "cur": 3,
+          "temp": 5,
+          "net": 2
+        }
+      },
+      "cur_setup": {
+        "prompt": "direct",
+        "reasoning": false,
+        "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": null
+      },
+      "temp_setup": {
+        "prompt": "temp_noabs",
+        "reasoning": false,
+        "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": null
+      },
+      "pack_stats_cur": {
+        "run": "S14-NEM-CUR__fresh_v2_m_A72__rep1/20261130_142459",
+        "n": 35,
+        "median_sessions": null,
+        "median_tokens_in": 15086,
+        "gold_pack_status": {
+          "ALL": 23,
+          "PARTIAL": 9,
+          "ABSENT": 3
+        },
+        "manifest_prompt": "direct",
+        "manifest_reasoning": false,
+        "manifest_judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "manifest_set": "fresh_v2_m_A72",
+        "model": null
+      },
+      "pack_stats_temp": {
+        "run": "S14-NEM-TEMPp6hl1__fresh_v2_m_A72_temp__rep1/20261206_003307",
+        "n": 35,
+        "median_sessions": null,
+        "median_tokens_in": 15131,
+        "gold_pack_status": {
+          "ALL": 23,
+          "PARTIAL": 9,
+          "ABSENT": 3
+        },
+        "manifest_prompt": "temp_noabs",
+        "manifest_reasoning": false,
+        "manifest_judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "manifest_set": "fresh_v2_m_A72_temp",
+        "model": null
+      }
+    },
+    "fv2_NEM_M75": {
+      "set": "fresh_v2",
+      "reader": "NEM",
+      "pack": "M_A75",
+      "paired": {
+        "n": 35,
+        "wins": 5,
+        "losses": 1,
+        "net": 4,
+        "p": 0.21875
+      },
+      "by_type": {
+        "single-session-preference": {
+          "n": 2,
+          "wins": 0,
+          "losses": 0,
+          "cur": 1,
+          "temp": 1,
+          "net": 0
+        },
+        "knowledge-update": {
+          "n": 5,
+          "wins": 0,
+          "losses": 0,
+          "cur": 2,
+          "temp": 2,
+          "net": 0
+        },
+        "multi-session": {
+          "n": 9,
+          "wins": 1,
+          "losses": 0,
+          "cur": 1,
+          "temp": 2,
+          "net": 1
+        },
+        "single-session-user": {
+          "n": 6,
+          "wins": 1,
+          "losses": 0,
+          "cur": 4,
+          "temp": 5,
+          "net": 1
+        },
+        "single-session-assistant": {
+          "n": 4,
+          "wins": 0,
+          "losses": 1,
+          "cur": 4,
+          "temp": 3,
+          "net": -1
+        },
+        "temporal-reasoning": {
+          "n": 9,
+          "wins": 3,
+          "losses": 0,
+          "cur": 3,
+          "temp": 6,
+          "net": 3
+        }
+      },
+      "cur_setup": {
+        "prompt": "direct",
+        "reasoning": false,
+        "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": null
+      },
+      "temp_setup": {
+        "prompt": "temp_noabs",
+        "reasoning": false,
+        "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": null
+      },
+      "pack_stats_cur": {
+        "run": "S14-NEM-CUR__fresh_v2_m_A75__rep1/20261130_142938",
+        "n": 35,
+        "median_sessions": null,
+        "median_tokens_in": 28075,
+        "gold_pack_status": {
+          "ALL": 24,
+          "PARTIAL": 9,
+          "ABSENT": 2
+        },
+        "manifest_prompt": "direct",
+        "manifest_reasoning": false,
+        "manifest_judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "manifest_set": "fresh_v2_m_A75",
+        "model": null
+      },
+      "pack_stats_temp": {
+        "run": "S14-NEM-TEMPp6hl1__fresh_v2_m_A75_temp__rep1/20261206_003827",
+        "n": 35,
+        "median_sessions": null,
+        "median_tokens_in": 28120,
+        "gold_pack_status": {
+          "ALL": 24,
+          "PARTIAL": 9,
+          "ABSENT": 2
+        },
+        "manifest_prompt": "temp_noabs",
+        "manifest_reasoning": false,
+        "manifest_judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "manifest_set": "fresh_v2_m_A75_temp",
+        "model": null
+      }
+    },
+    "fv2_ERN_S72": {
+      "set": "fresh_v2",
+      "reader": "ERN",
+      "pack": "S_A72",
+      "paired": {
+        "n": 35,
+        "wins": 8,
+        "losses": 2,
+        "net": 6,
+        "p": 0.109375
+      },
+      "by_type": {
+        "knowledge-update": {
+          "n": 6,
+          "wins": 1,
+          "losses": 0,
+          "cur": 4,
+          "temp": 5,
+          "net": 1
+        },
+        "temporal-reasoning": {
+          "n": 10,
+          "wins": 5,
+          "losses": 0,
+          "cur": 4,
+          "temp": 9,
+          "net": 5
+        },
+        "single-session-assistant": {
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "cur": 4,
+          "temp": 4,
+          "net": 0
+        },
+        "single-session-preference": {
+          "n": 2,
+          "wins": 0,
+          "losses": 1,
+          "cur": 1,
+          "temp": 0,
+          "net": -1
+        },
+        "single-session-user": {
+          "n": 5,
+          "wins": 0,
+          "losses": 0,
+          "cur": 5,
+          "temp": 5,
+          "net": 0
+        },
+        "multi-session": {
+          "n": 8,
+          "wins": 2,
+          "losses": 1,
+          "cur": 5,
+          "temp": 6,
+          "net": 1
+        }
+      },
+      "cur_setup": {
+        "prompt": "direct",
+        "reasoning": false,
+        "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": null
+      },
+      "temp_setup": {
+        "prompt": "temp_noabs",
+        "reasoning": false,
+        "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": null
+      },
+      "pack_stats_cur": {
+        "run": "S14-ERN-CUR__fresh_v2_s_A72__rep1/20261130_143441",
+        "n": 35,
+        "median_sessions": null,
+        "median_tokens_in": 14389,
+        "gold_pack_status": {
+          "ALL": 29,
+          "PARTIAL": 4,
+          "ABSENT": 2
+        },
+        "manifest_prompt": "direct",
+        "manifest_reasoning": false,
+        "manifest_judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "manifest_set": "fresh_v2_s_A72",
+        "model": null
+      },
+      "pack_stats_temp": {
+        "run": "S14-ERN-TEMPp6hl1__fresh_v2_s_A72_temp__rep1/20261206_010616",
+        "n": 35,
+        "median_sessions": null,
+        "median_tokens_in": 14430,
+        "gold_pack_status": {
+          "ALL": 29,
+          "PARTIAL": 4,
+          "ABSENT": 2
+        },
+        "manifest_prompt": "temp_noabs",
+        "manifest_reasoning": false,
+        "manifest_judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "manifest_set": "fresh_v2_s_A72_temp",
+        "model": null
+      }
+    },
+    "fv2_ERN_M72": {
+      "set": "fresh_v2",
+      "reader": "ERN",
+      "pack": "M_A72",
+      "paired": {
+        "n": 35,
+        "wins": 5,
+        "losses": 1,
+        "net": 4,
+        "p": 0.21875
+      },
+      "by_type": {
+        "single-session-preference": {
+          "n": 2,
+          "wins": 1,
+          "losses": 0,
+          "cur": 0,
+          "temp": 1,
+          "net": 1
+        },
+        "knowledge-update": {
+          "n": 5,
+          "wins": 0,
+          "losses": 0,
+          "cur": 2,
+          "temp": 2,
+          "net": 0
+        },
+        "multi-session": {
+          "n": 9,
+          "wins": 4,
+          "losses": 0,
+          "cur": 2,
+          "temp": 6,
+          "net": 4
+        },
+        "single-session-user": {
+          "n": 6,
+          "wins": 0,
+          "losses": 0,
+          "cur": 6,
+          "temp": 6,
+          "net": 0
+        },
+        "single-session-assistant": {
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "cur": 4,
+          "temp": 4,
+          "net": 0
+        },
+        "temporal-reasoning": {
+          "n": 9,
+          "wins": 0,
+          "losses": 1,
+          "cur": 6,
+          "temp": 5,
+          "net": -1
+        }
+      },
+      "cur_setup": {
+        "prompt": "direct",
+        "reasoning": false,
+        "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": null
+      },
+      "temp_setup": {
+        "prompt": "temp_noabs",
+        "reasoning": false,
+        "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": null
+      },
+      "pack_stats_cur": {
+        "run": "S14-ERN-CUR__fresh_v2_m_A72__rep1/20261130_151601",
+        "n": 35,
+        "median_sessions": null,
+        "median_tokens_in": 14371,
+        "gold_pack_status": {
+          "ALL": 23,
+          "PARTIAL": 9,
+          "ABSENT": 3
+        },
+        "manifest_prompt": "direct",
+        "manifest_reasoning": false,
+        "manifest_judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "manifest_set": "fresh_v2_m_A72",
+        "model": null
+      },
+      "pack_stats_temp": {
+        "run": "S14-ERN-TEMPp6hl1__fresh_v2_m_A72_temp__rep1/20261206_012711",
+        "n": 35,
+        "median_sessions": null,
+        "median_tokens_in": 14412,
+        "gold_pack_status": {
+          "ALL": 23,
+          "PARTIAL": 9,
+          "ABSENT": 3
+        },
+        "manifest_prompt": "temp_noabs",
+        "manifest_reasoning": false,
+        "manifest_judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "manifest_set": "fresh_v2_m_A72_temp",
+        "model": null
+      }
+    },
+    "fv2_ERN_M75": {
+      "set": "fresh_v2",
+      "reader": "ERN",
+      "pack": "M_A75",
+      "paired": {
+        "n": 35,
+        "wins": 3,
+        "losses": 1,
+        "net": 2,
+        "p": 0.625
+      },
+      "by_type": {
+        "single-session-preference": {
+          "n": 2,
+          "wins": 1,
+          "losses": 0,
+          "cur": 1,
+          "temp": 2,
+          "net": 1
+        },
+        "knowledge-update": {
+          "n": 5,
+          "wins": 0,
+          "losses": 0,
+          "cur": 2,
+          "temp": 2,
+          "net": 0
+        },
+        "multi-session": {
+          "n": 9,
+          "wins": 1,
+          "losses": 1,
+          "cur": 4,
+          "temp": 4,
+          "net": 0
+        },
+        "single-session-user": {
+          "n": 6,
+          "wins": 0,
+          "losses": 0,
+          "cur": 6,
+          "temp": 6,
+          "net": 0
+        },
+        "single-session-assistant": {
+          "n": 4,
+          "wins": 0,
+          "losses": 0,
+          "cur": 4,
+          "temp": 4,
+          "net": 0
+        },
+        "temporal-reasoning": {
+          "n": 9,
+          "wins": 1,
+          "losses": 0,
+          "cur": 4,
+          "temp": 5,
+          "net": 1
+        }
+      },
+      "cur_setup": {
+        "prompt": "direct",
+        "reasoning": false,
+        "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": null
+      },
+      "temp_setup": {
+        "prompt": "temp_noabs",
+        "reasoning": false,
+        "judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "model": null
+      },
+      "pack_stats_cur": {
+        "run": "S14-ERN-CUR__fresh_v2_m_A75__rep1/20261130_154526",
+        "n": 35,
+        "median_sessions": null,
+        "median_tokens_in": 26928,
+        "gold_pack_status": {
+          "ALL": 24,
+          "PARTIAL": 9,
+          "ABSENT": 2
+        },
+        "manifest_prompt": "direct",
+        "manifest_reasoning": false,
+        "manifest_judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "manifest_set": "fresh_v2_m_A75",
+        "model": null
+      },
+      "pack_stats_temp": {
+        "run": "S14-ERN-TEMPp6hl1__fresh_v2_m_A75_temp__rep1/20261206_013841",
+        "n": 35,
+        "median_sessions": null,
+        "median_tokens_in": 26969,
+        "gold_pack_status": {
+          "ALL": 24,
+          "PARTIAL": 9,
+          "ABSENT": 2
+        },
+        "manifest_prompt": "temp_noabs",
+        "manifest_reasoning": false,
+        "manifest_judge": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "manifest_set": "fresh_v2_m_A75_temp",
+        "model": null
+      }
+    }
+  },
+  "pools": {
+    "fv1_NEM": {
+      "n": 40,
+      "wins": 3,
+      "losses": 2,
+      "net": 1
+    },
+    "fv2_S_both_readers": {
+      "n": 70,
+      "wins": 12,
+      "losses": 3,
+      "net": 9
+    },
+    "fv2_M_both_readers": {
+      "n": 140,
+      "wins": 18,
+      "losses": 4,
+      "net": 14
+    },
+    "fv2_all": {
+      "n": 210,
+      "wins": 30,
+      "losses": 7,
+      "net": 23
+    }
+  },
+  "type_nets": {
+    "fresh_v1": {
+      "multi-session": {
+        "n": 10,
+        "wins": 0,
+        "losses": 2,
+        "cur": 9,
+        "temp": 7,
+        "net": -2
+      },
+      "knowledge-update": {
+        "n": 6,
+        "wins": 0,
+        "losses": 0,
+        "cur": 5,
+        "temp": 5,
+        "net": 0
+      },
+      "single-session-user": {
+        "n": 6,
+        "wins": 2,
+        "losses": 0,
+        "cur": 4,
+        "temp": 6,
+        "net": 2
+      },
+      "single-session-assistant": {
+        "n": 5,
+        "wins": 0,
+        "losses": 0,
+        "cur": 5,
+        "temp": 5,
+        "net": 0
+      },
+      "single-session-preference": {
+        "n": 3,
+        "wins": 0,
+        "losses": 0,
+        "cur": 1,
+        "temp": 1,
+        "net": 0
+      },
+      "temporal-reasoning": {
+        "n": 10,
+        "wins": 1,
+        "losses": 0,
+        "cur": 6,
+        "temp": 7,
+        "net": 1
+      }
+    },
+    "fresh_v2_all_cells": {
+      "knowledge-update": {
+        "n": 32,
+        "wins": 2,
+        "losses": 0,
+        "net": 2
+      },
+      "temporal-reasoning": {
+        "n": 56,
+        "wins": 14,
+        "losses": 1,
+        "net": 13
+      },
+      "single-session-assistant": {
+        "n": 24,
+        "wins": 0,
+        "losses": 1,
+        "net": -1
+      },
+      "single-session-preference": {
+        "n": 12,
+        "wins": 3,
+        "losses": 1,
+        "net": 2
+      },
+      "single-session-user": {
+        "n": 34,
+        "wins": 2,
+        "losses": 0,
+        "net": 2
+      },
+      "multi-session": {
+        "n": 52,
+        "wins": 9,
+        "losses": 4,
+        "net": 5
+      }
+    }
+  },
+  "m_share_of_v2_net": 0.6086956521739131,
+  "ms_tr_share_of_v2_net": 0.782608695652174,
+  "verdict": "the gap is explained by set composition or setup",
+  "verdict_detail": "fresh_v1 is S-only (n=40, one reader); the +23 pool is dominated by M packs and/or second reader. v2 M-pack rows net=14 of total net=23 (share=0.61); v2 S-only both readers net=9. Fairer S-only compare: v1 NEM net=1, v2 NEM S net=3, v2 ERN S net=6.",
+  "ts": "2026-12-10T23:02:46"
+}

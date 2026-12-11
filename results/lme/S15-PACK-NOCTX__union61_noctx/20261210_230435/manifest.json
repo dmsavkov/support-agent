@@ -1,0 +1,14 @@
+{
+  "arch": "S15-PACK-NOCTX",
+  "set": "union61_noctx",
+  "setting": "m",
+  "mode": "pack-only",
+  "pack_mode": "noctx",
+  "real_calls": 0,
+  "llm_calls": 0,
+  "n": 61,
+  "prompts_sha256": "ef235a7dde9a06c5dd782b1b89e3d12c94d86964e5a564459b0598f2ef9ece81",
+  "ts": "2026-12-10T23:04:35.452955+00:00",
+  "source_pack": "results/lme/S14-PACK-A72-M__union61/20261201_094458",
+  "source_store": "results/lme/A72__m_union61/20261121_204850"
+}
