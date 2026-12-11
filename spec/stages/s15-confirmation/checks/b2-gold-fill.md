@@ -39,6 +39,6 @@ Pack: gold sessions + random non-gold from the same haystack, padded to **A72 me
 - gold_fill CUR mean: **31.5/61** (vs A72: **-3.5**)
 - gold_fill TEMP mean: **34.5/61** (vs A72 CUR: **-0.5**; vs gold_fill CUR: **+3.0**)
 
-**Verdict:** Of the gold-only gain (+10 over A72), gold_fill CUR keeps **-3.5** (-35% of that gain). Most of the gold-only lift does **not** survive random fillers → the leaked “few sessions, all relevant” structure was inflating the F1 ceiling. Real perfect-retrieval ceiling ≈ gold_fill, not gold-only.
+**Verdict:** Surviving fraction of the gold-only gain (+10 over A72) is **~0**: gold_fill CUR is **−3.5** vs A72 (≤5/61 noise), while gold-only was **+10**. The leaked “few sessions, all relevant” structure was the gold-only ceiling. Real perfect-retrieval upper bound ≈ method A72 / gold_fill, not gold-only 45/61.
 
 ERN arms not run (halted).

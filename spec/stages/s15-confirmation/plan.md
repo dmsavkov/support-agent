@@ -1,6 +1,6 @@
 # plan — s15 confirmation checks
 
-**Status:** ACTIVE. Branch `cursor/s15-confirmation-checks-9e75`, base `master`. Brief wins on conflict.
+**Status:** COMPLETE (NEM-only; ERN halted). Branch `cursor/s15-confirmation-checks-9e75`, base `master`. Report: `s15-report.md`. Brief wins on conflict.
 **Owns:** layout, sets, commands, decision rules, report schema. Label changes are **proposed only** (never silent edits to s14 `closeout-report.md`).
 
 ## 1. Hard rules (from brief)
