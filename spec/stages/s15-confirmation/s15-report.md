@@ -93,6 +93,7 @@ Temporal-reasoning means: CUR 4.0 / TEMP 6.5 / SCRATCH 7.0 / WORDS 3.5 (per 16).
 
 ## 4. Still open
 
+- Type-mix skew addendum (0 calls): `checks/type-mix-skew.md` — **no winner flips**; three noise-threshold crossings only (ERN TEMP−CUR M A72/A75; gold_fill−A72). TVD vs natural: fresh_v1 0.038, fresh_v2 0.026, union61 0.075.
 - ERN s15 cells (B1–B3) if a free ERN route returns — not substituted.
 - Optional: one more gold_fill replicate family on a second reader, or a matched token-budget filler pack (this run matched **session count**).
 - F2 mechanism on **fresh** sets: scratchpad-only vs TEMP-full was only measured on union61.
@@ -107,4 +108,5 @@ Temporal-reasoning means: CUR 4.0 / TEMP 6.5 / SCRATCH 7.0 / WORDS 3.5 (per 16).
 - B2: `checks/b2-gold-fill.md`
 - B3: `checks/b3-temp-ablation.md`
 - ERN halt: `checks/ern-halt.md`
+- Type-mix skew: `checks/type-mix-skew.md`, `.json`; script `scripts/s15_type_mix_skew.py`
 - Runs under `results/lme/S14-NEM-{CUR,TEMP}b{1,2,3}*`, `S14-NEM-{SCRATCH,WORDS}b3*`, packs `S15-PACK-A72-M__union61_A72_gold_fill`, `S14-PACK-A72-M__union61`
