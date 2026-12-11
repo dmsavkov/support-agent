@@ -1,0 +1,14 @@
+{
+  "arch": "S16-PACK-dose0-hard",
+  "set": "union61_dose0_hard",
+  "setting": "m",
+  "mode": "pack-only",
+  "pack_mode": "dose_0_hard",
+  "real_calls": 0,
+  "n": 61,
+  "prompts_sha256": "e355aaf1906998e10315aad8c62913fa14139ea28beba6637584ef9ec09c4044",
+  "ts": "2026-12-11T11:11:50.431013+00:00",
+  "token_budget": "match A72 method session count (same k as method pack); not char-trimmed",
+  "source_pack": "results/lme/S14-PACK-A72-M__union61/20261201_094458",
+  "source_store": "results/lme/A72__m_union61/20261121_204850"
+}
