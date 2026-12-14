@@ -1,0 +1,827 @@
+{
+  "bootstrap": {
+    "B": 10000,
+    "seed": 20261211,
+    "level": 0.9,
+    "cluster": "question_id"
+  },
+  "noise_floor_rows": 5,
+  "rule": "C3 supported if any primary position contrast has 90% CI excluding 0 and |\u0394| > 5/61",
+  "baselines": {
+    "CUR A72": {
+      "runs": [
+        "S14-NEM-CUR__union61_A72__rep1"
+      ],
+      "correct": [
+        35
+      ],
+      "mean_correct": 35.0,
+      "mean_tokens_in": 14488.6
+    },
+    "TEMP A72": {
+      "runs": [
+        "S14-NEM-TEMPb3__union61_A72__rep1",
+        "S14-NEM-TEMPb3__union61_A72__rep2"
+      ],
+      "correct": [
+        35,
+        38
+      ],
+      "mean_correct": 36.5,
+      "mean_tokens_in": 14533.6
+    }
+  },
+  "cells": {
+    "CUR first_random": {
+      "runs": [
+        "S14-NEM-CURp1__union61_pres_first_random__rep1",
+        "S14-NEM-CURp1__union61_pres_first_random__rep2"
+      ],
+      "correct": [
+        30,
+        30
+      ],
+      "mean_correct": 30.0,
+      "mean_tokens_in": 11656.0,
+      "mean_tokens_out": 24.4,
+      "real_calls": 193
+    },
+    "CUR first_hard": {
+      "runs": [
+        "S14-NEM-CURp1__union61_pres_first_hard__rep1",
+        "S14-NEM-CURp1__union61_pres_first_hard__rep2"
+      ],
+      "correct": [
+        29,
+        29
+      ],
+      "mean_correct": 29.0,
+      "mean_tokens_in": 11667.2,
+      "mean_tokens_out": 29.4,
+      "real_calls": 196
+    },
+    "CUR chrono_random": {
+      "runs": [
+        "S14-NEM-CURp1__union61_pres_chrono_random__rep1",
+        "S14-NEM-CURp1__union61_pres_chrono_random__rep2"
+      ],
+      "correct": [
+        30,
+        32
+      ],
+      "mean_correct": 31.0,
+      "mean_tokens_in": 11656.0,
+      "mean_tokens_out": 29.8,
+      "real_calls": 197
+    },
+    "CUR chrono_hard": {
+      "runs": [
+        "S14-NEM-CURp1__union61_pres_chrono_hard__rep1",
+        "S14-NEM-CURp1__union61_pres_chrono_hard__rep2"
+      ],
+      "correct": [
+        29,
+        30
+      ],
+      "mean_correct": 29.5,
+      "mean_tokens_in": 11667.2,
+      "mean_tokens_out": 43.0,
+      "real_calls": 198
+    },
+    "CUR last_random": {
+      "runs": [
+        "S14-NEM-CURp1__union61_pres_last_random__rep1",
+        "S14-NEM-CURp1__union61_pres_last_random__rep2"
+      ],
+      "correct": [
+        32,
+        32
+      ],
+      "mean_correct": 32.0,
+      "mean_tokens_in": 11656.0,
+      "mean_tokens_out": 31.5,
+      "real_calls": 201
+    },
+    "CUR last_hard": {
+      "runs": [
+        "S14-NEM-CURp1__union61_pres_last_hard__rep1",
+        "S14-NEM-CURp1__union61_pres_last_hard__rep2"
+      ],
+      "correct": [
+        30,
+        29
+      ],
+      "mean_correct": 29.5,
+      "mean_tokens_in": 11667.2,
+      "mean_tokens_out": 38.6,
+      "real_calls": 199
+    },
+    "CUR shuffled_random": {
+      "runs": [
+        "S14-NEM-CURp1__union61_pres_shuffled_random__rep1",
+        "S14-NEM-CURp1__union61_pres_shuffled_random__rep2"
+      ],
+      "correct": [
+        31,
+        30
+      ],
+      "mean_correct": 30.5,
+      "mean_tokens_in": 11656.0,
+      "mean_tokens_out": 29.7,
+      "real_calls": 194
+    },
+    "CUR shuffled_hard": {
+      "runs": [
+        "S14-NEM-CURp1__union61_pres_shuffled_hard__rep1",
+        "S14-NEM-CURp1__union61_pres_shuffled_hard__rep2"
+      ],
+      "correct": [
+        27,
+        28
+      ],
+      "mean_correct": 27.5,
+      "mean_tokens_in": 11667.2,
+      "mean_tokens_out": 33.2,
+      "real_calls": 190
+    },
+    "TEMP first_random": {
+      "runs": [
+        "S14-NEM-TEMPp1__union61_pres_first_random__rep1",
+        "S14-NEM-TEMPp1__union61_pres_first_random__rep2"
+      ],
+      "correct": [
+        35,
+        34
+      ],
+      "mean_correct": 34.5,
+      "mean_tokens_in": 11701.0,
+      "mean_tokens_out": 135.4,
+      "real_calls": 197
+    },
+    "TEMP chrono_random": {
+      "runs": [
+        "S14-NEM-TEMPp1__union61_pres_chrono_random__rep1",
+        "S14-NEM-TEMPp1__union61_pres_chrono_random__rep2"
+      ],
+      "correct": [
+        32,
+        31
+      ],
+      "mean_correct": 31.5,
+      "mean_tokens_in": 11701.0,
+      "mean_tokens_out": 140.8,
+      "real_calls": 201
+    },
+    "CUR a72_chrono": {
+      "runs": [
+        "S14-NEM-CURp1__union61_a72_chrono__rep1",
+        "S14-NEM-CURp1__union61_a72_chrono__rep2"
+      ],
+      "correct": [
+        32,
+        32
+      ],
+      "mean_correct": 32.0,
+      "mean_tokens_in": 14488.6,
+      "mean_tokens_out": 40.9,
+      "real_calls": 204
+    },
+    "TEMP a72_chrono": {
+      "runs": [
+        "S14-NEM-TEMPp1__union61_a72_chrono__rep1",
+        "S14-NEM-TEMPp1__union61_a72_chrono__rep2"
+      ],
+      "correct": [
+        36,
+        39
+      ],
+      "mean_correct": 37.5,
+      "mean_tokens_in": 14533.6,
+      "mean_tokens_out": 169.1,
+      "real_calls": 217
+    }
+  },
+  "primary_contrasts": [
+    {
+      "name": "CUR first_random \u2212 shuffled_random",
+      "primary": true,
+      "treat_mean": 30.0,
+      "base_mean": 30.5,
+      "n": 61,
+      "delta_rows": -0.5,
+      "ci90": [
+        -4.5,
+        3.5
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 2,
+          "losses": 3,
+          "net": -1,
+          "p": 1.0
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 4,
+          "losses": 4,
+          "net": 0,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "name": "CUR chrono_random \u2212 shuffled_random",
+      "primary": true,
+      "treat_mean": 31.0,
+      "base_mean": 30.5,
+      "n": 61,
+      "delta_rows": 0.5,
+      "ci90": [
+        -1.5,
+        3.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 1,
+          "losses": 2,
+          "net": -1,
+          "p": 1.0
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 2,
+          "losses": 0,
+          "net": 2,
+          "p": 0.5
+        }
+      ]
+    },
+    {
+      "name": "CUR first_random \u2212 last_random",
+      "primary": true,
+      "treat_mean": 30.0,
+      "base_mean": 32.0,
+      "n": 61,
+      "delta_rows": -2.0,
+      "ci90": [
+        -6.0,
+        2.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 2,
+          "losses": 4,
+          "net": -2,
+          "p": 0.6875
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 2,
+          "losses": 4,
+          "net": -2,
+          "p": 0.6875
+        }
+      ]
+    },
+    {
+      "name": "CUR chrono_random \u2212 last_random",
+      "primary": true,
+      "treat_mean": 31.0,
+      "base_mean": 32.0,
+      "n": 61,
+      "delta_rows": -1.0,
+      "ci90": [
+        -3.0,
+        1.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 0,
+          "losses": 2,
+          "net": -2,
+          "p": 0.5
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 1,
+          "losses": 1,
+          "net": 0,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "name": "CUR first_hard \u2212 shuffled_hard",
+      "primary": true,
+      "treat_mean": 29.0,
+      "base_mean": 27.5,
+      "n": 61,
+      "delta_rows": 1.5,
+      "ci90": [
+        -1.5,
+        4.5
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 3,
+          "losses": 1,
+          "net": 2,
+          "p": 0.625
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 2,
+          "losses": 1,
+          "net": 1,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "name": "CUR chrono_hard \u2212 shuffled_hard",
+      "primary": true,
+      "treat_mean": 29.5,
+      "base_mean": 27.5,
+      "n": 61,
+      "delta_rows": 2.0,
+      "ci90": [
+        -2.0,
+        6.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 5,
+          "losses": 3,
+          "net": 2,
+          "p": 0.7265625
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 4,
+          "losses": 2,
+          "net": 2,
+          "p": 0.6875
+        }
+      ]
+    },
+    {
+      "name": "CUR first_hard \u2212 last_hard",
+      "primary": true,
+      "treat_mean": 29.0,
+      "base_mean": 29.5,
+      "n": 61,
+      "delta_rows": -0.5,
+      "ci90": [
+        -4.5,
+        3.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 2,
+          "losses": 3,
+          "net": -1,
+          "p": 1.0
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 3,
+          "losses": 3,
+          "net": 0,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "name": "CUR chrono_hard \u2212 last_hard",
+      "primary": true,
+      "treat_mean": 29.5,
+      "base_mean": 29.5,
+      "n": 61,
+      "delta_rows": 0.0,
+      "ci90": [
+        -4.0,
+        4.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 3,
+          "losses": 4,
+          "net": -1,
+          "p": 1.0
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 4,
+          "losses": 3,
+          "net": 1,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "name": "CUR a72_chrono \u2212 A72 normal",
+      "primary": true,
+      "treat_mean": 32.0,
+      "base_mean": 35.0,
+      "n": 61,
+      "delta_rows": -3.0,
+      "ci90": [
+        -8.0,
+        2.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 3,
+          "losses": 6,
+          "net": -3,
+          "p": 0.5078125
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 3,
+          "losses": 6,
+          "net": -3,
+          "p": 0.5078125
+        }
+      ]
+    },
+    {
+      "name": "TEMP a72_chrono \u2212 A72 TEMP normal",
+      "primary": true,
+      "treat_mean": 37.5,
+      "base_mean": 36.5,
+      "n": 61,
+      "delta_rows": 1.0,
+      "ci90": [
+        -2.5,
+        4.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 3,
+          "losses": 2,
+          "net": 1,
+          "p": 1.0
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 3,
+          "losses": 2,
+          "net": 1,
+          "p": 1.0
+        }
+      ]
+    }
+  ],
+  "filler_contrasts": [
+    {
+      "name": "CUR first_hard \u2212 first_random",
+      "primary": false,
+      "treat_mean": 29.0,
+      "base_mean": 30.0,
+      "n": 61,
+      "delta_rows": -1.0,
+      "ci90": [
+        -4.0,
+        2.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 1,
+          "losses": 2,
+          "net": -1,
+          "p": 1.0
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 2,
+          "losses": 3,
+          "net": -1,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "name": "CUR chrono_hard \u2212 chrono_random",
+      "primary": false,
+      "treat_mean": 29.5,
+      "base_mean": 31.0,
+      "n": 61,
+      "delta_rows": -1.5,
+      "ci90": [
+        -5.0,
+        2.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 3,
+          "losses": 4,
+          "net": -1,
+          "p": 1.0
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 1,
+          "losses": 3,
+          "net": -2,
+          "p": 0.625
+        }
+      ]
+    },
+    {
+      "name": "CUR last_hard \u2212 last_random",
+      "primary": false,
+      "treat_mean": 29.5,
+      "base_mean": 32.0,
+      "n": 61,
+      "delta_rows": -2.5,
+      "ci90": [
+        -6.5,
+        1.5
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 2,
+          "losses": 4,
+          "net": -2,
+          "p": 0.6875
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 2,
+          "losses": 5,
+          "net": -3,
+          "p": 0.453125
+        }
+      ]
+    },
+    {
+      "name": "CUR shuffled_hard \u2212 shuffled_random",
+      "primary": false,
+      "treat_mean": 27.5,
+      "base_mean": 30.5,
+      "n": 61,
+      "delta_rows": -3.0,
+      "ci90": [
+        -6.0,
+        0.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 0,
+          "losses": 4,
+          "net": -4,
+          "p": 0.125
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 1,
+          "losses": 3,
+          "net": -2,
+          "p": 0.625
+        }
+      ]
+    }
+  ],
+  "temp_contrasts": [
+    {
+      "name": "TEMP first_random \u2212 CUR first_random",
+      "primary": false,
+      "treat_mean": 34.5,
+      "base_mean": 30.0,
+      "n": 61,
+      "delta_rows": 4.5,
+      "ci90": [
+        1.5,
+        7.5
+      ],
+      "ci_excludes_0": true,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 5,
+          "losses": 0,
+          "net": 5,
+          "p": 0.0625
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 4,
+          "losses": 0,
+          "net": 4,
+          "p": 0.125
+        }
+      ]
+    },
+    {
+      "name": "TEMP chrono_random \u2212 CUR chrono_random",
+      "primary": false,
+      "treat_mean": 31.5,
+      "base_mean": 31.0,
+      "n": 61,
+      "delta_rows": 0.5,
+      "ci90": [
+        -2.0,
+        3.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 3,
+          "losses": 1,
+          "net": 2,
+          "p": 0.625
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 1,
+          "losses": 2,
+          "net": -1,
+          "p": 1.0
+        }
+      ]
+    },
+    {
+      "name": "TEMP first_random \u2212 TEMP chrono_random",
+      "primary": false,
+      "treat_mean": 34.5,
+      "base_mean": 31.5,
+      "n": 61,
+      "delta_rows": 3.0,
+      "ci90": [
+        1.0,
+        6.0
+      ],
+      "ci_excludes_0": true,
+      "abs_gt_noise": false,
+      "c3_hit": false,
+      "per_rep_paired": [
+        {
+          "rep": 1,
+          "n": 61,
+          "wins": 3,
+          "losses": 0,
+          "net": 3,
+          "p": 0.25
+        },
+        {
+          "rep": 2,
+          "n": 61,
+          "wins": 3,
+          "losses": 0,
+          "net": 3,
+          "p": 0.25
+        }
+      ]
+    }
+  ],
+  "type_deltas_cur_first_vs_shuffled_random": {
+    "multi-session": {
+      "n": 18,
+      "treat": 8.0,
+      "base": 8.5,
+      "delta": -0.5
+    },
+    "single-session-preference": {
+      "n": 4,
+      "treat": 0.0,
+      "base": 1.0,
+      "delta": -1.0
+    },
+    "knowledge-update": {
+      "n": 12,
+      "treat": 10.0,
+      "base": 10.0,
+      "delta": 0.0
+    },
+    "single-session-user": {
+      "n": 8,
+      "treat": 6.0,
+      "base": 6.0,
+      "delta": 0.0
+    },
+    "temporal-reasoning": {
+      "n": 16,
+      "treat": 5.0,
+      "base": 4.0,
+      "delta": 1.0
+    },
+    "single-session-assistant": {
+      "n": 3,
+      "treat": 1.0,
+      "base": 1.0,
+      "delta": 0.0
+    }
+  },
+  "c3": "not_supported",
+  "c3_hits": [],
+  "fresh_v2_gate": "skip",
+  "fresh_v2_gate_hits": [],
+  "token_note": {
+    "A72_CUR_mean_tokens_in": 14488.6,
+    "factorial_mean_tokens_in": {
+      "first_random": 11656.0,
+      "first_hard": 11667.2,
+      "chrono_random": 11656.0,
+      "chrono_hard": 11667.2,
+      "last_random": 11656.0,
+      "last_hard": 11667.2,
+      "shuffled_random": 11656.0,
+      "shuffled_hard": 11667.2
+    },
+    "manifest": "packs matched A72 session count, not tokens; \u00b15% token target not met"
+  }
+}
