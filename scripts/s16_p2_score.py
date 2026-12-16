@@ -47,13 +47,20 @@ def load_scores(run_id: str) -> tuple[dict[str, bool], dict]:
 
 
 def cell(set_name: str, tag_prefer: str | None = "p2b") -> dict:
-    """Mean of 2 reps. Prefer runs whose folder/tag is p2b when available."""
+    """Mean of 2 reps. Prefer CURp2b (uncapped re-run) when both reps exist."""
     reps = []
     metas = []
     for r in (1, 2):
+        rid_b = f"S14-NEM-CURp2b__{set_name}__rep{r}"
         rid = f"S14-NEM-CURp2__{set_name}__rep{r}"
-        # if p2b exists as a later timestamp under same run_id, latest_run already picks newest
-        v, m = load_scores(rid)
+        if tag_prefer == "p2b" and (ROOT / "results/lme" / rid_b).exists():
+            # require both? use p2b per-rep when present
+            try:
+                v, m = load_scores(rid_b)
+            except SystemExit:
+                v, m = load_scores(rid)
+        else:
+            v, m = load_scores(rid)
         reps.append(v)
         metas.append(m)
     qids = sorted(set.intersection(*(set(x) for x in reps)))
