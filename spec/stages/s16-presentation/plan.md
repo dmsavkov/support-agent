@@ -195,3 +195,4 @@ scripts/s16_*.py
 | When (UTC) | Change | Why |
 |------------|--------|-----|
 | 2026-12-11 | Created plan + reconstituted `docs/audit/paper-core.md` | Brief required C1–C9 mapping; file was absent on master |
+| 2026-12-16 | Dose builder: uncapped filler pool (`k=64`); re-run dose 5/10/20 random + dose10 hard as tag `p2b`. Decision rules unchanged. | First dose packs capped fillers at method session count (~5), so dose5/10/20 were identical; curve invalid above 2 fillers. |

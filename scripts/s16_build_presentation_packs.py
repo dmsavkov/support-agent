@@ -251,6 +251,11 @@ def build_a72_chrono() -> Path:
 
 
 def build_dose(n_fillers: int, filler_kind: str = "random") -> Path:
+    """Gold-first packs with exactly n_fillers (not capped to method-k).
+
+    Factorial cells still pad to method session count via `_gold_and_fillers(..., k=None)`.
+    Dose curve must vary filler count independently, so the filler pool is uncapped here.
+    """
     preds = _preds(A72_PACK)
     method_mems = load_memories(A72_PACK)
     qids = sorted(preds)
@@ -260,8 +265,10 @@ def build_dose(n_fillers: int, filler_kind: str = "random") -> Path:
         base = preds[qid]
         store = _store(qid)
         dates = _dates_from_method_memory(method_mems.get(qid, ""))
+        # High k so filler_pool is not truncated to method session count (~5), which
+        # previously made dose5/10/20 identical packs (2026-12-16 discovery).
         gold, fillers, rem_to_orig, kind = _gold_and_fillers(
-            qid, base, store, filler_kind=filler_kind, k=None
+            qid, base, store, filler_kind=filler_kind, k=64
         )
         if kind == "method_fallback":
             # gold-only empty → keep empty-ish method gold sessions only
