@@ -114,11 +114,16 @@ def main() -> None:
     # pack identity check: distinct mean tokens / distinct means
     collapsed = len({round(random_doses[n]["mean_tokens_in"], 0) for n in (5, 10, 20)}) == 1 and abs(random_doses[5]["mean_correct"] - random_doses[20]["mean_correct"]) < 0.01
 
-    cliff = abs(d2["mean_correct"] - d20["mean_correct"]) <= NOISE  # 0→2 already near 20-filler level
+    # Pre-reg: not supported if dose2 already within 5 of dose20 or of A72 (cliff / already-at-floor).
+    cliff = (
+        abs(d2["mean_correct"] - d20["mean_correct"]) <= NOISE
+        or abs(d2["mean_correct"] - a72["mean_correct"]) <= NOISE
+    )
     gradual = (drop_0_2 <= 0.5 * drop_0_20 and drop_0_20 > 0) or len(big_steps) >= 2
     if collapsed:
         c4 = "invalid_curve_collapsed_packs"
-    elif cliff and not gradual:
+    elif cliff:
+        # Falsifier wins over the "half-drop" clause when the whole curve is flat near the floor.
         c4 = "not_supported"
     elif gradual:
         c4 = "supported"
