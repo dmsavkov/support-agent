@@ -1,0 +1,10 @@
+{
+  "arm": "S14-NEM-CURp2",
+  "run_id": "S14-NEM-CURp2__union61_dose10_hard__rep2",
+  "status": "success",
+  "n": 61,
+  "n_correct": 28,
+  "real_calls": 99,
+  "text_source_reasoning_fallback": 0,
+  "fake": false
+}
