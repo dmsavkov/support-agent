@@ -15,7 +15,7 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 | F2 | TEMP vs CUR | **Mixed/side-by-side**: fresh_v1 +1 noise; fresh_v2 +23; pooled secondary |
 | F3 | Stronger reader | ERN helps mainly M; historical only (ERN gone) |
 | F4 | Extraction cost | X1/X2 read-time lose to TEMP at ~540 extract calls; write-time unproven |
-| C4-low | Reasoning low (NEM) | Rep2 recompute strengthens: mean off 31.0 vs low 38.0 on union61 A75; still needs scored P4 check |
+| C4-low | Reasoning low (NEM) | Rep2 recompute strengthens: mean off 31.0 vs low 38.0 on union61 A75; scored in `audit/p4-rescore.md`, official S16 P4 check still pending |
 | M1/M2 | Harness/noise | Ledger filtering + ±3/35 operational noise are necessary before citing any number |
 
 ## Do not cite until fixed/rerun
@@ -33,7 +33,7 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 - F2 headline “refuted on fresh_v2” → official closeout now **mixed**, pooled secondary.
 - Row-level TEMP CI → retired; use qid-clustered bootstrap.
 - Attached `paper-core.md` C1-C9 numbering → S16 `docs/audit/paper-core.md` renumbers claims; always state numbering system.
-- `analysis/results_inventory/*` and findings-ledger totals → regenerate after S15/S16 runs before citing totals.
+- `analysis/results_inventory/*` and findings-ledger totals → regenerated in cleanup (910 runs); regenerate again after new runs before citing totals.
 - `analysis/repo-report.md` → pre-S15/S16 exhaustive report; keep for S14 inventory, use this registry + addenda for current state.
 
 ## Incomplete — should be analyzed or explicitly closed
@@ -41,7 +41,7 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 | Priority | Gap | Cheapest next step | Est. calls |
 |---|---|---|---:|
 | P0 | Builder fix + gold_fill/dose rerun | Patch ids, rebuild packs, assert renders, rerun minimal CUR/TEMP cells | ~730 |
-| P1 | Score S16 P4 reasoning from existing rep2 runs; high rep2 pending | Write scored check; run high rep2 + fresh confirm if budget allows | ~0 to score existing; high/fresh extra |
+| P1 | Score S16 P4 reasoning from existing rep2 runs; high rep2 pending | Done in `audit/p4-rescore.md`; write official S16 check; run high rep2 + fresh confirm if budget allows | ~0 to score existing; high/fresh extra |
 | P1 | Full 23-qid abs pool | Dedicated S/M A72 packs for CUR/TEMP/SCRATCH/FREE | set-dependent |
 | P1 | Length-matched FREE-COT | Target TEMP-like output tokens without listing | ~250 |
 | P1 | Human judge spot-check | Complete Dmitry sheet / prevalence sample | 0 LLM if human |
@@ -83,5 +83,5 @@ Rules:
 1. Builder fix landed on master (`c3f84a05`, padded ids + asserts + rebuilt packs); rerun minimal gold_fill/dose readers (P0).
 2. Score/write P4 reasoning check from existing runs; decide high rep2 budget (P1).
 3. Finish abs pool + length-matched FREE-COT only if mechanism/safety claims are needed (P1).
-4. Regenerate findings ledger + results inventory + repo-report addendum after S16 closes (P2).
+4. Findings ledger + results inventory regenerated in cleanup; regenerate again after S16 closes (P2). Repo-report addendum added (`analysis/repo-report-addendum.md`).
 5. Human judge spot-check if judge validity becomes load-bearing (P1/P2).

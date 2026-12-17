@@ -6,7 +6,7 @@ F4,s14 finding,Extraction/write-time does not beat direct reader at cost,current
 C1,audit/paper-core,Reading not finding (universal),weakened_for_M,S wrong ALL high; M wrong PARTIAL/ABSENT ~half,builder bug; session-vs-turn construct,Split S vs M in all wording,P0
 C2,audit/paper-core,Gold-only oracle overstates headroom,holds_with_caveat_pending_rerun,Type share 77/82% recomputed; filler controls invalid by builder bug,gold_fill/dose invalid,Rebuild packs and rerun minimal controls before citing ceiling,P0
 C3,audit/paper-core,TEMP/scratchpad small consistent gain,holds_with_caveat,"Pooled +24 CI[+14,+35]; per-cell noise; S16 listing>brief-CoT directional",length confound; abs safety; forking paths,Fresh mechanism/abs run if claiming mechanism,P1
-C4,audit/paper-core,Reasoning helps and overlaps TEMP,holds_with_caveat_strengthened_low,R4low rep2 paired +9 vs off rep2; mean low38 vs off31; tokens verified,high rep2 pending; no scored P4 check,Score P4 explicitly; do not upgrade high yet,P1
+C4,audit/paper-core,Reasoning helps and overlaps TEMP,holds_with_caveat_strengthened_low,R4low rep2 paired +9 vs off rep2; mean low38 vs off31; tokens verified; audit/p4-rescore.md scores existing runs,high rep2 pending; official S16 P4 check still missing,Write official P4 check from rescore; do not upgrade high yet,P1
 C5,audit/paper-core,Stronger reader helps less than expected,current_with_caveat,"ERN M +5/+6, S +2, gold-only +3",ERN gone,Historical wording only,P2
 C6,audit/paper-core,Write-time extraction does not pay back,mis_scoped,X1/X2 are read-time dev extracts; A59/A61 invalid accuracy,W1/X3-X7 not run,Retitle to tested read-time variants,P1
 C7,audit/paper-core,Agents fail at navigation not reading,invalidated_as_stated,Recomputed: 26/44 failures opened gold and still wrong,harness bucket label wrong,Use mixed-failure wording; forced-open test if pursued,P1
@@ -21,7 +21,7 @@ S16-C6,s16 docs,TEMP gains explained by more text/CoT,not_supported_brief_only,F
 S16-C7,s16 docs,Reasoning replicated/confirmed lever,incomplete_needs_scoring,Low rep2 strong recompute; high rep2 pending; no p4 check file,stage incomplete,Score P4 from existing runs + pending high,P1
 S16-C8,s16 docs,Agents fail mainly navigation,not_tested,No P5 forced-open check found; P0 relabel shows mixed failures,stage incomplete,Run/score G0-seeded or mark not checked,P2
 S16-C9,s16 docs,Failure anatomy typed hypotheses,not_done,No P6 check/report found,stage incomplete,Do anatomy or mark open,P2
-M1,methodological,Harness bugs change conclusions,current,"340 excluded,49 invalid; builder bug; label bugs",ongoing,Keep findings-ledger + minimal gates,P1
+M1,methodological,Harness bugs change conclusions,current,"383 excluded,49 invalid after ledger regen (910 runs); builder bug; label bugs",ongoing,Keep findings-ledger + minimal gates,P1
 M2,methodological,Replicate noise large,current_with_caveat,Rep diffs 0-3/35 selected pairs,reps not independent samples,Keep operational noise rule,P2
 M3,methodological,No contamination,current_with_caveat,B1 NEM non-abs0/52,ERN/judge/selection not tested,Scope to NEM no-context,P2
 M4,methodological,Sets near-natural type mix,current_with_caveat,TVD v1.038 v2.026 union.075,thin cells; threshold crossings,Report reweighted beside raw,P2

@@ -14,7 +14,7 @@ insights = [
  ('C1','audit/paper-core','Reading not finding (universal)','weakened_for_M','S wrong ALL high; M wrong PARTIAL/ABSENT ~half','builder bug; session-vs-turn construct','Split S vs M in all wording','P0'),
  ('C2','audit/paper-core','Gold-only oracle overstates headroom','holds_with_caveat_pending_rerun','Type share 77/82% recomputed; filler controls invalid by builder bug','gold_fill/dose invalid','Rebuild packs and rerun minimal controls before citing ceiling','P0'),
  ('C3','audit/paper-core','TEMP/scratchpad small consistent gain','holds_with_caveat','Pooled +24 CI[+14,+35]; per-cell noise; S16 listing>brief-CoT directional','length confound; abs safety; forking paths','Fresh mechanism/abs run if claiming mechanism','P1'),
- ('C4','audit/paper-core','Reasoning helps and overlaps TEMP','holds_with_caveat_strengthened_low','R4low rep2 paired +9 vs off rep2; mean low38 vs off31; tokens verified','high rep2 pending; no scored P4 check','Score P4 explicitly; do not upgrade high yet','P1'),
+ ('C4','audit/paper-core','Reasoning helps and overlaps TEMP','holds_with_caveat_strengthened_low','R4low rep2 paired +9 vs off rep2; mean low38 vs off31; tokens verified; audit/p4-rescore.md scores existing runs','high rep2 pending; official S16 P4 check still missing','Write official P4 check from rescore; do not upgrade high yet','P1'),
  ('C5','audit/paper-core','Stronger reader helps less than expected','current_with_caveat','ERN M +5/+6, S +2, gold-only +3','ERN gone','Historical wording only','P2'),
  ('C6','audit/paper-core','Write-time extraction does not pay back','mis_scoped','X1/X2 are read-time dev extracts; A59/A61 invalid accuracy','W1/X3-X7 not run','Retitle to tested read-time variants','P1'),
  ('C7','audit/paper-core','Agents fail at navigation not reading','invalidated_as_stated','Recomputed: 26/44 failures opened gold and still wrong','harness bucket label wrong','Use mixed-failure wording; forced-open test if pursued','P1'),
@@ -29,7 +29,7 @@ insights = [
  ('S16-C7','s16 docs','Reasoning replicated/confirmed lever','incomplete_needs_scoring','Low rep2 strong recompute; high rep2 pending; no p4 check file','stage incomplete','Score P4 from existing runs + pending high','P1'),
  ('S16-C8','s16 docs','Agents fail mainly navigation','not_tested','No P5 forced-open check found; P0 relabel shows mixed failures','stage incomplete','Run/score G0-seeded or mark not checked','P2'),
  ('S16-C9','s16 docs','Failure anatomy typed hypotheses','not_done','No P6 check/report found','stage incomplete','Do anatomy or mark open','P2'),
- ('M1','methodological','Harness bugs change conclusions','current','340 excluded,49 invalid; builder bug; label bugs','ongoing','Keep findings-ledger + minimal gates','P1'),
+ ('M1','methodological','Harness bugs change conclusions','current','383 excluded,49 invalid after ledger regen (910 runs); builder bug; label bugs','ongoing','Keep findings-ledger + minimal gates','P1'),
  ('M2','methodological','Replicate noise large','current_with_caveat','Rep diffs 0-3/35 selected pairs','reps not independent samples','Keep operational noise rule','P2'),
  ('M3','methodological','No contamination','current_with_caveat','B1 NEM non-abs0/52','ERN/judge/selection not tested','Scope to NEM no-context','P2'),
  ('M4','methodological','Sets near-natural type mix','current_with_caveat','TVD v1.038 v2.026 union.075','thin cells; threshold crossings','Report reweighted beside raw','P2'),
@@ -53,8 +53,8 @@ artifacts = [
  ('audit/recompute/minimal_gates.py','script','current','Runnable G0 pack gate','Run before any pack-based scoring','P0'),
  ('audit/recompute/stress_recompute.py','script','current','Raw recompute for audit numbers','Rerun after builder fix','P1'),
  ('audit/recompute/expand_evidence.py','script','current_with_caveat','Inventory builder based on pre-S16 ledger','Regenerate after findings-ledger regen','P2'),
- ('spec/stages/s14-closeout/findings-ledger.md','ledger/report','current_with_caveat','Ledger totals predate S15/S16 runs; F2/F4 wording updated on master','Regenerate ledger counts before citing totals','P1'),
- ('spec/stages/s14-closeout/findings-ledger.json','ledger data','outdated_counts','798-run snapshot before S15/S16 additions','Regenerate from results/lme after stage close','P1'),
+ ('spec/stages/s14-closeout/findings-ledger.md','ledger/report','current_regenerated','Regenerated 2026-12-17 cleanup: 910 runs (VALID390 LEGACY88 INVALID49 EXCLUDED383); regenerate again before citing totals after new runs','Regenerate before citing totals','P1'),
+ ('spec/stages/s14-closeout/findings-ledger.json','ledger data','current_regenerated','910-run snapshot after S15/S16 additions; 0 unreadable manifests','Regenerate from results/lme after stage close','P1'),
  ('spec/stages/s14-closeout/orchestration.md','stage plan','current_with_addendum','S14 subagent graph + new §8.1 gates','Canonical for s14-style future stages','P1'),
  ('spec/stages/s15-confirmation/orchestration.md','stage plan addendum','current','Post-hoc S15 gates/citation rules','Use for S15 rerun','P0'),
  ('spec/stages/s16-presentation/orchestration.md','stage plan addendum','current','Post-hoc S16 gates/citation rules','Use for S16 rerun','P0'),
@@ -65,7 +65,7 @@ artifacts = [
  ('spec/stages/s16-presentation/checks/p3-freecot.md','stage check','current_with_caveat','Brief CoT only; length target missed','Length-match if mechanism claimed','P1'),
  ('spec/stages/s16-presentation/checks/p3-abs.md','stage check','fragile','Pooled-11 reuse; SCRATCH unsafe by rule','Run full 23 abs pool','P1'),
  ('spec/stages/s16-presentation/checks/p4-remainder.md','stage note','incomplete','P4/P5/P6/report pending; high rep2 pending budget','Score P4; write report or mark not checked','P1'),
- ('analysis/results_inventory/*','generated inventory','outdated','Pre-S15/S16 inventory','Regenerate with scripts/build_results_inventory.py','P2'),
+ ('analysis/results_inventory/*','generated inventory','current_regenerated','Regenerated during cleanup (methods=206 sets=118 evaluations=719 evaluations_real=254)','Regenerate with scripts/build_results_inventory.py after new runs','P2'),
  ('analysis/judge_validity/*','judge audit','current_with_caveat','V11 agent 48/50; human spot-check open','Human audit if judge-critical','P1'),
  ('analysis/s13_closeout_diagnosis.md','diagnosis','historical','S13-era 12-point closeout','Historical only; superseded by s14/s15/s16+audit','P3'),
  ('analysis/query_extraction_diagnosis.md','diagnosis','current_with_caveat','D2/E2 bucket mechanism still useful','Scope to s13 D2/E2 + X1/X2 taxonomy','P2'),
@@ -95,7 +95,7 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 | F2 | TEMP vs CUR | **Mixed/side-by-side**: fresh_v1 +1 noise; fresh_v2 +23; pooled secondary |
 | F3 | Stronger reader | ERN helps mainly M; historical only (ERN gone) |
 | F4 | Extraction cost | X1/X2 read-time lose to TEMP at ~540 extract calls; write-time unproven |
-| C4-low | Reasoning low (NEM) | Rep2 recompute strengthens: mean off 31.0 vs low 38.0 on union61 A75; still needs scored P4 check |
+| C4-low | Reasoning low (NEM) | Rep2 recompute strengthens: mean off 31.0 vs low 38.0 on union61 A75; scored in `audit/p4-rescore.md`, official S16 P4 check still pending |
 | M1/M2 | Harness/noise | Ledger filtering + ±3/35 operational noise are necessary before citing any number |
 
 ## Do not cite until fixed/rerun
@@ -113,7 +113,7 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 - F2 headline “refuted on fresh_v2” → official closeout now **mixed**, pooled secondary.
 - Row-level TEMP CI → retired; use qid-clustered bootstrap.
 - Attached `paper-core.md` C1-C9 numbering → S16 `docs/audit/paper-core.md` renumbers claims; always state numbering system.
-- `analysis/results_inventory/*` and findings-ledger totals → regenerate after S15/S16 runs before citing totals.
+- `analysis/results_inventory/*` and findings-ledger totals → regenerated in cleanup (910 runs); regenerate again after new runs before citing totals.
 - `analysis/repo-report.md` → pre-S15/S16 exhaustive report; keep for S14 inventory, use this registry + addenda for current state.
 
 ## Incomplete — should be analyzed or explicitly closed
@@ -121,7 +121,7 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 | Priority | Gap | Cheapest next step | Est. calls |
 |---|---|---|---:|
 | P0 | Builder fix + gold_fill/dose rerun | Patch ids, rebuild packs, assert renders, rerun minimal CUR/TEMP cells | ~730 |
-| P1 | Score S16 P4 reasoning from existing rep2 runs; high rep2 pending | Write scored check; run high rep2 + fresh confirm if budget allows | ~0 to score existing; high/fresh extra |
+| P1 | Score S16 P4 reasoning from existing rep2 runs; high rep2 pending | Done in `audit/p4-rescore.md`; write official S16 check; run high rep2 + fresh confirm if budget allows | ~0 to score existing; high/fresh extra |
 | P1 | Full 23-qid abs pool | Dedicated S/M A72 packs for CUR/TEMP/SCRATCH/FREE | set-dependent |
 | P1 | Length-matched FREE-COT | Target TEMP-like output tokens without listing | ~250 |
 | P1 | Human judge spot-check | Complete Dmitry sheet / prevalence sample | 0 LLM if human |
@@ -163,7 +163,7 @@ Rules:
 1. Builder fix landed on master (`c3f84a05`, padded ids + asserts + rebuilt packs); rerun minimal gold_fill/dose readers (P0).
 2. Score/write P4 reasoning check from existing runs; decide high rep2 budget (P1).
 3. Finish abs pool + length-matched FREE-COT only if mechanism/safety claims are needed (P1).
-4. Regenerate findings ledger + results inventory + repo-report addendum after S16 closes (P2).
+4. Findings ledger + results inventory regenerated in cleanup; regenerate again after S16 closes (P2). Repo-report addendum added (`analysis/repo-report-addendum.md`).
 5. Human judge spot-check if judge validity becomes load-bearing (P1/P2).
 '''
 (AUDIT/'registry.md').write_text(md, encoding='utf-8')
