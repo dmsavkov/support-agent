@@ -31,6 +31,11 @@ POSITIONS = ("first", "chrono", "shuffled", "last")
 FILLERS = ("random", "hard")
 
 
+def _hist_sid(i: int) -> str:
+    """A72 store keys are zero-padded (s000, s001, …). Never emit bare s{i}."""
+    return f"s{i:03d}"
+
+
 def _utc() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -65,10 +70,25 @@ def _parse_date_key(s: str) -> str:
     return (s or "")[:10]
 
 
-def _render(session_ids: list[str], store: dict[str, str], dates: dict[str, str]) -> str:
+def _render(
+    session_ids: list[str],
+    store: dict[str, str],
+    dates: dict[str, str],
+    *,
+    require_in_store: bool = True,
+    gold_sids: set[str] | None = None,
+) -> str:
     blocks = []
     for sid in session_ids:
-        blocks.append(f"[id={sid} | {dates.get(sid, 'unknown date')}]\n{store.get(sid, '')}".rstrip())
+        if require_in_store and sid not in store:
+            raise SystemExit(f"pack render: session {sid!r} missing from A72 store (sid padding bug?)")
+        text = store.get(sid, "")
+        if gold_sids is not None and sid in gold_sids and len(text.strip()) < 20:
+            raise SystemExit(
+                f"pack render: gold session {sid!r} has empty/near-empty body "
+                f"({len(text.strip())} chars); refusing to write broken perfect-retrieval pack"
+            )
+        blocks.append(f"[id={sid} | {dates.get(sid, 'unknown date')}]\n{text}".rstrip())
     return "\n\n".join(blocks) + ("\n" if blocks else "")
 
 
@@ -112,7 +132,7 @@ def _write_pack(out_dir: Path, *, arch: str, set_name: str, pack_mode: str, rows
 
 def _gold_and_fillers(qid: str, base: dict, store: dict[str, str], *, filler_kind: str, k: int | None = None):
     hist = base.get("history_session_ids") or []
-    orig_to_rem = {orig: f"s{i}" for i, orig in enumerate(hist)}
+    orig_to_rem = {orig: _hist_sid(i) for i, orig in enumerate(hist)}
     rem_to_orig = {v: k_ for k_, v in orig_to_rem.items()}
     method_rems = list(base.get("reader_context_ids_remapped") or [])
     target_k = k if k is not None else len(method_rems)
@@ -184,7 +204,7 @@ def build_factorial_cell(position: str, filler_kind: str) -> Path:
         if not gold_set:
             gps = base.get("gold_pack_status") or "ABSENT"
         status[gps] += 1
-        memories[qid] = _render(chosen, store, dates)
+        memories[qid] = _render(chosen, store, dates, gold_sids=gold_set or None)
         rows.append(
             {
                 **base,
@@ -224,7 +244,7 @@ def build_a72_chrono() -> Path:
         store = _store(qid)
         dates = _dates_from_method_memory(method_mems.get(qid, ""))
         hist = base.get("history_session_ids") or []
-        rem_to_orig = {f"s{i}": orig for i, orig in enumerate(hist)}
+        rem_to_orig = {_hist_sid(i): orig for i, orig in enumerate(hist)}
         chosen = list(base.get("reader_context_ids_remapped") or [])
         chosen.sort(key=lambda sid: (_parse_date_key(dates.get(sid, "")), sid))
         memories[qid] = _render(chosen, store, dates)
@@ -288,7 +308,7 @@ def build_dose(n_fillers: int, filler_kind: str = "random") -> Path:
         if not gold_set:
             gps = base.get("gold_pack_status") or "ABSENT"
         status[gps] += 1
-        memories[qid] = _render(chosen, store, dates)
+        memories[qid] = _render(chosen, store, dates, gold_sids=gold_set or None)
         rows.append(
             {
                 **base,

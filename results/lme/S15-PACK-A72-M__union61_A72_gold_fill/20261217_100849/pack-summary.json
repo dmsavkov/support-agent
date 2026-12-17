@@ -1,0 +1,11 @@
+{
+  "pack_mode": "gold_fill",
+  "match": "A72 method session count",
+  "seed": 20261211,
+  "gold_pack_status": {
+    "ALL": 54,
+    "PARTIAL": 5,
+    "ABSENT": 2
+  },
+  "n": 61
+}

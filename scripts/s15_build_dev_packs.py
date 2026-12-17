@@ -29,6 +29,11 @@ SEED = 20261211
 HEADER_RE = re.compile(r"^\[id=([^\]|]+)\s*\|\s*([^\]]+)\]\s*$", re.M)
 
 
+def _hist_sid(i: int) -> str:
+    """A72 store keys are zero-padded (s000, s001, …). Never emit bare s{i}."""
+    return f"s{i:03d}"
+
+
 def _utc() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -63,10 +68,23 @@ def _dates_from_method_memory(mem: str) -> dict[str, str]:
     return dates
 
 
-def _render(session_ids: list[str], store: dict[str, str], dates: dict[str, str]) -> str:
+def _render(
+    session_ids: list[str],
+    store: dict[str, str],
+    dates: dict[str, str],
+    *,
+    gold_sids: set[str] | None = None,
+) -> str:
     blocks = []
     for sid in session_ids:
+        if sid not in store:
+            raise SystemExit(f"pack render: session {sid!r} missing from A72 store (sid padding bug?)")
         text = store.get(sid, "")
+        if gold_sids is not None and sid in gold_sids and len(text.strip()) < 20:
+            raise SystemExit(
+                f"pack render: gold session {sid!r} has empty/near-empty body "
+                f"({len(text.strip())} chars); refusing broken gold_fill pack"
+            )
         date = dates.get(sid, "unknown date")
         blocks.append(f"[id={sid} | {date}]\n{text}".rstrip())
     return "\n\n".join(blocks) + ("\n" if blocks else "")
@@ -151,24 +169,23 @@ def build_gold_fill(set_name: str = "union61_A72_gold_fill") -> Path:
         base = preds[qid]
         store = _store(qid)
         hist = base.get("history_session_ids") or []
-        # remapped id sNNN <-> history[N]
-        orig_to_rem = {orig: f"s{i:03d}" if False else f"s{i}" for i, orig in enumerate(hist)}
-        # store uses s0, s1, ... without zero-pad sometimes — detect
-        # From earlier: s000 style? store had s000. hist index 121 -> s121 without pad.
-        orig_to_rem = {orig: f"s{i}" for i, orig in enumerate(hist)}
+        # remapped id sNNN <-> history[N] — must match A72 store zero-padding
+        orig_to_rem = {orig: _hist_sid(i) for i, orig in enumerate(hist)}
         rem_to_orig = {v: k for k, v in orig_to_rem.items()}
 
         method_rems = list(base.get("reader_context_ids_remapped") or [])
         k = len(method_rems)
         evidence = list(base.get("evidence_ids") or [])
         gold_rems = [orig_to_rem[e] for e in evidence if e in orig_to_rem]
+        gold_set: set[str] = set()
         # _abs / no gold: keep method pack (same as gold_only)
         if qid.endswith("_abs") or not gold_rems:
             chosen = method_rems
             gps = base.get("gold_pack_status") or "ABSENT"
             kind = "method_pack"
         else:
-            non_gold = [sid for sid in store if sid not in set(gold_rems)]
+            gold_set = set(gold_rems)
+            non_gold = [sid for sid in store if sid not in gold_set]
             rng = random.Random(f"{SEED}:{qid}")
             rng.shuffle(non_gold)
             need = max(0, k - len(gold_rems))
@@ -184,10 +201,10 @@ def build_gold_fill(set_name: str = "union61_A72_gold_fill") -> Path:
                     if len(chosen) >= k:
                         break
             chosen = chosen[:k]
-            gps = "ALL" if set(gold_rems) <= set(chosen) else ("PARTIAL" if set(gold_rems) & set(chosen) else "ABSENT")
+            gps = "ALL" if gold_set <= set(chosen) else ("PARTIAL" if gold_set & set(chosen) else "ABSENT")
             kind = "gold_fill"
         dates = _dates_from_method_memory(method_mems.get(qid, ""))
-        mem = _render(chosen, store, dates)
+        mem = _render(chosen, store, dates, gold_sids=gold_set or None)
         row = {
             **base,
             "reader_context_ids": [rem_to_orig.get(s, s) for s in chosen],

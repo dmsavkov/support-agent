@@ -1,0 +1,14 @@
+{
+  "pack_mode": "dose_5_random",
+  "n": 61,
+  "gold_pack_status": {
+    "ALL": 55,
+    "PARTIAL": 4,
+    "ABSENT": 2
+  },
+  "median_sessions": 7,
+  "n_fillers": 5,
+  "filler_kind": "random",
+  "gold_position": "first",
+  "seed": 20261211
+}
