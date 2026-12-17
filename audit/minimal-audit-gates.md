@@ -2,6 +2,14 @@
 
 Purpose: every future executor phase and every retroactive check must pass these gates **before** scores are used for claims. Gates are 0-LLM-call and read-only unless a rerun is separately approved.
 
+Canonical implementation lives in stage `orchestration.md` files, not in the generic `.cursor` submodule:
+
+- `spec/stages/s14-closeout/orchestration.md` §8.1
+- `spec/stages/s15-confirmation/orchestration.md`
+- `spec/stages/s16-presentation/orchestration.md`
+
+`.cursor/agents/` is intentionally left as generic agent text; stage triggers, inventories, and gate wiring belong in `spec/stages/<stage>/orchestration.md` (the S10 pattern).
+
 Run the pack gate:
 
 ```bash

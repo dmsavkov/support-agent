@@ -114,6 +114,22 @@ Paid call; held-out hit; day cap breach; spend > 1.5× step estimate; ERN row on
 - **blind-rater** — generalPurpose. *Trigger:* V11 judge packet; every claimed gain of a confirmed/directional arm. *Sees:* qid, question, gold, answer only (no arm names, no model names).
 - **audit-trajectory** — *Trigger:* alarms; close. *Checks:* the stage still serves Findings 1–4; budget path; PAUSED items tracked; no method silently dropped.
 
+### 8.1 Minimal validity gates (post-execution floor)
+
+Canonical checklist: `audit/minimal-audit-gates.md`. Generic agent text lives in `.cursor/agents/`; the stage-specific implementation, triggers, and inventories live here. Run after the first smoke of every new code path and before any score enters the findings ledger:
+
+| Gate | Trigger | Pass rule |
+|---|---|---|
+| G0 rendered pack | any new pack builder/mode | 0 empty session bodies; every chosen/gold id exists in store with exact key format and renders non-empty |
+| G1 negative controls | dose0, token-band, length-target, no-context arms | within pre-registered tolerance, else arm INVALID for claims |
+| G2 provenance | every scored phase | served model, prompt/pack sha, judge rule/mode, set status match intended variables |
+| G3 artifact consistency | every arm check | metrics `n` = notes/predictions rows; titles match pack modes |
+| G4 label validity | agent/query/extraction buckets | recompute buckets from raw steps/files; never trust bucket names alone |
+| G5 fresh exposure | before fresh confirmation | count fresh-touching sessions; stop if exposure budget is exceeded |
+| G6 cost scope | every arm table | state usable vs attempts vs 429 vs cached/discarded scope |
+
+A failed G0/G1/G2 gate is BLOCKING: fix and rebuild before scored runs. The runnable G0 check is `python audit/recompute/minimal_gates.py` (0 calls).
+
 ## 9. Handoff template
 ```
 Agent: <audit-base | audit-experiment-results | audit-trajectory | blind-rater>
@@ -123,7 +139,7 @@ Decision it feeds: <one line>
 Scope: <phase / arms / methods.md ids>
 Snapshot: commit <sha>; runs <ids>; ledger day <date:count>
 Round: r<n> of 3
-Prerequisites done: <tests output path; reports regenerated; planted-bug results path>
+Prerequisites done: <tests output path; reports regenerated; planted-bug results path; minimal_gates.py output path; negative-control results>
 ```
 
 ## 10. Multi-day mechanics {#multi-day}

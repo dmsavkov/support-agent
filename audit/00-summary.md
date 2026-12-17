@@ -65,6 +65,5 @@ See `subagent-prompt-audit.md`: why S15/S16 executors missed the pack-builder bu
 
 - `minimal-audit-gates.md` — G0-G6 post-execution checklist with pass rules.
 - `recompute/minimal_gates.py` — runnable rendered-pack gate; currently FAILs gold_fill/dose/factorial packs and PASSes method/gold-only/chrono-reorder packs.
-- `.cursor/agents/audit-experiment-results.md` — new failure modes 19 (rendered-artifact mismatch) and 20 (negative-control failure ignored).
-- `.cursor/agents/audit-base.md` — rendered-pack sample inspection made explicit.
+- Stage orchestration implementations (canonical; generic `.cursor` submodule intentionally untouched, pointer restored): `spec/stages/s14-closeout/orchestration.md` §8.1, `spec/stages/s15-confirmation/orchestration.md`, `spec/stages/s16-presentation/orchestration.md`.
 - `spec/stages/s15-confirmation/checks/posthoc-validity-gates.md` and `spec/stages/s16-presentation/checks/posthoc-validity-gates.md` — retroactive gate results and citation rules.

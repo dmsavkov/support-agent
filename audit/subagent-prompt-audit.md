@@ -91,7 +91,7 @@ Forbidden:
 
 ## Auditor prompt addendum for pack builders
 
-Add this catalogue item to `audit-experiment-results` / `audit-base` inventory expectations:
+Correction (post-review): the stage-specific implementation belongs in `spec/stages/<stage>/orchestration.md` (S10 pattern), not as a generic `.cursor` edit. The generic catalogue may mirror the item later only if deliberately maintained; the binding stage gate is the orchestration inventory/trigger. Add this catalogue item to the stage auditor inventory expectations:
 
 - **Rendered-artifact mismatch:** pack status says gold present but rendered body is empty/missing/wrong session. Signature: `[id=... | unknown date]` followed by blank/next header; `store.get` defaults; id-format mismatch (`s0` vs `s000`); first-session drop. Check: parse `prompts.md`, count empty bodies, join chosen ids to store keys exactly, verify gold bodies contain evidence turns. Severity: BLOCKING for any perfect-retrieval, dose, position, or filler claim.
 
