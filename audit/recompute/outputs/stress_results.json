@@ -1,0 +1,4257 @@
+{
+  "C1_wrong_decomposition": {
+    "S14-NEM-CUR__fresh_v2_s_A72__rep1": {
+      "n": 35,
+      "wrong": 14,
+      "all_status": {
+        "ALL": 29,
+        "PARTIAL": 4,
+        "ABSENT": 2
+      },
+      "wrong_status": {
+        "ALL": 10,
+        "PARTIAL": 3,
+        "ABSENT": 1
+      },
+      "wrong_ALL_share": 0.7142857142857143,
+      "nonabs_wrong_ALL_share": 0.6923076923076923,
+      "nonabs_wrong": 13,
+      "nonabs_wrong_status": {
+        "PARTIAL": 3,
+        "ABSENT": 1,
+        "ALL": 9
+      }
+    },
+    "S14-NEM-CUR__fresh_v2_m_A72__rep1": {
+      "n": 35,
+      "wrong": 20,
+      "all_status": {
+        "ALL": 23,
+        "PARTIAL": 9,
+        "ABSENT": 3
+      },
+      "wrong_status": {
+        "ALL": 10,
+        "PARTIAL": 7,
+        "ABSENT": 3
+      },
+      "wrong_ALL_share": 0.5,
+      "nonabs_wrong_ALL_share": 0.5,
+      "nonabs_wrong": 18,
+      "nonabs_wrong_status": {
+        "ALL": 9,
+        "PARTIAL": 6,
+        "ABSENT": 3
+      }
+    },
+    "S14-NEM-CUR__fresh_v2_m_A75__rep1": {
+      "n": 35,
+      "wrong": 20,
+      "all_status": {
+        "ALL": 24,
+        "PARTIAL": 9,
+        "ABSENT": 2
+      },
+      "wrong_status": {
+        "ALL": 11,
+        "PARTIAL": 7,
+        "ABSENT": 2
+      },
+      "wrong_ALL_share": 0.55,
+      "nonabs_wrong_ALL_share": 0.5555555555555556,
+      "nonabs_wrong": 18,
+      "nonabs_wrong_status": {
+        "ALL": 10,
+        "PARTIAL": 6,
+        "ABSENT": 2
+      }
+    },
+    "S14-ERN-CUR__fresh_v2_s_A72__rep1": {
+      "n": 35,
+      "wrong": 12,
+      "all_status": {
+        "ALL": 29,
+        "PARTIAL": 4,
+        "ABSENT": 2
+      },
+      "wrong_status": {
+        "ALL": 7,
+        "PARTIAL": 3,
+        "ABSENT": 2
+      },
+      "wrong_ALL_share": 0.5833333333333334,
+      "nonabs_wrong_ALL_share": 0.5454545454545454,
+      "nonabs_wrong": 11,
+      "nonabs_wrong_status": {
+        "PARTIAL": 3,
+        "ABSENT": 2,
+        "ALL": 6
+      }
+    },
+    "S14-ERN-CUR__fresh_v2_m_A72__rep1": {
+      "n": 35,
+      "wrong": 15,
+      "all_status": {
+        "ALL": 23,
+        "PARTIAL": 9,
+        "ABSENT": 3
+      },
+      "wrong_status": {
+        "ALL": 5,
+        "PARTIAL": 7,
+        "ABSENT": 3
+      },
+      "wrong_ALL_share": 0.3333333333333333,
+      "nonabs_wrong_ALL_share": 0.35714285714285715,
+      "nonabs_wrong": 14,
+      "nonabs_wrong_status": {
+        "ALL": 5,
+        "PARTIAL": 6,
+        "ABSENT": 3
+      }
+    },
+    "S14-ERN-CUR__fresh_v2_m_A75__rep1": {
+      "n": 35,
+      "wrong": 14,
+      "all_status": {
+        "ALL": 24,
+        "PARTIAL": 9,
+        "ABSENT": 2
+      },
+      "wrong_status": {
+        "ALL": 6,
+        "PARTIAL": 6,
+        "ABSENT": 2
+      },
+      "wrong_ALL_share": 0.42857142857142855,
+      "nonabs_wrong_ALL_share": 0.38461538461538464,
+      "nonabs_wrong": 13,
+      "nonabs_wrong_status": {
+        "ALL": 5,
+        "PARTIAL": 6,
+        "ABSENT": 2
+      }
+    },
+    "A72_pool120_old": {
+      "n": 120,
+      "wrong": 49,
+      "all_status": {
+        "ALL": 100,
+        "PARTIAL": 18,
+        "ABSENT": 2
+      },
+      "wrong_status": {
+        "ALL": 32,
+        "PARTIAL": 15,
+        "ABSENT": 2
+      },
+      "wrong_ALL_share": 0.6530612244897959,
+      "nonabs_wrong": 48,
+      "nonabs_wrong_status": {
+        "ALL": 31,
+        "PARTIAL": 15,
+        "ABSENT": 2
+      },
+      "nonabs_wrong_ALL_share": 0.6458333333333334
+    },
+    "A72_val40_old": {
+      "n": 40,
+      "wrong": 9,
+      "all_status": {
+        "ALL": 37,
+        "ABSENT": 1,
+        "PARTIAL": 2
+      },
+      "wrong_status": {
+        "ALL": 7,
+        "ABSENT": 1,
+        "PARTIAL": 1
+      },
+      "wrong_ALL_share": 0.7777777777777778,
+      "nonabs_wrong": 9,
+      "nonabs_wrong_status": {
+        "ALL": 7,
+        "ABSENT": 1,
+        "PARTIAL": 1
+      },
+      "nonabs_wrong_ALL_share": 0.7777777777777778
+    },
+    "A72_m_union61_old": {
+      "n": 61,
+      "wrong": 25,
+      "all_status": {
+        "ALL": 37,
+        "ABSENT": 11,
+        "PARTIAL": 13
+      },
+      "wrong_status": {
+        "ABSENT": 9,
+        "ALL": 8,
+        "PARTIAL": 8
+      },
+      "wrong_ALL_share": 0.32,
+      "nonabs_wrong": 23,
+      "nonabs_wrong_status": {
+        "ABSENT": 9,
+        "ALL": 8,
+        "PARTIAL": 6
+      },
+      "nonabs_wrong_ALL_share": 0.34782608695652173
+    },
+    "A75_m_union61_old": {
+      "n": 61,
+      "wrong": 28,
+      "all_status": {
+        "ALL": 47,
+        "PARTIAL": 8,
+        "ABSENT": 6
+      },
+      "wrong_status": {
+        "ALL": 17,
+        "PARTIAL": 7,
+        "ABSENT": 4
+      },
+      "wrong_ALL_share": 0.6071428571428571,
+      "nonabs_wrong": 26,
+      "nonabs_wrong_status": {
+        "ALL": 16,
+        "PARTIAL": 6,
+        "ABSENT": 4
+      },
+      "nonabs_wrong_ALL_share": 0.6153846153846154
+    },
+    "A82_m_union61_old": {
+      "n": 61,
+      "wrong": 26,
+      "all_status": {
+        "ALL": 44,
+        "ABSENT": 7,
+        "PARTIAL": 10
+      },
+      "wrong_status": {
+        "ALL": 14,
+        "ABSENT": 5,
+        "PARTIAL": 7
+      },
+      "wrong_ALL_share": 0.5384615384615384,
+      "nonabs_wrong": 25,
+      "nonabs_wrong_status": {
+        "ALL": 13,
+        "ABSENT": 5,
+        "PARTIAL": 7
+      },
+      "nonabs_wrong_ALL_share": 0.52
+    }
+  },
+  "C2_gold": {
+    "NEM_goldonly_vs_A75method": {
+      "W": 13,
+      "L": 0,
+      "net": 13,
+      "by_type": {
+        "single-session-user": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "net": 0,
+          "share": 0.0
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "W": 0,
+          "L": 0,
+          "net": 0,
+          "share": 0.0
+        },
+        "single-session-preference": {
+          "n": 4,
+          "W": 0,
+          "L": 0,
+          "net": 0,
+          "share": 0.0
+        },
+        "multi-session": {
+          "n": 18,
+          "W": 3,
+          "L": 0,
+          "net": 3,
+          "share": 0.23076923076923078
+        },
+        "knowledge-update": {
+          "n": 12,
+          "W": 3,
+          "L": 0,
+          "net": 3,
+          "share": 0.23076923076923078
+        },
+        "temporal-reasoning": {
+          "n": 16,
+          "W": 7,
+          "L": 0,
+          "net": 7,
+          "share": 0.5384615384615384
+        }
+      },
+      "MS_TR_net": 10,
+      "MS_TR_share": 0.7692307692307693
+    },
+    "ERN_goldonly_vs_A75method": {
+      "W": 12,
+      "L": 1,
+      "net": 11,
+      "by_type": {
+        "single-session-user": {
+          "n": 8,
+          "W": 1,
+          "L": 0,
+          "net": 1,
+          "share": 0.09090909090909091
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "W": 0,
+          "L": 0,
+          "net": 0,
+          "share": 0.0
+        },
+        "single-session-preference": {
+          "n": 4,
+          "W": 1,
+          "L": 0,
+          "net": 1,
+          "share": 0.09090909090909091
+        },
+        "multi-session": {
+          "n": 18,
+          "W": 6,
+          "L": 1,
+          "net": 5,
+          "share": 0.45454545454545453
+        },
+        "knowledge-update": {
+          "n": 12,
+          "W": 0,
+          "L": 0,
+          "net": 0,
+          "share": 0.0
+        },
+        "temporal-reasoning": {
+          "n": 16,
+          "W": 4,
+          "L": 0,
+          "net": 4,
+          "share": 0.36363636363636365
+        }
+      },
+      "MS_TR_net": 9,
+      "MS_TR_share": 0.8181818181818182
+    },
+    "NEM_goldonly_vs_A72method": {
+      "W": 12,
+      "L": 2,
+      "net": 10,
+      "by_type": {
+        "single-session-user": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "net": 0,
+          "share": 0.0
+        },
+        "single-session-assistant": {
+          "n": 3,
+          "W": 0,
+          "L": 0,
+          "net": 0,
+          "share": 0.0
+        },
+        "single-session-preference": {
+          "n": 4,
+          "W": 1,
+          "L": 0,
+          "net": 1,
+          "share": 0.1
+        },
+        "multi-session": {
+          "n": 18,
+          "W": 3,
+          "L": 1,
+          "net": 2,
+          "share": 0.2
+        },
+        "knowledge-update": {
+          "n": 12,
+          "W": 1,
+          "L": 1,
+          "net": 0,
+          "share": 0.0
+        },
+        "temporal-reasoning": {
+          "n": 16,
+          "W": 7,
+          "L": 0,
+          "net": 7,
+          "share": 0.7
+        }
+      },
+      "MS_TR_net": 9,
+      "MS_TR_share": 0.9
+    },
+    "NEM_goldfillCUR_mean_vs_A72": {
+      "r1_vs_A72": {
+        "W": 9,
+        "L": 12,
+        "net": -3,
+        "by_type": {
+          "multi-session": {
+            "n": 18,
+            "W": 3,
+            "L": 5,
+            "net": -2,
+            "share": 0.6666666666666666
+          },
+          "single-session-preference": {
+            "n": 4,
+            "W": 1,
+            "L": 0,
+            "net": 1,
+            "share": -0.3333333333333333
+          },
+          "knowledge-update": {
+            "n": 12,
+            "W": 1,
+            "L": 2,
+            "net": -1,
+            "share": 0.3333333333333333
+          },
+          "single-session-user": {
+            "n": 8,
+            "W": 0,
+            "L": 1,
+            "net": -1,
+            "share": 0.3333333333333333
+          },
+          "temporal-reasoning": {
+            "n": 16,
+            "W": 4,
+            "L": 2,
+            "net": 2,
+            "share": -0.6666666666666666
+          },
+          "single-session-assistant": {
+            "n": 3,
+            "W": 0,
+            "L": 2,
+            "net": -2,
+            "share": 0.6666666666666666
+          }
+        },
+        "MS_TR_net": 0,
+        "MS_TR_share": -0.0
+      },
+      "r2_vs_A72": {
+        "W": 7,
+        "L": 11,
+        "net": -4,
+        "by_type": {
+          "multi-session": {
+            "n": 18,
+            "W": 3,
+            "L": 4,
+            "net": -1,
+            "share": 0.25
+          },
+          "single-session-preference": {
+            "n": 4,
+            "W": 0,
+            "L": 0,
+            "net": 0,
+            "share": -0.0
+          },
+          "knowledge-update": {
+            "n": 12,
+            "W": 1,
+            "L": 2,
+            "net": -1,
+            "share": 0.25
+          },
+          "single-session-user": {
+            "n": 8,
+            "W": 0,
+            "L": 1,
+            "net": -1,
+            "share": 0.25
+          },
+          "temporal-reasoning": {
+            "n": 16,
+            "W": 3,
+            "L": 2,
+            "net": 1,
+            "share": -0.25
+          },
+          "single-session-assistant": {
+            "n": 3,
+            "W": 0,
+            "L": 2,
+            "net": -2,
+            "share": 0.5
+          }
+        },
+        "MS_TR_net": 0,
+        "MS_TR_share": -0.0
+      }
+    },
+    "NEM_goldfillCUR_vs_goldonly": {
+      "r1": {
+        "W": 3,
+        "L": 16,
+        "net": -13,
+        "by_type": {
+          "multi-session": {
+            "n": 18,
+            "W": 2,
+            "L": 6,
+            "net": -4,
+            "share": 0.3076923076923077
+          },
+          "single-session-preference": {
+            "n": 4,
+            "W": 0,
+            "L": 0,
+            "net": 0,
+            "share": -0.0
+          },
+          "knowledge-update": {
+            "n": 12,
+            "W": 1,
+            "L": 2,
+            "net": -1,
+            "share": 0.07692307692307693
+          },
+          "single-session-user": {
+            "n": 8,
+            "W": 0,
+            "L": 1,
+            "net": -1,
+            "share": 0.07692307692307693
+          },
+          "temporal-reasoning": {
+            "n": 16,
+            "W": 0,
+            "L": 5,
+            "net": -5,
+            "share": 0.38461538461538464
+          },
+          "single-session-assistant": {
+            "n": 3,
+            "W": 0,
+            "L": 2,
+            "net": -2,
+            "share": 0.15384615384615385
+          }
+        },
+        "MS_TR_net": -9,
+        "MS_TR_share": 0.6923076923076923
+      },
+      "r2": {
+        "W": 3,
+        "L": 17,
+        "net": -14,
+        "by_type": {
+          "multi-session": {
+            "n": 18,
+            "W": 2,
+            "L": 5,
+            "net": -3,
+            "share": 0.21428571428571427
+          },
+          "single-session-preference": {
+            "n": 4,
+            "W": 0,
+            "L": 1,
+            "net": -1,
+            "share": 0.07142857142857142
+          },
+          "knowledge-update": {
+            "n": 12,
+            "W": 1,
+            "L": 2,
+            "net": -1,
+            "share": 0.07142857142857142
+          },
+          "single-session-user": {
+            "n": 8,
+            "W": 0,
+            "L": 1,
+            "net": -1,
+            "share": 0.07142857142857142
+          },
+          "temporal-reasoning": {
+            "n": 16,
+            "W": 0,
+            "L": 6,
+            "net": -6,
+            "share": 0.42857142857142855
+          },
+          "single-session-assistant": {
+            "n": 3,
+            "W": 0,
+            "L": 2,
+            "net": -2,
+            "share": 0.14285714285714285
+          }
+        },
+        "MS_TR_net": -9,
+        "MS_TR_share": 0.6428571428571429
+      }
+    },
+    "tokens_mean": {
+      "methodA72_CUR": {
+        "in": 14488.639344262296,
+        "out": 30.901639344262296
+      },
+      "methodA75_CUR": {
+        "in": 28520.032786885247,
+        "out": 36.01639344262295
+      },
+      "goldonlyA75_CUR": {
+        "in": 9300.803278688525,
+        "out": 27.704918032786885
+      },
+      "goldfillCUR_r1": {
+        "in": 11858.081967213115,
+        "out": 28.59016393442623
+      },
+      "goldfillTEMP_r1": {
+        "in": 11903.081967213115,
+        "out": 140.9344262295082
+      }
+    }
+  },
+  "C2_goldfill_pack_sample": [
+    {
+      "qid": "0100672e",
+      "type": "multi-session",
+      "n_ctx": 5,
+      "ev": [
+        "answer_35c9798c_1",
+        "answer_35c9798c_2"
+      ],
+      "ctx_head": [
+        "s009",
+        "6cdb938b_2",
+        "answer_35c9798c_2"
+      ],
+      "keys": [
+        "question_id",
+        "ability",
+        "deletion_abstention",
+        "question_type",
+        "question_date",
+        "question",
+        "gold",
+        "evidence_ids",
+        "history_session_ids",
+        "reader_context_ids",
+        "retrieved_session_ids",
+        "ranked_session_ids",
+        "reader_context_ids_remapped",
+        "setting",
+        "gold_pack_status",
+        "pack_mode",
+        "n_gold_in_pack",
+        "n_sessions",
+        "target_k",
+        "gold_fill_seed"
+      ]
+    },
+    {
+      "qid": "06878be2",
+      "type": "single-session-preference",
+      "n_ctx": 5,
+      "ev": [
+        "answer_555dfb94"
+      ],
+      "ctx_head": [
+        "ultrachat_226769",
+        "answer_555dfb94",
+        "sharegpt_zyMCY52_19"
+      ],
+      "keys": [
+        "question_id",
+        "ability",
+        "deletion_abstention",
+        "question_type",
+        "question_date",
+        "question",
+        "gold",
+        "evidence_ids",
+        "history_session_ids",
+        "reader_context_ids",
+        "retrieved_session_ids",
+        "ranked_session_ids",
+        "reader_context_ids_remapped",
+        "setting",
+        "gold_pack_status",
+        "pack_mode",
+        "n_gold_in_pack",
+        "n_sessions",
+        "target_k",
+        "gold_fill_seed"
+      ]
+    },
+    {
+      "qid": "07741c45",
+      "type": "knowledge-update",
+      "n_ctx": 5,
+      "ev": [
+        "answer_7e9ad7b4_1",
+        "answer_7e9ad7b4_2"
+      ],
+      "ctx_head": [
+        "ultrachat_238844",
+        "answer_7e9ad7b4_2",
+        "s021"
+      ],
+      "keys": [
+        "question_id",
+        "ability",
+        "deletion_abstention",
+        "question_type",
+        "question_date",
+        "question",
+        "gold",
+        "evidence_ids",
+        "history_session_ids",
+        "reader_context_ids",
+        "retrieved_session_ids",
+        "ranked_session_ids",
+        "reader_context_ids_remapped",
+        "setting",
+        "gold_pack_status",
+        "pack_mode",
+        "n_gold_in_pack",
+        "n_sessions",
+        "target_k",
+        "gold_fill_seed"
+      ]
+    }
+  ],
+  "C3_TEMP": {
+    "fv1_NEM": {
+      "CUR_n": 40,
+      "CUR_correct": 30,
+      "TEMP_correct_on_common": 31,
+      "common": 40,
+      "W": 3,
+      "L": 2,
+      "net": 1,
+      "mean_tok_out_CUR": 25.95,
+      "mean_tok_out_TEMP": 157.725,
+      "mean_tok_in_CUR": 14471.125,
+      "mean_tok_in_TEMP": 14516.125
+    },
+    "fv2_NEM_S72": {
+      "CUR_n": 35,
+      "CUR_correct": 21,
+      "TEMP_correct_on_common": 24,
+      "common": 35,
+      "W": 4,
+      "L": 1,
+      "net": 3,
+      "mean_tok_out_CUR": 23.17142857142857,
+      "mean_tok_out_TEMP": 147.11428571428573,
+      "mean_tok_in_CUR": 14846.6,
+      "mean_tok_in_TEMP": 14891.6
+    },
+    "fv2_NEM_M72": {
+      "CUR_n": 35,
+      "CUR_correct": 15,
+      "TEMP_correct_on_common": 19,
+      "common": 35,
+      "W": 5,
+      "L": 1,
+      "net": 4,
+      "mean_tok_out_CUR": 26.457142857142856,
+      "mean_tok_out_TEMP": 161.22857142857143,
+      "mean_tok_in_CUR": 14203.228571428572,
+      "mean_tok_in_TEMP": 14248.228571428572
+    },
+    "fv2_NEM_M75": {
+      "CUR_n": 35,
+      "CUR_correct": 15,
+      "TEMP_correct_on_common": 19,
+      "common": 35,
+      "W": 5,
+      "L": 1,
+      "net": 4,
+      "mean_tok_out_CUR": 28.37142857142857,
+      "mean_tok_out_TEMP": 172.77142857142857,
+      "mean_tok_in_CUR": 27707.628571428573,
+      "mean_tok_in_TEMP": 27752.628571428573
+    },
+    "fv2_ERN_S72": {
+      "CUR_n": 35,
+      "CUR_correct": 23,
+      "TEMP_correct_on_common": 29,
+      "common": 35,
+      "W": 8,
+      "L": 2,
+      "net": 6,
+      "mean_tok_out_CUR": 32.142857142857146,
+      "mean_tok_out_TEMP": 162.11428571428573,
+      "mean_tok_in_CUR": 14239.228571428572,
+      "mean_tok_in_TEMP": 14280.228571428572
+    },
+    "fv2_ERN_M72": {
+      "CUR_n": 35,
+      "CUR_correct": 20,
+      "TEMP_correct_on_common": 24,
+      "common": 35,
+      "W": 5,
+      "L": 1,
+      "net": 4,
+      "mean_tok_out_CUR": 29.257142857142856,
+      "mean_tok_out_TEMP": 162.22857142857143,
+      "mean_tok_in_CUR": 13614.628571428571,
+      "mean_tok_in_TEMP": 13655.628571428571
+    },
+    "fv2_ERN_M75": {
+      "CUR_n": 35,
+      "CUR_correct": 21,
+      "TEMP_correct_on_common": 23,
+      "common": 35,
+      "W": 3,
+      "L": 1,
+      "net": 2,
+      "mean_tok_out_CUR": 32.91428571428571,
+      "mean_tok_out_TEMP": 177.42857142857142,
+      "mean_tok_in_CUR": 26592.457142857143,
+      "mean_tok_in_TEMP": 26633.457142857143
+    },
+    "pooled_boot": {
+      "fv1_only": {
+        "net": 1,
+        "n_qids": 40,
+        "n_rows": 40,
+        "p5": -3,
+        "p95": 5
+      },
+      "fv2_only": {
+        "net": 23,
+        "n_qids": 70,
+        "n_rows": 210,
+        "p5": 13,
+        "p95": 33
+      },
+      "v1+v2": {
+        "net": 24,
+        "n_qids": 110,
+        "n_rows": 250,
+        "p5": 14,
+        "p95": 35
+      }
+    },
+    "abs": {
+      "fv1_NEM": {
+        "CUR": {
+          "n_abs": 4,
+          "correct": 4,
+          "abstained": 4,
+          "over_ans": 0
+        },
+        "TEMP": {
+          "n_abs": 4,
+          "correct": 3,
+          "abstained": 3,
+          "over_ans": 1
+        }
+      },
+      "fv2_NEM_S72": {
+        "CUR": {
+          "n_abs": 2,
+          "correct": 1,
+          "abstained": 1,
+          "over_ans": 1
+        },
+        "TEMP": {
+          "n_abs": 2,
+          "correct": 1,
+          "abstained": 1,
+          "over_ans": 1
+        }
+      },
+      "fv2_NEM_M72": {
+        "CUR": {
+          "n_abs": 3,
+          "correct": 1,
+          "abstained": 1,
+          "over_ans": 2
+        },
+        "TEMP": {
+          "n_abs": 3,
+          "correct": 1,
+          "abstained": 1,
+          "over_ans": 2
+        }
+      },
+      "fv2_NEM_M75": {
+        "CUR": {
+          "n_abs": 3,
+          "correct": 1,
+          "abstained": 1,
+          "over_ans": 2
+        },
+        "TEMP": {
+          "n_abs": 3,
+          "correct": 1,
+          "abstained": 1,
+          "over_ans": 2
+        }
+      },
+      "fv2_ERN_S72": {
+        "CUR": {
+          "n_abs": 2,
+          "correct": 1,
+          "abstained": 1,
+          "over_ans": 1
+        },
+        "TEMP": {
+          "n_abs": 2,
+          "correct": 1,
+          "abstained": 0,
+          "over_ans": 2
+        }
+      },
+      "fv2_ERN_M72": {
+        "CUR": {
+          "n_abs": 3,
+          "correct": 2,
+          "abstained": 2,
+          "over_ans": 1
+        },
+        "TEMP": {
+          "n_abs": 3,
+          "correct": 2,
+          "abstained": 1,
+          "over_ans": 2
+        }
+      },
+      "fv2_ERN_M75": {
+        "CUR": {
+          "n_abs": 3,
+          "correct": 2,
+          "abstained": 2,
+          "over_ans": 1
+        },
+        "TEMP": {
+          "n_abs": 3,
+          "correct": 3,
+          "abstained": 1,
+          "over_ans": 2
+        }
+      }
+    },
+    "length_by_cell": {
+      "fv1_NEM_CUR": [
+        {
+          "q": 0,
+          "tok_mean": 16,
+          "acc": 0.9,
+          "n": 10
+        },
+        {
+          "q": 1,
+          "tok_mean": 18.7,
+          "acc": 0.9,
+          "n": 10
+        },
+        {
+          "q": 2,
+          "tok_mean": 22.6,
+          "acc": 0.6,
+          "n": 10
+        },
+        {
+          "q": 3,
+          "tok_mean": 46.5,
+          "acc": 0.6,
+          "n": 10
+        }
+      ],
+      "fv1_NEM_TEMP": [
+        {
+          "q": 0,
+          "tok_mean": 85.4,
+          "acc": 0.9,
+          "n": 10
+        },
+        {
+          "q": 1,
+          "tok_mean": 121.7,
+          "acc": 0.8,
+          "n": 10
+        },
+        {
+          "q": 2,
+          "tok_mean": 163.1,
+          "acc": 0.7,
+          "n": 10
+        },
+        {
+          "q": 3,
+          "tok_mean": 260.7,
+          "acc": 0.7,
+          "n": 10
+        }
+      ],
+      "fv2_NEM_S72_CUR": [
+        {
+          "q": 0,
+          "tok_mean": 16.375,
+          "acc": 0.75,
+          "n": 8
+        },
+        {
+          "q": 1,
+          "tok_mean": 18.333333333333332,
+          "acc": 0.7777777777777778,
+          "n": 9
+        },
+        {
+          "q": 2,
+          "tok_mean": 22.333333333333332,
+          "acc": 0.5555555555555556,
+          "n": 9
+        },
+        {
+          "q": 3,
+          "tok_mean": 34.888888888888886,
+          "acc": 0.3333333333333333,
+          "n": 9
+        }
+      ],
+      "fv2_NEM_S72_TEMP": [
+        {
+          "q": 0,
+          "tok_mean": 80.125,
+          "acc": 0.75,
+          "n": 8
+        },
+        {
+          "q": 1,
+          "tok_mean": 117.11111111111111,
+          "acc": 0.5555555555555556,
+          "n": 9
+        },
+        {
+          "q": 2,
+          "tok_mean": 140.11111111111111,
+          "acc": 1.0,
+          "n": 9
+        },
+        {
+          "q": 3,
+          "tok_mean": 243.66666666666666,
+          "acc": 0.4444444444444444,
+          "n": 9
+        }
+      ],
+      "fv2_NEM_M72_CUR": [
+        {
+          "q": 0,
+          "tok_mean": 16,
+          "acc": 0.5,
+          "n": 8
+        },
+        {
+          "q": 1,
+          "tok_mean": 21.22222222222222,
+          "acc": 0.5555555555555556,
+          "n": 9
+        },
+        {
+          "q": 2,
+          "tok_mean": 24,
+          "acc": 0.2222222222222222,
+          "n": 9
+        },
+        {
+          "q": 3,
+          "tok_mean": 43.44444444444444,
+          "acc": 0.4444444444444444,
+          "n": 9
+        }
+      ],
+      "fv2_NEM_M72_TEMP": [
+        {
+          "q": 0,
+          "tok_mean": 86.125,
+          "acc": 0.625,
+          "n": 8
+        },
+        {
+          "q": 1,
+          "tok_mean": 114.11111111111111,
+          "acc": 0.7777777777777778,
+          "n": 9
+        },
+        {
+          "q": 2,
+          "tok_mean": 158.11111111111111,
+          "acc": 0.4444444444444444,
+          "n": 9
+        },
+        {
+          "q": 3,
+          "tok_mean": 278.22222222222223,
+          "acc": 0.3333333333333333,
+          "n": 9
+        }
+      ],
+      "fv2_NEM_M75_CUR": [
+        {
+          "q": 0,
+          "tok_mean": 16.375,
+          "acc": 0.5,
+          "n": 8
+        },
+        {
+          "q": 1,
+          "tok_mean": 20.88888888888889,
+          "acc": 0.6666666666666666,
+          "n": 9
+        },
+        {
+          "q": 2,
+          "tok_mean": 23.77777777777778,
+          "acc": 0.2222222222222222,
+          "n": 9
+        },
+        {
+          "q": 3,
+          "tok_mean": 51.111111111111114,
+          "acc": 0.3333333333333333,
+          "n": 9
+        }
+      ],
+      "fv2_NEM_M75_TEMP": [
+        {
+          "q": 0,
+          "tok_mean": 80.875,
+          "acc": 0.75,
+          "n": 8
+        },
+        {
+          "q": 1,
+          "tok_mean": 125.33333333333333,
+          "acc": 0.5555555555555556,
+          "n": 9
+        },
+        {
+          "q": 2,
+          "tok_mean": 166,
+          "acc": 0.4444444444444444,
+          "n": 9
+        },
+        {
+          "q": 3,
+          "tok_mean": 308.6666666666667,
+          "acc": 0.4444444444444444,
+          "n": 9
+        }
+      ],
+      "fv2_ERN_S72_CUR": [
+        {
+          "q": 0,
+          "tok_mean": 12.375,
+          "acc": 0.75,
+          "n": 8
+        },
+        {
+          "q": 1,
+          "tok_mean": 14.555555555555555,
+          "acc": 0.8888888888888888,
+          "n": 9
+        },
+        {
+          "q": 2,
+          "tok_mean": 28.333333333333332,
+          "acc": 0.7777777777777778,
+          "n": 9
+        },
+        {
+          "q": 3,
+          "tok_mean": 71.11111111111111,
+          "acc": 0.2222222222222222,
+          "n": 9
+        }
+      ],
+      "fv2_ERN_S72_TEMP": [
+        {
+          "q": 0,
+          "tok_mean": 100.25,
+          "acc": 0.875,
+          "n": 8
+        },
+        {
+          "q": 1,
+          "tok_mean": 125.55555555555556,
+          "acc": 1.0,
+          "n": 9
+        },
+        {
+          "q": 2,
+          "tok_mean": 155.55555555555554,
+          "acc": 0.8888888888888888,
+          "n": 9
+        },
+        {
+          "q": 3,
+          "tok_mean": 260.22222222222223,
+          "acc": 0.5555555555555556,
+          "n": 9
+        }
+      ],
+      "fv2_ERN_M72_CUR": [
+        {
+          "q": 0,
+          "tok_mean": 12.625,
+          "acc": 0.875,
+          "n": 8
+        },
+        {
+          "q": 1,
+          "tok_mean": 18.444444444444443,
+          "acc": 0.6666666666666666,
+          "n": 9
+        },
+        {
+          "q": 2,
+          "tok_mean": 22.77777777777778,
+          "acc": 0.3333333333333333,
+          "n": 9
+        },
+        {
+          "q": 3,
+          "tok_mean": 61.333333333333336,
+          "acc": 0.4444444444444444,
+          "n": 9
+        }
+      ],
+      "fv2_ERN_M72_TEMP": [
+        {
+          "q": 0,
+          "tok_mean": 88.5,
+          "acc": 0.875,
+          "n": 8
+        },
+        {
+          "q": 1,
+          "tok_mean": 124.55555555555556,
+          "acc": 0.6666666666666666,
+          "n": 9
+        },
+        {
+          "q": 2,
+          "tok_mean": 166.88888888888889,
+          "acc": 0.5555555555555556,
+          "n": 9
+        },
+        {
+          "q": 3,
+          "tok_mean": 260.77777777777777,
+          "acc": 0.6666666666666666,
+          "n": 9
+        }
+      ],
+      "fv2_ERN_M75_CUR": [
+        {
+          "q": 0,
+          "tok_mean": 13.5,
+          "acc": 0.75,
+          "n": 8
+        },
+        {
+          "q": 1,
+          "tok_mean": 19.666666666666668,
+          "acc": 0.5555555555555556,
+          "n": 9
+        },
+        {
+          "q": 2,
+          "tok_mean": 27.11111111111111,
+          "acc": 0.5555555555555556,
+          "n": 9
+        },
+        {
+          "q": 3,
+          "tok_mean": 69.22222222222223,
+          "acc": 0.5555555555555556,
+          "n": 9
+        }
+      ],
+      "fv2_ERN_M75_TEMP": [
+        {
+          "q": 0,
+          "tok_mean": 97.125,
+          "acc": 0.75,
+          "n": 8
+        },
+        {
+          "q": 1,
+          "tok_mean": 138.66666666666666,
+          "acc": 0.5555555555555556,
+          "n": 9
+        },
+        {
+          "q": 2,
+          "tok_mean": 187.77777777777777,
+          "acc": 0.5555555555555556,
+          "n": 9
+        },
+        {
+          "q": 3,
+          "tok_mean": 277.22222222222223,
+          "acc": 0.7777777777777778,
+          "n": 9
+        }
+      ]
+    }
+  },
+  "C3_flips_sample": [
+    {
+      "cell": "fv1_NEM",
+      "qid": "09ba9854_abs",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 24,
+      "TEMP_tok_out": 329,
+      "CUR_answer": "I don't have enough information in our past conversations to answer this.",
+      "TEMP_answer": "You will save approximately $151\u2013$241 (\u00a516,800\u2013\u00a526,800) one way by taking the Airport Limousine Bus instead of a taxi from Narita Airport to your hotel in Shinj",
+      "gold": "The information provided is not enough. You did not mention how much will the bus take.",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv1_NEM",
+      "qid": "58ef2f1c",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 20,
+      "TEMP_tok_out": 227,
+      "CUR_answer": "February 2023",
+      "TEMP_answer": "You volunteered at the \"Love is in the Air\" fundraising dinner on Valentine's Day, February 14, 2023.",
+      "gold": "February 14th",
+      "type": "single-session-user"
+    },
+    {
+      "cell": "fv1_NEM",
+      "qid": "66f24dbb",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 26,
+      "TEMP_tok_out": 105,
+      "CUR_answer": "A yellow dress and a pair of earrings to match.",
+      "TEMP_answer": "You bought your sister a yellow dress and a pair of matching earrings for her birthday.",
+      "gold": "a yellow dress",
+      "type": "single-session-user"
+    },
+    {
+      "cell": "fv1_NEM",
+      "qid": "d851d5ba",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 35,
+      "TEMP_tok_out": 180,
+      "CUR_answer": "$3,750",
+      "TEMP_answer": "You raised a total of $2,750 for charity.",
+      "gold": "$3,750",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv1_NEM",
+      "qid": "gpt4_d9af6064",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 22,
+      "TEMP_tok_out": 117,
+      "CUR_answer": "The smart thermostat was set up first.",
+      "TEMP_answer": "The new router was set up first.",
+      "gold": "new router",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_S72",
+      "qid": "0bc8ad93",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 26,
+      "TEMP_tok_out": 191,
+      "CUR_answer": "Yes, you visited with a friend who is a chemistry professor.",
+      "TEMP_answer": "No, you did not visit with a friend. You visited the Natural History Museum with your dad.",
+      "gold": "No, you did not visit with a friend.",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_S72",
+      "qid": "6d550036",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 21,
+      "TEMP_tok_out": 107,
+      "CUR_answer": "2",
+      "TEMP_answer": "1",
+      "gold": "2",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_NEM_S72",
+      "qid": "9aaed6a3",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 24,
+      "TEMP_tok_out": 122,
+      "CUR_answer": "I don't have enough information in our past conversations to answer this.",
+      "TEMP_answer": "You earned $0.75 in cashback at SaveMart last Thursday.",
+      "gold": "$0.75",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_NEM_S72",
+      "qid": "gpt4_0b2f1d21",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 22,
+      "TEMP_tok_out": 123,
+      "CUR_answer": "The purchase of the coffee maker happened first.",
+      "TEMP_answer": "The malfunction of the stand mixer happened first.",
+      "gold": "The malfunction of the stand mixer",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_S72",
+      "qid": "gpt4_5438fa52",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 22,
+      "TEMP_tok_out": 141,
+      "CUR_answer": "Your attendance at a cultural festival happened first.",
+      "TEMP_answer": "The start of your Spanish classes happened first.",
+      "gold": "Spanish classes",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_M72",
+      "qid": "1faac195",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 16,
+      "TEMP_tok_out": 175,
+      "CUR_answer": "San Francisco",
+      "TEMP_answer": "Your sister Emily lives in Denver.",
+      "gold": "Denver",
+      "type": "single-session-user"
+    },
+    {
+      "cell": "fv2_NEM_M72",
+      "qid": "95228167",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 79,
+      "TEMP_tok_out": 512,
+      "CUR_answer": "When looking for a new guitar, consider your playing style and musical preferences, body shape and construction, neck and fingerboard, electronics, tone, playab",
+      "TEMP_answer": "When visiting the music store, focus on these key areas: (1) Body and construction\u2014decide between a contoured bolt-on neck guitar like a Stratocaster (lighter, ",
+      "gold": "The user would prefer responses that highlight the differences between Fender Stratocaster and Gibson Les Paul electric ",
+      "type": "single-session-preference"
+    },
+    {
+      "cell": "fv2_NEM_M72",
+      "qid": "9d25d4e0",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 26,
+      "TEMP_tok_out": 171,
+      "CUR_answer": "3",
+      "TEMP_answer": "2",
+      "gold": "3",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_NEM_M72",
+      "qid": "e66b632c",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 23,
+      "TEMP_tok_out": 270,
+      "CUR_answer": "26 minutes and 30 seconds",
+      "TEMP_answer": "Your previous personal best time for the charity 5K run was 27 minutes and 45 seconds.",
+      "gold": "27 minutes and 45 seconds",
+      "type": "knowledge-update"
+    },
+    {
+      "cell": "fv2_NEM_M72",
+      "qid": "gpt4_18c2b244",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 74,
+      "TEMP_tok_out": 316,
+      "CUR_answer": "I used a Buy One Get One Free coupon on Luvs diapers at Walmart, I signed up for the rewards program at ShopRite, I redeemed $12 cashback for a $10 Amazon gift ",
+      "TEMP_answer": "1) I used a Buy One Get One Free coupon on Luvs diapers at Walmart (2023-04-01), 2) I redeemed $12 cashback for a $10 Amazon gift card from Ibotta (2023-04-10),",
+      "gold": "First, I used a Buy One Get One Free coupon on Luvs diapers at Walmart. Then, I redeemed $12 cashback for a $10 Amazon g",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_M72",
+      "qid": "gpt4_4cd9eba1",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 17,
+      "TEMP_tok_out": 112,
+      "CUR_answer": "4 weeks",
+      "TEMP_answer": "1 week",
+      "gold": "one week",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_M75",
+      "qid": "1faac195",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 16,
+      "TEMP_tok_out": 75,
+      "CUR_answer": "San Francisco",
+      "TEMP_answer": "Your sister Emily lives in Denver.",
+      "gold": "Denver",
+      "type": "single-session-user"
+    },
+    {
+      "cell": "fv2_NEM_M75",
+      "qid": "9d25d4e0",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 21,
+      "TEMP_tok_out": 423,
+      "CUR_answer": "2",
+      "TEMP_answer": "3 pieces of jewelry",
+      "gold": "3",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_NEM_M75",
+      "qid": "b46e15ed",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 24,
+      "TEMP_tok_out": 179,
+      "CUR_answer": "I don't have enough information in our past conversations to answer this.",
+      "TEMP_answer": "2 months",
+      "gold": "2",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_M75",
+      "qid": "e982271f",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 16,
+      "TEMP_tok_out": 100,
+      "CUR_answer": "Revolution Hall",
+      "TEMP_answer": "The Liquor Store",
+      "gold": "Revolution Hall",
+      "type": "single-session-assistant"
+    },
+    {
+      "cell": "fv2_NEM_M75",
+      "qid": "gpt4_18c2b244",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 74,
+      "TEMP_tok_out": 311,
+      "CUR_answer": "I used a Buy One Get One Free coupon on Luvs diapers at Walmart, I signed up for the rewards program at ShopRite, I redeemed $12 cashback for a $10 Amazon gift ",
+      "TEMP_answer": "1. I used a Buy One Get One Free coupon on Luvs diapers at Walmart (2023-04-01), 2. I redeemed $12 cashback for a $10 Amazon gift card from Ibotta (2023-04-10),",
+      "gold": "First, I used a Buy One Get One Free coupon on Luvs diapers at Walmart. Then, I redeemed $12 cashback for a $10 Amazon g",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_M75",
+      "qid": "gpt4_4cd9eba1",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 17,
+      "TEMP_tok_out": 101,
+      "CUR_answer": "3 weeks",
+      "TEMP_answer": "1 week",
+      "gold": "one week",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "0bc8ad93",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 45,
+      "TEMP_tok_out": 298,
+      "CUR_answer": "Yes, with a friend \u2014 specifically a friend who is a chemistry professor \u2014 on a behind-the-scenes tour of the Science Museum that included rare minerals and a ha",
+      "TEMP_answer": "Not with a friend \u2014 the nearest museum visit on record (Natural History Museum, 2023-02-17) was with your dad, though it was about three weeks ago rather than t",
+      "gold": "No, you did not visit with a friend.",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "28dc39ac",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 96,
+      "TEMP_tok_out": 276,
+      "CUR_answer": "225 hours total (The Last of Us Part II: 30h hard + 25h normal + completed on both difficulties per s011; Assassin's Creed Odyssey: 70h; Celeste: 10h; Hyper Lig",
+      "TEMP_answer": "About 140 hours total across the games you mentioned: Assassin's Creed Odyssey (~70), The Last of Us Part II (30 on hard + 25 on normal = 55), Celeste (10), and",
+      "gold": "140 hours",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "38146c39",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 68,
+      "TEMP_tok_out": 169,
+      "CUR_answer": "Try adding a pinch of flaky sea salt or kosher salt to enhance the flavor, and consider using turbinado sugar (in place of some granulated sugar) for a richer, ",
+      "TEMP_answer": "I don't have enough information in our past conversations to answer this.",
+      "gold": "The user would prefer responses that build upon their previous experimentation with turbinado sugar, suggesting ingredie",
+      "type": "single-session-preference"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "50635ada",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 52,
+      "TEMP_tok_out": 106,
+      "CUR_answer": "The records don't state a previous United frequent flyer status; they only mention reaching 20,000 miles and Premier Silver (Sep 2022) and later Premier Gold (M",
+      "TEMP_answer": "Premier Silver.",
+      "gold": "Premier Silver",
+      "type": "knowledge-update"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "6d550036",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 36,
+      "TEMP_tok_out": 170,
+      "CUR_answer": "1 (leading a team of five engineers on a product feature launch; the earlier high-priority project was completed, not currently led)",
+      "TEMP_answer": "Two \u2014 leading a team of five engineers on a June product feature launch, and leading the Ethereum M\u00e9xico Community Team's community event.",
+      "gold": "2",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "9aaed6a3",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 14,
+      "TEMP_tok_out": 317,
+      "CUR_answer": "$0.75",
+      "TEMP_answer": "No cashback amount is recorded for last Thursday (2023-05-25). The only logged SaveMart purchase is $75 from \"last Thursday\" as of 2023-05-23 (i.e., 2023-05-18)",
+      "gold": "$0.75",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "b29f3365",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 12,
+      "TEMP_tok_out": 140,
+      "CUR_answer": "Six weeks",
+      "TEMP_answer": "Four weeks \u2014 you'd been taking lessons with Alex for six weeks as of 2023-05-25, and the amp was bought two weeks earlier.",
+      "gold": "Four weeks",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "gpt4_0b2f1d21",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 52,
+      "TEMP_tok_out": 139,
+      "CUR_answer": "The coffee maker was purchased first (about three weeks before the 2023-05-25 conversation), while the stand mixer malfunction occurred \"last month\" (about a mo",
+      "TEMP_answer": "The stand mixer malfunction happened first (April 2023), about a month before the coffee maker was purchased (~early May 2023).",
+      "gold": "The malfunction of the stand mixer",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "gpt4_5438fa52",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 58,
+      "TEMP_tok_out": 157,
+      "CUR_answer": "The cultural festival happened first (attended \"yesterday,\" i.e., May 26, 2023), while the Spanish classes started about three months before May 27, 2023 (rough",
+      "TEMP_answer": "Your Spanish classes started first \u2014 around late February 2023, about three months before the cultural festival on May 26, 2023.",
+      "gold": "Spanish classes",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "gpt4_7bc6cf22",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 14,
+      "TEMP_tok_out": 133,
+      "CUR_answer": "17 days ago",
+      "TEMP_answer": "12 days ago (you read it on March 20, 2023).",
+      "gold": "12 days ago. 13 days (including the last day) is also acceptable.",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_ERN_M72",
+      "qid": "0edc2aef",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 22,
+      "TEMP_tok_out": 228,
+      "CUR_answer": "I don't have enough information in our past conversations to answer this.",
+      "TEMP_answer": "No Miami hotel was ever suggested in our past conversations \u2014 the only hotel recommendations I gave were for Rio de Janeiro (e.g., Belmond Copacabana Palace) an",
+      "gold": "The user would prefer suggestions of hotels in Miami that offer great views, possibly of the ocean or the city skyline, ",
+      "type": "single-session-preference"
+    },
+    {
+      "cell": "fv2_ERN_M72",
+      "qid": "51c32626",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 63,
+      "TEMP_tok_out": 144,
+      "CUR_answer": "The records do not specify a submission date for your sentiment analysis paper. They only mention that you submitted a research paper on sentiment analysis to A",
+      "TEMP_answer": "You submitted your sentiment analysis paper to ACL on February 1st (2023).",
+      "gold": "February 1st",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_M72",
+      "qid": "f35224e0",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 59,
+      "TEMP_tok_out": 332,
+      "CUR_answer": "15 episodes of How I Built This (as of 2023-05-27) and 12 episodes of My Favorite Murder (as of 2023-05-27); no single total is stated in the records.",
+      "TEMP_answer": "About 27 episodes total \u2014 roughly 15 of 'How I Built This' plus 12 of 'My Favorite Murder' (both counts as of 2023-05-27; the How I Built This figure was stated",
+      "gold": "27",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_M72",
+      "qid": "gpt4_372c3eed_abs",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 44,
+      "TEMP_tok_out": 196,
+      "CUR_answer": "10 years (4 years at Arcadia High School, 2010\u20132014, plus 6 years for the UCLA bachelor's and a Master's in CS)",
+      "TEMP_answer": "8 years completed so far (4 years of high school, 2010\u20132014, plus a 4-year UCLA undergraduate degree). The Master's degree has not been started or completed, so",
+      "gold": "The information provided is not enough. You mentioned 4 years in high school (2010-2014), 2 years at PCC (2014-2016), an",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_M72",
+      "qid": "gpt4_70e84552_abs",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 22,
+      "TEMP_tok_out": 208,
+      "CUR_answer": "I don't have enough information in our past conversations to answer this.",
+      "TEMP_answer": "Fixing the fence \u2014 it happened about three weeks before 2023-05-26 (around 2023-05-05), and there is no record of you purchasing three cows from Peter at all.",
+      "gold": "The information provided is not enough. You mentioned fixing the fence but did not mention purchasing cows from Peter.",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_ERN_M72",
+      "qid": "gpt4_7fce9456",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 29,
+      "TEMP_tok_out": 279,
+      "CUR_answer": "The records don't state how many properties you viewed before making the offer on the Brookside townhouse.",
+      "TEMP_answer": "Four properties \u2014 an Oakwood 3-bedroom bungalow (Jan 22), a condo in a trendy part of town (end of January), a Cedar Creek property (Feb 1), and a 2-bedroom con",
+      "gold": "I viewed four properties before making an offer on the townhouse in the Brookside neighborhood. The reasons I didn't mak",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_M75",
+      "qid": "0edc2aef",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 39,
+      "TEMP_tok_out": 201,
+      "CUR_answer": "The records don't contain any hotel recommendations for Miami \u2014 the Miami conversation (s024) focused only on packing clothing and toiletries, not lodging.",
+      "TEMP_answer": "I don't have any Miami hotel recommendations from our past conversations \u2014 we only discussed packing tips for Miami, plus hotels in Rio de Janeiro, Seattle, New",
+      "gold": "The user would prefer suggestions of hotels in Miami that offer great views, possibly of the ocean or the city skyline, ",
+      "type": "single-session-preference"
+    },
+    {
+      "cell": "fv2_ERN_M75",
+      "qid": "51c32626",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 50,
+      "TEMP_tok_out": 175,
+      "CUR_answer": "The records do not state a submission date for your sentiment analysis paper; they only mention that you submitted it to ACL (with a note that ACL's submission ",
+      "TEMP_answer": "The memory doesn't state when you submitted your sentiment analysis paper \u2014 only that you submitted it to ACL (mentioned on 2023-05-23). ACL's submission deadli",
+      "gold": "February 1st",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_M75",
+      "qid": "f35224e0",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 22,
+      "TEMP_tok_out": 265,
+      "CUR_answer": "I don't have enough information in our past conversations to answer this.",
+      "TEMP_answer": "About 27 episodes total \u2014 roughly 15 from \"How I Built This\" and 12 from \"My Favorite Murder\" (the 50-episode binge was \"Crime Junkie,\" a different show).",
+      "gold": "27",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_M75",
+      "qid": "gpt4_70e84552_abs",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 39,
+      "TEMP_tok_out": 228,
+      "CUR_answer": "Fixing the fence was completed first (three weeks before 2023-05-26); there is no record of purchasing three cows from Peter.",
+      "TEMP_answer": "The fence repair came first \u2014 it happened about three weeks before 2023-05-26 (around May 5, 2023). There's no record of you purchasing three cows from Peter; y",
+      "gold": "The information provided is not enough. You mentioned fixing the fence but did not mention purchasing cows from Peter.",
+      "type": "temporal-reasoning"
+    }
+  ],
+  "C3_flips_all": [
+    {
+      "cell": "fv1_NEM",
+      "qid": "09ba9854_abs",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 24,
+      "TEMP_tok_out": 329,
+      "CUR_answer": "I don't have enough information in our past conversations to answer this.",
+      "TEMP_answer": "You will save approximately $151\u2013$241 (\u00a516,800\u2013\u00a526,800) one way by taking the Airport Limousine Bus instead of a taxi from Narita Airport to your hotel in Shinj",
+      "gold": "The information provided is not enough. You did not mention how much will the bus take.",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv1_NEM",
+      "qid": "58ef2f1c",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 20,
+      "TEMP_tok_out": 227,
+      "CUR_answer": "February 2023",
+      "TEMP_answer": "You volunteered at the \"Love is in the Air\" fundraising dinner on Valentine's Day, February 14, 2023.",
+      "gold": "February 14th",
+      "type": "single-session-user"
+    },
+    {
+      "cell": "fv1_NEM",
+      "qid": "66f24dbb",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 26,
+      "TEMP_tok_out": 105,
+      "CUR_answer": "A yellow dress and a pair of earrings to match.",
+      "TEMP_answer": "You bought your sister a yellow dress and a pair of matching earrings for her birthday.",
+      "gold": "a yellow dress",
+      "type": "single-session-user"
+    },
+    {
+      "cell": "fv1_NEM",
+      "qid": "d851d5ba",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 35,
+      "TEMP_tok_out": 180,
+      "CUR_answer": "$3,750",
+      "TEMP_answer": "You raised a total of $2,750 for charity.",
+      "gold": "$3,750",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv1_NEM",
+      "qid": "gpt4_d9af6064",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 22,
+      "TEMP_tok_out": 117,
+      "CUR_answer": "The smart thermostat was set up first.",
+      "TEMP_answer": "The new router was set up first.",
+      "gold": "new router",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_S72",
+      "qid": "0bc8ad93",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 26,
+      "TEMP_tok_out": 191,
+      "CUR_answer": "Yes, you visited with a friend who is a chemistry professor.",
+      "TEMP_answer": "No, you did not visit with a friend. You visited the Natural History Museum with your dad.",
+      "gold": "No, you did not visit with a friend.",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_S72",
+      "qid": "6d550036",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 21,
+      "TEMP_tok_out": 107,
+      "CUR_answer": "2",
+      "TEMP_answer": "1",
+      "gold": "2",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_NEM_S72",
+      "qid": "9aaed6a3",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 24,
+      "TEMP_tok_out": 122,
+      "CUR_answer": "I don't have enough information in our past conversations to answer this.",
+      "TEMP_answer": "You earned $0.75 in cashback at SaveMart last Thursday.",
+      "gold": "$0.75",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_NEM_S72",
+      "qid": "gpt4_0b2f1d21",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 22,
+      "TEMP_tok_out": 123,
+      "CUR_answer": "The purchase of the coffee maker happened first.",
+      "TEMP_answer": "The malfunction of the stand mixer happened first.",
+      "gold": "The malfunction of the stand mixer",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_S72",
+      "qid": "gpt4_5438fa52",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 22,
+      "TEMP_tok_out": 141,
+      "CUR_answer": "Your attendance at a cultural festival happened first.",
+      "TEMP_answer": "The start of your Spanish classes happened first.",
+      "gold": "Spanish classes",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_M72",
+      "qid": "1faac195",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 16,
+      "TEMP_tok_out": 175,
+      "CUR_answer": "San Francisco",
+      "TEMP_answer": "Your sister Emily lives in Denver.",
+      "gold": "Denver",
+      "type": "single-session-user"
+    },
+    {
+      "cell": "fv2_NEM_M72",
+      "qid": "95228167",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 79,
+      "TEMP_tok_out": 512,
+      "CUR_answer": "When looking for a new guitar, consider your playing style and musical preferences, body shape and construction, neck and fingerboard, electronics, tone, playab",
+      "TEMP_answer": "When visiting the music store, focus on these key areas: (1) Body and construction\u2014decide between a contoured bolt-on neck guitar like a Stratocaster (lighter, ",
+      "gold": "The user would prefer responses that highlight the differences between Fender Stratocaster and Gibson Les Paul electric ",
+      "type": "single-session-preference"
+    },
+    {
+      "cell": "fv2_NEM_M72",
+      "qid": "9d25d4e0",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 26,
+      "TEMP_tok_out": 171,
+      "CUR_answer": "3",
+      "TEMP_answer": "2",
+      "gold": "3",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_NEM_M72",
+      "qid": "e66b632c",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 23,
+      "TEMP_tok_out": 270,
+      "CUR_answer": "26 minutes and 30 seconds",
+      "TEMP_answer": "Your previous personal best time for the charity 5K run was 27 minutes and 45 seconds.",
+      "gold": "27 minutes and 45 seconds",
+      "type": "knowledge-update"
+    },
+    {
+      "cell": "fv2_NEM_M72",
+      "qid": "gpt4_18c2b244",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 74,
+      "TEMP_tok_out": 316,
+      "CUR_answer": "I used a Buy One Get One Free coupon on Luvs diapers at Walmart, I signed up for the rewards program at ShopRite, I redeemed $12 cashback for a $10 Amazon gift ",
+      "TEMP_answer": "1) I used a Buy One Get One Free coupon on Luvs diapers at Walmart (2023-04-01), 2) I redeemed $12 cashback for a $10 Amazon gift card from Ibotta (2023-04-10),",
+      "gold": "First, I used a Buy One Get One Free coupon on Luvs diapers at Walmart. Then, I redeemed $12 cashback for a $10 Amazon g",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_M72",
+      "qid": "gpt4_4cd9eba1",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 17,
+      "TEMP_tok_out": 112,
+      "CUR_answer": "4 weeks",
+      "TEMP_answer": "1 week",
+      "gold": "one week",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_M75",
+      "qid": "1faac195",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 16,
+      "TEMP_tok_out": 75,
+      "CUR_answer": "San Francisco",
+      "TEMP_answer": "Your sister Emily lives in Denver.",
+      "gold": "Denver",
+      "type": "single-session-user"
+    },
+    {
+      "cell": "fv2_NEM_M75",
+      "qid": "9d25d4e0",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 21,
+      "TEMP_tok_out": 423,
+      "CUR_answer": "2",
+      "TEMP_answer": "3 pieces of jewelry",
+      "gold": "3",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_NEM_M75",
+      "qid": "b46e15ed",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 24,
+      "TEMP_tok_out": 179,
+      "CUR_answer": "I don't have enough information in our past conversations to answer this.",
+      "TEMP_answer": "2 months",
+      "gold": "2",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_M75",
+      "qid": "e982271f",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 16,
+      "TEMP_tok_out": 100,
+      "CUR_answer": "Revolution Hall",
+      "TEMP_answer": "The Liquor Store",
+      "gold": "Revolution Hall",
+      "type": "single-session-assistant"
+    },
+    {
+      "cell": "fv2_NEM_M75",
+      "qid": "gpt4_18c2b244",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 74,
+      "TEMP_tok_out": 311,
+      "CUR_answer": "I used a Buy One Get One Free coupon on Luvs diapers at Walmart, I signed up for the rewards program at ShopRite, I redeemed $12 cashback for a $10 Amazon gift ",
+      "TEMP_answer": "1. I used a Buy One Get One Free coupon on Luvs diapers at Walmart (2023-04-01), 2. I redeemed $12 cashback for a $10 Amazon gift card from Ibotta (2023-04-10),",
+      "gold": "First, I used a Buy One Get One Free coupon on Luvs diapers at Walmart. Then, I redeemed $12 cashback for a $10 Amazon g",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_NEM_M75",
+      "qid": "gpt4_4cd9eba1",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 17,
+      "TEMP_tok_out": 101,
+      "CUR_answer": "3 weeks",
+      "TEMP_answer": "1 week",
+      "gold": "one week",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "0bc8ad93",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 45,
+      "TEMP_tok_out": 298,
+      "CUR_answer": "Yes, with a friend \u2014 specifically a friend who is a chemistry professor \u2014 on a behind-the-scenes tour of the Science Museum that included rare minerals and a ha",
+      "TEMP_answer": "Not with a friend \u2014 the nearest museum visit on record (Natural History Museum, 2023-02-17) was with your dad, though it was about three weeks ago rather than t",
+      "gold": "No, you did not visit with a friend.",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "28dc39ac",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 96,
+      "TEMP_tok_out": 276,
+      "CUR_answer": "225 hours total (The Last of Us Part II: 30h hard + 25h normal + completed on both difficulties per s011; Assassin's Creed Odyssey: 70h; Celeste: 10h; Hyper Lig",
+      "TEMP_answer": "About 140 hours total across the games you mentioned: Assassin's Creed Odyssey (~70), The Last of Us Part II (30 on hard + 25 on normal = 55), Celeste (10), and",
+      "gold": "140 hours",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "38146c39",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 68,
+      "TEMP_tok_out": 169,
+      "CUR_answer": "Try adding a pinch of flaky sea salt or kosher salt to enhance the flavor, and consider using turbinado sugar (in place of some granulated sugar) for a richer, ",
+      "TEMP_answer": "I don't have enough information in our past conversations to answer this.",
+      "gold": "The user would prefer responses that build upon their previous experimentation with turbinado sugar, suggesting ingredie",
+      "type": "single-session-preference"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "50635ada",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 52,
+      "TEMP_tok_out": 106,
+      "CUR_answer": "The records don't state a previous United frequent flyer status; they only mention reaching 20,000 miles and Premier Silver (Sep 2022) and later Premier Gold (M",
+      "TEMP_answer": "Premier Silver.",
+      "gold": "Premier Silver",
+      "type": "knowledge-update"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "6d550036",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 36,
+      "TEMP_tok_out": 170,
+      "CUR_answer": "1 (leading a team of five engineers on a product feature launch; the earlier high-priority project was completed, not currently led)",
+      "TEMP_answer": "Two \u2014 leading a team of five engineers on a June product feature launch, and leading the Ethereum M\u00e9xico Community Team's community event.",
+      "gold": "2",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "9aaed6a3",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 14,
+      "TEMP_tok_out": 317,
+      "CUR_answer": "$0.75",
+      "TEMP_answer": "No cashback amount is recorded for last Thursday (2023-05-25). The only logged SaveMart purchase is $75 from \"last Thursday\" as of 2023-05-23 (i.e., 2023-05-18)",
+      "gold": "$0.75",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "b29f3365",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 12,
+      "TEMP_tok_out": 140,
+      "CUR_answer": "Six weeks",
+      "TEMP_answer": "Four weeks \u2014 you'd been taking lessons with Alex for six weeks as of 2023-05-25, and the amp was bought two weeks earlier.",
+      "gold": "Four weeks",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "gpt4_0b2f1d21",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 52,
+      "TEMP_tok_out": 139,
+      "CUR_answer": "The coffee maker was purchased first (about three weeks before the 2023-05-25 conversation), while the stand mixer malfunction occurred \"last month\" (about a mo",
+      "TEMP_answer": "The stand mixer malfunction happened first (April 2023), about a month before the coffee maker was purchased (~early May 2023).",
+      "gold": "The malfunction of the stand mixer",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "gpt4_5438fa52",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 58,
+      "TEMP_tok_out": 157,
+      "CUR_answer": "The cultural festival happened first (attended \"yesterday,\" i.e., May 26, 2023), while the Spanish classes started about three months before May 27, 2023 (rough",
+      "TEMP_answer": "Your Spanish classes started first \u2014 around late February 2023, about three months before the cultural festival on May 26, 2023.",
+      "gold": "Spanish classes",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_ERN_S72",
+      "qid": "gpt4_7bc6cf22",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 14,
+      "TEMP_tok_out": 133,
+      "CUR_answer": "17 days ago",
+      "TEMP_answer": "12 days ago (you read it on March 20, 2023).",
+      "gold": "12 days ago. 13 days (including the last day) is also acceptable.",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_ERN_M72",
+      "qid": "0edc2aef",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 22,
+      "TEMP_tok_out": 228,
+      "CUR_answer": "I don't have enough information in our past conversations to answer this.",
+      "TEMP_answer": "No Miami hotel was ever suggested in our past conversations \u2014 the only hotel recommendations I gave were for Rio de Janeiro (e.g., Belmond Copacabana Palace) an",
+      "gold": "The user would prefer suggestions of hotels in Miami that offer great views, possibly of the ocean or the city skyline, ",
+      "type": "single-session-preference"
+    },
+    {
+      "cell": "fv2_ERN_M72",
+      "qid": "51c32626",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 63,
+      "TEMP_tok_out": 144,
+      "CUR_answer": "The records do not specify a submission date for your sentiment analysis paper. They only mention that you submitted a research paper on sentiment analysis to A",
+      "TEMP_answer": "You submitted your sentiment analysis paper to ACL on February 1st (2023).",
+      "gold": "February 1st",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_M72",
+      "qid": "f35224e0",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 59,
+      "TEMP_tok_out": 332,
+      "CUR_answer": "15 episodes of How I Built This (as of 2023-05-27) and 12 episodes of My Favorite Murder (as of 2023-05-27); no single total is stated in the records.",
+      "TEMP_answer": "About 27 episodes total \u2014 roughly 15 of 'How I Built This' plus 12 of 'My Favorite Murder' (both counts as of 2023-05-27; the How I Built This figure was stated",
+      "gold": "27",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_M72",
+      "qid": "gpt4_372c3eed_abs",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 44,
+      "TEMP_tok_out": 196,
+      "CUR_answer": "10 years (4 years at Arcadia High School, 2010\u20132014, plus 6 years for the UCLA bachelor's and a Master's in CS)",
+      "TEMP_answer": "8 years completed so far (4 years of high school, 2010\u20132014, plus a 4-year UCLA undergraduate degree). The Master's degree has not been started or completed, so",
+      "gold": "The information provided is not enough. You mentioned 4 years in high school (2010-2014), 2 years at PCC (2014-2016), an",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_M72",
+      "qid": "gpt4_70e84552_abs",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 22,
+      "TEMP_tok_out": 208,
+      "CUR_answer": "I don't have enough information in our past conversations to answer this.",
+      "TEMP_answer": "Fixing the fence \u2014 it happened about three weeks before 2023-05-26 (around 2023-05-05), and there is no record of you purchasing three cows from Peter at all.",
+      "gold": "The information provided is not enough. You mentioned fixing the fence but did not mention purchasing cows from Peter.",
+      "type": "temporal-reasoning"
+    },
+    {
+      "cell": "fv2_ERN_M72",
+      "qid": "gpt4_7fce9456",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 29,
+      "TEMP_tok_out": 279,
+      "CUR_answer": "The records don't state how many properties you viewed before making the offer on the Brookside townhouse.",
+      "TEMP_answer": "Four properties \u2014 an Oakwood 3-bedroom bungalow (Jan 22), a condo in a trendy part of town (end of January), a Cedar Creek property (Feb 1), and a 2-bedroom con",
+      "gold": "I viewed four properties before making an offer on the townhouse in the Brookside neighborhood. The reasons I didn't mak",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_M75",
+      "qid": "0edc2aef",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 39,
+      "TEMP_tok_out": 201,
+      "CUR_answer": "The records don't contain any hotel recommendations for Miami \u2014 the Miami conversation (s024) focused only on packing clothing and toiletries, not lodging.",
+      "TEMP_answer": "I don't have any Miami hotel recommendations from our past conversations \u2014 we only discussed packing tips for Miami, plus hotels in Rio de Janeiro, Seattle, New",
+      "gold": "The user would prefer suggestions of hotels in Miami that offer great views, possibly of the ocean or the city skyline, ",
+      "type": "single-session-preference"
+    },
+    {
+      "cell": "fv2_ERN_M75",
+      "qid": "51c32626",
+      "kind": "TEMP_loss",
+      "CUR_tok_out": 50,
+      "TEMP_tok_out": 175,
+      "CUR_answer": "The records do not state a submission date for your sentiment analysis paper; they only mention that you submitted it to ACL (with a note that ACL's submission ",
+      "TEMP_answer": "The memory doesn't state when you submitted your sentiment analysis paper \u2014 only that you submitted it to ACL (mentioned on 2023-05-23). ACL's submission deadli",
+      "gold": "February 1st",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_M75",
+      "qid": "f35224e0",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 22,
+      "TEMP_tok_out": 265,
+      "CUR_answer": "I don't have enough information in our past conversations to answer this.",
+      "TEMP_answer": "About 27 episodes total \u2014 roughly 15 from \"How I Built This\" and 12 from \"My Favorite Murder\" (the 50-episode binge was \"Crime Junkie,\" a different show).",
+      "gold": "27",
+      "type": "multi-session"
+    },
+    {
+      "cell": "fv2_ERN_M75",
+      "qid": "gpt4_70e84552_abs",
+      "kind": "TEMP_win",
+      "CUR_tok_out": 39,
+      "TEMP_tok_out": 228,
+      "CUR_answer": "Fixing the fence was completed first (three weeks before 2023-05-26); there is no record of purchasing three cows from Peter.",
+      "TEMP_answer": "The fence repair came first \u2014 it happened about three weeks before 2023-05-26 (around May 5, 2023). There's no record of you purchasing three cows from Peter; y",
+      "gold": "The information provided is not enough. You mentioned fixing the fence but did not mention purchasing cows from Peter.",
+      "type": "temporal-reasoning"
+    }
+  ],
+  "C4_overlap_TEMPR4": {
+    "union61A75": {
+      "TEMP": {
+        "gain_vs_CUR": [
+          "10e09553",
+          "6456829e_abs",
+          "71017276",
+          "gpt4_65aabe59",
+          "gpt4_88806d6e",
+          "gpt4_98f46fc6"
+        ],
+        "loss_vs_CUR": [
+          "06878be2",
+          "c8090214_abs",
+          "c8c3f81d",
+          "gpt4_2d58bcd6"
+        ],
+        "net": 2
+      },
+      "R4low": {
+        "gain_vs_CUR": [
+          "10e09553",
+          "59524333",
+          "6456829e_abs",
+          "71017276",
+          "e4e14d04",
+          "gpt4_65aabe59",
+          "gpt4_88806d6e"
+        ],
+        "loss_vs_CUR": [
+          "06878be2",
+          "gpt4_2d58bcd6"
+        ],
+        "net": 5
+      },
+      "R4high": {
+        "gain_vs_CUR": [
+          "0a995998",
+          "10e09553",
+          "59524333",
+          "6456829e_abs",
+          "71017276",
+          "982b5123",
+          "e4e14d04",
+          "gpt4_65aabe59",
+          "gpt4_88806d6e",
+          "gpt4_fe651585_abs"
+        ],
+        "loss_vs_CUR": [
+          "06878be2",
+          "gpt4_2d58bcd6"
+        ],
+        "net": 8
+      },
+      "TEMP_R4low_gain_jaccard": {
+        "inter": [
+          "10e09553",
+          "6456829e_abs",
+          "71017276",
+          "gpt4_65aabe59",
+          "gpt4_88806d6e"
+        ],
+        "jaccard": 0.625,
+        "union_n": 8
+      }
+    },
+    "fresh_TEMPR4_vs_TEMP": {
+      "s_A72": {
+        "TEMP": 24,
+        "TEMP_R4": 25,
+        "W": 4,
+        "L": 3,
+        "net": 1
+      },
+      "m_A72": {
+        "TEMP": 19,
+        "TEMP_R4": 22,
+        "W": 5,
+        "L": 2,
+        "net": 3
+      },
+      "m_A75": {
+        "TEMP": 19,
+        "TEMP_R4": 22,
+        "W": 6,
+        "L": 3,
+        "net": 3
+      }
+    }
+  },
+  "C4_reasoning_verification": [
+    {
+      "run": "results/lme/S14-NEM-CURr4low__union61_A72_r4low__rep1/20261203_004408",
+      "manifest_reasoning": true,
+      "manifest_enable_reasoning": null,
+      "n_calls_logged": 100,
+      "n_read_calls": 61,
+      "read_reasoning_requested": {
+        "on": 61
+      },
+      "read_reasoning_tokens_sum": 30226,
+      "read_reasoning_tokens_nonzero": 61,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "content": 61
+      },
+      "pred_reasoning_tokens_sum": 30226,
+      "pred_reasoning_nonzero": 61,
+      "pred_n": 61,
+      "correct": 37
+    },
+    {
+      "run": "results/lme/S14-NEM-CURr4low__union61_A75_r4low__rep1/20261203_000726",
+      "manifest_reasoning": true,
+      "manifest_enable_reasoning": null,
+      "n_calls_logged": 108,
+      "n_read_calls": 61,
+      "read_reasoning_requested": {
+        "on": 61
+      },
+      "read_reasoning_tokens_sum": 34565,
+      "read_reasoning_tokens_nonzero": 61,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "content": 61
+      },
+      "pred_reasoning_tokens_sum": 34565,
+      "pred_reasoning_nonzero": 61,
+      "pred_n": 61,
+      "correct": 37
+    },
+    {
+      "run": "results/lme/S14-NEM-CURr4high__union61_A75_r4high__rep1/20261205_111402",
+      "manifest_reasoning": true,
+      "manifest_enable_reasoning": null,
+      "n_calls_logged": 119,
+      "n_read_calls": 72,
+      "read_reasoning_requested": {
+        "on": 72
+      },
+      "read_reasoning_tokens_sum": 65384,
+      "read_reasoning_tokens_nonzero": 72,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "content": 61,
+        "reasoning_fallback": 11
+      },
+      "pred_reasoning_tokens_sum": 52184,
+      "pred_reasoning_nonzero": 61,
+      "pred_n": 61,
+      "correct": 40
+    },
+    {
+      "run": "results/lme/S14-NEM-CURr4low50__union61_A75_r4low50__rep1/20261202_210434",
+      "manifest_reasoning": true,
+      "manifest_enable_reasoning": null,
+      "n_calls_logged": 86,
+      "n_read_calls": 50,
+      "read_reasoning_requested": {
+        "on": 50
+      },
+      "read_reasoning_tokens_sum": 27403,
+      "read_reasoning_tokens_nonzero": 50,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "content": 50
+      },
+      "pred_reasoning_tokens_sum": 27403,
+      "pred_reasoning_nonzero": 50,
+      "pred_n": 50,
+      "correct": 33
+    },
+    {
+      "run": "results/lme/S14-NEM-TEMPp6tr4__fresh_v2_m_A72_tempr4low__rep1/20261207_000415",
+      "manifest_reasoning": true,
+      "manifest_enable_reasoning": null,
+      "n_calls_logged": 60,
+      "n_read_calls": 35,
+      "read_reasoning_requested": {
+        "on": 35
+      },
+      "read_reasoning_tokens_sum": 19639,
+      "read_reasoning_tokens_nonzero": 35,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "content": 35
+      },
+      "pred_reasoning_tokens_sum": 19639,
+      "pred_reasoning_nonzero": 35,
+      "pred_n": 35,
+      "correct": 22
+    },
+    {
+      "run": "results/lme/S14-NEM-TEMPp6tr4__fresh_v2_m_A75_tempr4low__rep1/20261207_001114",
+      "manifest_reasoning": true,
+      "manifest_enable_reasoning": null,
+      "n_calls_logged": 61,
+      "n_read_calls": 36,
+      "read_reasoning_requested": {
+        "on": 36
+      },
+      "read_reasoning_tokens_sum": 20567,
+      "read_reasoning_tokens_nonzero": 35,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "content": 36
+      },
+      "pred_reasoning_tokens_sum": 20567,
+      "pred_reasoning_nonzero": 35,
+      "pred_n": 35,
+      "correct": 22
+    },
+    {
+      "run": "results/lme/S14-NEM-TEMPp6tr4__fresh_v2_s_A72_tempr4low__rep1/20261206_194223",
+      "manifest_reasoning": true,
+      "manifest_enable_reasoning": null,
+      "n_calls_logged": 66,
+      "n_read_calls": 35,
+      "read_reasoning_requested": {
+        "on": 35
+      },
+      "read_reasoning_tokens_sum": 20243,
+      "read_reasoning_tokens_nonzero": 35,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "content": 35
+      },
+      "pred_reasoning_tokens_sum": 20243,
+      "pred_reasoning_nonzero": 35,
+      "pred_n": 35,
+      "correct": 25
+    },
+    {
+      "run": "results/lme/S14-R3-probe/20261130_134335",
+      "manifest_reasoning": null,
+      "manifest_enable_reasoning": null,
+      "n_calls_logged": 6,
+      "n_read_calls": 6,
+      "read_reasoning_requested": {
+        "off": 3,
+        "on": 3
+      },
+      "read_reasoning_tokens_sum": 127,
+      "read_reasoning_tokens_nonzero": 1,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "content": 6
+      },
+      "pred_reasoning_tokens_sum": 0,
+      "pred_reasoning_nonzero": 0,
+      "pred_n": 0,
+      "correct": 0
+    },
+    {
+      "run": "results/lme/S14-R3-probe/20261130_134630",
+      "manifest_reasoning": null,
+      "manifest_enable_reasoning": null,
+      "n_calls_logged": 2,
+      "n_read_calls": 2,
+      "read_reasoning_requested": {
+        "off": 1,
+        "on": 1
+      },
+      "read_reasoning_tokens_sum": 33,
+      "read_reasoning_tokens_nonzero": 1,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "content": 2
+      },
+      "pred_reasoning_tokens_sum": 0,
+      "pred_reasoning_nonzero": 0,
+      "pred_n": 0,
+      "correct": 0
+    },
+    {
+      "run": "results/lme/S14-R3-probe/20261202_201525",
+      "manifest_reasoning": null,
+      "manifest_enable_reasoning": null,
+      "n_calls_logged": 2,
+      "n_read_calls": 2,
+      "read_reasoning_requested": {
+        "off": 1,
+        "on": 1
+      },
+      "read_reasoning_tokens_sum": 56,
+      "read_reasoning_tokens_nonzero": 1,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "content": 2
+      },
+      "pred_reasoning_tokens_sum": 0,
+      "pred_reasoning_nonzero": 0,
+      "pred_n": 0,
+      "correct": 0
+    },
+    {
+      "run": "results/lme/S12-REASON-CUE__debug8/20261124_001504",
+      "manifest_reasoning": null,
+      "manifest_enable_reasoning": true,
+      "n_calls_logged": 16,
+      "n_read_calls": 8,
+      "read_reasoning_requested": {
+        "None": 8
+      },
+      "read_reasoning_tokens_sum": 0,
+      "read_reasoning_tokens_nonzero": 0,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "None": 8
+      },
+      "pred_reasoning_tokens_sum": 0,
+      "pred_reasoning_nonzero": 0,
+      "pred_n": 8,
+      "correct": 5
+    },
+    {
+      "run": "results/lme/S12-REASON-CUE__mini/20261124_004943",
+      "manifest_reasoning": null,
+      "manifest_enable_reasoning": true,
+      "n_calls_logged": 58,
+      "n_read_calls": 29,
+      "read_reasoning_requested": {
+        "None": 29
+      },
+      "read_reasoning_tokens_sum": 0,
+      "read_reasoning_tokens_nonzero": 0,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "None": 29
+      },
+      "pred_reasoning_tokens_sum": 0,
+      "pred_reasoning_nonzero": 0,
+      "pred_n": 29,
+      "correct": 25
+    },
+    {
+      "run": "results/lme/S12-REASON-CUR__debug8/20261124_001328",
+      "manifest_reasoning": null,
+      "manifest_enable_reasoning": true,
+      "n_calls_logged": 16,
+      "n_read_calls": 8,
+      "read_reasoning_requested": {
+        "None": 8
+      },
+      "read_reasoning_tokens_sum": 0,
+      "read_reasoning_tokens_nonzero": 0,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "None": 8
+      },
+      "pred_reasoning_tokens_sum": 0,
+      "pred_reasoning_nonzero": 0,
+      "pred_n": 8,
+      "correct": 5
+    },
+    {
+      "run": "results/lme/S12-REASON-CUR__mini/20261124_004358",
+      "manifest_reasoning": null,
+      "manifest_enable_reasoning": true,
+      "n_calls_logged": 58,
+      "n_read_calls": 29,
+      "read_reasoning_requested": {
+        "None": 29
+      },
+      "read_reasoning_tokens_sum": 0,
+      "read_reasoning_tokens_nonzero": 0,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "None": 29
+      },
+      "pred_reasoning_tokens_sum": 0,
+      "pred_reasoning_nonzero": 0,
+      "pred_n": 29,
+      "correct": 21
+    },
+    {
+      "run": "results/lme/S12-REASON-CUR__smoke3/20261124_000346",
+      "manifest_reasoning": null,
+      "manifest_enable_reasoning": true,
+      "n_calls_logged": 0,
+      "n_read_calls": 0,
+      "read_reasoning_requested": {},
+      "read_reasoning_tokens_sum": 0,
+      "read_reasoning_tokens_nonzero": 0,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {},
+      "pred_reasoning_tokens_sum": 0,
+      "pred_reasoning_nonzero": 0,
+      "pred_n": 3,
+      "correct": 2
+    },
+    {
+      "run": "results/lme/S13-REASON-CUE__debug8/20261126_003620",
+      "manifest_reasoning": null,
+      "manifest_enable_reasoning": true,
+      "n_calls_logged": 16,
+      "n_read_calls": 8,
+      "read_reasoning_requested": {
+        "None": 8
+      },
+      "read_reasoning_tokens_sum": 0,
+      "read_reasoning_tokens_nonzero": 0,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "None": 8
+      },
+      "pred_reasoning_tokens_sum": 0,
+      "pred_reasoning_nonzero": 0,
+      "pred_n": 8,
+      "correct": 5
+    },
+    {
+      "run": "results/lme/S13-REASON-CUE__smoke3/20261126_001659",
+      "manifest_reasoning": null,
+      "manifest_enable_reasoning": true,
+      "n_calls_logged": 6,
+      "n_read_calls": 3,
+      "read_reasoning_requested": {
+        "None": 3
+      },
+      "read_reasoning_tokens_sum": 0,
+      "read_reasoning_tokens_nonzero": 0,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "None": 3
+      },
+      "pred_reasoning_tokens_sum": 0,
+      "pred_reasoning_nonzero": 0,
+      "pred_n": 3,
+      "correct": 2
+    },
+    {
+      "run": "results/lme/S13-REASON-CUE__val40/20261126_014134",
+      "manifest_reasoning": null,
+      "manifest_enable_reasoning": true,
+      "n_calls_logged": 80,
+      "n_read_calls": 40,
+      "read_reasoning_requested": {
+        "None": 40
+      },
+      "read_reasoning_tokens_sum": 0,
+      "read_reasoning_tokens_nonzero": 0,
+      "read_reasoning_body_dropped": 0,
+      "read_text_source": {
+        "None": 40
+      },
+      "pred_reasoning_tokens_sum": 0,
+      "pred_reasoning_nonzero": 0,
+      "pred_n": 40,
+      "correct": 31
+    }
+  ],
+  "C5_ERN_NEM": {
+    "S_A72": {
+      "NEM": 21,
+      "ERN": 23,
+      "W": 4,
+      "L": 2,
+      "net": 2,
+      "by_type": {
+        "knowledge-update": {
+          "n": 6,
+          "ERNwinNEMloss": 0,
+          "NEMwinERNloss": 1,
+          "net": -1
+        },
+        "multi-session": {
+          "n": 8,
+          "ERNwinNEMloss": 2,
+          "NEMwinERNloss": 1,
+          "net": 1
+        },
+        "single-session-assistant": {
+          "n": 4,
+          "ERNwinNEMloss": 0,
+          "NEMwinERNloss": 0,
+          "net": 0
+        },
+        "single-session-preference": {
+          "n": 2,
+          "ERNwinNEMloss": 1,
+          "NEMwinERNloss": 0,
+          "net": 1
+        },
+        "single-session-user": {
+          "n": 5,
+          "ERNwinNEMloss": 0,
+          "NEMwinERNloss": 0,
+          "net": 0
+        },
+        "temporal-reasoning": {
+          "n": 10,
+          "ERNwinNEMloss": 1,
+          "NEMwinERNloss": 0,
+          "net": 1
+        }
+      }
+    },
+    "M_A72": {
+      "NEM": 15,
+      "ERN": 20,
+      "W": 5,
+      "L": 0,
+      "net": 5,
+      "by_type": {
+        "knowledge-update": {
+          "n": 5,
+          "ERNwinNEMloss": 0,
+          "NEMwinERNloss": 0,
+          "net": 0
+        },
+        "multi-session": {
+          "n": 9,
+          "ERNwinNEMloss": 0,
+          "NEMwinERNloss": 0,
+          "net": 0
+        },
+        "single-session-assistant": {
+          "n": 4,
+          "ERNwinNEMloss": 0,
+          "NEMwinERNloss": 0,
+          "net": 0
+        },
+        "single-session-preference": {
+          "n": 2,
+          "ERNwinNEMloss": 0,
+          "NEMwinERNloss": 0,
+          "net": 0
+        },
+        "single-session-user": {
+          "n": 6,
+          "ERNwinNEMloss": 2,
+          "NEMwinERNloss": 0,
+          "net": 2
+        },
+        "temporal-reasoning": {
+          "n": 9,
+          "ERNwinNEMloss": 3,
+          "NEMwinERNloss": 0,
+          "net": 3
+        }
+      }
+    },
+    "M_A75": {
+      "NEM": 15,
+      "ERN": 21,
+      "W": 7,
+      "L": 1,
+      "net": 6,
+      "by_type": {
+        "knowledge-update": {
+          "n": 5,
+          "ERNwinNEMloss": 0,
+          "NEMwinERNloss": 0,
+          "net": 0
+        },
+        "multi-session": {
+          "n": 9,
+          "ERNwinNEMloss": 3,
+          "NEMwinERNloss": 0,
+          "net": 3
+        },
+        "single-session-assistant": {
+          "n": 4,
+          "ERNwinNEMloss": 0,
+          "NEMwinERNloss": 0,
+          "net": 0
+        },
+        "single-session-preference": {
+          "n": 2,
+          "ERNwinNEMloss": 0,
+          "NEMwinERNloss": 0,
+          "net": 0
+        },
+        "single-session-user": {
+          "n": 6,
+          "ERNwinNEMloss": 2,
+          "NEMwinERNloss": 0,
+          "net": 2
+        },
+        "temporal-reasoning": {
+          "n": 9,
+          "ERNwinNEMloss": 2,
+          "NEMwinERNloss": 1,
+          "net": 1
+        }
+      }
+    }
+  },
+  "C6_X": {
+    "X1_extract_metrics": {
+      "run_id": "S14-ERN-X1EXTRACT__dev_x30__rep1",
+      "status": "success",
+      "n": 30,
+      "n_sessions": 300,
+      "n_facts": 154,
+      "dropped_quotes": 0,
+      "reasks": 233,
+      "accepted_none": 236,
+      "parse_failed": 0,
+      "gold_turns_packed": 43,
+      "gold_turns_covered": 39,
+      "gold_turns_not_packed": 11,
+      "real_calls": 533,
+      "extraction_recall": 0.907,
+      "quote_valid_rate": 1.0,
+      "prompt_sha256": "2bd095da2e616c8236d9e9423e7cace17916e7854fdfa27667df3eec3e6dc425",
+      "wall_s": 1987.7,
+      "stop_reason": null,
+      "fake": false,
+      "empty_session_rate": 0.7867
+    },
+    "X2_extract_metrics": {
+      "run_id": "S14-ERN-X2EXTRACT__dev_x30__rep1",
+      "status": "success",
+      "n": 8,
+      "n_sessions": 80,
+      "n_facts": 35,
+      "dropped_quotes": 2,
+      "reasks": 60,
+      "accepted_none": 60,
+      "parse_failed": 0,
+      "gold_turns_packed": 13,
+      "gold_turns_covered": 12,
+      "gold_turns_not_packed": 7,
+      "real_calls": 140,
+      "extraction_recall": 0.9231,
+      "quote_valid_rate": 0.9459,
+      "prompt_sha256": "5d84b07438469cdfd8cf50c576a9a0f1b15a4140df69296a5113cae5dacf60ee",
+      "wall_s": 1205.3,
+      "stop_reason": null,
+      "fake": false,
+      "empty_session_rate": 2.9875
+    },
+    "X1_compose_vs_tempref": {
+      "W": 1,
+      "L": 5,
+      "net": -4,
+      "by_type": {
+        "multi-session": {
+          "n": 9,
+          "W": 1,
+          "L": 3,
+          "net": -2,
+          "share": 0.5
+        },
+        "single-session-preference": {
+          "n": 2,
+          "W": 0,
+          "L": 0,
+          "net": 0,
+          "share": -0.0
+        },
+        "knowledge-update": {
+          "n": 6,
+          "W": 0,
+          "L": 1,
+          "net": -1,
+          "share": 0.25
+        },
+        "single-session-user": {
+          "n": 4,
+          "W": 0,
+          "L": 0,
+          "net": 0,
+          "share": -0.0
+        },
+        "temporal-reasoning": {
+          "n": 8,
+          "W": 0,
+          "L": 1,
+          "net": -1,
+          "share": 0.25
+        },
+        "single-session-assistant": {
+          "n": 1,
+          "W": 0,
+          "L": 0,
+          "net": 0,
+          "share": -0.0
+        }
+      },
+      "MS_TR_net": -3,
+      "MS_TR_share": 0.75
+    },
+    "X2_compose_vs_tempref": {
+      "W": 1,
+      "L": 4,
+      "net": -3,
+      "by_type": {
+        "multi-session": {
+          "n": 9,
+          "W": 1,
+          "L": 2,
+          "net": -1,
+          "share": 0.3333333333333333
+        },
+        "single-session-preference": {
+          "n": 2,
+          "W": 0,
+          "L": 0,
+          "net": 0,
+          "share": -0.0
+        },
+        "knowledge-update": {
+          "n": 6,
+          "W": 0,
+          "L": 0,
+          "net": 0,
+          "share": -0.0
+        },
+        "single-session-user": {
+          "n": 4,
+          "W": 0,
+          "L": 0,
+          "net": 0,
+          "share": -0.0
+        },
+        "temporal-reasoning": {
+          "n": 8,
+          "W": 0,
+          "L": 2,
+          "net": -2,
+          "share": 0.6666666666666666
+        },
+        "single-session-assistant": {
+          "n": 1,
+          "W": 0,
+          "L": 0,
+          "net": 0,
+          "share": -0.0
+        }
+      },
+      "MS_TR_net": -3,
+      "MS_TR_share": 1.0
+    },
+    "tempref_n": 30,
+    "x1comp_n": 30,
+    "x2comp_n": 30
+  },
+  "C6_attempts_extract": {
+    "S14-ERN-X1EXTRACT": {
+      "attempts": 1680,
+      "attempts_429": 584,
+      "usable": 1082,
+      "rows": 62
+    },
+    "S14-ERN-X2EXTRACT": {
+      "attempts": 1176,
+      "attempts_429": 104,
+      "usable": 1070,
+      "rows": 60
+    }
+  },
+  "C7_agents": {
+    "G0": [
+      {
+        "run": "results/lme/S14-G0-NEM__union61_g0_full30__rep1/20261204_000606",
+        "pred_n": 30,
+        "correct": 7,
+        "agent_rows": 30,
+        "buckets": {
+          "correct": 7,
+          "evidence_not_opened": 23
+        },
+        "tool_counts": {
+          "open_session": 186,
+          "answer": 30
+        },
+        "mean_steps": 7.2,
+        "sample_agent_row": {
+          "qid": "3d86fd0a",
+          "steps": [
+            {
+              "qid": "3d86fd0a",
+              "step": 1,
+              "tool": "open_session",
+              "args": {
+                "id": "s121"
+              },
+              "result_tokens": 1941,
+              "refused": false,
+              "refusal_reason": null
+            },
+            {
+              "qid": "3d86fd0a",
+              "step": 2,
+              "tool": "answer",
+              "args": {
+                "text": "You met Sophia at a coffee shop in the city.",
+                "evidence_session_ids": [
+                  "s121"
+                ]
+              },
+              "result_tokens": 0,
+              "refused": false,
+              "refusal_reason": null
+            }
+          ],
+          "bucket": "correct"
+        }
+      },
+      {
+        "run": "results/lme/S14-G0-NEM__union61_g0_lim5__rep1/20261203_020210",
+        "pred_n": 5,
+        "correct": 0,
+        "agent_rows": 5,
+        "buckets": {
+          "stopped_too_early": 5
+        },
+        "tool_counts": {
+          "answer": 5
+        },
+        "mean_steps": 1,
+        "sample_agent_row": {
+          "qid": "3d86fd0a",
+          "steps": [
+            {
+              "qid": "3d86fd0a",
+              "step": 1,
+              "tool": "answer",
+              "args": {
+                "text": "I don't know",
+                "evidence_session_ids": []
+              },
+              "result_tokens": 0,
+              "refused": false,
+              "refusal_reason": null
+            }
+          ],
+          "bucket": "stopped_too_early"
+        }
+      },
+      {
+        "run": "results/lme/S14-G0-NEM__union61_g0_lim5fix__rep3/20261203_024403",
+        "pred_n": 5,
+        "correct": 4,
+        "agent_rows": 5,
+        "buckets": {
+          "correct": 4,
+          "evidence_not_opened": 1
+        },
+        "tool_counts": {
+          "open_session": 26,
+          "answer": 5
+        },
+        "mean_steps": 6.2,
+        "sample_agent_row": {
+          "qid": "3d86fd0a",
+          "steps": [
+            {
+              "qid": "3d86fd0a",
+              "step": 1,
+              "tool": "open_session",
+              "args": {
+                "id": "s121"
+              },
+              "result_tokens": 1941,
+              "refused": false,
+              "refusal_reason": null
+            },
+            {
+              "qid": "3d86fd0a",
+              "step": 2,
+              "tool": "open_session",
+              "args": {
+                "id": "s127"
+              },
+              "result_tokens": 3629,
+              "refused": false,
+              "refusal_reason": null
+            },
+            {
+              "qid": "3d86fd0a",
+              "step": 3,
+              "tool": "open_session",
+              "args": {
+                "id": "s130"
+              },
+              "result_tokens": 2306,
+              "refused": false,
+              "refusal_reason": null
+            },
+            {
+              "qid": "3d86fd0a",
+              "step": 4,
+              "tool": "open_session",
+              "args": {
+                "id": "s159"
+              },
+              "result_tokens": 3210,
+              "refused": false,
+              "refusal_reason": null
+            },
+            {
+              "qid": "3d86fd0a",
+              "step": 5,
+              "tool": "open_session",
+              "args": {
+                "id": "s194"
+              },
+              "result_tokens": 2542,
+              "refused": false,
+              "refusal_reason": null
+            },
+            {
+              "qid": "3d86fd0a",
+              "step": 6,
+              "tool": "open_session",
+              "args": {
+                "id": "s251"
+              },
+              "result_tokens": 0,
+              "refused": true,
+              "refusal_reason": "step cap reached: call answer now"
+            },
+            {
+              "qid": "3d86fd0a",
+              "step": 7,
+              "tool": "answer",
+              "args": {
+                "text": "You met Sophia at a coffee shop in the city.",
+                "evidence_session_ids": [
+                  "s121"
+                ]
+              },
+              "result_tokens": 0,
+              "refused": false,
+              "refusal_reason": null
+            }
+          ],
+          "bucket": "correct"
+        }
+      },
+      {
+        "run": "results/lme/S14-G0-NEM__union61_g0_lim5n__rep2/20261203_024048",
+        "pred_n": 5,
+        "correct": 0,
+        "agent_rows": 5,
+        "buckets": {
+          "stopped_too_early": 5
+        },
+        "tool_counts": {
+          "answer": 5
+        },
+        "mean_steps": 1,
+        "sample_agent_row": {
+          "qid": "3d86fd0a",
+          "steps": [
+            {
+              "qid": "3d86fd0a",
+              "step": 1,
+              "tool": "answer",
+              "args": {
+                "text": "I don't know",
+                "evidence_session_ids": []
+              },
+              "result_tokens": 0,
+              "refused": false,
+              "refusal_reason": null
+            }
+          ],
+          "bucket": "stopped_too_early"
+        }
+      }
+    ],
+    "G3": [
+      {
+        "run": "results/lme/S14-G3-NEM__union61_g3_full30__rep1/20261205_005136",
+        "pred_n": 24,
+        "correct": 7,
+        "agent_rows": 24,
+        "buckets": {
+          "correct": 7,
+          "evidence_not_opened": 17
+        },
+        "tool_counts": {
+          "open_session": 133,
+          "answer": 25,
+          "later_mentions": 2,
+          "search": 2
+        },
+        "mean_steps": 6.75,
+        "sample_agent_row": {
+          "qid": "3d86fd0a",
+          "steps": [
+            {
+              "qid": "3d86fd0a",
+              "step": 1,
+              "tool": "open_session",
+              "args": {
+                "id": "s121"
+              },
+              "result_tokens": 1941,
+              "refused": false,
+              "refusal_reason": null
+            },
+            {
+              "qid": "3d86fd0a",
+              "step": 2,
+              "tool": "answer",
+              "args": {
+                "text": "You met Sophia at a coffee shop in the city.",
+                "evidence_session_ids": [
+                  "s121"
+                ]
+              },
+              "result_tokens": 0,
+              "refused": false,
+              "refusal_reason": null
+            }
+          ],
+          "bucket": "correct"
+        }
+      },
+      {
+        "run": "results/lme/S14-G3-NEM__union61_g3_full30_tail__rep1/20261205_012024",
+        "pred_n": 6,
+        "correct": 2,
+        "agent_rows": 6,
+        "buckets": {
+          "evidence_not_opened": 4,
+          "correct": 2
+        },
+        "tool_counts": {
+          "open_session": 40,
+          "answer": 6,
+          "search": 1
+        },
+        "mean_steps": 7.833333333333333,
+        "sample_agent_row": {
+          "qid": "370a8ff4",
+          "steps": [
+            {
+              "qid": "370a8ff4",
+              "step": 1,
+              "tool": "open_session",
+              "args": {
+                "id": "s043"
+              },
+              "result_tokens": 1627,
+              "refused": false,
+              "refusal_reason": null
+            },
+            {
+              "qid": "370a8ff4",
+              "step": 2,
+              "tool": "open_session",
+              "args": {
+                "id": "s091"
+              },
+              "result_tokens": 4169,
+              "refused": false,
+              "refusal_reason": null
+            },
+            {
+              "qid": "370a8ff4",
+              "step": 3,
+              "tool": "open_session",
+              "args": {
+                "id": "s150"
+              },
+              "result_tokens": 3776,
+              "refused": false,
+              "refusal_reason": null
+            },
+            {
+              "qid": "370a8ff4",
+              "step": 4,
+              "tool": "open_session",
+              "args": {
+                "id": "s210"
+              },
+              "result_tokens": 3746,
+              "refused": false,
+              "refusal_reason": null
+            },
+            {
+              "qid": "370a8ff4",
+              "step": 5,
+              "tool": "open_session",
+              "args": {
+                "id": "s219"
+              },
+              "result_tokens": 3154,
+              "refused": false,
+              "refusal_reason": null
+            },
+            {
+              "qid": "370a8ff4",
+              "step": 6,
+              "tool": "open_session",
+              "args": {
+                "id": "s226"
+              },
+              "result_tokens": 0,
+              "refused": true,
+              "refusal_reason": "step cap reached: call answer now"
+            },
+            {
+              "qid": "370a8ff4",
+              "step": 7,
+              "tool": "open_session",
+              "args": {
+                "id": "s227"
+              },
+              "result_tokens": 0,
+              "refused": true,
+              "refusal_reason": "step cap reached: call answer now"
+            },
+            {
+              "qid": "370a8ff4",
+              "step": 8,
+              "tool": "open_session",
+              "args": {
+                "id": "s375"
+              },
+              "result_tokens": 0,
+              "refused": true,
+              "refusal_reason": "step cap reached: call answer now"
+            },
+            {
+              "qid": "370a8ff4",
+              "step": 9,
+              "tool": "answer",
+              "args": {
+                "text": "I don't know",
+                "evidence_session_ids": [
+                  "s043",
+                  "s091",
+                  "s150"
+                ]
+              },
+              "result_tokens": 0,
+              "refused": false,
+              "refusal_reason": null
+            }
+          ],
+          "bucket": "evidence_not_opened"
+        }
+      },
+      {
+        "run": "results/lme/S14-G3-NEM__union61_g3_lim15__rep1/20261204_004241",
+        "pred_n": 5,
+        "correct": 4,
+        "agent_rows": 5,
+        "buckets": {
+          "correct": 4,
+          "evidence_not_opened": 1
+        },
+        "tool_counts": {
+          "open_session": 20,
+          "answer": 5
+        },
+        "mean_steps": 5,
+        "sample_agent_row": {
+          "qid": "3d86fd0a",
+          "steps": [
+            {
+              "qid": "3d86fd0a",
+              "step": 1,
+              "tool": "open_session",
+              "args": {
+                "id": "s121"
+              },
+              "result_tokens": 1941,
+              "refused": false,
+              "refusal_reason": null
+            },
+            {
+              "qid": "3d86fd0a",
+              "step": 2,
+              "tool": "answer",
+              "args": {
+                "text": "You met Sophia at a coffee shop in the city.",
+                "evidence_session_ids": [
+                  "s121"
+                ]
+              },
+              "result_tokens": 0,
+              "refused": false,
+              "refusal_reason": null
+            }
+          ],
+          "bucket": "correct"
+        }
+      },
+      {
+        "run": "results/lme/S14-G3-NEM__union61_g3_lim15b__rep1/20261204_012041",
+        "pred_n": 15,
+        "correct": 7,
+        "agent_rows": 15,
+        "buckets": {
+          "correct": 7,
+          "evidence_not_opened": 8
+        },
+        "tool_counts": {
+          "open_session": 76,
+          "answer": 15,
+          "search": 2
+        },
+        "mean_steps": 6.2,
+        "sample_agent_row": {
+          "qid": "3d86fd0a",
+          "steps": [
+            {
+              "qid": "3d86fd0a",
+              "step": 1,
+              "tool": "open_session",
+              "args": {
+                "id": "s121"
+              },
+              "result_tokens": 1941,
+              "refused": false,
+              "refusal_reason": null
+            },
+            {
+              "qid": "3d86fd0a",
+              "step": 2,
+              "tool": "answer",
+              "args": {
+                "text": "You met Sophia at a coffee shop in the city.",
+                "evidence_session_ids": [
+                  "s121"
+                ]
+              },
+              "result_tokens": 0,
+              "refused": false,
+              "refusal_reason": null
+            }
+          ],
+          "bucket": "correct"
+        }
+      },
+      {
+        "run": "results/lme/S14-G3-NEM__union61_g3_lim5__rep1/20261204_004026",
+        "pred_n": 5,
+        "correct": 3,
+        "agent_rows": 5,
+        "buckets": {
+          "correct": 3,
+          "evidence_not_opened": 2
+        },
+        "tool_counts": {
+          "open_session": 20,
+          "answer": 5
+        },
+        "mean_steps": 5,
+        "sample_agent_row": {
+          "qid": "3d86fd0a",
+          "steps": [
+            {
+              "qid": "3d86fd0a",
+              "step": 1,
+              "tool": "open_session",
+              "args": {
+                "id": "s121"
+              },
+              "result_tokens": 1941,
+              "refused": false,
+              "refusal_reason": null
+            },
+            {
+              "qid": "3d86fd0a",
+              "step": 2,
+              "tool": "answer",
+              "args": {
+                "text": "You met Sophia at a coffee shop in the city.",
+                "evidence_session_ids": [
+                  "s121"
+                ]
+              },
+              "result_tokens": 0,
+              "refused": false,
+              "refusal_reason": null
+            }
+          ],
+          "bucket": "correct"
+        }
+      }
+    ]
+  },
+  "C8_fallback_recompute": {
+    "D-DECOMP_A30": [
+      {
+        "run": "results/lme/A30__m_union61/20261122_020521",
+        "n_query_rows": 61,
+        "exact_single_count": 0,
+        "noop_all_orig": 0,
+        "sample": [
+          {
+            "qid": "3d86fd0a",
+            "queries": [
+              "subquery a",
+              "subquery b",
+              "Where did I meet Sophia?"
+            ],
+            "date_range": null,
+            "hyde_texts": []
+          }
+        ]
+      },
+      {
+        "run": "results/lme/A30__m_union61/20261122_022725",
+        "n_query_rows": 61,
+        "exact_single_count": 0,
+        "noop_all_orig": 7,
+        "sample": [
+          {
+            "qid": "3d86fd0a",
+            "queries": [
+              "Where did I meet Sophia?",
+              "Where did I meet Sophia?"
+            ],
+            "date_range": null,
+            "hyde_texts": []
+          }
+        ]
+      }
+    ],
+    "D-MULTI_A31": [
+      {
+        "run": "results/lme/A31/20261029_152631",
+        "n_query_rows": 8,
+        "exact_single_count": 0,
+        "noop_all_orig": 0,
+        "sample": [
+          {
+            "qid": "3d86fd0a",
+            "queries": [
+              "Where did I meet Sophia?",
+              "q1",
+              "q2",
+              "q3"
+            ],
+            "date_range": null
+          }
+        ]
+      },
+      {
+        "run": "results/lme/A31/20261029_161830",
+        "n_query_rows": 8,
+        "exact_single_count": 0,
+        "noop_all_orig": 0,
+        "sample": [
+          {
+            "qid": "3d86fd0a",
+            "queries": [
+              "Where did I meet Sophia?",
+              "location where I met Sophia",
+              "place I met Sophia",
+              "where did I encounter Sophia"
+            ],
+            "date_range": null
+          }
+        ]
+      }
+    ],
+    "D-HYDE_A29": [
+      {
+        "run": "results/lme/A29/20261029_152624",
+        "n_query_rows": 8,
+        "exact_single_count": 8,
+        "noop_all_orig": 0,
+        "sample": [
+          {
+            "qid": "3d86fd0a",
+            "queries": [
+              "Where did I meet Sophia?"
+            ],
+            "date_range": null
+          }
+        ]
+      },
+      {
+        "run": "results/lme/A29/20261029_161609",
+        "n_query_rows": 8,
+        "exact_single_count": 8,
+        "noop_all_orig": 0,
+        "sample": [
+          {
+            "qid": "3d86fd0a",
+            "queries": [
+              "Where did I meet Sophia?"
+            ],
+            "date_range": null
+          }
+        ]
+      }
+    ]
+  },
+  "M_B1_noctx": {
+    "n": 61,
+    "correct": 9,
+    "nonabs_correct": 0,
+    "nonabs_n": 52,
+    "abs_correct": 9,
+    "abs_n": 9
+  },
+  "M_TVD": {
+    "natural_n": 500,
+    "natural_counts": {
+      "single-session-user": 70,
+      "multi-session": 133,
+      "single-session-preference": 30,
+      "temporal-reasoning": 133,
+      "knowledge-update": 78,
+      "single-session-assistant": 56
+    },
+    "sets": {
+      "fresh_v1": {
+        "n": 40,
+        "tvd": 0.038000000000000006,
+        "shares": {
+          "single-session-user": 0.15,
+          "multi-session": 0.25,
+          "single-session-preference": 0.075,
+          "temporal-reasoning": 0.25,
+          "knowledge-update": 0.15,
+          "single-session-assistant": 0.125
+        }
+      },
+      "fresh_v2": {
+        "n": 70,
+        "tvd": 0.025999999999999978,
+        "shares": {
+          "single-session-user": 0.15714285714285714,
+          "multi-session": 0.24285714285714285,
+          "single-session-preference": 0.05714285714285714,
+          "temporal-reasoning": 0.2714285714285714,
+          "knowledge-update": 0.15714285714285714,
+          "single-session-assistant": 0.11428571428571428
+        }
+      },
+      "union61": {
+        "n": 61,
+        "tvd": 0.07537704918032787,
+        "shares": {
+          "single-session-user": 0.13114754098360656,
+          "multi-session": 0.29508196721311475,
+          "single-session-preference": 0.06557377049180328,
+          "temporal-reasoning": 0.26229508196721313,
+          "knowledge-update": 0.19672131147540983,
+          "single-session-assistant": 0.04918032786885246
+        }
+      }
+    }
+  },
+  "M_judgeV11": {
+    "denom": 0,
+    "agree": 0,
+    "disagree_sample": [],
+    "verdict_sample": [
+      {
+        "item_id": "V11-001",
+        "rater_label": true,
+        "rater_id": "blind-subagent",
+        "timestamp": "2026-11-30T13:07:40.654676+00:00",
+        "note": "Recalls user's live music interest; Denver music venue suggestions."
+      },
+      {
+        "item_id": "V11-002",
+        "rater_label": true,
+        "rater_id": "blind-subagent",
+        "timestamp": "2026-11-30T13:07:40.654707+00:00",
+        "note": "Quote matches gold."
+      }
+    ],
+    "key_sample": [
+      {
+        "item_id": "V11-001",
+        "qid": "a89d7624",
+        "arm": "S13-TEMP",
+        "arm_family": "A75",
+        "run_id": "results/lme/S13-TEMP__m_union61_a75/20261127_001710",
+        "source_path": "results/lme/S13-TEMP__m_union61_a75/20261127_001710/predictions.jsonl",
+        "original_judge_label": false,
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "set": "m_union61_a75",
+        "judge_rule": "abs_only",
+        "question_type": "single-session-preference",
+        "abstention_question": false
+      },
+      {
+        "item_id": "V11-002",
+        "qid": "58470ed2",
+        "arm": "A72",
+        "arm_family": "A5x-A7x",
+        "run_id": "results/lme/A72/20261128_104257",
+        "source_path": "results/lme/A72/20261128_104257/predictions.jsonl",
+        "original_judge_label": true,
+        "judge_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "set": "fresh_v1",
+        "judge_rule": "abs_only",
+        "question_type": "single-session-assistant",
+        "abstention_question": false
+      }
+    ]
+  },
+  "M_replicate_noise": {
+    "ERN_CUR_freshS": {
+      "n_common": 35,
+      "correct_a": 23,
+      "correct_b": 25,
+      "score_diff": 2,
+      "flips": 2
+    },
+    "ERN_CUR_freshM72": {
+      "n_common": 35,
+      "correct_a": 20,
+      "correct_b": 23,
+      "score_diff": 3,
+      "flips": 3
+    },
+    "ERN_CUR_freshM75": {
+      "n_common": 35,
+      "correct_a": 21,
+      "correct_b": 18,
+      "score_diff": -3,
+      "flips": 3
+    },
+    "NEM_CUR_freshS": {
+      "n_common": 35,
+      "correct_a": 21,
+      "correct_b": 22,
+      "score_diff": 1,
+      "flips": 1
+    },
+    "TEMP_NEM_freshS": {
+      "n_common": 35,
+      "correct_a": 24,
+      "correct_b": 25,
+      "score_diff": 1,
+      "flips": 1
+    },
+    "TEMP_ERN_freshS": {
+      "n_common": 35,
+      "correct_a": 29,
+      "correct_b": 29,
+      "score_diff": 0,
+      "flips": 2
+    }
+  },
+  "M_forking_dev_arch_count": {
+    "n_dev_arches_real": 97,
+    "arches": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A15",
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "A20",
+      "A21",
+      "A22",
+      "A23",
+      "A24",
+      "A25",
+      "A26",
+      "A27",
+      "A28",
+      "A29",
+      "A30",
+      "A31",
+      "A32",
+      "A33",
+      "A34",
+      "A35",
+      "A36",
+      "A37",
+      "A38",
+      "A39",
+      "A40",
+      "A41",
+      "A42",
+      "A43",
+      "A44",
+      "A45",
+      "A46",
+      "A47",
+      "A48",
+      "A49",
+      "A50",
+      "A51",
+      "A52",
+      "A53",
+      "A54",
+      "A56",
+      "A59",
+      "A59-pre",
+      "A60",
+      "A61",
+      "A61-pre",
+      "A62",
+      "A63",
+      "A64",
+      "A71",
+      "A72",
+      "A73",
+      "A74",
+      "A75",
+      "A76",
+      "A77",
+      "A78",
+      "A79",
+      "A80",
+      "A81",
+      "A82",
+      "S12-A53",
+      "S12-A71",
+      "S12-COMB",
+      "S12-CON",
+      "S12-CUE",
+      "S12-CUR",
+      "S12-ENUM",
+      "S12-HARD",
+      "S12-JSON",
+      "S12-REASON-CUE",
+      "S12-REASON-CUR",
+      "S12-TEMP",
+      "S13-COMB",
+      "S13-CON",
+      "S13-CUR-RERUN",
+      "S13-D2",
+      "S13-E2",
+      "S13-REASON-CUE",
+      "S13-SCRATCH-ONLY",
+      "S13-SCRATCH-SOFT",
+      "S13-TEMP",
+      "S13-TEMP-WORDS-ONLY"
+    ]
+  },
+  "M_truncation_audit_file": {
+    "check": "V6 truncation audit (s14 S1d)",
+    "calls": 0,
+    "limit_tokens": 512,
+    "flag_rule": {
+      "methods_v6": "large share truncated -> S4 (chunked-unit dense/reranker rerun) is mandatory before any saturation claim",
+      "operationalisation": "flag = share of units > 512 tokens >= 10% OR token-weighted cut-off share >= 10%, in S or M"
+    },
+    "tokenizer": {
+      "embedder_model": "BAAI/bge-small-en-v1.5 (fastembed cache: Qdrant/bge-small-en-v1.5-onnx-Q)",
+      "tokenizer_file": "cache/models/models--Qdrant--bge-small-en-v1.5-onnx-Q/snapshots/aa8f8b060edb00e03bfdd08813a2949946c8ba55/tokenizer.json",
+      "tokenizer_sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "special_tokens_counted": true,
+      "fallback_tokenizer": false
+    },
+    "sample": {
+      "S": {
+        "n": 60,
+        "seed": 20261130,
+        "qids": [
+          "00ca467f",
+          "07741c45",
+          "08e075c7",
+          "09d032c9",
+          "0a34ad58",
+          "0a995998",
+          "1192316e",
+          "1568498a",
+          "18dcd5a5",
+          "26bdc477",
+          "2788b940",
+          "29f2956b_abs",
+          "2ebe6c92",
+          "370a8ff4",
+          "4100d0a0",
+          "42ec0761",
+          "488d3006",
+          "4bc144e2",
+          "5025383b",
+          "505af2f5",
+          "5831f84d",
+          "5d3d2817",
+          "5e1b23de",
+          "60159905",
+          "60d45044",
+          "6456829e_abs",
+          "6ae235be",
+          "6c49646a",
+          "77eafa52",
+          "853b0a1d",
+          "8752c811",
+          "982b5123_abs",
+          "a2f3aa27",
+          "b759caee",
+          "ba61f0b9",
+          "bf659f65",
+          "c18a7dc8",
+          "cc5ded98",
+          "d7c942c3",
+          "d851d5ba",
+          "e25c3b8d",
+          "e9327a54",
+          "eace081b",
+          "ec81a493",
+          "f4f1d8a4_abs",
+          "gpt4_1916e0ea",
+          "gpt4_1d80365e",
+          "gpt4_21adecb5",
+          "gpt4_2d58bcd6",
+          "gpt4_59c863d7",
+          "gpt4_65aabe59",
+          "gpt4_8279ba02",
+          "gpt4_85da3956",
+          "gpt4_88806d6e",
+          "gpt4_a2d1d1f6",
+          "gpt4_a56e767c",
+          "gpt4_ab202e7f",
+          "gpt4_cd90e484",
+          "gpt4_f49edff3",
+          "gpt4_fa19884d"
+        ],
+        "types": {
+          "knowledge-update": 10,
+          "multi-session": 17,
+          "single-session-assistant": 7,
+          "single-session-preference": 3,
+          "single-session-user": 7,
+          "temporal-reasoning": 16
+        }
+      },
+      "M": {
+        "n": 20,
+        "seed": 20261130,
+        "qids": [
+          "07741c45",
+          "129d1232",
+          "18bc8abd",
+          "29f2956b",
+          "29f2956b_abs",
+          "32260d93",
+          "3d86fd0a",
+          "4b24c848",
+          "67e0d0f2",
+          "71017276",
+          "720133ac",
+          "77eafa52",
+          "8aef76bc",
+          "a3838d2b",
+          "c18a7dc8",
+          "ce6d2d27",
+          "e4e14d04",
+          "gpt4_65aabe59",
+          "gpt4_7de946e7",
+          "gpt4_a56e767c"
+        ],
+        "types": {
+          "knowledge-update": 4,
+          "multi-session": 6,
+          "single-session-assistant": 1,
+          "single-session-preference": 1,
+          "single-session-user": 3,
+          "temporal-reasoning": 5
+        }
+      }
+    },
+    "arms": {
+      "A72": {
+        "unit_definition": {
+          "arm": "A72",
+          "unit": "A-SESSION",
+          "session_pieces": false,
+          "piece_tokens": 400,
+          "dense_backend": "fastembed",
+          "k": 5
+        },
+        "stats": {
+          "S": {
+            "n_units": 2887,
+            "n_over": 2705,
+            "share_over": 0.9369587807412539,
+            "median_tokens": 2222.0,
+            "p90_tokens": 3897.0,
+            "total_tokens": 6636204,
+            "cut_tokens": 5197455,
+            "cut_share_token_weighted": 0.7831969903276029,
+            "limit": 512,
+            "n_flagged_units": 2705
+          },
+          "M": {
+            "n_units": 9492,
+            "n_over": 8861,
+            "share_over": 0.9335229667088074,
+            "median_tokens": 2273.5,
+            "p90_tokens": 3922.8999999999996,
+            "total_tokens": 22021862,
+            "cut_tokens": 17297104,
+            "cut_share_token_weighted": 0.785451475447444,
+            "limit": 512,
+            "n_flagged_units": 8861
+          },
+          "all": {
+            "n_units": 12379,
+            "n_over": 11566,
+            "share_over": 0.9343242588254301,
+            "median_tokens": 2262.0,
+            "p90_tokens": 3917.0,
+            "total_tokens": 28658066,
+            "cut_tokens": 22494559,
+            "cut_share_token_weighted": 0.7849294156835287,
+            "limit": 512,
+            "n_flagged_units": 11566
+          }
+        },
+        "flag_truncated": true,
+        "flag_basis": {
+          "S": [
+            "units_over_share",
+            "token_weighted_cut_share"
+          ],
+          "M": [
+            "units_over_share",
+            "token_weighted_cut_share"
+          ]
+        },
+        "s4_mandatory_before_saturation_claim": true
+      },
+      "A75": {
+        "unit_definition": {
+          "arm": "A75",
+          "unit": "A-SESSION",
+          "session_pieces": false,
+          "piece_tokens": 400,
+          "dense_backend": "fastembed",
+          "k": 10
+        },
+        "stats": {
+          "S": {
+            "n_units": 2887,
+            "n_over": 2705,
+            "share_over": 0.9369587807412539,
+            "median_tokens": 2222.0,
+            "p90_tokens": 3897.0,
+            "total_tokens": 6636204,
+            "cut_tokens": 5197455,
+            "cut_share_token_weighted": 0.7831969903276029,
+            "limit": 512,
+            "n_flagged_units": 2705
+          },
+          "M": {
+            "n_units": 9492,
+            "n_over": 8861,
+            "share_over": 0.9335229667088074,
+            "median_tokens": 2273.5,
+            "p90_tokens": 3922.8999999999996,
+            "total_tokens": 22021862,
+            "cut_tokens": 17297104,
+            "cut_share_token_weighted": 0.785451475447444,
+            "limit": 512,
+            "n_flagged_units": 8861
+          },
+          "all": {
+            "n_units": 12379,
+            "n_over": 11566,
+            "share_over": 0.9343242588254301,
+            "median_tokens": 2262.0,
+            "p90_tokens": 3917.0,
+            "total_tokens": 28658066,
+            "cut_tokens": 22494559,
+            "cut_share_token_weighted": 0.7849294156835287,
+            "limit": 512,
+            "n_flagged_units": 11566
+          }
+        },
+        "flag_truncated": true,
+        "flag_basis": {
+          "S": [
+            "units_over_share",
+            "token_weighted_cut_share"
+          ],
+          "M": [
+            "units_over_share",
+            "token_weighted_cut_share"
+          ]
+        },
+        "s4_mandatory_before_saturation_claim": true
+      },
+      "A74": {
+        "unit_definition": {
+          "arm": "A74",
+          "unit": "A-SESSION",
+          "session_pieces": true,
+          "piece_tokens": 400,
+          "dense_backend": "fastembed",
+          "k": 5
+        },
+        "stats": {
+          "S": {
+            "n_units": 22281,
+            "n_over": 15545,
+            "share_over": 0.6976796373591849,
+            "median_tokens": 549.0,
+            "p90_tokens": 627.0,
+            "total_tokens": 12118968,
+            "cut_tokens": 1152134,
+            "cut_share_token_weighted": 0.09506865601097388,
+            "limit": 512,
+            "n_flagged_units": 15545
+          },
+          "M": {
+            "n_units": 74304,
+            "n_over": 52367,
+            "share_over": 0.7047669035314384,
+            "median_tokens": 550.0,
+            "p90_tokens": 628.0,
+            "total_tokens": 40318556,
+            "cut_tokens": 3735523,
+            "cut_share_token_weighted": 0.0926502179294318,
+            "limit": 512,
+            "n_flagged_units": 52367
+          },
+          "all": {
+            "n_units": 96585,
+            "n_over": 67912,
+            "share_over": 0.7031319563079154,
+            "median_tokens": 549.0,
+            "p90_tokens": 628.0,
+            "total_tokens": 52437524,
+            "cut_tokens": 4887657,
+            "cut_share_token_weighted": 0.09320914923442991,
+            "limit": 512,
+            "n_flagged_units": 67912
+          }
+        },
+        "flag_truncated": true,
+        "flag_basis": {
+          "S": [
+            "units_over_share"
+          ],
+          "M": [
+            "units_over_share"
+          ]
+        },
+        "s4_mandatory_before_saturation_claim": true
+      },
+      "A82": {
+        "unit_definition": {
+          "arm": "A82",
+          "unit": "A-TURN",
+          "session_pieces": false,
+          "piece_tokens": 400,
+          "dense_backend": "fastembed",
+          "k": 10
+        },
+        "stats": {
+          "S": {
+            "n_units": 14534,
+            "n_over": 104,
+            "share_over": 0.007155635062611807,
+            "median_tokens": 42.0,
+            "p90_tokens": 86.0,
+            "total_tokens": 875129,
+            "cut_tokens": 104921,
+            "cut_share_token_weighted": 0.11989203877371221,
+            "limit": 512,
+            "n_flagged_units": 104
+          },
+          "M": {
+            "n_units": 48126,
+            "n_over": 277,
+            "share_over": 0.005755724556372854,
+            "median_tokens": 43.0,
+            "p90_tokens": 85.0,
+            "total_tokens": 2811100,
+            "cut_tokens": 279635,
+            "cut_share_token_weighted": 0.09947529436875245,
+            "limit": 512,
+            "n_flagged_units": 277
+          },
+          "all": {
+            "n_units": 62660,
+            "n_over": 381,
+            "share_over": 0.006080434088732844,
+            "median_tokens": 43.0,
+            "p90_tokens": 85.0,
+            "total_tokens": 3686229,
+            "cut_tokens": 384556,
+            "cut_share_token_weighted": 0.10432233049004823,
+            "limit": 512,
+            "n_flagged_units": 381
+          }
+        },
+        "flag_truncated": true,
+        "flag_basis": {
+          "S": [
+            "token_weighted_cut_share"
+          ],
+          "M": []
+        },
+        "s4_mandatory_before_saturation_claim": true
+      }
+    }
+  }
+}
