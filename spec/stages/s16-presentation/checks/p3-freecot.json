@@ -1,0 +1,227 @@
+{
+  "phase": 3,
+  "set": "union61_A72",
+  "arms": {
+    "CUR": {
+      "run_ids": [
+        "S14-NEM-CUR__union61_A72__rep1"
+      ],
+      "n_reps": 1,
+      "correct": [
+        35
+      ],
+      "mean_correct": 35.0,
+      "mean_tokens_out": 30.9,
+      "mean_tokens_in": 14488.6,
+      "metas": [
+        {
+          "run_id": "S14-NEM-CUR__union61_A72__rep1",
+          "path": "results/lme/S14-NEM-CUR__union61_A72__rep1/20261202_205434",
+          "n": 61,
+          "n_correct": 35,
+          "mean_tokens_in": 14488.6,
+          "mean_tokens_out": 30.9,
+          "real_calls": 106
+        }
+      ]
+    },
+    "TEMP": {
+      "run_ids": [
+        "S14-NEM-TEMPb3__union61_A72__rep1",
+        "S14-NEM-TEMPb3__union61_A72__rep2"
+      ],
+      "n_reps": 2,
+      "correct": [
+        35,
+        38
+      ],
+      "mean_correct": 36.5,
+      "mean_tokens_out": 159.9,
+      "mean_tokens_in": 14533.6,
+      "metas": [
+        {
+          "run_id": "S14-NEM-TEMPb3__union61_A72__rep1",
+          "path": "results/lme/S14-NEM-TEMPb3__union61_A72__rep1/20261211_000132",
+          "n": 61,
+          "n_correct": 35,
+          "mean_tokens_in": 14533.6,
+          "mean_tokens_out": 171.7,
+          "real_calls": 109
+        },
+        {
+          "run_id": "S14-NEM-TEMPb3__union61_A72__rep2",
+          "path": "results/lme/S14-NEM-TEMPb3__union61_A72__rep2/20261211_002901",
+          "n": 61,
+          "n_correct": 38,
+          "mean_tokens_in": 14533.6,
+          "mean_tokens_out": 148.1,
+          "real_calls": 108
+        }
+      ]
+    },
+    "SCRATCH": {
+      "run_ids": [
+        "S14-NEM-SCRATCHb3__union61_A72__rep1",
+        "S14-NEM-SCRATCHb3__union61_A72__rep2"
+      ],
+      "n_reps": 2,
+      "correct": [
+        39,
+        35
+      ],
+      "mean_correct": 37.0,
+      "mean_tokens_out": 115.8,
+      "mean_tokens_in": 14505.6,
+      "metas": [
+        {
+          "run_id": "S14-NEM-SCRATCHb3__union61_A72__rep1",
+          "path": "results/lme/S14-NEM-SCRATCHb3__union61_A72__rep1/20261211_001127",
+          "n": 61,
+          "n_correct": 39,
+          "mean_tokens_in": 14505.6,
+          "mean_tokens_out": 117.0,
+          "real_calls": 106
+        },
+        {
+          "run_id": "S14-NEM-SCRATCHb3__union61_A72__rep2",
+          "path": "results/lme/S14-NEM-SCRATCHb3__union61_A72__rep2/20261211_003826",
+          "n": 61,
+          "n_correct": 35,
+          "mean_tokens_in": 14505.6,
+          "mean_tokens_out": 114.7,
+          "real_calls": 106
+        }
+      ]
+    },
+    "WORDS": {
+      "run_ids": [
+        "S14-NEM-WORDSb3__union61_A72__rep1",
+        "S14-NEM-WORDSb3__union61_A72__rep2"
+      ],
+      "n_reps": 2,
+      "correct": [
+        35,
+        32
+      ],
+      "mean_correct": 33.5,
+      "mean_tokens_out": 36.3,
+      "mean_tokens_in": 14515.6,
+      "metas": [
+        {
+          "run_id": "S14-NEM-WORDSb3__union61_A72__rep1",
+          "path": "results/lme/S14-NEM-WORDSb3__union61_A72__rep1/20261211_002017",
+          "n": 61,
+          "n_correct": 35,
+          "mean_tokens_in": 14515.6,
+          "mean_tokens_out": 36.9,
+          "real_calls": 111
+        },
+        {
+          "run_id": "S14-NEM-WORDSb3__union61_A72__rep2",
+          "path": "results/lme/S14-NEM-WORDSb3__union61_A72__rep2/20261211_004843",
+          "n": 61,
+          "n_correct": 32,
+          "mean_tokens_in": 14515.6,
+          "mean_tokens_out": 35.8,
+          "real_calls": 111
+        }
+      ]
+    },
+    "FREECOT": {
+      "run_ids": [
+        "S14-NEM-FREECOTp3__union61_A72__rep1",
+        "S14-NEM-FREECOTp3__union61_A72__rep2"
+      ],
+      "n_reps": 2,
+      "correct": [
+        33,
+        32
+      ],
+      "mean_correct": 32.5,
+      "mean_tokens_out": 45.9,
+      "mean_tokens_in": 14499.6,
+      "metas": [
+        {
+          "run_id": "S14-NEM-FREECOTp3__union61_A72__rep1",
+          "path": "results/lme/S14-NEM-FREECOTp3__union61_A72__rep1/20261217_001419",
+          "n": 61,
+          "n_correct": 33,
+          "mean_tokens_in": 14499.6,
+          "mean_tokens_out": 45.2,
+          "real_calls": 103
+        },
+        {
+          "run_id": "S14-NEM-FREECOTp3__union61_A72__rep2",
+          "path": "results/lme/S14-NEM-FREECOTp3__union61_A72__rep2/20261217_002248",
+          "n": 61,
+          "n_correct": 32,
+          "mean_tokens_in": 14499.6,
+          "mean_tokens_out": 46.5,
+          "real_calls": 103
+        }
+      ]
+    }
+  },
+  "deltas": {
+    "FREECOT_minus_CUR": {
+      "n": 61,
+      "delta_rows": -2.5,
+      "ci90": [
+        -5.0,
+        -0.5
+      ],
+      "ci_excludes_0": true,
+      "abs_gt_noise": false
+    },
+    "FREECOT_minus_TEMP": {
+      "n": 61,
+      "delta_rows": -4.0,
+      "ci90": [
+        -9.0,
+        0.5
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false
+    },
+    "SCRATCH_minus_FREECOT": {
+      "n": 61,
+      "delta_rows": 4.5,
+      "ci90": [
+        0.0,
+        9.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false
+    },
+    "SCRATCH_minus_TEMP": {
+      "n": 61,
+      "delta_rows": 0.5,
+      "ci90": [
+        -1.5,
+        2.5
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false
+    },
+    "TEMP_minus_WORDS": {
+      "n": 61,
+      "delta_rows": 3.0,
+      "ci90": [
+        -1.0,
+        7.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false
+    }
+  },
+  "ranking_scratch_ge_temp_ge_words": true,
+  "freecot_ge_temp_minus_3": false,
+  "claims": {
+    "C5": "not_reinforced",
+    "C6": "not_supported"
+  },
+  "decision_notes": {
+    "C6_rule": "supported if FREE\u2212CUR CI excludes 0 and |\u0394|>5/61 and FREE\u2265TEMP\u22123; not_supported if FREE within noise of CUR",
+    "C5_rule": "reinforced if SCRATCH\u2212FREE > 5/61"
+  }
+}
