@@ -8,7 +8,7 @@ Headlines use **fresh_v2** (`set_status: clean`) unless noted. Selected sets (un
 
 **S3 F-link (resolved):** `arm-S3.md` → **F1/F3**, not F2.
 
-**Phase 0:** V1–V12 inventory in `checks/phase0-V1-V12-inventory.md` (0 calls). **No F1–F4 label changes.**
+**Phase 0:** V1–V12 inventory in `checks/phase0-V1-V12-inventory.md` (0 calls).
 
 ### INVALID / do-not-cite (accuracy)
 
@@ -26,9 +26,9 @@ Headlines use **fresh_v2** (`set_status: clean`) unless noted. Selected sets (un
 | Finding | Claim (`methods.md`) | Label | Basis |
 |---------|----------------------|-------|-------|
 | **F1** | reading, not finding / packing headroom | **holds** | S2 + gold-only; gap still open. Distractor ranked-vs-random n≈35 net +2 = **underpowered**, not a refutation. |
-| **F2** | prompt fixes do not survive confirmation | **refuted on fresh_v2** | TEMP > CUR both readers; **qid-boot** pool v1+v2 n_qids=110 net **+24**, 90% CI **[+14, +35]** (`checks/hl1/TEMP-vs-CUR-pooled.md`). |
+| **F2** | prompt fixes do not survive confirmation | **mixed** | fresh_v1 **+1** [−3, +5] noise; fresh_v2 **+23** [+13, +33]; report **side by side**, pooled CI secondary (`checks/hl1/TEMP-vs-CUR-pooled.md`). |
 | **F3** | stronger reader removes most failures | **weakened** | ERN gain mostly on **M**; on gold-only packs ERN 48 vs NEM 45 (+3, ≤5/61 noise) — little extra once gold is present. |
-| **F4** | extraction / write-time | **refuted (X1/X2 as accuracy win)** | Notes TEMP below method TEMP by ≥3/30. |
+| **F4** | extraction / write-time | **supported** | X1/X2 below method TEMP by ≥3/30 at ~540 extract calls each; write-time accuracy **unproven** (W1 deferred). |
 
 ---
 
@@ -51,12 +51,12 @@ Headlines use **fresh_v2** (`set_status: clean`) unless noted. Selected sets (un
 
 ### What we know
 - Claim: prompt fixes do not survive confirmation.
+- **Side by side (qid-boot 90% CI):** fresh_v1 (contaminated) net **+1** [−3, +5] — **noise**; fresh_v2-only net **+23** [+13, +33] — TEMP > CUR. Report these two; do not collapse to one headline.
 - **Per-cell (TEMP−CUR r1):** fv1 NEM +1; fv2 NEM S/M72/M75 **+3/+4/+4**; ERN S/M72/M75 **+6/+4/+2** (`checks/hl1/TEMP-vs-CUR-pooled.md`).
-- **Pool (qid-clustered bootstrap, B=20k):** resample qids; keep all reader×pack rows of a qid together. Primary **fresh_v1 + fresh_v2**: n_qids=**110**, n_rows=250, net **+24**, 90% CI **[+14, +35]** (excludes 0). fresh_v2-only: n_qids=70, net +23, CI [+13, +33]. fresh_v1 alone: +1, CI [−3, +5] — noise.
-- **Retired:** row-level n=140 Jeffreys CI [+7.0, +23.2] (treated shared-qid reader/pack rows as independent).
+- **Pooled CI (secondary):** v1+v2 n_qids=110, net +24, CI [+14, +35]. Retired: row-level n=140 Jeffreys CI.
 
 ### Label
-**Refuted on fresh_v2** (and on the v1+v2 qid-boot pool). TEMP beats CUR under clustered CI. Per-cell ±3 swings still apply; the clustered pool is the confirmation unit.
+**Mixed.** fresh_v1 noise; fresh_v2 supports TEMP. Side-by-side first; pooled CI secondary.
 
 ---
 
@@ -82,7 +82,13 @@ Headlines use **fresh_v2** (`set_status: clean`) unless noted. Selected sets (un
 
 ## 4. Finding 4 — extraction / agents
 
-X1/X2 notes below method TEMP; G0/G3 no confirmed tool gain. Deferred: X5–X7, G1, W1, S4 — budget. **C1 skipped** on Day 8 (P1 gate failed).
+### What we know
+- X1/X2 notes TEMP below method TEMP by **≥3/30**, each at ~**540** extract calls — extraction does not beat the direct reader at this cost.
+- Write-time accuracy **unproven**: A59/A61 marked INVALID; **W1** deferred.
+- G0/G3 no confirmed tool gain. Deferred: X5–X7, G1, S4 — budget. **C1 skipped** on Day 8 (P1 gate failed).
+
+### Label
+**Supported.** X1/X2 lose to method TEMP at high extract cost; write-time remains unproven (W1 deferred).
 
 ---
 
@@ -108,7 +114,8 @@ X1/X2 notes below method TEMP; G0/G3 no confirmed tool gain. Deferred: X5–X7, 
 | Selection contamination | fresh_v1 TEMP contaminated; in F2 pool but alone is noise |
 | Row-level pooled CI | **Retired** — use qid-clustered bootstrap |
 | **P1 vs oracle-at-k on M** | P1 ALL→**58**/61, accuracy flat → ERN S2 M **+7/+8** likely **position/set**, not gold presence |
-| **V6 dense truncation** | **93.7%** A72/A75 units >512; gold offset **not measured**; S4 deferred — dense-only sat unsafe |
+| **Dense/reranker unsafe (V6)** | **93.7%** units >512; **S4 not run** → dense/reranker accuracy **unsafe to cite**; **hybrid A72** packs still citable (BM25 full text) |
+| V6 gold offset | **not measured** (where gold sits inside truncated units) |
 | **V11 judge** | 4% disagreement (not primary threat); human spot-check open |
 | Soft rem / 7-day + Day 8 | Soft days closed 2026-12-07; rem ~353 unused (C1 not gated in) |
 
