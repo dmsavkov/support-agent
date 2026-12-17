@@ -92,4 +92,4 @@ Only patterns supported by at least two independent runs/groups are listed. Stre
 - **P12 — Listing beats brief CoT, but length-matched CoT remains untested.** FREE-COT tokens_out 45.9 vs TEMP 159.9 on union61; fresh S SCRATCH-FREE +5.0 CI [1.0,9.0], M +3.0 CI [-1.0,7.0]. Strength: medium-low.
 - **P13 — Fresh sets accumulate exposure.** S16 P0 counts 66 fresh-touching sessions. Leak-clean is not the same as untouched/single-use. Strength: strong as process fact.
 
-Full reasoning and strategy change: `post-s16-addendum.md`.
+Full reasoning and strategy change: `post-s16-addendum.md`. Hard S15/S16 review with prioritized missed bugs and inflation estimates: `s15-s16-review.md`.

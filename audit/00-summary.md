@@ -61,6 +61,10 @@ See `post-s16-addendum.md`. Critical change: S15 gold_fill and S16 factorial/dos
 
 See `subagent-prompt-audit.md`: why S15/S16 executors missed the pack-builder bug (new-code-path gates and raw-render assertions were not carried forward), what the S14 audit agents did well, and a reusable handoff template with validity gates, negative controls, and planted-bug additions.
 
+## S15/S16 hard review
+
+See `s15-s16-review.md`: prioritized missed bugs beyond the builder id mismatch (dose0 negative-control failure, hard-filler empties, token-band miss, FREE-COT length miss, fresh exposure, unscored P4/P5/P6), quantified inflation, and irreducible constraints separated from fixable bugs.
+
 ## Minimal gates filled in
 
 - `minimal-audit-gates.md` — G0-G6 post-execution checklist with pass rules.
