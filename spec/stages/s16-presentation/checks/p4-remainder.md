@@ -1,17 +1,13 @@
-# s16 remainder after #40 (pack fix on master)
+# s16 remainder after #39 audit + #40 pack fix
 
-Pack sid-padding is fixed; rebuilt packs are on master. Prior gold_fill/dose/factorial **absolute** scores stay invalid until reader re-runs.
+See `review-triage.md` for full priority map.
 
-## Tomorrow plan (fit ~950 usable)
+## Tomorrow (fit ~950)
 
-**Do first (slim controls, ~790 obs):**
-1. gold_fill **CUR ×2** on fixed `S15-PACK-…/20261217_100849`
-2. dose **0 + 10** CUR ×2 on fixed `S16-PACK-…/20261217_*`
-3. Rescore / rewrite P2 (and note P1 still needs factorial re-run if cited)
-4. P5 G0-seeded ×2 → C8
-5. P6 failure anatomy → C9
-6. `s16-report.md`
-
-**Defer (unless budget left):** P4 high rep2 + fresh_v2 M off/low/high ×2 (~470). Dropping these is what makes one-day closeout realistic.
+1. Slim controls on fixed packs: gold_fill **CUR ×2**; dose **0+10 CUR ×2**; require dose0≈gold-only before citing
+2. Score **P4 off/low** from existing reps (`p4-reasoning.md`); high/fresh deferred
+3. P5 G0-seeded ×2 → C8
+4. P6 anatomy → C9
+5. `s16-report.md` (conclusion first; propose C1–C9 diffs only; honor review wording caveats)
 
 NEM only. Held-out 110 never. `S14_RESERVE=50`.
