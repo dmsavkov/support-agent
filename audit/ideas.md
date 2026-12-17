@@ -24,3 +24,14 @@
 | Length-matched TEMP/reasoning controls | **Pursue** | Output-token confound remains for C3/C4 mechanism claims |
 | Agent bucket relabelling from raw steps | **Done in audit; pursue in repo if correcting labels** | `evidence_not_opened` is false for many opened-gold failures |
 | Cost-scope reconciliation table | **Pursue** | Per-run, per-arm, attempts, usable, cached, discarded, and token scopes must not be summed blindly |
+
+## Post-S16 updates
+
+| Idea | Verdict | Reason |
+|---|---|---|
+| Fix pack-builder id padding and assert non-empty gold bodies | **Pursue first** | S15/S16 gold_fill/dose packs drop gold sessions with history index <100; ceilings are invalid until rebuilt |
+| Rerun gold_fill + dose0/2/10 after fix | **Pursue** | Decides C1/C2 ceiling and dose fade; estimated ~730 calls for minimal cells |
+| Length-matched FREE-COT | **Pursue if mechanism claim matters** | S16 FREE-COT was brief (45.9 vs TEMP 159.9 tokens_out), so length rival remains open |
+| Finish 23-qid abs pool | **Pursue** | SCRATCH flagged unsafe on pooled-11 probe; TEMP ok by rule but n is tiny |
+| New confirmation set / frozen held-out decision | **Pursue before new headlines** | Fresh exposure count is 66 sessions; fresh_v2 is clean but multiply exposed |
+| Score S16 Phase 4 reasoning rep2/confirm | **Defer until check written** | Runs exist; no scored p4 check found |

@@ -27,3 +27,6 @@
 - **Label-validity rival:** several check titles/buckets/metrics are wrong enough to change claim wording. Status: favoured for agent bucket, Q3 label, X2 metrics file.
 - **Cost-scope rival:** “expensive no gain” can flip or shrink if extract-only, compose-only, attempts, 429s, or per-arm totals are mixed. Status: open; always state scope.
 - **Replicate non-independence rival:** reps share questions/packs/seeds; they do not multiply sample size. Status: favoured as statistical caveat for B2/B3/HL1 means.
+- **Builder-bug rival (post-S16, favoured for gold_fill/dose):** unpadded `s{i}` ids miss zero-padded store keys, dropping gold bodies in S15 gold_fill and S16 factorial/dose packs. Status: favoured/proven by empty-body audit; filler/dose ceilings invalid pending rebuild.
+- **Position rival after S16:** causal position effect on method packs is not supported (chrono-reorder null); observational deeper-gold association on M is likely difficulty confounding. Status: weakened.
+- **Length rival after S16:** brief CoT does not explain TEMP, but length-matched CoT was not tested (FREE-COT 45.9 vs TEMP 159.9 tokens_out). Status: still open.

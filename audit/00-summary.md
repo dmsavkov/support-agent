@@ -52,3 +52,7 @@ No LLM calls were made. No held-out 110 was read. Numbers below were recomputed 
 - `patterns.md` — cross-run pattern analysis with counter-evidence and paper-wording conclusions.
 - `recompute/expand_evidence.py` + `recompute/outputs/expanded_results.json` — reproducible expansion builder/output.
 - `alternatives.md` and `ideas.md` now include expansion addenda linked to these patterns.
+
+## Post-S16 revision
+
+See `post-s16-addendum.md`. Critical change: S15 gold_fill and S16 factorial/dose packs were built with unpadded session ids (`s{i}`) against zero-padded store keys (`s000`...), dropping gold bodies for 28/61 questions. Their absolute scores must not be cited as perfect-retrieval ceilings until rebuilt and rerun. S16 chrono-reorder of real A72 packs is null; FREE-COT was brief rather than length-matched; SCRATCH is flagged unsafe on the pooled-11 `_abs` probe; fresh_v2 has 66 recorded exposure sessions. Official F2 is now **mixed** side-by-side, not a single pooled headline.

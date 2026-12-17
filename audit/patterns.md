@@ -84,3 +84,12 @@ Only patterns supported by at least two independent runs/groups are listed. Stre
 6. Replace agent navigation claim with mixed failure statement.
 7. Scope query negative to tested variants and recoverable logs.
 8. Put provenance/label-validity threats in main limitations, not only appendix.
+
+## Post-S16 pattern updates
+
+- **P10 — Pack-builder id mismatch can manufacture a null.** S15/S16 gold_fill/dose/factorial packs built with unpadded `s{i}` ids miss zero-padded store keys `s000...`, rendering empty gold bodies for 28/61 questions. Dose0 scores 31.0 vs gold-only 45/61. Strength: strong for the artifact; invalidates filler/dose absolute scores until rebuilt.
+- **P11 — Position is not a large causal lever for method packs.** S16 chrono-reorder of real A72 pack: CUR -3.0, TEMP +1.0, CIs include 0. Observational P0 deeper-gold-worse on M is likely difficulty confounding. Strength: medium.
+- **P12 — Listing beats brief CoT, but length-matched CoT remains untested.** FREE-COT tokens_out 45.9 vs TEMP 159.9 on union61; fresh S SCRATCH-FREE +5.0 CI [1.0,9.0], M +3.0 CI [-1.0,7.0]. Strength: medium-low.
+- **P13 — Fresh sets accumulate exposure.** S16 P0 counts 66 fresh-touching sessions. Leak-clean is not the same as untouched/single-use. Strength: strong as process fact.
+
+Full reasoning and strategy change: `post-s16-addendum.md`.
