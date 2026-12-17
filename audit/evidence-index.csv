@@ -1,0 +1,21 @@
+number_cited,where_cited,run_ids,file_paths,recomputed_value,status
+C1 gold coverage 47->52->58 accuracy flat,paper-core C1; s15 P1,P1 pack2x/pack4x runs,spec/stages/s14-closeout/checks/p1/P1-ERN-bigger-pack.md; results/lme/S14-ERN-CURp1__*,recomputed in checks; pack ALL counts from check,match
+C1 gold_fill CUR 31.5 vs A72 35,paper-core C1,S14-NEM-CURb2 rep1/rep2; S14-NEM-CUR A72 union61,results/lme/S14-NEM-CURb2__union61_A72_gold_fill__rep1/*/predictions.jsonl; rep2; S14-NEM-CUR__union61_A72__rep1,31.5 mean; paired rep nets -3/-4 vs A72,match
+C1 wrong ALL share fresh_v2,not in paper-core; added stress check,S14 CUR fresh_v2 rep1 runs,results/lme/S14-*-CUR__fresh_v2_*/*/predictions.jsonl,S wrong ALL 17/26; M wrong ALL 32/69,new
+C2 gold-only +13 NEM +11 ERN,paper-core C2,S14-NEM-CURgold; S14-ERN-CURgold; method A75 CUR,results/lme/S14-NEM-CURgold__*/predictions.jsonl; S14-ERN-CURgold__*/predictions.jsonl,+13 (13W/0L); +11 (12W/1L),match
+C2 MS+TR share 77%/82%,paper-core C2,same as above,recompute/stress_recompute.py,NEM 10/13; ERN 9/11,match
+C3 per-cell TEMP-CUR,paper-core C3,fresh_v1/fresh_v2 CUR and TEMP runs,results/lme/S13-CUR-RERUN__fresh_v1/*; S13-TEMP__fresh_v1/*; S14-NEM/ERN-CUR/TEMPp6hl1 fresh_v2 runs,+1; +3/+4/+4; +6/+4/+2,match
+"C3 pooled CI +24 [+14,+35]",paper-core C3,same cells,audit/recompute/outputs/stress_results.json,"recomputed qid bootstrap +24 [+14,+35]",match
+C3 ablation SCRATCH/TEMP/WORDS,paper-core C3,B3 union61 A72 runs,results/lme/S14-NEM-TEMPb3__*; S14-NEM-SCRATCHb3__*; S14-NEM-WORDSb3__*,means CUR35 TEMP36.5 SCRATCH37 WORDS33.5; TR 4/6.5/7/3.5,match
+C4 reasoning off/low/high 32/37/40,paper-core C4,S14-NEM-CUR A75; R4low; R4high,results/lme/S14-NEM-CUR__union61_A75__rep1; S14-NEM-CURr4low__*; S14-NEM-CURr4high__*,32/37/40,match
+C4 reasoning tokens nonzero,paper-core C4,R4 and TEMP+R4 runs,results/lme/S14-NEM-CURr4low__*/calls.jsonl; S14-NEM-CURr4high__*/calls.jsonl; S14-NEM-TEMPp6tr4__*/calls.jsonl,s14 R4 preds all nonzero; old S12/S13 REASON not logged,match with caveat
+C5 ERN vs NEM fresh_v2,paper-core C5,S14 CUR fresh_v2 rep1,results/lme/S14-NEM-CUR__fresh_v2_*; S14-ERN-CUR__fresh_v2_*,S +2; M72 +5; M75 +6,match
+C6 X1/X2 scores and extract calls,paper-core C6,X1/X2 notes and compose runs,results/lme/S14-X1-NOTES-ERN__dev_x30__rep1; S14-X2-NOTES-ERN__dev_x30__rep1; S14-ERN-TEMP__dev_x30_*,X1 19/30 extract533; X2 20/30 notes real535,match; X2 metrics file stale
+C6 A59/A61 invalid,paper-core C6,A59-pre/A61-pre real debug8,results/lme/A59-pre__m_debug8/20261123_013357/metrics.json; A61-pre__m_debug8/20261123_005807/metrics.json,A59 parse26 trunc17; A61 parse5 trunc0,match
+C7 G0/G3 agent buckets,paper-core C7,S14-G0-NEM full30; S14-G3-NEM full30 head+tail,results/lme/S14-G0-NEM__union61_g0_full30__rep1/*/agent.jsonl; S14-G3-NEM__union61_g3_full30__rep1/*/agent.jsonl; tail,failures opened gold: G0 13/23; G3 13/21,mismatch: bucket label misleading
+C8 query screens/fallback,paper-core C8,Q screens; A30/A31 query runs,spec/stages/s14-closeout/checks/q-screen/*; checks/fallback-count.md; results/lme/A30__m_union61/20261122_022725/query.jsonl,DECOMP/MULTI exact fallback 0%; DECOMP no-op 7/61,match with caveat
+M contamination 0/52,paper-core M,B1 noctx NEM,results/lme/S14-NEM-CURb1__union61_noctx__rep1/20261210_230456/predictions.jsonl,non-_abs 0/52; _abs 9/9,match NEM-only
+M TVD fresh_v1/v2/union61,paper-core M,set files + natural S types,sets/*; data/longmemeval_s_cleaned.json streamed,0.038 / 0.026 / 0.075,match
+M judge 48/50 kappa .92,paper-core M,V11 packet,analysis/judge_validity/checks/s14-v11/key.jsonl; verdicts.jsonl,48/50 agree by original_judge_label vs rater_label,match
+M ledger counts,paper-core M,findings ledger,spec/stages/s14-closeout/findings-ledger.json; findings-ledger.md,798 total; 321 VALID; 88 LEGACY; 49 INVALID; 340 EXCLUDED,match
+Forking paths dev archs,added stress check,findings ledger dev sets,spec/stages/s14-closeout/findings-ledger.json,97 distinct archs with real calls on dev sets,new

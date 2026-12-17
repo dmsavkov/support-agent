@@ -162,6 +162,64 @@ Normalized summary inventory generated from repo artifacts. **Not** a replacemen
 | S13-TEMP | lme | S13_arm | reader_replay |  |  |
 | S13-TEMP-2 | lme | S13_arm | reader_replay |  |  |
 | S13-TEMP-WORDS-ONLY | lme | S13_arm | reader_replay |  |  |
+| S14-ERN-CUR | lme | LME_other |  |  |  |
+| S14-ERN-CURb1 | lme | LME_other |  |  |  |
+| S14-ERN-CURgold | lme | LME_other |  |  |  |
+| S14-ERN-CURp1 | lme | LME_other |  |  |  |
+| S14-ERN-TEMP | lme | LME_other |  |  |  |
+| S14-ERN-TEMPp6hl1 | lme | LME_other |  |  |  |
+| S14-G0-NEM | lme | LME_other |  |  |  |
+| S14-G3-NEM | lme | LME_other |  |  |  |
+| S14-NEM-CUR | lme | LME_other |  |  |  |
+| S14-NEM-CURb1 | lme | LME_other |  |  |  |
+| S14-NEM-CURb2 | lme | LME_other |  |  |  |
+| S14-NEM-CURgold | lme | LME_other |  |  |  |
+| S14-NEM-CURp1 | lme | LME_other |  |  |  |
+| S14-NEM-CURp2 | lme | LME_other |  |  |  |
+| S14-NEM-CURp2b | lme | LME_other |  |  |  |
+| S14-NEM-CURp6 | lme | LME_other |  |  |  |
+| S14-NEM-CURp6dist | lme | LME_other |  |  |  |
+| S14-NEM-CURp6r4 | lme | LME_other |  |  |  |
+| S14-NEM-CURr4high | lme | LME_other |  |  |  |
+| S14-NEM-CURr4low | lme | LME_other |  |  |  |
+| S14-NEM-CURr4low50 | lme | LME_other |  |  |  |
+| S14-NEM-FREECOTp3 | lme | LME_other |  |  |  |
+| S14-NEM-FREECOTp3c | lme | LME_other |  |  |  |
+| S14-NEM-SCRATCHb3 | lme | LME_other |  |  |  |
+| S14-NEM-SCRATCHp3c | lme | LME_other |  |  |  |
+| S14-NEM-TEMP | lme | LME_other |  |  |  |
+| S14-NEM-TEMPb2 | lme | LME_other |  |  |  |
+| S14-NEM-TEMPb3 | lme | LME_other |  |  |  |
+| S14-NEM-TEMPp1 | lme | LME_other |  |  |  |
+| S14-NEM-TEMPp6hl1 | lme | LME_other |  |  |  |
+| S14-NEM-TEMPp6tr4 | lme | LME_other |  |  |  |
+| S14-NEM-WORDSb3 | lme | LME_other |  |  |  |
+| S14-PACK-A72-M | lme | A_variant | F-RETRIEVE | s14 0-call pack arch (A72 methods on fresh_v2). No LLM is ever called to build … | configs/archs/S14-PACK-A72-M.yaml |
+| S14-PACK-A72-S | lme | A_variant | F-RETRIEVE | s14 0-call pack arch (A72 methods on fresh_v2). No LLM is ever called to build … | configs/archs/S14-PACK-A72-S.yaml |
+| S14-PACK-A75-M | lme | A_variant | F-RETRIEVE | s14 0-call pack arch (A75 methods on fresh_v2). No LLM is ever called to build … | configs/archs/S14-PACK-A75-M.yaml |
+| S14-R3-probe | lme | LME_other |  |  |  |
+| S14-READ-ERN | lme | A_variant | F-RETRIEVE | s14 reader-only arm config for baidu/ernie-5.5-flash-preview:free. Reader and w… | configs/archs/S14-READ-ERN.yaml |
+| S14-READ-NEM | lme | A_variant | F-RETRIEVE | s14 reader-only arm config for nvidia/nemotron-3.5-super-vl:free. Reader and wr… | configs/archs/S14-READ-NEM.yaml |
+| S14-X1-NOTES-ERN | lme | LME_other |  |  |  |
+| S14-X2-NOTES-ERN | lme | LME_other |  |  |  |
+| S15-PACK-A72-M-gold_fill | lme | LME_other |  |  |  |
+| S15-PACK-NOCTX | lme | LME_other |  |  |  |
+| S16-PACK-a72-chrono | lme | LME_other |  |  |  |
+| S16-PACK-dose0-hard | lme | LME_other |  |  |  |
+| S16-PACK-dose0-random | lme | LME_other |  |  |  |
+| S16-PACK-dose10-hard | lme | LME_other |  |  |  |
+| S16-PACK-dose10-random | lme | LME_other |  |  |  |
+| S16-PACK-dose2-random | lme | LME_other |  |  |  |
+| S16-PACK-dose20-random | lme | LME_other |  |  |  |
+| S16-PACK-dose5-random | lme | LME_other |  |  |  |
+| S16-PACK-pres-chrono-hard | lme | LME_other |  |  |  |
+| S16-PACK-pres-chrono-random | lme | LME_other |  |  |  |
+| S16-PACK-pres-first-hard | lme | LME_other |  |  |  |
+| S16-PACK-pres-first-random | lme | LME_other |  |  |  |
+| S16-PACK-pres-last-hard | lme | LME_other |  |  |  |
+| S16-PACK-pres-last-random | lme | LME_other |  |  |  |
+| S16-PACK-pres-shuffled-hard | lme | LME_other |  |  |  |
+| S16-PACK-pres-shuffled-random | lme | LME_other |  |  |  |
 | reference | legal | legal_arm | legal_retrieval_or_v1b | Legal arm reference |  |
 | v1b/C2-context | legal | legal_arm | legal_retrieval_or_v1b | Legal arm v1b/C2-context |  |
 | v1b/E3-decomp | legal | legal_arm | legal_retrieval_or_v1b | Legal arm v1b/E3-decomp |  |
@@ -195,12 +253,43 @@ Normalized summary inventory generated from repo artifacts. **Not** a replacemen
 | lme:deep_gold_a75 | lme | s |  | special | 3 |  |
 | lme:deletion_debug8 | lme |  |  | dev_debug | 4 | sets/deletion_debug8.json |
 | lme:deletion_smoke3 | lme |  |  | dev_smoke | 3 | sets/deletion_smoke3.json |
+| lme:dev_debug8_pack | lme |  |  | dev_debug | 3 |  |
+| lme:dev_x30 | lme |  |  | eval |  |  |
+| lme:dev_x30_temp_ref | lme |  |  | eval | 30 |  |
+| lme:dev_x30_x1_notes | lme |  |  | eval | 30 |  |
+| lme:dev_x30_x2_notes | lme |  |  | eval | 30 |  |
 | lme:distractors_debug8 | lme |  |  | dev_debug | 8 | sets/distractors_debug8.json |
 | lme:distractors_smoke3 | lme |  |  | dev_smoke | 3 | sets/distractors_smoke3.json |
 | lme:fresh40 | lme | s |  | special | 40 |  |
 | lme:fresh_v1 | lme | s |  | special | 40 |  |
+| lme:fresh_v2_m | lme | m |  | eval |  |  |
+| lme:fresh_v2_m_A72 | lme |  |  | m_eval | 35 |  |
+| lme:fresh_v2_m_A72_oracle | lme |  |  | m_eval | 35 |  |
+| lme:fresh_v2_m_A72_temp | lme |  |  | m_eval | 35 |  |
+| lme:fresh_v2_m_A72_tempr4low | lme |  |  | m_eval | 35 |  |
+| lme:fresh_v2_m_A75 | lme |  |  | m_eval | 35 |  |
+| lme:fresh_v2_m_A75_oracle | lme |  |  | m_eval | 35 |  |
+| lme:fresh_v2_m_A75_r4low | lme |  |  | m_eval | 35 |  |
+| lme:fresh_v2_m_A75_temp | lme |  |  | m_eval | 35 |  |
+| lme:fresh_v2_m_A75_tempr4low | lme |  |  | m_eval | 35 |  |
+| lme:fresh_v2_noise40_m | lme | m |  | robustness |  |  |
+| lme:fresh_v2_noise40_m_n100k | lme |  |  | robustness | 20 |  |
+| lme:fresh_v2_noise40_m_n30k | lme |  |  | robustness | 20 |  |
+| lme:fresh_v2_noise40_m_n30k_rand | lme |  |  | robustness | 15 |  |
+| lme:fresh_v2_noise40_s | lme | s |  | robustness |  |  |
+| lme:fresh_v2_noise40_s_n100k | lme |  |  | robustness | 20 |  |
+| lme:fresh_v2_noise40_s_n100k_smoke | lme |  |  | dev_smoke | 1 |  |
+| lme:fresh_v2_noise40_s_n30k | lme |  |  | robustness | 20 |  |
+| lme:fresh_v2_noise40_s_n30k_rand | lme |  |  | robustness | 20 |  |
+| lme:fresh_v2_s | lme | s |  | eval |  |  |
+| lme:fresh_v2_s_A72 | lme |  |  | eval | 35 |  |
+| lme:fresh_v2_s_A72_oracle | lme |  |  | eval | 35 |  |
+| lme:fresh_v2_s_A72_temp | lme |  |  | eval | 35 |  |
+| lme:fresh_v2_s_A72_tempr4low | lme |  |  | eval | 35 |  |
 | lme:full500 | lme |  |  | final | 500 | sets/full500.json |
-| lme:hard30 | lme | s |  | screen | 30 |  |
+| lme:hard30 | lme | m |  | screen | 30 |  |
+| lme:hard30_oracle_A72 | lme |  |  | screen | 30 |  |
+| lme:hard30_oracle_A72_r4low | lme |  |  | screen | 30 |  |
 | lme:lme-hard30 | lme |  |  | screen | 30 | sets/lme-hard30.json |
 | lme:lme-hard30.meta | lme |  |  | screen |  | sets/lme-hard30.meta.json |
 | lme:locomo_debug10 | lme |  |  | dev_debug | 10 | sets/locomo_debug10.json |
@@ -221,6 +310,43 @@ Normalized summary inventory generated from repo artifacts. **Not** a replacemen
 | lme:pool120 | lme | s |  | screen | 120 |  |
 | lme:s08_pool120 | lme |  |  | screen | 120 | sets/s08_pool120.json |
 | lme:smoke3 | lme |  |  | dev_smoke | 3 | sets/smoke3.json |
+| lme:union61 | lme | m |  | eval |  |  |
+| lme:union61_A72 | lme |  |  | eval | 61 |  |
+| lme:union61_A72_gold_fill | lme | m |  | eval | 61 |  |
+| lme:union61_A72_r4low | lme |  |  | eval | 61 |  |
+| lme:union61_A75 | lme |  |  | eval | 61 |  |
+| lme:union61_A75_gold | lme |  |  | eval | 61 |  |
+| lme:union61_A75_pack2x | lme |  |  | eval | 61 |  |
+| lme:union61_A75_pack4x | lme |  |  | eval | 61 |  |
+| lme:union61_A75_q3 | lme |  |  | eval | 61 |  |
+| lme:union61_A75_r4high | lme |  |  | eval | 61 |  |
+| lme:union61_A75_r4low | lme |  |  | eval | 61 |  |
+| lme:union61_A75_r4low50 | lme |  |  | eval | 50 |  |
+| lme:union61_A75_temp | lme |  |  | eval | 61 |  |
+| lme:union61_a72_chrono | lme | m |  | eval | 61 |  |
+| lme:union61_dose0_hard | lme | m |  | eval | 61 |  |
+| lme:union61_dose0_random | lme | m |  | eval | 61 |  |
+| lme:union61_dose10_hard | lme | m |  | eval | 61 |  |
+| lme:union61_dose10_random | lme | m |  | eval | 61 |  |
+| lme:union61_dose20_random | lme | m |  | eval | 61 |  |
+| lme:union61_dose2_random | lme | m |  | eval | 61 |  |
+| lme:union61_dose5_random | lme | m |  | eval | 61 |  |
+| lme:union61_g0_full30__rep1 | lme |  |  | eval | 30 |  |
+| lme:union61_g0_lim5__rep1 | lme |  |  | eval | 5 |  |
+| lme:union61_g0_lim5fix__rep3 | lme |  |  | eval | 5 |  |
+| lme:union61_g0_lim5n__rep2 | lme |  |  | eval | 5 |  |
+| lme:union61_g3_full30_tail__rep1 | lme |  |  | eval | 6 |  |
+| lme:union61_g3_lim15b__rep1 | lme |  |  | eval | 15 |  |
+| lme:union61_g3_lim5__rep1 | lme |  |  | eval | 5 |  |
+| lme:union61_noctx | lme | m |  | eval | 61 |  |
+| lme:union61_pres_chrono_hard | lme | m |  | eval | 61 |  |
+| lme:union61_pres_chrono_random | lme | m |  | eval | 61 |  |
+| lme:union61_pres_first_hard | lme | m |  | eval | 61 |  |
+| lme:union61_pres_first_random | lme | m |  | eval | 61 |  |
+| lme:union61_pres_last_hard | lme | m |  | eval | 61 |  |
+| lme:union61_pres_last_random | lme | m |  | eval | 61 |  |
+| lme:union61_pres_shuffled_hard | lme | m |  | eval | 61 |  |
+| lme:union61_pres_shuffled_random | lme | m |  | eval | 61 |  |
 | lme:unknown | lme |  |  | unknown | 30 |  |
 | lme:val40 | lme |  |  | screen | 40 | sets/val40.json |
 
@@ -637,8 +763,8 @@ Normalized summary inventory generated from repo artifacts. **Not** a replacemen
 | A72 | lme:m_debug8 | real | dev_debug | 1 | 8 | accuracy | 0.625 |  |  |  | results/lme/A72__m_debug8/20261121_172859 |
 | A72 | lme:m_smoke3 | fake | dev_smoke | 2 | 3 | accuracy | 1.000 | 0 | Keep (caveats) | TRUSTWORTHY WITH CAVEATS; canary judge Gemma 31B | results/lme/A72__m_smoke3/20261121_165021 |
 | A72 | lme:m_smoke3 | real | dev_smoke | 2 | 3 | accuracy | 0.667 | 0 | Keep (caveats) | TRUSTWORTHY WITH CAVEATS; canary judge Gemma 31B | results/lme/A72__m_smoke3/20261121_170905 |
-| A72 | lme:m_union61 | fake | m_eval | 1 | 61 | accuracy | 1.000 | +3 (6/3, p=0.51); all-n +2 (7/5); OVER-ABS 4… | Directional only (inside reader noise: fresh… | median answer/gold length 2.0 vs 1.0; ASM 19 vs 17 | results/lme/A72__m_union61/20261121_200859 |
-| A72 | lme:m_union61 | real | m_eval | 1 | 61 | accuracy | 0.590 | +3 (6/3, p=0.51); all-n +2 (7/5); OVER-ABS 4… | Directional only (inside reader noise: fresh… | median answer/gold length 2.0 vs 1.0; ASM 19 vs 17 | results/lme/A72__m_union61/20261121_204850 |
+| A72 | lme:m_union61 | fake | m_eval | 1 | 61 | accuracy | 1.000 | ERN-NEM paired by qid: +7 (8/1, p 0.039) A72… | diagnostic only (selected on NEM failures, d… | supersedes s14-R2; "not reader-limited" withdrawn, R5 … | results/lme/A72__m_union61/20261121_200859 |
+| A72 | lme:m_union61 | real | m_eval | 1 | 61 | accuracy | 0.590 | ERN-NEM paired by qid: +7 (8/1, p 0.039) A72… | diagnostic only (selected on NEM failures, d… | supersedes s14-R2; "not reader-limited" withdrawn, R5 … | results/lme/A72__m_union61/20261121_204850 |
 | A72 | lme:noise_smoke3 | fake | dev_smoke | 1 | 1 | accuracy | 1.000 | 0 vs clean | Keep (caveats) | TRUSTWORTHY WITH CAVEATS; A59 write-cache batch miss D5 | results/lme/A72__noise_smoke3/20261031_123906 |
 | A72 | lme:noise_smoke3 | real | dev_smoke | 1 | 1 | accuracy | 1.000 | 0 vs clean | Keep (caveats) | TRUSTWORTHY WITH CAVEATS; A59 write-cache batch miss D5 | results/lme/A72__noise_smoke3/20261031_123911 |
 | A72 | lme:s08_pool120 | real | screen | 1 | 120 | accuracy | 0.592 |  |  |  | results/lme/A72/20261105_131455 |
@@ -696,8 +822,8 @@ Normalized summary inventory generated from repo artifacts. **Not** a replacemen
 | A75 | lme:m_debug8 | real | dev_debug | 1 | 8 | accuracy | 0.625 |  |  |  | results/lme/A75__m_debug8/20261121_204533 |
 | A75 | lme:m_smoke3 | fake | dev_smoke | 1 | 3 | accuracy | 1.000 |  |  |  | results/lme/A75__m_smoke3/20261121_194926 |
 | A75 | lme:m_smoke3 | real | dev_smoke | 1 | 3 | accuracy | 0.667 |  |  |  | results/lme/A75__m_smoke3/20261121_204453 |
-| A75 | lme:m_union61 | fake | m_eval | 1 | 61 | accuracy | 1.000 |  |  |  | results/lme/A75__m_union61/20261121_205530 |
-| A75 | lme:m_union61 | real | m_eval | 1 | 61 | accuracy | 0.541 |  |  |  | results/lme/A75__m_union61/20261121_224720 |
+| A75 | lme:m_union61 | fake | m_eval | 1 | 61 | accuracy | 1.000 | ERN-NEM paired by qid: +7 (8/1, p 0.039) A72… | diagnostic only (selected on NEM failures, d… | supersedes s14-R2; "not reader-limited" withdrawn, R5 … | results/lme/A75__m_union61/20261121_205530 |
+| A75 | lme:m_union61 | real | m_eval | 1 | 61 | accuracy | 0.541 | ERN-NEM paired by qid: +7 (8/1, p 0.039) A72… | diagnostic only (selected on NEM failures, d… | supersedes s14-R2; "not reader-limited" withdrawn, R5 … | results/lme/A75__m_union61/20261121_224720 |
 | A75 | lme:smoke3 | fake | dev_smoke | 1 | 3 | accuracy | 1.000 |  |  |  | results/lme/A75/20261105_152245 |
 | A76 | lme:lme-hard30 | real | screen | 2 | 30 | accuracy | 0.500 |  |  |  | results/lme/A76/20261106_101612 |
 | A76 | lme:m_debug8 | fake | dev_debug | 1 | 8 | accuracy | 1.000 | vs A72 36/61 | Keep (caveats); pre dead this window | day spend 710; trajectory pending | results/lme/A76__m_debug8/20261122_043120 |
@@ -784,8 +910,8 @@ Normalized summary inventory generated from repo artifacts. **Not** a replacemen
 | S13-CUR-RERUN | lme:debug8 | replay | dev_debug | 2 | 8 | accuracy | 0.625 |  |  |  | results/lme/S13-CUR-RERUN__debug8/20261128_002016 |
 | S13-CUR-RERUN | lme:fresh40 | replay | special | 1 | 40 | accuracy | 0.900 | +3 (3/0, p=0.25); +2 (2/0, p=0.50) without d… | **Promising (weak), replication only.** NOT … | 0 OVER-ABS; 202 calls (smoke3 12, debug8 30, fresh40 1… | results/lme/S13-CUR-RERUN__fresh40/20261128_002231 |
 | S13-CUR-RERUN | lme:fresh_v1 | replay | special | 1 | 40 | accuracy | 0.750 |  |  |  | results/lme/S13-CUR-RERUN__fresh_v1/20261128_105053 |
-| S13-CUR-RERUN | lme:m_union61 | replay | m_eval | 1 | 61 | accuracy | 0.508 |  |  |  | results/lme/S13-CUR-RERUN__m_union61/20261126_025249 |
-| S13-CUR-RERUN | lme:m_union61_a75 | replay | special | 1 | 60 | accuracy | 0.517 |  |  |  | results/lme/S13-CUR-RERUN__m_union61_a75/20261127_0007… |
+| S13-CUR-RERUN | lme:m_union61 | replay | m_eval | 1 | 61 | accuracy | 0.508 | ERN-NEM paired by qid: +7 (8/1, p 0.039) A72… | diagnostic only (selected on NEM failures, d… | supersedes s14-R2; "not reader-limited" withdrawn, R5 … | results/lme/S13-CUR-RERUN__m_union61/20261126_025249 |
+| S13-CUR-RERUN | lme:m_union61_a75 | replay | special | 1 | 60 | accuracy | 0.517 | ERN-NEM paired by qid: +7 (8/1, p 0.039) A72… | diagnostic only (selected on NEM failures, d… | supersedes s14-R2; "not reader-limited" withdrawn, R5 … | results/lme/S13-CUR-RERUN__m_union61_a75/20261127_0007… |
 | S13-CUR-RERUN | lme:m_union61_a82 | replay | special | 1 | 61 | accuracy | 0.557 |  |  |  | results/lme/S13-CUR-RERUN__m_union61_a82/20261127_0039… |
 | S13-CUR-RERUN | lme:smoke3 | replay | dev_smoke | 2 | 3 | accuracy | 0.667 |  |  |  | results/lme/S13-CUR-RERUN__smoke3/20261128_001920 |
 | S13-CUR-RERUN | lme:val40 | replay | screen | 1 | 40 | accuracy | 0.750 | baseline | Baseline | equals saved A72 text on 38/40 | results/lme/S13-CUR-RERUN__val40/20261126_005159 |
@@ -816,15 +942,146 @@ Normalized summary inventory generated from repo artifacts. **Not** a replacemen
 | S13-TEMP-WORDS-ONLY | lme:debug8 | replay | dev_debug | 1 | 8 | accuracy | 0.625 |  |  |  | results/lme/S13-TEMP-WORDS-ONLY__debug8/20261128_104939 |
 | S13-TEMP-WORDS-ONLY | lme:fresh_v1 | replay | special | 1 | 40 | accuracy | 0.800 |  |  |  | results/lme/S13-TEMP-WORDS-ONLY__fresh_v1/20261128_110… |
 | S13-TEMP-WORDS-ONLY | lme:smoke3 | replay | dev_smoke | 1 | 3 | accuracy | 0.667 |  |  |  | results/lme/S13-TEMP-WORDS-ONLY__smoke3/20261128_104757 |
+| S14-ERN-CUR | lme:dev_debug8_pack | real | dev_debug | 2 | 8 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CUR__dev_debug8_pack__rep1/2026113… |
+| S14-ERN-CUR | lme:fresh_v2_m_A72 | real | m_eval | 2 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CUR__fresh_v2_m_A72__rep2/20261130… |
+| S14-ERN-CUR | lme:fresh_v2_m_A72_oracle | real | m_eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CUR__fresh_v2_m_A72_oracle__rep1/2… |
+| S14-ERN-CUR | lme:fresh_v2_m_A75 | real | m_eval | 2 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CUR__fresh_v2_m_A75__rep2/20261130… |
+| S14-ERN-CUR | lme:fresh_v2_m_A75_oracle | real | m_eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CUR__fresh_v2_m_A75_oracle__rep1/2… |
+| S14-ERN-CUR | lme:fresh_v2_noise40_m_n100k | real | robustness | 1 | 20 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CUR__fresh_v2_noise40_m_n100k__rep… |
+| S14-ERN-CUR | lme:fresh_v2_noise40_m_n30k | real | robustness | 1 | 20 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CUR__fresh_v2_noise40_m_n30k__rep1… |
+| S14-ERN-CUR | lme:fresh_v2_noise40_s_n100k | real | robustness | 1 | 20 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CUR__fresh_v2_noise40_s_n100k__rep… |
+| S14-ERN-CUR | lme:fresh_v2_noise40_s_n100k_smoke | real | dev_smoke | 1 | 1 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CUR__fresh_v2_noise40_s_n100k_smok… |
+| S14-ERN-CUR | lme:fresh_v2_noise40_s_n30k | real | robustness | 1 | 20 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CUR__fresh_v2_noise40_s_n30k__rep1… |
+| S14-ERN-CUR | lme:fresh_v2_s_A72 | real | eval | 2 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CUR__fresh_v2_s_A72__rep2/20261130… |
+| S14-ERN-CUR | lme:fresh_v2_s_A72_oracle | real | eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CUR__fresh_v2_s_A72_oracle__rep1/2… |
+| S14-ERN-CUR | lme:hard30_oracle_A72 | real | screen | 1 | 30 | accuracy |  | ERN-NEM paired by qid: +7 (8/1, p 0.039) A72… | diagnostic only (selected on NEM failures, d… | supersedes s14-R2; "not reader-limited" withdrawn, R5 … | results/lme/S14-ERN-CUR__hard30_oracle_A72__rep1/20261… |
+| S14-ERN-CUR | lme:union61_A72 | real | eval | 1 | 61 | accuracy |  | ERN-NEM paired by qid: +7 (8/1, p 0.039) A72… | diagnostic only (selected on NEM failures, d… | supersedes s14-R2; "not reader-limited" withdrawn, R5 … | results/lme/S14-ERN-CUR__union61_A72__rep1/20261201_09… |
+| S14-ERN-CUR | lme:union61_A75 | real | eval | 1 | 61 | accuracy |  | ERN-NEM paired by qid: +7 (8/1, p 0.039) A72… | diagnostic only (selected on NEM failures, d… | supersedes s14-R2; "not reader-limited" withdrawn, R5 … | results/lme/S14-ERN-CUR__union61_A75__rep1/20261201_10… |
+| S14-ERN-CUR | lme:union61_A75_q3 | real | eval | 1 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CUR__union61_A75_q3__rep1/20261203… |
+| S14-ERN-CURb1 | lme:union61_noctx | real | eval | 1 | 0 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CURb1__union61_noctx__rep1/2026121… |
+| S14-ERN-CURgold | lme:union61_A75_gold | real | eval | 1 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CURgold__union61_A75_gold__rep1/20… |
+| S14-ERN-CURp1 | lme:union61_A75_pack2x | real | eval | 1 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CURp1__union61_A75_pack2x__rep1/20… |
+| S14-ERN-CURp1 | lme:union61_A75_pack4x | real | eval | 1 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-CURp1__union61_A75_pack4x__rep1/20… |
+| S14-ERN-TEMP | lme:dev_x30_temp_ref | real | eval | 1 | 30 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-TEMP__dev_x30_temp_ref__rep1/20261… |
+| S14-ERN-TEMP | lme:dev_x30_x1_notes | real | eval | 1 | 30 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-TEMP__dev_x30_x1_notes__rep1/20261… |
+| S14-ERN-TEMP | lme:dev_x30_x2_notes | real | eval | 2 | 30 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-TEMP__dev_x30_x2_notes__rep2/20261… |
+| S14-ERN-TEMPp6hl1 | lme:fresh_v2_m_A72_temp | real | m_eval | 2 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-TEMPp6hl1__fresh_v2_m_A72_temp__re… |
+| S14-ERN-TEMPp6hl1 | lme:fresh_v2_m_A75_temp | real | m_eval | 2 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-TEMPp6hl1__fresh_v2_m_A75_temp__re… |
+| S14-ERN-TEMPp6hl1 | lme:fresh_v2_s_A72_temp | real | eval | 2 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-ERN-TEMPp6hl1__fresh_v2_s_A72_temp__re… |
+| S14-G0-NEM | lme:union61_g0_full30__rep1 | unknown | eval | 1 | 30 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-G0-NEM__union61_g0_full30__rep1/202612… |
+| S14-G0-NEM | lme:union61_g0_lim5__rep1 | unknown | eval | 1 | 5 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-G0-NEM__union61_g0_lim5__rep1/20261203… |
+| S14-G0-NEM | lme:union61_g0_lim5fix__rep3 | unknown | eval | 1 | 5 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-G0-NEM__union61_g0_lim5fix__rep3/20261… |
+| S14-G0-NEM | lme:union61_g0_lim5n__rep2 | unknown | eval | 1 | 5 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-G0-NEM__union61_g0_lim5n__rep2/2026120… |
+| S14-G3-NEM | lme:union61_g3_full30_tail__rep1 | unknown | eval | 1 | 6 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-G3-NEM__union61_g3_full30_tail__rep1/2… |
+| S14-G3-NEM | lme:union61_g3_lim15b__rep1 | unknown | eval | 1 | 15 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-G3-NEM__union61_g3_lim15b__rep1/202612… |
+| S14-G3-NEM | lme:union61_g3_lim5__rep1 | unknown | eval | 1 | 5 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-G3-NEM__union61_g3_lim5__rep1/20261204… |
+| S14-NEM-CUR | lme:dev_debug8_pack | real | dev_debug | 2 | 8 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CUR__dev_debug8_pack__rep1/2026113… |
+| S14-NEM-CUR | lme:fresh_v2_m_A72 | real | m_eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CUR__fresh_v2_m_A72__rep1/20261130… |
+| S14-NEM-CUR | lme:fresh_v2_m_A72_oracle | real | m_eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CUR__fresh_v2_m_A72_oracle__rep1/2… |
+| S14-NEM-CUR | lme:fresh_v2_m_A75 | real | m_eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CUR__fresh_v2_m_A75__rep1/20261130… |
+| S14-NEM-CUR | lme:fresh_v2_m_A75_oracle | real | m_eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CUR__fresh_v2_m_A75_oracle__rep1/2… |
+| S14-NEM-CUR | lme:fresh_v2_noise40_m_n100k | real | robustness | 1 | 20 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CUR__fresh_v2_noise40_m_n100k__rep… |
+| S14-NEM-CUR | lme:fresh_v2_noise40_m_n30k | real | robustness | 1 | 20 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CUR__fresh_v2_noise40_m_n30k__rep1… |
+| S14-NEM-CUR | lme:fresh_v2_noise40_s_n100k | real | robustness | 1 | 20 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CUR__fresh_v2_noise40_s_n100k__rep… |
+| S14-NEM-CUR | lme:fresh_v2_noise40_s_n100k_smoke | real | dev_smoke | 1 | 1 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CUR__fresh_v2_noise40_s_n100k_smok… |
+| S14-NEM-CUR | lme:fresh_v2_noise40_s_n30k | real | robustness | 1 | 20 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CUR__fresh_v2_noise40_s_n30k__rep1… |
+| S14-NEM-CUR | lme:fresh_v2_s_A72 | real | eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CUR__fresh_v2_s_A72__rep1/20261130… |
+| S14-NEM-CUR | lme:fresh_v2_s_A72_oracle | real | eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CUR__fresh_v2_s_A72_oracle__rep1/2… |
+| S14-NEM-CUR | lme:hard30_oracle_A72 | real | screen | 1 | 30 | accuracy |  | ERN-NEM paired by qid: +7 (8/1, p 0.039) A72… | diagnostic only (selected on NEM failures, d… | supersedes s14-R2; "not reader-limited" withdrawn, R5 … | results/lme/S14-NEM-CUR__hard30_oracle_A72__rep1/20261… |
+| S14-NEM-CUR | lme:hard30_oracle_A72_r4low | real | screen | 1 | 30 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CUR__hard30_oracle_A72_r4low__rep1… |
+| S14-NEM-CUR | lme:union61_A72 | real | eval | 1 | 61 | accuracy |  | ERN-NEM paired by qid: +7 (8/1, p 0.039) A72… | diagnostic only (selected on NEM failures, d… | supersedes s14-R2; "not reader-limited" withdrawn, R5 … | results/lme/S14-NEM-CUR__union61_A72__rep1/20261202_20… |
+| S14-NEM-CUR | lme:union61_A75 | real | eval | 2 | 61 | accuracy |  | ERN-NEM paired by qid: +7 (8/1, p 0.039) A72… | diagnostic only (selected on NEM failures, d… | supersedes s14-R2; "not reader-limited" withdrawn, R5 … | results/lme/S14-NEM-CUR__union61_A75__rep2/20261217_01… |
+| S14-NEM-CUR | lme:union61_A75_q3 | real | eval | 1 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CUR__union61_A75_q3__rep1/20261202… |
+| S14-NEM-CURb1 | lme:union61_noctx | real | eval | 1 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURb1__union61_noctx__rep1/2026121… |
+| S14-NEM-CURb2 | lme:union61_A72_gold_fill | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURb2__union61_A72_gold_fill__rep2… |
+| S14-NEM-CURgold | lme:union61_A75_gold | real | eval | 1 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURgold__union61_A75_gold__rep1/20… |
+| S14-NEM-CURp1 | lme:union61_a72_chrono | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp1__union61_a72_chrono__rep2/20… |
+| S14-NEM-CURp1 | lme:union61_pres_chrono_hard | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp1__union61_pres_chrono_hard__r… |
+| S14-NEM-CURp1 | lme:union61_pres_chrono_random | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp1__union61_pres_chrono_random_… |
+| S14-NEM-CURp1 | lme:union61_pres_first_hard | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp1__union61_pres_first_hard__re… |
+| S14-NEM-CURp1 | lme:union61_pres_first_random | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp1__union61_pres_first_random__… |
+| S14-NEM-CURp1 | lme:union61_pres_last_hard | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp1__union61_pres_last_hard__rep… |
+| S14-NEM-CURp1 | lme:union61_pres_last_random | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp1__union61_pres_last_random__r… |
+| S14-NEM-CURp1 | lme:union61_pres_shuffled_hard | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp1__union61_pres_shuffled_hard_… |
+| S14-NEM-CURp1 | lme:union61_pres_shuffled_random | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp1__union61_pres_shuffled_rando… |
+| S14-NEM-CURp2 | lme:union61_dose0_hard | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp2__union61_dose0_hard__rep2/20… |
+| S14-NEM-CURp2 | lme:union61_dose0_random | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp2__union61_dose0_random__rep2/… |
+| S14-NEM-CURp2 | lme:union61_dose10_hard | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp2__union61_dose10_hard__rep2/2… |
+| S14-NEM-CURp2 | lme:union61_dose10_random | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp2__union61_dose10_random__rep2… |
+| S14-NEM-CURp2 | lme:union61_dose20_random | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp2__union61_dose20_random__rep2… |
+| S14-NEM-CURp2 | lme:union61_dose2_random | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp2__union61_dose2_random__rep2/… |
+| S14-NEM-CURp2 | lme:union61_dose5_random | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp2__union61_dose5_random__rep2/… |
+| S14-NEM-CURp2b | lme:union61_dose10_hard | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp2b__union61_dose10_hard__rep2/… |
+| S14-NEM-CURp2b | lme:union61_dose10_random | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp2b__union61_dose10_random__rep… |
+| S14-NEM-CURp2b | lme:union61_dose20_random | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp2b__union61_dose20_random__rep… |
+| S14-NEM-CURp2b | lme:union61_dose5_random | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp2b__union61_dose5_random__rep2… |
+| S14-NEM-CURp6 | lme:fresh_v2_m_A72 | real | m_eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp6__fresh_v2_m_A72__rep2/202612… |
+| S14-NEM-CURp6 | lme:fresh_v2_m_A75 | real | m_eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp6__fresh_v2_m_A75__rep2/202612… |
+| S14-NEM-CURp6 | lme:fresh_v2_s_A72 | real | eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp6__fresh_v2_s_A72__rep2/202612… |
+| S14-NEM-CURp6dist | lme:fresh_v2_noise40_m_n30k_rand | real | robustness | 1 | 15 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp6dist__fresh_v2_noise40_m_n30k… |
+| S14-NEM-CURp6dist | lme:fresh_v2_noise40_s_n30k_rand | real | robustness | 1 | 20 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp6dist__fresh_v2_noise40_s_n30k… |
+| S14-NEM-CURp6r4 | lme:fresh_v2_m_A75_r4low | real | m_eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURp6r4__fresh_v2_m_A75_r4low__rep… |
+| S14-NEM-CURr4high | lme:union61_A75_r4high | real | eval | 1 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURr4high__union61_A75_r4high__rep… |
+| S14-NEM-CURr4low | lme:union61_A72_r4low | real | eval | 1 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURr4low__union61_A72_r4low__rep1/… |
+| S14-NEM-CURr4low | lme:union61_A75_r4low | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURr4low__union61_A75_r4low__rep2/… |
+| S14-NEM-CURr4low50 | lme:union61_A75_r4low50 | real | eval | 1 | 50 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-CURr4low50__union61_A75_r4low50__r… |
+| S14-NEM-FREECOTp3 | lme:union61_A72 | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-FREECOTp3__union61_A72__rep2/20261… |
+| S14-NEM-FREECOTp3c | lme:fresh_v2_m_A72 | real | m_eval | 2 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-FREECOTp3c__fresh_v2_m_A72__rep2/2… |
+| S14-NEM-FREECOTp3c | lme:fresh_v2_s_A72 | real | eval | 2 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-FREECOTp3c__fresh_v2_s_A72__rep2/2… |
+| S14-NEM-SCRATCHb3 | lme:union61_A72 | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-SCRATCHb3__union61_A72__rep2/20261… |
+| S14-NEM-SCRATCHp3c | lme:fresh_v2_m_A72 | real | m_eval | 2 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-SCRATCHp3c__fresh_v2_m_A72__rep2/2… |
+| S14-NEM-SCRATCHp3c | lme:fresh_v2_s_A72 | real | eval | 2 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-SCRATCHp3c__fresh_v2_s_A72__rep2/2… |
+| S14-NEM-TEMP | lme:union61_A75_temp | real | eval | 1 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-TEMP__union61_A75_temp__rep1/20261… |
+| S14-NEM-TEMPb2 | lme:union61_A72_gold_fill | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-TEMPb2__union61_A72_gold_fill__rep… |
+| S14-NEM-TEMPb3 | lme:union61_A72 | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-TEMPb3__union61_A72__rep2/20261211… |
+| S14-NEM-TEMPp1 | lme:union61_a72_chrono | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-TEMPp1__union61_a72_chrono__rep2/2… |
+| S14-NEM-TEMPp1 | lme:union61_pres_chrono_random | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-TEMPp1__union61_pres_chrono_random… |
+| S14-NEM-TEMPp1 | lme:union61_pres_first_random | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-TEMPp1__union61_pres_first_random_… |
+| S14-NEM-TEMPp6hl1 | lme:fresh_v2_m_A72_temp | real | m_eval | 2 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-TEMPp6hl1__fresh_v2_m_A72_temp__re… |
+| S14-NEM-TEMPp6hl1 | lme:fresh_v2_m_A75_temp | real | m_eval | 2 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-TEMPp6hl1__fresh_v2_m_A75_temp__re… |
+| S14-NEM-TEMPp6hl1 | lme:fresh_v2_s_A72_temp | real | eval | 2 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-TEMPp6hl1__fresh_v2_s_A72_temp__re… |
+| S14-NEM-TEMPp6tr4 | lme:fresh_v2_m_A72_tempr4low | real | m_eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-TEMPp6tr4__fresh_v2_m_A72_tempr4lo… |
+| S14-NEM-TEMPp6tr4 | lme:fresh_v2_m_A75_tempr4low | real | m_eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-TEMPp6tr4__fresh_v2_m_A75_tempr4lo… |
+| S14-NEM-TEMPp6tr4 | lme:fresh_v2_s_A72_tempr4low | real | eval | 1 | 35 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-TEMPp6tr4__fresh_v2_s_A72_tempr4lo… |
+| S14-NEM-WORDSb3 | lme:union61_A72 | real | eval | 2 | 61 | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-NEM-WORDSb3__union61_A72__rep2/2026121… |
+| S14-PACK-A72-M | lme:fresh_v2_m | pack-only | eval | 2 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-PACK-A72-M__fresh_v2_m-oracle/20261130… |
+| S14-PACK-A72-M | lme:fresh_v2_noise40_m | pack-only | robustness | 3 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-PACK-A72-M__fresh_v2_noise40_m-noise30… |
+| S14-PACK-A72-M | lme:hard30 | pack-only | screen | 1 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-PACK-A72-M__hard30-oracle/20261201_094… |
+| S14-PACK-A72-M | lme:union61 | pack-only | eval | 1 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-PACK-A72-M__union61/20261201_094458 |
+| S14-PACK-A72-S | lme:fresh_v2_noise40_s | pack-only | robustness | 3 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-PACK-A72-S__fresh_v2_noise40_s-noise30… |
+| S14-PACK-A72-S | lme:fresh_v2_s | pack-only | eval | 2 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-PACK-A72-S__fresh_v2_s-oracle/20261130… |
+| S14-PACK-A75-M | lme:fresh_v2_m | pack-only | eval | 2 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-PACK-A75-M__fresh_v2_m-oracle/20261130… |
+| S14-PACK-A75-M | lme:union61 | pack-only | eval | 5 |  | accuracy |  | A75-M Q3 vs Q0+3: ALL +3, ANY +2; A72-M Q3 v… | Q3 to reader (queued Day 3); Q1 and Q7 not | session-level recall, not evidence-turn recall; Q7 par… | results/lme/S14-PACK-A75-M__union61-pack4x/20261206_19… |
+| S14-R3-probe | lme:unknown | real | unknown | 3 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-R3-probe/20261202_201525 |
+| S14-X1-NOTES-ERN | lme:dev_x30 | pack-only | eval | 1 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-X1-NOTES-ERN__dev_x30__rep1/20261202_0… |
+| S14-X2-NOTES-ERN | lme:dev_x30 | pack-only | eval | 1 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S14-X2-NOTES-ERN__dev_x30__rep1/20261204_0… |
+| S15-PACK-A72-M-gold_fill | lme:union61_A72_gold_fill | pack-only | eval | 2 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S15-PACK-A72-M__union61_A72_gold_fill/2026… |
+| S15-PACK-NOCTX | lme:union61_noctx | pack-only | eval | 1 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S15-PACK-NOCTX__union61_noctx/20261210_230… |
+| S16-PACK-a72-chrono | lme:union61_a72_chrono | pack-only | eval | 2 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_a72_chrono/2026121… |
+| S16-PACK-dose0-hard | lme:union61_dose0_hard | pack-only | eval | 3 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_dose0_hard/2026121… |
+| S16-PACK-dose0-random | lme:union61_dose0_random | pack-only | eval | 3 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_dose0_random/20261… |
+| S16-PACK-dose10-hard | lme:union61_dose10_hard | pack-only | eval | 3 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_dose10_hard/202612… |
+| S16-PACK-dose10-random | lme:union61_dose10_random | pack-only | eval | 3 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_dose10_random/2026… |
+| S16-PACK-dose2-random | lme:union61_dose2_random | pack-only | eval | 3 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_dose2_random/20261… |
+| S16-PACK-dose20-random | lme:union61_dose20_random | pack-only | eval | 3 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_dose20_random/2026… |
+| S16-PACK-dose5-random | lme:union61_dose5_random | pack-only | eval | 3 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_dose5_random/20261… |
+| S16-PACK-pres-chrono-hard | lme:union61_pres_chrono_hard | pack-only | eval | 2 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_pres_chrono_hard/2… |
+| S16-PACK-pres-chrono-random | lme:union61_pres_chrono_random | pack-only | eval | 2 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_pres_chrono_random… |
+| S16-PACK-pres-first-hard | lme:union61_pres_first_hard | pack-only | eval | 2 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_pres_first_hard/20… |
+| S16-PACK-pres-first-random | lme:union61_pres_first_random | pack-only | eval | 2 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_pres_first_random/… |
+| S16-PACK-pres-last-hard | lme:union61_pres_last_hard | pack-only | eval | 2 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_pres_last_hard/202… |
+| S16-PACK-pres-last-random | lme:union61_pres_last_random | pack-only | eval | 2 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_pres_last_random/2… |
+| S16-PACK-pres-shuffled-hard | lme:union61_pres_shuffled_hard | pack-only | eval | 2 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_pres_shuffled_hard… |
+| S16-PACK-pres-shuffled-random | lme:union61_pres_shuffled_random | pack-only | eval | 2 |  | accuracy |  |  |  | primary metric unavailable (proxy/EVREC/no scored accu… | results/lme/S16-PACK-A72-M__union61_pres_shuffled_rand… |
 
 ## LME matrix (preferred real/replay over proxy/fake where available)
 
-| method \ set | d12_debug8 | d12_smoke3 | date_shift_debug8 | date_shift_smoke3 | debug8 | deep_gold_a75 | deletion_debug8 | deletion_smoke3 | distractors_debug8 | distractors_smoke3 | fresh40 | fresh_v1 | hard30 | lme-hard30 | locomo_debug10 | locomo_full | locomo_smoke3 | locomo_val100 |
+| method \ set | d12_debug8 | d12_smoke3 | date_shift_debug8 | date_shift_smoke3 | debug8 | deep_gold_a75 | deletion_debug8 | deletion_smoke3 | dev_debug8_pack | dev_x30 | dev_x30_temp_ref | dev_x30_x1_notes | dev_x30_x2_notes | distractors_debug8 | distractors_smoke3 | fresh40 | fresh_v1 | fresh_v2_m |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A01 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  | 0.47 |  |  |  |  |
-| A02 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  | 0.60 |  |  |  |  |
-| A03 |  |  |  |  | 0.75 |  |  |  |  |  |  |  |  | 0.53 |  |  |  |  |
-| A04 |  |  |  |  | 0.12 |  |  |  |  |  |  |  |  | 0.03 |  |  |  |  |
+| A01 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| A02 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| A03 |  |  |  |  | 0.75 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| A04 |  |  |  |  | 0.12 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A05 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A06 |  |  |  |  | 0.50 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A07 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -859,69 +1116,125 @@ Normalized summary inventory generated from repo artifacts. **Not** a replacemen
 | A35 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A36 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A37 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| A38 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  | 0.37 |  |  |  |  |
+| A38 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A39 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A40 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| A41 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  | 0.33 |  |  |  |  |
+| A41 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A42 |  |  |  |  | 1.00 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A43 |  |  |  |  | 1.00 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A44 |  |  |  |  | 1.00 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A45 |  |  |  |  | 1.00 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A46 |  |  |  |  | 0.00 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| A47 |  |  |  |  | 0.75 |  |  |  |  |  |  |  |  | 0.40 |  |  |  |  |
-| A48 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  | 0.40 |  |  |  |  |
+| A47 |  |  |  |  | 0.75 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| A48 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A49 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| A50 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  | 0.43 |  |  |  |  |
+| A50 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A51 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A52 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A53 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A54 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A56 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| A59 |  | 1.00 |  |  | 1.00 |  |  |  |  | 1.00 |  |  |  | 0.57 |  |  |  |  |
+| A59 |  | 1.00 |  |  | 1.00 |  |  |  |  |  |  |  |  |  | 1.00 |  |  |  |
 | A59-pre |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A60 |  |  |  |  | 0.38 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| A61 |  |  |  |  | 0.00 |  |  |  |  |  |  |  |  | 0.43 |  |  |  |  |
+| A61 |  |  |  |  | 0.00 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A61-pre |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| A62 |  |  |  |  | 1.00 |  |  |  |  |  |  |  |  | 0.57 |  |  |  |  |
-| A63 |  |  |  |  | 1.00 |  |  |  |  |  |  |  |  | 0.37 |  |  |  |  |
-| A64 |  |  |  |  | 1.00 |  |  |  |  |  |  |  |  | 0.40 |  |  |  |  |
+| A62 |  |  |  |  | 1.00 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| A63 |  |  |  |  | 1.00 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| A64 |  |  |  |  | 1.00 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A64-retrieval |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | A71 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| A72 |  | 1.00 |  | 1.00 | 0.75 |  |  | 1.00 |  | 1.00 |  | 0.78 |  | 0.53 |  |  | 1.00 |  |
-| A72B | proxy | proxy | proxy | proxy | proxy |  | proxy | proxy | proxy | proxy |  |  |  |  | proxy | proxy | proxy | proxy |
-| A73 |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.33 |  |  |  |  |
-| A74 |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.47 |  |  |  |  |
-| A75 |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.47 |  |  |  |  |
-| A76 |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.50 |  |  |  |  |
-| A77 |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.50 |  |  |  |  |
-| A78 |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.47 |  |  |  |  |
-| A79 |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.33 |  |  |  |  |
-| A80 |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.30 |  |  |  |  |
-| A81 |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.47 |  |  |  |  |
-| A82 |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.60 |  |  |  |  |
-| S12-A53 |  |  |  |  |  |  |  |  |  |  |  |  | 0.50 |  |  |  |  |  |
-| S12-A71 |  |  |  |  | 0.62 |  |  |  |  |  |  |  | 0.50 |  |  |  |  |  |
-| S12-COMB |  |  |  |  | 0.62 |  |  |  |  |  |  |  | 0.53 |  |  |  |  |  |
-| S12-CON |  |  |  |  | 0.62 |  |  |  |  |  |  |  | 0.63 |  |  |  |  |  |
-| S12-CUE |  |  |  |  | 0.62 |  |  |  |  |  |  |  | 0.47 |  |  |  |  |  |
+| A72 |  | 1.00 |  | 1.00 | 0.75 |  |  | 1.00 |  |  |  |  |  |  | 1.00 |  | 0.78 |  |
+| A72B | proxy | proxy | proxy | proxy | proxy |  | proxy | proxy |  |  |  |  |  | proxy | proxy |  |  |  |
+| A73 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| A74 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| A75 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| A76 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| A77 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| A78 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| A79 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| A80 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| A81 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| A82 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S12-A53 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S12-A71 |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S12-COMB |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S12-CON |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S12-CUE |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | S12-CUR |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| S12-ENUM |  |  |  |  | 0.25 |  |  |  |  |  |  |  | 0.33 |  |  |  |  |  |
+| S12-ENUM |  |  |  |  | 0.25 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | S12-HARD |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| S12-JSON |  |  |  |  | 0.25 |  |  |  |  |  |  |  | 0.20 |  |  |  |  |  |
+| S12-JSON |  |  |  |  | 0.25 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | S12-REASON-CUE |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | S12-REASON-CUR |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| S12-TEMP |  |  |  |  | 0.62 |  |  |  |  |  |  |  | 0.70 |  |  |  |  |  |
+| S12-TEMP |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | S13-COMB |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | S13-CON |  |  |  |  | 0.88 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| S13-CUR-RERUN |  |  |  |  | 0.62 |  |  |  |  |  | 0.90 | 0.75 |  |  |  |  |  |  |
-| S13-CUR-RERUN-2 |  |  |  |  |  |  |  |  |  |  |  | 0.75 |  |  |  |  |  |  |
+| S13-CUR-RERUN |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  | 0.90 | 0.75 |  |
+| S13-CUR-RERUN-2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.75 |  |
 | S13-D2 |  |  |  |  | 0.25 | 0.08 |  |  |  |  |  |  |  |  |  |  |  |  |
 | S13-E2 |  |  |  |  | 0.62 | 0.33 |  |  |  |  |  |  |  |  |  |  |  |  |
 | S13-REASON-CUE |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| S13-SCRATCH-ONLY |  |  |  |  | 0.62 |  |  |  |  |  |  | 0.80 |  |  |  |  |  |  |
+| S13-SCRATCH-ONLY |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  | 0.80 |  |
 | S13-SCRATCH-SOFT |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| S13-TEMP |  |  |  |  | 0.62 |  |  |  |  |  | 0.97 | 0.78 |  |  |  |  |  |  |
-| S13-TEMP-2 |  |  |  |  |  |  |  |  |  |  |  | 0.72 |  |  |  |  |  |  |
-| S13-TEMP-WORDS-ONLY |  |  |  |  | 0.62 |  |  |  |  |  |  | 0.80 |  |  |  |  |  |  |
+| S13-TEMP |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  | 0.97 | 0.78 |  |
+| S13-TEMP-2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.72 |  |
+| S13-TEMP-WORDS-ONLY |  |  |  |  | 0.62 |  |  |  |  |  |  |  |  |  |  |  | 0.80 |  |
+| S14-ERN-CUR |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-ERN-CURb1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-ERN-CURgold |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-ERN-CURp1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-ERN-TEMP |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-ERN-TEMPp6hl1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-G0-NEM |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-G3-NEM |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-CUR |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-CURb1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-CURb2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-CURgold |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-CURp1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-CURp2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-CURp2b |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-CURp6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-CURp6dist |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-CURp6r4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-CURr4high |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-CURr4low |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-CURr4low50 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-FREECOTp3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-FREECOTp3c |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-SCRATCHb3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-SCRATCHp3c |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-TEMP |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-TEMPb2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-TEMPb3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-TEMPp1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-TEMPp6hl1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-TEMPp6tr4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-NEM-WORDSb3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-PACK-A72-M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | pack-only |
+| S14-PACK-A72-S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-PACK-A75-M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | pack-only |
+| S14-R3-probe |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S14-X1-NOTES-ERN |  |  |  |  |  |  |  |  |  | pack-only |  |  |  |  |  |  |  |  |
+| S14-X2-NOTES-ERN |  |  |  |  |  |  |  |  |  | pack-only |  |  |  |  |  |  |  |  |
+| S15-PACK-A72-M-gold… |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S15-PACK-NOCTX |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-a72-chrono |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-dose0-hard |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-dose0-rand… |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-dose10-hard |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-dose10-ran… |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-dose2-rand… |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-dose20-ran… |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-dose5-rand… |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-pres-chron… |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-pres-chron… |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-pres-first… |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-pres-first… |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-pres-last-… |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-pres-last-… |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-pres-shuff… |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| S16-PACK-pres-shuff… |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
-_Matrix truncated to 18 of 32 LME sets for readability; full data in `evaluations.csv`._
+_Matrix truncated to 18 of 100 LME sets for readability; full data in `evaluations.csv`._

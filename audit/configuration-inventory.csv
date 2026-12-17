@@ -1,0 +1,120 @@
+arch,reader_model,prompt_or_answer,reasoning,unit,k,store,rank,order,dense_backend,runs,total_n,total_correct,mixed_accuracy_not_rankable,total_real_calls,calls_per_q_mixed
+A01,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,not found,not found,not found,not found,not found,not found,3,46,25,0.5435,66,1.435
+A02,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,not found,not found,not found,not found,chrono,not found,4,54,34,0.6296,82,1.519
+A03,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,not found,not found,not found,not found,not found,not found,5,55,34,0.6182,84,1.527
+A04,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,not found,not found,not found,not found,not found,not found,3,46,3,0.0652,66,1.435
+A05,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-BM25,E-TOPK,relevance,not found,5,88,53,0.6023,123,1.398
+A06,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-DENSE,E-TOPK,relevance,fastembed,2,16,8,0.5,32,2.0
+A07,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,2,16,10,0.625,32,2.0
+A08,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RERANK,relevance,fastembed,2,16,10,0.625,32,2.0
+A09,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,10,C-HYBRID,E-RRF,relevance,fastembed,2,16,11,0.6875,32,2.0
+A10,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-MMR,relevance,fastembed,2,16,10,0.625,32,2.0
+A11,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-ROUND,10,C-HYBRID,E-RRF,relevance,fastembed,2,16,10,0.625,32,2.0
+A12,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-TURN,10,C-HYBRID,E-RRF,relevance,fastembed,2,16,6,0.375,32,2.0
+A13,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SUMMARY,5,C-HYBRID,E-RRF,relevance,fastembed,3,10,1,0.1,42,4.2
+A14,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-FACTKEY,10,C-HYBRID,E-RRF,relevance,fastembed,3,17,11,0.6471,114,6.706
+A15,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-FACT,10,C-HYBRID,E-RRF,relevance,fastembed,4,18,4,0.2222,52,2.889
+A16,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-KVTIME,10,C-HYBRID,E-RRF,chrono,fastembed,2,9,2,0.2222,18,2.0
+A17,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-ROUND,10,C-HYBRID,E-RRF,chrono,fastembed,2,16,10,0.625,32,2.0
+A18,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-FACT,10,C-DENSE,E-TOPK,relevance,fastembed,6,13,1,0.0769,157,12.077
+A18-pre,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-FACT,10,C-DENSE,E-TOPK,relevance,fastembed,1,1,1,1.0,69,69.0
+A19,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-FACT,10,C-DENSE,E-TOPK,chrono,fastembed,5,12,1,0.0833,30,2.5
+A20,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-FACT,10,C-HYBRID,E-RRF,relevance,fastembed,2,9,2,0.2222,18,2.0
+A21,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-FACT,10,C-HYBRID,E-RRF,relevance,fastembed,2,9,2,0.2222,19,2.111
+A22,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-FACT,10,C-GRAPH,E-TOPK,relevance,not found,3,10,1,0.1,21,2.1
+A23,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-FACT,10,C-GRAPH,E-TOPK,relevance,not found,2,9,2,0.2222,18,2.0
+A24,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-TREE,E-TOPK,relevance,fastembed,2,9,5,0.5556,19,2.111
+A25,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-ROUND,5,C-TIERS,E-RRF,relevance,fastembed,2,16,10,0.625,32,2.0
+A27,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,2,16,10,0.625,48,3.0
+A29,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,2,16,12,0.75,48,3.0
+A30,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,7,168,109,0.6488,330,1.964
+A31,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,2,16,12,0.75,48,3.0
+A32,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,chrono,fastembed,2,16,10,0.625,32,2.0
+A33,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,10,C-HYBRID,E-RRF,relevance,fastembed,2,16,11,0.6875,32,2.0
+A34,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,3,17,9,0.5294,34,2.0
+A35,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,3,17,11,0.6471,34,2.0
+A36,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,3,17,11,0.6471,34,2.0
+A37,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,3,17,11,0.6471,50,2.941
+A38,nvidia/nemotron-3.5-super-vl:free,G-COT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,4,47,22,0.4681,68,1.447
+A39,nvidia/nemotron-3.5-super-vl:free,G-VERBAL,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,3,17,11,0.6471,34,2.0
+A40,nvidia/nemotron-3.5-super-vl:free,G-SC,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,4,18,11,0.6111,72,4.0
+A41,nvidia/nemotron-3.5-super-vl:free,G-SCORE,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,5,48,18,0.375,70,1.458
+A46,nvidia/nemotron-3.5-super-vl:free,G-VERBAL,not found,A-FACT,10,C-GRAPH,E-TOPK,relevance,not found,2,9,1,0.1111,18,2.0
+A47,nvidia/nemotron-3-ultra-550b-a55b:free,G-DIRECT,not found,A-SESSION,5,C-DENSE,E-TOPK,relevance,fastembed,2,9,7,0.7778,18,2.0
+A47,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-DENSE,E-TOPK,relevance,fastembed,5,142,84,0.5915,170,1.197
+A48,nvidia/nemotron-3-ultra-550b-a55b:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RERANK,relevance,fastembed,1,8,5,0.625,9,1.125
+A48,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RERANK,relevance,fastembed,5,103,52,0.5049,127,1.233
+A49,nvidia/nemotron-3-ultra-550b-a55b:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,chrono,fastembed,1,8,5,0.625,9,1.125
+A49,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,chrono,fastembed,1,1,1,1.0,2,2.0
+A50,nvidia/nemotron-3-ultra-550b-a55b:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-MMR,relevance,fastembed,1,8,5,0.625,9,1.125
+A50,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-MMR,relevance,fastembed,5,103,52,0.5049,180,1.748
+A51,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,2,9,6,0.6667,16,1.778
+A52,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,2,9,6,0.6667,11,1.222
+A53,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,2,9,6,0.6667,11,1.222
+A54,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,2,9,6,0.6667,20,2.222
+A56,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,2,9,6,0.6667,20,2.222
+A60,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-FACT,10,C-HYBRID,E-RRF,relevance,fastembed,1,8,3,0.375,88,11.0
+A62,nvidia/nemotron-3-ultra-550b-a55b:free,G-TEMPORAL,not found,A-SESSION,5,C-HYBRID,E-RRF,chrono,fastembed,2,16,12,0.75,33,2.062
+A62,nvidia/nemotron-3.5-super-vl,G-TEMPORAL,not found,A-SESSION,5,C-HYBRID,E-RRF,chrono,fastembed,1,8,5,0.625,16,2.0
+A62,nvidia/nemotron-3.5-super-vl:free,G-TEMPORAL,not found,A-SESSION,5,C-HYBRID,E-RRF,chrono,fastembed,6,143,91,0.6364,172,1.203
+A63,nvidia/nemotron-3-ultra-550b-a55b:free,G-AGG,not found,A-SESSION,20,C-HYBRID,E-RRF,relevance,fastembed,1,8,6,0.75,16,2.0
+A63,nvidia/nemotron-3.5-super-vl:free,G-AGG,not found,A-SESSION,20,C-HYBRID,E-RRF,relevance,fastembed,6,143,68,0.4755,172,1.203
+A64,nvidia/nemotron-3-ultra-550b-a55b:free,G-CALIB,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,1,8,6,0.75,16,2.0
+A64,nvidia/nemotron-3.5-super-vl:free,G-CALIB,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,6,143,86,0.6014,172,1.203
+A71,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,2,9,6,0.6667,11,1.222
+A72,nvidia/nemotron-3-ultra-550b-a55b:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,3,17,13,0.7647,27,1.588
+A72,nvidia/nemotron-3.5-super-vl,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,1,8,6,0.75,16,2.0
+A72,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,21,423,279,0.6596,495,1.17
+A73,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,chrono,fastembed,1,30,10,0.3333,34,1.133
+A74,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,4,102,55,0.5392,125,1.225
+A75,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,10,C-HYBRID,E-RRF,relevance,fastembed,5,103,55,0.534,127,1.233
+A76,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,10,C-HYBRID,E-RRF,relevance,fastembed,5,103,53,0.5146,210,2.039
+A77,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,2,31,16,0.5161,66,2.129
+A78,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,5,103,54,0.5243,271,2.631
+A79,nvidia/nemotron-3.5-super-vl:free,G-SC,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,2,31,10,0.3226,98,3.161
+A80,nvidia/nemotron-3.5-super-vl:free,G-VERIFY,not found,A-SESSION,5,C-HYBRID,E-RRF,relevance,fastembed,2,31,9,0.2903,67,2.161
+A81,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-ROUND,10,C-HYBRID,E-RRF,relevance,fastembed,4,102,55,0.5392,125,1.225
+A82,nvidia/nemotron-3.5-super-vl:free,G-DIRECT,not found,A-TURN,10,C-HYBRID,E-RRF,relevance,fastembed,4,102,59,0.5784,125,1.225
+S12-A53,not found,not found,False,not found,not found,not found,not found,not found,not found,1,30,15,0.5,55,1.833
+S12-A71,not found,not found,False,not found,not found,not found,not found,not found,not found,2,38,20,0.5263,73,1.921
+S12-COMB,not found,not found,False,not found,not found,not found,not found,not found,not found,4,161,108,0.6708,290,1.801
+S12-CON,not found,not found,False,not found,not found,not found,not found,not found,not found,4,161,113,0.7019,302,1.876
+S12-CUE,not found,not found,False,not found,not found,not found,not found,not found,not found,4,70,38,0.5429,127,1.814
+S12-CUR,not found,not found,False,not found,not found,not found,not found,not found,not found,4,160,88,0.55,118,0.738
+S12-ENUM,not found,not found,False,not found,not found,not found,not found,not found,not found,3,41,13,0.3171,81,1.976
+S12-HARD,not found,not found,False,not found,not found,not found,not found,not found,not found,3,40,19,0.475,63,1.575
+S12-JSON,not found,not found,False,not found,not found,not found,not found,not found,not found,3,41,8,0.1951,66,1.61
+S12-REASON-CUE,not found,not found,True,not found,not found,not found,not found,not found,not found,2,37,30,0.8108,65,1.757
+S12-REASON-CUR,not found,not found,True,not found,not found,not found,not found,not found,not found,3,40,28,0.7,67,1.675
+S12-TEMP,not found,not found,False,not found,not found,not found,not found,not found,not found,3,158,118,0.7468,297,1.88
+S13-COMB,not found,not found,False,not found,not found,not found,not found,not found,not found,2,48,35,0.7292,85,1.771
+S13-CON,not found,not found,False,not found,not found,not found,not found,not found,not found,2,48,39,0.8125,87,1.812
+S13-CUR-RERUN,not found,not found,False,not found,not found,not found,not found,not found,not found,10,324,206,0.6358,573,1.769
+S13-CUR-RERUN-2,not found,not found,False,not found,not found,not found,not found,not found,not found,1,40,30,0.75,72,1.8
+S13-D2,not found,not found,False,not found,not found,not found,not found,not found,not found,3,19,2,0.1053,201,10.579
+S13-E2,not found,not found,False,not found,not found,not found,not found,not found,not found,4,74,39,0.527,202,2.73
+S13-REASON-CUE,not found,not found,True,not found,not found,not found,not found,not found,not found,3,51,38,0.7451,93,1.824
+S13-SCRATCH-ONLY,not found,not found,False,not found,not found,not found,not found,not found,not found,3,51,39,0.7647,95,1.863
+S13-SCRATCH-SOFT,not found,not found,False,not found,not found,not found,not found,not found,not found,3,51,38,0.7451,93,1.824
+S13-TEMP,not found,not found,False,not found,not found,not found,not found,not found,not found,10,324,228,0.7037,589,1.818
+S13-TEMP-2,not found,not found,False,not found,not found,not found,not found,not found,not found,1,40,29,0.725,77,1.925
+S13-TEMP-WORDS-ONLY,not found,not found,False,not found,not found,not found,not found,not found,not found,3,51,39,0.7647,99,1.941
+S14-ERN-CUR,baidu/ernie-5.5-flash-preview:free,direct,False,not found,not found,not found,not found,not found,not found,20,620,410,0.6613,1166,1.881
+S14-ERN-CURgold,baidu/ernie-5.5-flash-preview:free,direct,False,not found,not found,not found,not found,not found,not found,1,61,48,0.7869,114,1.869
+S14-ERN-CURp1,baidu/ernie-5.5-flash-preview:free,direct,False,not found,not found,not found,not found,not found,not found,2,122,75,0.6148,224,1.836
+S14-ERN-TEMP,baidu/ernie-5.5-flash-preview:free,temp_noabs,False,not found,not found,not found,not found,not found,not found,4,106,73,0.6887,194,1.83
+S14-ERN-TEMPp6hl1,baidu/ernie-5.5-flash-preview:free,temp_noabs,False,not found,not found,not found,not found,not found,not found,6,210,152,0.7238,403,1.919
+S14-G0-NEM,not found,not found,not found,not found,not found,not found,not found,not found,not found,4,45,11,0.2444,319,7.089
+S14-G3-NEM,not found,not found,not found,not found,not found,not found,not found,not found,not found,3,26,12,0.4615,189,7.269
+S14-NEM-CUR,nvidia/nemotron-3.5-super-vl:free,direct,False,not found,not found,not found,not found,not found,not found,17,515,277,0.5379,922,1.79
+S14-NEM-CUR,nvidia/nemotron-3.5-super-vl:free,direct,True,not found,not found,not found,not found,not found,not found,1,30,24,0.8,56,1.867
+S14-NEM-CURgold,nvidia/nemotron-3.5-super-vl:free,direct,False,not found,not found,not found,not found,not found,not found,1,61,45,0.7377,113,1.852
+S14-NEM-CURp6,nvidia/nemotron-3.5-super-vl:free,direct,False,not found,not found,not found,not found,not found,not found,3,105,49,0.4667,186,1.771
+S14-NEM-CURp6dist,nvidia/nemotron-3.5-super-vl:free,direct,False,not found,not found,not found,not found,not found,not found,2,35,19,0.5429,65,1.857
+S14-NEM-CURp6r4,nvidia/nemotron-3.5-super-vl:free,direct,True,not found,not found,not found,not found,not found,not found,1,35,19,0.5429,57,1.629
+S14-NEM-CURr4high,nvidia/nemotron-3.5-super-vl:free,direct,True,not found,not found,not found,not found,not found,not found,1,61,40,0.6557,107,1.754
+S14-NEM-CURr4low,nvidia/nemotron-3.5-super-vl:free,direct,True,not found,not found,not found,not found,not found,not found,2,122,74,0.6066,208,1.705
+S14-NEM-CURr4low50,nvidia/nemotron-3.5-super-vl:free,direct,True,not found,not found,not found,not found,not found,not found,1,50,33,0.66,86,1.72
+S14-NEM-TEMP,nvidia/nemotron-3.5-super-vl:free,temp_noabs,False,not found,not found,not found,not found,not found,not found,1,61,34,0.5574,110,1.803
+S14-NEM-TEMPp6hl1,nvidia/nemotron-3.5-super-vl:free,temp_noabs,False,not found,not found,not found,not found,not found,not found,6,210,125,0.5952,384,1.829
+S14-NEM-TEMPp6tr4,nvidia/nemotron-3.5-super-vl:free,temp_noabs,True,not found,not found,not found,not found,not found,not found,3,105,69,0.6571,186,1.771

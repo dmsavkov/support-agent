@@ -141,6 +141,64 @@ S13-SCRATCH-SOFT,lme,S13_arm,,reader_replay,,,inferred from manifests
 S13-TEMP,lme,S13_arm,,reader_replay,,,inferred from manifests
 S13-TEMP-2,lme,S13_arm,,reader_replay,,,inferred from manifests
 S13-TEMP-WORDS-ONLY,lme,S13_arm,,reader_replay,,,inferred from manifests
+S14-ERN-CUR,lme,LME_other,,,,,inferred from manifests
+S14-ERN-CURb1,lme,LME_other,,,,,inferred from manifests
+S14-ERN-CURgold,lme,LME_other,,,,,inferred from manifests
+S14-ERN-CURp1,lme,LME_other,,,,,inferred from manifests
+S14-ERN-TEMP,lme,LME_other,,,,,inferred from manifests
+S14-ERN-TEMPp6hl1,lme,LME_other,,,,,inferred from manifests
+S14-G0-NEM,lme,LME_other,,,,,inferred from manifests
+S14-G3-NEM,lme,LME_other,,,,,inferred from manifests
+S14-NEM-CUR,lme,LME_other,,,,,inferred from manifests
+S14-NEM-CURb1,lme,LME_other,,,,,inferred from manifests
+S14-NEM-CURb2,lme,LME_other,,,,,inferred from manifests
+S14-NEM-CURgold,lme,LME_other,,,,,inferred from manifests
+S14-NEM-CURp1,lme,LME_other,,,,,inferred from manifests
+S14-NEM-CURp2,lme,LME_other,,,,,inferred from manifests
+S14-NEM-CURp2b,lme,LME_other,,,,,inferred from manifests
+S14-NEM-CURp6,lme,LME_other,,,,,inferred from manifests
+S14-NEM-CURp6dist,lme,LME_other,,,,,inferred from manifests
+S14-NEM-CURp6r4,lme,LME_other,,,,,inferred from manifests
+S14-NEM-CURr4high,lme,LME_other,,,,,inferred from manifests
+S14-NEM-CURr4low,lme,LME_other,,,,,inferred from manifests
+S14-NEM-CURr4low50,lme,LME_other,,,,,inferred from manifests
+S14-NEM-FREECOTp3,lme,LME_other,,,,,inferred from manifests
+S14-NEM-FREECOTp3c,lme,LME_other,,,,,inferred from manifests
+S14-NEM-SCRATCHb3,lme,LME_other,,,,,inferred from manifests
+S14-NEM-SCRATCHp3c,lme,LME_other,,,,,inferred from manifests
+S14-NEM-TEMP,lme,LME_other,,,,,inferred from manifests
+S14-NEM-TEMPb2,lme,LME_other,,,,,inferred from manifests
+S14-NEM-TEMPb3,lme,LME_other,,,,,inferred from manifests
+S14-NEM-TEMPp1,lme,LME_other,,,,,inferred from manifests
+S14-NEM-TEMPp6hl1,lme,LME_other,,,,,inferred from manifests
+S14-NEM-TEMPp6tr4,lme,LME_other,,,,,inferred from manifests
+S14-NEM-WORDSb3,lme,LME_other,,,,,inferred from manifests
+S14-PACK-A72-M,lme,A_variant,S14-PACK-A72-M,F-RETRIEVE,"s14 0-call pack arch (A72 methods on fresh_v2). No LLM is ever called to build the pack; the reader and judge run in scripts/s14_replay.py. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/S14-PACK-A72-M.yaml,A72
+S14-PACK-A72-S,lme,A_variant,S14-PACK-A72-S,F-RETRIEVE,"s14 0-call pack arch (A72 methods on fresh_v2). No LLM is ever called to build the pack; the reader and judge run in scripts/s14_replay.py. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/S14-PACK-A72-S.yaml,A72
+S14-PACK-A75-M,lme,A_variant,S14-PACK-A75-M,F-RETRIEVE,"s14 0-call pack arch (A75 methods on fresh_v2). No LLM is ever called to build the pack; the reader and judge run in scripts/s14_replay.py. | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=10, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/S14-PACK-A75-M.yaml,A75
+S14-R3-probe,lme,LME_other,,,,,inferred from manifests
+S14-READ-ERN,lme,A_variant,S14-READ-ERN,F-RETRIEVE,"s14 reader-only arm config for baidu/ernie-5.5-flash-preview:free. Reader and writer have no fallbacks (an ERN row is never served by another model id; orchestration.md#ernie-halt). | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/S14-READ-ERN.yaml,A72
+S14-READ-NEM,lme,A_variant,S14-READ-NEM,F-RETRIEVE,"s14 reader-only arm config for nvidia/nemotron-3.5-super-vl:free. Reader and writer have no fallbacks (an ERN row is never served by another model id; orchestration.md#ernie-halt). | context=F-RETRIEVE, unit=A-SESSION, write=B-STOREALL, store=C-HYBRID, rank=E-RRF, k=5, pool=50, answer=G-DIRECT, dense_backend=fastembed, order=relevance, rrf_k=60",configs/archs/S14-READ-NEM.yaml,A72
+S14-X1-NOTES-ERN,lme,LME_other,,,,,inferred from manifests
+S14-X2-NOTES-ERN,lme,LME_other,,,,,inferred from manifests
+S15-PACK-A72-M-gold_fill,lme,LME_other,,,,,inferred from manifests
+S15-PACK-NOCTX,lme,LME_other,,,,,inferred from manifests
+S16-PACK-a72-chrono,lme,LME_other,,,,,inferred from manifests
+S16-PACK-dose0-hard,lme,LME_other,,,,,inferred from manifests
+S16-PACK-dose0-random,lme,LME_other,,,,,inferred from manifests
+S16-PACK-dose10-hard,lme,LME_other,,,,,inferred from manifests
+S16-PACK-dose10-random,lme,LME_other,,,,,inferred from manifests
+S16-PACK-dose2-random,lme,LME_other,,,,,inferred from manifests
+S16-PACK-dose20-random,lme,LME_other,,,,,inferred from manifests
+S16-PACK-dose5-random,lme,LME_other,,,,,inferred from manifests
+S16-PACK-pres-chrono-hard,lme,LME_other,,,,,inferred from manifests
+S16-PACK-pres-chrono-random,lme,LME_other,,,,,inferred from manifests
+S16-PACK-pres-first-hard,lme,LME_other,,,,,inferred from manifests
+S16-PACK-pres-first-random,lme,LME_other,,,,,inferred from manifests
+S16-PACK-pres-last-hard,lme,LME_other,,,,,inferred from manifests
+S16-PACK-pres-last-random,lme,LME_other,,,,,inferred from manifests
+S16-PACK-pres-shuffled-hard,lme,LME_other,,,,,inferred from manifests
+S16-PACK-pres-shuffled-random,lme,LME_other,,,,,inferred from manifests
 reference,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm reference,,inferred from results/legal
 v1b/C2-context,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm v1b/C2-context,,inferred from results/legal
 v1b/E3-decomp,legal,legal_arm,,legal_retrieval_or_v1b,Legal arm v1b/E3-decomp,,inferred from results/legal

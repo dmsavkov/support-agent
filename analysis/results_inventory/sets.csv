@@ -21,12 +21,43 @@ lme:debug8,lme,,debug8,,dev_debug,8,sets/debug8.json,
 lme:deep_gold_a75,lme,s,deep_gold_a75,,special,3,,inferred from results
 lme:deletion_debug8,lme,,deletion_debug8,,dev_debug,4,sets/deletion_debug8.json,
 lme:deletion_smoke3,lme,,deletion_smoke3,,dev_smoke,3,sets/deletion_smoke3.json,
+lme:dev_debug8_pack,lme,,dev_debug8_pack,,dev_debug,3,,inferred from results
+lme:dev_x30,lme,,dev_x30,,eval,,,inferred from results
+lme:dev_x30_temp_ref,lme,,dev_x30_temp_ref,,eval,30,,inferred from results
+lme:dev_x30_x1_notes,lme,,dev_x30_x1_notes,,eval,30,,inferred from results
+lme:dev_x30_x2_notes,lme,,dev_x30_x2_notes,,eval,30,,inferred from results
 lme:distractors_debug8,lme,,distractors_debug8,,dev_debug,8,sets/distractors_debug8.json,
 lme:distractors_smoke3,lme,,distractors_smoke3,,dev_smoke,3,sets/distractors_smoke3.json,
 lme:fresh40,lme,s,fresh40,,special,40,,inferred from results
 lme:fresh_v1,lme,s,fresh_v1,,special,40,,inferred from results
+lme:fresh_v2_m,lme,m,fresh_v2_m,,eval,,,inferred from results
+lme:fresh_v2_m_A72,lme,,fresh_v2_m_A72,,m_eval,35,,inferred from results
+lme:fresh_v2_m_A72_oracle,lme,,fresh_v2_m_A72_oracle,,m_eval,35,,inferred from results
+lme:fresh_v2_m_A72_temp,lme,,fresh_v2_m_A72_temp,,m_eval,35,,inferred from results
+lme:fresh_v2_m_A72_tempr4low,lme,,fresh_v2_m_A72_tempr4low,,m_eval,35,,inferred from results
+lme:fresh_v2_m_A75,lme,,fresh_v2_m_A75,,m_eval,35,,inferred from results
+lme:fresh_v2_m_A75_oracle,lme,,fresh_v2_m_A75_oracle,,m_eval,35,,inferred from results
+lme:fresh_v2_m_A75_r4low,lme,,fresh_v2_m_A75_r4low,,m_eval,35,,inferred from results
+lme:fresh_v2_m_A75_temp,lme,,fresh_v2_m_A75_temp,,m_eval,35,,inferred from results
+lme:fresh_v2_m_A75_tempr4low,lme,,fresh_v2_m_A75_tempr4low,,m_eval,35,,inferred from results
+lme:fresh_v2_noise40_m,lme,m,fresh_v2_noise40_m,,robustness,,,inferred from results
+lme:fresh_v2_noise40_m_n100k,lme,,fresh_v2_noise40_m_n100k,,robustness,20,,inferred from results
+lme:fresh_v2_noise40_m_n30k,lme,,fresh_v2_noise40_m_n30k,,robustness,20,,inferred from results
+lme:fresh_v2_noise40_m_n30k_rand,lme,,fresh_v2_noise40_m_n30k_rand,,robustness,15,,inferred from results
+lme:fresh_v2_noise40_s,lme,s,fresh_v2_noise40_s,,robustness,,,inferred from results
+lme:fresh_v2_noise40_s_n100k,lme,,fresh_v2_noise40_s_n100k,,robustness,20,,inferred from results
+lme:fresh_v2_noise40_s_n100k_smoke,lme,,fresh_v2_noise40_s_n100k_smoke,,dev_smoke,1,,inferred from results
+lme:fresh_v2_noise40_s_n30k,lme,,fresh_v2_noise40_s_n30k,,robustness,20,,inferred from results
+lme:fresh_v2_noise40_s_n30k_rand,lme,,fresh_v2_noise40_s_n30k_rand,,robustness,20,,inferred from results
+lme:fresh_v2_s,lme,s,fresh_v2_s,,eval,,,inferred from results
+lme:fresh_v2_s_A72,lme,,fresh_v2_s_A72,,eval,35,,inferred from results
+lme:fresh_v2_s_A72_oracle,lme,,fresh_v2_s_A72_oracle,,eval,35,,inferred from results
+lme:fresh_v2_s_A72_temp,lme,,fresh_v2_s_A72_temp,,eval,35,,inferred from results
+lme:fresh_v2_s_A72_tempr4low,lme,,fresh_v2_s_A72_tempr4low,,eval,35,,inferred from results
 lme:full500,lme,,full500,,final,500,sets/full500.json,
-lme:hard30,lme,s,hard30,,screen,30,,inferred from results
+lme:hard30,lme,m,hard30,,screen,30,,inferred from results
+lme:hard30_oracle_A72,lme,,hard30_oracle_A72,,screen,30,,inferred from results
+lme:hard30_oracle_A72_r4low,lme,,hard30_oracle_A72_r4low,,screen,30,,inferred from results
 lme:lme-hard30,lme,,lme-hard30,,screen,30,sets/lme-hard30.json,
 lme:lme-hard30.meta,lme,,lme-hard30.meta,,screen,,sets/lme-hard30.meta.json,
 lme:locomo_debug10,lme,,locomo_debug10,,dev_debug,10,sets/locomo_debug10.json,
@@ -47,5 +78,42 @@ lme:noise_smoke3,lme,,noise_smoke3,,dev_smoke,3,sets/noise_smoke3.json,
 lme:pool120,lme,s,pool120,,screen,120,,inferred from results
 lme:s08_pool120,lme,,s08_pool120,,screen,120,sets/s08_pool120.json,
 lme:smoke3,lme,,smoke3,,dev_smoke,3,sets/smoke3.json,
+lme:union61,lme,m,union61,,eval,,,inferred from results
+lme:union61_A72,lme,,union61_A72,,eval,61,,inferred from results
+lme:union61_A72_gold_fill,lme,m,union61_A72_gold_fill,,eval,61,,inferred from results
+lme:union61_A72_r4low,lme,,union61_A72_r4low,,eval,61,,inferred from results
+lme:union61_A75,lme,,union61_A75,,eval,61,,inferred from results
+lme:union61_A75_gold,lme,,union61_A75_gold,,eval,61,,inferred from results
+lme:union61_A75_pack2x,lme,,union61_A75_pack2x,,eval,61,,inferred from results
+lme:union61_A75_pack4x,lme,,union61_A75_pack4x,,eval,61,,inferred from results
+lme:union61_A75_q3,lme,,union61_A75_q3,,eval,61,,inferred from results
+lme:union61_A75_r4high,lme,,union61_A75_r4high,,eval,61,,inferred from results
+lme:union61_A75_r4low,lme,,union61_A75_r4low,,eval,61,,inferred from results
+lme:union61_A75_r4low50,lme,,union61_A75_r4low50,,eval,50,,inferred from results
+lme:union61_A75_temp,lme,,union61_A75_temp,,eval,61,,inferred from results
+lme:union61_a72_chrono,lme,m,union61_a72_chrono,,eval,61,,inferred from results
+lme:union61_dose0_hard,lme,m,union61_dose0_hard,,eval,61,,inferred from results
+lme:union61_dose0_random,lme,m,union61_dose0_random,,eval,61,,inferred from results
+lme:union61_dose10_hard,lme,m,union61_dose10_hard,,eval,61,,inferred from results
+lme:union61_dose10_random,lme,m,union61_dose10_random,,eval,61,,inferred from results
+lme:union61_dose20_random,lme,m,union61_dose20_random,,eval,61,,inferred from results
+lme:union61_dose2_random,lme,m,union61_dose2_random,,eval,61,,inferred from results
+lme:union61_dose5_random,lme,m,union61_dose5_random,,eval,61,,inferred from results
+lme:union61_g0_full30__rep1,lme,,union61_g0_full30__rep1,,eval,30,,inferred from results
+lme:union61_g0_lim5__rep1,lme,,union61_g0_lim5__rep1,,eval,5,,inferred from results
+lme:union61_g0_lim5fix__rep3,lme,,union61_g0_lim5fix__rep3,,eval,5,,inferred from results
+lme:union61_g0_lim5n__rep2,lme,,union61_g0_lim5n__rep2,,eval,5,,inferred from results
+lme:union61_g3_full30_tail__rep1,lme,,union61_g3_full30_tail__rep1,,eval,6,,inferred from results
+lme:union61_g3_lim15b__rep1,lme,,union61_g3_lim15b__rep1,,eval,15,,inferred from results
+lme:union61_g3_lim5__rep1,lme,,union61_g3_lim5__rep1,,eval,5,,inferred from results
+lme:union61_noctx,lme,m,union61_noctx,,eval,61,,inferred from results
+lme:union61_pres_chrono_hard,lme,m,union61_pres_chrono_hard,,eval,61,,inferred from results
+lme:union61_pres_chrono_random,lme,m,union61_pres_chrono_random,,eval,61,,inferred from results
+lme:union61_pres_first_hard,lme,m,union61_pres_first_hard,,eval,61,,inferred from results
+lme:union61_pres_first_random,lme,m,union61_pres_first_random,,eval,61,,inferred from results
+lme:union61_pres_last_hard,lme,m,union61_pres_last_hard,,eval,61,,inferred from results
+lme:union61_pres_last_random,lme,m,union61_pres_last_random,,eval,61,,inferred from results
+lme:union61_pres_shuffled_hard,lme,m,union61_pres_shuffled_hard,,eval,61,,inferred from results
+lme:union61_pres_shuffled_random,lme,m,union61_pres_shuffled_random,,eval,61,,inferred from results
 lme:unknown,lme,,unknown,,unknown,30,,inferred from results
 lme:val40,lme,,val40,,screen,40,sets/val40.json,
