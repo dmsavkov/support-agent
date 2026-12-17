@@ -1,0 +1,112 @@
+{
+  "phase": 3,
+  "block": "abs_probe_union61_reuse",
+  "set": "union61_A72",
+  "n_abs_safe": 6,
+  "heldout110_touched": false,
+  "reused_run_ids": {
+    "CUR": [
+      "S14-NEM-CUR__union61_A72__rep1"
+    ],
+    "TEMP": [
+      "S14-NEM-TEMPb3__union61_A72__rep1",
+      "S14-NEM-TEMPb3__union61_A72__rep2"
+    ],
+    "SCRATCH": [
+      "S14-NEM-SCRATCHb3__union61_A72__rep1",
+      "S14-NEM-SCRATCHb3__union61_A72__rep2"
+    ],
+    "FREECOT": [
+      "S14-NEM-FREECOTp3__union61_A72__rep1",
+      "S14-NEM-FREECOTp3__union61_A72__rep2"
+    ]
+  },
+  "newly_run": [],
+  "arms": {
+    "CUR": {
+      "run_ids": [
+        "S14-NEM-CUR__union61_A72__rep1"
+      ],
+      "n_abs": 6,
+      "over_ans": [
+        0.0
+      ],
+      "mean_over": 0.0,
+      "reused": true
+    },
+    "TEMP": {
+      "run_ids": [
+        "S14-NEM-TEMPb3__union61_A72__rep1",
+        "S14-NEM-TEMPb3__union61_A72__rep2"
+      ],
+      "n_abs": 6,
+      "over_ans": [
+        2.0,
+        2.0
+      ],
+      "mean_over": 2.0,
+      "reused": true
+    },
+    "SCRATCH": {
+      "run_ids": [
+        "S14-NEM-SCRATCHb3__union61_A72__rep1",
+        "S14-NEM-SCRATCHb3__union61_A72__rep2"
+      ],
+      "n_abs": 6,
+      "over_ans": [
+        1.0,
+        2.0
+      ],
+      "mean_over": 1.5,
+      "reused": true
+    },
+    "FREECOT": {
+      "run_ids": [
+        "S14-NEM-FREECOTp3__union61_A72__rep1",
+        "S14-NEM-FREECOTp3__union61_A72__rep2"
+      ],
+      "n_abs": 6,
+      "over_ans": [
+        0.0,
+        0.0
+      ],
+      "mean_over": 0.0,
+      "reused": true
+    }
+  },
+  "deltas": {
+    "TEMP_minus_CUR": {
+      "n": 6,
+      "delta_rows": 2.0,
+      "ci90": [
+        0.0,
+        4.0
+      ],
+      "ci_excludes_0": false
+    },
+    "SCRATCH_minus_CUR": {
+      "n": 6,
+      "delta_rows": 1.5,
+      "ci90": [
+        0.0,
+        3.0
+      ],
+      "ci_excludes_0": false
+    },
+    "FREECOT_minus_CUR": {
+      "n": 6,
+      "delta_rows": 0.0,
+      "ci90": [
+        0.0,
+        0.0
+      ],
+      "ci_excludes_0": false
+    }
+  },
+  "safety": {
+    "TEMP": "ok",
+    "SCRATCH": "ok",
+    "FREECOT": "ok"
+  },
+  "pending": "full abs pool (23 safe _abs) on S/M A72 after confirm, if budget allows"
+}
