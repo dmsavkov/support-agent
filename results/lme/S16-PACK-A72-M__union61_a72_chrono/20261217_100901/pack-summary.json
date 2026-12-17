@@ -1,0 +1,11 @@
+{
+  "pack_mode": "a72_chrono",
+  "n": 61,
+  "gold_pack_status": {
+    "ALL": 37,
+    "ABSENT": 11,
+    "PARTIAL": 13
+  },
+  "median_sessions": 5,
+  "note": "A72 method sessions in chronological order"
+}

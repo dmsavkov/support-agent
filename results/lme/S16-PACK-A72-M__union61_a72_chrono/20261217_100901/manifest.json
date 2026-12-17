@@ -1,0 +1,14 @@
+{
+  "arch": "S16-PACK-a72-chrono",
+  "set": "union61_a72_chrono",
+  "setting": "m",
+  "mode": "pack-only",
+  "pack_mode": "a72_chrono",
+  "real_calls": 0,
+  "n": 61,
+  "prompts_sha256": "c67e34301efa0267572f437a74b8c29cb2b5de378aee9e1da1a4d24006943fe1",
+  "ts": "2026-12-17T10:09:01.922283+00:00",
+  "token_budget": "match A72 method session count (same k as method pack); not char-trimmed",
+  "source_pack": "results/lme/S14-PACK-A72-M__union61/20261201_094458",
+  "source_store": "results/lme/A72__m_union61/20261121_204850"
+}
