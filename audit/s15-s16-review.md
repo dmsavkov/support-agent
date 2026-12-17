@@ -4,6 +4,8 @@ Scope: `spec/stages/s15-confirmation/*`, `spec/stages/s16-presentation/*`, their
 
 Bottom line: S15/S16 asked the right questions and S16 P0 audits are genuinely good. But the new pack builders introduced a critical rendering bug that invalidates the perfect-retrieval/dose/factorial absolute scores. Several other verdicts are overstated because negative controls failed and were not treated as stopping conditions.
 
+**Master update (`c3f84a05`):** builder fixed (padded ids + render asserts + `tests/test_pack_sid_padding.py`), packs rebuilt and pass the empty-body gate, prior scores explicitly invalidated in S16 checks. Reader reruns on rebuilt packs are still pending; P4 high rep2/P5/P6/report remain pending per `p4-remainder.md`.
+
 ## Priority issues (high → low)
 
 | Pri | Issue | Affects finding/result | Direction / inflation | Fix |

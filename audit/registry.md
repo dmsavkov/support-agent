@@ -22,7 +22,7 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 
 | Item | Why | Fix |
 |---|---|---|
-| S15 B2 gold_fill ceiling | Builder drops gold bodies (unpadded ids vs zero-padded store keys) | Fix ids, assert non-empty gold, rebuild, rerun CUR/TEMP minimal cells |
+| S15 B2 gold_fill ceiling | Old packs dropped gold bodies (unpadded ids); builder fixed + packs rebuilt on master c3f84a05 | Rerun CUR/TEMP minimal cells on rebuilt packs before citing |
 | S16 P1 factorial absolute scores | Same builder bug + ~20% token shortfall | Rerun after fix; chrono-reorder arm may be cited as null |
 | S16 P2 dose curve | Dose0 does not reproduce gold-only (31.0 vs 45) | Rerun dose0/2/10 after fix |
 | A59/A61 accuracy, D-TIME accuracy, fake/proxy `real_calls=0` scores | Invalid/excluded by ledger rules | Keep cost only; never rank accuracy |
@@ -80,7 +80,7 @@ Rules:
 
 ## Immediate cleanup queue
 
-1. Land builder fix + rerun minimal gold_fill/dose controls (P0).
+1. Builder fix landed on master (`c3f84a05`, padded ids + asserts + rebuilt packs); rerun minimal gold_fill/dose readers (P0).
 2. Score/write P4 reasoning check from existing runs; decide high rep2 budget (P1).
 3. Finish abs pool + length-matched FREE-COT only if mechanism/safety claims are needed (P1).
 4. Regenerate findings ledger + results inventory + repo-report addendum after S16 closes (P2).

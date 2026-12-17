@@ -93,3 +93,7 @@ After S16:
 ## Bottom line changed?
 
 Yes, in one important place: **C2’s filler-control evidence is invalid until rerun.** The broader thesis survives only in weakened form: S reading failures dominate; M evidence presentation still matters; TEMP likely helps pooled; reasoning is diagnostic; expensive variants tested so far do not pay. The next paper-critical action is not another arm — it is fixing the pack builder and regenerating the perfect-retrieval controls.
+
+## Master update (`c3f84a05`, merged into this branch)
+
+Master has now fixed the builder: `_hist_sid(i)=s{i:03d}`, `_render` refuses missing store keys and empty gold bodies, `tests/test_pack_sid_padding.py` added, and gold_fill/dose/factorial packs were rebuilt (`20261217_1008...`, latest packs pass the empty-body gate in `audit/recompute/minimal_gates.py`). Prior absolute scores remain invalid; **reader reruns on rebuilt packs are still pending** (~730 calls estimated in `packbug-sid-padding.md`). P4 high rep2 and P5/P6/report remain pending per `p4-remainder.md`. Registry rows B1/B2/S16-C1/C2/C4 updated to `fixed_builder_rerun_pending` / `packs_rebuilt_rerun_pending`.

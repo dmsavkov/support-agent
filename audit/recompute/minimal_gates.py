@@ -1,7 +1,9 @@
 """Minimal post-execution validity gates (0 LLM calls).
 
-Checks rendered packs for empty session bodies and gold-id/store mismatches.
-Exit code 1 if any BLOCKING gate fails for packs listed in PACKS.
+Checks the LATEST rendered pack per family for empty session bodies.
+Historical pre-fix packs (20261210/20261211 gold_fill/dose/factorial) remain
+invalid for scoring; rebuilt packs (20261217_1008...) pass the render gate.
+Exit code 1 if any BLOCKING gate fails for the latest packs listed in PACKS.
 """
 from __future__ import annotations
 import glob, json, re, sys
@@ -59,7 +61,7 @@ def main() -> int:
             print(f'| {label} | not found | not found | not found | FAIL |')
             failures += 1
             continue
-        p = Path(paths[0])
+        p = Path(paths[-1])  # latest rebuilt pack per family
         total, empty, ex = audit_prompts(p)
         pred = p.with_name('predictions.jsonl')
         low = gold_low_index_count(pred) if pred.exists() else 'not found'

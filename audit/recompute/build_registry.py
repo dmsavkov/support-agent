@@ -20,10 +20,10 @@ insights = [
  ('C7','audit/paper-core','Agents fail at navigation not reading','invalidated_as_stated','Recomputed: 26/44 failures opened gold and still wrong','harness bucket label wrong','Use mixed-failure wording; forced-open test if pursued','P1'),
  ('C8','audit/paper-core','Query rewriting does not move recall','current_with_caveat','Q screens flat; Q3 reader net0/+2; DECOMP/MULTI fallback0% exact','Q2/Q6/Q8 not run; no-op plans','Scope to tested variants/recoverable logs','P2'),
  ('C9','audit/paper-core','Accuracy loss on long histories','not_claimed_correctly','No controlled degradation curve','confounded S/M comparisons','Do not claim without factorial design','P3'),
- ('S16-C1','s16 docs','Recall not lever; presentation/reading are','outdated_needs_rerun','P1 chrono null valid; factorial/dose packs buggy','builder bug','Rerun factorial/dose after fix','P0'),
- ('S16-C2','s16 docs','Gold-only gain is structure leak','invalidated_control','Dose0 31.0 vs gold-only45 due dropped gold bodies','builder bug','Rebuild dose0/dose10 controls','P0'),
+ ('S16-C1','s16 docs','Recall not lever; presentation/reading are','packs_rebuilt_rerun_pending','Master c3f84a05 fixed builder (s{i:03d}+asserts) and rebuilt packs; chrono null valid','builder bug fixed; reader reruns pending','Rerun factorial/dose readers on rebuilt packs','P0'),
+ ('S16-C2','s16 docs','Gold-only gain is structure leak','packs_rebuilt_rerun_pending','Old dose0 31.0 vs gold-only45 explained by dropped bodies; rebuilt packs pass empty-body gate','builder bug fixed; reader reruns pending','Rerun dose0/dose10 controls on rebuilt packs','P0'),
  ('S16-C3','s16 docs','Order/position changes accuracy','not_supported_chrono_only','Chrono reorder null; factorial contrasts noise','factorial packs buggy/token-short','Cite chrono arm only; rerun factorial if needed','P1'),
- ('S16-C4','s16 docs','Distraction gradual fade','invalidated_control','Dose curve starts depressed; total drop1.5 rows','builder bug','Rerun dose curve after fix','P0'),
+ ('S16-C4','s16 docs','Distraction gradual fade','packs_rebuilt_rerun_pending','Old dose curve starts depressed (total drop1.5) due builder bug; packs rebuilt on master','builder bug fixed; reader reruns pending','Rerun dose curve after fix','P0'),
  ('S16-C5','s16 docs','Scratchpad listing is active ingredient','current_with_caveat_S_only','Fresh S SCRATCH-FREE +5 CI[1,9]; M +3 CI[-1,7]; union +4.5','brief-CoT length miss; abs risk','Length-matched CoT + full abs pool','P1'),
  ('S16-C6','s16 docs','TEMP gains explained by more text/CoT','not_supported_brief_only','FREE-COT below CUR/TEMP but only45.9 tok_out vs TEMP159.9','length target missed','Length-matched CoT if mechanism matters','P1'),
  ('S16-C7','s16 docs','Reasoning replicated/confirmed lever','incomplete_needs_scoring','Low rep2 strong recompute; high rep2 pending; no p4 check file','stage incomplete','Score P4 from existing runs + pending high','P1'),
@@ -35,8 +35,8 @@ insights = [
  ('M4','methodological','Sets near-natural type mix','current_with_caveat','TVD v1.038 v2.026 union.075','thin cells; threshold crossings','Report reweighted beside raw','P2'),
  ('M5','methodological','Judge reliable','current_with_caveat','V11 48/50 agent rater','human spot-check open','Human/prevalence audit if judge-critical','P1'),
  ('M6','methodological','Fresh sets clean','superseded_wording','Leak overlaps0 but 66 fresh sessions exposed','exposure accumulation','Call fresh_v2 clean-but-exposed; new set for new headlines','P1'),
- ('B1','builder','Pack id padding drops gold bodies','current_critical','30-31 empty bodies; 28/61 gold idx<100; dose0 31 vs gold45','s15/s16 custom builders','Fix ids, assert non-empty, rebuild/rerun','P0'),
- ('B2','builder','Hard fillers extra empties','current_critical','Hard packs 31 gold-empty +33 filler-empty; random 31+0','ranked ids unpadded','Same fix; recount by cell','P0'),
+ ('B1','builder','Pack id padding drops gold bodies','fixed_builder_rerun_pending','Old packs 30-31 empty; master c3f84a05 pads s{i:03d} + asserts + rebuilt packs empty0','historical packs invalid; new packs pass render gate','Rerun readers on rebuilt packs','P0'),
+ ('B2','builder','Hard fillers extra empties','fixed_builder_rerun_pending','Old hard packs 31 gold-empty +33 filler-empty; builder fixed/rebuilt on master','historical packs invalid; recount after rerun','Same fix; recount by cell after rerun','P0'),
  ('T1','truncation','512-token truncation risk','current_incomplete','A72/A75 93.7/93.4% units>512; gold offset not measured','S4 not run','Chunked retrieval screen before dense claims','P1'),
  ('Q1','query','Historical query fallback','current_with_caveat','DECOMP/MULTI exact0; no-op7/61; D-TIME invalid','early logs missing','Scope negatives to recoverable logs','P2'),
  ('A1','agents','Bucket evidence_not_opened misleading','invalidated_label','Opened-gold failures G0 13/23 G3 13/21','harness classify','Relabel in paper/checks','P1'),
@@ -102,7 +102,7 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 
 | Item | Why | Fix |
 |---|---|---|
-| S15 B2 gold_fill ceiling | Builder drops gold bodies (unpadded ids vs zero-padded store keys) | Fix ids, assert non-empty gold, rebuild, rerun CUR/TEMP minimal cells |
+| S15 B2 gold_fill ceiling | Old packs dropped gold bodies (unpadded ids); builder fixed + packs rebuilt on master c3f84a05 | Rerun CUR/TEMP minimal cells on rebuilt packs before citing |
 | S16 P1 factorial absolute scores | Same builder bug + ~20% token shortfall | Rerun after fix; chrono-reorder arm may be cited as null |
 | S16 P2 dose curve | Dose0 does not reproduce gold-only (31.0 vs 45) | Rerun dose0/2/10 after fix |
 | A59/A61 accuracy, D-TIME accuracy, fake/proxy `real_calls=0` scores | Invalid/excluded by ledger rules | Keep cost only; never rank accuracy |
@@ -160,7 +160,7 @@ Rules:
 
 ## Immediate cleanup queue
 
-1. Land builder fix + rerun minimal gold_fill/dose controls (P0).
+1. Builder fix landed on master (`c3f84a05`, padded ids + asserts + rebuilt packs); rerun minimal gold_fill/dose readers (P0).
 2. Score/write P4 reasoning check from existing runs; decide high rep2 budget (P1).
 3. Finish abs pool + length-matched FREE-COT only if mechanism/safety claims are needed (P1).
 4. Regenerate findings ledger + results inventory + repo-report addendum after S16 closes (P2).
