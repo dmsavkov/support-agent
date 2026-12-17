@@ -10,6 +10,7 @@ python audit/recompute/build_audit_pack.py
 python audit/recompute/expand_evidence.py
 python audit/recompute/check_s16_packbug.py
 python audit/recompute/minimal_gates.py
+python audit/recompute/build_registry.py
 ```
 
 Outputs:

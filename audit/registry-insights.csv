@@ -1,0 +1,35 @@
+id,system,item,status,evidence,affected_by,next_action,priority
+F1,s14 finding,"Reading, not finding / packing headroom",current_with_caveat,"closeout F1 holds; fresh wrong ALL-gold S high, M mixed; P1 flat",gold_fill/dose builder bug; S4 not run,Do not restate ceiling until builder fix + rerun,P0
+F2,s14 finding,Prompt fixes do not survive confirmation,superseded_label,"closeout now mixed: fresh_v1 +1 [-3,+5], fresh_v2 +23 [+13,+33], pooled secondary",fresh exposure; pooled choice,Always report side-by-side; pooled secondary only,P1
+F3,s14 finding,Stronger reader removes most failures,current_with_caveat,ERN mostly M; gold-only ERN-NEM +3 noise,ERN gone; route drift,Historical only; no extension,P2
+F4,s14 finding,Extraction/write-time does not beat direct reader at cost,current_with_caveat,X1/X2 below TEMP ~540 extract calls; write-time unproven,X2 metrics stale file; W1 not run,Scope to X1/X2 read-time; W1 only if reopened,P1
+C1,audit/paper-core,Reading not finding (universal),weakened_for_M,S wrong ALL high; M wrong PARTIAL/ABSENT ~half,builder bug; session-vs-turn construct,Split S vs M in all wording,P0
+C2,audit/paper-core,Gold-only oracle overstates headroom,holds_with_caveat_pending_rerun,Type share 77/82% recomputed; filler controls invalid by builder bug,gold_fill/dose invalid,Rebuild packs and rerun minimal controls before citing ceiling,P0
+C3,audit/paper-core,TEMP/scratchpad small consistent gain,holds_with_caveat,"Pooled +24 CI[+14,+35]; per-cell noise; S16 listing>brief-CoT directional",length confound; abs safety; forking paths,Fresh mechanism/abs run if claiming mechanism,P1
+C4,audit/paper-core,Reasoning helps and overlaps TEMP,holds_with_caveat_strengthened_low,R4low rep2 paired +9 vs off rep2; mean low38 vs off31; tokens verified,high rep2 pending; no scored P4 check,Score P4 explicitly; do not upgrade high yet,P1
+C5,audit/paper-core,Stronger reader helps less than expected,current_with_caveat,"ERN M +5/+6, S +2, gold-only +3",ERN gone,Historical wording only,P2
+C6,audit/paper-core,Write-time extraction does not pay back,mis_scoped,X1/X2 are read-time dev extracts; A59/A61 invalid accuracy,W1/X3-X7 not run,Retitle to tested read-time variants,P1
+C7,audit/paper-core,Agents fail at navigation not reading,invalidated_as_stated,Recomputed: 26/44 failures opened gold and still wrong,harness bucket label wrong,Use mixed-failure wording; forced-open test if pursued,P1
+C8,audit/paper-core,Query rewriting does not move recall,current_with_caveat,Q screens flat; Q3 reader net0/+2; DECOMP/MULTI fallback0% exact,Q2/Q6/Q8 not run; no-op plans,Scope to tested variants/recoverable logs,P2
+C9,audit/paper-core,Accuracy loss on long histories,not_claimed_correctly,No controlled degradation curve,confounded S/M comparisons,Do not claim without factorial design,P3
+S16-C1,s16 docs,Recall not lever; presentation/reading are,outdated_needs_rerun,P1 chrono null valid; factorial/dose packs buggy,builder bug,Rerun factorial/dose after fix,P0
+S16-C2,s16 docs,Gold-only gain is structure leak,invalidated_control,Dose0 31.0 vs gold-only45 due dropped gold bodies,builder bug,Rebuild dose0/dose10 controls,P0
+S16-C3,s16 docs,Order/position changes accuracy,not_supported_chrono_only,Chrono reorder null; factorial contrasts noise,factorial packs buggy/token-short,Cite chrono arm only; rerun factorial if needed,P1
+S16-C4,s16 docs,Distraction gradual fade,invalidated_control,Dose curve starts depressed; total drop1.5 rows,builder bug,Rerun dose curve after fix,P0
+S16-C5,s16 docs,Scratchpad listing is active ingredient,current_with_caveat_S_only,"Fresh S SCRATCH-FREE +5 CI[1,9]; M +3 CI[-1,7]; union +4.5",brief-CoT length miss; abs risk,Length-matched CoT + full abs pool,P1
+S16-C6,s16 docs,TEMP gains explained by more text/CoT,not_supported_brief_only,FREE-COT below CUR/TEMP but only45.9 tok_out vs TEMP159.9,length target missed,Length-matched CoT if mechanism matters,P1
+S16-C7,s16 docs,Reasoning replicated/confirmed lever,incomplete_needs_scoring,Low rep2 strong recompute; high rep2 pending; no p4 check file,stage incomplete,Score P4 from existing runs + pending high,P1
+S16-C8,s16 docs,Agents fail mainly navigation,not_tested,No P5 forced-open check found; P0 relabel shows mixed failures,stage incomplete,Run/score G0-seeded or mark not checked,P2
+S16-C9,s16 docs,Failure anatomy typed hypotheses,not_done,No P6 check/report found,stage incomplete,Do anatomy or mark open,P2
+M1,methodological,Harness bugs change conclusions,current,"340 excluded,49 invalid; builder bug; label bugs",ongoing,Keep findings-ledger + minimal gates,P1
+M2,methodological,Replicate noise large,current_with_caveat,Rep diffs 0-3/35 selected pairs,reps not independent samples,Keep operational noise rule,P2
+M3,methodological,No contamination,current_with_caveat,B1 NEM non-abs0/52,ERN/judge/selection not tested,Scope to NEM no-context,P2
+M4,methodological,Sets near-natural type mix,current_with_caveat,TVD v1.038 v2.026 union.075,thin cells; threshold crossings,Report reweighted beside raw,P2
+M5,methodological,Judge reliable,current_with_caveat,V11 48/50 agent rater,human spot-check open,Human/prevalence audit if judge-critical,P1
+M6,methodological,Fresh sets clean,superseded_wording,Leak overlaps0 but 66 fresh sessions exposed,exposure accumulation,Call fresh_v2 clean-but-exposed; new set for new headlines,P1
+B1,builder,Pack id padding drops gold bodies,current_critical,30-31 empty bodies; 28/61 gold idx<100; dose0 31 vs gold45,s15/s16 custom builders,"Fix ids, assert non-empty, rebuild/rerun",P0
+B2,builder,Hard fillers extra empties,current_critical,Hard packs 31 gold-empty +33 filler-empty; random 31+0,ranked ids unpadded,Same fix; recount by cell,P0
+T1,truncation,512-token truncation risk,current_incomplete,A72/A75 93.7/93.4% units>512; gold offset not measured,S4 not run,Chunked retrieval screen before dense claims,P1
+Q1,query,Historical query fallback,current_with_caveat,DECOMP/MULTI exact0; no-op7/61; D-TIME invalid,early logs missing,Scope negatives to recoverable logs,P2
+A1,agents,Bucket evidence_not_opened misleading,invalidated_label,Opened-gold failures G0 13/23 G3 13/21,harness classify,Relabel in paper/checks,P1
+X1,extraction,X2 metrics file stale,invalidated_artifact,extract-metrics n=8 vs notes30 rows real535,resume/chunk artifact,Use notes/attempts; regenerate metrics,P2

@@ -4,6 +4,10 @@ Conclusion first: the paper thesis is **directionally supported but over-broad**
 
 No LLM calls were made. No held-out 110 was read. Numbers below were recomputed from raw runs; see `recompute/outputs/stress_results.json` and `recompute/stress_recompute.py`.
 
+## Registry
+
+Start here for current state: `registry.md` (cite / caveat / do-not-cite / rerun queue), `registry-insights.csv`, `registry-artifacts.csv`. Regenerate with `python audit/recompute/build_registry.py`.
+
 ## Verdict table
 
 | Claim | Stated | Audited | Confidence | Reason | File |
