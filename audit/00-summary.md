@@ -60,3 +60,11 @@ See `post-s16-addendum.md`. Critical change: S15 gold_fill and S16 factorial/dos
 ## Sub-agent prompt audit
 
 See `subagent-prompt-audit.md`: why S15/S16 executors missed the pack-builder bug (new-code-path gates and raw-render assertions were not carried forward), what the S14 audit agents did well, and a reusable handoff template with validity gates, negative controls, and planted-bug additions.
+
+## Minimal gates filled in
+
+- `minimal-audit-gates.md` — G0-G6 post-execution checklist with pass rules.
+- `recompute/minimal_gates.py` — runnable rendered-pack gate; currently FAILs gold_fill/dose/factorial packs and PASSes method/gold-only/chrono-reorder packs.
+- `.cursor/agents/audit-experiment-results.md` — new failure modes 19 (rendered-artifact mismatch) and 20 (negative-control failure ignored).
+- `.cursor/agents/audit-base.md` — rendered-pack sample inspection made explicit.
+- `spec/stages/s15-confirmation/checks/posthoc-validity-gates.md` and `spec/stages/s16-presentation/checks/posthoc-validity-gates.md` — retroactive gate results and citation rules.
