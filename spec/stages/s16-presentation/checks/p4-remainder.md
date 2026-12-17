@@ -1,11 +1,17 @@
-# Phase 4–6 remainder (post-#37 / #38)
+# s16 remainder after #40 (pack fix on master)
 
-#38 merged the checklist only. This branch holds the actual runs:
+Pack sid-padding is fixed; rebuilt packs are on master. Prior gold_fill/dose/factorial **absolute** scores stay invalid until reader re-runs.
 
-1. **P4 high rep2** on union61 A75 → `checks/p4-reasoning.md` (C7)
-2. fresh_v2 M A72 CUR off/low/high ×2 + TEMP/FREECOT overlap
-3. P5 G0-seeded ×2 (C8)
-4. P6 failure anatomy (C9)
-5. `s16-report.md` (conclusion first; propose C1–C9 diffs only)
+## Tomorrow plan (fit ~950 usable)
 
-NEM only. Held-out 110 never. `S14_RESERVE=50`. High waits on next UTC day (~928 spent).
+**Do first (slim controls, ~790 obs):**
+1. gold_fill **CUR ×2** on fixed `S15-PACK-…/20261217_100849`
+2. dose **0 + 10** CUR ×2 on fixed `S16-PACK-…/20261217_*`
+3. Rescore / rewrite P2 (and note P1 still needs factorial re-run if cited)
+4. P5 G0-seeded ×2 → C8
+5. P6 failure anatomy → C9
+6. `s16-report.md`
+
+**Defer (unless budget left):** P4 high rep2 + fresh_v2 M off/low/high ×2 (~470). Dropping these is what makes one-day closeout realistic.
+
+NEM only. Held-out 110 never. `S14_RESERVE=50`.
