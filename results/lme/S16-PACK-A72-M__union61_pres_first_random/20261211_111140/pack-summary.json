@@ -1,0 +1,13 @@
+{
+  "pack_mode": "pres_first_random",
+  "n": 61,
+  "gold_pack_status": {
+    "ALL": 55,
+    "PARTIAL": 4,
+    "ABSENT": 2
+  },
+  "median_sessions": 5,
+  "position": "first",
+  "filler_kind": "random",
+  "seed": 20261211
+}

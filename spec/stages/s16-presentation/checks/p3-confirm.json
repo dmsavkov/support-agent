@@ -1,0 +1,190 @@
+{
+  "phase": 3,
+  "block": "confirm_fresh_v2",
+  "noise": 3,
+  "cells": {
+    "fresh_v2_s_A72": {
+      "arms": {
+        "CUR": {
+          "run_ids": [
+            "S14-NEM-CUR__fresh_v2_s_A72__rep1",
+            "S14-NEM-CURp6__fresh_v2_s_A72__rep2"
+          ],
+          "correct": [
+            21,
+            22
+          ],
+          "mean_correct": 21.5,
+          "mean_tokens_out": 23.2
+        },
+        "TEMP": {
+          "run_ids": [
+            "S14-NEM-TEMPp6hl1__fresh_v2_s_A72_temp__rep1",
+            "S14-NEM-TEMPp6hl1__fresh_v2_s_A72_temp__rep2"
+          ],
+          "correct": [
+            24,
+            25
+          ],
+          "mean_correct": 24.5,
+          "mean_tokens_out": 150.6
+        },
+        "SCRATCH": {
+          "run_ids": [
+            "S14-NEM-SCRATCHp3c__fresh_v2_s_A72__rep1",
+            "S14-NEM-SCRATCHp3c__fresh_v2_s_A72__rep2"
+          ],
+          "correct": [
+            25,
+            26
+          ],
+          "mean_correct": 25.5,
+          "mean_tokens_out": 122.2
+        },
+        "FREECOT": {
+          "run_ids": [
+            "S14-NEM-FREECOTp3c__fresh_v2_s_A72__rep1",
+            "S14-NEM-FREECOTp3c__fresh_v2_s_A72__rep2"
+          ],
+          "correct": [
+            20,
+            21
+          ],
+          "mean_correct": 20.5,
+          "mean_tokens_out": 24.8
+        }
+      },
+      "deltas": {
+        "FREECOT_minus_CUR": {
+          "n": 35,
+          "delta_rows": -1.0,
+          "ci90": [
+            -3.0,
+            0.5
+          ],
+          "ci_excludes_0": false,
+          "abs_gt_noise": false
+        },
+        "FREECOT_minus_TEMP": {
+          "n": 35,
+          "delta_rows": -4.0,
+          "ci90": [
+            -8.0,
+            0.0
+          ],
+          "ci_excludes_0": false,
+          "abs_gt_noise": true
+        },
+        "SCRATCH_minus_FREECOT": {
+          "n": 35,
+          "delta_rows": 5.0,
+          "ci90": [
+            1.0,
+            9.0
+          ],
+          "ci_excludes_0": true,
+          "abs_gt_noise": true
+        }
+      },
+      "claims": {
+        "C5": "reinforced",
+        "C6": "not_supported"
+      }
+    },
+    "fresh_v2_m_A72": {
+      "arms": {
+        "CUR": {
+          "run_ids": [
+            "S14-NEM-CUR__fresh_v2_m_A72__rep1",
+            "S14-NEM-CURp6__fresh_v2_m_A72__rep2"
+          ],
+          "correct": [
+            15,
+            14
+          ],
+          "mean_correct": 14.5,
+          "mean_tokens_out": 28.0
+        },
+        "TEMP": {
+          "run_ids": [
+            "S14-NEM-TEMPp6hl1__fresh_v2_m_A72_temp__rep1",
+            "S14-NEM-TEMPp6hl1__fresh_v2_m_A72_temp__rep2"
+          ],
+          "correct": [
+            19,
+            18
+          ],
+          "mean_correct": 18.5,
+          "mean_tokens_out": 167.8
+        },
+        "SCRATCH": {
+          "run_ids": [
+            "S14-NEM-SCRATCHp3c__fresh_v2_m_A72__rep1",
+            "S14-NEM-SCRATCHp3c__fresh_v2_m_A72__rep2"
+          ],
+          "correct": [
+            17,
+            19
+          ],
+          "mean_correct": 18.0,
+          "mean_tokens_out": 125.9
+        },
+        "FREECOT": {
+          "run_ids": [
+            "S14-NEM-FREECOTp3c__fresh_v2_m_A72__rep1",
+            "S14-NEM-FREECOTp3c__fresh_v2_m_A72__rep2"
+          ],
+          "correct": [
+            15,
+            15
+          ],
+          "mean_correct": 15.0,
+          "mean_tokens_out": 28.9
+        }
+      },
+      "deltas": {
+        "FREECOT_minus_CUR": {
+          "n": 35,
+          "delta_rows": 0.5,
+          "ci90": [
+            0.0,
+            1.5
+          ],
+          "ci_excludes_0": false,
+          "abs_gt_noise": false
+        },
+        "FREECOT_minus_TEMP": {
+          "n": 35,
+          "delta_rows": -3.5,
+          "ci90": [
+            -6.5,
+            -0.5
+          ],
+          "ci_excludes_0": true,
+          "abs_gt_noise": true
+        },
+        "SCRATCH_minus_FREECOT": {
+          "n": 35,
+          "delta_rows": 3.0,
+          "ci90": [
+            -1.0,
+            7.0
+          ],
+          "ci_excludes_0": false,
+          "abs_gt_noise": false
+        }
+      },
+      "claims": {
+        "C5": "not_reinforced",
+        "C6": "not_supported"
+      }
+    }
+  },
+  "summary": {
+    "C6_per_cell": {
+      "fresh_v2_s_A72": "not_supported",
+      "fresh_v2_m_A72": "not_supported"
+    },
+    "C6_any_supported": false
+  }
+}

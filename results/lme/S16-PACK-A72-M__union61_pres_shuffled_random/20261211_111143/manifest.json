@@ -1,0 +1,14 @@
+{
+  "arch": "S16-PACK-pres-shuffled-random",
+  "set": "union61_pres_shuffled_random",
+  "setting": "m",
+  "mode": "pack-only",
+  "pack_mode": "pres_shuffled_random",
+  "real_calls": 0,
+  "n": 61,
+  "prompts_sha256": "4f81ddf84aee3319e3463d72c449ddb69587fd4ba206933f94ab75b8b3ba4977",
+  "ts": "2026-12-11T11:11:43.409775+00:00",
+  "token_budget": "match A72 method session count (same k as method pack); not char-trimmed",
+  "source_pack": "results/lme/S14-PACK-A72-M__union61/20261201_094458",
+  "source_store": "results/lme/A72__m_union61/20261121_204850"
+}

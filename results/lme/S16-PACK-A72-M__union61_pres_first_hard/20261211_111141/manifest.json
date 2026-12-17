@@ -1,0 +1,14 @@
+{
+  "arch": "S16-PACK-pres-first-hard",
+  "set": "union61_pres_first_hard",
+  "setting": "m",
+  "mode": "pack-only",
+  "pack_mode": "pres_first_hard",
+  "real_calls": 0,
+  "n": 61,
+  "prompts_sha256": "168e1a97d99307f77b3a0e899feaf329d81a25ec0acf8c454da4d540901bedfe",
+  "ts": "2026-12-11T11:11:41.286839+00:00",
+  "token_budget": "match A72 method session count (same k as method pack); not char-trimmed",
+  "source_pack": "results/lme/S14-PACK-A72-M__union61/20261201_094458",
+  "source_store": "results/lme/A72__m_union61/20261121_204850"
+}

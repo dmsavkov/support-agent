@@ -1,0 +1,14 @@
+{
+  "arch": "S16-PACK-dose5-random",
+  "set": "union61_dose5_random",
+  "setting": "m",
+  "mode": "pack-only",
+  "pack_mode": "dose_5_random",
+  "real_calls": 0,
+  "n": 61,
+  "prompts_sha256": "b475209265c99ed4d269d08a1108ba5211393c8eacf00ec0aa238629dc87e12d",
+  "ts": "2026-12-16T00:36:10.994844+00:00",
+  "token_budget": "match A72 method session count (same k as method pack); not char-trimmed",
+  "source_pack": "results/lme/S14-PACK-A72-M__union61/20261201_094458",
+  "source_store": "results/lme/A72__m_union61/20261121_204850"
+}

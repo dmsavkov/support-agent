@@ -215,6 +215,12 @@ INSTR_COT_V1 = INSTR_DIRECT_V1.replace(
     "First think step by step about the relevant records and dates. Then reply in this format:",
 )
 
+# s16 Phase 3: brief CoT without TEMP listing / temporal / abstention rules. CUR/TEMP strings unchanged.
+INSTR_FREE_COT_V1 = INSTR_DIRECT_V1.replace(
+    "Reply in this format:",
+    "Think step by step briefly (a few sentences), then reply in this format:",
+)
+
 INSTR_CON_V1 = (
     "Step 1: for each record, write one line 'NOTE <id>: <relevant information for the question, or irrelevant>'.\n"
     "Step 2: reason over the notes, paying attention to dates and updates.\n"
@@ -345,6 +351,7 @@ PROMPT_VERSIONS = {
         "INSTR_CON_NOABS_V1",
         "INSTR_SCRATCH_SOFT_V1",
         "INSTR_COT_V1",
+        "INSTR_FREE_COT_V1",
         "INSTR_CON_V1",
         "CONFIDENCE_SUFFIX_V1",
         "READER_USER_TEMPLATE_V1",

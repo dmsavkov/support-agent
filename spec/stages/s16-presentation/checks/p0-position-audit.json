@@ -1,0 +1,33 @@
+{
+  "n_rows": 2050,
+  "by_setting": {
+    "S": {
+      "n_all_gold": 240,
+      "n_wrong": 70,
+      "n_right": 170,
+      "mean_min_gold_rank_wrong": 1.0142857142857142,
+      "mean_min_gold_rank_right": 1.111764705882353,
+      "mean_answer_offset_wrong": 1810.3125,
+      "mean_answer_offset_right": 3567.1294117647058
+    },
+    "M": {
+      "n_all_gold": 1287,
+      "n_wrong": 445,
+      "n_right": 842,
+      "mean_min_gold_rank_wrong": 1.9146067415730337,
+      "mean_min_gold_rank_right": 1.515439429928741,
+      "mean_answer_offset_wrong": 16056.31175059952,
+      "mean_answer_offset_right": 8521.007537688442
+    },
+    "all": {
+      "n_all_gold": 1527,
+      "n_wrong": 515,
+      "n_right": 1012,
+      "mean_min_gold_rank_wrong": 1.7922330097087378,
+      "mean_min_gold_rank_right": 1.4476284584980237,
+      "mean_answer_offset_wrong": 14160.794178794178,
+      "mean_answer_offset_right": 7649.207039337474
+    }
+  },
+  "rows_sample_n": 20
+}

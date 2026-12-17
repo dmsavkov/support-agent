@@ -1,0 +1,10 @@
+{
+  "arm": "S14-NEM-FREECOTp3c",
+  "run_id": "S14-NEM-FREECOTp3c__fresh_v2_s_A72__rep2",
+  "status": "success",
+  "n": 35,
+  "n_correct": 21,
+  "real_calls": 66,
+  "text_source_reasoning_fallback": 0,
+  "fake": false
+}

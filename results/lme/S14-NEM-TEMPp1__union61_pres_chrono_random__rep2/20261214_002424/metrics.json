@@ -1,0 +1,10 @@
+{
+  "arm": "S14-NEM-TEMPp1",
+  "run_id": "S14-NEM-TEMPp1__union61_pres_chrono_random__rep2",
+  "status": "success",
+  "n": 61,
+  "n_correct": 31,
+  "real_calls": 101,
+  "text_source_reasoning_fallback": 0,
+  "fake": false
+}

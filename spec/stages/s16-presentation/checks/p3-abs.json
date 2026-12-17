@@ -1,0 +1,107 @@
+{
+  "phase": 3,
+  "block": "abs_probe_pooled_reuse",
+  "sets": [
+    "union61_A72",
+    "fresh_v2_s_A72",
+    "fresh_v2_m_A72"
+  ],
+  "n_abs_safe": 11,
+  "heldout110_touched": false,
+  "reused_run_ids": {
+    "CUR": [
+      "S14-NEM-CUR__union61_A72__rep1",
+      "S14-NEM-CUR__fresh_v2_s_A72__rep1",
+      "S14-NEM-CURp6__fresh_v2_s_A72__rep2",
+      "S14-NEM-CUR__fresh_v2_m_A72__rep1",
+      "S14-NEM-CURp6__fresh_v2_m_A72__rep2"
+    ],
+    "TEMP": [
+      "S14-NEM-TEMPb3__union61_A72__rep1",
+      "S14-NEM-TEMPb3__union61_A72__rep2",
+      "S14-NEM-TEMPp6hl1__fresh_v2_s_A72_temp__rep1",
+      "S14-NEM-TEMPp6hl1__fresh_v2_s_A72_temp__rep2",
+      "S14-NEM-TEMPp6hl1__fresh_v2_m_A72_temp__rep1",
+      "S14-NEM-TEMPp6hl1__fresh_v2_m_A72_temp__rep2"
+    ],
+    "SCRATCH": [
+      "S14-NEM-SCRATCHb3__union61_A72__rep1",
+      "S14-NEM-SCRATCHb3__union61_A72__rep2",
+      "S14-NEM-SCRATCHp3c__fresh_v2_s_A72__rep1",
+      "S14-NEM-SCRATCHp3c__fresh_v2_s_A72__rep2",
+      "S14-NEM-SCRATCHp3c__fresh_v2_m_A72__rep1",
+      "S14-NEM-SCRATCHp3c__fresh_v2_m_A72__rep2"
+    ],
+    "FREECOT": [
+      "S14-NEM-FREECOTp3__union61_A72__rep1",
+      "S14-NEM-FREECOTp3__union61_A72__rep2",
+      "S14-NEM-FREECOTp3c__fresh_v2_s_A72__rep1",
+      "S14-NEM-FREECOTp3c__fresh_v2_s_A72__rep2",
+      "S14-NEM-FREECOTp3c__fresh_v2_m_A72__rep1",
+      "S14-NEM-FREECOTp3c__fresh_v2_m_A72__rep2"
+    ]
+  },
+  "newly_run": [],
+  "arms": {
+    "CUR": {
+      "n_abs": 11,
+      "mean_over": 3.0,
+      "reused": true
+    },
+    "TEMP": {
+      "n_abs": 11,
+      "mean_over": 5.0,
+      "reused": true
+    },
+    "SCRATCH": {
+      "n_abs": 11,
+      "mean_over": 5.0,
+      "reused": true
+    },
+    "FREECOT": {
+      "n_abs": 11,
+      "mean_over": 3.0,
+      "reused": true
+    }
+  },
+  "deltas": {
+    "TEMP_minus_CUR": {
+      "n": 11,
+      "delta_rows": 2.0,
+      "ci90": [
+        0.0,
+        4.0
+      ],
+      "ci_excludes_0": false
+    },
+    "SCRATCH_minus_CUR": {
+      "n": 11,
+      "delta_rows": 2.0,
+      "ci90": [
+        0.5,
+        4.0
+      ],
+      "ci_excludes_0": true
+    },
+    "FREECOT_minus_CUR": {
+      "n": 11,
+      "delta_rows": 0.0,
+      "ci90": [
+        0.0,
+        0.0
+      ],
+      "ci_excludes_0": false
+    }
+  },
+  "safety": {
+    "TEMP": "ok",
+    "SCRATCH": "unsafe",
+    "FREECOT": "ok"
+  },
+  "union61_only_safety": {
+    "TEMP": "ok",
+    "SCRATCH": "ok",
+    "FREECOT": "ok"
+  },
+  "pending": "full 23 safe _abs on dedicated S/M A72 packs (budget after confirm ~235 left)"
+}
