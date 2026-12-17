@@ -1,3 +1,5 @@
+> **INVALID absolute scores** — packs used unpadded `s{i}` (empty gold bodies). See `packbug-sid-padding.md`. Rebuild done; **re-run readers before citing.** Chrono-reorder (0 empties) still usable.
+
 # Phase 2 — distraction dose curve (NEM, union61 M)
 
 Gold-first packs. CUR × 2 reps. Scorer: `scripts/s16_p2_score.py`. Bootstrap B=10000, seed 20261211, 90% CI. Noise **≤5/61**.

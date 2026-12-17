@@ -1,0 +1,14 @@
+{
+  "arch": "S16-PACK-pres-chrono-hard",
+  "set": "union61_pres_chrono_hard",
+  "setting": "m",
+  "mode": "pack-only",
+  "pack_mode": "pres_chrono_hard",
+  "real_calls": 0,
+  "n": 61,
+  "prompts_sha256": "ba453a3ee991627891e49c59ebc209a135c173930facf2e203698a2af34362c3",
+  "ts": "2026-12-17T10:08:58.285758+00:00",
+  "token_budget": "match A72 method session count (same k as method pack); not char-trimmed",
+  "source_pack": "results/lme/S14-PACK-A72-M__union61/20261201_094458",
+  "source_store": "results/lme/A72__m_union61/20261121_204850"
+}

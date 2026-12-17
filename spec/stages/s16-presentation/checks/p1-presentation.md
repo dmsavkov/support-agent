@@ -1,3 +1,5 @@
+> **INVALID absolute scores** — packs used unpadded `s{i}` (empty gold bodies). See `packbug-sid-padding.md`. Rebuild done; **re-run readers before citing.** Chrono-reorder (0 empties) still usable.
+
 # Phase 1 — presentation factorial (NEM, union61 M)
 
 Scorer: `scripts/s16_p1_score.py`. Bootstrap: question-clustered, B=10000, seed 20261211, 90% CI. Primary score is the mean of 2 reps per question (replicates do not multiply n). Noise floor **≤5/61**.
