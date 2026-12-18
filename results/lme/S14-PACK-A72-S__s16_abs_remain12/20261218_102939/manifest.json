@@ -1,0 +1,12 @@
+{
+  "arch": "S14-PACK-A72-S",
+  "set": "s16_abs_remain12",
+  "setting": "s",
+  "mode": "pack-only",
+  "pack_mode": "method",
+  "real_calls": 0,
+  "llm_calls": 0,
+  "n": 12,
+  "prompts_sha256": "b8b9ded49555d577b8d3aad2995f4ab1c9db5e5ba9e88e135fdb0740bed28a9e",
+  "ts": "20261218_102939"
+}

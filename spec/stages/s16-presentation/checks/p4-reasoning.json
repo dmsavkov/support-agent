@@ -1,7 +1,6 @@
 {
   "phase": 4,
   "set": "union61_A75",
-  "status": "partial_high_rep2_deferred",
   "arms": {
     "off": {
       "run_ids": [
@@ -18,12 +17,14 @@
         {
           "run_id": "S14-NEM-CUR__union61_A75__rep1",
           "n_correct": 32,
-          "mean_reasoning_tokens": 0.0
+          "mean_reasoning_tokens": 0.0,
+          "mean_tokens_out": 36.0
         },
         {
           "run_id": "S14-NEM-CUR__union61_A75__rep2",
           "n_correct": 30,
-          "mean_reasoning_tokens": 0.0
+          "mean_reasoning_tokens": 0.0,
+          "mean_tokens_out": 33.9
         }
       ]
     },
@@ -42,34 +43,55 @@
         {
           "run_id": "S14-NEM-CURr4low__union61_A75_r4low__rep1",
           "n_correct": 37,
-          "mean_reasoning_tokens": 566.6
+          "mean_reasoning_tokens": 566.6,
+          "mean_tokens_out": 605.1
         },
         {
           "run_id": "S14-NEM-CURr4low__union61_A75_r4low__rep2",
           "n_correct": 39,
-          "mean_reasoning_tokens": 547.2
+          "mean_reasoning_tokens": 547.2,
+          "mean_tokens_out": 583.7
         }
       ]
     },
-    "high_rep1_only": {
+    "high": {
       "run_ids": [
-        "S14-NEM-CURr4high__union61_A75_r4high__rep1"
+        "S14-NEM-CURr4high__union61_A75_r4high__rep1",
+        "S14-NEM-CURr4high__union61_A75_r4high__rep2"
       ],
       "correct": [
-        40
+        40,
+        39
       ],
-      "mean_correct": 40.0,
-      "mean_reasoning_tokens": 855.5,
+      "mean_correct": 39.5,
+      "mean_reasoning_tokens": 854.4,
       "metas": [
         {
           "run_id": "S14-NEM-CURr4high__union61_A75_r4high__rep1",
           "n_correct": 40,
-          "mean_reasoning_tokens": 855.5
+          "mean_reasoning_tokens": 855.5,
+          "mean_tokens_out": 887.9
+        },
+        {
+          "run_id": "S14-NEM-CURr4high__union61_A75_r4high__rep2",
+          "n_correct": 39,
+          "mean_reasoning_tokens": 853.2,
+          "mean_tokens_out": 885.6
         }
       ]
     }
   },
   "deltas": {
+    "high_minus_off": {
+      "n": 61,
+      "delta_rows": 8.5,
+      "ci90": [
+        3.5,
+        13.5
+      ],
+      "ci_excludes_0": true,
+      "abs_gt_noise": true
+    },
     "low_minus_off": {
       "n": 61,
       "delta_rows": 7.0,
@@ -79,24 +101,14 @@
       ],
       "ci_excludes_0": true,
       "abs_gt_noise": true
-    },
-    "high_rep1_minus_off": {
-      "n": 61,
-      "delta_rows": 9.0,
-      "ci90": [
-        4.0,
-        14.5
-      ],
-      "ci_excludes_0": true,
-      "abs_gt_noise": true
     }
   },
   "claims": {
-    "C7": "provisional_not_final",
-    "note": "C7 gate needs high mean of 2 reps + fresh confirm; low\u2212off already >5"
+    "C7": "supported"
   },
   "predictions_check": {
     "low_minus_off_le_5": false,
-    "high_rep1_minus_off_gt_5": true
-  }
+    "high_minus_off_gt_5": true
+  },
+  "pending": "fresh_v2 M A72 off/low/high \u00d72 + TEMP/FREECOT overlap matrix"
 }

@@ -1,14 +1,21 @@
-# Phase 4 — reasoning (partial; high rep2 deferred)
+# Phase 4 — reasoning (union61 A75)
 
-**C7 not finalized** — high rep2 + fresh confirm still deferred for budget.
+**C7 supported on union61** (high−off +8.5, CI excludes 0). **Not finalized** — fresh_v2 confirm still pending per plan.
 
-- off mean **31.0**/61 [32, 30]
-- low mean **38.0**/61 [37, 39] (nonzero reasoning_tokens OK)
-- high **rep1 only** 40/61
+## Means (correct / 61)
 
-## Deltas
-- low − off: 7.0 CI90=[2.5, 12.0] excludes0=True (pred ≤5: **False**)
-- high_rep1 − off: 9.0 CI90=[4.0, 14.5] excludes0=True
+| Arm | correct | mean | mean reasoning_tokens |
+|-----|--------:|-----:|----------------------:|
+| off | [32, 30] | 31.0 | 0.0 |
+| low | [37, 39] | 38.0 | 556.9 |
+| high | [40, 39] | 39.5 | 854.4 |
 
-## Note
-Review P1-7: low looks stronger than originally audited. Full C7 awaits high×2 + fresh.
+## Paired deltas
+
+- high − off: 8.5 CI90=[3.5, 13.5] excludes0=True
+- low − off: 7.0 CI90=[2.5, 12.0] excludes0=True (pred ≤5: False)
+
+## Decision
+
+- **C7 on union61:** supported (high−off CI excludes 0 and |Δ|>5/61).
+- **Paper C7:** not finalized until fresh_v2 M confirm agrees (plan rule). Overlap matrix still pending.

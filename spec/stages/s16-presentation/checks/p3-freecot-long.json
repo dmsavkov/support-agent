@@ -1,0 +1,115 @@
+{
+  "phase": "p3_freecot_long",
+  "length_matched_vs_TEMP": true,
+  "arms": {
+    "CUR": {
+      "correct": [
+        35
+      ],
+      "mean_correct": 35.0,
+      "mean_tokens_out": 30.9,
+      "metas": [
+        {
+          "run_id": "S14-NEM-CUR__union61_A72__rep1",
+          "n_correct": 35,
+          "mean_tokens_out": 30.9
+        }
+      ]
+    },
+    "TEMP": {
+      "correct": [
+        35,
+        38
+      ],
+      "mean_correct": 36.5,
+      "mean_tokens_out": 159.9,
+      "metas": [
+        {
+          "run_id": "S14-NEM-TEMPb3__union61_A72__rep1",
+          "n_correct": 35,
+          "mean_tokens_out": 171.7
+        },
+        {
+          "run_id": "S14-NEM-TEMPb3__union61_A72__rep2",
+          "n_correct": 38,
+          "mean_tokens_out": 148.1
+        }
+      ]
+    },
+    "FREECOT": {
+      "correct": [
+        33,
+        32
+      ],
+      "mean_correct": 32.5,
+      "mean_tokens_out": 45.9,
+      "metas": [
+        {
+          "run_id": "S14-NEM-FREECOTp3__union61_A72__rep1",
+          "n_correct": 33,
+          "mean_tokens_out": 45.2
+        },
+        {
+          "run_id": "S14-NEM-FREECOTp3__union61_A72__rep2",
+          "n_correct": 32,
+          "mean_tokens_out": 46.5
+        }
+      ]
+    },
+    "FREECOTLONG": {
+      "correct": [
+        35,
+        33
+      ],
+      "mean_correct": 34.0,
+      "mean_tokens_out": 159.6,
+      "metas": [
+        {
+          "run_id": "S14-NEM-FREECOTLONGp3long__union61_A72__rep1",
+          "n_correct": 35,
+          "mean_tokens_out": 152.8
+        },
+        {
+          "run_id": "S14-NEM-FREECOTLONGp3long__union61_A72__rep2",
+          "n_correct": 33,
+          "mean_tokens_out": 166.3
+        }
+      ]
+    }
+  },
+  "deltas": {
+    "FREECOTLONG_minus_CUR": {
+      "n": 61,
+      "delta_rows": -1.0,
+      "ci90": [
+        -4.5,
+        2.5
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false
+    },
+    "FREECOTLONG_minus_TEMP": {
+      "n": 61,
+      "delta_rows": -2.5,
+      "ci90": [
+        -6.5,
+        1.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false
+    },
+    "FREECOTLONG_minus_brief": {
+      "n": 61,
+      "delta_rows": 1.5,
+      "ci90": [
+        -2.0,
+        5.0
+      ],
+      "ci_excludes_0": false,
+      "abs_gt_noise": false
+    }
+  },
+  "claims": {
+    "C6_length_matched": "not_supported"
+  }
+}
