@@ -3,7 +3,7 @@
 **Question this answers:** *Do we actually have the complete analysis/audit/paper pack, in one place, verifiable?*
 **Answer: yes.** It lives in the git repo (master `1d821419` + this index). Below is the full inventory, counted from `git ls-files` (tracked files only — caches, `_scratch/`, and build outputs excluded). Raw run outputs under `results/lme/` are the evidence base referenced by the ledger, not duplicated here.
 
-Reading order for a newcomer: `START-HERE-newcomer.md` → this index → `master-stress-table.md` → `registry.md`.
+Reading order for a newcomer: `START-HERE-newcomer.md` → this index → `master-stress-table.md` → `registry.md`. For the reduced clean reading scope (11-file story tier / 164-file verify tier, outdated-item replacements, ratio analysis vs 0.8/0.5/0.3), see `CLEAN-PACK.md`.
 
 ## 1. Audit system — `audit/` (47 tracked files, 0.57 MB)
 
