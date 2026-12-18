@@ -10,7 +10,7 @@ Harness bugs change conclusions; replicate noise is large; no contamination; set
 
 ## Evidence
 
-- Ledger totals: 798 runs; VALID 321; LEGACY_REAL 88; INVALID_ACCURACY 49; EXCLUDED_NO_REAL_CALLS 340. Numbered rows 406; scored accuracy table 396; non-success numbered 10.
+- Ledger totals (frozen 2026-12-17 snapshot; +14 post-freeze scored runs in `audit/ledger-supplement.md`): 910 runs; VALID 390; LEGACY_REAL 88; INVALID_ACCURACY 49; EXCLUDED_NO_REAL_CALLS 383. Numbered rows 475; scored accuracy table 396; non-success numbered 79. (An earlier 798-run snapshot here was stale and has been corrected.)
 - Invalid accuracy: D-TIME 28 runs + A59/A61 family 21 runs in findings ledger.
 - Replicate recompute selected pairs: score diffs -3..+3 on n=35, flips 1-3. Operational noise rule ≤3/35 or ≤5/61 is justified as a guardrail, not a universal variance law.
 - B1 no-context NEM: non-_abs 0/52 correct; _abs 9/9 correct abstentions. Strong evidence against answer memorization for NEM on union61.

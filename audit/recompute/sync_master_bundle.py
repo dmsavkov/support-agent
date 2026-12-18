@@ -87,6 +87,12 @@ numbers['flags'].update({
  'anatomy_scored': True,
  'human_spotcheck_done': False,
 })
+cells['_superseded'] = {
+ 'C2_oracle_buggy_goldfill_subtree': 'INVALID pre-fix (builder id-padding dropped gold bodies); retained for provenance only. Superseded by fixed_pack_controls/fixed_pack_pairs_rep1 (dose0 44.0 gate PASS, gold_fill 41.0, dose10 40.5).',
+ 'reasoning_high_reps_[40]': 'STALE single-replicate cell from frozen gen_numbers. Superseded by reasoning_recomputed high_reps [40,39] mean 39.5.',
+ 'abstention11_pooled_tags': 'SUPERSEDED by audit/abstention-reconciliation.md single-definition recount (prior-14: TEMP +2.0, SCRATCH +2.0; safety NOT cleared). Wrap-up deltas in abstention_wrapup not reproducible — see reconciliation note.',
+ 'ledger_meta': 'meta.ledger + findings-ledger.json are the frozen 2026-12-17 snapshot (910 runs). Post-freeze scored runs: audit/ledger-supplement.md (+14 runs, 924 effective).',
+}
 numbers['meta']['git_commit'] = 'a58643cb1e0db8a7fb49c075177c1f9b2a4d01cc'
 numbers['meta']['synced_from'] = ['bf09149d (#41 slim fixed controls)', 'a58643cb (#43 r4high rep2 + FREECOTLONG + abs remain12)']
 OUT_NUMBERS.write_text(json.dumps(numbers, indent=1), encoding='utf-8')
