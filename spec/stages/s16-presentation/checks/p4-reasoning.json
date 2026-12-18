@@ -1,0 +1,102 @@
+{
+  "phase": 4,
+  "set": "union61_A75",
+  "status": "partial_high_rep2_deferred",
+  "arms": {
+    "off": {
+      "run_ids": [
+        "S14-NEM-CUR__union61_A75__rep1",
+        "S14-NEM-CUR__union61_A75__rep2"
+      ],
+      "correct": [
+        32,
+        30
+      ],
+      "mean_correct": 31.0,
+      "mean_reasoning_tokens": 0.0,
+      "metas": [
+        {
+          "run_id": "S14-NEM-CUR__union61_A75__rep1",
+          "n_correct": 32,
+          "mean_reasoning_tokens": 0.0
+        },
+        {
+          "run_id": "S14-NEM-CUR__union61_A75__rep2",
+          "n_correct": 30,
+          "mean_reasoning_tokens": 0.0
+        }
+      ]
+    },
+    "low": {
+      "run_ids": [
+        "S14-NEM-CURr4low__union61_A75_r4low__rep1",
+        "S14-NEM-CURr4low__union61_A75_r4low__rep2"
+      ],
+      "correct": [
+        37,
+        39
+      ],
+      "mean_correct": 38.0,
+      "mean_reasoning_tokens": 556.9,
+      "metas": [
+        {
+          "run_id": "S14-NEM-CURr4low__union61_A75_r4low__rep1",
+          "n_correct": 37,
+          "mean_reasoning_tokens": 566.6
+        },
+        {
+          "run_id": "S14-NEM-CURr4low__union61_A75_r4low__rep2",
+          "n_correct": 39,
+          "mean_reasoning_tokens": 547.2
+        }
+      ]
+    },
+    "high_rep1_only": {
+      "run_ids": [
+        "S14-NEM-CURr4high__union61_A75_r4high__rep1"
+      ],
+      "correct": [
+        40
+      ],
+      "mean_correct": 40.0,
+      "mean_reasoning_tokens": 855.5,
+      "metas": [
+        {
+          "run_id": "S14-NEM-CURr4high__union61_A75_r4high__rep1",
+          "n_correct": 40,
+          "mean_reasoning_tokens": 855.5
+        }
+      ]
+    }
+  },
+  "deltas": {
+    "low_minus_off": {
+      "n": 61,
+      "delta_rows": 7.0,
+      "ci90": [
+        2.5,
+        12.0
+      ],
+      "ci_excludes_0": true,
+      "abs_gt_noise": true
+    },
+    "high_rep1_minus_off": {
+      "n": 61,
+      "delta_rows": 9.0,
+      "ci90": [
+        4.0,
+        14.5
+      ],
+      "ci_excludes_0": true,
+      "abs_gt_noise": true
+    }
+  },
+  "claims": {
+    "C7": "provisional_not_final",
+    "note": "C7 gate needs high mean of 2 reps + fresh confirm; low\u2212off already >5"
+  },
+  "predictions_check": {
+    "low_minus_off_le_5": false,
+    "high_rep1_minus_off_gt_5": true
+  }
+}
