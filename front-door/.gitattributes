@@ -1,0 +1,2 @@
+# Snapshot copies: preserve bytes exactly so MANIFEST.md sha256 stays valid after checkout (no CRLF conversion).
+* -text
