@@ -13,13 +13,18 @@ spec/stages/s14-closeout/findings-ledger.json,ledger data,current_regenerated,91
 spec/stages/s14-closeout/orchestration.md,stage plan,current_with_addendum,S14 subagent graph + new §8.1 gates,Canonical for s14-style future stages,P1
 spec/stages/s15-confirmation/orchestration.md,stage plan addendum,current,Post-hoc S15 gates/citation rules,Use for S15 rerun,P0
 spec/stages/s16-presentation/orchestration.md,stage plan addendum,current,Post-hoc S16 gates/citation rules,Use for S16 rerun,P0
-spec/stages/s15-confirmation/s15-report.md,stage report,partially_invalidated,B1 citable; B3 directional; B2 ceiling invalid by builder bug,Do not cite B2 ceiling; rerun after fix,P0
+spec/stages/s15-confirmation/s15-report.md,stage report,partially_invalidated,"B1 citable; B3 directional; B2 pre-fix ceiling invalid, fixed slim scored in S16 p2-controls-fixed",Do not cite pre-fix B2; use fixed slim cells,P0
 spec/stages/s16-presentation/checks/p0-*.md,stage checks,current,Agent relabel/cost/fresh/position descriptive audits,Cite as audits not causal proof,P1
-spec/stages/s16-presentation/checks/p1-presentation.md,stage check,partially_invalidated,Chrono arm valid null; factorial cells token-short + buggy packs,Cite chrono only; rerun factorial,P0
-spec/stages/s16-presentation/checks/p2-dose.md,stage check,invalidated_control,Dose0 broken; curve not interpretable,Rerun after builder fix,P0
+spec/stages/s16-presentation/checks/p1-presentation.md,stage check,partially_invalidated,Chrono arm valid null; factorial cells token-short + buggy packs (INVALID banner on master),Cite chrono only; rerun factorial if needed,P0
+spec/stages/s16-presentation/checks/p2-dose.md,stage check,invalidated_control_fixed_slim_separate,Pre-fix dose curve invalid; fixed slim scored separately in p2-controls-fixed.md,Cite fixed slim only; full curve pending,P0
+spec/stages/s16-presentation/checks/p2-controls-fixed.md,stage check,current_slim,Dose0 44.0 vs gold45 gate PASS; gold_fill41.0 dose10 40.5,Cite fixed slim cells only,P0
 spec/stages/s16-presentation/checks/p3-freecot.md,stage check,current_with_caveat,Brief CoT only; length target missed,Length-match if mechanism claimed,P1
 spec/stages/s16-presentation/checks/p3-abs.md,stage check,fragile,Pooled-11 reuse; SCRATCH unsafe by rule,Run full 23 abs pool,P1
-spec/stages/s16-presentation/checks/p4-remainder.md,stage note,incomplete,P4/P5/P6/report pending; high rep2 pending budget,Score P4; write report or mark not checked,P1
+spec/stages/s16-presentation/checks/p4-remainder.md,stage note,superseded_by_checks,P4 scored partial; P5 not_checked; P6 done; report written,See p4-reasoning/p5-agents/p6-anatomy/s16-report,P1
+spec/stages/s16-presentation/checks/p4-reasoning.md,stage check,current_partial,Off31 low38 high-rep1 40; low-off +7 CI excludes0,High rep2 + fresh confirm pending,P1
+spec/stages/s16-presentation/checks/p5-agents.md,stage check,not_checked,No G0-seeded harness; ~480 calls > remaining day,Wire/run G0-seeded x2 or keep not_checked,P2
+spec/stages/s16-presentation/checks/p6-anatomy.md,stage check,current_with_limits,MS+TR 20/29 residuals; 5 hypotheses; no judge labels/hand agreement,Hand-label top hypotheses if pursued,P2
+spec/stages/s16-presentation/s16-report.md,stage report,current_proposals,C1-C9 proposals only; FREE brief-CoT; fresh exposed; F2 mixed wording,Review before applying label changes,P1
 analysis/results_inventory/*,generated inventory,current_regenerated,Regenerated during cleanup (methods=206 sets=118 evaluations=719 evaluations_real=254),Regenerate with scripts/build_results_inventory.py after new runs,P2
 analysis/judge_validity/*,judge audit,current_with_caveat,V11 agent 48/50; human spot-check open,Human audit if judge-critical,P1
 analysis/s13_closeout_diagnosis.md,diagnosis,historical,S13-era 12-point closeout,Historical only; superseded by s14/s15/s16+audit,P3
