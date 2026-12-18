@@ -44,6 +44,7 @@ from lme.llm import Budget, BudgetExhausted, FakeLLM, LLMCallError, OpenRouterLL
 from lme.parse import ABSTAIN_TEXT, abstained, abstention_rule_label, judge_label, parse_reader  # noqa: E402
 from lme.prompts import (  # noqa: E402
     INSTR_DIRECT_V1,
+    INSTR_FREE_COT_LONG_V1,
     INSTR_FREE_COT_V1,
     INSTR_SCRATCH_ONLY_V1,
     INSTR_TEMP_WORDS_ONLY_V1,
@@ -67,6 +68,8 @@ ARMS: dict[str, dict[str, Any]] = {
     "WORDS": {"instr": INSTR_TEMP_WORDS_ONLY_V1, "prompt": "temp_words_only"},
     # s16 Phase 3: brief CoT rival to TEMP listing (CUR/TEMP text unchanged)
     "FREECOT": {"instr": INSTR_FREE_COT_V1, "prompt": "free_cot"},
+    # s16 wrap-up: length-matched CoT (~TEMP tok_out); does not edit FREECOT_V1
+    "FREECOTLONG": {"instr": INSTR_FREE_COT_LONG_V1, "prompt": "free_cot_long"},
 }
 READER_MAX_TOKENS = 1200
 REASONING_MAX_TOKENS = 800  # R4-low default; pass reasoning_max_tokens=3000 for R4-high (NEM)
