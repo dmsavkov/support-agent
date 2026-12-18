@@ -18,10 +18,14 @@ spec/stages/s16-presentation/checks/p0-*.md,stage checks,current,Agent relabel/c
 spec/stages/s16-presentation/checks/p1-presentation.md,stage check,partially_invalidated,Chrono arm valid null; factorial cells token-short + buggy packs (INVALID banner on master),Cite chrono only; rerun factorial if needed,P0
 spec/stages/s16-presentation/checks/p2-dose.md,stage check,invalidated_control_fixed_slim_separate,Pre-fix dose curve invalid; fixed slim scored separately in p2-controls-fixed.md,Cite fixed slim only; full curve pending,P0
 spec/stages/s16-presentation/checks/p2-controls-fixed.md,stage check,current_slim,Dose0 44.0 vs gold45 gate PASS; gold_fill41.0 dose10 40.5,Cite fixed slim cells only,P0
-spec/stages/s16-presentation/checks/p3-freecot.md,stage check,current_with_caveat,Brief CoT only; length target missed,Length-match if mechanism claimed,P1
-spec/stages/s16-presentation/checks/p3-abs.md,stage check,fragile,Pooled-11 reuse; SCRATCH unsafe by rule,Run full 23 abs pool,P1
+spec/stages/s16-presentation/checks/p3-freecot.md,stage check,current_with_caveat,Brief CoT only; length target missed,Superseded for length question by p3-freecot-long,P1
+spec/stages/s16-presentation/checks/p3-freecot-long.md,stage check,current,FREECOTLONG 34.0 tok_out159.6~TEMP159.9; vs CUR -1.0 vs TEMP -2.5 (#43),Cite as length-matched null for C6,P1
+spec/stages/s16-presentation/checks/p3-abs.md,stage check,fragile,Pooled-11 reuse; SCRATCH unsafe by rule,See p3-abs-wrapup for partial remain12,P1
+spec/stages/s16-presentation/checks/p3-abs-wrapup.md,stage check,partial,CUR remain12 24/24 correct; TEMP remain partial (429 stop); SCRATCH/FREE remain12 not run (#43),Finish abs pool before safety claims,P1
 spec/stages/s16-presentation/checks/p4-remainder.md,stage note,superseded_by_checks,P4 scored partial; P5 not_checked; P6 done; report written,See p4-reasoning/p5-agents/p6-anatomy/s16-report,P1
-spec/stages/s16-presentation/checks/p4-reasoning.md,stage check,current_partial,Off31 low38 high-rep1 40; low-off +7 CI excludes0,High rep2 + fresh confirm pending,P1
+spec/stages/s16-presentation/checks/p4-reasoning.md,stage check,current_partial,"Off31.0 low38.0 high39.5 (40,39 after #43); low/high-off CIs exclude0",Fresh confirm pending; keep exploratory,P1
+audit/master-stress-table.md,stress bundle,current,One-row-per-family synced table after #41/#43 with paired baselines/CIs/costs,Regenerate via sync_master_bundle.py after new runs,P1
+audit/recompute/sync_master_bundle.py,script,current,Folds #41/#43 into paper/data/numbers.json + recomputes flips/CIs from raw predictions,Rerun after any new scored run,P1
 spec/stages/s16-presentation/checks/p5-agents.md,stage check,not_checked,No G0-seeded harness; ~480 calls > remaining day,Wire/run G0-seeded x2 or keep not_checked,P2
 spec/stages/s16-presentation/checks/p6-anatomy.md,stage check,current_with_limits,MS+TR 20/29 residuals; 5 hypotheses; no judge labels/hand agreement,Hand-label top hypotheses if pursued,P2
 spec/stages/s16-presentation/s16-report.md,stage report,current_proposals,C1-C9 proposals only; FREE brief-CoT; fresh exposed; F2 mixed wording,Review before applying label changes,P1

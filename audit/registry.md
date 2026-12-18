@@ -3,7 +3,7 @@
 Single index over what we have concluded, what is outdated/wrong, what is incomplete, and what to do next. Machine-readable companion files:
 
 - `registry-insights.csv` (34 insight/claim rows)
-- `registry-artifacts.csv` (32 artifact rows)
+- `registry-artifacts.csv` (36 artifact rows)
 
 Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`, `outdated_needs_rerun`, `incomplete_not_run`, `historical_only`, `irreducible_limit` (in CSVs, finer statuses are used).
 
@@ -15,16 +15,15 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 | F2 | TEMP vs CUR | **Mixed/side-by-side**: fresh_v1 +1 noise; fresh_v2 +23; pooled secondary |
 | F3 | Stronger reader | ERN helps mainly M; historical only (ERN gone) |
 | F4 | Extraction cost | X1/X2 read-time lose to TEMP at ~540 extract calls; write-time unproven |
-| C4-low | Reasoning low (NEM) | Rep2 recompute strengthens: mean off 31.0 vs low 38.0 on union61 A75; scored in `audit/p4-rescore.md`, official S16 P4 check still pending |
+| C4-low/high | Reasoning low/high (NEM) | After #43: off 31.0, low 38.0, high 39.5 (reps 40,39) on union61 A75; official `p4-reasoning.md`; fresh confirm still pending, keep exploratory |
 | M1/M2 | Harness/noise | Ledger filtering + ±3/35 operational noise are necessary before citing any number |
 
 ## Do not cite until fixed/rerun
 
 | Item | Why | Fix |
 |---|---|---|
-| S15 B2 gold_fill ceiling | Old packs dropped gold bodies (unpadded ids); builder fixed + packs rebuilt on master c3f84a05 | Rerun CUR/TEMP minimal cells on rebuilt packs before citing |
-| S16 P1 factorial absolute scores | Same builder bug + ~20% token shortfall | Rerun after fix; chrono-reorder arm may be cited as null |
-| S16 P2 dose curve | Dose0 does not reproduce gold-only (31.0 vs 45) | Rerun dose0/2/10 after fix |
+| S15 B2 / S16 P2 pre-fix absolute scores | Old packs dropped gold bodies (unpadded ids); fixed slim dose0/gold_fill/dose10 scored (#41) | Cite fixed slim only; full curve still needs fixed rerun |
+| S16 P1 factorial absolute scores | Same builder bug + ~20% token shortfall | Rerun full factorial on fixed packs if needed; chrono-reorder arm citable as null |
 | A59/A61 accuracy, D-TIME accuracy, fake/proxy `real_calls=0` scores | Invalid/excluded by ledger rules | Keep cost only; never rank accuracy |
 | Old S12/S13 REASON runs as reasoning evidence | Reasoning tokens not logged/verified | Use only S14 R3/R4 verified runs |
 
@@ -41,9 +40,9 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 | Priority | Gap | Cheapest next step | Est. calls |
 |---|---|---|---:|
 | P0 | Builder fix + slim gold_fill/dose rerun | Done on master (#40 fix/rebuild, #41 slim scored); full curve/factorial still pending | slim done; full curve extra |
-| P1 | Score S16 P4 reasoning from existing rep2 runs; high rep2 pending | Done in `p4-reasoning.md` (partial); run high rep2 + fresh confirm if budget allows | high/fresh extra |
-| P1 | Full 23-qid abs pool | Dedicated S/M A72 packs for CUR/TEMP/SCRATCH/FREE | set-dependent |
-| P1 | Length-matched FREE-COT | Target TEMP-like output tokens without listing | ~250 |
+| P1 | Fresh reasoning confirmation | Dev P4 done incl. high rep2 (#43); fresh_v2 CUR reasoning still pending | fresh extra |
+| P1 | Full 23-qid abs pool | Wrap-up partial: CUR remain12 clean, TEMP remain stopped (429); SCRATCH/FREE remain12 not run | set-dependent |
+| P1 | Length-matched FREE-COT | Done (#43): FREECOTLONG 34.0 @159.6 tok_out ≈ TEMP length, does not recover listing gain | done |
 | P1 | Human judge spot-check | Complete Dmitry sheet / prevalence sample | 0 LLM if human |
 | P2 | S4 chunked dense/reranker screen | Retrieval-only recall first | 0 retrieval; reader only if gain |
 | P2 | P5 forced-open agent + P6 anatomy | Score existing plans or mark not checked | ~54 + judge-label calls |
@@ -81,7 +80,7 @@ Rules:
 ## Immediate cleanup queue
 
 1. Builder fix + slim rerun landed on master (`c3f84a05` fix/rebuild, `#41` slim scored); full dose/factorial rerun only if needed (P0).
-2. P4 reasoning scored partial (`p4-reasoning.md`); decide high rep2 + fresh budget (P1).
-3. Finish abs pool + length-matched FREE-COT only if mechanism/safety claims are needed (P1).
+2. P4 reasoning scored incl. high rep2 (`p4-reasoning.md`, #43); fresh confirmation only if budget allows (P1).
+3. Finish abs pool if safety claims needed (P1). Length-matched FREE-COT done (#43, null for length rival).
 4. Findings ledger + results inventory regenerated in cleanup; regenerate again after S16 closes (P2). Repo-report addendum added (`analysis/repo-report-addendum.md`).
 5. Human judge spot-check if judge validity becomes load-bearing (P1/P2).

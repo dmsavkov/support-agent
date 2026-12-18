@@ -14,7 +14,7 @@ insights = [
  ('C1','audit/paper-core','Reading not finding (universal)','weakened_for_M','S wrong ALL high; M wrong PARTIAL/ABSENT ~half','builder bug; session-vs-turn construct','Split S vs M in all wording','P0'),
  ('C2','audit/paper-core','Gold-only oracle overstates headroom','holds_with_caveat_slim_rerun_done','Type share 77/82%; fixed slim gold_fill41.0/dose10 40.5 vs gold45 and vs A72 35','full dose curve + TEMP gold_fill pending','Cite fixed slim only; do not revive pre-fix ceilings','P0'),
  ('C3','audit/paper-core','TEMP/scratchpad small consistent gain','holds_with_caveat','Pooled +24 CI[+14,+35]; per-cell noise; S16 listing>brief-CoT directional','length confound; abs safety; forking paths','Fresh mechanism/abs run if claiming mechanism','P1'),
- ('C4','audit/paper-core','Reasoning helps and overlaps TEMP','holds_with_caveat_strengthened_low','Official p4-reasoning.md: off31.0 low38.0 high-rep1 40; low-off +7 CI excludes0','high rep2 + fresh confirm deferred','Do not upgrade high/fresh yet','P1'),
+ ('C4','audit/paper-core','Reasoning helps and overlaps TEMP','holds_with_caveat_strengthened_low','Official p4-reasoning.md after #43: off31.0 low38.0 high39.5 (reps40,39); low-off/high-off CIs exclude0; high-low +3/0 noise','fresh confirm deferred','Do not upgrade to confirmed until fresh_v2 CUR reasoning runs','P1'),
  ('C5','audit/paper-core','Stronger reader helps less than expected','current_with_caveat','ERN M +5/+6, S +2, gold-only +3','ERN gone','Historical wording only','P2'),
  ('C6','audit/paper-core','Write-time extraction does not pay back','mis_scoped','X1/X2 are read-time dev extracts; A59/A61 invalid accuracy','W1/X3-X7 not run','Retitle to tested read-time variants','P1'),
  ('C7','audit/paper-core','Agents fail at navigation not reading','invalidated_as_stated','Recomputed: 26/44 failures opened gold and still wrong','harness bucket label wrong','Use mixed-failure wording; forced-open test if pursued','P1'),
@@ -24,9 +24,9 @@ insights = [
  ('S16-C2','s16 docs','Gold-only gain is structure leak','slim_rerun_done_with_caveat','Fixed slim: gold_fill41.0 dose10 40.5 vs gold-only45 (within ~5) and vs A72 35 (+6/+5.5 borderline)','full dose curve + TEMP gold_fill still pending','Cite fixed slim only; do not revive pre-fix ceilings','P0'),
  ('S16-C3','s16 docs','Order/position changes accuracy','not_supported_chrono_only','Chrono reorder null; factorial contrasts noise','factorial packs buggy/token-short','Cite chrono arm only; rerun factorial if needed','P1'),
  ('S16-C4','s16 docs','Distraction gradual fade','slim_rerun_done_full_curve_pending','Fixed dose0->dose10 drop -3.5 CI[-8,1] within noise; full fixed curve (2/5/20+hard) deferred','pre-fix curve invalid; slim endpoints only','Run full fixed dose curve if fade claim needed','P0'),
- ('S16-C5','s16 docs','Scratchpad listing is active ingredient','current_with_caveat_S_only','Fresh S SCRATCH-FREE +5 CI[1,9]; M +3 CI[-1,7]; union +4.5','brief-CoT length miss; abs risk','Length-matched CoT + full abs pool','P1'),
- ('S16-C6','s16 docs','TEMP gains explained by more text/CoT','not_supported_brief_only','FREE-COT below CUR/TEMP but only45.9 tok_out vs TEMP159.9','length target missed','Length-matched CoT if mechanism matters','P1'),
- ('S16-C7','s16 docs','Reasoning replicated/confirmed lever','scored_partial','Off31.0 low38.0 high-rep1 40 in p4-reasoning.md; low-off CI excludes0','high rep2 + fresh confirm deferred','Score/write final P4; run high rep2 + fresh if budget','P1'),
+ ('S16-C5','s16 docs','Scratchpad listing is active ingredient','current_with_caveat_S_only','Fresh S SCRATCH-FREE +5 CI[1,9]; M +3 CI[-1,7]; union +4.5; #43 FREECOTLONG length-matched 34.0 does not recover listing 36.5','abs risk; full abs pool partial','Finish full abs pool if safety claimed','P1'),
+ ('S16-C6','s16 docs','TEMP gains explained by more text/CoT','not_supported_length_matched','FREECOTLONG tok_out159.6~TEMP159.9 scores34.0 vs CUR35.0/TEMP36.5 (#43 p3-freecot-long)','all deltas inside noise floor','Cite length-matched null; length alone insufficient','P1'),
+ ('S16-C7','s16 docs','Reasoning replicated/confirmed lever','replicated_dev_partial','Off31.0 low38.0 high39.5 (reps40,39) in p4-reasoning.md after #43; high-off CI excludes0','fresh_v2 confirm deferred','Fresh CUR reasoning confirm if budget; keep exploratory until then','P1'),
  ('S16-C8','s16 docs','Agents fail mainly navigation','not_checked','p5-agents.md: no G0-seeded harness; ~480 calls > remaining day; P0 relabel mixed','stage incomplete','Wire/run G0-seeded x2 (~480) or keep not_checked','P2'),
  ('S16-C9','s16 docs','Failure anatomy typed hypotheses','done_with_limits','p6-anatomy: MS+TR 20/29 residuals; 5 hypotheses; no judge labels/hand agreement','descriptive only; fresh residuals not pooled','Hand-label top hypotheses if pursued','P2'),
  ('M1','methodological','Harness bugs change conclusions','current','383 excluded,49 invalid after ledger regen (910 runs); builder bug; label bugs','ongoing','Keep findings-ledger + minimal gates','P1'),
@@ -63,10 +63,14 @@ artifacts = [
  ('spec/stages/s16-presentation/checks/p1-presentation.md','stage check','partially_invalidated','Chrono arm valid null; factorial cells token-short + buggy packs (INVALID banner on master)','Cite chrono only; rerun factorial if needed','P0'),
  ('spec/stages/s16-presentation/checks/p2-dose.md','stage check','invalidated_control_fixed_slim_separate','Pre-fix dose curve invalid; fixed slim scored separately in p2-controls-fixed.md','Cite fixed slim only; full curve pending','P0'),
  ('spec/stages/s16-presentation/checks/p2-controls-fixed.md','stage check','current_slim','Dose0 44.0 vs gold45 gate PASS; gold_fill41.0 dose10 40.5','Cite fixed slim cells only','P0'),
- ('spec/stages/s16-presentation/checks/p3-freecot.md','stage check','current_with_caveat','Brief CoT only; length target missed','Length-match if mechanism claimed','P1'),
- ('spec/stages/s16-presentation/checks/p3-abs.md','stage check','fragile','Pooled-11 reuse; SCRATCH unsafe by rule','Run full 23 abs pool','P1'),
+ ('spec/stages/s16-presentation/checks/p3-freecot.md','stage check','current_with_caveat','Brief CoT only; length target missed','Superseded for length question by p3-freecot-long','P1'),
+ ('spec/stages/s16-presentation/checks/p3-freecot-long.md','stage check','current','FREECOTLONG 34.0 tok_out159.6~TEMP159.9; vs CUR -1.0 vs TEMP -2.5 (#43)','Cite as length-matched null for C6','P1'),
+ ('spec/stages/s16-presentation/checks/p3-abs.md','stage check','fragile','Pooled-11 reuse; SCRATCH unsafe by rule','See p3-abs-wrapup for partial remain12','P1'),
+ ('spec/stages/s16-presentation/checks/p3-abs-wrapup.md','stage check','partial','CUR remain12 24/24 correct; TEMP remain partial (429 stop); SCRATCH/FREE remain12 not run (#43)','Finish abs pool before safety claims','P1'),
  ('spec/stages/s16-presentation/checks/p4-remainder.md','stage note','superseded_by_checks','P4 scored partial; P5 not_checked; P6 done; report written','See p4-reasoning/p5-agents/p6-anatomy/s16-report','P1'),
- ('spec/stages/s16-presentation/checks/p4-reasoning.md','stage check','current_partial','Off31 low38 high-rep1 40; low-off +7 CI excludes0','High rep2 + fresh confirm pending','P1'),
+ ('spec/stages/s16-presentation/checks/p4-reasoning.md','stage check','current_partial','Off31.0 low38.0 high39.5 (40,39 after #43); low/high-off CIs exclude0','Fresh confirm pending; keep exploratory','P1'),
+ ('audit/master-stress-table.md','stress bundle','current','One-row-per-family synced table after #41/#43 with paired baselines/CIs/costs','Regenerate via sync_master_bundle.py after new runs','P1'),
+ ('audit/recompute/sync_master_bundle.py','script','current','Folds #41/#43 into paper/data/numbers.json + recomputes flips/CIs from raw predictions','Rerun after any new scored run','P1'),
  ('spec/stages/s16-presentation/checks/p5-agents.md','stage check','not_checked','No G0-seeded harness; ~480 calls > remaining day','Wire/run G0-seeded x2 or keep not_checked','P2'),
  ('spec/stages/s16-presentation/checks/p6-anatomy.md','stage check','current_with_limits','MS+TR 20/29 residuals; 5 hypotheses; no judge labels/hand agreement','Hand-label top hypotheses if pursued','P2'),
  ('spec/stages/s16-presentation/s16-report.md','stage report','current_proposals','C1-C9 proposals only; FREE brief-CoT; fresh exposed; F2 mixed wording','Review before applying label changes','P1'),
@@ -100,16 +104,15 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 | F2 | TEMP vs CUR | **Mixed/side-by-side**: fresh_v1 +1 noise; fresh_v2 +23; pooled secondary |
 | F3 | Stronger reader | ERN helps mainly M; historical only (ERN gone) |
 | F4 | Extraction cost | X1/X2 read-time lose to TEMP at ~540 extract calls; write-time unproven |
-| C4-low | Reasoning low (NEM) | Rep2 recompute strengthens: mean off 31.0 vs low 38.0 on union61 A75; scored in `audit/p4-rescore.md`, official S16 P4 check still pending |
+| C4-low/high | Reasoning low/high (NEM) | After #43: off 31.0, low 38.0, high 39.5 (reps 40,39) on union61 A75; official `p4-reasoning.md`; fresh confirm still pending, keep exploratory |
 | M1/M2 | Harness/noise | Ledger filtering + ±3/35 operational noise are necessary before citing any number |
 
 ## Do not cite until fixed/rerun
 
 | Item | Why | Fix |
 |---|---|---|
-| S15 B2 gold_fill ceiling | Old packs dropped gold bodies (unpadded ids); builder fixed + packs rebuilt on master c3f84a05 | Rerun CUR/TEMP minimal cells on rebuilt packs before citing |
-| S16 P1 factorial absolute scores | Same builder bug + ~20% token shortfall | Rerun after fix; chrono-reorder arm may be cited as null |
-| S16 P2 dose curve | Dose0 does not reproduce gold-only (31.0 vs 45) | Rerun dose0/2/10 after fix |
+| S15 B2 / S16 P2 pre-fix absolute scores | Old packs dropped gold bodies (unpadded ids); fixed slim dose0/gold_fill/dose10 scored (#41) | Cite fixed slim only; full curve still needs fixed rerun |
+| S16 P1 factorial absolute scores | Same builder bug + ~20% token shortfall | Rerun full factorial on fixed packs if needed; chrono-reorder arm citable as null |
 | A59/A61 accuracy, D-TIME accuracy, fake/proxy `real_calls=0` scores | Invalid/excluded by ledger rules | Keep cost only; never rank accuracy |
 | Old S12/S13 REASON runs as reasoning evidence | Reasoning tokens not logged/verified | Use only S14 R3/R4 verified runs |
 
@@ -126,9 +129,9 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 | Priority | Gap | Cheapest next step | Est. calls |
 |---|---|---|---:|
 | P0 | Builder fix + slim gold_fill/dose rerun | Done on master (#40 fix/rebuild, #41 slim scored); full curve/factorial still pending | slim done; full curve extra |
-| P1 | Score S16 P4 reasoning from existing rep2 runs; high rep2 pending | Done in `p4-reasoning.md` (partial); run high rep2 + fresh confirm if budget allows | high/fresh extra |
-| P1 | Full 23-qid abs pool | Dedicated S/M A72 packs for CUR/TEMP/SCRATCH/FREE | set-dependent |
-| P1 | Length-matched FREE-COT | Target TEMP-like output tokens without listing | ~250 |
+| P1 | Fresh reasoning confirmation | Dev P4 done incl. high rep2 (#43); fresh_v2 CUR reasoning still pending | fresh extra |
+| P1 | Full 23-qid abs pool | Wrap-up partial: CUR remain12 clean, TEMP remain stopped (429); SCRATCH/FREE remain12 not run | set-dependent |
+| P1 | Length-matched FREE-COT | Done (#43): FREECOTLONG 34.0 @159.6 tok_out ≈ TEMP length, does not recover listing gain | done |
 | P1 | Human judge spot-check | Complete Dmitry sheet / prevalence sample | 0 LLM if human |
 | P2 | S4 chunked dense/reranker screen | Retrieval-only recall first | 0 retrieval; reader only if gain |
 | P2 | P5 forced-open agent + P6 anatomy | Score existing plans or mark not checked | ~54 + judge-label calls |
@@ -166,8 +169,8 @@ Rules:
 ## Immediate cleanup queue
 
 1. Builder fix + slim rerun landed on master (`c3f84a05` fix/rebuild, `#41` slim scored); full dose/factorial rerun only if needed (P0).
-2. P4 reasoning scored partial (`p4-reasoning.md`); decide high rep2 + fresh budget (P1).
-3. Finish abs pool + length-matched FREE-COT only if mechanism/safety claims are needed (P1).
+2. P4 reasoning scored incl. high rep2 (`p4-reasoning.md`, #43); fresh confirmation only if budget allows (P1).
+3. Finish abs pool if safety claims needed (P1). Length-matched FREE-COT done (#43, null for length rival).
 4. Findings ledger + results inventory regenerated in cleanup; regenerate again after S16 closes (P2). Repo-report addendum added (`analysis/repo-report-addendum.md`).
 5. Human judge spot-check if judge validity becomes load-bearing (P1/P2).
 '''
