@@ -21,6 +21,9 @@
 ```powershell
 python -c "import json,glob; p=sorted(glob.glob('results/lme/S14-NEM-CURr4low*/**/predictions.jsonl',recursive=True))[-1]; rows=[json.loads(l) for l in open(p,encoding='utf-8') if l.strip()]; print(p, 'correct', sum(str(r.get('correct')).lower()=='true' for r in rows), '/', len(rows))"
 python audit/recompute/sync_master_bundle.py   # regenerate headline flips/CIs from raw predictions
+python -c "import json; d=json.load(open('spec/stages/s14-closeout/findings-ledger.json')); print(d['summary'])"  # 910-run validity totals
+python -c "import csv; rows=list(csv.DictReader(open('audit/registry-insights.csv'))); [print(r['id'], r['status']) for r in rows]"  # every claim status at a glance
+python -c "import json; d=json.load(open('paper/data/numbers.json')); print(sorted(d['cells'].keys()))"  # all number cells + _superseded flags
 python audit/recompute/abstention_reconcile.py # abstention counts under the single definition
 ```
 
@@ -50,7 +53,7 @@ Status vocabulary: **Tested** (scored, promotable with caveats) · **Blocked-by-
 | Read-time extraction X1 / X2 | Tested | — | 19/30 (Δ−4), 20/30 (Δ−3 at floor); ~540 extract calls | X2 *metrics file* stale (n=8) — use notes/attempts |
 | Extraction X3–X7 / compose fixes | Never-Run | Deferred after X1/X2 cost result | None | Registry: "W1/X3-X7 not run" |
 | Write-time A59 / A61 (+pre) | Invalidated | Free-reader structured-output collapse: A59-pre 26 parse fails, 17 truncations | Cost only (84/64 calls); accuracy withheld | Format failure ≠ concept refuted |
-| Write-time screening variants (A13–A26 era) | Proxy-Only | S01–S10 screening; no canonical scored rows carried forward | Not found as scored canonical runs | Do not quote accuracy |
+| Write-time screening variants (A13–A26 era, s02 G1–G9 gates) | Proxy-Only | Screening era: per-session CRUD store with `#fN` fact ids + truncation gate (fixed canary 2026-10-30, n=1); debts recorded (A20≡A15 dup, A21 reflect, A18/A19 dense ranking) | Canary/debug8 only; no canonical accuracy carried forward | Do not quote accuracy; eras incomparable post-S12 |
 | Write-time W1 (structured writer) | Never-Run | Deferred; needs structured-output-capable writer | None | The honest write-time test |
 | Tool agents G0 (basic) / G3 (extended) | Tested | — | 7/30, 9/30; 26/44 failures opened gold | Harness bucket `evidence_not_opened` mislabels — never trust it |
 | Forced-open-gold agent test (G0-seeded) | Never-Run | No seeded harness (~480 calls est.) | None | Would split navigation vs reading in agents |
@@ -69,6 +72,29 @@ Status vocabulary: **Tested** (scored, promotable with caveats) · **Blocked-by-
 | Human judge spot-check | Never-Run (open) | Flip sheet prepared, human labelling incomplete | Blind agreement 48/50 (agent rater) | Judge-critical claims carry this caveat |
 | Full 23-question abstention pool | Partially run | Provider quota (429) stopped TEMP remain12; SCRATCH remain12 never started | CUR remain12 clean; see reconciliation | Safety NOT cleared until finished |
 
+| TEMP + reasoning-low combination | Tested | — | Fresh deltas vs TEMP-only +0.5 (S) / +3.5 (M72) / +2.5 (M75), all noise-sized | Overlap ≠ same mechanism |
+| Hard fillers (ranked/hard distractor packs) | Blocked-by-Bug | Pre-fix builder dropped 31 gold + 33 filler bodies (registry B2); slim fixed reruns used random fillers only | None valid | Hard-vs-random claim needs fixed rerun |
+| Historical query fallback (DECOMP/MULTI) | Invalidated (component) | Exact-match fallback 0%; D-TIME accuracy invalid; early logs partially missing | Fallback rates only | Scope negatives to recoverable logs (registry Q1) |
+| Judge batch-vs-single + rerun stability (s06/s13) | Tested (audit) | — | Batch-vs-single agreement checks + fresh_v1 rerun stability in `analysis/judge_validity/` | Aggregates kept; item files removed in cleanup |
+| Judge V11 blind check | Tested (audit) | Human spot-check still open | 48/50 vs agent rater; disagree 4% (Phase-0 V11) | Agent rater ≠ human validation |
+| Reader config (temp 0, 1200-token cap) | Tested (setting) | — | All S14 cells unless stated | Reasoning arms cap reasoning tokens separately |
+| Subset: hard30 (failure-selected) | Proxy-Only | Selected on NEM failures ⇒ selection bias; judge-rule era effects | Diagnostic oracle numbers only (ERN 20/30, NEM 19/30 hard30-oracle) | Never compare to random-set scores |
+| Subsets: pool120 / val40 / debug8 / smoke slices | Proxy-Only | Screening-era sizes eras/rules mixed | Diagnostics in ledger only | debug8 = sanity only |
+| Subset: dev_x30 (extraction/agents n=30) | Tested (subset) | Subset of union61; results don't transfer to 61 automatically | X1/X2, G0/G3 scores | State n=30 explicitly |
+| Type-mix representativeness (TVD) | Tested (audit) | Thin preference/assistant/_abs cells in all sets | TVD: pilot .038, confirm .026, union .075 vs 500-q reference | Report reweighted beside raw if claiming population |
+| Fresh-set exposure | Tested (audit) | Leak overlaps 0, but 66 fresh-touching sessions accumulated post-freeze | Exposure count in s16 p0 checks | Say "clean-but-exposed", never "pristine" |
+| Replicate calibration | Tested (audit) | — | Same-setup rep diffs 0–3/35 on selected pairs | Basis of the noise floors; reps ≠ new samples |
+
+### S01–S10 stage map (screening era — diagnostics kept, accuracy not revived)
+
+| Stage | What it was | Concrete residue kept in canonical pack |
+|---|---|---|
+| s02 gates G1–G9 | Canary loops for retrieval/write-time mechanisms (CRUD store, `#fN` ids, truncation gate) | "TRUSTWORTHY WITH CAVEATS on debug8/S (attribution, not ranking)"; debts: A20≡A15, A18/A19 dense ranking |
+| s04–s06 advanced/performance | Architecture breadth + batching/judge performance | Batch-vs-single judge checks (aggregates kept) |
+| s07 legal retrieval | LegalBench-RAG screening stack (D6-short/route, B1-2000; E4-hyde +4.50 EN confirm, F2-iter flat) | Proxy-only for this paper; **H1 val80 still open** |
+| s08–s10 minor/issues/error-analysis | Run hygiene, error taxonomy | Error-bucket taxonomy reused in S13 |
+| Phase-0 V1–V12 inventory (2026-12-11) | Zero-call audit of old claims | V6 truncation share 93.7% (S); V5 DECOMP fallback 0%; V11 disagree 4%; INVALID catalog in closeout |
+
 ## Part 3 — Claim-by-claim control ledger (Data / + / − / Missing)
 
 **C1/F1 — Reading, not finding (universal).** Data: final-exam short CUR failures 10/14 ALL-gold (non-abs 9/13); long ~10/20 ALL. +: short-history majority survives traps-excluded recount. −: long histories mixed (~half missing gold); S16 factorial support invalid pre-fix. Missing: full fixed factorial/dose rerun. → *Split S vs M always.*
@@ -81,6 +107,22 @@ Status vocabulary: **Tested** (scored, promotable with caveats) · **Blocked-by-
 **C8 — Query rewriting doesn't move recall.** Data: screens flat; Q3 reader ERN Δ0 / NEM Δ+2 (noise); DECOMP no-op 7/61. +: end-to-end reader checks done. −: Q2/Q6/Q8 never run; early logs partially missing. Missing: those variants. → *Scoped negative.*
 **C9 — Accuracy loss on long histories (degradation curve).** Data: none controlled. +: —. −: S/M comparisons confounded (length, pack, reader). Missing: factorial design. → *Not claimed. Do not state.*
 **M-validity (method).** 910 frozen + 14 supplement runs; only 390 VALID. Judge blind 48/50, human check open. Fresh_v2 leak-clean but exposed (66 sessions). → *Every number needs validity class + pack/prompt/judge provenance.*
+
+
+**S16 numbering crosswalk (stage-internal C* ≠ audit C* — always prefix):** S16-C1 recall-not-lever → slim rerun done, full factorial pending. S16-C2 structure-leak → = audit C2. S16-C3 order-changes-accuracy → not supported (chrono only). S16-C4 gradual fade → slim endpoints only (−3.5, CI [−8,+1] noise). S16-C5 scratchpad-active-ingredient → S-only (fresh S SCRATCH−FREE +5 CI[+1,+9]; M +3 CI[−1,+7]). S16-C6 length-explains-TEMP → not supported (length-matched). S16-C7 reasoning-replicated → dev-replicated, fresh pending (= audit C4). S16-C8 agents-navigation → not_checked (no G0-seeded harness). S16-C9 anatomy → done_with_limits: multi-session + temporal = 20/29 both-wrong residuals, 5 typed hypotheses, **no judge labels / hand agreement** — hypothesis-generating only.
+**Costs cheat-sheet (scope-bound, attach to any claim):** pack tokens_in medians 27,789 (10-pack) → 55,914 (2×) → 111,140 (4×); gold-only 9,301 vs method 28,520 (not token-matched); TEMP tok_out ~147–177 vs CUR ~23–33 (~5×); reasoning ~557 (low) / ~854 (high) tokens/q; extraction ~535–541 usable calls/30q (raw logs 533 by role filter — state which count you quote); agents = tool+answer steps/q (judge excluded in Fig.3 scope); write-time costs kept (A59-pre 84, A61-pre 64 calls) with accuracy withheld.
+**M1 Harness bugs change conclusions.** Data: 383 excluded + 49 invalid of 910; builder bug; agent-bucket mislabel. +: ledger + minimal gates now mandatory. −: bugs found post-hoc by audit, not by stage gates. Missing: nothing — process fix adopted (G0–G6 in orchestrations).
+**M2 Replicate noise is large.** Data: identical-setup rep diffs 0–3/35. +: floors calibrated empirically. −: reps correlated (same questions/models). Missing: true independent replication (needs new questions).
+**M3 No contamination (scoped).** Data: B1 no-context NEM 0/52 non-abs. +: benchmark not answerable from question alone. −: ERN/judge/selection leakage untested. Missing: ERN no-context control.
+**M4 Sets ≈ natural type mix.** Data: TVD pilot .038 / confirm .026 / union .075. +: confirmation close to 500-q reference. −: thin preference/assistant/_abs cells; thresholds cross easily. Missing: reweighted headline (report beside raw if used).
+**M5 Judge reliable (bounded).** Data: V11 48/50 vs agent rater; batch-vs-single + rerun-stability audits. +: answer-only judging limits style bias surface. −: no completed human spot-check; differential (listing-style) bias unaudited. Missing: human flip labelling (sheet prepared).
+**M6 "Fresh = clean" wording.** Data: leak overlaps 0; 66 fresh-touching sessions exposed. +: no gold leakage found. −: reuse accumulates tuning exposure. Missing: a truly new confirmation draw for any future headline.
+**B1/B2 Builders.** B1 padding bug: old packs 30–31 empty bodies invalid; builder fixed (`c3f84a05`), slim controls scored. B2 hard fillers: 31 gold-empty + 33 filler-empty pre-fix; fixed builder exists, hard cells **never rerun** — any hard-vs-random sentence is currently unsupported.
+**T1 Truncation.** 93.7%/93.4% units >512 (A72/A75); gold offset unmeasured; S4 chunked screen never run. Dense claims blocked until then.
+**Q1 Historical query fallback.** DECOMP/MULTI exact fallback 0% (Phase-0 V5), DECOMP no-op 7/61, D-TIME invalid. Early decomposition logs partially missing — scope negatives to recoverable logs.
+**A1 Agent bucket label.** `evidence_not_opened` invalidated: opened-gold failures G0 13/23, G3 13/21 (within-failure splits in Part 3 C7). Recompute from steps always.
+**X1 Stale X2 artifact.** `extract-metrics.json` says n=8 / ~140 calls vs notes-based 535 usable calls; resume/chunk artifact. Use notes.jsonl/attempts; never quote the stale metrics file.
+**F1–F4 (S14 closeout labels).** F1 reading-bottleneck = C1 ∧ caveat. F2 "prompt fixes don't survive" = **superseded label** → mixed side-by-side (pilot +1, confirm +23 pooled secondary). F3 stronger-reader = C5 historical. F4 extraction/write-time = C6 (read-time tested, write-time unproven). When citing F-labels, cite the C-row wording instead.
 
 ## Part 4 — Graveyard & landmines (never forget)
 
@@ -98,3 +140,9 @@ Status vocabulary: **Tested** (scored, promotable with caveats) · **Blocked-by-
 12. **F2 label instability** — "refuted" → "mixed/side-by-side" official wording; pooled +23 is secondary. Quoting either alone misleads.
 13. **Judge limits** — LLM judge, answer-only; blind 48/50 vs agent rater; human spot-check unfinished. A listing-style judge bias would inflate C3.
 14. **Replicate illusion** — replicates measure reader randomness, not new samples; ≤3/35 and ≤5/61 floors bind every claim, pooled or not.
+15. **Hard-filler empties (B2)** — pre-fix hard packs lost 31 gold + 33 filler bodies; no valid hard-vs-random comparison exists in HEAD history.
+16. **Selection-biased subsets** — hard30 was selected on NEM failures (oracle numbers on it are diagnostic only); debug8/smoke slices are sanity checks, never evidence.
+17. **Thin cells everywhere** — preference/assistant/_abs slices are raw k/n only; percentages on them mislead. `dev_x30` (n=30) results don't transfer to n=61 automatically.
+18. **Judge artefacts** — X2 stale metrics file (n=8), batch-vs-single variation, and the unfinished human flip labelling: quote judge numbers with the 48/50-agent-rater bound attached.
+19. **Cross-era incomparability** — S12 abstention rule, S13 TEMP-default reversal (fragile, one contested qid), F2 label flip (refuted→mixed): any number needs its era/rule named.
+20. **Cost-scope traps** — extraction counts exclude compose+judge (state scope); agent Fig.3 steps exclude judge; gold-only packs are token-*unmatched* (9,301 vs 28,520); ERN-era costs are historical (route gone).
