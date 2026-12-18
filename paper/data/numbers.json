@@ -1,6 +1,6 @@
 {
  "meta": {
-  "git_commit": "c02f92032a0be8dc160717f78c77d2dac4b74a9b",
+  "git_commit": "a58643cb1e0db8a7fb49c075177c1f9b2a4d01cc",
   "ledger": {
    "n_runs": 910,
    "by_validity": {
@@ -77,7 +77,11 @@
    "reader_max_tokens_base": 1200,
    "judge_max_tokens_base": 200,
    "source": "configs/base.yaml"
-  }
+  },
+  "synced_from": [
+   "bf09149d (#41 slim fixed controls)",
+   "a58643cb (#43 r4high rep2 + FREECOTLONG + abs remain12)"
+  ]
  },
  "cells": {
   "F1_decomposition": {
@@ -1133,18 +1137,501 @@
     "losses": 4,
     "n": 30
    }
+  },
+  "fixed_pack_controls": {
+   "source": "spec/stages/s16-presentation/checks/p2-controls-fixed.json",
+   "cells": {
+    "phase": "controls_fixed",
+    "gold_only": {
+     "correct": [
+      45
+     ],
+     "mean": 45,
+     "metas": [
+      {
+       "run_id": "S14-NEM-CURgold__union61_A75_gold__rep1",
+       "n": 61,
+       "n_correct": 45,
+       "mean_tokens_in": 9300.8
+      }
+     ]
+    },
+    "gold_fill_fixed": {
+     "correct": [
+      40,
+      42
+     ],
+     "mean": 41.0,
+     "metas": [
+      {
+       "run_id": "S14-NEM-CURpfixgf__union61_A72_gold_fill__rep1",
+       "n": 61,
+       "n_correct": 40,
+       "mean_tokens_in": 13398.3
+      },
+      {
+       "run_id": "S14-NEM-CURpfixgf__union61_A72_gold_fill__rep2",
+       "n": 61,
+       "n_correct": 42,
+       "mean_tokens_in": 13398.3
+      }
+     ]
+    },
+    "dose0_fixed": {
+     "correct": [
+      44,
+      44
+     ],
+     "mean": 44.0,
+     "metas": [
+      {
+       "run_id": "S14-NEM-CURpfixd0__union61_dose0_random__rep1",
+       "n": 61,
+       "n_correct": 44,
+       "mean_tokens_in": 7417.7
+      },
+      {
+       "run_id": "S14-NEM-CURpfixd0__union61_dose0_random__rep2",
+       "n": 61,
+       "n_correct": 44,
+       "mean_tokens_in": 7417.7
+      }
+     ]
+    },
+    "dose10_fixed": {
+     "correct": [
+      40,
+      41
+     ],
+     "mean": 40.5,
+     "metas": [
+      {
+       "run_id": "S14-NEM-CURpfixd10__union61_dose10_random__rep1",
+       "n": 61,
+       "n_correct": 40,
+       "mean_tokens_in": 26299.6
+      },
+      {
+       "run_id": "S14-NEM-CURpfixd10__union61_dose10_random__rep2",
+       "n": 61,
+       "n_correct": 41,
+       "mean_tokens_in": 26299.6
+      }
+     ]
+    },
+    "dose0_buggy": {
+     "correct": [
+      31,
+      31
+     ],
+     "mean": 31.0,
+     "metas": [
+      {
+       "run_id": "S14-NEM-CURp2__union61_dose0_random__rep1",
+       "n": 61,
+       "n_correct": 31,
+       "mean_tokens_in": 5826.3
+      },
+      {
+       "run_id": "S14-NEM-CURp2__union61_dose0_random__rep2",
+       "n": 61,
+       "n_correct": 31,
+       "mean_tokens_in": 5826.3
+      }
+     ]
+    },
+    "deltas": {
+     "gold_fill_minus_gold": {
+      "n": 61,
+      "delta_rows": -4.0,
+      "ci90": [
+       -8.5,
+       0.5
+      ],
+      "ci_excludes_0": false,
+      "within_noise": true
+     },
+     "dose0_minus_gold": {
+      "n": 61,
+      "delta_rows": -1.0,
+      "ci90": [
+       -5.0,
+       3.0
+      ],
+      "ci_excludes_0": false,
+      "within_noise": true
+     },
+     "dose10_minus_gold": {
+      "n": 61,
+      "delta_rows": -4.5,
+      "ci90": [
+       -10.0,
+       0.5
+      ],
+      "ci_excludes_0": false,
+      "within_noise": true
+     },
+     "dose10_minus_dose0": {
+      "n": 61,
+      "delta_rows": -3.5,
+      "ci90": [
+       -8.0,
+       1.0
+      ],
+      "ci_excludes_0": false,
+      "within_noise": true
+     }
+    },
+    "dose0_approx_gold_gate": true,
+    "claims_note": "Cite C1/C2/dose absolute ceilings only if dose0_approx_gold_gate is true"
+   },
+   "deltas_vs_goldonly": {},
+   "gate": "dose0 vs gold-only PASS (|delta|<=5)"
+  },
+  "fixed_pack_pairs_rep1": {
+   "dose0_fixed_vs_goldonly": {
+    "boot": {
+     "delta_rows": -1,
+     "wins": 2,
+     "losses": 3,
+     "n": 61,
+     "ci90": [
+      -5,
+      3
+     ]
+    },
+    "tok_out_treat": 29.557377049180328,
+    "tok_in_treat": 7417.688524590164
+   },
+   "goldfill_fixed_vs_goldonly": {
+    "boot": {
+     "delta_rows": -5,
+     "wins": 2,
+     "losses": 7,
+     "n": 61,
+     "ci90": [
+      -10,
+      0
+     ]
+    },
+    "tok_out_treat": 23.983606557377048,
+    "tok_in_treat": 13398.262295081968
+   },
+   "dose10_fixed_vs_goldonly": {
+    "boot": {
+     "delta_rows": -5,
+     "wins": 3,
+     "losses": 8,
+     "n": 61,
+     "ci90": [
+      -10,
+      0
+     ]
+    },
+    "tok_out_treat": 23.42622950819672,
+    "tok_in_treat": 26299.573770491803
+   },
+   "goldfill_fixed_vs_A72": {
+    "boot": {
+     "delta_rows": 5,
+     "wins": 8,
+     "losses": 3,
+     "n": 61,
+     "ci90": [
+      0,
+      10
+     ]
+    },
+    "tok_out_treat": 23.983606557377048,
+    "tok_in_treat": 13398.262295081968
+   },
+   "dose10_fixed_vs_dose0_fixed": {
+    "boot": {
+     "delta_rows": -4,
+     "wins": 2,
+     "losses": 6,
+     "n": 61,
+     "ci90": [
+      -9,
+      0
+     ]
+    },
+    "tok_out_treat": 23.42622950819672,
+    "tok_in_treat": 26299.573770491803
+   }
+  },
+  "reasoning_p4_official": {
+   "phase": 4,
+   "set": "union61_A75",
+   "arms": {
+    "off": {
+     "run_ids": [
+      "S14-NEM-CUR__union61_A75__rep1",
+      "S14-NEM-CUR__union61_A75__rep2"
+     ],
+     "correct": [
+      32,
+      30
+     ],
+     "mean_correct": 31.0,
+     "mean_reasoning_tokens": 0.0,
+     "metas": [
+      {
+       "run_id": "S14-NEM-CUR__union61_A75__rep1",
+       "n_correct": 32,
+       "mean_reasoning_tokens": 0.0,
+       "mean_tokens_out": 36.0
+      },
+      {
+       "run_id": "S14-NEM-CUR__union61_A75__rep2",
+       "n_correct": 30,
+       "mean_reasoning_tokens": 0.0,
+       "mean_tokens_out": 33.9
+      }
+     ]
+    },
+    "low": {
+     "run_ids": [
+      "S14-NEM-CURr4low__union61_A75_r4low__rep1",
+      "S14-NEM-CURr4low__union61_A75_r4low__rep2"
+     ],
+     "correct": [
+      37,
+      39
+     ],
+     "mean_correct": 38.0,
+     "mean_reasoning_tokens": 556.9,
+     "metas": [
+      {
+       "run_id": "S14-NEM-CURr4low__union61_A75_r4low__rep1",
+       "n_correct": 37,
+       "mean_reasoning_tokens": 566.6,
+       "mean_tokens_out": 605.1
+      },
+      {
+       "run_id": "S14-NEM-CURr4low__union61_A75_r4low__rep2",
+       "n_correct": 39,
+       "mean_reasoning_tokens": 547.2,
+       "mean_tokens_out": 583.7
+      }
+     ]
+    },
+    "high": {
+     "run_ids": [
+      "S14-NEM-CURr4high__union61_A75_r4high__rep1",
+      "S14-NEM-CURr4high__union61_A75_r4high__rep2"
+     ],
+     "correct": [
+      40,
+      39
+     ],
+     "mean_correct": 39.5,
+     "mean_reasoning_tokens": 854.4,
+     "metas": [
+      {
+       "run_id": "S14-NEM-CURr4high__union61_A75_r4high__rep1",
+       "n_correct": 40,
+       "mean_reasoning_tokens": 855.5,
+       "mean_tokens_out": 887.9
+      },
+      {
+       "run_id": "S14-NEM-CURr4high__union61_A75_r4high__rep2",
+       "n_correct": 39,
+       "mean_reasoning_tokens": 853.2,
+       "mean_tokens_out": 885.6
+      }
+     ]
+    }
+   },
+   "deltas": {
+    "high_minus_off": {
+     "n": 61,
+     "delta_rows": 8.5,
+     "ci90": [
+      3.5,
+      13.5
+     ],
+     "ci_excludes_0": true,
+     "abs_gt_noise": true
+    },
+    "low_minus_off": {
+     "n": 61,
+     "delta_rows": 7.0,
+     "ci90": [
+      2.5,
+      12.0
+     ],
+     "ci_excludes_0": true,
+     "abs_gt_noise": true
+    }
+   },
+   "claims": {
+    "C7": "supported"
+   },
+   "predictions_check": {
+    "low_minus_off_le_5": false,
+    "high_minus_off_gt_5": true
+   },
+   "pending": "fresh_v2 M A72 off/low/high \u00d72 + TEMP/FREECOT overlap matrix"
+  },
+  "reasoning_recomputed": {
+   "off_reps": [
+    32,
+    30
+   ],
+   "low_reps": [
+    37,
+    39
+   ],
+   "high_reps": [
+    40,
+    39
+   ],
+   "low_rep1_vs_off": {
+    "delta_rows": 5,
+    "wins": 7,
+    "losses": 2,
+    "n": 61,
+    "ci90": [
+     0,
+     10
+    ]
+   },
+   "low_rep2_vs_off": {
+    "delta_rows": 9,
+    "wins": 11,
+    "losses": 2,
+    "n": 61,
+    "ci90": [
+     4,
+     15
+    ]
+   },
+   "high_rep1_vs_off": {
+    "delta_rows": 8,
+    "wins": 10,
+    "losses": 2,
+    "n": 61,
+    "ci90": [
+     3,
+     14
+    ]
+   },
+   "high_rep2_vs_off": {
+    "delta_rows": 9,
+    "wins": 11,
+    "losses": 2,
+    "n": 61,
+    "ci90": [
+     4,
+     15
+    ]
+   },
+   "high_vs_low_rep1": {
+    "delta_rows": 3,
+    "wins": 3,
+    "losses": 0,
+    "n": 61,
+    "ci90": [
+     1,
+     6
+    ]
+   },
+   "high_vs_low_rep2": {
+    "delta_rows": 0,
+    "wins": 2,
+    "losses": 2,
+    "n": 61,
+    "ci90": [
+     -3,
+     3
+    ]
+   }
+  },
+  "freecotlong": {
+   "source": "spec/stages/s16-presentation/checks/p3-freecot-long.json",
+   "long_reps": [
+    35,
+    33
+   ],
+   "tok_out_long": [
+    152.78688524590163,
+    166.29508196721312
+   ],
+   "long_rep1_vs_CUR": {
+    "delta_rows": 0,
+    "wins": 2,
+    "losses": 2,
+    "n": 61,
+    "ci90": [
+     -3,
+     3
+    ]
+   },
+   "long_rep2_vs_CUR": {
+    "delta_rows": -2,
+    "wins": 2,
+    "losses": 4,
+    "n": 61,
+    "ci90": [
+     -6,
+     2
+    ]
+   },
+   "long_mean_tok_out": 159.54098360655738
+  },
+  "abstention_wrapup": {
+   "phase": "p3_abs_wrapup",
+   "stopped": "OpenRouter free-route 429 on TEMP remain12 mid-rep1; SCRATCH/FREECOT remain12 not started",
+   "n_cur_abs": 23,
+   "n_remain12_cur_complete": 12,
+   "n_remain12_temp_partial": 9,
+   "cur_mean_over_sum": 3.0,
+   "deltas_vs_cur": {
+    "TEMP": {
+     "n": 20,
+     "delta_rows": 2.5,
+     "ci90": [
+      0.5,
+      5.0
+     ],
+     "ci_excludes_0": true,
+     "safety": "unsafe"
+    },
+    "SCRATCH": {
+     "n": 11,
+     "delta_rows": 1.0,
+     "ci90": [
+      0.0,
+      2.0
+     ],
+     "ci_excludes_0": false,
+     "safety": "ok"
+    },
+    "FREECOT": {
+     "n": 11,
+     "delta_rows": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "ci_excludes_0": false,
+     "safety": "ok"
+    }
+   },
+   "note": "SCRATCH/FREECOT deltas still on prior-11 overlap only; CUR expanded to 23 with remain12 \u00d72"
   }
  },
  "flags": {
   "fixedpacks_render_pass": true,
-  "dose0_pass": false,
+  "dose0_pass": true,
   "factorial_pass": false,
-  "p4_official_check": false,
-  "high_rep2": false,
+  "p4_official_check": true,
+  "high_rep2": true,
   "abstention23_complete": false,
-  "lengthcot_matched": false,
+  "lengthcot_matched": true,
   "forcedopen_done": false,
-  "anatomy_scored": false,
+  "anatomy_scored": true,
   "human_spotcheck_done": false
  }
 }
