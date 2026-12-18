@@ -1,5 +1,7 @@
 # support-agent
 
+> **Front door (whole project, start here):** `front-door/README.md` — clean pack in reading order: story → results table → paper draft → claims/evidence/checks, with hash manifest `front-door/MANIFEST.md`. Canonical sources remain in `audit/`, `analysis/`, `paper/`, `spec/stages/`; refresh copies with `python audit/recompute/build_front_door_pack.py`.
+
 ## Paper (SPbU practice report, 2026 fall)
 
 [![paper-ci](https://github.com/dmsavkov/support-agent/actions/workflows/paper-ci.yml/badge.svg)](https://github.com/dmsavkov/support-agent/actions/workflows/paper-ci.yml)
