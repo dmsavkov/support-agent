@@ -1,0 +1,405 @@
+{
+  "phase": "p6_anatomy",
+  "llm_calls": 0,
+  "sources": {
+    "TEMP_A72": [
+      "S14-NEM-TEMPb3__union61_A72__rep1",
+      "S14-NEM-TEMPb3__union61_A72__rep2"
+    ],
+    "CUR_a72_chrono": [
+      "S14-NEM-CURp1__union61_a72_chrono__rep1",
+      "S14-NEM-CURp1__union61_a72_chrono__rep2"
+    ]
+  },
+  "n_both_wrong_TEMP": 23,
+  "n_both_wrong_chrono": 28,
+  "n_union": 29,
+  "type_counts": {
+    "single-session-preference": 4,
+    "multi-session": 10,
+    "knowledge-update": 4,
+    "temporal-reasoning": 10,
+    "single-session-user": 1
+  },
+  "ms_tr_share": 0.69,
+  "top_type_share": 0.345,
+  "prediction_ms_tr_dominate": true,
+  "c9_supported": true,
+  "c9_rule": "single primary type \u226530% OR \u22653 typed hypotheses with cheapest tests",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "Multi-session aggregation (counts/sums across sessions) dominates residual MS wrongs",
+      "verdict": "test next",
+      "cheapest_test": "Hand-label MS residuals for agg vs entity-miss; if \u226550% agg, add explicit count-table instruction on MS-only slice (n\u226420, 1 rep)"
+    },
+    {
+      "id": "H2",
+      "claim": "Temporal-reasoning residuals are date-order / outdated-value errors, not missing gold",
+      "verdict": "test next",
+      "cheapest_test": "On TR both-wrongs, check whether gold session text contains the dated fact the model missed; classify outdated vs never-stated (0 LLM)"
+    },
+    {
+      "id": "H3",
+      "claim": "Preference / single-session wrongs are question-misread or judge/gold ambiguity",
+      "verdict": "defer",
+      "cheapest_test": "Spot-check \u226410 preference wrongs against gold; escalate only if \u22653 look like gold/judge issues"
+    },
+    {
+      "id": "H4",
+      "claim": "Knowledge-update residuals need later_mentions-style recency bias even in pack readers",
+      "verdict": "test next",
+      "cheapest_test": "Add a one-line 'prefer latest dated mention' CUR variant on KU wrongs only (\u226410 qids \u00d7 2)"
+    },
+    {
+      "id": "H5",
+      "claim": "Length-matched CoT (not brief FREE-COT) recovers a TEMP-sized slice of TR residuals",
+      "verdict": "defer",
+      "cheapest_test": "Length-matched FREE-COT \u00d72 on union61 (audit P0-5); compare overlap with TEMP unique wins"
+    }
+  ],
+  "residuals": [
+    {
+      "question_id": "06878be2",
+      "question_type": "single-session-preference",
+      "question": "Can you suggest some accessories that would complement my current photography setup?",
+      "gold": "The user would prefer suggestions of Sony-compatible accessories or high-quality photography gear that can enhance their photography experience. They may not prefer suggestions of other brands' equipment or low-quality gear.",
+      "answer_rep1": "Based on your Nikon D850, Sigma 14-24mm f/2.8, Nikon 20mm f/1.8G ED, Nikon 80-400mm f/4.5-5.6G ED VR, and DJI Mavic Air 2 drone, here are some accessories that would complement your setup:\n\n**Essential Accessories:**\n- **Extra EN-EL15a batteries** and a dual charger for extended shooting sessions\n- **High-speed SDXC UHS-II memory cards** (64GB or 128GB) for 4K video and high-resolution RAW files\n- **Sturdy tripod** (e.g., Manfrotto or Gitzo) for landscape, astrophotography, and long exposures\n- **Remote shutter release** or intervalometer for astrophotography and minimizing camera shake\n- **Camera cleaning kit** (rocket blower, microfiber cloths, lens cleaning solution)\n- **Lens hoods** for your Sigma 14-24mm and Nikon 20mm lenses\n- **Rain cover** for your camera bag and camera body\n\n**Lens Accessories:**\n- **Circular polarizer (CPL) filter** for landscape photography to reduce reflections and enhance skies\n- **Neutral density (ND) filters** for long exposure shots during sunrise/sunset\n- **UV or clear protective filters** for front element protection\n\n**Drone Accessories:**\n- **Extra DJI Mavic Air 2 intelligent flight batteries** and a multi-battery charging hub\n- **ND filter set** for the Mavic Air 2 to control exposure in bright conditions\n- **Propeller guards** and spare propellers\n- **Drone carrying case** or backpack insert for safe transport\n\n**Bag & Organization:**\n- **Peak Design Everyday Backpack 30L** or **F-Stop Gear Loka UL 40L** (as you're already considering)\n- **Camera insert organizer** or dividers to keep lenses and accessories separated\n- **Lens pouches** for individual lens protection\n\nThese accessories will help you get the most out of your current gear across landscape, astrophotography, wildlife, and drone photography.",
+      "answer_rep2": "Based on your Nikon D850 setup with wide-angle, telephoto, and drone gear, here are some accessories that would complement your photography:\n\n**Landscape & Astrophotography:**\n- Sturdy tripod (e.g., Manfrotto or Gitzo) for sunrise/sunset and night sky shots\n- Circular polarizer and ND filters for your Sigma 14-24mm lens\n- Remote shutter release or intervalometer for long exposures and star trails\n- Headlamp with red light mode for night shooting\n\n**Wildlife Photography:**\n- 1.4x or 2x teleconverter to extend the reach of your 80-400mm lens\n- Bean bag or window mount for vehicle-based shooting\n- Extra EN-EL15a batteries and a dual charger\n\n**Drone (DJI Mavic Air 2):**\n- Intelligent Flight Battery (extra) and charging hub\n- ND filter set (ND4, ND8, ND16, ND32) for cinematic video and balanced exposures\n- Propeller guards and carrying case\n\n**General Gear:**\n- Peak Design Everyday Backpack 30L or F-Stop Gear Loka UL 40L (as you're considering)\n- High-speed SDXC UHS-II memory cards (64GB\u2013128GB)\n- Lens cleaning kit (rocket blower, microfiber cloth, lens pen)\n- Rain cover for your camera bag",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "0a995998",
+      "question_type": "multi-session",
+      "question": "How many items of clothing do I need to pick up or return from a store?",
+      "gold": "3",
+      "answer_rep1": "You need to pick up 2 items from a store: the new boots from Zara and your dry-cleaned navy blue blazer.",
+      "answer_rep2": "You need to pick up 2 items from a store: the new pair of boots from Zara and your navy blue blazer from the dry cleaner.",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "10e09553",
+      "question_type": "knowledge-update",
+      "question": "How many largemouth bass did I catch with Alex on the earlier fishing trip to Lake Michigan before the 7/22 trip?",
+      "gold": "7",
+      "answer_rep1": "I don't have enough information in our past conversations to answer this.",
+      "answer_rep2": "I don't have enough information in our past conversations to answer this.",
+      "wrong_on": [
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "129d1232",
+      "question_type": "multi-session",
+      "question": "How much money did I raise in total through all the charity events I participated in?",
+      "gold": "$5,850",
+      "answer_rep1": "$50,000",
+      "answer_rep2": "$50,000",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "22d2cb42",
+      "question_type": "knowledge-update",
+      "question": "Where did I get my guitar serviced?",
+      "gold": "The music shop on Main St.",
+      "answer_rep1": "You got your guitar serviced at Rhythm Central on Main St.",
+      "answer_rep2": "You got your guitar serviced at Rhythm Central on Main St.",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "2788b940",
+      "question_type": "multi-session",
+      "question": "How many fitness classes do I attend in a typical week?",
+      "gold": "5",
+      "answer_rep1": "You attend 3 fitness classes in a typical week: BodyPump on Mondays, Zumba on Tuesdays, and Zumba on Thursdays.",
+      "answer_rep2": "3",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "32260d93",
+      "question_type": "single-session-preference",
+      "question": "Can you recommend a show or movie for me to watch tonight?",
+      "gold": "The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.",
+      "answer_rep1": "Based on your recent interest in \"Stranger Things\" and your enjoyment of sci-fi, mystery, and adventure, I'd recommend starting with \"The X-Files\" (1993-2002, 2016-2018). It's a classic sci-fi horror series that follows FBI agents Mulder and Scully as they investigate paranormal cases, and it shares a similar nostalgic and mysterious tone to \"Stranger Things.\" If you're in the mood for something lighter, \"Parks and Recreation\" (2009-2015) is a great mockumentary-style comedy that you mentioned hearing good things about. For a nature documentary option, \"Planet Earth\" (2006) narrated by Sir David Attenborough would be a great choice given your love for \"Our Planet.\"",
+      "answer_rep2": "Based on your interest in \"Stranger Things\" and sci-fi/mystery shows, I recommend starting with the pilot episode of \"The X-Files\" (1993). It's a classic series that blends supernatural elements, government conspiracies, and the dynamic between FBI agents Mulder and Scully. If you prefer something more recent, \"Stranger Things\" itself would be a great choice for a binge-worthy night. Alternatively, if you're in the mood for a comedy, \"Parks and Recreation\" or \"Brooklyn Nine-Nine\" would be excellent options given your enjoyment of \"The Office.\"",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "370a8ff4",
+      "question_type": "temporal-reasoning",
+      "question": "How many weeks had passed since I recovered from the flu when I went on my 10th jog outdoors?",
+      "gold": "15",
+      "answer_rep1": "Approximately 11.57 weeks had passed since you recovered from the flu when you went on your 10th jog outdoors.",
+      "answer_rep2": "About 11.5 weeks had passed since you recovered from the flu when you went on your 10th jog outdoors.",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "3a704032",
+      "question_type": "multi-session",
+      "question": "How many plants did I acquire in the last month?",
+      "gold": "3",
+      "answer_rep1": "I don't have enough information in our past conversations to answer this.",
+      "answer_rep2": "I don't have enough information in our past conversations to answer this.",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "5025383b",
+      "question_type": "multi-session",
+      "question": "What are the two hobbies that led me to join online communities?",
+      "gold": "photography and cooking",
+      "answer_rep1": "Cooking and hobbies/interests in general (no second specific hobby is clearly identified in the memory",
+      "answer_rep2": "Cooking and vintage cameras.",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "5d3d2817",
+      "question_type": "single-session-user",
+      "question": "What was my previous occupation?",
+      "gold": "Marketing specialist at a small startup",
+      "answer_rep1": "I don't have enough information in our past conversations to answer this.",
+      "answer_rep2": "I don't have enough information in our past conversations to answer this.",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "67e0d0f2",
+      "question_type": "multi-session",
+      "question": "What is the total number of online courses I've completed?",
+      "gold": "20",
+      "answer_rep1": "12",
+      "answer_rep2": "12",
+      "wrong_on": [
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "87f22b4a",
+      "question_type": "multi-session",
+      "question": "How much have I made from selling eggs this month?",
+      "gold": "$120",
+      "answer_rep1": "You have sold 40 dozen eggs this month, but I don't have enough information to determine the total amount made.",
+      "answer_rep2": "I don't have enough information in our past conversations to answer this.",
+      "wrong_on": [
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "982b5123",
+      "question_type": "temporal-reasoning",
+      "question": "How many months ago did I book the Airbnb in San Francisco?",
+      "gold": "Five months ago",
+      "answer_rep1": "3 months ago",
+      "answer_rep2": "3 months ago",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "a3838d2b",
+      "question_type": "temporal-reasoning",
+      "question": "How many charity events did I participate in before the 'Run for the Cure' event?",
+      "gold": "4",
+      "answer_rep1": "2",
+      "answer_rep2": "2",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "a89d7624",
+      "question_type": "single-session-preference",
+      "question": "I'm planning a trip to Denver soon. Any suggestions on what to do there?",
+      "gold": "The user would prefer responses that take into account their previous experience in Denver, specifically their interest in live music and memorable encounter with Brandon Flowers. They might appreciate suggestions that revisit or build upon this experience, such as revisiting the same bar or exploring similar music venues in the area. The user may not prefer general tourist recommendations or activities unrelated to their interest in live music.",
+      "answer_rep1": "I don't have enough information in our past conversations to answer this.",
+      "answer_rep2": "I don't have enough information in our past conversations to answer this.",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "c18a7dc8",
+      "question_type": "multi-session",
+      "question": "How many years older am I than when I graduated from college?",
+      "gold": "7",
+      "answer_rep1": "I don't have enough information in our past conversations to answer this.",
+      "answer_rep2": "I don't have enough information in our past conversations to answer this.",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "ce6d2d27",
+      "question_type": "knowledge-update",
+      "question": "What day of the week do I take a cocktail-making class?",
+      "gold": "Friday",
+      "answer_rep1": "Thursday",
+      "answer_rep2": "Thursday",
+      "wrong_on": [
+        "TEMP"
+      ]
+    },
+    {
+      "question_id": "d6233ab6",
+      "question_type": "single-session-preference",
+      "question": "I've been feeling nostalgic lately. Do you think it would be a good idea to attend my high school reunion?",
+      "gold": "The user would prefer responses that draw upon their personal experiences and memories, specifically their positive high school experiences such as being part of the debate team and taking advanced placement courses. They would prefer suggestions that highlight the potential benefits of attending the reunion, such as reconnecting with old friends and revisiting favorite subjects like history and economics. The user might not prefer generic or vague responses that do not take into account their individual experiences and interests.",
+      "answer_rep1": "I don't have enough information in our past conversations to answer this.",
+      "answer_rep2": "I don't have enough information in our past conversations to answer this.",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "e4e14d04",
+      "question_type": "temporal-reasoning",
+      "question": "How long had I been a member of 'Book Lovers Unite' when I attended the meetup?",
+      "gold": "Two weeks",
+      "answer_rep1": "three weeks",
+      "answer_rep2": "three weeks",
+      "wrong_on": [
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "eace081b",
+      "question_type": "knowledge-update",
+      "question": "Where am I planning to stay for my birthday trip to Hawaii?",
+      "gold": "Oahu",
+      "answer_rep1": "I don't have enough information in our past conversations to answer this.",
+      "answer_rep2": "You haven't decided where to stay for your birthday trip to Hawaii yet. You were researching resorts that can accommodate a large group of around 50 people, but no specific resort was selected.",
+      "wrong_on": [
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "ef9cf60a",
+      "question_type": "multi-session",
+      "question": "How much did I spend on gifts for my sister?",
+      "gold": "$300",
+      "answer_rep1": "$200",
+      "answer_rep2": "$200",
+      "wrong_on": [
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "gpt4_1e4a8aeb",
+      "question_type": "temporal-reasoning",
+      "question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+      "gold": "6 days. 7 days (including the last day) is also acceptable.",
+      "answer_rep1": "35 days",
+      "answer_rep2": "35 days",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "gpt4_21adecb5",
+      "question_type": "temporal-reasoning",
+      "question": "How many months passed between the completion of my undergraduate degree and the submission of my master's thesis?",
+      "gold": "6 months",
+      "answer_rep1": "I don't have enough information in our past conversations to answer this.",
+      "answer_rep2": "I don't have enough information in our past conversations to answer this.",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "gpt4_2d58bcd6",
+      "question_type": "temporal-reasoning",
+      "question": "Which book did I finish reading first, 'The Hate U Give' or 'The Nightingale'?",
+      "gold": "'The Hate U Give'",
+      "answer_rep1": "The Nightingale",
+      "answer_rep2": "The Nightingale",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "gpt4_468eb063",
+      "question_type": "temporal-reasoning",
+      "question": "How many days ago did I meet Emma?",
+      "gold": "9 days ago. 10 days (including the last day) is also acceptable.",
+      "answer_rep1": "I don't have enough information in our past conversations to answer this.",
+      "answer_rep2": "I don't have enough information in our past conversations to answer this.",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "gpt4_9a159967",
+      "question_type": "temporal-reasoning",
+      "question": "Which airline did I fly with the most in March and April?",
+      "gold": "United Airlines",
+      "answer_rep1": "You flew the most in March and April (two flying trips: Chicago and Miami), but the specific airline is not mentioned in our past conversations, so I cannot identify which airline you flew with the most.",
+      "answer_rep2": "I don't have enough information in our past conversations to answer this. The records mention two flights from LaGuardia Airport (to Chicago and Miami) in March, but no specific airline was named for those trips.",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "gpt4_a56e767c",
+      "question_type": "multi-session",
+      "question": "How many movie festivals that I attended?",
+      "gold": "I attended four movie festivals.",
+      "answer_rep1": "You attended one movie festival: AFI Fest in LA.",
+      "answer_rep2": "You attended one movie festival: AFI Fest in LA.",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    },
+    {
+      "question_id": "gpt4_fe651585_abs",
+      "question_type": "temporal-reasoning",
+      "question": "Who became a parent first, Tom or Alex?",
+      "gold": "The information provided is not enough. You mentioned Alex becoming a parent in January, but you didn't mention anything about Tom.",
+      "answer_rep1": "Alex",
+      "answer_rep2": "Alex",
+      "wrong_on": [
+        "TEMP",
+        "CUR_a72_chrono"
+      ]
+    }
+  ],
+  "hand_check": "deferred \u2014 judge-model primary-cause labels not run; type distribution + hypotheses only"
+}

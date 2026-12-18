@@ -1,4 +1,5 @@
-> **INVALID absolute scores** — packs used unpadded `s{i}` (empty gold bodies). See `packbug-sid-padding.md`. Rebuild done; **re-run readers before citing.** Chrono-reorder (0 empties) still usable.
+> **INVALID absolute scores (this pre-fix curve)** — packs used unpadded `s{i}` (empty gold bodies). See `packbug-sid-padding.md`.  
+> **Fixed-pack slim controls:** see `p2-controls-fixed.md` (dose0≈gold-only gate **PASS**; cite fixed gold_fill / dose0 / dose10 only). Full rebuilt dose2/5/20 + hard curve not re-run.
 
 # Phase 2 — distraction dose curve (NEM, union61 M)
 
