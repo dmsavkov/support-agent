@@ -1,6 +1,6 @@
 # Ledger supplement — scored runs after the frozen 910-run ledger
 
-*Added after the independent front-door review (F3-2 blocker): `spec/stages/s14-closeout/findings-ledger.json` is a frozen 2026-12-17 snapshot (910 runs: VALID 390 / LEGACY_REAL 88 / INVALID_ACCURACY 49 / EXCLUDED 383). The load-bearing #41/#43 runs below post-date it (and G3 agent runs never entered it). This supplement extends the provenance chain: numbers → ledger (pre-2026-12-18) + this supplement (post-freeze) → raw `results/lme/**/predictions.jsonl`. A full ledger regeneration remains future work; validity classes below follow the ledger's own rules (`scripts/s14_build_ledger.py`): mode=real → VALID; no manifest/mode → LEGACY_REAL.*
+*Added after the independent review (PR #48, git history): `spec/stages/s14-closeout/findings-ledger.json` is a frozen 2026-12-17 snapshot (910 runs: VALID 390 / LEGACY_REAL 88 / INVALID_ACCURACY 49 / EXCLUDED 383). The load-bearing #41/#43 runs below post-date it (and G3 agent runs never entered it). This supplement extends the provenance chain: numbers → ledger (pre-2026-12-18) + this supplement (post-freeze) → raw `results/lme/**/predictions.jsonl`. A full ledger regeneration remains future work; validity classes below follow the ledger's own rules (`scripts/s14_build_ledger.py`): mode=real → VALID; no manifest/mode → LEGACY_REAL.*
 
 | Run family (timestamp dir) | Date | n | Correct | Mode | Class |
 |---|---|---:|---:|---|---|

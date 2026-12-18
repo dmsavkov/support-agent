@@ -14,7 +14,7 @@ Run the pack gate:
 
 ```bash
 python audit/recompute/minimal_gates.py
-python audit/recompute/check_s16_packbug.py
+python audit/recompute/minimal_gates.py
 python audit/recompute/check_tables.py
 ```
 

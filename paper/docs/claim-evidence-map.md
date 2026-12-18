@@ -1,7 +1,7 @@
 # Claim–evidence map (Stage 1 gate: locked before drafting)
 
 Source of truth: `audit/registry.md` + `audit/registry-insights.csv` status, recomputed in
-`audit/claims/C1.md`–`C9.md`, `audit/claims/M-validity.md`, `audit/post-s16-addendum.md`,
+`audit/claims/C1.md`–`C9.md`, `audit/claims/M-validity.md`,
 `audit/s15-s16-review.md`, `audit/p4-rescore.md`, `audit/recompute/outputs/stress_results.json`.
 Frozen state `c02f9203`. Baselines are never mixed in one delta: oracle-vs-10-session and
 oracle+filler-vs-5-session are different rows. Invalidated rows keep their evidence visible
@@ -42,4 +42,4 @@ as builder-bug proof, labelled invalid).
 Stage-1 gate verdict: PASS conditions — F1 split locked (rows 1–2), F2 side-by-side locked
 (rows pilot/confirmation/pooled-secondary), every ceiling/dose cell `[TBD: pending fixed
 rerun]` (rows C2-filler, dose), extraction narrowed to read-time subset (F4 row), stronger
-reader historical-tagged, agent claim withdrawn-as-stated. See `paper/docs/draft-v1-audit.md`.
+reader historical-tagged, agent claim withdrawn-as-stated. See `audit/registry.md`.

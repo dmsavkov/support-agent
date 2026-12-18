@@ -44,15 +44,10 @@ insights = [
 ]
 
 artifacts = [
- ('analysis/repo-report.md','report','current_with_caveat','Pre-S15/S16 exhaustive s14-era report','Add pointer to audit/registry + post-s16 addendum; do not cite s15/s16 from it','P2'),
- ('audit/00-summary.md','audit summary','current','Verdict table + expansion links','Keep as entry point; update after P4 scoring','P1'),
- ('audit/post-s16-addendum.md','audit addendum','current','S16 revision + builder bug strategy','Supersede pre-s16 C2 wording','P0'),
  ('audit/s15-s16-review.md','audit review','current','Prioritized S15/S16 missed bugs + inflation','Use as rerun queue source','P0'),
- ('audit/subagent-prompt-audit.md','audit workflow','current','Why subagents missed bug; prompt gates','Use template for future executors','P1'),
  ('audit/minimal-audit-gates.md','gate checklist','current','G0-G6 gates','Wire into orchestration handoffs','P1'),
  ('audit/recompute/minimal_gates.py','script','current','Runnable G0 pack gate','Run before any pack-based scoring','P0'),
  ('audit/recompute/stress_recompute.py','script','current','Raw recompute for audit numbers','Rerun after builder fix','P1'),
- ('audit/recompute/expand_evidence.py','script','current_with_caveat','Inventory builder based on pre-S16 ledger','Regenerate after findings-ledger regen','P2'),
  ('spec/stages/s14-closeout/findings-ledger.md','ledger/report','current_regenerated','Regenerated 2026-12-17 cleanup: 910 runs (VALID390 LEGACY88 INVALID49 EXCLUDED383); regenerate again before citing totals after new runs','Regenerate before citing totals','P1'),
  ('spec/stages/s14-closeout/findings-ledger.json','ledger data','current_regenerated','910-run snapshot after S15/S16 additions; 0 unreadable manifests','Regenerate from results/lme after stage close','P1'),
  ('spec/stages/s14-closeout/orchestration.md','stage plan','current_with_addendum','S14 subagent graph + new §8.1 gates','Canonical for s14-style future stages','P1'),
@@ -76,9 +71,6 @@ artifacts = [
  ('spec/stages/s16-presentation/s16-report.md','stage report','current_proposals','C1-C9 proposals only; FREE brief-CoT; fresh exposed; F2 mixed wording','Review before applying label changes','P1'),
  ('analysis/results_inventory/*','generated inventory','current_regenerated','Regenerated during cleanup (methods=206 sets=118 evaluations=719 evaluations_real=254)','Regenerate with scripts/build_results_inventory.py after new runs','P2'),
  ('analysis/judge_validity/*','judge audit','current_with_caveat','V11 agent 48/50; human spot-check open','Human audit if judge-critical','P1'),
- ('analysis/s13_closeout_diagnosis.md','diagnosis','historical','S13-era 12-point closeout','Historical only; superseded by s14/s15/s16+audit','P3'),
- ('analysis/query_extraction_diagnosis.md','diagnosis','current_with_caveat','D2/E2 bucket mechanism still useful','Scope to s13 D2/E2 + X1/X2 taxonomy','P2'),
- ('analysis/reasoning_and_formatters_diagnosis.md','diagnosis','partially_outdated','Reasoning unverified then; now R3/R4/rep2 verified in s14','Update with P4 scoring','P2'),
  ('docs/audit/paper-core.md','claim ledger','current_s16_numbering','S16 C1-C9 mapping differs from user attached numbering','Always state numbering system','P1'),
 ]
 
@@ -122,7 +114,6 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 - Row-level TEMP CI → retired; use qid-clustered bootstrap.
 - Attached `paper-core.md` C1-C9 numbering → S16 `docs/audit/paper-core.md` renumbers claims; always state numbering system.
 - `analysis/results_inventory/*` and findings-ledger totals → regenerated in cleanup (910 runs); regenerate again after new runs before citing totals.
-- `analysis/repo-report.md` → pre-S15/S16 exhaustive report; keep for S14 inventory, use this registry + addenda for current state.
 
 ## Incomplete — should be analyzed or explicitly closed
 
@@ -142,18 +133,15 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 registry-insights.csv      # claims/findings with status + next action (this file's data)
 registry-artifacts.csv     # every major analysis artifact with status
 registry.md                # human index: cite / caveat / do-not-cite / rerun queue
-00-summary.md              # audit verdicts (entry point)
-post-s16-addendum.md       # S16 revision log
 s15-s16-review.md          # prioritized missed-bug review
 minimal-audit-gates.md     # G0-G6 gates
-evidence-inventory.md      # generated objective inventory (regenerate, don't hand-edit)
 recompute/                 # scripts + outputs; regenerate CSV/JSON from raw runs
 ```
 
 Rules:
 
 1. **Never edit frozen stage reports to fix status.** Add registry/addendum rows pointing to superseding artifacts.
-2. **Generated inventories are regenerated, not hand-patched.** Findings ledger → results inventory → repo-report addendum.
+2. **Generated inventories are regenerated, not hand-patched.** Findings ledger → results inventory.
 3. **Claim IDs are stable by system.** Prefix conflicts: `F*` (S14), `C*` (user paper-core), `S16-C*` (S16 docs).
 4. **Every cited number needs:** run id, pack/prompt/reasoning, judge rule/mode, set status, validity class.
 5. **Invalidated items stay visible** with `do-not-cite` status; do not delete history.
@@ -171,7 +159,7 @@ Rules:
 1. Builder fix + slim rerun landed on master (`c3f84a05` fix/rebuild, `#41` slim scored); full dose/factorial rerun only if needed (P0).
 2. P4 reasoning scored incl. high rep2 (`p4-reasoning.md`, #43); fresh confirmation only if budget allows (P1).
 3. Finish abs pool if safety claims needed (P1). Length-matched FREE-COT done (#43, null for length rival).
-4. Findings ledger + results inventory regenerated in cleanup; regenerate again after S16 closes (P2). Repo-report addendum added (`analysis/repo-report-addendum.md`).
+4. Findings ledger + results inventory regenerated in cleanup; regenerate again after S16 closes (P2). 
 5. Human judge spot-check if judge validity becomes load-bearing (P1/P2).
 '''
 (AUDIT/'registry.md').write_text(md, encoding='utf-8')
