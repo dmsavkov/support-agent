@@ -1,0 +1,145 @@
+{
+  "phase": "controls_fixed",
+  "gold_only": {
+    "correct": [
+      45
+    ],
+    "mean": 45,
+    "metas": [
+      {
+        "run_id": "S14-NEM-CURgold__union61_A75_gold__rep1",
+        "n": 61,
+        "n_correct": 45,
+        "mean_tokens_in": 9300.8
+      }
+    ]
+  },
+  "gold_fill_fixed": {
+    "correct": [
+      40,
+      42
+    ],
+    "mean": 41.0,
+    "metas": [
+      {
+        "run_id": "S14-NEM-CURpfixgf__union61_A72_gold_fill__rep1",
+        "n": 61,
+        "n_correct": 40,
+        "mean_tokens_in": 13398.3
+      },
+      {
+        "run_id": "S14-NEM-CURpfixgf__union61_A72_gold_fill__rep2",
+        "n": 61,
+        "n_correct": 42,
+        "mean_tokens_in": 13398.3
+      }
+    ]
+  },
+  "dose0_fixed": {
+    "correct": [
+      44,
+      44
+    ],
+    "mean": 44.0,
+    "metas": [
+      {
+        "run_id": "S14-NEM-CURpfixd0__union61_dose0_random__rep1",
+        "n": 61,
+        "n_correct": 44,
+        "mean_tokens_in": 7417.7
+      },
+      {
+        "run_id": "S14-NEM-CURpfixd0__union61_dose0_random__rep2",
+        "n": 61,
+        "n_correct": 44,
+        "mean_tokens_in": 7417.7
+      }
+    ]
+  },
+  "dose10_fixed": {
+    "correct": [
+      40,
+      41
+    ],
+    "mean": 40.5,
+    "metas": [
+      {
+        "run_id": "S14-NEM-CURpfixd10__union61_dose10_random__rep1",
+        "n": 61,
+        "n_correct": 40,
+        "mean_tokens_in": 26299.6
+      },
+      {
+        "run_id": "S14-NEM-CURpfixd10__union61_dose10_random__rep2",
+        "n": 61,
+        "n_correct": 41,
+        "mean_tokens_in": 26299.6
+      }
+    ]
+  },
+  "dose0_buggy": {
+    "correct": [
+      31,
+      31
+    ],
+    "mean": 31.0,
+    "metas": [
+      {
+        "run_id": "S14-NEM-CURp2__union61_dose0_random__rep1",
+        "n": 61,
+        "n_correct": 31,
+        "mean_tokens_in": 5826.3
+      },
+      {
+        "run_id": "S14-NEM-CURp2__union61_dose0_random__rep2",
+        "n": 61,
+        "n_correct": 31,
+        "mean_tokens_in": 5826.3
+      }
+    ]
+  },
+  "deltas": {
+    "gold_fill_minus_gold": {
+      "n": 61,
+      "delta_rows": -4.0,
+      "ci90": [
+        -8.5,
+        0.5
+      ],
+      "ci_excludes_0": false,
+      "within_noise": true
+    },
+    "dose0_minus_gold": {
+      "n": 61,
+      "delta_rows": -1.0,
+      "ci90": [
+        -5.0,
+        3.0
+      ],
+      "ci_excludes_0": false,
+      "within_noise": true
+    },
+    "dose10_minus_gold": {
+      "n": 61,
+      "delta_rows": -4.5,
+      "ci90": [
+        -10.0,
+        0.5
+      ],
+      "ci_excludes_0": false,
+      "within_noise": true
+    },
+    "dose10_minus_dose0": {
+      "n": 61,
+      "delta_rows": -3.5,
+      "ci90": [
+        -8.0,
+        1.0
+      ],
+      "ci_excludes_0": false,
+      "within_noise": true
+    }
+  },
+  "dose0_approx_gold_gate": true,
+  "claims_note": "Cite C1/C2/dose absolute ceilings only if dose0_approx_gold_gate is true"
+}
