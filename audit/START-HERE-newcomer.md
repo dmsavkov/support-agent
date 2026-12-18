@@ -142,7 +142,7 @@ The pack-builder mapped the *i*-th history session to ID `s{i}` (e.g. `s5`), but
 
 ## 11. Where to look — reading paths
 
-**Total pack:** `audit/TOTAL-PACK-INDEX.md` inventories *everything* (audit + analysis + paper + stage evidence + raw runs, with counts) — this section is only the recommended reading order within it.
+**Reading order only** (post-cleanup canonical paths; full inventory = `git ls-files`):
 
 **10 minutes (the story):**
 1. This file, §6–§7.
@@ -152,7 +152,7 @@ The pack-builder mapped the *i*-th history session to ID `s{i}` (e.g. `s5`), but
 **1 hour (the evidence):**
 4. `paper/draft-v1.md` — the actual paper draft (abstract = the compressed story; §3 = results; §6 = limitations worded as carefully as §7).
 5. `paper/data/numbers.json` — every number, machine-readable, generated — never hand-edit.
-6. `audit/00-summary.md` + `audit/s15-s16-review.md` — verdicts and the prioritized bug/retraction list.
+6. `audit/s15-s16-review.md` — verdicts and the prioritized bug/retraction list.
 
 **Expert / reproduce:**
 7. `audit/recompute/sync_master_bundle.py` (regenerates numbers + flips/CIs from raw `results/lme/**/predictions.jsonl`), `audit/recompute/minimal_gates.py` (rendered-pack gate), `audit/recompute/build_registry.py` (registry generator).

@@ -3,7 +3,7 @@
 Single index over what we have concluded, what is outdated/wrong, what is incomplete, and what to do next. Machine-readable companion files:
 
 - `registry-insights.csv` (34 insight/claim rows)
-- `registry-artifacts.csv` (36 artifact rows)
+- `registry-artifacts.csv` (28 artifact rows)
 
 Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`, `outdated_needs_rerun`, `incomplete_not_run`, `historical_only`, `irreducible_limit` (in CSVs, finer statuses are used).
 
@@ -33,7 +33,6 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 - Row-level TEMP CI → retired; use qid-clustered bootstrap.
 - Attached `paper-core.md` C1-C9 numbering → S16 `docs/audit/paper-core.md` renumbers claims; always state numbering system.
 - `analysis/results_inventory/*` and findings-ledger totals → regenerated in cleanup (910 runs); regenerate again after new runs before citing totals.
-- `analysis/repo-report.md` → pre-S15/S16 exhaustive report; keep for S14 inventory, use this registry + addenda for current state.
 
 ## Incomplete — should be analyzed or explicitly closed
 
@@ -53,18 +52,15 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 registry-insights.csv      # claims/findings with status + next action (this file's data)
 registry-artifacts.csv     # every major analysis artifact with status
 registry.md                # human index: cite / caveat / do-not-cite / rerun queue
-00-summary.md              # audit verdicts (entry point)
-post-s16-addendum.md       # S16 revision log
 s15-s16-review.md          # prioritized missed-bug review
 minimal-audit-gates.md     # G0-G6 gates
-evidence-inventory.md      # generated objective inventory (regenerate, don't hand-edit)
 recompute/                 # scripts + outputs; regenerate CSV/JSON from raw runs
 ```
 
 Rules:
 
 1. **Never edit frozen stage reports to fix status.** Add registry/addendum rows pointing to superseding artifacts.
-2. **Generated inventories are regenerated, not hand-patched.** Findings ledger → results inventory → repo-report addendum.
+2. **Generated inventories are regenerated, not hand-patched.** Findings ledger → results inventory.
 3. **Claim IDs are stable by system.** Prefix conflicts: `F*` (S14), `C*` (user paper-core), `S16-C*` (S16 docs).
 4. **Every cited number needs:** run id, pack/prompt/reasoning, judge rule/mode, set status, validity class.
 5. **Invalidated items stay visible** with `do-not-cite` status; do not delete history.
@@ -82,5 +78,5 @@ Rules:
 1. Builder fix + slim rerun landed on master (`c3f84a05` fix/rebuild, `#41` slim scored); full dose/factorial rerun only if needed (P0).
 2. P4 reasoning scored incl. high rep2 (`p4-reasoning.md`, #43); fresh confirmation only if budget allows (P1).
 3. Finish abs pool if safety claims needed (P1). Length-matched FREE-COT done (#43, null for length rival).
-4. Findings ledger + results inventory regenerated in cleanup; regenerate again after S16 closes (P2). Repo-report addendum added (`analysis/repo-report-addendum.md`).
+4. Findings ledger + results inventory regenerated in cleanup; regenerate again after S16 closes (P2). 
 5. Human judge spot-check if judge validity becomes load-bearing (P1/P2).

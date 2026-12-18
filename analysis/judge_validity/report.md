@@ -1,3 +1,5 @@
+> **Cleanup note (2026 cleanup PR):** item-level files (`items.jsonl`/`key.jsonl`/`verdicts.jsonl`) were removed from HEAD (retained in git history). Per-check `report.md` + `agreement.json` + `manifest.json` aggregates below are canonical; the full `s14-v11/` bundle is retained.
+
 # Judge Validity Evidence
 
 Persistent registry of agreement/validity checks. **Entry point**: `analysis/judge_validity/index.csv`.

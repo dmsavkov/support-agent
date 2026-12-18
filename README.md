@@ -1,6 +1,6 @@
 # support-agent
 
-> **Front door (whole project, start here):** `front-door/README.md` — clean pack in reading order: story → results table → paper draft → claims/evidence/checks, with hash manifest `front-door/MANIFEST.md`. Canonical sources remain in `audit/`, `analysis/`, `paper/`, `spec/stages/`; refresh copies with `python audit/recompute/build_front_door_pack.py`.
+> **Front door (whole project, start here):** `audit/START-HERE-newcomer.md` — story, then `audit/master-stress-table.md` (results), `audit/registry.md` (cite/caveat/do-not-cite), `paper/draft-v1.md` (paper).
 
 ## Paper (SPbU practice report, 2026 fall)
 
@@ -9,7 +9,7 @@
 Empirical diagnostic paper on LongMemEval long-conversation memory (error-budget
 decomposition for budget/free-tier readers). Living sources in `paper/`:
 
-- **Start here:** `paper/PAPER-CONTEXT.md` (compact spec, ~1.9k tokens) — full text is
+- **Start here:** `audit/START-HERE-newcomer.md` (project story) — full text is
   `paper/draft-v1.md`; numbers SSOT is generated `paper/data/numbers.json`.
 - **Paper Name → Repo ID map:** Appendix A of the draft (`paper/draft-v1.md`), mirrored
   in `paper/docs/notation-and-names.md`. Held-out 110 was reserved and **never opened**.
@@ -20,7 +20,7 @@ decomposition for budget/free-tier readers). Living sources in `paper/`:
   `paper/ru/report-ru.typ` after experiment freeze; defense deck in `paper/slides/`).
 
 Current stage: **paper freeze candidate** (audit-closed s14–s16 evidence at master
-`c02f9203`; pending only the bundled reruns in `paper/PAPER-CONTEXT.md`). Use `uv sync --extra dev` / `uv run` (not pip/venv) for the harness below.
+`c02f9203`; pending items listed in `audit/registry.md`). Use `uv sync --extra dev` / `uv run` (not pip/venv) for the harness below.
 
 LongMemEval harness (historical stage notes):
 

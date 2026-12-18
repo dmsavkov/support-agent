@@ -5,7 +5,7 @@ Frozen evidence state: master `c02f9203` (PR #39 audit merge; includes builder f
 This file owns definitions/names only; numeric results embedded in some rows are pointers
 to `paper/docs/claim-evidence-map.md` cells / `paper/data/numbers.json` (generated), not a
 second source — on conflict the artifact-backed cell wins (see
-`paper/docs/lessons-and-latex-workflow.md`).
+this file).
 Tracking files (`paper/docs/claim-evidence-map.md` etc.) may use repo IDs; **main body §§1–7
 of `paper/draft-v1.md` must use only the Paper Name column** (gate Q10). Appendix maps back.
 
