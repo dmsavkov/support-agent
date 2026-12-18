@@ -1,0 +1,10 @@
+{
+  "arm": "S14-NEM-CURabs12",
+  "run_id": "S14-NEM-CURabs12__s16_abs_remain12__rep2",
+  "status": "success",
+  "n": 12,
+  "n_correct": 12,
+  "real_calls": 12,
+  "text_source_reasoning_fallback": 0,
+  "fake": false
+}
