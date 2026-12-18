@@ -141,6 +141,8 @@ The pack-builder mapped the *i*-th history session to ID `s{i}` (e.g. `s5`), but
 
 ## 11. Where to look — reading paths
 
+**Total pack:** `audit/TOTAL-PACK-INDEX.md` inventories *everything* (audit + analysis + paper + stage evidence + raw runs, with counts) — this section is only the recommended reading order within it.
+
 **10 minutes (the story):**
 1. This file, §6–§7.
 2. `audit/master-stress-table.md` — one row per family with baselines/CIs/costs (the auditable version of §6).
