@@ -1,8 +1,26 @@
 # support-agent
 
+## Paper (SPbU practice report, 2026 fall)
 
-Current stage: **s11** (LongMemEval-M eval: A72-M baseline, cheap arms, expensive smoke1, `pre`). Use `uv sync --extra dev` / `uv run` (not pip/venv).
-LongMemEval harness.
+[![paper-ci](https://github.com/dmsavkov/support-agent/actions/workflows/paper-ci.yml/badge.svg)](https://github.com/dmsavkov/support-agent/actions/workflows/paper-ci.yml)
+
+Empirical diagnostic paper on LongMemEval long-conversation memory (error-budget
+decomposition for budget/free-tier readers). Living sources in `paper/`:
+
+- **Start here:** `paper/PAPER-CONTEXT.md` (compact spec, ~1.9k tokens) — full text is
+  `paper/draft-v1.md`; numbers SSOT is generated `paper/data/numbers.json`.
+- **Paper Name → Repo ID map:** Appendix A of the draft (`paper/draft-v1.md`), mirrored
+  in `paper/docs/notation-and-names.md`. Held-out 110 was reserved and **never opened**.
+- **Rebuild (0 LLM calls):** `python paper/scripts/build_paper.py` (numbers → figures →
+  HTML/TeX/Typst-PDF + slides), verify with `python paper/scripts/audit_paper.py` and
+  `python audit/recompute/minimal_gates.py`.
+- **Submission:** `paper/docs/submission-checklist.md` (Typst Russian final build in
+  `paper/ru/report-ru.typ` after experiment freeze; defense deck in `paper/slides/`).
+
+Current stage: **paper freeze candidate** (audit-closed s14–s16 evidence at master
+`c02f9203`; pending only the bundled reruns in `paper/PAPER-CONTEXT.md`). Use `uv sync --extra dev` / `uv run` (not pip/venv) for the harness below.
+
+LongMemEval harness (historical stage notes):
 
 - **Domain contract:** `context/v2/` (`spec-v3.html`, `METHODS-v0.2.md`); method cards `context/v3/method-cards.md`; v1 kept in `context/v1/`
 - **Process / stages:** `spec/` (`PROJECT.md`, `ARCHITECTURE.md`, `EXPERIMENTS.md`, `.cursor/rules/spec.mdc`)
@@ -11,8 +29,7 @@ LongMemEval harness.
 - **Audits:** `.cursor/agents/audit-*.md` (init submodule: `git submodule update --init .cursor`) → `spec/stages/<stage>/audits/`
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"
+uv sync --extra dev   # legacy alternative: python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/pytest
 .venv/bin/python -m lme.runner --arch A02 --mode fake          # plumbing, 0 calls
 .venv/bin/python -m lme.runner --arch A02 --mode real          # real calls, budget-guarded

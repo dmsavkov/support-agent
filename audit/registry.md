@@ -3,7 +3,7 @@
 Single index over what we have concluded, what is outdated/wrong, what is incomplete, and what to do next. Machine-readable companion files:
 
 - `registry-insights.csv` (34 insight/claim rows)
-- `registry-artifacts.csv` (27 artifact rows)
+- `registry-artifacts.csv` (32 artifact rows)
 
 Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`, `outdated_needs_rerun`, `incomplete_not_run`, `historical_only`, `irreducible_limit` (in CSVs, finer statuses are used).
 
@@ -40,8 +40,8 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 
 | Priority | Gap | Cheapest next step | Est. calls |
 |---|---|---|---:|
-| P0 | Builder fix + gold_fill/dose rerun | Patch ids, rebuild packs, assert renders, rerun minimal CUR/TEMP cells | ~730 |
-| P1 | Score S16 P4 reasoning from existing rep2 runs; high rep2 pending | Done in `audit/p4-rescore.md`; write official S16 check; run high rep2 + fresh confirm if budget allows | ~0 to score existing; high/fresh extra |
+| P0 | Builder fix + slim gold_fill/dose rerun | Done on master (#40 fix/rebuild, #41 slim scored); full curve/factorial still pending | slim done; full curve extra |
+| P1 | Score S16 P4 reasoning from existing rep2 runs; high rep2 pending | Done in `p4-reasoning.md` (partial); run high rep2 + fresh confirm if budget allows | high/fresh extra |
 | P1 | Full 23-qid abs pool | Dedicated S/M A72 packs for CUR/TEMP/SCRATCH/FREE | set-dependent |
 | P1 | Length-matched FREE-COT | Target TEMP-like output tokens without listing | ~250 |
 | P1 | Human judge spot-check | Complete Dmitry sheet / prevalence sample | 0 LLM if human |
@@ -80,8 +80,8 @@ Rules:
 
 ## Immediate cleanup queue
 
-1. Builder fix landed on master (`c3f84a05`, padded ids + asserts + rebuilt packs); rerun minimal gold_fill/dose readers (P0).
-2. Score/write P4 reasoning check from existing runs; decide high rep2 budget (P1).
+1. Builder fix + slim rerun landed on master (`c3f84a05` fix/rebuild, `#41` slim scored); full dose/factorial rerun only if needed (P0).
+2. P4 reasoning scored partial (`p4-reasoning.md`); decide high rep2 + fresh budget (P1).
 3. Finish abs pool + length-matched FREE-COT only if mechanism/safety claims are needed (P1).
 4. Findings ledger + results inventory regenerated in cleanup; regenerate again after S16 closes (P2). Repo-report addendum added (`analysis/repo-report-addendum.md`).
 5. Human judge spot-check if judge validity becomes load-bearing (P1/P2).
