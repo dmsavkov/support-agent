@@ -547,3 +547,15 @@
 {"ts": "2026-12-18T11:45:20.524083+00:00", "arm": "S14-NEM-FREECOTLONGp3long", "qid": "gpt4_2d58bcd6", "attempts": 3, "attempts_429": 0, "usable": 2}
 {"ts": "2026-12-18T11:45:29.370832+00:00", "arm": "S14-NEM-FREECOTLONGp3long", "qid": "18bc8abd", "attempts": 2, "attempts_429": 0, "usable": 2}
 {"ts": "2026-12-18T11:45:40.843791+00:00", "arm": "S14-NEM-FREECOTLONGp3long", "qid": "29f2956b", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-18T12:00:45.313467+00:00", "arm": "S14-NEM-CURabs12", "qid": "09ba9854_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-18T12:00:50.107162+00:00", "arm": "S14-NEM-CURabs12", "qid": "19b5f2b3_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-18T12:00:55.059132+00:00", "arm": "S14-NEM-CURabs12", "qid": "60bf93ed_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-18T12:00:59.707811+00:00", "arm": "S14-NEM-CURabs12", "qid": "6aeb4375_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-18T12:01:04.403627+00:00", "arm": "S14-NEM-CURabs12", "qid": "80ec1f4f_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-18T12:01:09.742194+00:00", "arm": "S14-NEM-CURabs12", "qid": "88432d0a_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-18T12:01:14.502215+00:00", "arm": "S14-NEM-CURabs12", "qid": "982b5123_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-18T12:01:19.288088+00:00", "arm": "S14-NEM-CURabs12", "qid": "a96c20ee_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-18T12:01:24.601885+00:00", "arm": "S14-NEM-CURabs12", "qid": "ba358f49_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-18T12:01:29.465507+00:00", "arm": "S14-NEM-CURabs12", "qid": "e5ba910e_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-18T12:01:34.110430+00:00", "arm": "S14-NEM-CURabs12", "qid": "eeda8a6d_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-18T12:01:38.875883+00:00", "arm": "S14-NEM-CURabs12", "qid": "f685340e_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
