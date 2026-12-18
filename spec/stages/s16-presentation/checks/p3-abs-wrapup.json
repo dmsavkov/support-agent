@@ -1,0 +1,41 @@
+{
+  "phase": "p3_abs_wrapup",
+  "stopped": "OpenRouter free-route 429 on TEMP remain12 mid-rep1; SCRATCH/FREECOT remain12 not started",
+  "n_cur_abs": 23,
+  "n_remain12_cur_complete": 12,
+  "n_remain12_temp_partial": 9,
+  "cur_mean_over_sum": 3.0,
+  "deltas_vs_cur": {
+    "TEMP": {
+      "n": 20,
+      "delta_rows": 2.5,
+      "ci90": [
+        0.5,
+        5.0
+      ],
+      "ci_excludes_0": true,
+      "safety": "unsafe"
+    },
+    "SCRATCH": {
+      "n": 11,
+      "delta_rows": 1.0,
+      "ci90": [
+        0.0,
+        2.0
+      ],
+      "ci_excludes_0": false,
+      "safety": "ok"
+    },
+    "FREECOT": {
+      "n": 11,
+      "delta_rows": 0.0,
+      "ci90": [
+        0.0,
+        0.0
+      ],
+      "ci_excludes_0": false,
+      "safety": "ok"
+    }
+  },
+  "note": "SCRATCH/FREECOT deltas still on prior-11 overlap only; CUR expanded to 23 with remain12 \u00d72"
+}
