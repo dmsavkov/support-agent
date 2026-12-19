@@ -48,7 +48,7 @@ Status vocabulary: **Tested** (scored, promotable with caveats) · **Blocked-by-
 | Generic scratchpad (SCRATCH) / wording-only (WORDS) | Tested | — | Dev means 37.0 / 33.5 (noise band) | Fresh SCRATCH>brief only on short cell |
 | Brief step-by-step (FREE-COT) | Tested | — | 32.5 dev; fresh S 20.5-ish cells | Brief ≠ length-matched |
 | Length-matched step-by-step (FREECOTLONG) | Tested | — | 34.0 @159.6 tok_out ≈ TEMP length (dev only) | No length arm on final exam |
-| Native reasoning off/low/high | Tested (dev) | — | 31.0 → 38.0 → 39.5 (union61 A75) | Fresh confirmation never run |
+| Native reasoning off/low/high | Tested (dev + fresh-low cell) | — | Dev 31.0→38.0→39.5; **fresh_v2 M A72 low 21.5 vs off 14.5 Δ+7.0 CI[+3.5,+11] (#54)** | Fresh *high* never run; #54 low used VL fallback judge (Ultra rejudge 49/49 on baseline) — disclose |
 | Old S12/S13 REASON runs | Invalidated | Reasoning tokens not logged/verifiable in old artifacts | Scores exist, mechanism unverifiable | Cite only S14 verified reasoning |
 | Read-time extraction X1 / X2 | Tested | — | 19/30 (Δ−4), 20/30 (Δ−3 at floor); ~540 extract calls | X2 *metrics file* stale (n=8) — use notes/attempts |
 | Extraction X3–X7 / compose fixes | Never-Run | Deferred after X1/X2 cost result | None | Registry: "W1/X3-X7 not run" |
@@ -70,7 +70,7 @@ Status vocabulary: **Tested** (scored, promotable with caveats) · **Blocked-by-
 | H1 (val80 line) | Never-Run / open | Per `spec/EXPERIMENTS.md`: "H1 val80 still open" | None canonical | Board idea only |
 | R5/R6, V1, C1-as-method (board codes) | Never-Run | Not found defined as executed experiments in canonical files | None | Board-only; do not confuse C1-code with audit claim C1 |
 | Human judge spot-check | Never-Run (open) | Flip sheet prepared, human labelling incomplete | Blind agreement 48/50 (agent rater) | Judge-critical claims carry this caveat |
-| Full 23-question abstention pool | Partially run | Provider quota (429) stopped TEMP remain12; SCRATCH remain12 never started | CUR remain12 clean; see reconciliation | Safety NOT cleared until finished |
+| Full 23-question abstention pool | Tested (#54 complete) | FREECOT remain12 not run (prior pool ok) | TEMP Δ+2.5 unsafe, SCRATCH Δ+2.0 unsafe (full 23) | Listing needs abstention guard; do not deploy bare |
 
 | TEMP + reasoning-low combination | Tested | — | Fresh deltas vs TEMP-only +0.5 (S) / +3.5 (M72) / +2.5 (M75), all noise-sized | Overlap ≠ same mechanism |
 | Hard fillers (ranked/hard distractor packs) | Blocked-by-Bug | Pre-fix builder dropped 31 gold + 33 filler bodies (registry B2); slim fixed reruns used random fillers only | None valid | Hard-vs-random claim needs fixed rerun |
@@ -146,3 +146,23 @@ Status vocabulary: **Tested** (scored, promotable with caveats) · **Blocked-by-
 18. **Judge artefacts** — X2 stale metrics file (n=8), batch-vs-single variation, and the unfinished human flip labelling: quote judge numbers with the 48/50-agent-rater bound attached.
 19. **Cross-era incomparability** — S12 abstention rule, S13 TEMP-default reversal (fragile, one contested qid), F2 label flip (refuted→mixed): any number needs its era/rule named.
 20. **Cost-scope traps** — extraction counts exclude compose+judge (state scope); agent Fig.3 steps exclude judge; gold-only packs are token-*unmatched* (9,301 vs 28,520); ERN-era costs are historical (route gone).
+
+
+## Appendix — External cross-check (`academ-finish` / Gemini elaboration, pre-#54) + your Q3–Q19 distilled
+
+*Source folder `C:\Users\Dmitry\Downloads\academ-finish` (4 files: Gemini breakdown review, 793-line elaboration, 2 question notes) — an external synthesis of this pack, **not** canonical. Cross-checked 2026-12-20; its two valid catches are fixed above (per-cell noise wording is correct in the paper, not in Gemini's table; C2 "pure structure leak" wording softened in draft §3.1 to match fixed #41 cells). Answers below use canonical data only.*
+
+- **Q3 Runs mention?** Yes — draft Appendix C + ledger (910 frozen + supplement). Lead with insights; counts belong in appendix/methods, not headlines.
+- **Q4 Human spot-check benefit?** Now done on flips: **34/34 agreement, no arm bias** (PR #56) — directly answers the judge-bias objection on flip items. Prevalence sample still open.
+- **Q5 S→M ALL-gold-wrong share: selection or model?** Both confounded: S and M are *different questions* over archives of ~45 vs ~500 sessions. Fresh NEM CUR: S wrong 14 (ALL 10), M wrong 20 (ALL 10) — the ALL *count* is similar, denominator grows because more M failures lack gold (retrieval from a 10× larger pool at same k=5). Not a clean model property; question-mix + archive-size confound. Do not claim "accuracy degrades with length" causally (C9 not claimed).
+- **Q6 Retrieval accuracy vs model accuracy wording?** Say precisely: tested methods barely change *end-to-end accuracy*; pack expansion changes *coverage* (ALL 47→58/61) without accuracy gain. Retrieval recall itself was only screen-measured in S01–S10 (proxy).
+- **Q7 Fresh_v2 > fresh_v1 because models better?** No evidence for a model change: same readers/packs; pilot was contaminated/retired and its listing delta was +1 (noise) vs confirmation +23 pooled. Set difference + sampling noise is the parsimonious read; pilot not pooled into headline.
+- **Q8 Extraction understanding (correct this):** X1/X2 = read-time: for each packed session, extract fact notes, then compose the answer **from the notes** (coverage 39–40/43 packed gold measured) — *not* notes + full retrieved pack. Write-time (A59/A61) = extract at ingestion, before questions: never validly scored (parse collapse, debug8 only). So: read-time extraction *was* measured and lost on cost; write-time memory was *not measured* — "unproven" ≠ "refuted."
+- **Q11 Same retriever/k, why S≠M?** Same k, different denominator: top-5 from 45 sessions vs top-5 from ~500 — recall@5 mechanically lower on M, distractors harder (more topically similar sessions), and questions differ. Pack *contents* differ even at identical k and retriever.
+- **Q12 +23 from TEMP or dataset change?** TEMP: the +23 is a *within*-fresh_v2 paired delta (same questions/packs, prompt only changed) — a dataset change cannot manufacture a paired delta. Dataset matters for *generalisability* (pilot disagrees), which is why wording is mixed/side-by-side.
+- **Q13 Overall retrieval accuracy?** Coverage (ALL-gold in pack): A72 union61 47/61 (77%), 2× 52/61, 4× 58/61; fresh_v2 derived per-cell in numbers.json F1 decomposition. We pursued recall in screening (S01–S10) but canonical claims use coverage only as diagnosis — no standalone retrieval-accuracy headline.
+- **Q14 Document noise floors?** Yes, pre-committed in draft §2 + story §3 (≤3/35, ≤5/61, ≤3/30) with replicate calibration (0–3/35). Documenting them *before* results is the rigor point — keep.
+- **Q15 Length vs k?** Two different manipulations: archive length S-vs-M (confounded, C9 not claimed) vs pack k expansion within M (flat accuracy despite coverage ↑). Quote only the second as causal.
+- **Q16 Landmines fixed or just documented?** Both, per item: builder fixed + slim reruns scored; abstention recomputed single-definition + completed pool; agent buckets recomputed from steps; ledger regenerated-classified. Appendix documentation: draft Appendix C/F + registry do-not-cite list (this sheet Part 4 mirrors it).
+- **Q18 Gold forced into k=5 on M — score ≈ S?** Not directly estimable: S and M are different questions. Closest canonical anchors (different sets, do not compare as paired): gold-only on union61-M = 45/61; S method-pack fresh = 21/35. A same-questions M-gold answered-vs-S test was never run.
+- **Q19 Held-out 110?** Keep sealed. fresh_v2 confirmation + pilot side-by-side already carry the claims; opening held-out would destroy the only clean future test for ~zero marginal rigor.

@@ -1582,14 +1582,15 @@
   },
   "abstention_wrapup": {
    "phase": "p3_abs_wrapup",
-   "stopped": "OpenRouter free-route 429 on TEMP remain12 mid-rep1; SCRATCH/FREECOT remain12 not started",
+   "stopped": null,
    "n_cur_abs": 23,
    "n_remain12_cur_complete": 12,
-   "n_remain12_temp_partial": 9,
+   "n_remain12_temp_complete": 12,
+   "n_remain12_scratch_complete": 12,
    "cur_mean_over_sum": 3.0,
    "deltas_vs_cur": {
     "TEMP": {
-     "n": 20,
+     "n": 23,
      "delta_rows": 2.5,
      "ci90": [
       0.5,
@@ -1599,14 +1600,14 @@
      "safety": "unsafe"
     },
     "SCRATCH": {
-     "n": 11,
-     "delta_rows": 1.0,
+     "n": 23,
+     "delta_rows": 2.0,
      "ci90": [
-      0.0,
-      2.0
+      0.5,
+      4.0
      ],
-     "ci_excludes_0": false,
-     "safety": "ok"
+     "ci_excludes_0": true,
+     "safety": "unsafe"
     },
     "FREECOT": {
      "n": 11,
@@ -1619,13 +1620,136 @@
      "safety": "ok"
     }
    },
-   "note": "SCRATCH/FREECOT deltas still on prior-11 overlap only; CUR expanded to 23 with remain12 \u00d72"
+   "judge_note": "CUR/TEMP remain12 and prior-11 keep Ultra labels. SCRATCH remain12 used VL judge because Ultra free was degraded; VL rejudge of saved abs Ultra labels agreed 43/44.",
+   "note": "FREECOT remain12 not run; FREECOT delta stays on prior-11 overlap. CUR/TEMP/SCRATCH cover 23."
   },
   "_superseded": {
    "C2_oracle_buggy_goldfill_subtree": "INVALID pre-fix (builder id-padding dropped gold bodies); retained for provenance only. Superseded by fixed_pack_controls/fixed_pack_pairs_rep1 (dose0 44.0 gate PASS, gold_fill 41.0, dose10 40.5).",
    "reasoning_high_reps_[40]": "STALE single-replicate cell from frozen gen_numbers. Superseded by reasoning_recomputed high_reps [40,39] mean 39.5.",
-   "abstention11_pooled_tags": "SUPERSEDED by audit/abstention-reconciliation.md single-definition recount (prior-14: TEMP +2.0, SCRATCH +2.0; safety NOT cleared). Wrap-up deltas in abstention_wrapup not reproducible \u2014 see reconciliation note.",
+   "abstention11_pooled_tags": "SUPERSEDED: #54 completed 23-qid pool \u2014 TEMP \u0394+2.5 unsafe, SCRATCH \u0394+2.0 unsafe (p3-abs-wrapup); prior-14 single-definition recount in audit/abstention-reconciliation.md agrees directionally (+2/+2).",
    "ledger_meta": "meta.ledger + findings-ledger.json are the frozen 2026-12-17 snapshot (910 runs). Post-freeze scored runs: audit/ledger-supplement.md (+14 runs, 924 effective)."
+  },
+  "reasoning_fresh_confirm": {
+   "source": "spec/stages/s16-presentation/checks/p4-fresh-r4low.json",
+   "official": {
+    "phase": "p4_fresh_r4low",
+    "set": "fresh_v2_m_A72",
+    "off": {
+     "run_ids": [
+      "S14-NEM-CUR__fresh_v2_m_A72__rep1",
+      "S14-NEM-CURp6__fresh_v2_m_A72__rep2"
+     ],
+     "correct": [
+      15,
+      14
+     ],
+     "mean_correct": 14.5,
+     "mean_reasoning_tokens": 0.0,
+     "metas": [
+      {
+       "run_id": "S14-NEM-CUR__fresh_v2_m_A72__rep1",
+       "n_correct": 15,
+       "mean_reasoning_tokens": 0.0,
+       "judge_models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "rule:abstention"
+       ]
+      },
+      {
+       "run_id": "S14-NEM-CURp6__fresh_v2_m_A72__rep2",
+       "n_correct": 14,
+       "mean_reasoning_tokens": 0.0,
+       "judge_models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "rule:abstention"
+       ]
+      }
+     ]
+    },
+    "low": {
+     "run_ids": [
+      "S14-NEM-CURr4low__fresh_v2_m_A72_r4low__rep1",
+      "S14-NEM-CURr4low__fresh_v2_m_A72_r4low__rep2"
+     ],
+     "correct": [
+      22,
+      21
+     ],
+     "mean_correct": 21.5,
+     "mean_reasoning_tokens": 429.4,
+     "metas": [
+      {
+       "run_id": "S14-NEM-CURr4low__fresh_v2_m_A72_r4low__rep1",
+       "n_correct": 22,
+       "mean_reasoning_tokens": 445.4,
+       "judge_models": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "rule:abstention"
+       ]
+      },
+      {
+       "run_id": "S14-NEM-CURr4low__fresh_v2_m_A72_r4low__rep2",
+       "n_correct": 21,
+       "mean_reasoning_tokens": 413.4,
+       "judge_models": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "rule:abstention"
+       ]
+      }
+     ]
+    },
+    "low_minus_off": {
+     "n": 35,
+     "delta_rows": 7.0,
+     "ci90": [
+      3.5,
+      11.0
+     ],
+     "ci_excludes_0": true,
+     "abs_gt_noise": true
+    },
+    "qid_wins_losses_ties": {
+     "wins": 8,
+     "losses": 0,
+     "ties": 27
+    },
+    "confirm_rule": "CI excludes 0 or same sign with |\u0394| > 3/35",
+    "low_confirm": true,
+    "judge_note": "CUR off reps keep Ultra labels. VL rejudge of those saved answers matched Ultra on every LLM-judged row (15/35 and 14/35 unchanged). R4-low reps used VL judge because Ultra free was degraded.",
+    "dev_reference": {
+     "set": "union61_A75",
+     "low_minus_off": 7.0
+    },
+    "c7_paper_final": "not closed: fresh high \u00d72 still unrun"
+   },
+   "low_reps": [
+    22,
+    21
+   ],
+   "off_reps": [
+    15,
+    14
+   ],
+   "low_rep1_vs_off": {
+    "delta_rows": 7,
+    "wins": 7,
+    "losses": 0,
+    "n": 35,
+    "ci90": [
+     3,
+     11
+    ]
+   },
+   "low_rep2_vs_off": {
+    "delta_rows": 7,
+    "wins": 7,
+    "losses": 0,
+    "n": 35,
+    "ci90": [
+     3,
+     11
+    ]
+   }
   }
  },
  "flags": {
@@ -1634,10 +1758,11 @@
   "factorial_pass": false,
   "p4_official_check": true,
   "high_rep2": true,
-  "abstention23_complete": false,
+  "abstention23_complete": true,
   "lengthcot_matched": true,
   "forcedopen_done": false,
   "anatomy_scored": true,
-  "human_spotcheck_done": false
+  "human_spotcheck_done": false,
+  "fresh_r4low_confirm": true
  }
 }
