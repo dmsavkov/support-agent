@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""s16 wrap-up abs score: prior pooled-11 + remain12 CUR (+ partial TEMP). 0 LLM."""
+"""s16 wrap-up abs score: prior pooled-11 + remain12 CUR/TEMP/SCRATCH. 0 LLM."""
 
 from __future__ import annotations
 
@@ -56,7 +56,14 @@ REMAIN_CUR = [
     "S14-NEM-CURabs12__s16_abs_remain12__rep1",
     "S14-NEM-CURabs12__s16_abs_remain12__rep2",
 ]
-REMAIN_TEMP_PARTIAL = ["S14-NEM-TEMPabs12__s16_abs_remain12__rep1"]  # infra_error at 9/12
+REMAIN_TEMP = [
+    "S14-NEM-TEMPabs12__s16_abs_remain12__rep1",
+    "S14-NEM-TEMPabs12__s16_abs_remain12__rep2",
+]
+REMAIN_SCRATCH = [
+    "S14-NEM-SCRATCHabs12vl__s16_abs_remain12__rep1",
+    "S14-NEM-SCRATCHabs12vl__s16_abs_remain12__rep2",
+]
 
 
 def held_bases() -> set[str]:
@@ -120,13 +127,13 @@ def main() -> None:
     banned = held_bases()
     prior = {arm: mean_over(abs_over_from_runs(rids, banned)) for arm, rids in PRIOR.items()}
     remain_cur = mean_over(abs_over_from_runs(REMAIN_CUR, banned))
-    remain_temp = mean_over(abs_over_from_runs(REMAIN_TEMP_PARTIAL, banned))
+    remain_temp = mean_over(abs_over_from_runs(REMAIN_TEMP, banned))
+    remain_scratch = mean_over(abs_over_from_runs(REMAIN_SCRATCH, banned))
 
     # CUR pool = prior CUR abs ∪ remain12
     cur_pool = {**prior["CUR"], **remain_cur}
-    # TEMP: prior + partial remain (only completed qids)
     temp_pool = {**prior["TEMP"], **remain_temp}
-    scratch_pool = prior["SCRATCH"]  # remain SCRATCH not run
+    scratch_pool = {**prior["SCRATCH"], **remain_scratch}
     freecot_pool = prior["FREECOT"]
 
     # Align comparisons to CUR pool intersection per arm
@@ -137,34 +144,43 @@ def main() -> None:
     # CUR-only expanded n
     n_cur = len(cur_pool)
     n_temp = len(set(temp_pool) & set(cur_pool))
+    n_scratch = len(set(scratch_pool) & set(cur_pool))
 
     payload = {
         "phase": "p3_abs_wrapup",
-        "stopped": "OpenRouter free-route 429 on TEMP remain12 mid-rep1; SCRATCH/FREECOT remain12 not started",
+        "stopped": None,
         "n_cur_abs": n_cur,
         "n_remain12_cur_complete": len(remain_cur),
-        "n_remain12_temp_partial": len(remain_temp),
+        "n_remain12_temp_complete": len(remain_temp),
+        "n_remain12_scratch_complete": len(remain_scratch),
         "cur_mean_over_sum": round(sum(cur_pool.values()), 3),
         "deltas_vs_cur": {
             "TEMP": {**d_temp, "safety": safety(d_temp)},
             "SCRATCH": {**d_scratch, "safety": safety(d_scratch)},
             "FREECOT": {**d_free, "safety": safety(d_free)},
         },
-        "note": "SCRATCH/FREECOT deltas still on prior-11 overlap only; CUR expanded to 23 with remain12 ×2",
+        "judge_note": (
+            "CUR/TEMP remain12 and prior-11 keep Ultra labels. "
+            "SCRATCH remain12 used VL judge because Ultra free was degraded; "
+            "VL rejudge of saved abs Ultra labels agreed 43/44."
+        ),
+        "note": "FREECOT remain12 not run; FREECOT delta stays on prior-11 overlap. CUR/TEMP/SCRATCH cover 23.",
     }
     OUT_JSON.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     lines = [
-        "# Phase 3 wrap-up — abs pool expansion (partial)",
+        "# Phase 3 wrap-up — abs pool expansion",
         "",
-        f"**Stopped:** OpenRouter free-route exhausted (HTTP 429) mid TEMP remain12 rep1. "
-        f"SCRATCH/FREECOT remain12 not started.",
+        "TEMP remain12 finished on 2026-12-19. SCRATCH remain12 ran with the VL judge "
+        "because Ultra free returned `DEGRADED function cannot be invoked`. "
+        "FREECOT remain12 was not requested in this wrap-up.",
         "",
         f"| Pool | n `_abs` (safe) | notes |",
         f"|------|----------------:|-------|",
         f"| CUR (prior∪remain12) | {n_cur} | remain12 CUR ×2 complete (12/12 + 12/12 correct) |",
-        f"| TEMP vs CUR overlap | {n_temp} | prior + {len(remain_temp)} partial remain |",
-        f"| SCRATCH / FREECOT | prior-11 only | remain12 not run |",
+        f"| TEMP vs CUR overlap | {n_temp} | remain12 TEMP ×2 complete (10/12 + 10/12; Ultra judge) |",
+        f"| SCRATCH vs CUR overlap | {n_scratch} | remain12 SCRATCH ×2 complete (11/12 + 11/12; VL judge) |",
+        f"| FREECOT | prior-11 only | remain12 not run |",
         "",
         "## Safety vs CUR (over-answer sum Δ)",
         "",
@@ -181,8 +197,10 @@ def main() -> None:
         "## Decision",
         "",
         "- CUR abstention on remain12 is clean (24/24 correct across 2 reps).",
-        "- Full 23-qid TEMP/SCRATCH/FREECOT comparison still incomplete (provider stop).",
-        "- Prior SCRATCH **unsafe** caveat on n=11 stands until remain12 SCRATCH runs.",
+        f"- TEMP on the 23-qid pool: Δ={d_temp['delta_rows']} CI90={d_temp['ci90']} → **{safety(d_temp)}**.",
+        f"- SCRATCH on the 23-qid pool: Δ={d_scratch['delta_rows']} CI90={d_scratch['ci90']} → **{safety(d_scratch)}**.",
+        "- FREECOT remain12 still open; prior-11 FREECOT stays **ok**.",
+        "- VL vs Ultra on saved abs LLM rows: 43/44 agree. One TEMP remain12 disagreement is `80ec1f4f_abs` answering `0` (Ultra no; one VL draw yes).",
         "",
     ]
     OUT_MD.write_text("\n".join(lines), encoding="utf-8")

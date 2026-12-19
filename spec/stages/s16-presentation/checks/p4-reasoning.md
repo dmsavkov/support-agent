@@ -1,6 +1,6 @@
 # Phase 4 — reasoning (union61 A75)
 
-**C7 supported on union61** (high−off +8.5, CI excludes 0). **Not finalized** — fresh_v2 confirm still pending per plan.
+**C7 supported on union61** (high−off +8.5, CI excludes 0). Fresh_v2 M A72 **low** confirm is in `p4-fresh-r4low.md` (Δ+7.0). Paper-final still needs fresh **high**.
 
 ## Means (correct / 61)
 
@@ -18,4 +18,4 @@
 ## Decision
 
 - **C7 on union61:** supported (high−off CI excludes 0 and |Δ|>5/61).
-- **Paper C7:** not finalized until fresh_v2 M confirm agrees (plan rule). Overlap matrix still pending.
+- **Paper C7:** low confirm agrees on fresh_v2 M A72. High fresh confirm still pending. Overlap matrix still pending.

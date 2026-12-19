@@ -2,7 +2,7 @@
 """s14 reader-only arms on saved packs (plan.md section 7: R1, R1-rep, S2, S3, R2, P6 headline).
 
 No retrieval and no memory rebuild: the pack comes from a `results/lme/S14-PACK-*` run folder (scripts/s14_pack_builder.py)
-or any saved run with `prompts.md`. Scoring: the `_abs`-only rule first (abstention_rule_label), then Ultra free as judge.
+or any saved run with `prompts.md`. Scoring: the `_abs`-only rule first (abstention_rule_label), then Ultra free as judge (`--judge vl` is a same-day fallback).
 
   python3 scripts/s14_replay.py run --model ERN --arm CUR --pack-run <dir> --set-name fresh_v2_s_pack --replicate 1
   python3 scripts/s14_replay.py probe --pack-run <dir> --qids q1                 # R3: {NEM, ERN} x {reasoning off, on}, 4 requests
@@ -59,6 +59,9 @@ NEM_ID = "nvidia/nemotron-3.5-super-vl:free"
 ERN_ID = "baidu/ernie-5.5-flash-preview:free"
 ERN_STEM = "baidu/ernie-5.5-flash-preview"
 JUDGE_ID = "nvidia/nemotron-3-ultra-550b-a55b:free"
+# Same-day fallback when the Ultra free route is degraded. Reader stays NEM/VL.
+JUDGE_FALLBACK_VL = NEM_ID
+JUDGES = {"ultra": JUDGE_ID, "vl": JUDGE_FALLBACK_VL}
 MODELS = {"NEM": NEM_ID, "ERN": ERN_ID}
 ARMS: dict[str, dict[str, Any]] = {
     "CUR": {"instr": INSTR_DIRECT_V1, "prompt": "direct"},
@@ -155,14 +158,14 @@ def _make_llm(fake: bool, est: int, replicate_ns: str):
     )
 
 
-def _judge(llm, *, qid, qtype, question, gold, answer, expect_abstain, setting):
+def _judge(llm, *, qid, qtype, question, gold, answer, expect_abstain, setting, judge_id=JUDGE_ID):
     rule = abstention_rule_label(qid, answer)
     if rule is not None:
         return rule, f"rule:abstention:{'yes' if rule else 'no'}", "rule:abstention"
     prompt = get_anscheck_prompt(qtype, question, gold, answer, abstention=expect_abstain)
     judged = llm.chat(
         [{"role": "user", "content": prompt}],
-        model=JUDGE_ID,
+        model=judge_id,
         max_tokens=200,
         role="judge",
         temperature=0,
@@ -203,6 +206,7 @@ def run_arm(
     reasoning: bool = False,
     tag: str = "",
     reasoning_max_tokens: int | None = None,
+    judge_id: str = JUDGE_ID,
 ) -> dict:
     spec = ARMS[arm]
     reader_id = MODELS[model_label]
@@ -225,6 +229,7 @@ def run_arm(
         "pack_prompts_sha256": _sha256(pack_run / "prompts.md"), "prompt": spec["prompt"], "reasoning": reasoning,
         "reasoning_max_tokens": rmax if reasoning else 0,
         "qids_sha256": hashlib.sha256("\n".join(todo).encode()).hexdigest(),
+        "judge": judge_id,
     }
     if resume:
         old_path = resume / "manifest.json"
@@ -314,7 +319,8 @@ def run_arm(
                     raise InvalidModel(f"{qid}: labelled ERN but served by {read.model!r}")
                 answer, _cited, fb = parse_reader(read.text)
                 correct, judge_raw, judge_model = _judge(
-                    llm, qid=qid, qtype=qtype, question=question, gold=gold, answer=answer, expect_abstain=expect_abs, setting=ns
+                    llm, qid=qid, qtype=qtype, question=question, gold=gold, answer=answer, expect_abstain=expect_abs, setting=ns,
+                    judge_id=judge_id,
                 )
             except (LLMCallError, InvalidModel, BudgetExhausted) as exc:
                 logger.error("{} {}: {}", arm_label, qid, exc)
@@ -412,7 +418,7 @@ def run_arm(
         "status": status,
         "stop_reason": stop_reason,
         "reader_requested": reader_id,
-        "judge": JUDGE_ID,
+        "judge": judge_id,
         "replay_only": True,
         "real_calls": metrics["real_calls"],
         "n": len(rows),
@@ -521,6 +527,12 @@ def main() -> None:
         help="NEM reasoning.max_tokens override (default 800 low / pass 3000 for high)",
     )
     r.add_argument("--tag", default="")
+    r.add_argument(
+        "--judge",
+        default="ultra",
+        choices=sorted(JUDGES),
+        help="ultra (default protocol) or vl fallback when Ultra free is degraded",
+    )
     p = sub.add_parser("probe")
     p.add_argument("--pack-run", required=True, type=Path)
     p.add_argument("--qids", nargs=1, required=True)
@@ -537,6 +549,7 @@ def main() -> None:
         replicate=args.replicate, qids=args.qids, fake=args.fake, limit=args.limit,
         resume=args.resume, reasoning=args.reasoning, tag=args.tag,
         reasoning_max_tokens=args.reasoning_max_tokens,
+        judge_id=JUDGES[args.judge],
     )
 
 

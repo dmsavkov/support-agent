@@ -1,0 +1,91 @@
+{
+  "phase": "p4_fresh_r4low",
+  "set": "fresh_v2_m_A72",
+  "off": {
+    "run_ids": [
+      "S14-NEM-CUR__fresh_v2_m_A72__rep1",
+      "S14-NEM-CURp6__fresh_v2_m_A72__rep2"
+    ],
+    "correct": [
+      15,
+      14
+    ],
+    "mean_correct": 14.5,
+    "mean_reasoning_tokens": 0.0,
+    "metas": [
+      {
+        "run_id": "S14-NEM-CUR__fresh_v2_m_A72__rep1",
+        "n_correct": 15,
+        "mean_reasoning_tokens": 0.0,
+        "judge_models": [
+          "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "rule:abstention"
+        ]
+      },
+      {
+        "run_id": "S14-NEM-CURp6__fresh_v2_m_A72__rep2",
+        "n_correct": 14,
+        "mean_reasoning_tokens": 0.0,
+        "judge_models": [
+          "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "rule:abstention"
+        ]
+      }
+    ]
+  },
+  "low": {
+    "run_ids": [
+      "S14-NEM-CURr4low__fresh_v2_m_A72_r4low__rep1",
+      "S14-NEM-CURr4low__fresh_v2_m_A72_r4low__rep2"
+    ],
+    "correct": [
+      22,
+      21
+    ],
+    "mean_correct": 21.5,
+    "mean_reasoning_tokens": 429.4,
+    "metas": [
+      {
+        "run_id": "S14-NEM-CURr4low__fresh_v2_m_A72_r4low__rep1",
+        "n_correct": 22,
+        "mean_reasoning_tokens": 445.4,
+        "judge_models": [
+          "nvidia/nemotron-3.5-super-vl:free",
+          "rule:abstention"
+        ]
+      },
+      {
+        "run_id": "S14-NEM-CURr4low__fresh_v2_m_A72_r4low__rep2",
+        "n_correct": 21,
+        "mean_reasoning_tokens": 413.4,
+        "judge_models": [
+          "nvidia/nemotron-3.5-super-vl:free",
+          "rule:abstention"
+        ]
+      }
+    ]
+  },
+  "low_minus_off": {
+    "n": 35,
+    "delta_rows": 7.0,
+    "ci90": [
+      3.5,
+      11.0
+    ],
+    "ci_excludes_0": true,
+    "abs_gt_noise": true
+  },
+  "qid_wins_losses_ties": {
+    "wins": 8,
+    "losses": 0,
+    "ties": 27
+  },
+  "confirm_rule": "CI excludes 0 or same sign with |\u0394| > 3/35",
+  "low_confirm": true,
+  "judge_note": "CUR off reps keep Ultra labels. VL rejudge of those saved answers matched Ultra on every LLM-judged row (15/35 and 14/35 unchanged). R4-low reps used VL judge because Ultra free was degraded.",
+  "dev_reference": {
+    "set": "union61_A75",
+    "low_minus_off": 7.0
+  },
+  "c7_paper_final": "not closed: fresh high \u00d72 still unrun"
+}
