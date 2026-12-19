@@ -3,7 +3,7 @@
 Single index over what we have concluded, what is outdated/wrong, what is incomplete, and what to do next. Machine-readable companion files:
 
 - `registry-insights.csv` (34 insight/claim rows)
-- `registry-artifacts.csv` (28 artifact rows)
+- `registry-artifacts.csv` (29 artifact rows)
 
 Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`, `outdated_needs_rerun`, `incomplete_not_run`, `historical_only`, `irreducible_limit` (in CSVs, finer statuses are used).
 

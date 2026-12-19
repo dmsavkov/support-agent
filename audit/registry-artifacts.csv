@@ -18,7 +18,8 @@ spec/stages/s16-presentation/checks/p3-freecot-long.md,stage check,current,FREEC
 spec/stages/s16-presentation/checks/p3-abs.md,stage check,fragile,Pooled-11 reuse; SCRATCH unsafe by rule,See p3-abs-wrapup for partial remain12,P1
 spec/stages/s16-presentation/checks/p3-abs-wrapup.md,stage check,partial,CUR remain12 24/24 correct; TEMP remain partial (429 stop); SCRATCH/FREE remain12 not run (#43),Finish abs pool before safety claims,P1
 spec/stages/s16-presentation/checks/p4-remainder.md,stage note,superseded_by_checks,P4 scored partial; P5 not_checked; P6 done; report written,See p4-reasoning/p5-agents/p6-anatomy/s16-report,P1
-spec/stages/s16-presentation/checks/p4-reasoning.md,stage check,current_partial,"Off31.0 low38.0 high39.5 (40,39 after #43); low/high-off CIs exclude0",Fresh confirm pending; keep exploratory,P1
+spec/stages/s16-presentation/checks/p4-reasoning.md,stage check,current_partial,"Dev off31.0 low38.0 high39.5 (40,39 after #43); low/high-off CIs exclude0",Fresh low confirmed in p4-fresh-r4low; high fresh pending,P1
+spec/stages/s16-presentation/checks/p4-fresh-r4low.md,stage check,current,"Fresh_v2 M A72 low 21.5 vs off 14.5 delta+7.0 CI[+3.5,+11] (#54, VL fallback judge)",Cite with VL-fallback disclosure; Ultra rescore optional,P1
 audit/master-stress-table.md,stress bundle,current,One-row-per-family synced table after #41/#43 with paired baselines/CIs/costs,Regenerate via sync_master_bundle.py after new runs,P1
 audit/recompute/sync_master_bundle.py,script,current,Folds #41/#43 into paper/data/numbers.json + recomputes flips/CIs from raw predictions,Rerun after any new scored run,P1
 spec/stages/s16-presentation/checks/p5-agents.md,stage check,not_checked,No G0-seeded harness; ~480 calls > remaining day,Wire/run G0-seeded x2 or keep not_checked,P2

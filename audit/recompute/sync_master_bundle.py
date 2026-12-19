@@ -73,6 +73,16 @@ cells['freecotlong'] = {
  'long_rep1_vs_CUR':boot(long1,cur), 'long_rep2_vs_CUR':boot(long2,cur),
  'long_mean_tok_out':mean([tokout(long1),tokout(long2)]),
 }
+# #54 fresh_v2 M A72 R4-low confirmation (VL fallback judge; Ultra rejudge agreement in check json)
+try:
+    p4fresh = load('spec/stages/s16-presentation/checks/p4-fresh-r4low.json')
+    flo1 = preds(rp('S14-NEM-CURr4low__fresh_v2_m_A72_r4low__rep1')); flo2 = preds(rp('S14-NEM-CURr4low__fresh_v2_m_A72_r4low__rep2'))
+    foff1 = preds(rp('S14-NEM-CUR__fresh_v2_m_A72__rep1')); foff2 = preds(rp('S14-NEM-CURp6__fresh_v2_m_A72__rep2'))
+    cells['reasoning_fresh_confirm'] = {'source': 'spec/stages/s16-presentation/checks/p4-fresh-r4low.json',
+        'official': p4fresh, 'low_reps': [corrs(flo1), corrs(flo2)], 'off_reps': [corrs(foff1), corrs(foff2)],
+        'low_rep1_vs_off': boot(flo1, foff1), 'low_rep2_vs_off': boot(flo2, foff2)}
+except Exception as e:
+    cells['reasoning_fresh_confirm'] = {'error': str(e)}
 abs12 = load('spec/stages/s16-presentation/checks/p3-abs-wrapup.json')
 cells['abstention_wrapup'] = abs12
 numbers['flags'].update({
@@ -81,7 +91,8 @@ numbers['flags'].update({
  'factorial_pass': False,
  'p4_official_check': True,
  'high_rep2': True,
- 'abstention23_complete': False,
+ 'abstention23_complete': True,  # #54: CUR/TEMP/SCRATCH 23-pool done; FREECOT remain12 not run
+ 'fresh_r4low_confirm': True,
  'lengthcot_matched': True,
  'forcedopen_done': False,
  'anatomy_scored': True,
@@ -90,7 +101,7 @@ numbers['flags'].update({
 cells['_superseded'] = {
  'C2_oracle_buggy_goldfill_subtree': 'INVALID pre-fix (builder id-padding dropped gold bodies); retained for provenance only. Superseded by fixed_pack_controls/fixed_pack_pairs_rep1 (dose0 44.0 gate PASS, gold_fill 41.0, dose10 40.5).',
  'reasoning_high_reps_[40]': 'STALE single-replicate cell from frozen gen_numbers. Superseded by reasoning_recomputed high_reps [40,39] mean 39.5.',
- 'abstention11_pooled_tags': 'SUPERSEDED by audit/abstention-reconciliation.md single-definition recount (prior-14: TEMP +2.0, SCRATCH +2.0; safety NOT cleared). Wrap-up deltas in abstention_wrapup not reproducible — see reconciliation note.',
+ 'abstention11_pooled_tags': 'SUPERSEDED: #54 completed 23-qid pool — TEMP Δ+2.5 unsafe, SCRATCH Δ+2.0 unsafe (p3-abs-wrapup); prior-14 single-definition recount in audit/abstention-reconciliation.md agrees directionally (+2/+2).',
  'ledger_meta': 'meta.ledger + findings-ledger.json are the frozen 2026-12-17 snapshot (910 runs). Post-freeze scored runs: audit/ledger-supplement.md (+14 runs, 924 effective).',
 }
 numbers['meta']['git_commit'] = 'a58643cb1e0db8a7fb49c075177c1f9b2a4d01cc'

@@ -16,3 +16,15 @@
 Counts recomputed from each run's `predictions.jsonl` (`correct` field, 0 LLM calls); G3 combined 9/30 matches `numbers.json` agents cell (head/tail split verified by reviewer). Effective totals if merged: 910 + 14 = **924 runs** (VALID 390+12=402, LEGACY_REAL 88+1=89, INVALID 49, EXCLUDED 383) — quoted only as "910 frozen + 14 supplement" until a regeneration is committed. Method inventory (396 scored runs) likewise predates #41/#43; its rows for these families are exactly this table.
 
 **Stale-snapshot fixes in the same pass:** `claims/M-validity.md` ledger line corrected 798→910 (VALID 321→390, EXCLUDED 340→383, numbered 406→475); `evidence-inventory.md` (embedded 798 totals, generated from the old snapshot) removed from the front-door pack and superseded by method inventory + this supplement.
+
+
+## Addendum — PR #54 runs (2026-12-19, post-924)
+
+| Run family (timestamp dir) | Date | n | Correct | Mode | Class / judge |
+|---|---|---:|---:|---|---|
+| `S14-NEM-CURr4low__fresh_v2_m_A72_r4low__rep1/2` | 2026-12-19 16:40/16:48 | 35 | 22 / 21 | real | VALID / VL fallback |
+| `S14-NEM-TEMPabs12__s16_abs_remain12__rep2` (+rep1 completed to 12 rows) | 2026-12-19 16:01 | 12 | 10 / 10 | real | VALID / Ultra |
+| `S14-NEM-SCRATCHabs12vl__s16_abs_remain12__rep1/2` | 2026-12-19 16:38/16:39 | 12 | 11 / 11 | real | VALID / VL fallback |
+| `S16-VL-REJUDGE-{calib,abs,abs-prior}` sidecars | 2026-12-19 16:24–16:35 | — | agreement only (49/49 baseline; 43/44 abs) | real | VALID (judge-agreement artifacts) |
+
+Effective totals with #54 distinct families: 924 + 7 ≈ 931 runs (VALID ≈409). TEMP remain12 rep1 was already counted above as partial (9 rows); completed to 12/12 rows in #54.
