@@ -1,13 +1,14 @@
 {
   "phase": "p3_abs_wrapup",
-  "stopped": "OpenRouter free-route 429 on TEMP remain12 mid-rep1; SCRATCH/FREECOT remain12 not started",
+  "stopped": null,
   "n_cur_abs": 23,
   "n_remain12_cur_complete": 12,
-  "n_remain12_temp_partial": 9,
+  "n_remain12_temp_complete": 12,
+  "n_remain12_scratch_complete": 12,
   "cur_mean_over_sum": 3.0,
   "deltas_vs_cur": {
     "TEMP": {
-      "n": 20,
+      "n": 23,
       "delta_rows": 2.5,
       "ci90": [
         0.5,
@@ -17,14 +18,14 @@
       "safety": "unsafe"
     },
     "SCRATCH": {
-      "n": 11,
-      "delta_rows": 1.0,
+      "n": 23,
+      "delta_rows": 2.0,
       "ci90": [
-        0.0,
-        2.0
+        0.5,
+        4.0
       ],
-      "ci_excludes_0": false,
-      "safety": "ok"
+      "ci_excludes_0": true,
+      "safety": "unsafe"
     },
     "FREECOT": {
       "n": 11,
@@ -37,5 +38,6 @@
       "safety": "ok"
     }
   },
-  "note": "SCRATCH/FREECOT deltas still on prior-11 overlap only; CUR expanded to 23 with remain12 \u00d72"
+  "judge_note": "CUR/TEMP remain12 and prior-11 keep Ultra labels. SCRATCH remain12 used VL judge because Ultra free was degraded; VL rejudge of saved abs Ultra labels agreed 43/44.",
+  "note": "FREECOT remain12 not run; FREECOT delta stays on prior-11 overlap. CUR/TEMP/SCRATCH cover 23."
 }
