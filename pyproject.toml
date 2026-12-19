@@ -9,6 +9,7 @@ description = "LongMemEval harness for the debug gate"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "loguru>=0.7",
     "openai>=1.40",
     "pyyaml>=6",
     "bm25s>=0.2",
