@@ -19,7 +19,7 @@
   "real_calls": 0,
   "n": 0,
   "served_models": [],
-  "wall_s": 149.8,
+  "wall_s": 156.2,
   "sessions": [
     {
       "git_sha": "7836f6b62f68e9d87f1647ee1bda19bec434472c",
@@ -27,6 +27,13 @@
       "start": "2026-12-19T16:02:44.969305+00:00",
       "stop_reason": "llm_call_error",
       "wall_s": 149.8
+    },
+    {
+      "git_sha": "0683a392773b7ffeea075be3c93c7c3e41074034",
+      "ts": "20261219_160825",
+      "start": "2026-12-19T16:08:25.847924+00:00",
+      "stop_reason": "llm_call_error",
+      "wall_s": 6.4
     }
   ],
   "pack_run": "/agent/repos/support-agent/results/lme/S14-PACK-A72-S__s16_abs_remain12/20261218_102939",
