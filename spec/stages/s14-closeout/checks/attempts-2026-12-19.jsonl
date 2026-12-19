@@ -18,3 +18,15 @@
 {"ts": "2026-12-19T16:28:37.011313+00:00", "arm": "S16-VL-REJUDGE-calib", "qid": "batch", "attempts": 54, "attempts_429": 0, "usable": 54}
 {"ts": "2026-12-19T16:35:05.951408+00:00", "arm": "S16-VL-rejudge", "qid": "batch-partial", "attempts": 69, "attempts_429": 0, "usable": 68}
 {"ts": "2026-12-19T16:38:11.656807+00:00", "arm": "S16-VL-rejudge", "qid": "batch", "attempts": 44, "attempts_429": 0, "usable": 44}
+{"ts": "2026-12-19T16:38:35.008457+00:00", "arm": "S14-NEM-SCRATCHabs12vl", "qid": "09ba9854_abs", "attempts": 2, "attempts_429": 0, "usable": 2}
+{"ts": "2026-12-19T16:38:40.214579+00:00", "arm": "S14-NEM-SCRATCHabs12vl", "qid": "19b5f2b3_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-19T16:38:46.225446+00:00", "arm": "S14-NEM-SCRATCHabs12vl", "qid": "60bf93ed_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-19T16:38:51.984617+00:00", "arm": "S14-NEM-SCRATCHabs12vl", "qid": "6aeb4375_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-19T16:38:57.405359+00:00", "arm": "S14-NEM-SCRATCHabs12vl", "qid": "80ec1f4f_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-19T16:39:03.041345+00:00", "arm": "S14-NEM-SCRATCHabs12vl", "qid": "88432d0a_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-19T16:39:08.714327+00:00", "arm": "S14-NEM-SCRATCHabs12vl", "qid": "982b5123_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-19T16:39:15.326460+00:00", "arm": "S14-NEM-SCRATCHabs12vl", "qid": "a96c20ee_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-19T16:39:21.778012+00:00", "arm": "S14-NEM-SCRATCHabs12vl", "qid": "ba358f49_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-19T16:39:26.982156+00:00", "arm": "S14-NEM-SCRATCHabs12vl", "qid": "e5ba910e_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-19T16:39:33.014429+00:00", "arm": "S14-NEM-SCRATCHabs12vl", "qid": "eeda8a6d_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
+{"ts": "2026-12-19T16:39:38.556093+00:00", "arm": "S14-NEM-SCRATCHabs12vl", "qid": "f685340e_abs", "attempts": 1, "attempts_429": 0, "usable": 1}
