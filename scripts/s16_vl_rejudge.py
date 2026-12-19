@@ -30,10 +30,12 @@ def latest_preds(run_id: str) -> Path:
     return runs[-1]
 
 
-def llm_rows(run_id: str) -> list[dict]:
+def llm_rows(run_id: str, *, abs_only: bool) -> list[dict]:
     rows = [json.loads(line) for line in latest_preds(run_id).read_text(encoding="utf-8").splitlines() if line.strip()]
     out = []
     for row in rows:
+        if abs_only and not str(row["question_id"]).endswith("_abs"):
+            continue
         if abstention_rule_label(row["question_id"], row.get("answer") or "") is not None:
             continue
         if str(row.get("judge_model") or "").startswith("rule:"):
@@ -47,11 +49,12 @@ def main() -> None:
     ap.add_argument("--run-id", action="append", required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--setting", default="s16-vl-rejudge")
+    ap.add_argument("--abs-only", action="store_true", help="rejudge only *_abs rows that missed the abstention rule")
     args = ap.parse_args()
     enter_s14_mode()
     todo: list[tuple[str, dict]] = []
     for rid in args.run_id:
-        for row in llm_rows(rid):
+        for row in llm_rows(rid, abs_only=args.abs_only):
             todo.append((rid, row))
     s14_budget.check(ROOT, "S16-VL-rejudge", max(1, len(todo)), remote=s14_budget.remote_used())
     args.out.mkdir(parents=True, exist_ok=True)

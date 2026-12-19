@@ -16,3 +16,4 @@
 {"ts": "2026-12-19T16:05:14.735467+00:00", "arm": "S14-NEM-SCRATCHabs12", "qid": "09ba9854_abs", "attempts": 4, "attempts_429": 0, "usable": 1}
 {"ts": "2026-12-19T16:08:32.233481+00:00", "arm": "S14-NEM-SCRATCHabs12", "qid": "09ba9854_abs", "attempts": 2, "attempts_429": 0, "usable": 1}
 {"ts": "2026-12-19T16:28:37.011313+00:00", "arm": "S16-VL-REJUDGE-calib", "qid": "batch", "attempts": 54, "attempts_429": 0, "usable": 54}
+{"ts": "2026-12-19T16:35:05.951408+00:00", "arm": "S16-VL-rejudge", "qid": "batch-partial", "attempts": 69, "attempts_429": 0, "usable": 68}
