@@ -54,7 +54,7 @@ tex_path.write_text(tex, encoding="utf-8")
 if shutil.which("typst"):
     run([PANDOC, "paper/draft-v1.md", "-o", "paper/build/paper-v1-body.pdf",
          "--pdf-engine=typst", "--citeproc", "--bibliography=paper/refs.bib",
-         "--resource-path=paper"])
+         "--resource-path=paper", "-H", "paper/build/typst-header.typ", "--toc", "--toc-depth=2", "--variable=papersize:a4"])
     run(["typst", "compile", "paper/titlepage.typ", "paper/build/titlepage.pdf"])
     try:
         from pypdf import PdfReader, PdfWriter
@@ -70,7 +70,7 @@ if shutil.which("typst"):
         shutil.copyfile(ROOT / "paper/build/paper-v1-body.pdf", ROOT / "paper/build/paper-v1.pdf")
     run([PY, "paper/scripts/make_slide_figures.py"])
     run(["typst", "compile", "--root", "paper", "paper/slides/presentation.typ", "paper/slides/presentation.pdf"])
-    run(["typst", "compile", "paper/ru/report-ru.typ", "paper/ru/report-ru.pdf"])
+    run(["typst", "compile", "--root", ".", "paper/ru/report-ru.typ", "paper/ru/report-ru.pdf"])
 else:
     print("typst not found: skipping PDF + slides (winget install Typst.Typst)")
 for f in ("paper/build/paper-v1.html", "paper/build/paper-v1.tex", "paper/build/paper-v1.pdf",

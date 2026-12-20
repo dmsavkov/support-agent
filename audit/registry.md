@@ -15,7 +15,7 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 | F2 | TEMP vs CUR | **Mixed/side-by-side**: fresh_v1 +1 noise; fresh_v2 +23; pooled secondary |
 | F3 | Stronger reader | ERN helps mainly M; historical only (ERN gone) |
 | F4 | Extraction cost | X1/X2 read-time lose to TEMP at ~540 extract calls; write-time unproven |
-| C4-low/high | Reasoning low/high (NEM) | After #43: off 31.0, low 38.0, high 39.5 (reps 40,39) on union61 A75; official `p4-reasoning.md`; fresh confirm still pending, keep exploratory |
+| C4-low/high | Reasoning low/high (NEM) | After #43+#54: off 31.0, low 38.0, high 39.5 (reps 40,39) on union61 A75, official `p4-reasoning.md`; low confirmed on fresh M A72 cell Δ+7.0 [+3.5,+11.0] with VL-fallback disclosure (49/49 baseline re-judge agreement); fresh high still pending |
 | M1/M2 | Harness/noise | Ledger filtering + ±3/35 operational noise are necessary before citing any number |
 
 ## Do not cite until fixed/rerun
@@ -39,10 +39,10 @@ Status vocabulary: `current`, `current_with_caveat`, `superseded`, `invalidated`
 | Priority | Gap | Cheapest next step | Est. calls |
 |---|---|---|---:|
 | P0 | Builder fix + slim gold_fill/dose rerun | Done on master (#40 fix/rebuild, #41 slim scored); full curve/factorial still pending | slim done; full curve extra |
-| P1 | Fresh reasoning confirmation | Dev P4 done incl. high rep2 (#43); fresh_v2 CUR reasoning still pending | fresh extra |
-| P1 | Full 23-qid abs pool | Wrap-up partial: CUR remain12 clean, TEMP remain stopped (429); SCRATCH/FREE remain12 not run | set-dependent |
+| P1 | Fresh reasoning confirmation | Dev P4 done incl. high rep2 (#43); fresh_v2 M A72 low confirmed (#54, Δ+7.0 [+3.5,+11.0], VL fallback disclosed); fresh high still pending | fresh high extra |
+| P1 | Full 23-qid abs pool | Done for CUR/TEMP/SCRATCH (#54): TEMP Δ+2.5 unsafe, SCRATCH Δ+2.0 unsafe (VL judge, 43/44 abs agreement), CUR clean on remain12; FREECOT remain12 not run (prior-11 ok stands) | FREECOT remain12 optional |
 | P1 | Length-matched FREE-COT | Done (#43): FREECOTLONG 34.0 @159.6 tok_out ≈ TEMP length, does not recover listing gain | done |
-| P1 | Human judge spot-check | Complete Dmitry sheet / prevalence sample | 0 LLM if human |
+| P1 | Human judge spot-check | Flip sheet labelled (#56): 34/34 human–judge agreement, no arm bias; prevalence sample still open | 0 LLM if human (prevalence only) |
 | P2 | S4 chunked dense/reranker screen | Retrieval-only recall first | 0 retrieval; reader only if gain |
 | P2 | P5 forced-open agent + P6 anatomy | Score existing plans or mark not checked | ~54 + judge-label calls |
 
