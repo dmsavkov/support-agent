@@ -44,11 +44,16 @@ order_b = ["temporal-reasoning", "multi-session", "knowledge-update",
 nets = [types[t]["n"] and types[t]["net"] for t in order_b]
 fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.6))
 axes[0].barh(labels[::-1], shares[::-1], color="#4c78a8")
-axes[0].set_xlabel("Share of failures with ALL gold in pack (k/n in label)")
+for i, v in enumerate(shares[::-1]):
+    axes[0].text(v + 0.02, i, f"{v * 100:.0f}%", va="center", fontsize=8)
+axes[0].set_xlabel("Share of failures with ALL gold in pack\n(k/n in label)")
 axes[0].set_title("(a) Failures with ALL gold\n(confirmation, n=35/cell)", fontsize=10)
 axes[0].set_xlim(0, 1.0)
 axes[1].barh([t.replace("-", " ") for t in order_b][::-1], nets[::-1], color="#f58518")
-axes[1].set_xlabel("Oracle minus 10-pack correct questions (paired net)")
+for i, v in enumerate(nets[::-1]):
+    axes[1].text(v + 0.2, i, (f"+{v:.0f}" if v > 0 else "0"), va="center", fontsize=8)
+axes[1].set_xlim(0, 8.5)
+axes[1].set_xlabel("Oracle minus 10-pack\n(paired net, correct questions)")
 axes[1].set_title("(b) Oracle gain by type\n(primary reader, development, n=61)", fontsize=10)
 fig.tight_layout()
 save(fig, "fig1-decomposition")
@@ -81,24 +86,33 @@ def calls_per_q(arm):
     v = abl[arm]
     return sum(v["real_calls_per_run"]) / len(v["real_calls_per_run"]) / 61
 pts = [
-    ("Direct (n=61)", calls_per_q("CUR"), abl["CUR"]["mean_correct"] / 61 * 100, False, (6, 5)),
-    ("Structured listing", calls_per_q("TEMP"), abl["TEMP"]["mean_correct"] / 61 * 100, False, (6, 9)),
-    ("Generic scratchpad", calls_per_q("SCRATCH"), abl["SCRATCH"]["mean_correct"] / 61 * 100, False, (6, -15)),
-    ("Wording-only", calls_per_q("WORDS"), abl["WORDS"]["mean_correct"] / 61 * 100, False, (6, -15)),
-    ("Brief step-by-step", calls_per_q("FREECOT"), abl["FREECOT"]["mean_correct"] / 61 * 100, False, (6, 5)),
-    ("Low reasoning (+~547 tok/q)", calls_per_q("CUR"), 38.0 / 61 * 100, False, (6, 5)),
+    ("Direct (n=61)", calls_per_q("CUR"), abl["CUR"]["mean_correct"] / 61 * 100, False, (-124, 4)),
+    ("Structured listing", calls_per_q("TEMP"), abl["TEMP"]["mean_correct"] / 61 * 100, False, (8, 11)),
+    ("Generic scratchpad", calls_per_q("SCRATCH"), abl["SCRATCH"]["mean_correct"] / 61 * 100, False, (8, -19)),
+    ("Wording-only", calls_per_q("WORDS"), abl["WORDS"]["mean_correct"] / 61 * 100, False, (8, 7)),
+    ("Brief step-by-step", calls_per_q("FREECOT"), abl["FREECOT"]["mean_correct"] / 61 * 100, False, (8, -19)),
+    ("Low reasoning (+~547 tok/q)", calls_per_q("CUR"), 38.0 / 61 * 100, False, (8, 3)),
+    ("Structured listing (subset)", calls_per_q("TEMP"), 23 / 30 * 100, True, (6, 0)),
     ("Extraction A (extract-only)", 541 / 30, 19 / 30 * 100, True, (-118, 4)),
     ("Extraction B (extract-only)", 535 / 30, 20 / 30 * 100, True, (-118, 4)),
     ("Basic agent (steps/q)", 7.2, 7 / 30 * 100, True, (6, 4)),
 ]
-fig, ax = plt.subplots(figsize=(8.6, 4.2))
+fig, ax = plt.subplots(figsize=(8.6, 4.9))
+lab_y = {"Low reasoning (+~547 tok/q)": 69, "Structured listing (subset)": 74, "Structured listing": 65,
+         "Generic scratchpad": 60, "Direct (n=61)": 55, "Wording-only": 50,
+         "Brief step-by-step": 45}
 for lab, xv, yv, hollow, off in pts:
     ax.scatter(xv, yv, s=70, facecolors="none" if hollow else "#4c78a8",
                edgecolors="#4c78a8", linewidths=1.4)
-    ax.annotate(lab, (xv, yv), fontsize=8, xytext=off, textcoords="offset points")
+    if lab in lab_y:
+        ax.annotate(lab, (xv, yv), xytext=(2.9, lab_y[lab]), textcoords="data",
+                    fontsize=8, clip_on=False,
+                    arrowprops=dict(arrowstyle="-", lw=0.7, color="gray"))
+    else:
+        ax.annotate(lab, (xv, yv), fontsize=8, xytext=off, textcoords="offset points", clip_on=False)
 ax.set_xscale("log")
 ax.set_xlim(1.2, 45)
-ax.set_ylim(18, 72)
+ax.set_ylim(14, 82)
 ax.set_xlabel("Usable model calls per question (log scale; hollow = different/lower-bound scope, see caption)")
 ax.set_ylabel("Accuracy (%) on stated n")
 ax.set_title("Cost–accuracy plane (development/subset points; scopes never summed)", fontsize=10)
@@ -108,13 +122,13 @@ save(fig, "fig3-cost-accuracy")
 
 # Fig4 anatomy, legends below panels
 fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.6))
-cats = ["Short, primary\n(wrong 14)", "Med/long 5-pack, primary\n(wrong 20)"]
+cats = ["Short, 5-pack\n(wrong 14)", "Med/long, 5-pack\n(wrong 20)"]
 allv = [10, 10]; part = [3, 7]; absn = [1, 3]
 axes[0].barh(cats, allv, label="ALL gold in pack")
 axes[0].barh(cats, part, left=allv, label="PARTIAL")
 axes[0].barh(cats, absn, left=[a + p for a, p in zip(allv, part)], label="ABSENT")
 axes[0].set_xlabel("Direct-prompt failures (confirmation, first replicate)")
-axes[0].set_title("(a) Failures by gold presence × setting", fontsize=10)
+axes[0].set_title("(a) Failures by gold presence × setting\n(primary reader)", fontsize=10)
 axes[0].legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3)
 ag = N["agents"]
 cats2 = ["Basic agent\n(failures 23)", "Extended agent\n(failures 21)"]

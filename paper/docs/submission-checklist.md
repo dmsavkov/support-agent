@@ -16,7 +16,7 @@ by зачёт = automatic F), `SavkovDV-yop-2026fall-presentation.pdf`.
       Serif absent locally → Times New Roman fallback, warnings only).
 - [ ] Phase A freeze: plug in fixed gold_fill/dose0–10, official P4 (+high rep2),
       23-question abstention pool. **Zero `[TBD]` in submitted PDF** (spec §4) —
-      currently 13 TBD occurrences by design until reruns land.
+      interim EN PDF now has 0 occurrences (2026-12-20): unrun full-curve cells are stated as not run, not placeholders.
 - [ ] Phase C: one-shot Russian translation into `report-ru.typ` (numbers from
       `paper/data/numbers.json` 1-to-1; figures regenerated with RU labels;
       GOST numeric bibliography from `paper/refs.bib`); freeze English draft after.
@@ -31,9 +31,9 @@ by зачёт = automatic F), `SavkovDV-yop-2026fall-presentation.pdf`.
       (title unnumbered, body numbered from 2 via two-stage `#set page`).
 - [ ] Confirm supervisor exact title/degree on title page before final render
       (spec §1: ст. преподаватель кафедры информатики Ю. А. Андреев).
-- [ ] Human paired-flip judge checks: sheet prepared (17 flips,
-      `paper/data/judge-flip-sheet.csv` + notes in `docs/judge-flip-sheet-notes.md`);
-      **awaiting human labelling** — then compute agreement + Cohen's κ and update §3.
+- [x] Human paired-flip judge checks done (#56): 34/34 agreement with the judge, no arm
+      bias (17 blinded pairs in `paper/data/judge-flip-sheet.csv`; κ=1.0 on flips by
+      construction — all agree). Prevalence sample still open (optional, §3 limitation).
 - [x] References verified (17 entries, independent verifier PASS after corrections;
       registry in `paper/data/citations-registry.csv`).
 
@@ -42,7 +42,7 @@ by зачёт = automatic F), `SavkovDV-yop-2026fall-presentation.pdf`.
 - [x] Deck built and compiles (`paper/slides/presentation.typ` → `presentation.pdf`):
       conclusion-driven titles, Fig.1/2/3 heroes, compact reader-lever table on slide 8,
       results-mirror slide 9 stays for Q&A (no thanks slide), backups A1 judge /
-      A2 case / A3 statistics. Dose slide (7) states rerun pending — update after reruns.
+      A2 case / A3 statistics. Dose slide (7) states slim points ready, full curve not run — synced 2026-12-20.
       Russian pass done 2026-12-18 (glossary-locked terms, decimal commas); decisions,
       slide-by-slide talk track, and Q&A stubs persisted in `docs/presentation-plan.md`.
       Known deviation: figure labels still English until Phase-C RU figure regeneration.
@@ -64,6 +64,6 @@ by зачёт = automatic F), `SavkovDV-yop-2026fall-presentation.pdf`.
       ✓ (paper section prepended); CI: `paper-ci` workflow added 2026-12-18 (audit scripts + pack tests, badge in README) ✓;
       lint config/badges/About topics — waived/user GitHub-settings action, noted here.
 - [x] `python paper/scripts/audit_paper.py` PASS; `python audit/recompute/minimal_gates.py` PASS.
-- [ ] Zero `[TBD]` audit gate — **pending reruns** (by design until Phase A lands).
+- [x] Zero `[TBD]` audit gate on interim EN PDF — PASS 2026-12-20; keep zero in the RU final at translation freeze.
 - [ ] Tag submission commit `v1.0-paper` (user commit decision; link in report + slide 9).
 - [ ] Signed supervisor review (`Шаблон_отзыв…docx`) obtained; upload all 3 PDFs to Drive `SavkovDV`.

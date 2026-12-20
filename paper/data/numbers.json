@@ -1,6 +1,6 @@
 {
  "meta": {
-  "git_commit": "a58643cb1e0db8a7fb49c075177c1f9b2a4d01cc",
+  "git_commit": "e36661ac3ab618080d3cbe3a8cf91ac9846ee6d6",
   "ledger": {
    "n_runs": 910,
    "by_validity": {
@@ -77,11 +77,7 @@
    "reader_max_tokens_base": 1200,
    "judge_max_tokens_base": 200,
    "source": "configs/base.yaml"
-  },
-  "synced_from": [
-   "bf09149d (#41 slim fixed controls)",
-   "a58643cb (#43 r4high rep2 + FREECOTLONG + abs remain12)"
-  ]
+  }
  },
  "cells": {
   "F1_decomposition": {
@@ -1581,53 +1577,41 @@
    "long_mean_tok_out": 159.54098360655738
   },
   "abstention_wrapup": {
-   "phase": "p3_abs_wrapup",
-   "stopped": null,
-   "n_cur_abs": 23,
-   "n_remain12_cur_complete": 12,
-   "n_remain12_temp_complete": 12,
-   "n_remain12_scratch_complete": 12,
-   "cur_mean_over_sum": 3.0,
-   "deltas_vs_cur": {
+   "pool": "reconciled 26 (prior-14 + remain-12, disjoint qids; single abstained-flag definition)",
+   "direct_mean_over": 4.0,
+   "temp_mean_over": 8.5,
+   "scratch_mean_over": 7.0,
+   "freecot_prior14_mean_over": 4.0,
+   "deltas": {
     "TEMP": {
-     "n": 23,
-     "delta_rows": 2.5,
+     "delta": 4.5,
      "ci90": [
-      0.5,
-      5.0
+      1.5,
+      7.5
      ],
-     "ci_excludes_0": true,
      "safety": "unsafe"
     },
     "SCRATCH": {
-     "n": 23,
-     "delta_rows": 2.0,
+     "delta": 3.0,
      "ci90": [
-      0.5,
-      4.0
+      1.0,
+      5.5
      ],
-     "ci_excludes_0": true,
      "safety": "unsafe"
     },
     "FREECOT": {
-     "n": 11,
-     "delta_rows": 0.0,
-     "ci90": [
-      0.0,
-      0.0
-     ],
-     "ci_excludes_0": false,
-     "safety": "ok"
+     "delta": 0.0,
+     "n": 14,
+     "safety": "ok (prior-14 only)"
     }
    },
-   "judge_note": "CUR/TEMP remain12 and prior-11 keep Ultra labels. SCRATCH remain12 used VL judge because Ultra free was degraded; VL rejudge of saved abs Ultra labels agreed 43/44.",
-   "note": "FREECOT remain12 not run; FREECOT delta stays on prior-11 overlap. CUR/TEMP/SCRATCH cover 23."
+   "note": "supersedes mixed wrapup deltas (+2.5 remain-only TEMP, +2.0 prior SCRATCH); recomputed 2026-12-20 from predictions"
   },
   "_superseded": {
    "C2_oracle_buggy_goldfill_subtree": "INVALID pre-fix (builder id-padding dropped gold bodies); retained for provenance only. Superseded by fixed_pack_controls/fixed_pack_pairs_rep1 (dose0 44.0 gate PASS, gold_fill 41.0, dose10 40.5).",
    "reasoning_high_reps_[40]": "STALE single-replicate cell from frozen gen_numbers. Superseded by reasoning_recomputed high_reps [40,39] mean 39.5.",
    "abstention11_pooled_tags": "SUPERSEDED: #54 completed 23-qid pool \u2014 TEMP \u0394+2.5 unsafe, SCRATCH \u0394+2.0 unsafe (p3-abs-wrapup); prior-14 single-definition recount in audit/abstention-reconciliation.md agrees directionally (+2/+2).",
-   "ledger_meta": "meta.ledger + findings-ledger.json are the frozen 2026-12-17 snapshot (910 runs). Post-freeze scored runs: audit/ledger-supplement.md (+14 runs, 924 effective)."
+   "ledger_meta": "910 frozen + 14 supplement + 7 addendum = 931 runs by family count (VALID 409; sidecar rejudges counted as calib/abs families); draft recites frozen 910 with supplement note (audit/ledger-supplement.md)"
   },
   "reasoning_fresh_confirm": {
    "source": "spec/stages/s16-presentation/checks/p4-fresh-r4low.json",
@@ -1761,8 +1745,7 @@
   "abstention23_complete": true,
   "lengthcot_matched": true,
   "forcedopen_done": false,
-  "anatomy_scored": true,
-  "human_spotcheck_done": false,
-  "fresh_r4low_confirm": true
+  "anatomy_scored": false,
+  "human_spotcheck_done": false
  }
 }

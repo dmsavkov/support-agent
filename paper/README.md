@@ -1,6 +1,6 @@
 # Paper package index — single source of truth per fact
 
-Frozen evidence state: master `c02f9203`. Zero-call paper work only; held-out 110 never opened.
+Frozen evidence state: master `e36661ac` (post #54/#57/#58 sync). Zero-call paper work only; held-out 110 never opened.
 Enhancement round (2026-12-17): four independent reviewers (standards, methods-hostile,
 include/exclude, workflow/LaTeX) swarm the draft; findings are integrated into
 `draft-v1.md` and re-audited before sign-off (verdicts in `audit/registry.md` and git history).

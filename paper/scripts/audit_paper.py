@@ -6,7 +6,8 @@ Checks draft-v1.md sections 1-7 (text before '## Appendix'):
 - Q10 jargon grep (banned repo IDs, word-boundary) + trap word 'current' (both FAIL)
 - Q11 forbidden-phrase grep (FAIL on hit) + held-out '110' mention count <= 2
   (Setup statement sentence + Table 1 label; statistics/examples still manual-checked)
-- Q8 [TBD: ...] / [CITE: ...] inventory; every CITE slot must appear in citations-todo.md
+- Q8 zero [TBD: ...] / [CITE: ...] placeholders in main text (2026-12-20: unrun cells are
+  stated as not run in prose; any new placeholder fails). Citation keys must resolve to refs.bib
 - Q2 abstract word count; every numeral in the abstract must also occur after the abstract
 - Q12 ledger snapshot counts vs findings-ledger.json summary
 - Q9 flip arithmetic recomputed from audit/recompute/outputs/stress_results.json (C2/C3)
@@ -57,8 +58,8 @@ held = [main[:m.start()].count("\n") + 1 for m in re.finditer(r"110", main)]
 check("Q11-heldout-mention-count", len(held) <= 2,
       f"lines={held} (Setup statement + Table 1 label only; no stats/examples)")
 
-# Q8 inventories: TBD placeholders inventoried; CITE placeholders must be gone and
-# every [@key] in the draft must resolve to a refs.bib entry (verified 2026-12-17).
+# Q8: zero TBD/CITE placeholders in main text (policy change 2026-12-20: unrun cells are
+# stated as not run in prose instead of [TBD] slots); every [@key] must resolve to refs.bib.
 tbds = re.findall(r"\[TBD:[^\]]*\]", main)
 citekeys = set(re.findall(r"@([A-Za-z0-9_]+)", main))
 bibtext = (ROOT / "paper/refs.bib").read_text(encoding="utf-8")
@@ -68,7 +69,7 @@ print(f"INFO citation keys in draft ({len(citekeys)}): {sorted(citekeys)}")
 check("Q8-no-cite-placeholders", "[CITE:" not in main)
 check("Q8-citation-keys-resolve", citekeys <= bibkeys,
       f"unresolved={sorted(citekeys - bibkeys)} bib_entries={len(bibkeys)}")
-check("Q8-tbd-present", len(set(tbds)) >= 3, f"unique TBD={len(set(tbds))}")
+check("Q8-zero-tbd-placeholders", len(tbds) == 0, f"TBD slots={len(tbds)} {sorted(set(tbds))}")
 
 # Q2 abstract
 m = re.search(r"## Abstract\n(.*?)\n## 1\.", text, re.S)
